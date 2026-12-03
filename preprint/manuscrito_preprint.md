@@ -1,4 +1,4 @@
-# Independent reanalysis of the largest sporadic Creutzfeldt–Jakob disease genome-wide association study confirms all published loci and refines the STX6 signal
+# Independent reanalysis of the largest sporadic Creutzfeldt–Jakob disease genome-wide association study confirms all published loci and reproduces the colocalization of the STX6 signal with brain STX6 expression
 
 **Arthur Araújo da Silva** — Independent Researcher, Brazil
 *Preprint draft v0.5 — 2026-11-11 — target: bioRxiv*
@@ -31,6 +31,11 @@ datasets; it involves no patient-identifiable data and makes no clinical claim.*
 > - The blood × brain target-enrichment test used the wrong universe; recomputed, it is still null.
 > - Claims of a dependency-free, R-validated statistical core are replaced by a description of the
 >   actual dependencies and of the reference tests now in place.
+> - The reference list was checked against PubMed after an independent review (2026-12-03): a
+>   reference that could not be located was replaced, two identifiers that pointed to other
+>   articles were corrected, the authors or titles of four references were fixed, the
+>   colocalization method (Giambartolomei et al. 2014), the eQTL Catalogue and GTEx are now cited,
+>   and the title says "reproduces" instead of "refines". No number or conclusion changes.
 >
 > A complete list with before/after values is in `CORRECOES.md` in the repository.
 
@@ -40,7 +45,8 @@ datasets; it involves no patient-identifiable data and makes no clinical claim.*
 
 **Background.** Sporadic Creutzfeldt–Jakob disease (sCJD) is the most common human prion disease.
 The largest sCJD genome-wide association study (GWAS) identified PRNP, STX6 and GAL3ST1 at
-genome-wide significance in 4,110 cases and 13,569 controls; its summary statistics are public and
+genome-wide significance; the summary statistics of its discovery stage (4,110 cases and 13,569
+controls) are public and
 have since been used by other groups for multi-omic risk-gene prioritization and for colocalization
 method development. We report an audit conducted independently of those analyses.
 
@@ -86,8 +92,8 @@ available.
 Human prion diseases are fatal neurodegenerative conditions caused by misfolding of the cellular
 prion protein (PrP^Sc). Sporadic CJD (sCJD) accounts for ~85% of cases. Beyond the PRNP codon 129
 modifier, host genetic modifiers were established by the largest sCJD genome-wide association study
-to date [1], which identified PRNP, STX6 and GAL3ST1 at genome-wide significance in 4,110 cases
-and 13,569 controls.
+to date [1], which identified PRNP, STX6 and GAL3ST1 at genome-wide significance; its discovery stage
+comprised 4,110 cases and 13,569 controls.
 
 That study's summary statistics are publicly deposited (GCST90001389), and they have already been
 analysed by other groups: the multi-omic risk-gene study [4] integrated them with eQTL, pQTL, SMR
@@ -130,13 +136,13 @@ Streaming parse of the compressed sumstats (single pass, constant memory). Malfo
 GRCh37 gene coordinates retrieved live from Ensembl REST (never from memory) for PRNP, STX6, GAL3ST1 windows (±50 kb around lead).
 
 ### 3.3 Approximate-Bayes-factor fine-mapping
-Per-variant Wakefield ABF with prior variance W = 0.04 on log(OR): ABF_i = √(SE²/(SE²+W))·exp(χ²ᵢW/(2(SE²+W))). Regional posteriors πᵢ ∝ ABFᵢ. Because individual genotypes are unavailable, we report **cluster-level credible mass**: variants are grouped by pairwise r² ≥ 0.80 with the regional lead using Ensembl REST LD (1000G phase 3 ALL); posterior mass of the lead cluster versus remainder quantifies whether the signal is one haplotype block or dispersed. This is explicitly an approximation — joint models (SuSiE/FINEMAP) require genotypes.
+Per-variant Wakefield ABF [6] with prior variance W = 0.04 on log(OR): ABF_i = √(SE²/(SE²+W))·exp(χ²ᵢW/(2(SE²+W))). Regional posteriors πᵢ ∝ ABFᵢ. Because individual genotypes are unavailable, we report **cluster-level credible mass**: variants are grouped by pairwise r² ≥ 0.80 with the regional lead using Ensembl REST LD (1000G phase 3 ALL); posterior mass of the lead cluster versus remainder quantifies whether the signal is one haplotype block or dispersed. This is explicitly an approximation — joint models (SuSiE/FINEMAP) require genotypes.
 
 ### 3.4 Expression analyses
 GSE160208: Welch t-tests on log₂-transformed normalized intensities, frontal-cortex-only contrasts, Benjamini–Hochberg FDR. The original authors' criteria (p < 0.05, q ≤ 0.06, |log₂FC| > 1) are applied with the order of the filters as an explicit parameter (FDR over the whole test universe followed by the magnitude filter, or magnitude filter first), alongside our FDR < 0.05 criterion. GSE140069: log₂(x+1) transform; primary model = OLS log₂ ~ group + sex + age + RIN, fitted by QR decomposition (covariates from the series matrix; the original publication adjusted age); sensitivity analyses unadjusted and detection-filtered. Effect sizes as Cohen's d. In both datasets a feature with no variance is not estimable: it receives no p-value and is excluded from the FDR universe, which is stated with every count (counts over all measured features, as used in v0.4, are given alongside). Group and sex categories and numeric covariates are validated on input. The t distribution, Welch test, BH procedure and least-squares fit are checked in the test suite against SciPy, statsmodels and NumPy.
 
 ### 3.5 Colocalization with brain eQTLs
-For the STX6 region (chr1:180.9–181.1 Mb GRCh37), we tested whether the GWAS signal and STX6 expression quantitative trait loci (eQTLs) share a causal variant, using approximate-Bayes-factor colocalization (Giambartolomei et al. 2014) as implemented in the R package `coloc` (`approx.bf.estimates`, `combine.abf`), which we reimplemented in log space. Effect-size priors follow `coloc`: prior variance 0.04 (SD 0.2) for the case–control GWAS and 0.0225 (SD 0.15·sdY with sdY = 1) for the eQTL, whose expression phenotype is normalised before mapping (the sdY implied by the summary statistics is 0.67–1.00 across cohorts). Per-variant hypothesis priors are p₁ = p₂ = 10⁻⁴ and p₁₂ = 10⁻⁵, with sensitivity to p₁₂ (5×10⁻⁶ and 10⁻⁶ at fixed p₁ and p₂) and to the effect prior. eQTL summary statistics were retrieved as remote tabix region queries (pysam/htslib) from the eQTL Catalogue release 8, which uniformly reprocessed GTEx v10 and independent brain cohorts: CommonMind DLPFC (n=586), ROSMAP DLPFC (n=560), BrainSeq DLPFC (n=479), GTEx v10 DLPFC (n=268) and GTEx v10 cerebellum (n=263); sample sizes are those of the release-8 dataset metadata and do not enter the Bayes factors, which are computed from β and SE. The extracts are versioned with checksums and were confirmed byte-identical to the live release on 2026-11-10. eQTL coordinates (GRCh38) were converted to GRCh37 by subtracting a single constant offset (−30,864 bp) determined from the STX6 gene boundaries. **We verified this offset against the Ensembl assembly-mapping service**, sampling points across the full STX6 span in GRCh37: the returned GRCh38 coordinate is exactly +30,864 bp at every point sampled, and every eQTL variant that pairs with a GWAS variant under the constant also pairs under the service's own mapping. A constant offset is exact only where no assembly-level indel intervenes, so this verification bounds rather than eliminates the concern — a reimplementation should still prefer a chain-file liftOver — but for the STX6 window it holds empirically, and the colocalization result does not depend on the approximation. Variants were harmonised by full identity (position, REF, ALT; indels trimmed; rows repeated per rsID collapsed), with the eQTL ALT allele as effect allele; the GWAS was matched on both alleles, inverting its sign where its effect allele is the eQTL REF (among the 390 matched variants: 0 sign inversions needed, 0 incompatible alleles, 0 matches on the complementary strand only). Because no single cohort is individually powered, we performed a fixed-effect inverse-variance-weighted meta-eQTL across the five cohorts (2,156 brain samples; variants present in at least three cohorts; only identical alleles combined), yielding a meta-eQTL signal at the GWAS lead variant of p = 7.60×10⁻⁴⁷. Sensitivity analyses: DerSimonian–Laird random effects, leave-one-cohort-out, exclusion of both GTEx tissues (which share donors) and single-cohort analyses. Implementation check: per-variant posteriors (SNP.PP.H4) from our code agree with `coloc.abf` (coloc 5.2.3, R 4.5.3) to within 2×10⁻¹⁵ on all 390 variants, the summary posteriors agree, and synthetic cases are checked against explicit enumeration of the causal configurations. LD-panel sensitivity: re-running the fine-mapping with the population-matched 1000 Genomes EUR panel leaves the STX6 lead-cluster posterior unchanged (90.5% at r²≥0.8), improves PRNP tagging (58.9% → 80.9%), and leaves GAL3ST1 poorly tagged in both panels (consistent with a lower-frequency haplotype). Splicing scan: leafcutter sQTL summary statistics for the same five cohorts (eQTL Catalogue r8 `cc` files, which contain only intron clusters with a significant cis signal; cluster identity given by genomic coordinates) were harmonised to the GWAS in the same way and tested by colocalization per cohort×cluster; clusters were attributed to genes by the catalogue's gene_id column (STX6 = ENSG00000135823, GRCh37 chr1:180,941,861–180,992,047, verified via Ensembl REST lookup).
+For the STX6 region (chr1:180.9–181.1 Mb GRCh37), we tested whether the GWAS signal and STX6 expression quantitative trait loci (eQTLs) share a causal variant, using approximate-Bayes-factor colocalization (Giambartolomei et al. 2014 [5]) as implemented in the R package `coloc` (`approx.bf.estimates`, `combine.abf`), which we reimplemented in log space. Effect-size priors follow `coloc`: prior variance 0.04 (SD 0.2) for the case–control GWAS and 0.0225 (SD 0.15·sdY with sdY = 1) for the eQTL, whose expression phenotype is normalised before mapping (the sdY implied by the summary statistics is 0.67–1.00 across cohorts). Per-variant hypothesis priors are p₁ = p₂ = 10⁻⁴ and p₁₂ = 10⁻⁵, with sensitivity to p₁₂ (5×10⁻⁶ and 10⁻⁶ at fixed p₁ and p₂) and to the effect prior. eQTL summary statistics were retrieved as remote tabix region queries (pysam/htslib) from the eQTL Catalogue release 8 [11], which uniformly reprocessed GTEx v10 (GTEx project: [12]) and independent brain cohorts: CommonMind DLPFC (n=586), ROSMAP DLPFC (n=560), BrainSeq DLPFC (n=479), GTEx v10 DLPFC (n=268) and GTEx v10 cerebellum (n=263); sample sizes are those of the release-8 dataset metadata and do not enter the Bayes factors, which are computed from β and SE. The extracts are versioned with checksums and were confirmed byte-identical to the live release on 2026-11-10. eQTL coordinates (GRCh38) were converted to GRCh37 by subtracting a single constant offset (−30,864 bp) determined from the STX6 gene boundaries. **We verified this offset against the Ensembl assembly-mapping service**, sampling points across the full STX6 span in GRCh37: the returned GRCh38 coordinate is exactly +30,864 bp at every point sampled, and every eQTL variant that pairs with a GWAS variant under the constant also pairs under the service's own mapping. A constant offset is exact only where no assembly-level indel intervenes, so this verification bounds rather than eliminates the concern — a reimplementation should still prefer a chain-file liftOver — but for the STX6 window it holds empirically, and the colocalization result does not depend on the approximation. Variants were harmonised by full identity (position, REF, ALT; indels trimmed; rows repeated per rsID collapsed), with the eQTL ALT allele as effect allele; the GWAS was matched on both alleles, inverting its sign where its effect allele is the eQTL REF (among the 390 matched variants: 0 sign inversions needed, 0 incompatible alleles, 0 matches on the complementary strand only). Because no single cohort is individually powered, we performed a fixed-effect inverse-variance-weighted meta-eQTL across the five cohorts (2,156 brain samples; variants present in at least three cohorts; only identical alleles combined), yielding a meta-eQTL signal at the GWAS lead variant of p = 7.60×10⁻⁴⁷. Sensitivity analyses: DerSimonian–Laird random effects, leave-one-cohort-out, exclusion of both GTEx tissues (which share donors) and single-cohort analyses. Implementation check: per-variant posteriors (SNP.PP.H4) from our code agree with `coloc.abf` (coloc 5.2.3, R 4.5.3) to within 2×10⁻¹⁵ on all 390 variants, the summary posteriors agree, and synthetic cases are checked against explicit enumeration of the causal configurations. LD-panel sensitivity: re-running the fine-mapping with the population-matched 1000 Genomes EUR panel leaves the STX6 lead-cluster posterior unchanged (90.5% at r²≥0.8), improves PRNP tagging (58.9% → 80.9%), and leaves GAL3ST1 poorly tagged in both panels (consistent with a lower-frequency haplotype). Splicing scan: leafcutter sQTL summary statistics for the same five cohorts (eQTL Catalogue r8 `cc` files, which contain only intron clusters with a significant cis signal; cluster identity given by genomic coordinates) were harmonised to the GWAS in the same way and tested by colocalization per cohort×cluster; clusters were attributed to genes by the catalogue's gene_id column (STX6 = ENSG00000135823, GRCh37 chr1:180,941,861–180,992,047, verified via Ensembl REST lookup).
 
 ### 3.6 Blind whole-genome clumping (discovery sensitivity)
 To demonstrate that our pipeline would find the known loci rather than merely confirm them, we scanned all 6,314,492 variants blind (threshold p < 10⁻⁵) and applied greedy distance clumping (±500 kb; lead = smallest p within cluster), with no locus annotation used until after cluster definition. Known loci were matched post hoc.
@@ -288,7 +294,8 @@ Second, **an independent reproduction of the STX6 expression association, and of
 colocalization, using a different eQTL resource**. That genetically increased STX6 expression and
 protein abundance in brain raise risk of sCJD is established work [4], which integrated eQTL and
 pQTL data with SMR and colocalization across 43 authors; the same direction of association has
-also been reported for Alzheimer disease protein abundance [9]. We do not claim this as a
+also been reported for Alzheimer disease protein abundance, where the evidence on causality was
+conflicting between COLOC and SMR/HEIDI [9]. We do not claim this as a
 discovery. What we add is a reconstruction from a different source: a five-cohort brain meta-eQTL
 built from eQTL Catalogue release 8 (2,156 samples), which makes the GWAS lead variant a
 genome-wide significant STX6 eQTL (p = 7.60×10⁻⁴⁷) with concordant effect direction in 89% of
@@ -354,30 +361,38 @@ separate targets.
 1. Jones E, Hummerich H, Viré E, et al. Identification of novel risk loci and causal insights for
    sporadic Creutzfeldt–Jakob disease: a genome-wide association study. *Lancet Neurol*
    2020;19(10):840–848. doi:10.1016/S1474-4422(20)30273-8 (PMID 32949544; PMCID PMC8220892).
-2. Areškevičiūtė A, Litman T, Suteika G, et al. Neuropathological markers of brain
-   microRNAs linked to Creutzfeldt–Jakob disease. *Int J Mol Sci* 2020;22(1):140.
+2. Areškevičiūtė A, Litman T, Broholm H, et al. Regional differences in neuroinflammation-associated gene
+   expression in the brain of sporadic Creutzfeldt–Jakob disease patients. *Int J Mol Sci*
+   2020;22(1):140.
    doi:10.3390/ijms22010140 (PMID 33375642).
-3. Norsworthy PJ, Fromm C, Schindler M, et al. A blood miRNA signature associates with sporadic
+3. Norsworthy PJ, Thompson AGB, Mok TH, et al. A blood miRNA signature associates with sporadic
    Creutzfeldt–Jakob disease diagnosis. *Nat Commun* 2020;11:3960.
    doi:10.1038/s41467-020-17655-x (PMID 32769986).
 4. Küçükali F, Hill E, Watzeels T, et al. Multiomic analyses direct hypotheses for Creutzfeldt–
    Jakob disease risk genes. *Brain* 2025;148(9):3350–3363. doi:10.1093/brain/awaf032
-   (PMID 39865673; PMCID PMC12404779).
-5. Minikel EV, Prusiner SB. Analysis of Guizhou Prion Disease in a Large-Scale Study of
-   Long-Lived CJD Patients. *Sci Transl Med* 2016;8(339):340ra73. doi:10.1126/scitranslmed.aad4584.
-6. Wakefield J. Approximate Bayes factors for genome-wide association studies: a new
-   interpretation of p-values. *Genet Epidemiol* 2009;33(2):79–86. doi:10.1002/gepi.20207.
+   (PMID 39865733; PMCID PMC12404779).
+5. Giambartolomei C, Vukcevic D, Schadt EE, et al. Bayesian test for colocalisation between
+   pairs of genetic association studies using summary statistics. *PLoS Genet* 2014;10(5):e1004383.
+   doi:10.1371/journal.pgen.1004383 (PMID 24830394).
+6. Wakefield J. Bayes factors for genome-wide association studies: comparison with P-values.
+   *Genet Epidemiol* 2009;33(1):79–86. doi:10.1002/gepi.20359 (PMID 18642345).
 7. Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful
    approach to multiple testing. *J R Stat Soc Series B* 1995;57(1):289–300.
    doi:10.1111/j.2517-6161.1995.tb02031.x.
-8. Zhang Y, et al. SharePro: an accurate and efficient genetic colocalization method accounting
-   for multiple causal variants. *Bioinformatics* 2024;40(5):btae295.
-   doi:10.1093/bioinformatics/btae295.
-9. Wingo TR, Damoiseaux R, Sittler A, et al. Integrating human brain proteomes with genome-wide
-   association data implicates new proteins in Alzheimer disease. *Nat Genet* 2021;53(2):143–146.
-   doi:10.1038/s41588-020-00773-z.
-10. Vallabh S, Minikel EV, Prion Alliance. Open-science reanalysis and data-organization
-    initiatives. Prion Alliance / Cure Alzheimer's Fund (cureffi.org).
+8. Zhang W, Lu T, Sladek R, et al. SharePro: an accurate and efficient genetic colocalization
+   method accounting for multiple causal signals. *Bioinformatics* 2024;40(5):btae295.
+   doi:10.1093/bioinformatics/btae295 (PMID 38688586).
+9. Wingo AP, Liu Y, Gerasimov ES, et al. Integrating human brain proteomes with genome-wide
+   association data implicates new proteins in Alzheimer's disease pathogenesis. *Nat Genet*
+   2021;53(2):143–146. doi:10.1038/s41588-020-00773-z (PMID 33510477).
+10. Minikel EV, Vallabh SM, Lek M, et al. Quantifying prion disease penetrance using large
+    population control cohorts. *Sci Transl Med* 2016;8(322):322ra9.
+    doi:10.1126/scitranslmed.aad5169 (PMID 26791950).
+11. Kerimov N, Hayhurst JD, Peikova K, et al. A compendium of uniformly processed human gene
+    expression and splicing quantitative trait loci. *Nat Genet* 2021;53(9):1290–1299.
+    doi:10.1038/s41588-021-00924-w (PMID 34493866).
+12. GTEx Consortium. The GTEx Consortium atlas of genetic regulatory effects across human
+    tissues. *Science* 2020;369(6509):1318–1330. doi:10.1126/science.aaz1776 (PMID 32913098).
 
 ---
 *Figures: volcano_gse160208.png, volcano_gse140069.png, heatmap_top_genes.png

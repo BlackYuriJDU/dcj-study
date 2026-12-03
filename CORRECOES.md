@@ -263,7 +263,7 @@ PDF regenerado. **D3 (corrigido).** λGC = 1,0587 nos dois relatórios.
 - **N5 (corrigido no que cita resultados).** O site ainda mostrava "60 miRNAs
   significantes" (número da v1), "réplica exata" e a leitura "o sangue reflete
   a periferia". Atualizado em português e inglês; o site não foi reimplantado.
-- **N6 (não tratado).** A referência 2 do manuscrito tem título e terceiro
+- **N6 (corrigido em 2026-12-03; ver a última seção).** A referência 2 do manuscrito tem título e terceiro
   autor diferentes dos que o próprio repositório registra para o mesmo DOI
   (`validacao_cruzada_gse160208_artigo_original.md`). Precisa de conferência na
   fonte.
@@ -272,3 +272,30 @@ PDF regenerado. **D3 (corrigido).** λGC = 1,0587 nos dois relatórios.
   `memory/`).
 - **N8 (não tratado).** `valida_offset_grch38_grch37.py` ainda casa variantes
   só pela posição; a conclusão dele (offset constante) não depende disso.
+
+## Revisão independente e referências (2026-12-03)
+
+Uma revisão independente feita por agente de IA, em sessão de contexto novo (não é a revisão
+humana de genética estatística, que continua pendente), recalculou o §4.7 por uma terceira
+implementação a partir de `pipeline/data/stx6_crosscheck_input.tsv` e reproduziu todos os números
+(PP.H4 0,979605; diferença máxima por variante para o `coloc.abf` de 1,55×10⁻¹⁵). A conferência da
+lista de referências no PubMed achou os erros abaixo, corrigidos no manuscrito. Nenhum número
+nem conclusão muda.
+
+| Item | Antes | Depois | Fonte |
+|---|---|---|---|
+| Título | "…refines the STX6 signal" | "…reproduces the colocalization of the STX6 signal with brain STX6 expression" | o §4.7 diz que o resultado reproduz [1,4] |
+| Ref. 2 | título "Neuropathological markers of brain microRNAs…"; 3º autor Suteika G | título e autores do registro (3º autor Broholm H) | PMID 33375642 |
+| Ref. 3 | autores Fromm C, Schindler M | Thompson AGB, Mok TH | PMID 32769986 |
+| Ref. 4 | PMID 39865673 (é um artigo de química do *J Am Chem Soc*) | PMID 39865733 | PubMed; Amass |
+| Ref. 5 | "Minikel EV, Prusiner SB. Analysis of Guizhou Prion Disease…", doi …aad4584: não localizada no PubMed e não citada no texto | Giambartolomei et al. 2014, o método do §3.5 e do §4.7, que era citado só pelo nome | PMID 24830394 |
+| Ref. 6 | título "Approximate Bayes factors…", 33(2), doi 10.1002/gepi.20207 (DOI de outro artigo) | "Bayes factors for genome-wide association studies: comparison with P-values", 33(1), doi 10.1002/gepi.20359; agora citada no §3.3 | PMID 18642345 |
+| Ref. 8 | Zhang Y; "…multiple causal variants" | Zhang W, Lu T, Sladek R; "…multiple causal signals" | PMID 38688586 |
+| Ref. 9 | Wingo TR, Damoiseaux R, Sittler A; "…Alzheimer disease" | Wingo AP, Liu Y, Gerasimov ES; "…Alzheimer's disease pathogenesis". A Discussão agora diz que, nesse estudo, a evidência de causalidade do STX6 foi conflitante entre COLOC e SMR/HEIDI | PMID 33510477 |
+| Ref. 10 | "Prion Alliance / Cure Alzheimer's Fund (cureffi.org)", sem obra nem identificador | Minikel EV, Vallabh SM, et al., *Sci Transl Med* 2016 (o precedente citado na Introdução) | PMID 26791950 |
+| Ref. 11 (nova) | — | eQTL Catalogue (Kerimov et al. 2021), citado no §3.5 | PMID 34493866 |
+| Ref. 12 (nova) | — | GTEx Consortium 2020, citado no §3.5 | PMID 32913098 |
+| Resumo e Introdução | "…identified PRNP, STX6 and GAL3ST1 … in 4,110 cases and 13,569 controls" | o N passa a ser atribuído à fase de descoberta depositada (GCST90001389); a identificação dos loci usou também a replicação | API do GWAS Catalog (GCST90001389) |
+
+**PDF:** `preprint/manuscrito_preprint.pdf` não foi regenerado nesta mudança. Rodar `make pdf`
+antes do release.
