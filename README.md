@@ -87,7 +87,7 @@ O núcleo estatístico (`pipeline/lib/`) usa apenas a biblioteca padrão. Os pac
 
 ## Citação e licença
 
-- **Citação:** use [`CITATION.cff`](CITATION.cff). O DOI vigente é o do registro limpo `10.5281/zenodo.23173672` (v0.4); a versão v0.5 terá novo DOI após o release. **Não cite** `10.5281/zenodo.22164910`.
+- **Citação:** use [`CITATION.cff`](CITATION.cff). O DOI vigente é o do registro limpo `10.5281/zenodo.23173672` (v0.4); a versão v0.5 terá novo DOI após o release. **Não cite** o registro antigo anterior à limpeza de privacidade (ver `CORRECOES.md`).
 - **Licença:** MIT para código e documentação (`LICENSE`). Textos e relatórios podem ser reutilizados com atribuição.
 
 ## Limitações
