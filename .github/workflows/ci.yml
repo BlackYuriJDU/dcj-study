@@ -21,6 +21,13 @@ jobs:
         run: pip install -r requirements.txt
       - name: Testes (recalculam os resultados centrais) + consistência relatório↔script
         run: python -m pytest tests/ -q -rs
+      - name: Corpus fail-closed (schema, evidência, manifesto de release)
+        # Node já vem no ubuntu-latest. O corpus é a camada que liga cada
+        # número publicado a source_path:source_line + hash; se ele não valida,
+        # o release não sai.
+        run: |
+          node corpus/validation/validate.mjs
+          node corpus/validation/make_release.mjs --check
       - name: Nenhum teste pode ser pulado
         # -q esconde skips. Um skip aqui significa que um gate sumiu; falhar é
         # mais honesto do que um build verde que não validou nada.

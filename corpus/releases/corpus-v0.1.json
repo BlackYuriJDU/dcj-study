@@ -5,13 +5,13 @@
   "track": "public",
   "status": "draft",
   "generated_at": "2026-10-22",
-  "regenerated_at": "2026-11-03",
+  "regenerated_at": "2026-12-07",
   "approved_by": null,
   "approved_at": null,
   "files": [
     {
       "path": "corpus/README.md",
-      "sha256": "sha256:3eba969880192a5357e170bfb62a8d7e0c76dfd1bf83fdcd8e1cd9b5494b2fd8"
+      "sha256": "sha256:c21c6736902a52b0bb3692c76961c710f5bd059d6c3de27ccb9e9a204bc07c32"
     },
     {
       "path": "corpus/claims/README.md",
@@ -27,15 +27,15 @@
     },
     {
       "path": "corpus/claims/dcj-gwas.md",
-      "sha256": "sha256:a497c22a556b8ba6427177faeaf8f058c29b8bfef22ace5eaa805d94995b5f86"
+      "sha256": "sha256:59e798863b4fd621baeed2cf5a71d055ebd7f7fff425488c4ca22b290bc017fe"
     },
     {
       "path": "corpus/claims/gse140069.md",
-      "sha256": "sha256:776a63397bf808091f59c1a3689fccf958415a348414a0425b3230348885d21b"
+      "sha256": "sha256:54774ffa8a849abbb087ca3d1cb85d9f47dba988cb17525a38c27e549ab0621f"
     },
     {
       "path": "corpus/claims/gse160208.md",
-      "sha256": "sha256:408afbac7586377a9727c716c09f8738c6180a1ced9d6d3f768597488ff2ae08"
+      "sha256": "sha256:7a1697317379ea8024be4cd73a1c9542dc9da062f85a62ae8904089b839d5bd7"
     },
     {
       "path": "corpus/claims/nfl-mde.md",
@@ -43,15 +43,15 @@
     },
     {
       "path": "corpus/claims/prion-integrated.md",
-      "sha256": "sha256:c4e994f7114f63e3d906600f0743beb56bef377a2e671d9f1c44a82c23ff05a0"
+      "sha256": "sha256:a24795767476bc8b2c1d511e1b32e4f292f47d75faf6fa371f9cd88772ed295c"
     },
     {
       "path": "corpus/evidence/README.md",
-      "sha256": "sha256:b875eaec2b1d0a2e99fcdfec3299c7d31dbeafdd322925ae84af788f7a2c6b19"
+      "sha256": "sha256:8b8223b84f200a4ab42c2f75d0ef54ff54f06136bde2ede693ae9f8594fb8a91"
     },
     {
       "path": "corpus/evidence/evidence.jsonl",
-      "sha256": "sha256:aef747b5903f2066e4f914a38c9553a725a6bc04858531c59fce7f69ff4c6d8a"
+      "sha256": "sha256:62bffd608e67e8f95102880151f5e4b77d7c28a8dc64973ce30cd573248eff3c"
     },
     {
       "path": "corpus/evidence/external/cad5-ko.json",
@@ -83,15 +83,15 @@
     },
     {
       "path": "corpus/findings/dcj-gwas.md",
-      "sha256": "sha256:bf8be907b076a44dc00e35b8748da0ea97fb50c22216b9a286f86932f8b7de91"
+      "sha256": "sha256:bada0f60a98ca31be533c3cb31eb7e889dfa13f437d6719fd130c8009f34bed5"
     },
     {
       "path": "corpus/findings/gse140069.md",
-      "sha256": "sha256:1e1d8ce03c5d123a7770bbf83e1e1cd1661a5b66183d86358fd92e9ce99c192b"
+      "sha256": "sha256:f783ad6d3704fee1d401b4d4127d5e926fe9b70e6a25916b6cc4df7c006bf57a"
     },
     {
       "path": "corpus/findings/gse160208.md",
-      "sha256": "sha256:ba92e5f50a58a700fdeabcc092f452733e364fd190b3df08fdfe28997a3ed39a"
+      "sha256": "sha256:52211b6e829bcf25b987390a60f75913cdbe89eb17a57ed6fefa55e7e6cb42f5"
     },
     {
       "path": "corpus/findings/nfl-mde.md",
@@ -99,11 +99,11 @@
     },
     {
       "path": "corpus/findings/prion-integrated.md",
-      "sha256": "sha256:8caa66693af154fa2a56d9851c3d69e55be68104e62fcd6e7ef34b89ebf06794"
+      "sha256": "sha256:f9b73d4d614b254de3b7533b7082b65aca33df79ad159ca2d411b138d6ba0854"
     },
     {
       "path": "corpus/numbers.json",
-      "sha256": "sha256:6fdc1c00ac0a46d26e6339c52e19b31125b3852fa67b0653c856d70a7207d1cf"
+      "sha256": "sha256:c3bcf21b03bf8ad1b526c232d6a366ac035a0acbe01ea0a350a05ad105a1af95"
     },
     {
       "path": "corpus/releases/README.md",
@@ -111,15 +111,11 @@
     },
     {
       "path": "corpus/studies/INDEX.md",
-      "sha256": "sha256:52047e22c1274682a6785e7c66dfdb11ad202c5ff814941e4bbfe8671bddac1a"
+      "sha256": "sha256:98be78275b3c48263ef23bd4375e7f23d542e34e7ad355e52ff5358f279ffb82"
     },
     {
       "path": "corpus/studies/cad5-ko.md",
       "sha256": "sha256:137475c4ad836ecfbda69069503c11a05e92b3a5255fd92dfa7cfbf4a821fc96"
-    },
-    {
-      "path": "corpus/studies/caso-referencia.md",
-      "sha256": "sha256:5dc21985ca771313663130730ad1604c8a22690f582d83f3e2b6db82894f9407"
     },
     {
       "path": "corpus/studies/crispra-2026.md",
@@ -127,15 +123,15 @@
     },
     {
       "path": "corpus/studies/dcj-gwas.md",
-      "sha256": "sha256:b81119550fdb40576f760e267bfec547a46e3352a137f25f51f1d23b8f3759a3"
+      "sha256": "sha256:5037ae5cf2f2218c205d19c6c7ac4b97380d44a25b5d77d658483864ff026f5f"
     },
     {
       "path": "corpus/studies/gse140069.md",
-      "sha256": "sha256:0d1c59b0d704ac99066b79cebfe7f175b0e0533a527057276abc0a7f8bbb6322"
+      "sha256": "sha256:61639bddecc72c02c90356d36ec7c9cdc0b77c60ae42b6075916bc85f5397b45"
     },
     {
       "path": "corpus/studies/gse160208.md",
-      "sha256": "sha256:c63c12ebf5e2ef1cacf8a3606ba22b79b66f74e482bc87cddfdd9b564884de83"
+      "sha256": "sha256:2cd944457bfc7023d1e433d646c4e9e54329736066d07cfee1c6419999d30ecc"
     },
     {
       "path": "corpus/studies/nfl-mde.md",
@@ -147,7 +143,7 @@
     },
     {
       "path": "corpus/validation/README.md",
-      "sha256": "sha256:fb9efa2a457c2ac685e2dfb5a900d1adcbd2843ae9a994a25ded692d8161a2f9"
+      "sha256": "sha256:87559d1806de0ab504c8b864d275a781262c9d63286a374971e19b98fd1deafb"
     }
   ],
   "excluded": [

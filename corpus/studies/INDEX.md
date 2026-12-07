@@ -9,7 +9,6 @@
 | [`dcj-gwas`](dcj-gwas.md) | public | done | Os 3 loci publicados são reproduzidos no QC do mesmo sumstats? | GCST90001389 (6.314.492 variantes) | GWAS Catalog / pública | Manter como verificação; não refazer |
 | [`gse160208`](gse160208.md) | public | done | Quais programas transcricionais distinguem cérebro sCJD? | GEO GSE160208 (47 amostras) | GEO / pública | Usar como camada de expressão |
 | [`gse140069`](gse140069.md) | public | done | A assinatura de miRNA no sangue sobrevive ao ajuste? | GEO GSE140069 (57 vs. 48) | GEO / pública | Documentar a fragilidade |
-| [`caso-referencia`](caso-referencia.md) | simulated | active | O caso simulado atende CDC/NPDPSC? | `caso_referencia/` | projeto (simulado) | Registrar os 5 itens de evidência (hoje zero) |
 | [`crispra-2026`](crispra-2026.md) | public | active | Quais genes modulam a abundância de PrPC? | Trevisan et al. 2026 (preprint bioRxiv; 19.839 genes) | **CC-BY-NC 4.0 → metadata-only** | Metadados e números extraídos; 531 hits bloqueados (0 símbolos) → B3 licença do depósito |
 | [`cad5-ko`](cad5-ko.md) | public | active | Quais genes regulam a PrP de superfície em CAD5? | Beauchemin & Supattapone 2026 (Sci Rep; CAD5) | CC BY 4.0 (paper); suplemento a verificar → metadata-only | 8/23 core e 15/21 GPI registrados; suplemento pendente → B3 |
 | [`prion-integrated`](prion-integrated.md) | public | active | Quais alvos sobrevivem a GWAS × perturbação? | derivado dos acima | mista, por estudo | B2 concluído: interseção = 1 gene tautológico (PRNP); C pendente |
@@ -17,7 +16,7 @@
 
 ## Legenda
 
-- **Trilha:** `public` (dados públicos/anonimizados), `simulated` (Caso Referência), `real` (não usar sem aprovação; nenhum dado de paciente).
+- **Trilha:** `public` (dados públicos/anonimizados), `simulated` (não usado; o caso simulado saiu do repo em 2026-12-07), `real` (não usar sem aprovação; nenhum dado de paciente).
 - **Status:** `planned` (só card), `active` (evidência em construção), `done` (evidência validada e registrada).
 
 ## Roteamento

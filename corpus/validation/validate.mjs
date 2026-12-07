@@ -297,7 +297,7 @@ run("license", (errors) => {
     if (!/metadata-only/i.test(lic)) errors.push(`${id}: restricted license must say metadata-only`);
     for (const d of c.fm?.data || []) {
       const s = String(d);
-      if (/^(pipeline\/data|caso_referencia|corpus|memory)\//.test(s) || /\.(tsv|csv|xlsx|gz|bam|vcf|fastq)(\b|$)/i.test(s)) {
+      if (/^(pipeline\/data|corpus)\//.test(s) || /\.(tsv|csv|xlsx|gz|bam|vcf|fastq)(\b|$)/i.test(s)) {
         errors.push(`${id}: restricted data entry looks like a local payload: ${s}`);
       }
     }

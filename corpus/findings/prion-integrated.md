@@ -7,13 +7,14 @@ Quais alvos priônicos sobrevivem à interseção entre genética humana (GWAS) 
 ## O que está estabelecido
 
 - Os três loci publicados são reproduzidos no QC do mesmo sumstats (`dcj-gwas:claim:001`; `dcj-gwas:replication:3of3` = 3).
+- A colocalização do STX6 com o eQTL cerebral é suportada: `dcj-gwas:coloc:meta_h4` = 0.9796 (5 coortes; 2.156 amostras; 0.8277 com p12 = 1e-6), com o `coloc.abf` real concordando a 1.55e-15 (`dcj-gwas:claim:007`). É uma variante causal compartilhada sob o modelo de um sinal por traço; **não é mediação** e não é descoberta nova.
 - O painel de expressão mostra upregulação neuroinflamatória/microglial, com TLR2 e C1QA no top 10, e downregulação de genes neuronais (`gse160208:claim:002`). É expressão (correlação), não causalidade.
 - No miRNA, o núcleo direcional do artigo é reproduzido, mas apenas miR-93-5p sobrevive ao FDR no universo filtrado (`gse140069:claim:003`; `gse140069:mir93:q_filtered` = 0.048). É um sinal frágil, não um biomarcador pronto.
 - A tela de perda de função em CAD5 validou 23 reguladores core da expressão de PrP de superfície, 15/21 deles na via do âncora GPI (`cad5-ko:claim:001`). É biologia de célula, não genética de risco.
 
 ## O que está sugerido
 
-- A direção GWAS × expressão é compatível para os loci, mas isso não é colocalização confirmada. **Correção de 2026-11-03:** a frase anterior ("Nenhum teste de colocalização foi executado") contradizia o `pipeline/`, que executou colocalização do STX6 (`pipeline/reports/relatorio_coloc_stx6.md`, `pipeline/reports/relatorio_coloc_meta_stx6.md`, `pipeline/reports/relatorio_coloc_sqtl_stx6.md` e a validação cruzada em R, `pipeline/reports/relatorio_validacao_coloc_R.md`). O que continua verdadeiro: esse resultado **ainda não foi ingerido no corpus** (sem `evidence_id` nem `number_id`), cobre só o STX6 (não PRNP nem GAL3ST1), e a divisão entre "variante compartilhada" e "variantes distintas" depende do prior e do LD; os próprios relatórios reportam H3+H4 combinado e dizem que H4 estrito não é afirmável. Não citar como colocalização confirmada.
+- A direção GWAS × expressão é compatível; a colocalização do STX6 foi recalculada na v0.5: **PP.H4 = 0.9796** na meta de 5 coortes (2.156 amostras), 0.8277 com p12 = 1e-6, e o `coloc.abf` real concorda a 1.55e-15 (`dcj-gwas:claim:007`; `dcj-gwas:coloc:meta_h4` = 0.9796). O resultado **está ingerido no corpus** e sustenta uma variante causal compartilhada sob o modelo de um sinal por traço. Não é mediação, não é descoberta nova, e cobre só o STX6 (não PRNP nem GAL3ST1). A divisão H3/H4 depende de p12; o GTEx sozinho é inconclusivo; a colocalização não mostra que a expressão esteja no caminho causal.
 - STX6 tem massa posterior concentrada em um cluster de LD (`dcj-gwas:claim:002`; `dcj-gwas:finemap:STX6_posterior` = 90.5), o que não é probabilidade causal nem colocalização.
 - A interseção GWAS × perturbação foi calculada em B2 e é **nominal**: 1 gene (PRNP), justamente o readout da tela de CAD5. Não é priorização útil (`prion-integrated:claim:001`).
 - A convergência transferível é de **via**, não de gene: âncora GPI (15/21 dos positivos core), N-glicosilação e proteostase de ER (HSPA5/BiP). Isso descreve como a célula regula PrP de superfície, não o que causa DCJ.
@@ -22,7 +23,7 @@ Quais alvos priônicos sobrevivem à interseção entre genética humana (GWAS) 
 
 - MYD88/CSF1 com FDR<1e-4 (`gse160208:claim:005`): o relatório do painel dirigido não documenta os genes nem o limiar. Isso não prova ausência no dataset completo.
 - “PRNP estável” (`gse160208:claim:003`; `gse160208:gene:PRNP` = -0.42, sem FDR no recorte).
-- STX6 90,5% como causalidade ou colocalização (`dcj-gwas:claim:002`; ver limites do claim).
+- STX6 90,5% como probabilidade causal: é massa posterior de um cluster de LD, não probabilidade causal (`dcj-gwas:claim:002`). A colocalização (`dcj-gwas:claim:007`; PP.H4 = 0.98) é evidência separada e **não é mediação**.
 - miRNA como biomarcador clínico pronto (`gse140069:claim:005`).
 - A tabela de n por estrato de MAF do preprint e a do relatório de lambda descrevem a mesma amostra sistemática de 1 em 10 (631,449 variantes) e coincidem após a correção de 2026-11-01 (`dcj-gwas:claim:006`).
 
@@ -71,7 +72,8 @@ Quais alvos priônicos sobrevivem à interseção entre genética humana (GWAS) 
 - `gse160208:claim:005` — MYD88/CSF1 com FDR<1e-4 não é sustentado pelo relatório.
 - `gse140069:claim:003` — núcleo direcional reproduzido; só miR-93-5p sobrevive ao FDR no universo filtrado.
 - `gse140069:claim:005` — assinatura frágil sob ajuste padrão.
-- `dcj-gwas:claim:006` — n por estrato do preprint e do relatório coincidem (amostra de 1 em 10).
+- `dcj-gwas:claim:006` - n por estrato do preprint e do relatório coincidem (amostra de 1 em 10).
+- `dcj-gwas:claim:007` - STX6 colocaliza com o eQTL cerebral (PP.H4 = 0.98; 0.83 com p12 = 1e-6); não é mediação e não é novo.
 - `cad5-ko:claim:001` — 23 core, 15/21 na via do âncora GPI.
 - `crispra-2026:claim:001` — escala e validação do preprint.
 - `prion-integrated:claim:001` — interseção nominal de 1 gene, tautológica.
@@ -81,6 +83,8 @@ Quais alvos priônicos sobrevivem à interseção entre genética humana (GWAS) 
 | number_id | valor | evidence_id |
 |---|---|---|
 | `dcj-gwas:replication:3of3` | 3 | `dcj-gwas:replication:3of3` |
+| `dcj-gwas:coloc:meta_h4` | 0.9796 | `dcj-gwas:coloc:meta_h4` |
+| `dcj-gwas:coloc:meta_n` | 390 | `dcj-gwas:coloc:meta_n` |
 | `dcj-gwas:finemap:STX6_posterior` | 90.5 | `dcj-gwas:finemap:STX6_posterior` |
 | `gse160208:gene:PRNP` | -0.42 | `gse160208:gene:PRNP` |
 | `gse140069:mir93:q_filtered` | 0.048 | `gse140069:mir93:q_filtered` |

@@ -30,7 +30,7 @@
 | Colocalização STX6 × eQTL cerebral (5 coortes; 2.156 amostras) | **PP.H4 = 0,98** com priors padrão do `coloc`; 0,83 com p12 = 1×10⁻⁶ |
 | Expressão cerebral (GSE160208) | 441 de 742 genes estimáveis com FDR < 0,05 |
 | miRNA sanguíneo (GSE140069) | 89 → 1 significativo após ajuste por idade, sexo e RIN |
-| Testes | 197, sem pulos; cada resultado central é recalculado contra uma referência independente |
+| Testes | 196, sem pulos no CI; cada resultado central é recalculado contra uma referência independente |
 
 > **Leia junto:** [`preprint/manuscrito_preprint.md`](preprint/manuscrito_preprint.md) (v0.5) e [`CORRECOES.md`](CORRECOES.md), que lista cada número que mudou da v0.4 para a v0.5.
 
@@ -69,9 +69,11 @@ O núcleo estatístico (`pipeline/lib/`) usa apenas a biblioteca padrão. Os pac
 | `pipeline/lib/` | Núcleo estatístico: colocalização, harmonização, OLS, acesso a GWAS/eQTL |
 | `pipeline/scripts/` | Scripts de análise, QC, figuras e PDF |
 | `pipeline/reports/` | Relatórios com números intermediários e figuras |
-| `pipeline/data/` | Dados derivados pequenos, proveniência e checksums |
+| `pipeline/data/` | Dados derivados pequenos, proveniência e checksums (ver `pipeline/data/README.md`) |
 | `tests/` | Testes que recalculam os resultados centrais |
+| `corpus/` | Camada de evidência: estudos, claims, evidência, números e manifesto de release |
 | `research/` | Estado da arte, catálogo de datasets e revisão de literatura |
+| `auditoria/` | Dossiê e progresso da auditoria de 2026-11 |
 | `CORRECOES.md` | Correções da v0.4 → v0.5, com antes/depois |
 | `CITATION.cff` | Metadados de citação |
 | `LICENSE` | Licença do código e da documentação |

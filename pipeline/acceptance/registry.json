@@ -22,7 +22,7 @@
       "command": ["python", "pipeline/scripts/mde_nfl_slope.py"],
       "kind": "exit0+hash",
       "artifact": "pipeline/reports/relatorio_mde_nfl_slope.md",
-      "sha256": "sha256:82d22754789829714b2cdb4453e8f7b46fc8936585ba3633f9c07dfef0988138",
+      "sha256": "sha256:e8e6ceb34bccde23317c9f4f0960501d62f497ec9b330fd3b5c63c89bf5da07a",
       "covers": "o relatorio de MDE se reescreve byte-identico a partir do script"
     },
     {

@@ -23,7 +23,7 @@ Claims atomicos do estudo. Cada claim cita `evidence_ids` e `number_ids`; ambos 
     ],
     "confidence": "high",
     "status": "supported",
-    "limits": "Reproducao no mesmo sumstats (GCST90001389); independencia do pipeline, nao da amostra. Replica estatistica, nao validacao experimental. QC de primeira passada: sem strand, sem imputacao, lambda_GC=1.0588. Nao refaz o GWAS."
+    "limits": "Reproducao no mesmo sumstats (GCST90001389); independencia do pipeline, nao da amostra. Replica estatistica, nao validacao experimental. QC de primeira passada: sem strand, sem imputacao, lambda_GC=1.0587. Nao refaz o GWAS."
   },
   {
     "claim_id": "dcj-gwas:claim:002",
@@ -63,7 +63,7 @@ Claims atomicos do estudo. Cada claim cita `evidence_ids` e `number_ids`; ambos 
     "claim_id": "dcj-gwas:claim:004",
     "study_id": "dcj-gwas",
     "track": "public",
-    "claim": "O QC tem inflacao modesta (lambda_GC=1.0588) e 41 hits GWS em 6,314,492 variantes; os p-values devem ser lidos com essa ressalva.",
+    "claim": "O QC tem inflacao modesta (lambda_GC=1.0587) e 41 hits GWS em 6,314,492 variantes; os p-values devem ser lidos com essa ressalva.",
     "evidence_ids": [
       "dcj-gwas:qc:lambda_gc",
       "dcj-gwas:qc:variant_count",
@@ -93,7 +93,7 @@ Claims atomicos do estudo. Cada claim cita `evidence_ids` e `number_ids`; ambos 
     ],
     "confidence": "medium",
     "status": "supported",
-    "limits": "ABF aproximado, sem modelo conjunto; 30 dos 41 hits estao no bloco 20:4.667-4.684 Mb; nao identifica a variante causal."
+    "limits": "ABF aproximado, sem modelo conjunto; dos 41 hits GWS, 16 estao em PRNP, 23 em STX6 e 2 em GAL3ST1 (v0.5; a divisao anterior de 30 em PRNP estava errada); nao identifica a variante causal."
   },
   {
     "claim_id": "dcj-gwas:claim:006",
@@ -111,6 +111,29 @@ Claims atomicos do estudo. Cada claim cita `evidence_ids` e `number_ids`; ambos 
     "confidence": "high",
     "status": "supported",
     "limits": "Correcao aplicada em 2026-11-01: a tabela do preprint deriva agora da mesma amostra do lambda. Os 6,314,492 sao o total de variantes do QC; o lambda e estimado na amostra sistematica de 631,449, e os n por estrato tambem."
+  },
+  {
+    "claim_id": "dcj-gwas:claim:007",
+    "study_id": "dcj-gwas",
+    "track": "public",
+    "claim": "O sinal de STX6 colocaliza com o eQTL cerebral de STX6: PP.H4 = 0.9796 na meta de 5 coortes (2.156 amostras) com os priors padrao do coloc; 0.8277 com p12 = 1e-6. O resultado reproduz Jones et al. 2020 e Kucukali et al. 2025; nao e mediacao nem descoberta nova.",
+    "evidence_ids": [
+      "dcj-gwas:coloc:meta_h4",
+      "dcj-gwas:coloc:meta_h3",
+      "dcj-gwas:coloc:meta_h4_p12_1e6",
+      "dcj-gwas:coloc:meta_n",
+      "dcj-gwas:coloc:r_crosscheck"
+    ],
+    "number_ids": [
+      "dcj-gwas:coloc:meta_h4",
+      "dcj-gwas:coloc:meta_h3",
+      "dcj-gwas:coloc:meta_h4_p12_1e6",
+      "dcj-gwas:coloc:meta_n",
+      "dcj-gwas:coloc:r_crosscheck"
+    ],
+    "confidence": "medium",
+    "status": "supported",
+    "limits": "Assume no maximo um sinal causal por traco e nao modela LD; PP.H4 e sensivel a p12; eQTL de tecido adulto bulk (DLPFC/cerebelo); GTEx DLPFC e cerebelo compartilham doadores; colocalizacao nao e mediacao; o resultado nao e novo."
   }
 ]
 ```

@@ -6,8 +6,7 @@ gera_figuras.py — Item 5 do plano de melhoria: visualizações.
 Figuras geradas em pipeline/reports/figuras/:
 1. volcano_gse160208.png  — genes córtex frontal (CJD vs CT), FDR<0.05 destacado
 2. volcano_gse140069.png  — miRNAs sanguíneos (CJD vs CT)
-3. timeline_caso_referencia.png      — linha do tempo clínica do caso simulado
-4. heatmap_top_genes.png  — top 25 genes × amostras FC
+3. heatmap_top_genes.png  — top 25 genes × amostras FC
 
 Reusa as funções dos scripts de análise (fonte única de verdade).
 """
@@ -81,26 +80,6 @@ def main() -> None:
     volcano("volcano_gse140069.png", pares140, qmap140,
             [(m, l) for m, l, _ in topo140],
             "GSE140069 — sangue sCJD vs. CT (OLS ajustado idade+sexo+RIN)")
-
-    # --- Timeline caso de referência -------------------------------------------------------
-    meses = ["M0\ninespecífico", "M1\ncognitivo", "M2\nataxia",
-             "M3\nmioclonias", "M4\navançada", "M5\nterminal"]
-    dependencia = [10, 35, 60, 80, 95, 100]
-    fig, ax = plt.subplots(figsize=(8, 4))
-    ax.plot(range(len(meses)), dependencia, "o-", c=AZUL, lw=2)
-    ax.fill_between(range(len(meses)), dependencia, color=AZUL, alpha=0.12)
-    ax.set_xticks(range(len(meses)))
-    ax.set_xticklabels(meses, fontsize=8)
-    ax.set_ylabel("Dependência de cuidados (%)")
-    ax.set_title("Caso Referência (SIMULADO) — progressão típica sCJD MM1")
-    ax.set_ylim(0, 105)
-    for x, y in zip(range(6), dependencia):
-        ax.annotate(f"{y}%", (x, y + 3), ha="center", fontsize=8)
-    fig.tight_layout()
-    destino = FIGS / "timeline_caso_referencia.png"
-    fig.savefig(destino, dpi=150)
-    plt.close(fig)
-    print(f"[ok] {destino}")
 
     # --- Heatmap top 25 genes × amostras FC ----------------------------------
     deltas = []

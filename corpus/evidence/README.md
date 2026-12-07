@@ -11,10 +11,9 @@ Uma linha por evidência, em `evidence.jsonl`. Sem payload de fonte restrita; s�
   "source_path": "pipeline/reports/relatorio_qc_gwas_gcst90001389.md",
   "source_line": 11,
   "script": "pipeline/scripts/qc_gwas_gcst90001389.py",
-  "value": "1.0588",
+  "value": "1.0587",
   "unit": "lambda_gc",
   "context": "lambda GC do QC",
-  "run_id": "openscience:...",
   "hash": "sha256:...",
   "license": "public",
   "retrieved": "2026-10-22",
@@ -31,8 +30,8 @@ Uma linha por evidência, em `evidence.jsonl`. Sem payload de fonte restrita; s�
 - `source_line` é inteiro e aponta para a linha exata do fato.
 - `script` é opcional; quando presente, é relativo à raiz do projeto.
 - `value` é o valor textual exato; `unit` e `context` delimitam o significado.
-- `run_id` vem de `.openscience/runs.jsonl` quando a evidência nasceu de execução.
 - `hash` é `sha256:<64 hex>` do arquivo em `source_path`.
+- O log de execução é local-only (`~/Documents/dcj-private/provenance/openscience/`); o corpus público não carrega `run_id`.
 - `license` é explícita; fonte restrita = metadata-only com `payload:false`.
 - Nunca incluir dados de paciente, segredos ou payload NC/GPL.
 

@@ -224,8 +224,12 @@ def main() -> None:
     data = build()
     OUT_MD.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
-    OUT_MD.write_text(render_md(data), encoding="utf-8")
-    OUT_JSON.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    # newline="\n" explicito: no Windows, write_text traduz para CRLF e o hash
+    # do alvo de aceite (calculado sobre LF) deixa de bater.
+    with OUT_MD.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(render_md(data))
+    with OUT_JSON.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
     print(f"sigma_log = {data['sigma_log']}")
     for row in data["rows"]:
         print(f"rho={row['rho']:.2f}  sigma_delta={row['sigma_delta']:.3f}  "

@@ -12,7 +12,7 @@ PY := .venv/bin/python
 S  := pipeline/scripts
 
 .PHONY: install test dados-gwas conferir-dados relatorios relatorios-offline \
-        relatorios-gwas relatorios-rede figuras pdf simulacoes clean
+        relatorios-gwas relatorios-rede pdf corpus aceite clean
 
 install:
 	python3 -m venv .venv
@@ -60,10 +60,14 @@ relatorios: relatorios-offline relatorios-gwas relatorios-rede
 pdf:
 	$(PY) $(S)/gera_preprint_pdf.py
 
-simulacoes:
-	$(PY) $(S)/simulacao_prion.py
-	$(PY) $(S)/varredura_blindagem.py
-	$(PY) $(S)/simulacao_calibrada.py
+# Camada de evidência: valida o ledger e o manifesto de release.
+corpus:
+	node corpus/validation/validate.mjs
+	node corpus/validation/make_release.mjs --check
+
+# Alvo de aceite das análises com número (registry em pipeline/acceptance/).
+aceite:
+	node pipeline/acceptance/run.mjs
 
 # `clean` NÃO apaga nada versionado. Até 2026-11 este alvo fazia
 # `rm -f pipeline/data/eqtl_*.tsv`, o que destruía caches versionados cuja

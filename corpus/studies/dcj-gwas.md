@@ -5,20 +5,28 @@ track: public
 status: done
 question: "Os três loci publicados (PRNP, STX6, GAL3ST1) são reproduzidos por um QC independente do mesmo sumstats do GWAS de sCJD?"
 data:
-  - "pipeline/data/GCST90001389_buildGRCh37.tsv.gz (197 MB; não versionado; checksum no ARQUIVO_COMPLETO, apêndice B)"
+  - "pipeline/data/GCST90001389_buildGRCh37.tsv.gz (197 MB; não versionado; baixado por obter_gwas.py com MD5 071790d80ccae0b41adabc7e0eefbf53)"
 methods:
   - "pipeline/scripts/qc_gwas_gcst90001389.py"
   - "pipeline/scripts/finemap_ld.py"
   - "pipeline/scripts/finemap_stx6.py"
   - "pipeline/scripts/clumping_descoberta.py"
+  - "pipeline/scripts/coloc_stx6_eqtl.py"
+  - "pipeline/scripts/coloc_meta_stx6.py"
+  - "pipeline/scripts/coloc_sqtl_stx6.py"
+  - "pipeline/scripts/crosscheck_coloc_R.py"
 evidence:
   - "pipeline/reports/relatorio_qc_gwas_gcst90001389.md"
   - "pipeline/reports/relatorio_finemap_loci.md"
   - "pipeline/reports/relatorio_finemap_loci_EUR.md"
   - "pipeline/reports/relatorio_clumping_descoberta.md"
+  - "pipeline/reports/relatorio_coloc_stx6.md"
+  - "pipeline/reports/relatorio_coloc_meta_stx6.md"
+  - "pipeline/reports/relatorio_coloc_sqtl_stx6.md"
+  - "pipeline/reports/relatorio_validacao_coloc_R.md"
 license: "GWAS Catalog / sumstats públicos; verificar os termos da fonte antes de redistribuir."
 owner: "biology-lead"
-next: "Manter como verificação documentada; usar como camada de priorização do corpus integrado; não refazer o GWAS."
+next: "Manter como verificação documentada; usar como camada de priorização do corpus integrado; a colocalização do STX6 (PP.H4 = 0.98) está registrada e não é mediação; não refazer o GWAS."
 ---
 # dcj-gwas — GWAS GCST90001389
 
@@ -28,7 +36,7 @@ Primeiro produto do projeto que serve como **verificação documentada** para o 
 
 ## Dados
 
-- `pipeline/data/GCST90001389_buildGRCh37.tsv.gz` — 197 MB; não versionado; re-baixável com checksum (apêndice B do `ARQUIVO_COMPLETO.md`).
+- `pipeline/data/GCST90001389_buildGRCh37.tsv.gz` — 197 MB; não versionado; `pipeline/scripts/obter_gwas.py` baixa do GWAS Catalog e confere o MD5 `071790d80ccae0b41adabc7e0eefbf53`.
 - Fonte: GWAS Catalog, estudo GCST90001389.
 
 ## Métodos

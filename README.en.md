@@ -30,7 +30,7 @@
 | STX6 × brain eQTL colocalization (5 cohorts; 2,156 samples) | **PP.H4 = 0.98** with default `coloc` priors; 0.83 with p12 = 1e-6 |
 | Brain expression (GSE160208) | 441 of 742 estimable genes at FDR < 0.05 |
 | Blood miRNA (GSE140069) | 89 → 1 significant after adjustment for age, sex and RIN |
-| Tests | 197, none skipped; every headline result is recomputed against an independent reference |
+| Tests | 196, none skipped in CI; every headline result is recomputed against an independent reference |
 
 > **Read with:** [`preprint/manuscrito_preprint.md`](preprint/manuscrito_preprint.md) (v0.5) and [`CORRECOES.md`](CORRECOES.md), which lists every number that changed from v0.4 to v0.5.
 
@@ -69,9 +69,11 @@ The statistical core (`pipeline/lib/`) uses the standard library only. The packa
 | `pipeline/lib/` | Statistical core: colocalization, harmonisation, OLS, GWAS/eQTL access |
 | `pipeline/scripts/` | Analysis, QC, figure and PDF scripts |
 | `pipeline/reports/` | Reports with every intermediate number and figures |
-| `pipeline/data/` | Small derived data, provenance and checksums |
+| `pipeline/data/` | Small derived data, provenance and checksums (see `pipeline/data/README.md`) |
 | `tests/` | Tests that recompute the headline results |
+| `corpus/` | Evidence layer: studies, claims, evidence, numbers and release manifest |
 | `research/` | State of the art, dataset catalogue and literature review |
+| `auditoria/` | Dossier and progress of the November 2026 audit |
 | `CORRECOES.md` | v0.4 → v0.5 corrections, with before/after values |
 | `CITATION.cff` | Citation metadata |
 | `LICENSE` | Code and documentation licence |

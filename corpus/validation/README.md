@@ -9,7 +9,7 @@ Validadores do corpus. Se qualquer um falhar, o release não sai. Implementado e
 | `schema` | frontmatter dos cards + JSONL/JSON | campo ausente ou tipo errado |
 | `study` | `study_id` existe no INDEX | id órfão |
 | `track` | `public|simulated|real` | valor inválido |
-| `evidence` | `evidence_id` resolve para `source_path:source_line`/`run_id`/hash | id não resolve |
+| `evidence` | `evidence_id` resolve para `source_path:source_line` + hash | id não resolve |
 | `numbers` | todo número citado está em `numbers.json` | número sem `evidence_id` |
 | `claims` | todo claim tem evidência | claim vazio |
 | `license` | fonte restrita não tem payload | payload NC/GPL/restrito |

@@ -58,7 +58,7 @@ números, universos de teste, redação e infraestrutura.
 | Alvos validados (miR-16-5p / miR-93-5p) | 48 / 16 (com 1 de rato e 1 de camundongo) | 47 / 15 | I2 |
 | Testes no FDR da integração | 5 (dois com p = 1 sem alvo) | 3 | I3 |
 | Checagem do offset no Ensembl | 9/9 pontos | 41/41 pontos (reexecutada) | — |
-| Suíte de testes | 37 | 197 | T1, T2 |
+| Suíte de testes | 37 | 196 | T1, T2 |
 
 Reproduzidos sem mudança, com o GWAS real: 6.314.492 variantes, 0 linhas
 malformadas, 41 hits p<5×10⁻⁸, lead de STX6 chr1:180.961.245 (p = 7,51×10⁻⁹),

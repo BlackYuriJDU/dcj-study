@@ -11,6 +11,34 @@
 
 ---
 
+## 2026-12-07 — v0.5 reconciliada, corpus ingerido e repo enxuto
+
+- **O que mudou:** (1) a v0.5 do PR #1 (correção do STX6) foi reconciliada com o
+  corpus local; a conclusão vigente é PP.H4 = 0.9796 na meta de 5 coortes
+  (0.8277 com p12 = 1e-6), não mais H4 ≈ 0; (2) o corpus foi atualizado para os
+  números v0.5 (441/742, 89/865, λ = 1.0587) e a colocalização entrou como
+  `dcj-gwas:claim:007`; (3) o caso simulado, as simulações, `rules/`, o site e o
+  pipeline de publicação antigo saíram do repo; (4) o dump de 24 MB do
+  miRTarBase virou o subconjunto de 19 KB dos 5 miRNAs do estudo
+  (`obter_mirtarbase.py`), e os 10 `.tbi` órfãos saíram; (5) o material privado
+  foi movido para `~/Documents/dcj-private/`, fora do repo; (6) o PDF v0.5 foi
+  regenerado.
+- **Arquivos:** `preprint/manuscrito_preprint.pdf`, `corpus/**`,
+  `pipeline/data/mirtarbase_MTI_hsa5.csv`, `pipeline/scripts/obter_mirtarbase.py`,
+  `pipeline/scripts/gera_figuras.py`, `pipeline/scripts/analise_integrada_cerebro_sangue.py`,
+  `pipeline/acceptance/registry.json`, `tests/**`, `README*.md`, `Makefile`,
+  `.gitignore`, `.gitattributes`.
+- **Aceite:** `python -m pytest tests -q -rs` → 194 passed, 2 skipped (GNU make
+  ausente no Windows; CI Linux roda os 196); `node corpus/validation/validate.mjs`
+  → EXIT=0; `node corpus/validation/make_release.mjs --check` → EXIT=0;
+  `node pipeline/acceptance/run.mjs` → 5/5; `python pipeline/scripts/gera_preprint_pdf.py`
+  → PDF com título `dcj-study preprint v0.5`.
+- **Tamanho:** 44,10 MB rastreados → **2,91 MB** (146 arquivos); o GWAS de
+  197 MB continua fora do git, baixado por `obter_gwas.py` com MD5.
+- **Não é:** coorte nova, replicação independente, mediação ou descoberta nova.
+  O resultado do STX6 reproduz Jones 2020 e Küçükali 2025; é colocalização, não
+  mediação.
+
 ## 2026-11-03 — Revisão de literatura 2026: rótulos, ensaios e evidência externa de pós-GWAS
 
 - **O que mudou:** (1) rótulos de `cad5-ko` e `crispra-2026` corrigidos: as duas telas medem PrP/PrPC (superfície; abundância), não propagação nem fenótipo priônico; (2) `findings/prion-integrated.md` deixou de afirmar que nenhuma colocalização foi executada: o `pipeline/` rodou colocalização do STX6 (resultado dependente de prior), ainda **não ingerida** no corpus; (3) nova evidência externa, abstract-only e não recalculada, de duas análises pós-GWAS (STX6, PDIA4) e do nocaute de *Stx6* em camundongo: snapshot `corpus/evidence/external/stx6-multiomics.json`, 5 linhas de evidência e `prion-integrated:claim:002` (sem número novo); (4) `research/estado_da_arte_dcj.md`: ION717 reaberto (n=85 no registro), efavirenz recrutando desde 14/04/2026, nova linha ALN-6457; (5) docstring de `analise_gse160208.py` alinhada ao código (Welch + BH-FDR, nenhuma lógica alterada); (6) licença NC do CRISPRa confirmada por 3 fontes, depósito dos dados não localizado.

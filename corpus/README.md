@@ -4,10 +4,10 @@
 
 ## Por que existe
 
-O projeto já tem `pipeline/` (código e relatórios), `research/` (estado da arte e datasets), `preprint/` (manuscrito) e `.openscience/` (proveniência e runs). Falta uma camada que responda, para cada afirmação:
+O projeto já tem `pipeline/` (código e relatórios), `research/` (estado da arte e datasets) e `preprint/` (manuscrito). O log de execuções fica **fora do repositório** (local-only); o corpus público não depende dele. Falta uma camada que responda, para cada afirmação:
 
 1. **De qual estudo isso veio?**
-2. **Qual é a evidência exata (source_path:source_line, script, run_id, hash)?**
+2. **Qual é a evidência exata (source_path:source_line, script, hash)?**
 3. **Qual a licença e o que pode ser publicado?**
 4. **Isso é dado público, simulado ou real?**
 
@@ -33,10 +33,10 @@ corpus/
 
 - **Isolamento de estudo:** todo artefato carrega `study_id`. Um claim não mistura estudos.
 - **Trilha explícita:** `track: public | simulated | real`. A trilha real nunca recebe dado de paciente; a simulada nunca vira prontuário.
-- **Evidência ou não aconteceu:** todo número tem `evidence_id` resolvível para `source_path:source_line`, `script`, `run_id` do `.openscience/` ou snapshot com hash.
+- **Evidência ou não aconteceu:** todo número tem `evidence_id` resolvível para `source_path:source_line`, `script` e hash SHA-256.
 - **Fail-closed:** se o ledger não valida, o relatório não sai.
 - **Licença antes de conteúdo:** fonte `license-required` ou `non-commercial` entra como ID + data + hash, nunca como payload.
-- **Public face:** release público exclui `MEMORIA.md`, `memory/`, `colaboracao/` e `ARQUIVO_COMPLETO.md`.
+- **Public face:** o material privado (notas de caso, cartas, dossiê) mora fora do repositório, em `~/Documents/dcj-private/`; o release público não o inclui.
 - **Sem segredos:** `.env`, `.tavily_key` e credenciais nunca entram aqui.
 
 ## Escrita permitida
@@ -44,8 +44,7 @@ corpus/
 | Caminho | Quem escreve | Observação |
 |---|---|---|
 | `corpus/` | `biology-lead` | camada nova; é o foco desta fase |
-| `memory/` | `biology-lead` | mistakes, successful-patterns, decisions |
-| `preprint/`, `pipeline/`, `tests/`, `rules/`, `research/`, `colaboracao/`, `caso_referencia/` | ninguém sem aprovação | somente leitura para o lead |
+| `preprint/`, `pipeline/`, `tests/`, `research/` | ninguém sem aprovação | somente leitura para o lead |
 
 ## Schema do card de estudo
 
@@ -83,10 +82,9 @@ next: <próximo passo>
   "source_path": "pipeline/reports/relatorio_qc_gwas_gcst90001389.md",
   "source_line": 11,
   "script": "pipeline/scripts/qc_gwas_gcst90001389.py",
-  "value": "1.0588",
+  "value": "1.0587",
   "unit": "lambda_gc",
   "context": "lambda GC do QC",
-  "run_id": "openscience:...",
   "hash": "sha256:...",
   "license": "public",
   "retrieved": "2026-10-22",
@@ -124,11 +122,11 @@ Regras: uma linha = um objeto JSON; `evidence_id` único; `source_path` relativo
 
 Cada item: `{ "number_id": "...", "study_id": "...", "value": "...", "unit": "...", "evidence_id": "...", "context": "..." }`. Todo número citado em claim ou finding precisa de `number_id`; o valor tem de bater com o finding.
 
-## Integração com `.openscience/`
+## Logs de execução (local-only)
 
-- `runs.jsonl` — cada execução relevante tem um `run_id`; cite no campo `run_id`.
-- `provenance.jsonl` — proveniência de artefatos; use como fonte de hash quando disponível.
-- O corpus **não duplica** esses logs; ele referencia.
+- O log de runs (`runs.jsonl`, `provenance.jsonl`) fica em `~/Documents/dcj-private/provenance/openscience/`, **fora do repositório**.
+- O corpus público **não** carrega `run_id`: a prova pública é o par `source_path:source_line` + hash SHA-256 do arquivo-fonte.
+- Se uma execução futura precisar de log, registre-o no diretório local; não versione o log.
 
 ## O que nunca entra aqui
 

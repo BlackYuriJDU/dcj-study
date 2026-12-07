@@ -89,7 +89,6 @@ def plan() -> dict:
     if importlib.util.find_spec("grpc") is None:
         missing.append("grpcio sem wheel para esta plataforma")
     return {
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "api": "AlphaGenome (google-deepmind/alphagenome)",
         "transport": {
             "protocol": "gRPC",

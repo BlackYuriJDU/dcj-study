@@ -141,23 +141,20 @@ def test_cache_ensembl_consistente_com_a_constante():
 # ---------------------------------------------------------------- figuras
 def test_figuras_principais_existem():
     for png in ("volcano_gse160208.png", "volcano_gse140069.png",
-                "heatmap_top_genes.png", "timeline_caso_referencia.png",
+                "heatmap_top_genes.png",
                 "manhattan_gwas.png", "forest_mirnas.png",
                 "coloc_stx6_regional.png"):
         assert (FIGS / png).exists(), f"figura ausente: {png}"
 
 
-def test_sem_figura_legada_com_nome_de_pessoa():
-    """A linha do tempo de um caso real foi substituída por uma versão genérica.
+def test_sem_figura_de_timeline_de_caso():
+    """O caso simulado saiu do repo em 2026-12-07; nenhuma timeline de caso volta.
 
-    O guard não hardcoda o nome da pessoa (seria reintroduzi-la no repo): ele
-    exige que a figura saneada exista e seja a ÚNICA da série timeline, de modo
-    que a versão pessoal não possa voltar sem que este teste caia.
+    O guard não precisa nomear pessoa alguma: qualquer `timeline_*.png` é
+    material clínico/de caso e não pertence à face pública de pesquisa.
     """
     series = sorted(FIGS.glob("timeline_*.png"))
-    assert [p.name for p in series] == ["timeline_caso_referencia.png"], (
-        f"série timeline deve conter só a figura saneada; encontrada: "
-        f"{[p.name for p in series]}")
+    assert not series, f"figura de timeline de caso no repo: {[p.name for p in series]}"
 
 
 # ---------------------------------------------------------------- privacidade
@@ -204,14 +201,10 @@ def test_nome_do_caso_ausente_do_repo():
     # do PDF vai em metadata comprimida e se verifica descompactando; o resto
     # não tem onde esconder texto legível.
     #
-    # Leitura em blocos, não read_text(). O gargalo é um arquivo só:
-    # pipeline/data/mirtarbase_MTI.csv, 25,50 MB — 49x todos os outros
-    # arquivos de texto somados. Slurpá-lo levava
-    # o pico do gate a 403 MB (tracemalloc: 128 MB no read_text, +276 MB no
-    # .lower() sobre a string UCS-2 de 50 MB) e 728 ms. Em blocos de 1 MB o
-    # pico cai para 19 MB e o tempo para 293 ms — melhor nos dois eixos, e o
-    # pré-filtro `in` roda sobre a string em cache em vez de realocar o
-    # arquivo inteiro a cada execução da suíte.
+    # Leitura em blocos, não read_text(). Quando o dump de 25 MB do miRTarBase
+    # era versionado, ele dominava o gate (pico de 403 MB no slurp). Hoje o
+    # maior arquivo de texto é o subconjunto de ~19 KB; a leitura em blocos
+    # fica como defesa contra a volta de um dump grande.
     #
     # A cauda de sobreposição é o que torna a troca segura: qualquer casamento
     # do padrão cabe em ~12 caracteres (dcj ?- ?TERMO, mais os lookarounds), e

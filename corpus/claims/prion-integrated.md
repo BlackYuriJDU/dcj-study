@@ -35,7 +35,7 @@ Claims atômicos do estudo de integração. Cada claim cita `evidence_ids` e `nu
     "number_ids": [],
     "confidence": "medium",
     "status": "supported",
-    "limits": "Nível abstract-only, nada recalculado aqui. As duas análises não são independentes entre si (mesmo GWAS). Gene nomeado por colocalização ou MR é hipótese de risco mediado por expressão, não alvo validado. O efeito do nocaute em camundongo é modesto e há relato de ausência de efeito em modelo celular. Não substitui o fine-mapping conjunto (C) nem a ingestão do resultado de colocalização do STX6 que o pipeline já produziu."
+    "limits": "Nível abstract-only, nada recalculado aqui. As duas análises não são independentes entre si (mesmo GWAS). Gene nomeado por colocalização ou MR é hipótese de risco mediado por expressão, não alvo validado. O efeito do nocaute em camundongo é modesto e há relato de ausência de efeito em modelo celular. A colocalização do STX6 está registrada em `dcj-gwas:claim:007` (PP.H4 = 0.98 com os priors padrão; 0.83 com p12 = 1e-6) e não é mediação. Não substitui o fine-mapping conjunto (C)."
   }
 ]
 ```

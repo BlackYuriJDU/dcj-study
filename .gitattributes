@@ -11,6 +11,3 @@
 *.gz binary
 *.tbi binary
 *.zip binary
-
-# Dump externo de ~25 MB (miRTarBase): bytes preservados para nao gerar diff massivo.
-pipeline/data/mirtarbase_MTI.csv -text

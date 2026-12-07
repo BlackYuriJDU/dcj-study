@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-10-28",
+  "updated": "2026-12-07",
   "numbers": [
     {
       "number_id": "dcj-gwas:qc:variant_count",
@@ -21,10 +21,10 @@
     {
       "number_id": "dcj-gwas:qc:lambda_gc",
       "study_id": "dcj-gwas",
-      "value": "1.0588",
+      "value": "1.0587",
       "unit": "lambda_GC",
       "evidence_id": "dcj-gwas:qc:lambda_gc",
-      "context": "Approximate lambda_GC; report flags inflation and asks for stratification/ancestry check."
+      "context": "lambda GC do QC completo; 1.0587 (constante unica 0.454936), igual ao relatorio de lambda."
     },
     {
       "number_id": "dcj-gwas:qc:gws_hits",
@@ -64,7 +64,7 @@
       "value": "3",
       "unit": "loci",
       "evidence_id": "dcj-gwas:replication:3of3",
-      "context": "3/3 published loci reproduced in the same summary statistics; independent pipeline, not an independent cohort."
+      "context": "3 de 3 loci publicados reproduzidos no MESMO sumstats com pipeline independente; nao e replicacao em coorte independente."
     },
     {
       "number_id": "dcj-gwas:finemap:rs3747957",
@@ -120,7 +120,7 @@
       "value": "437",
       "unit": "genes",
       "evidence_id": "gse160208:deg:437",
-      "context": "FDR<0.05; 437/800; Welch + BH-FDR; includes fine modulations excluded by the authors' magnitude filter."
+      "context": "Universo legado de 800 genes (nao estimaveis contam como testes que nunca rejeitam); universo declarado v0.5 = 441 de 742."
     },
     {
       "number_id": "gse160208:deg:author_criterion",
@@ -128,7 +128,7 @@
       "value": "184",
       "unit": "genes",
       "evidence_id": "gse160208:deg:author_criterion",
-      "context": "Authors' exact criterion |log2FC|>1 and q~0.06; identical to published count."
+      "context": "184 quando o filtro de magnitude vem antes do FDR; 183 com o FDR no universo inteiro (CCL4 na fronteira)."
     },
     {
       "number_id": "gse160208:replication:r",
@@ -216,7 +216,7 @@
       "value": "269",
       "unit": "miRNAs",
       "evidence_id": "gse140069:mirna:testable",
-      "context": "At least 25% of samples above the floor; 269/939."
+      "context": "269 miRNAs passam no filtro de deteccao; o universo declarado do BH na v0.5 e 865 testes estimaveis."
     },
     {
       "number_id": "gse140069:raw:84",
@@ -224,7 +224,7 @@
       "value": "84",
       "unit": "miRNAs",
       "evidence_id": "gse140069:raw:84",
-      "context": "10 up / 74 down; Welch log2(x+1), no covariates."
+      "context": "Universo legado de 939; universo declarado v0.5 = 89 (12 up / 77 down) em 865 estimaveis."
     },
     {
       "number_id": "gse140069:filtered:69",
@@ -232,7 +232,7 @@
       "value": "69",
       "unit": "miRNAs",
       "evidence_id": "gse140069:filtered:69",
-      "context": "Unadjusted Welch hits intersect detection filter."
+      "context": "Universo legado; universo declarado v0.5 = 73."
     },
     {
       "number_id": "gse140069:adjusted:1",
@@ -240,7 +240,7 @@
       "value": "1",
       "unit": "miRNAs",
       "evidence_id": "gse140069:adjusted:1",
-      "context": "OLS age+sex+RIN; 0 up / 1 down."
+      "context": "Modelo completo (grupo+idade+sexo+RIN); 1 nos dois universos."
     },
     {
       "number_id": "gse140069:filtered_adjusted:5",
@@ -352,7 +352,7 @@
       "value": "4",
       "unit": "miRNAs",
       "evidence_id": "gse140069:model:M4",
-      "context": "Group + age; FDR<0.05; universe 939; group alone = 88."
+      "context": "Grupo + idade, universo declarado de 865; 4 no legado de 939."
     },
     {
       "number_id": "gse140069:model:M5",
@@ -360,15 +360,7 @@
       "value": "1",
       "unit": "miRNAs",
       "evidence_id": "gse140069:model:M5",
-      "context": "Group + age + sex + RIN (= v3); FDR<0.05; universe 939."
-    },
-    {
-      "number_id": "gse140069:confound:age",
-      "study_id": "gse140069",
-      "value": "95.5",
-      "unit": "percent",
-      "evidence_id": "gse140069:confound:age",
-      "context": "Age removes 84 of 88 signals (95.5% of the collapse); RIN accounts for the rest."
+      "context": "Grupo + idade + sexo + RIN, universo declarado de 865; 1 no legado de 939."
     },
     {
       "number_id": "dcj-gwas:qc:lambda_gc_sampled",
@@ -376,7 +368,7 @@
       "value": "1.0587",
       "unit": "lambda_GC",
       "evidence_id": "dcj-gwas:qc:lambda_gc_sampled",
-      "context": "Sampled, n=631,449 (systematic sample); the canonical full-QC value remains 1.0588."
+      "context": "Amostra sistematica de 631,449 variantes; mesma constante 0.454936, portanto 1.0587 nos dois relatorios."
     },
     {
       "number_id": "dcj-gwas:qc:lambda_strata_n_report",
@@ -561,6 +553,110 @@
       "unit": "patients",
       "evidence_id": "nfl-mde:thompson:patients",
       "context": "Longitudinal sub-study (16 samples, 49-685 days) published only as Figure 4; no per-patient values, no slope."
+    },
+    {
+      "number_id": "gse160208:deg:441",
+      "study_id": "gse160208",
+      "value": "441",
+      "unit": "genes",
+      "evidence_id": "gse160208:deg:441",
+      "context": "Universo declarado de 742 genes estimaveis (315 up / 126 down); 437 no universo legado de 800."
+    },
+    {
+      "number_id": "gse140069:raw:89",
+      "study_id": "gse140069",
+      "value": "89",
+      "unit": "miRNAs",
+      "evidence_id": "gse140069:raw:89",
+      "context": "Welch sem covariáveis, FDR<0.05 no universo de 865 estimaveis (12 up / 77 down); 84 no legado de 939."
+    },
+    {
+      "number_id": "gse140069:filtered:73",
+      "study_id": "gse140069",
+      "value": "73",
+      "unit": "miRNAs",
+      "evidence_id": "gse140069:filtered:73",
+      "context": "A ∩ filtro de deteccao, universo de 865; 69 no legado."
+    },
+    {
+      "number_id": "gse140069:mirna:estimable",
+      "study_id": "gse140069",
+      "value": "865",
+      "unit": "miRNAs",
+      "evidence_id": "gse140069:mirna:estimable",
+      "context": "Testes estimaveis (universo declarado do BH na v0.5); 939 medidos, 74 nao estimaveis."
+    },
+    {
+      "number_id": "gse140069:model:M3",
+      "study_id": "gse140069",
+      "value": "92",
+      "unit": "miRNAs",
+      "evidence_id": "gse140069:model:M3",
+      "context": "OLS grupo sozinho, universo de 865; 88 no legado de 939."
+    },
+    {
+      "number_id": "dcj-gwas:coloc:meta_h4",
+      "study_id": "dcj-gwas",
+      "value": "0.9796",
+      "unit": "posterior",
+      "evidence_id": "dcj-gwas:coloc:meta_h4",
+      "context": "PP.H4 da meta-eQTL de 5 coortes (2.156 amostras) com priors padrao do coloc."
+    },
+    {
+      "number_id": "dcj-gwas:coloc:meta_h3",
+      "study_id": "dcj-gwas",
+      "value": "0.0204",
+      "unit": "posterior",
+      "evidence_id": "dcj-gwas:coloc:meta_h3",
+      "context": "PP.H3 (sinais distintos) da meta-eQTL."
+    },
+    {
+      "number_id": "dcj-gwas:coloc:meta_h4_p12_1e6",
+      "study_id": "dcj-gwas",
+      "value": "0.8277",
+      "unit": "posterior",
+      "evidence_id": "dcj-gwas:coloc:meta_h4_p12_1e6",
+      "context": "PP.H4 com p12 = 1e-6; o resultado depende do prior que separa H3 de H4."
+    },
+    {
+      "number_id": "dcj-gwas:coloc:meta_n",
+      "study_id": "dcj-gwas",
+      "value": "390",
+      "unit": "variants",
+      "evidence_id": "dcj-gwas:coloc:meta_n",
+      "context": "Variantes comuns na meta-eQTL (mesmas 390 posicoes da entrada da v0.4)."
+    },
+    {
+      "number_id": "dcj-gwas:coloc:gtex_dlpfc_h4",
+      "study_id": "dcj-gwas",
+      "value": "0.7015",
+      "unit": "posterior",
+      "evidence_id": "dcj-gwas:coloc:gtex_dlpfc_h4",
+      "context": "GTEx DLPFC sozinho (n=268); inconclusivo isolado."
+    },
+    {
+      "number_id": "dcj-gwas:coloc:gtex_cerebellum_h4",
+      "study_id": "dcj-gwas",
+      "value": "0.5672",
+      "unit": "posterior",
+      "evidence_id": "dcj-gwas:coloc:gtex_cerebellum_h4",
+      "context": "GTEx cerebelo sozinho (n=263); inconclusivo isolado."
+    },
+    {
+      "number_id": "dcj-gwas:coloc:sqtl_max_h4",
+      "study_id": "dcj-gwas",
+      "value": "0.60",
+      "unit": "posterior",
+      "evidence_id": "dcj-gwas:coloc:sqtl_max_h4",
+      "context": "Maior PP.H4 entre 6 clusters de genes vizinhos (KIAA1614, cerebelo); 0.13 com p12=1e-6; nao e colocalizacao confirmada."
+    },
+    {
+      "number_id": "dcj-gwas:coloc:r_crosscheck",
+      "study_id": "dcj-gwas",
+      "value": "0.979605",
+      "unit": "posterior",
+      "evidence_id": "dcj-gwas:coloc:r_crosscheck",
+      "context": "PP.H4 do coloc.abf real (coloc 5.2.3) na entrada de 390 variantes; diferenca maxima por variante 1.55e-15."
     }
   ]
 }

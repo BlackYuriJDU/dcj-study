@@ -10,7 +10,11 @@ alvos validados sobre-representados entre os genes mais expressos no CÉREBRO
 
 Método:
 - alvos: miRTarBase 10.0, suporte "Functional MTI" (evidência forte), com
-  miRNA humano E gene-alvo humano (as duas colunas de espécie);
+  miRNA humano E gene-alvo humano (as duas colunas de espécie). O repo
+  versiona só o subconjunto dos 5 miRNAs do estudo (169 linhas, miRNA humano,
+  Functional MTI, qualquer espécie de alvo), derivado do dump completo por
+  `obter_mirtarbase.py`; o dump de 24 MB não é redistribuído (licença da fonte
+  não registrada);
 - genes ↑: Welch + FDR<0,05 no córtex frontal, universo declarado em
   analise_gse160208.py (genes estimáveis do painel);
 - teste hipergeométrico unicaudal (sobre-representação), em que
@@ -35,7 +39,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parents[1]
 DATA = BASE / "data"
 REPORTS = BASE / "reports"
-MTI = DATA / "mirtarbase_MTI.csv"
+MTI = DATA / "mirtarbase_MTI_hsa5.csv"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import analise_gse160208 as g  # noqa: E402
 

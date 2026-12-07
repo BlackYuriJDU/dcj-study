@@ -1,6 +1,6 @@
 # Atualização de literatura — DCJ/príons · 2026 (consulta em 2026-11-03)
 
-> Complementa `estado_da_arte_dcj.md` (cobertura 2024–2025). Protocolo: `rules/skill-literature-review.md`.
+> Complementa `estado_da_arte_dcj.md` (cobertura 2024–2025). Protocolo: busca multi-fonte (PubMed, ClinicalTrials.gov, Consensus), com limitação declarada abaixo.
 > **Limitação declarada**: leituras são **só abstract/metadados**, exceto o paper PMID 42589231 (texto completo parcial, seção 5) e os registros de ensaios. Fontes: PubMed, ClinicalTrials.gov e Consensus (2ª rodada). bioRxiv não tem busca por palavra-chave no conector, então preprints entraram só via Consensus. Europe PMC/OpenAlex não consultados.
 
 ## Sub-questões e buscas
