@@ -205,9 +205,8 @@ def test_nome_do_caso_ausente_do_repo():
     # não tem onde esconder texto legível.
     #
     # Leitura em blocos, não read_text(). O gargalo é um arquivo só:
-    # pipeline/data/mirtarbase_MTI.csv, 25,50 MB — 622x o maior arquivo de
-    # texto do repo (Litho Foundation Website/app.js, 40 KB) e 49x todos os
-    # outros arquivos de texto somados (81 arquivos, 513 KB). Slurpá-lo levava
+    # pipeline/data/mirtarbase_MTI.csv, 25,50 MB — 49x todos os outros
+    # arquivos de texto somados. Slurpá-lo levava
     # o pico do gate a 403 MB (tracemalloc: 128 MB no read_text, +276 MB no
     # .lower() sobre a string UCS-2 de 50 MB) e 728 ms. Em blocos de 1 MB o
     # pico cai para 19 MB e o tempo para 293 ms — melhor nos dois eixos, e o
