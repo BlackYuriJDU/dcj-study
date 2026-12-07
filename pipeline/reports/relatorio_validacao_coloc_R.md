@@ -17,8 +17,13 @@ independentemente em R (`coloc_crosscheck_R.R`):
 | conservador | H3 | 0.6654 | **0.665429** |
 | conservador | H2 | (não exibido antes) | 0.334571 |
 
-A máquina (ABF + combinação H0..H4) está correta — duas implementações
-independentes das mesmas equações concordam ao limite da precisão exibida.
+**O que (A) prova — e o que não prova.** Duas implementações independentes
+*das mesmas equações* concordam ao limite da precisão exibida. Isso descarta
+erro de transcrição entre Python e R. **Não** estabelece conformidade com o
+`coloc` de Giambartolomei: se a equação de origem estiver errada, as duas
+implementações erram juntas, e o acordo continua perfeito. O teste externo é
+a seção **(B)**, que roda o `coloc.abf` oficial — e é lá que o resultado
+importa. (A redação anterior dizia "a máquina está correta"; corrigida.)
 
 ## (B) coloc.abf padrão do campo (pacote R) — mesma conclusão, split prior-dependente
 

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "note": "Alvo de aceitacao externo e deterministico. Cada analise que produz numero declara um check que qualquer sessao futura pode rodar sem contexto. Falha = o numero nao esta aceito.",
+  "checks": [
+    {
+      "id": "corpus-ledger",
+      "analysis": "corpus",
+      "command": ["node", "corpus/validation/validate.mjs"],
+      "kind": "exit0",
+      "covers": "schema, estudo, track, evidencia, numeros, claims, findings, licenca, face publica, segredos"
+    },
+    {
+      "id": "release-drift",
+      "analysis": "release",
+      "command": ["node", "corpus/validation/make_release.mjs", "--check"],
+      "kind": "exit0",
+      "covers": "manifesto de release sem drift de sha256 apos qualquer edicao do corpus"
+    },
+    {
+      "id": "nfl-mde-repro",
+      "analysis": "nfl-mde",
+      "command": ["python", "pipeline/scripts/mde_nfl_slope.py"],
+      "kind": "exit0+hash",
+      "artifact": "pipeline/reports/relatorio_mde_nfl_slope.md",
+      "sha256": "sha256:82d22754789829714b2cdb4453e8f7b46fc8936585ba3633f9c07dfef0988138",
+      "covers": "o relatorio de MDE se reescreve byte-identico a partir do script"
+    },
+    {
+      "id": "nfl-mde-evidence",
+      "analysis": "nfl-mde",
+      "command": ["python", "pipeline/scripts/register_nfl_mde.py", "--verify"],
+      "kind": "exit0",
+      "covers": "os 8 registros de evidencia ainda apontam linha e hash corretos"
+    },
+    {
+      "id": "alphagenome-plan",
+      "analysis": "alphagenome",
+      "command": ["python", "pipeline/scripts/alphagenome_loci.py"],
+      "kind": "exit0",
+      "covers": "plano dos 3 loci gera sem chave; liftover e alelos fixados no script"
+    }
+  ]
+}

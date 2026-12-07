@@ -11,8 +11,11 @@ Gera pipeline/reports/relatorio_gse160208.md com:
 - composição das amostras; 
 - top genes diferencialmente expressos (diferença de médias) em FC;
 - verificação específica de PRNP;
-- nota honesta: diferença de médias simples, sem teste estatístico formal
-  (t-teste virá em versão futura; aqui o objetivo é curadoria + triagem).
+- estatística inferencial em FC: teste t de Welch bicaudal + FDR de
+  Benjamini–Hochberg (seção "Estatística inferencial" do relatório); a
+  estratificação por subtipo (MM1) é exploratória.
+  (Docstring corrigido em 2026-11-03: dizia "sem teste estatístico formal",
+  mas o código já executa Welch + BH-FDR. Nenhuma lógica foi alterada.)
 """
 import gzip
 import math

@@ -62,7 +62,7 @@ Sobreposição com o set de 84: **58** (69%) são significantemente associados a
 
 **A idade é o confundidor responsável.** Ajustar apenas idade leva o sinal de 88 para 4; ajustar apenas RIN leva a 26; ajustar apenas sexo deixa 85. Somente a idade, isolada, quase esgota o sinal.
 
-A direção da afirmação do manuscrito se sustenta, mas "fully" superdeclara: a idade remove 84 de 87 sinais (97%), e o RIN responde pelo resto. Trocar por "accounts for 97% of the collapse" e citar este modelo.
+A direção da afirmação do manuscrito se sustenta, mas "fully" superdeclara: a idade remove 84 de 88 sinais (95,5%), e o RIN responde pelo resto. Trocar por "accounts for ~96% of the collapse" e citar este modelo.
 
 VIF < 1.4 em todos os preditores: a atribuição **é** estimável — este era o ponto que nunca tinha sido verificado no repositório.
 

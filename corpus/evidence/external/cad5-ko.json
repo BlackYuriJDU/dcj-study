@@ -1,0 +1,52 @@
+{
+  "snapshot_id": "cad5-ko:paper:metadata",
+  "study_id": "cad5-ko",
+  "track": "public",
+  "kind": "external-paper-metadata",
+  "title": "Genome-wide screens identify core regulators of cell surface prion protein expression",
+  "authors": "Beauchemin KS, Supattapone S",
+  "venue": "Scientific Reports (peer-reviewed)",
+  "publication_date": "2026-01-21",
+  "doi": "10.1038/s41598-026-37137-2",
+  "pmid": "41565761",
+  "pmcid": "PMC12894898",
+  "license": "CC BY 4.0",
+  "open_access": true,
+  "extraction_policy": "main-text-only",
+  "payload_included": false,
+  "supplement_included": false,
+  "supplement_terms": "unverified",
+  "screen": {
+    "cell_line": "CAD5 (mouse neuronal-like, prion-infectible)",
+    "undifferentiated_validated_positive": 46,
+    "undifferentiated_validated_negative": 21,
+    "differentiated_validated_positive": 41,
+    "differentiated_validated_negative": 13,
+    "core_shared_total": 23,
+    "core_shared_positive": 21,
+    "core_shared_negative": 2,
+    "core_positive_in_gpi_anchor": 15
+  },
+  "named_core_genes": {
+    "positive": ["Prnp", "Men1", "Mab21l2", "Hand2", "Dcaf7", "Npbwr1"],
+    "negative": ["Mepce", "Mdh2"],
+    "gpi_named_in_prose": ["Pigf", "Pgap2", "Pigyl (human PIGY)"]
+  },
+  "followup": "HM03 (HSPA5/BiP inhibitor) at 5 uM for 24 h decreased cell-surface PrPC in both undifferentiated and differentiated CAD5; the quantitative effect is in Supplemental Fig. 7 and was not extracted.",
+  "data_availability": [
+    "10.17632/jv32cvpn3r.1",
+    "10.17632/5pfdty7zd6.1",
+    "10.17632/p5t6d78zn8.1",
+    "10.17632/vs9fwhbcvj.1",
+    "10.17632/tmkn3zsjts.1",
+    "10.17632/jb89dp34d8.1"
+  ],
+  "sources": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12894898/fullTextXML",
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:41565761%20AND%20SRC:MED&format=json&resultType=core",
+    "https://doi.org/10.1038/s41598-026-37137-2"
+  ],
+  "retrieved": "2026-10-25",
+  "notes": "Main text is CC BY 4.0 and was read in full. Gene symbols are printed as mouse symbols. Only 8 of the 23 core genes are named in prose; the 15 GPI-anchor genes are labelled in Figure 6 and listed in the supplement, which was NOT extracted because its terms are unverified. The six Mendeley Data deposits were not license-checked.",
+  "competing_interests": "K.S.B. and S.S. are named inventors on a patent application related to this work."
+}

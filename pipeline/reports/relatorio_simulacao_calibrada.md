@@ -5,7 +5,13 @@
 - Escala de morte calibrada: 50 d → sobrevida mediana simulada **131.5 d = 4.3 meses** (alvo: 4–5; endpoint 80% MORTOS — sensível à distribuição de morte) ✅
 
 ## Validação V2 — subtipo lento VV2-like (publicado: 12–14 meses)
-- Dinâmica 2,7× mais lenta → sobrevida simulada **318.0 d = 10.5 meses** ✅
+- Dinâmica 2,7× mais lenta → sobrevida simulada **318.0 d = 10.5 meses** ⚠️
+- **Fora da faixa publicada (12–14): ~1,5 mês abaixo do limite inferior.**
+  O ✅ anterior era indevido — ele comparava com a janela de aceitação do
+  script (10–15 meses), não com o dado epidemiológico. O modelo subestima
+  a sobrevida do subtipo lento em ~13%. Não corrigido por calibração
+  (seria ajuste a posteriori sobre o mesmo alvo); registrado como
+  discrepância.
 
 ## Validação V3 — incubação iatrogênica dose-dependente
 Dados reais: GH média 12 a (Will 2003); dura-máter 22–33 a (Rudge

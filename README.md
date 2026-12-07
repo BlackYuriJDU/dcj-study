@@ -38,7 +38,7 @@ a laboratórios reais de pesquisa em príons.
 
 ## Destaques científicos
 - **Tratamento**: frente mais promissora = redução do alvo PrP (ASO ION717, NCT06153966; siRNA Broad, NCT07444580); quinacrina/doxiciclina/pentosano: capítulos encerrados.
-- **Dados reais**: GSE160208 confirma neuroinflamação massiva na sCJD (MYD88, TLR2, C1QA, CSF1 com FDR<10⁻⁴).
+- **Dados reais**: GSE160208 confirma neuroinflamação massiva na sCJD. Os genes documentados no top 10 do relatório de 800 genes são **TLR2** e **C1QA**; a afirmação anterior de que MYD88 e CSF1 também estariam com FDR<10⁻⁴ **não é sustentada pelo relatório** (o limiar nem aparece nele) — ver `gse160208:claim:005`, status `contested`.
 
 ## Regras invioláveis
 1. **Sem pacientes reais ou novos.** Somente datasets públicos, anonimizados.

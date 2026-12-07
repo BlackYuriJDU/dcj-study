@@ -98,8 +98,14 @@ GRCh38→GRCh37 offset -30.864; alelos harmonizados (efeito=ALT).*
 
 
 ## Interpretação (honesta)
-- H4 alto (>0,8): consistente com o sinal GWAS de STX6 ser mediado
-  por expressão do gene — mecanismo plausível de regulação transcricional.
+- **Neste dataset isolado, H4 = 0,000** com os dois conjuntos de priors
+  (tabelas acima). Não há suporte para sinal causal compartilhado entre
+  GWAS e eQTL de STX6 em DLPFC. Quem domina é H1 (0,974), por poder —
+  ver "Nota de poder".
+- O que H4 alto (>0,8) *significaria*: sinal GWAS de STX6 mediado por
+  expressão do gene. **Não é o resultado deste relatório.** A evidência
+  de compartilhamento, se houver, está no meta de 5 datasets
+  (ver `relatorio_coloc_meta_stx6.md`), não aqui.
 - H3 alto: sinais distintos (ex.: variante reguladora de outro gene ou
   tecido errado) — reportado como resultado, não como falha.
 - Limitações: eQTL de n≈285 tem poder limitado; tecido DLPFC/cerebelo

@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "generated_at": "2026-11-02T01:01:35.287Z",
+  "root": "dcj-study",
+  "release_mode": false,
+  "checks": [
+    {
+      "name": "schema",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "study",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "track",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "evidence",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "numbers",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "claims",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "findings",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "license",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "name": "public-face",
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "corpus/releases/corpus-v0.1.json: draft (approved_by is null)"
+      ]
+    },
+    {
+      "name": "secrets",
+      "ok": true,
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

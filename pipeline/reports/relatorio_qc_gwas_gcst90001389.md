@@ -46,21 +46,29 @@
 | 9.74e-09 | 1 | 180,954,130 | C>T | 0.419 | -0.148 | 0.026 |
 | 9.77e-09 | 1 | 180,954,089 | A>G | 0.419 | -0.148 | 0.026 |
 
-## 3b. Anotação dos loci — RÉPLICA INDEPENDENTE COMPLETA dos três loci publicados
+## 3b. Anotação dos loci — REPRODUÇÃO 3/3 dos três loci publicados
 
 O artigo original (Mead et al., Lancet Neurol 2020; preprint medRxiv 2020.04.06.20055376)
 reporta **três loci genômico-significativos: PRNP, STX6 e GAL3ST1**. Nosso QC
-independente (pipeline Python próprio, sem ferramentas do consórcio) encontrou:
+(pipeline Python próprio, sem ferramentas do consórcio) encontrou:
+
+> **O que "independente" quer dizer aqui — e o que não quer.** O código é
+> independente; **a amostra não é**. Estes são os mesmos sumstats de Mead
+> et al. (GCST90001389), reanalisados. Isso é *reprodução de análise*, não
+> *réplica em coorte independente*. Também não é descoberta nova (§ Nota de
+> honestidade). A redação anterior ("RÉPLICA INDEPENDENTE COMPLETA")
+> superestimava o que o teste prova.
 
 | Locus | Coordenada do nosso melhor hit (GRCh37) | p | Anotação (Ensembl GRCh37 / NCBI) |
 |---|---|---|---|
 | **PRNP** | chr20:4,672,307 | 1.62e-15 | Região do gene do príon (chr20p13); 30 dos 41 hits no bloco 20:4.667–4.684 Mb |
 | **STX6** | chr1:180,961,245 | 7.51e-09 | **Dentro do gene STX6** (Ensembl: 180,941,861–180,992,047) |
-| **GAL3ST1** | chr22:30,950,360 | 6.18e-10 | **Dentro do gene GAL3ST1** (Ensembl: 30,950,622–30,970,574) |
+| **GAL3ST1** | chr22:30,950,360 | 6.18e-10 | **Imediatamente 5' do gene GAL3ST1** (Ensembl: 30,950,622–30,970,574) — 262 pb a montante do início; região promotora |
 
-**Veredicto: replicação independente 3/3 dos loci publicados.**
-Nota: a variante chr22:30,950,360 situa-se na borda 5' do GAL3ST1 (promotor);
-a segunda (30,953,295) é intragênica.
+**Veredicto: reprodução 3/3 dos loci publicados** (mesmos sumstats de Mead
+et al., código próprio; ver ressalva acima sobre o alcance de "independente").
+Nota: a variante chr22:30,950,360 situa-se na borda 5' do GAL3ST1 (promotor),
+**fora do corpo gênico**; a segunda (30,953,295) é intragênica.
 
 ## 4. Locus STX6 (janela corrigida — cf. Brain 2025)
 - Janela: chr1:180,850,000-181,050,000 (GRCh37) — **corrigida** (versão anterior

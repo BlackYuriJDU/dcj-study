@@ -1,0 +1,109 @@
+{
+  "generated_at": "2026-11-03T02:20:47Z",
+  "api": "AlphaGenome (google-deepmind/alphagenome)",
+  "transport": {
+    "protocol": "gRPC",
+    "address": "gdmscience.googleapis.com:443",
+    "auth_header": "x-goog-api-key",
+    "source": "alphagenome/models/v1/dna_client.py:create() na wheel 0.10.0"
+  },
+  "platform": {
+    "python": "3.14.6",
+    "machine": "ARM64",
+    "system": "Windows",
+    "jax_installed": false,
+    "grpcio_installed": false,
+    "verdict": "plataforma sem suporte: nem jax/jaxlib nem grpcio publicam wheels para Windows ARM64 + Python 3.14, e nao ha WSL nesta maquina. Nao e bloqueio de credencial; e de runtime."
+  },
+  "assembly_used": "hg38",
+  "assembly_reason": "documentacao so descreve hg38; leads estao em GRCh37",
+  "liftover": {
+    "method": "Ensembl REST /map/human/GRCh37/<region>/GRCh38",
+    "verified_on": "2026-10-28",
+    "ref_allele_checked_in_both_assemblies": true
+  },
+  "cross_check": {
+    "source": "pipeline/reports/relatorio_validacao_offset_genomico.md (2026-10-04)",
+    "project_finding": "offset hg38-hg19 constante no span de STX6 = +30.864 bp, verificado em 9/9 pontos contra a API do Ensembl",
+    "deltas_here": {
+      "PRNP": 19354,
+      "STX6": 30864,
+      "GAL3ST1": -395987
+    },
+    "agreement": "STX6: +30.864 bp, identico ao validado pelo projeto por caminho independente; a posicao hg38 coincide com o rs11586493 usado na colocalizacao"
+  },
+  "sequence_length": "SEQUENCE_LENGTH_1MB",
+  "scorers": [
+    "RNA_SEQ",
+    "ATAC",
+    "CHIP_HISTONE",
+    "CHIP_TF",
+    "SPLICE_SITES"
+  ],
+  "loci": [
+    {
+      "locus": "PRNP",
+      "gene": "PRNP",
+      "grch37": {
+        "chrom": "chr20",
+        "pos": 4672307,
+        "ref": "C",
+        "alt": "T"
+      },
+      "grch38": {
+        "chrom": "chr20",
+        "pos": 4691661,
+        "ref": "C",
+        "alt": "T"
+      },
+      "gwas_p": "1.62e-15",
+      "note": "Locus de maior efeito; PRNP e o gene causal canonico, entao score alto aqui e quase tautologico e nao valida o modelo."
+    },
+    {
+      "locus": "STX6",
+      "gene": "STX6",
+      "rsid": "rs11586493",
+      "rsid_source": "pipeline/data/eqtl_QTD000051_stx6.tsv - unica variante em hg38 chr1:180,992,109 com os mesmos alelos G>A",
+      "grch37": {
+        "chrom": "chr1",
+        "pos": 180961245,
+        "ref": "G",
+        "alt": "A"
+      },
+      "grch38": {
+        "chrom": "chr1",
+        "pos": 180992109,
+        "ref": "G",
+        "alt": "A"
+      },
+      "gwas_p": "7.51e-09",
+      "note": "Cluster de LD concentrado (posterior 90,5% em r2>=0.8); a lead nao e necessariamente a variante funcional."
+    },
+    {
+      "locus": "GAL3ST1",
+      "gene": "GAL3ST1",
+      "grch37": {
+        "chrom": "chr22",
+        "pos": 30950360,
+        "ref": "T",
+        "alt": "C"
+      },
+      "grch38": {
+        "chrom": "chr22",
+        "pos": 30554373,
+        "ref": "T",
+        "alt": "C"
+      },
+      "gwas_p": "6.18e-10",
+      "note": "Posterior 0,0% em r2>=0.8: o sinal pode estar fora do painel de referencia, nao na lead."
+    }
+  ],
+  "blocked_on": [
+    "ALPHAGENOME_API_KEY ausente no ambiente",
+    "pacote 'alphagenome' nao instalado (pip install alphagenome)",
+    "jax/jaxlib sem wheel para esta plataforma",
+    "grpcio sem wheel para esta plataforma"
+  ],
+  "reading_rule": "quantile_score alto = variante extrema contra a distribuicao de variantes sinteticas do modelo; nao e probabilidade de efeito real nem evidencia de causalidade.",
+  "scope": "Predicao de modelo, nao medicao. Nao substitui eQTL nem colocalizacao; serve para priorizar o que testar."
+}

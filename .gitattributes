@@ -1,0 +1,16 @@
+# Normalizacao de finais de linha: index e worktree em LF.
+* text=auto eol=lf
+
+# Binarios: bytes preservados (nunca normalizar).
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.xlsx binary
+*.gz binary
+*.tbi binary
+*.zip binary
+
+# Dump externo de ~25 MB (miRTarBase): bytes preservados para nao gerar diff massivo.
+pipeline/data/mirtarbase_MTI.csv -text
