@@ -87,7 +87,7 @@ The statistical core (`pipeline/lib/`) uses the standard library only. The packa
 
 ## Citation and licence
 
-- **Citation:** use [`CITATION.cff`](CITATION.cff). The current DOI is the clean record `10.5281/zenodo.23173672` (v0.4); v0.5 will receive a new DOI on release. **Do not cite** `10.5281/zenodo.22164910`.
+- **Citation:** use [`CITATION.cff`](CITATION.cff). The current DOI is the clean record `10.5281/zenodo.23173672` (v0.4); v0.5 will receive a new DOI on release. **Do not cite** the older record from before the privacy cleanup (see `CORRECOES.md`).
 - **Licence:** MIT for code and documentation (`LICENSE`). Text and reports may be reused with attribution.
 
 ## Limitations
