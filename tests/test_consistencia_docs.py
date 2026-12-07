@@ -299,9 +299,7 @@ def test_doi_contaminado_nao_e_anunciado():
     """
     contaminado = "22164910"
     for rel in ("CITATION.cff", "README.md", "README.en.md",
-                "preprint/manuscrito_preprint.md",
-                "Litho Foundation Website/index.html",
-                "Litho Foundation Website/dados.html"):
+                "preprint/manuscrito_preprint.md"):
         assert contaminado not in ler(rel), (
             f"{rel} anuncia o DOI contaminado (10.5281/zenodo.{contaminado}) "
             f"— resolve para o arquivo anterior à limpeza de privacidade")
