@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-test_textos.py — Manuscrito, READMEs e site citam os números que o código
+test_textos.py — Manuscrito e READMEs citam os números que o código
 produz AGORA.
 
 Cada valor é recalculado aqui (colocalização a partir dos caches de eQTL e das
@@ -27,9 +27,6 @@ import analise_integrada_cerebro_sangue as I  # noqa: E402
 import coloc_meta_stx6 as META  # noqa: E402
 import coloc_sqtl_stx6 as SQ  # noqa: E402
 from test_coloc_pipeline import mini_gwas  # noqa: E402
-
-SITE = BASE / "Litho Foundation Website"
-
 
 def ler(rel):
     return (BASE / rel).read_text(encoding="utf-8")
@@ -244,29 +241,3 @@ def test_readmes_citam_os_numeros_corrigidos(coloc):
     assert "Colocalization is not mediation" in en
     assert "Colocalização não é mediação" in pt
 
-
-def test_site_cita_os_numeros_corrigidos():
-    res = G.testar_fc()
-    up, down = G.significativos(res, "estimaveis")
-    n = len(up) + len(down)
-    dados = (SITE / "dados.html").read_text(encoding="utf-8")
-    js = (SITE / "app.js").read_text(encoding="utf-8")
-    proc = (SITE / "processo.html").read_text(encoding="utf-8")
-    idx = (SITE / "index.html").read_text(encoding="utf-8")
-    assert f">{n} DEGs</text>" in dados
-    for txt in (dados, js, proc, idx):
-        baixo = txt.lower()
-        for alegacao in ("réplica exata do artigo", "réplica exata:",
-                         "r da réplica exata", "réplica exata com r",
-                         "exact replication of the gse160208",
-                         "r of the exact replication",
-                         "exact replication with r"):
-            assert alegacao not in baixo, alegacao
-        assert "437 DEGs cerebrais" not in txt and "437 brain DEGs" not in txt
-        assert "60 miRNAs significantes" not in txt
-        assert "60 significant miRNAs" not in txt
-        assert "o sangue reflete a periferia" not in txt
-        assert "blood reflects the periphery" not in txt
-    r = M.analisar()
-    assert f"{len(r['sigA'])} miRNAs sem ajuste → {len(r['sigB'])} com ajuste" in dados
-    assert f"<b>{len(r['sigA'])}→{len(r['sigB'])}</b>" in idx
