@@ -111,12 +111,17 @@
 
 ## Leitura
 
-| Tecido | n | variantes | H1 | H3 | H4 | H4/(H3+H4) |
-|---|---|---|---|---|---|---|
-| DLPFC | 268 | 372 | 0.2521 | 0.0463 | 0.7015 | 0.9381 |
-| CEREBELO | 263 | 383 | 0.3813 | 0.0514 | 0.5672 | 0.9169 |
-
-- Cada tecido do GTEx, sozinho, tem pouco poder para o eQTL de STX6: a posterior fica dividida entre H1 (associação só com o GWAS) e H4 (variante causal compartilhada), com H3 pequeno. Nenhum dos dois tecidos, isolado, sustenta nem refuta a colocalização.
-- Os dois tecidos do GTEx vêm, em grande parte, dos mesmos doadores: não são réplicas independentes.
-- H4 alto significaria suporte a uma variante causal compartilhada sob os pressupostos do modelo (um único sinal causal por traço na região). Colocalização não testa mediação: não mostra que a expressão de STX6 esteja no caminho causal entre a variante e a doença.
-- DLPFC e cerebelo não representam todas as regiões afetadas na DCJ.
+## Interpretação (honesta)
+- **Neste dataset isolado, H4 = 0,000** com os dois conjuntos de priors
+  (tabelas acima). Não há suporte para sinal causal compartilhado entre
+  GWAS e eQTL de STX6 em DLPFC. Quem domina é H1 (0,974), por poder —
+  ver "Nota de poder".
+- O que H4 alto (>0,8) *significaria*: sinal GWAS de STX6 mediado por
+  expressão do gene. **Não é o resultado deste relatório.** A evidência
+  de compartilhamento, se houver, está no meta de 5 datasets
+  (ver `relatorio_coloc_meta_stx6.md`), não aqui.
+- H3 alto: sinais distintos (ex.: variante reguladora de outro gene ou
+  tecido errado) — reportado como resultado, não como falha.
+- Limitações: eQTL de n≈285 tem poder limitado; tecido DLPFC/cerebelo
+  ≠ região afetada na DCJ em todos os subtipos; coloc assume UM sinal
+  causal por traço na região (nosso fine-mapping mostra cluster único).

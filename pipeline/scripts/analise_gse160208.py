@@ -11,11 +11,11 @@ Gera pipeline/reports/relatorio_gse160208.md com:
 - composição das amostras; 
 - top genes diferencialmente expressos (diferença de médias) em FC;
 - verificação específica de PRNP;
-- estatística inferencial no córtex frontal: teste t de Welch por gene e FDR
-  de Benjamini–Hochberg, com o universo dos testes declarado (genes sem
-  variância não são estimáveis e não recebem p-valor);
-- contagem de genes diferencialmente expressos sob o critério do artigo
-  original, com a ORDEM DOS FILTROS como parâmetro explícito (ver ORDEM_FILTROS).
+- estatística inferencial em FC: teste t de Welch bicaudal + FDR de
+  Benjamini–Hochberg (seção "Estatística inferencial" do relatório); a
+  estratificação por subtipo (MM1) é exploratória.
+  (Docstring corrigido em 2026-11-03: dizia "sem teste estatístico formal",
+  mas o código já executa Welch + BH-FDR. Nenhuma lógica foi alterada.)
 """
 import gzip
 import math

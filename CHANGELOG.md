@@ -1,0 +1,107 @@
+# CHANGELOG — memória entre sessões
+
+> Este arquivo não é um diário. É o **contexto que uma sessão nova não tem**.
+>
+> Regra: cada entrada declara **o que mudou**, **quais arquivos** e **qual comando
+> de aceite** prova que o número ainda vale. Sem comando de aceite, a entrada não
+> entra. O aceite é externo à conversa — roda sem mim, sem contexto, sem confiança.
+>
+> Verificação completa: `node pipeline/acceptance/run.mjs`
+> Registry: `pipeline/acceptance/registry.json`
+
+---
+
+## 2026-11-03 — Revisão de literatura 2026: rótulos, ensaios e evidência externa de pós-GWAS
+
+- **O que mudou:** (1) rótulos de `cad5-ko` e `crispra-2026` corrigidos: as duas telas medem PrP/PrPC (superfície; abundância), não propagação nem fenótipo priônico; (2) `findings/prion-integrated.md` deixou de afirmar que nenhuma colocalização foi executada: o `pipeline/` rodou colocalização do STX6 (resultado dependente de prior), ainda **não ingerida** no corpus; (3) nova evidência externa, abstract-only e não recalculada, de duas análises pós-GWAS (STX6, PDIA4) e do nocaute de *Stx6* em camundongo: snapshot `corpus/evidence/external/stx6-multiomics.json`, 5 linhas de evidência e `prion-integrated:claim:002` (sem número novo); (4) `research/estado_da_arte_dcj.md`: ION717 reaberto (n=85 no registro), efavirenz recrutando desde 14/04/2026, nova linha ALN-6457; (5) docstring de `analise_gse160208.py` alinhada ao código (Welch + BH-FDR, nenhuma lógica alterada); (6) licença NC do CRISPRa confirmada por 3 fontes, depósito dos dados não localizado.
+- **Arquivos:** `corpus/{studies,findings,claims,evidence,releases}/**`, `research/{estado_da_arte_dcj,atualizacao_literatura_2026-11-03,mega_pesquisa_prion_integrated_2026-11-03}.md`, `pipeline/scripts/analise_gse160208.py` (só docstring), `CHANGELOG.md`.
+- **Aceite:** `node corpus/validation/validate.mjs` → EXIT=0; `node corpus/validation/make_release.mjs --check` → EXIT=0; `python -m pytest tests -q` → 37 passed.
+- **Atenção:** `node pipeline/acceptance/run.mjs` falha em `nfl-mde-evidence` neste ambiente Windows porque o check `nfl-mde-repro` regrava `relatorio_mde_nfl_slope.md` com CRLF (hash diferente do LF versionado). A falha é anterior a esta entrada e não foi corrigida aqui; rodar esse suite também regrava `pipeline/data/mde_nfl_slope.json` e `alphagenome_loci_plan.json`.
+- **Não é:** colocalização nova, fine-mapping novo, nem extração dos 531 hits do CRISPRa.
+
+## 2026-11-01 — GWAS: tabela 1/10, reprodução no mesmo sumstats e sanitização
+
+- **O que mudou:** a tabela de n por estrato do preprint publicava exatamente 2× a amostra sistemática de 1/10 (631.449 de 6.314.492); corrigida para 162.618 / 266.332 / 164.460 / 38.039, com a amostragem declarada. O claim `dcj-gwas:claim:006` passou de `contested` para `supported`. O GWAS deixou de ser descrito como "independent replication" e passou a "reproduction in the same summary statistics with an independent pipeline" (preprint §4.2, CITATION, evidência, claims/findings). GSE160208 reenquadrado como reprodução independente no mesmo dataset. Site (PT/EN) alinhado ao mesmo vocabulário. Corpus sanitizado (token do caso → `biology-lead`/`dcj-study`); `.gitattributes` LF; PDF regenerado.
+- **DOI:** mantidos os papéis distintos — `22164909` (concept, badges dos READMEs) e `23173672` (version, CITATION); `22164910` segue barrado pelo gate. Nenhuma mudança de identificador.
+- **Arquivos:** `preprint/manuscrito_preprint.md`, `preprint/manuscrito_preprint.pdf`, `CITATION.cff`, `corpus/{claims,evidence,findings,numbers,studies,validation,releases}/**`, `.gitattributes`, `Litho Foundation Website/{app.js,index.html,dados.html,processo.html}`, `CHANGELOG.md`.
+- **Aceite:** `node corpus/validation/validate.mjs` → EXIT=0; `node corpus/validation/make_release.mjs --check` → EXIT=0; `python pipeline/scripts/register_nfl_mde.py --verify` → EXIT=0; `python -m pytest tests -q` → 37 passed, EXIT=0.
+- **Não é:** replicação independente em outra coorte; o slope de NfL segue não publicado.
+
+## 2026-10-28 — `provenance-ledger` extraído como skill reutilizável (A)
+
+- **O que mudou:** o validador fail-closed do corpus foi portado para uma skill
+  genérica, independente de príon, em `~/.agents/skills/provenance-ledger/`.
+  Config-driven via `ledger.config.json`; 10 checks; 12 fixtures de auto-teste.
+  Paridade comportamental verificada contra o validador original no corpus real:
+  mesmo veredicto, 10 checks, 0 erros.
+- **Arquivos:** `~/.agents/skills/provenance-ledger/**`
+- **Aceite:** `node ~/.agents/skills/provenance-ledger/tests/selftest.mjs` → 12/12
+- **Não é:** o `evidence-ledger` (prosa). Este é a camada executável.
+
+## 2026-10-28 — `nfl-mde`: lacuna do slope de NfL fechada sem inventar número (B)
+
+- **O que mudou:**
+  1. *Millesi 2024, Sci Transl Med* **não existe** — PubMed, autor × CJD/príon/
+     neurofilamento = 0 resultados. Encerrada como referência fantasma.
+  2. O longitudinal de Thompson 2018 (6 pacientes, 16 amostras, 49–685 dias)
+     está publicado **só como Figura 4**: sem slope, sem valores por paciente.
+     A lacuna é tipográfica, não de acesso.
+  3. O MDE antigo (`2,80·σ·√(2/n)`) **pressupunha ρ=0,50** sem declarar.
+     Sensibilidade nova: n/braço para −30% de NfL = **10 a 91** (ρ 0,90→0,00),
+     com **46** em ρ=0,50 — onde a conta antiga reproduz exatamente 1,614.
+- **Arquivos:** `pipeline/scripts/mde_nfl_slope.py`,
+  `pipeline/reports/relatorio_mde_nfl_slope.md`,
+  `pipeline/scripts/register_nfl_mde.py`, `corpus/studies/nfl-mde.md`,
+  `corpus/claims/nfl-mde.md`, `corpus/findings/nfl-mde.md`,
+  `pipeline/reports/relatorio_biomarcadores_nfl_tau.md` (§4 corrigido),
+  `MEMORIA.md` (P4 fechado)
+- **Aceite:** `node pipeline/acceptance/run.mjs nfl-mde-repro nfl-mde-evidence`
+  → relatório se reescreve byte-idêntico; 8 registros conferem linha e hash.
+- **Limite que segue:** o slope real de NfL em sCJD continua não publicado.
+
+## 2026-10-28 — `alphagenome`: harness pronto, execução bloqueada (C)
+
+- **O que mudou:** plano dos três loci com liftover GRCh37→GRCh38 verificado por
+  Ensembl REST e alelo de referência conferido **nas duas montagens**:
+  PRNP chr20:4,691,661 C>T · STX6 chr1:180,992,109 G>A (rs11586493) ·
+  GAL3ST1 chr22:30,554,373 T>C. Script ponta a ponta escrito.
+  **Duplo check:** o delta de STX6 (+30.864 bp) é idêntico ao offset validado
+  pelo projeto em 2026-10-04 contra o Ensembl, por caminho independente.
+- **Arquivos:** `pipeline/scripts/alphagenome_loci.py`,
+  `pipeline/data/alphagenome_loci_plan.json`
+- **Aceite:** `node pipeline/acceptance/run.mjs alphagenome-plan` → exit 0 (dry-run)
+- **Bloqueio declarado — de plataforma, não de credencial:** a chave foi fornecida
+  em 2026-10-28 e **não pôde ser usada**. `pip install alphagenome` falha em
+  `metadata-generation-failed` (tenta compilar do fonte), `grpcio` não tem wheel
+  para Windows ARM64 + Python 3.14, e não há WSL nesta máquina. O transporte é
+  gRPC em `gdmscience.googleapis.com:443` com header `x-goog-api-key`
+  (lido de `models/v1/dna_client.py:create()` na wheel 0.10.0) — ou seja, exige
+  jax/grpcio, ambos indisponíveis aqui.
+  **Nenhum score de AlphaGenome existe neste repositório.** Caminhos viáveis:
+  Colab (mesmo `--run`), WSL2, ou outra máquina Linux. A chave não foi gravada
+  em arquivo algum: o repo é público.
+
+## 2026-10-28 — alvo de aceite determinístico adotado (D)
+
+- **O que mudou:** `pipeline/acceptance/` — um registry de checks e um runner.
+  Cinco alvos: validador do corpus, drift do manifesto de release,
+  reprodutibilidade do relatório de MDE (hash byte-a-byte), integridade dos
+  8 registros de evidência e o plano de AlphaGenome.
+- **Arquivos:** `pipeline/acceptance/registry.json`,
+  `pipeline/acceptance/run.mjs`, `corpus/validation/make_release.mjs`
+- **Aceite:** `node pipeline/acceptance/run.mjs` → 5/5
+
+---
+
+## Como adicionar uma entrada
+
+1. Rode o trabalho e produza o número.
+2. Registre o check em `pipeline/acceptance/registry.json` (comando + artefato + hash).
+3. Rode o check. **Se não passar, não escreva a entrada.**
+4. Escreva a entrada: o que mudou, arquivos, comando de aceite, e o limite que sobra.
+
+## Como uma sessão nova começa
+
+1. `node pipeline/acceptance/run.mjs` — se falha, o corpus não está aceito.
+2. Leia as entradas abaixo de hoje para cima até achar a última linha de base.
+3. Não reabra item encerrado sem evidência nova (ex.: "Millesi").

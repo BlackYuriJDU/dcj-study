@@ -19,7 +19,13 @@ A fórmula antiga foi removida de todo o código. O que valida a implementação
 | **Conforme o `coloc` (W = 0,04 / 0,0225)** | 7.04e-06 | 0.020388 | **0.979605** |
 | `coloc.abf` 5.2.3 real (registrado em 2026-08-29) | 7×10⁻⁶ | 0,0204 | 0,9796 |
 
-## Oráculo: `coloc.abf` real × implementação do projeto
+**O que (A) prova — e o que não prova.** Duas implementações independentes
+*das mesmas equações* concordam ao limite da precisão exibida. Isso descarta
+erro de transcrição entre Python e R. **Não** estabelece conformidade com o
+`coloc` de Giambartolomei: se a equação de origem estiver errada, as duas
+implementações erram juntas, e o acordo continua perfeito. O teste externo é
+a seção **(B)**, que roda o `coloc.abf` oficial — e é lá que o resultado
+importa. (A redação anterior dizia "a máquina está correta"; corrigida.)
 
 - Entrada: `tests/fixtures/stx6_crosscheck_input_v04.tsv` (390 variantes).
 - Referência: `tests/fixtures/stx6_crosscheck_colocR_output_v04.tsv`, coluna `PP4_colocR` (posterior por variante, `SNP.PP.H4`).

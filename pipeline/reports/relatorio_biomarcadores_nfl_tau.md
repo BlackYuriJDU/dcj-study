@@ -54,8 +54,14 @@ adequada. Três recomendações rastreáveis:
 
 Dispersão log-NfL estimada do IQR de Thompson (IQR=1.349·σ no log):
 σ_log(NfL) ≈ ln(436/193)/1.349 = **0.604** (ln) — aproximação declarada
-(IQR-casos); tau: ln(19.6/3.26)/1.349 = 1.33 — a dispersão maior do tau
-explica por que o tau correlaciona com taxa e o NfL não (Thompson).
+(IQR-casos); tau: ln(19.6/3.26)/1.349 = 1.33.
+
+Note que **dispersão e correlação são grandezas distintas**: σ alto encarece
+o ensaio (sobe o MDE) mas não explica, por si, *por que* o tau acompanha a
+taxa de progressão e o NfL não. A explicação que Thompson oferece é de outra
+natureza — o NfL sobe cedo e satura, o tau acompanha a cinética de príon. O
+que este relatório usa é só o σ, para calcular MDE. (Redação anterior dizia
+que a dispersão "explica por que" correlaciona; não é o caso.)
 
 **MDE de mudança entre grupos (α=0.05 bilateral, potência 80%, fator 2.80)**
 para um ensaio com braços pareados por baseline, medindo razão de NfL:
@@ -69,10 +75,15 @@ MDE = 2.80 · σ_log · √(2/n) por braço, usando σ=0.604:
 | 100 | 0.239 | **+27%** |
 
 Leitura honesta: isso usa dispersão TRANSVERSAL caso−controle; um endpoint
-longitudinal (mudança intra-sujeito) tem dispersão tipicamente MENOR
-(tira a variância entre sujeitos) — ou seja, estes n são CONSERVADORES se o
-desenho for por mudança-de-baseline. A estimativa definitiva exige o SD de
-slope publicado — que não existe na literatura aberta que auditamos (R2).
+longitudinal (mudança intra-sujeito) tem dispersão menor **na medida da
+correlação intra-sujeito**, sigma_delta = sigma*sqrt(2(1-rho)). Os n acima
+portanto só são conservadores se rho <= 0,5; com correlação alta eles
+superestimam a amostra necessária. Quantificado em
+`pipeline/reports/relatorio_mde_nfl_slope.md` (2026-10-28): para −30% de
+NfL a faixa vai de 10 a 91 por braço conforme rho vai de 0,90 a 0,00 — com
+46 no cenário rho=0,50, que é exatamente o que a conta original pressupunha
+sem declarar. A estimativa definitiva continua exigindo o SD de slope
+publicado, que não existe na literatura aberta que auditamos (R2).
 
 ## 4. Limites honestos
 
@@ -81,9 +92,12 @@ slope publicado — que não existe na literatura aberta que auditamos (R2).
 - Não buscamos literaturas não-inglesas nem registros de ensaio internos
   (dados longitudinais NfL do Minikel: mgh_prnp_freeze2 — sob pedido;
   monitorado no protocolo do MEMORIA).
-- "Millesi 2024" (Sci Transl Med, NfL longitudinal sCJD) foi identificado
-  como alvo da v2 — abstrato não recuperado nesta passada; será baixado e
-  dimerizado antes de qualquer citação numérica.
+- ~~"Millesi 2024" (Sci Transl Med, NfL longitudinal sCJD)~~ — **encerrado em
+  2026-10-28 como referência inexistente**: busca PubMed por autor `Millesi`
+  × {Creutzfeldt-Jakob, príon, neurofilamento} retorna 0 resultados. Não é
+  pendência de download; é citação fantasma. Ver
+  `pipeline/reports/relatorio_mde_nfl_slope.md` §1 e o estudo `nfl-mde` no
+  corpus (claim 001, confiança média: base única, nome sem variantes).
 
 ## 5. Fontes
 

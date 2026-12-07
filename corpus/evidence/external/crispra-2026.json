@@ -1,0 +1,34 @@
+{
+  "snapshot_id": "crispra-2026:paper:metadata",
+  "study_id": "crispra-2026",
+  "track": "public",
+  "kind": "external-paper-metadata",
+  "title": "Genome-wide arrayed CRISPR activation screen for prion protein modulators",
+  "authors": "Trevisan C, Wang H, Bouris V, Mead S, Yin J, Aguzzi A",
+  "venue": "bioRxiv (preprint, not peer-reviewed)",
+  "posted": "2026-03-02",
+  "doi": "10.64898/2026.03.01.707423",
+  "europepmc_id": "PPR1221525",
+  "pmid": null,
+  "pmcid": null,
+  "license": "CC BY-NC 4.0",
+  "open_access": false,
+  "extraction_policy": "metadata-only",
+  "payload_included": false,
+  "hit_list_included": false,
+  "scale": {
+    "genes_targeted": 19839,
+    "perturbations_measured": 22442,
+    "hits_significant": 531,
+    "candidates_validated": 50,
+    "validated_confirmed": 45,
+    "validation_rate_percent": 90
+  },
+  "context": "Arrayed genome-wide CRISPRa in human glioblastoma cells; TR-FRET immunoassay readout of PrPC abundance.",
+  "sources": [
+    "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:PPR1221525&format=json&resultType=core",
+    "https://doi.org/10.64898/2026.03.01.707423"
+  ],
+  "retrieved": "2026-10-25",
+  "notes": "Abstract-level facts only. The 531-gene hit list is NOT reproduced here: CC BY-NC 4.0 plus open_access=false triggers the corpus metadata-only gate. License confirmed on the bioRxiv landing page (creativecommons.org/licenses/by-nc/4.0)."
+}

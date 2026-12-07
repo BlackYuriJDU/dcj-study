@@ -1,0 +1,566 @@
+{
+  "schema_version": 1,
+  "updated": "2026-10-28",
+  "numbers": [
+    {
+      "number_id": "dcj-gwas:qc:variant_count",
+      "study_id": "dcj-gwas",
+      "value": "6,314,492",
+      "unit": "variants",
+      "evidence_id": "dcj-gwas:qc:variant_count",
+      "context": "Independent QC of GCST90001389; 0 malformed rows."
+    },
+    {
+      "number_id": "dcj-gwas:qc:malformed",
+      "study_id": "dcj-gwas",
+      "value": "0",
+      "unit": "malformed_rows",
+      "evidence_id": "dcj-gwas:qc:malformed",
+      "context": "0.0000% of 6,314,492 rows."
+    },
+    {
+      "number_id": "dcj-gwas:qc:lambda_gc",
+      "study_id": "dcj-gwas",
+      "value": "1.0588",
+      "unit": "lambda_GC",
+      "evidence_id": "dcj-gwas:qc:lambda_gc",
+      "context": "Approximate lambda_GC; report flags inflation and asks for stratification/ancestry check."
+    },
+    {
+      "number_id": "dcj-gwas:qc:gws_hits",
+      "study_id": "dcj-gwas",
+      "value": "41",
+      "unit": "variants",
+      "evidence_id": "dcj-gwas:qc:gws_hits",
+      "context": "p < 5e-8; 30 of 41 are in the PRNP block on chr20."
+    },
+    {
+      "number_id": "dcj-gwas:locus:PRNP",
+      "study_id": "dcj-gwas",
+      "value": "1.62e-15",
+      "unit": "p-value",
+      "evidence_id": "dcj-gwas:locus:PRNP",
+      "context": "PRNP lead chr20:4,672,307 C>T; beta=-0.219; SE=0.027; EAF=0.300."
+    },
+    {
+      "number_id": "dcj-gwas:locus:STX6",
+      "study_id": "dcj-gwas",
+      "value": "7.51e-09",
+      "unit": "p-value",
+      "evidence_id": "dcj-gwas:locus:STX6",
+      "context": "STX6 lead chr1:180,961,245 G>A; beta=-0.149; SE=0.026; EAF=0.420."
+    },
+    {
+      "number_id": "dcj-gwas:locus:GAL3ST1",
+      "study_id": "dcj-gwas",
+      "value": "6.18e-10",
+      "unit": "p-value",
+      "evidence_id": "dcj-gwas:locus:GAL3ST1",
+      "context": "GAL3ST1 lead chr22:30,950,360 T>C; beta=-0.169; SE=0.027; EAF=0.325."
+    },
+    {
+      "number_id": "dcj-gwas:replication:3of3",
+      "study_id": "dcj-gwas",
+      "value": "3",
+      "unit": "loci",
+      "evidence_id": "dcj-gwas:replication:3of3",
+      "context": "3/3 published loci reproduced in the same summary statistics; independent pipeline, not an independent cohort."
+    },
+    {
+      "number_id": "dcj-gwas:finemap:rs3747957",
+      "study_id": "dcj-gwas",
+      "value": "9.74e-09",
+      "unit": "p-value",
+      "evidence_id": "dcj-gwas:finemap:rs3747957",
+      "context": "chr1:180,953,853 A>G; beta=-0.148; r2=0.99 vs STX6 lead; rs3747957 index."
+    },
+    {
+      "number_id": "dcj-gwas:finemap:STX6_posterior",
+      "study_id": "dcj-gwas",
+      "value": "90.5",
+      "unit": "percent",
+      "evidence_id": "dcj-gwas:finemap:STX6_posterior",
+      "context": "STX6 cluster posterior mass at r2>=0.8; 90.5% at r2>=0.50; 9.5% no LD/outside panel."
+    },
+    {
+      "number_id": "dcj-gwas:finemap:GAL3ST1_posterior",
+      "study_id": "dcj-gwas",
+      "value": "0.0",
+      "unit": "percent",
+      "evidence_id": "dcj-gwas:finemap:GAL3ST1_posterior",
+      "context": "GAL3ST1 cluster posterior mass at r2>=0.8 is 0.0%; 100% no LD/outside panel."
+    },
+    {
+      "number_id": "dcj-gwas:finemap:PRNP_posterior",
+      "study_id": "dcj-gwas",
+      "value": "58.9",
+      "unit": "percent",
+      "evidence_id": "dcj-gwas:finemap:PRNP_posterior",
+      "context": "PRNP cluster posterior mass at r2>=0.8; 100% at r2>=0.50."
+    },
+    {
+      "number_id": "gse160208:cohort:n",
+      "study_id": "gse160208",
+      "value": "47",
+      "unit": "samples",
+      "evidence_id": "gse160208:cohort:n",
+      "context": "CJD_CB 13, CJD_FC 14, CT_CB 10, CT_FC 10."
+    },
+    {
+      "number_id": "gse160208:panel:genes",
+      "study_id": "gse160208",
+      "value": "800",
+      "unit": "genes",
+      "evidence_id": "gse160208:panel:genes",
+      "context": "Directed neuroinflammatory panel; not whole transcriptome."
+    },
+    {
+      "number_id": "gse160208:deg:437",
+      "study_id": "gse160208",
+      "value": "437",
+      "unit": "genes",
+      "evidence_id": "gse160208:deg:437",
+      "context": "FDR<0.05; 437/800; Welch + BH-FDR; includes fine modulations excluded by the authors' magnitude filter."
+    },
+    {
+      "number_id": "gse160208:deg:author_criterion",
+      "study_id": "gse160208",
+      "value": "184",
+      "unit": "genes",
+      "evidence_id": "gse160208:deg:author_criterion",
+      "context": "Authors' exact criterion |log2FC|>1 and q~0.06; identical to published count."
+    },
+    {
+      "number_id": "gse160208:replication:r",
+      "study_id": "gse160208",
+      "value": "1.000",
+      "unit": "Pearson_r",
+      "evidence_id": "gse160208:replication:r",
+      "context": "Top 10 up/down identical in order; magnitude correlation with the original article."
+    },
+    {
+      "number_id": "gse160208:gene:TLR2",
+      "study_id": "gse160208",
+      "value": "2.6",
+      "unit": "delta_expression",
+      "evidence_id": "gse160208:gene:TLR2",
+      "context": "TLR2 CJD 7.6 vs CT 5.0; top 10 up; FDR not in the excerpt."
+    },
+    {
+      "number_id": "gse160208:gene:C1QA",
+      "study_id": "gse160208",
+      "value": "2.6",
+      "unit": "delta_expression",
+      "evidence_id": "gse160208:gene:C1QA",
+      "context": "C1QA CJD 8.1 vs CT 5.6; top 10 up; FDR not in the excerpt."
+    },
+    {
+      "number_id": "gse160208:gene:PRNP",
+      "study_id": "gse160208",
+      "value": "-0.42",
+      "unit": "delta_expression",
+      "evidence_id": "gse160208:gene:PRNP",
+      "context": "PRNP delta(CJD-CT)=-0.42; significance not reported in the excerpt."
+    },
+    {
+      "number_id": "gse160208:gene:NEFL",
+      "study_id": "gse160208",
+      "value": "-2.2",
+      "unit": "delta_expression",
+      "evidence_id": "gse160208:gene:NEFL",
+      "context": "NEFL CJD 11.1 vs CT 13.3; neuron-specific down; inference, not histology."
+    },
+    {
+      "number_id": "gse160208:gene:SLC17A6",
+      "study_id": "gse160208",
+      "value": "-2.9",
+      "unit": "delta_expression",
+      "evidence_id": "gse160208:gene:SLC17A6",
+      "context": "SLC17A6 CJD 5.5 vs CT 8.4; neuron-specific down; inference, not histology."
+    },
+    {
+      "number_id": "gse160208:gene:SERPINA3",
+      "study_id": "gse160208",
+      "value": "4.8",
+      "unit": "delta_expression",
+      "evidence_id": "gse160208:gene:SERPINA3",
+      "context": "SERPINA3 CJD 10.4 vs CT 5.6; top 10 up."
+    },
+    {
+      "number_id": "gse160208:gene:CD44",
+      "study_id": "gse160208",
+      "value": "3.2",
+      "unit": "delta_expression",
+      "evidence_id": "gse160208:gene:CD44",
+      "context": "CD44 CJD 9.0 vs CT 5.7; top 10 up."
+    },
+    {
+      "number_id": "gse140069:cohort:n",
+      "study_id": "gse140069",
+      "value": "105",
+      "unit": "samples",
+      "evidence_id": "gse140069:cohort:n",
+      "context": "57 sCJD vs 48 controls; age/RIN complete for all 105."
+    },
+    {
+      "number_id": "gse140069:mirna:tested",
+      "study_id": "gse140069",
+      "value": "939",
+      "unit": "miRNAs",
+      "evidence_id": "gse140069:mirna:tested",
+      "context": "Total universe tested; detection filter leaves 269."
+    },
+    {
+      "number_id": "gse140069:mirna:testable",
+      "study_id": "gse140069",
+      "value": "269",
+      "unit": "miRNAs",
+      "evidence_id": "gse140069:mirna:testable",
+      "context": "At least 25% of samples above the floor; 269/939."
+    },
+    {
+      "number_id": "gse140069:raw:84",
+      "study_id": "gse140069",
+      "value": "84",
+      "unit": "miRNAs",
+      "evidence_id": "gse140069:raw:84",
+      "context": "10 up / 74 down; Welch log2(x+1), no covariates."
+    },
+    {
+      "number_id": "gse140069:filtered:69",
+      "study_id": "gse140069",
+      "value": "69",
+      "unit": "miRNAs",
+      "evidence_id": "gse140069:filtered:69",
+      "context": "Unadjusted Welch hits intersect detection filter."
+    },
+    {
+      "number_id": "gse140069:adjusted:1",
+      "study_id": "gse140069",
+      "value": "1",
+      "unit": "miRNAs",
+      "evidence_id": "gse140069:adjusted:1",
+      "context": "OLS age+sex+RIN; 0 up / 1 down."
+    },
+    {
+      "number_id": "gse140069:filtered_adjusted:5",
+      "study_id": "gse140069",
+      "value": "5",
+      "unit": "miRNAs",
+      "evidence_id": "gse140069:filtered_adjusted:5",
+      "context": "Adjusted model in filtered universe (n=269)."
+    },
+    {
+      "number_id": "gse140069:mir93:q_filtered",
+      "study_id": "gse140069",
+      "value": "0.048",
+      "unit": "FDR",
+      "evidence_id": "gse140069:mir93:q_filtered",
+      "context": "miR-93-5p; only survivor in filtered universe (n=269)."
+    },
+    {
+      "number_id": "gse140069:hit:mir16",
+      "study_id": "gse140069",
+      "value": "-2.76",
+      "unit": "log2FC",
+      "evidence_id": "gse140069:hit:mir16",
+      "context": "miR-16-5p; q=1.48e-04; qPCR FC=-1.87, p=0.023."
+    },
+    {
+      "number_id": "gse140069:hit:mir93",
+      "study_id": "gse140069",
+      "value": "-2.34",
+      "unit": "log2FC",
+      "evidence_id": "gse140069:hit:mir93",
+      "context": "miR-93-5p; q=6.48e-04; qPCR FC=-1.74, p=0.023."
+    },
+    {
+      "number_id": "gse140069:hit:let7i",
+      "study_id": "gse140069",
+      "value": "-2.49",
+      "unit": "log2FC",
+      "evidence_id": "gse140069:hit:let7i",
+      "context": "let-7i-5p; q=1.06e-02; qPCR FC=-1.82, p=0.014."
+    },
+    {
+      "number_id": "gse140069:hit:mir106b",
+      "study_id": "gse140069",
+      "value": "-1.74",
+      "unit": "log2FC",
+      "evidence_id": "gse140069:hit:mir106b",
+      "context": "miR-106b-3p; q=8.4e-03; not qPCR-replicable due to low expression."
+    },
+    {
+      "number_id": "gse140069:signature:3mirna",
+      "study_id": "gse140069",
+      "value": "3",
+      "unit": "miRNAs",
+      "evidence_id": "gse140069:signature:3mirna",
+      "context": "Final qPCR panel: miR-16-5p, miR-93-5p, let-7i-5p; all down."
+    },
+    {
+      "number_id": "gse140069:auc:ct",
+      "study_id": "gse140069",
+      "value": "0.788",
+      "unit": "AUC",
+      "evidence_id": "gse140069:auc:ct",
+      "context": "sCJD vs controls; combined 3-miRNA model; individual 0.736-0.762."
+    },
+    {
+      "number_id": "gse140069:auc:ad",
+      "study_id": "gse140069",
+      "value": "0.924",
+      "unit": "AUC",
+      "evidence_id": "gse140069:auc:ad",
+      "context": "sCJD vs Alzheimer; combined model; specificity 100%; indirect comparison."
+    },
+    {
+      "number_id": "gse140069:replication:4of4",
+      "study_id": "gse140069",
+      "value": "4",
+      "unit": "discovery_hits",
+      "evidence_id": "gse140069:replication:4of4",
+      "context": "4/4 discovery hits captured, same direction; effect correlation r=+0.64."
+    },
+    {
+      "number_id": "gse140069:article:tested",
+      "study_id": "gse140069",
+      "value": "101",
+      "unit": "miRNAs",
+      "evidence_id": "gse140069:article:tested",
+      "context": "Article discovery universe after coverage filter; 4 significant, 3 in final qPCR panel."
+    },
+    {
+      "number_id": "gse140069:age:diff",
+      "study_id": "gse140069",
+      "value": "12.8",
+      "unit": "years",
+      "evidence_id": "gse140069:age:diff",
+      "context": "Cases 66.4 +/- 8.1 vs controls 53.6 +/- 15.3; d=+1.07."
+    },
+    {
+      "number_id": "gse140069:rin:diff",
+      "study_id": "gse140069",
+      "value": "-0.92",
+      "unit": "RIN",
+      "evidence_id": "gse140069:rin:diff",
+      "context": "Cases 5.59 +/- 1.32 vs controls 6.50 +/- 1.26; d=-0.71."
+    },
+    {
+      "number_id": "gse140069:model:M4",
+      "study_id": "gse140069",
+      "value": "4",
+      "unit": "miRNAs",
+      "evidence_id": "gse140069:model:M4",
+      "context": "Group + age; FDR<0.05; universe 939; group alone = 88."
+    },
+    {
+      "number_id": "gse140069:model:M5",
+      "study_id": "gse140069",
+      "value": "1",
+      "unit": "miRNAs",
+      "evidence_id": "gse140069:model:M5",
+      "context": "Group + age + sex + RIN (= v3); FDR<0.05; universe 939."
+    },
+    {
+      "number_id": "gse140069:confound:age",
+      "study_id": "gse140069",
+      "value": "95.5",
+      "unit": "percent",
+      "evidence_id": "gse140069:confound:age",
+      "context": "Age removes 84 of 88 signals (95.5% of the collapse); RIN accounts for the rest."
+    },
+    {
+      "number_id": "dcj-gwas:qc:lambda_gc_sampled",
+      "study_id": "dcj-gwas",
+      "value": "1.0587",
+      "unit": "lambda_GC",
+      "evidence_id": "dcj-gwas:qc:lambda_gc_sampled",
+      "context": "Sampled, n=631,449 (systematic sample); the canonical full-QC value remains 1.0588."
+    },
+    {
+      "number_id": "dcj-gwas:qc:lambda_strata_n_report",
+      "study_id": "dcj-gwas",
+      "value": "162,618 / 266,332 / 164,460 / 38,039",
+      "unit": "n_per_MAF_stratum",
+      "evidence_id": "dcj-gwas:qc:lambda_strata_n_report",
+      "context": "MAF strata <0.05 / 0.05-0.25 / 0.25-0.45 / >0.45; sums to 631,449."
+    },
+    {
+      "number_id": "dcj-gwas:qc:lambda_strata_n_preprint",
+      "study_id": "dcj-gwas",
+      "value": "162,618 / 266,332 / 164,460 / 38,039",
+      "unit": "n_per_MAF_stratum",
+      "evidence_id": "dcj-gwas:qc:lambda_strata_n_preprint",
+      "context": "Preprint table n on the systematic 1-in-10 sample (631,449 of 6,314,492 variants), the same sample as lambda; matches the lambda report per stratum. Corrected 2026-11-01."
+    },
+    {
+      "number_id": "crispra-2026:scale:genes",
+      "study_id": "crispra-2026",
+      "value": "19,839",
+      "unit": "genes",
+      "evidence_id": "crispra-2026:scale:genes",
+      "context": "Protein-coding genes targeted by the arrayed CRISPRa library."
+    },
+    {
+      "number_id": "crispra-2026:scale:perturbations",
+      "study_id": "crispra-2026",
+      "value": "22,442",
+      "unit": "perturbations",
+      "evidence_id": "crispra-2026:scale:perturbations",
+      "context": "Individual genetic perturbations measured by TR-FRET."
+    },
+    {
+      "number_id": "crispra-2026:hits:531",
+      "study_id": "crispra-2026",
+      "value": "531",
+      "unit": "genes",
+      "evidence_id": "crispra-2026:hits:531",
+      "context": "Genes whose activation significantly modulated PrPC abundance."
+    },
+    {
+      "number_id": "crispra-2026:validation:45of50",
+      "study_id": "crispra-2026",
+      "value": "45/50",
+      "unit": "validated_of_tested",
+      "evidence_id": "crispra-2026:validation:45of50",
+      "context": "Curated subset re-tested by TR-FRET and Western blot; 45 of 50 confirmed."
+    },
+    {
+      "number_id": "crispra-2026:validation:rate",
+      "study_id": "crispra-2026",
+      "value": "90",
+      "unit": "percent",
+      "evidence_id": "crispra-2026:validation:rate",
+      "context": "45/50 confirmation rate reported by the authors."
+    },
+    {
+      "number_id": "cad5-ko:screen:46plus21minus",
+      "study_id": "cad5-ko",
+      "value": "46/21",
+      "unit": "validated_positive_per_negative",
+      "evidence_id": "cad5-ko:screen:46plus21minus",
+      "context": "Validated regulators of surface PrPC in undifferentiated CAD5."
+    },
+    {
+      "number_id": "cad5-ko:screen:41plus13minus",
+      "study_id": "cad5-ko",
+      "value": "41/13",
+      "unit": "validated_positive_per_negative",
+      "evidence_id": "cad5-ko:screen:41plus13minus",
+      "context": "Validated regulators of surface PrPC in differentiated CAD5."
+    },
+    {
+      "number_id": "cad5-ko:core:23",
+      "study_id": "cad5-ko",
+      "value": "23",
+      "unit": "genes",
+      "evidence_id": "cad5-ko:core:23",
+      "context": "Core genes shared between undifferentiated and differentiated states."
+    },
+    {
+      "number_id": "cad5-ko:core:positive",
+      "study_id": "cad5-ko",
+      "value": "21",
+      "unit": "genes",
+      "evidence_id": "cad5-ko:core:positive",
+      "context": "Positive regulators among the 23 shared core genes."
+    },
+    {
+      "number_id": "cad5-ko:core:negative",
+      "study_id": "cad5-ko",
+      "value": "2",
+      "unit": "genes",
+      "evidence_id": "cad5-ko:core:negative",
+      "context": "Negative regulators among the 23 shared core genes."
+    },
+    {
+      "number_id": "cad5-ko:core:gpi_positive",
+      "study_id": "cad5-ko",
+      "value": "15/21",
+      "unit": "gpi_of_shared_positive",
+      "evidence_id": "cad5-ko:core:gpi_positive",
+      "context": "15 of the 21 shared positive regulators belong to GPI-anchor biosynthesis."
+    },
+    {
+      "number_id": "prion-integrated:intersection:gene_count",
+      "study_id": "prion-integrated",
+      "value": "1",
+      "unit": "genes",
+      "evidence_id": "prion-integrated:intersection:gene_count",
+      "context": "Named gene-level intersection between replicated GWAS loci and cad5 core; the single gene is PRNP, the assay readout (tautological)."
+    },
+    {
+      "number_id": "prion-integrated:intersection:crispra_symbols",
+      "study_id": "prion-integrated",
+      "value": "0",
+      "unit": "gene_symbols",
+      "evidence_id": "prion-integrated:intersection:crispra_symbols",
+      "context": "crispra gene symbols available for name matching under the metadata-only gate, although 531 hits exist."
+    },
+    {
+      "number_id": "nfl-mde:sigma:log",
+      "study_id": "nfl-mde",
+      "value": "0.6041",
+      "unit": "ln_sd",
+      "evidence_id": "nfl-mde:sigma:log",
+      "context": "sigma_log = ln(436/193)/1.349 from the Thompson 2018 IQR; assumes log-normal NfL."
+    },
+    {
+      "number_id": "nfl-mde:check:rho050_fold",
+      "study_id": "nfl-mde",
+      "value": "1.614",
+      "unit": "fold_change",
+      "evidence_id": "nfl-mde:check:rho050_fold",
+      "context": "The explicit model at rho=0.50 reproduces the old 2.80*sigma*sqrt(2/n) result exactly: the old figure was conditional on rho=0.5."
+    },
+    {
+      "number_id": "nfl-mde:mde:n30_rho000",
+      "study_id": "nfl-mde",
+      "value": "91",
+      "unit": "n_per_arm",
+      "evidence_id": "nfl-mde:mde:n30_rho000",
+      "context": "n per arm for -30% NfL at rho=0.00; 80% power, alpha 0.05 two-sided, 1:1."
+    },
+    {
+      "number_id": "nfl-mde:mde:n30_rho050",
+      "study_id": "nfl-mde",
+      "value": "46",
+      "unit": "n_per_arm",
+      "evidence_id": "nfl-mde:mde:n30_rho050",
+      "context": "n per arm for -30% NfL at rho=0.50, the assumption implicit in the previous report."
+    },
+    {
+      "number_id": "nfl-mde:mde:n30_rho090",
+      "study_id": "nfl-mde",
+      "value": "10",
+      "unit": "n_per_arm",
+      "evidence_id": "nfl-mde:mde:n30_rho090",
+      "context": "n per arm for -30% NfL at rho=0.90, the high-correlation scenario."
+    },
+    {
+      "number_id": "nfl-mde:sensitivity:n30_range",
+      "study_id": "nfl-mde",
+      "value": "10 a 91",
+      "unit": "n_per_arm_range",
+      "evidence_id": "nfl-mde:sensitivity:n30_range",
+      "context": "Full range over rho in [0.00, 0.90]; a 9-fold swing that public data cannot resolve."
+    },
+    {
+      "number_id": "nfl-mde:millesi:pubmed_hits",
+      "study_id": "nfl-mde",
+      "value": "0",
+      "unit": "pubmed_results",
+      "evidence_id": "nfl-mde:millesi:pubmed_hits",
+      "context": "Search: author Millesi x {Creutzfeldt-Jakob, prion, neurofilament}. Absence of evidence in one database on one date."
+    },
+    {
+      "number_id": "nfl-mde:thompson:patients",
+      "study_id": "nfl-mde",
+      "value": "6",
+      "unit": "patients",
+      "evidence_id": "nfl-mde:thompson:patients",
+      "context": "Longitudinal sub-study (16 samples, 49-685 days) published only as Figure 4; no per-patient values, no slope."
+    }
+  ]
+}

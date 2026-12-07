@@ -1,0 +1,27 @@
+{
+  "snapshot_id": "prion-integrated:external:stx6-multiomics",
+  "study_id": "prion-integrated",
+  "track": "public",
+  "kind": "external-literature-abstract-facts",
+  "retrieved": "2026-11-03",
+  "read_level": "abstract-only (PubMed/Consensus); full text not read",
+  "extraction_policy": "paraphrased abstract-level facts; no tables, figures or supplements; reuse terms of each article unverified",
+  "payload_included": false,
+  "recomputed_here": false,
+  "facts": {
+    "kucukali_2025_brain": {"pmid": "39865733", "doi": "10.1093/brain/awaf032", "design": "TWAS, PWAS and Bayesian colocalization between sCJD GWAS summary statistics and brain molecular QTLs"},
+    "kucukali_stx6": "Genetically increased STX6 expression (gene and protein) in brain is associated with higher sCJD risk; the risk-associated regulation is specific to oligodendrocytes.",
+    "kucukali_pdia4": "Genetically increased PDIA4 expression (gene and protein, unfolded protein response) is linked to higher sCJD risk, particularly in excitatory neurons.",
+    "kucukali_manf": "Higher MANF protein expression is associated with protection from sCJD.",
+    "jiang_2024_neurobiol_dis": {"pmid": "38996988", "doi": "10.1016/j.nbd.2024.106599", "design": "multi-omics-wide association, Mendelian randomization and colocalization using expression, methylation and pQTL data from blood and brain, with the Jones 2020 GWAS as outcome"},
+    "jiang_targets": "Five higher-evidence candidate targets: STX6, XYLT2, PDIA4, FUCA2 and KIAA1614.",
+    "jones_2023_stx6_ko": {"pmid": "37996040", "doi": "10.1016/j.nbd.2023.106363", "design": "Stx6 knockout mice inoculated with RML or ME7 prions"},
+    "jones_stx6_ko_result": "Stx6 knockout lengthened prion incubation by about 12 days (RML and ME7), with no difference in neuronal loss, spongiform change or PrP deposition at endpoint; effect described by the authors as supportive but modest.",
+    "jones_2020_lancet_neurol": {"pmid": "32949544", "note": "Already the basis of dcj-gwas; listed here only because Kucukali 2025 and Jiang 2024 reuse its summary statistics."}
+  },
+  "limits": [
+    "Abstract-level facts only; the three analyses are not independent of each other because they reuse the same sCJD GWAS summary statistics.",
+    "A gene named by a colocalization or MR analysis is a hypothesis about expression-mediated risk, not a validated therapeutic target.",
+    "Nothing here was recomputed by this project."
+  ]
+}
