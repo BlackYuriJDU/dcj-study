@@ -32,22 +32,28 @@ def main() -> int:
     if remoto:                                   # os .tbi vão para um temporário
         os.chdir(tempfile.mkdtemp(prefix="tbi_"))
     novos = {}
+    ausentes = []
     for r in regs:
         cache = F.DATA / F.nome_cache(r)
         if not cache.exists():
             estado = "sem cache (0 linhas registradas)" if r["linhas"] == 0 \
                 else "CACHE AUSENTE"
-            falhas += r["linhas"] != 0
-            sha, n = "-", 0
+            if r["linhas"] != 0:
+                falhas += 1
+                ausentes.append(r["dataset_id"])
+                sha, n = None, None      # nao regravar como se fosse vazio
+            else:
+                sha, n = "-", 0
         else:
             sha = F.sha256_arquivo(cache)
             n = len(cache.read_text().splitlines())
             ok = (sha == r["sha256"] and n == r["linhas"])
             estado = "ok" if ok else "DIVERGE do registrado"
             falhas += (not ok) and (not escrever)
-        novos[r["dataset_id"]] = (sha, n)
+        if sha is not None:
+            novos[r["dataset_id"]] = (sha, n)
         linha = f"{r['dataset_id']} {r['rotulo']:<20} n={r['n_amostras']:<4} " \
-                f"linhas={n:<5} sha256={sha[:12]}… {estado}"
+                f"linhas={str(n):<5} sha256={(sha or '-')[:12]}… {estado}"
         if remoto:
             try:
                 texto = F._consultar_remoto(r)
@@ -59,6 +65,11 @@ def main() -> int:
                 linha += f" · remoto: indisponível ({type(e).__name__})"
         print(linha)
     if escrever:
+        if ausentes:
+            print("[ERRO] --escrever recusado: cache ausente para "
+                  + ", ".join(ausentes)
+                  + " — regravar apagaria o hash registrado.", file=sys.stderr)
+            return 1
         linhas = F.PROVENIENCIA.read_text(encoding="utf-8").splitlines()
         cab = None
         for i, l in enumerate(linhas):

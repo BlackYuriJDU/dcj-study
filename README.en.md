@@ -52,7 +52,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 python -m pytest tests/ -q -rs     # full suite; no test may be skipped
-python pipeline/scripts/obter_gwas.py          # downloads the GWAS (188 MB) and checks its MD5
+make dados-gwas                    # downloads the GWAS (188 MB) and checks its MD5
 python pipeline/scripts/qc_gwas_gcst90001389.py
 python pipeline/scripts/analise_gse160208.py
 python pipeline/scripts/analise_gse140069.py
