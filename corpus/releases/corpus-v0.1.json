@@ -11,7 +11,7 @@
   "files": [
     {
       "path": "corpus/README.md",
-      "sha256": "sha256:c21c6736902a52b0bb3692c76961c710f5bd059d6c3de27ccb9e9a204bc07c32"
+      "sha256": "sha256:6a8fe147594d1eaecc37d6be604b2e6de5b269bcdf2d1dd0a55b046571f715e8"
     },
     {
       "path": "corpus/claims/README.md",
@@ -47,7 +47,7 @@
     },
     {
       "path": "corpus/evidence/README.md",
-      "sha256": "sha256:8b8223b84f200a4ab42c2f75d0ef54ff54f06136bde2ede693ae9f8594fb8a91"
+      "sha256": "sha256:69c086c4bd442f9398cf990b68350813ceaa16f5a0fbda84b0b8c025fbf02e2b"
     },
     {
       "path": "corpus/evidence/evidence.jsonl",
@@ -107,11 +107,11 @@
     },
     {
       "path": "corpus/releases/README.md",
-      "sha256": "sha256:10662c369e48debe1a82b0345718747c1da851a8d93c89d6c15f69c635c9e6dd"
+      "sha256": "sha256:584aaef063437ff0d2017f745935f3faaea3d2ea436ffec04b7e51bfc676d8fc"
     },
     {
       "path": "corpus/studies/INDEX.md",
-      "sha256": "sha256:98be78275b3c48263ef23bd4375e7f23d542e34e7ad355e52ff5358f279ffb82"
+      "sha256": "sha256:8a8b2744afe9fb6a6b7e1f97d31385ff9dd54384358a416098160ff2da7be97b"
     },
     {
       "path": "corpus/studies/cad5-ko.md",
@@ -147,17 +147,16 @@
     }
   ],
   "excluded": [
-    "MEMORIA.md",
-    "memory/",
-    "colaboracao/",
-    "ARQUIVO_COMPLETO.md",
-    "_PRIVADO_DCJ_NAO_COMPARTILHAR/"
+    "_PRIVADO_*/",
+    "*.bundle",
+    ".env*",
+    "pasted*",
+    ".tmp_docs/"
   ],
   "licenses": {
     "dcj-gwas": "GWAS Catalog / publica",
     "gse160208": "GEO / publica",
     "gse140069": "GEO / publica",
-    "caso-referencia": "projeto (simulado)",
     "crispra-2026": "CC-BY-NC 4.0 -> metadata-only (abstract-level; 0 gene symbols)",
     "cad5-ko": "CC BY 4.0 (main text extracted); supplement and Mendeley deposits unverified -> not extracted",
     "prion-integrated": "mista, por estudo"

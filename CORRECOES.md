@@ -260,16 +260,15 @@ PDF regenerado. **D3 (corrigido).** λGC = 1,0587 nos dois relatórios.
   chr1:180.949.780 (6,60×10⁻⁴⁷); o menor é 3,44×10⁻⁴⁷, em chr1:180.951.692.
 - **N4 (corrigido).** A tabela de λ por estrato do manuscrito trazia n em
   dobro em relação ao relatório.
-- **N5 (corrigido no que cita resultados).** O site ainda mostrava "60 miRNAs
-  significantes" (número da v1), "réplica exata" e a leitura "o sangue reflete
-  a periferia". Atualizado em português e inglês; o site não foi reimplantado.
+- **N5 (corrigido no que cita resultados).** A documentação antiga ainda
+  mostrava "60 miRNAs significantes" (número da v1), "réplica exata" e a
+  leitura "o sangue reflete a periferia". Atualizado em português e inglês.
 - **N6 (corrigido em 2026-12-03; ver a última seção).** A referência 2 do manuscrito tem título e terceiro
   autor diferentes dos que o próprio repositório registra para o mesmo DOI
   (`validacao_cruzada_gse160208_artigo_original.md`). Precisa de conferência na
   fonte.
 - **N7 (não tratado).** `README.en.md` ainda lista no mapa do repositório
-  arquivos que não são versionados (`ARQUIVO_COMPLETO.md`, `colaboracao/`,
-  `memory/`).
+  arquivos que não são versionados.
 - **N8 (não tratado).** `valida_offset_grch38_grch37.py` ainda casa variantes
   só pela posição; a conclusão dele (offset constante) não depende disso.
 

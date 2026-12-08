@@ -91,7 +91,7 @@ publicado, que não existe na literatura aberta que auditamos (R2).
   SDs de slope e ICs completos exigem texto completo/suplemento → v2.
 - Não buscamos literaturas não-inglesas nem registros de ensaio internos
   (dados longitudinais NfL do Minikel: mgh_prnp_freeze2 — sob pedido;
-  monitorado no protocolo do MEMORIA).
+  monitorado fora deste repositório).
 - ~~"Millesi 2024" (Sci Transl Med, NfL longitudinal sCJD)~~ — **encerrado em
   2026-10-28 como referência inexistente**: busca PubMed por autor `Millesi`
   × {Creutzfeldt-Jakob, príon, neurofilamento} retorna 0 resultados. Não é

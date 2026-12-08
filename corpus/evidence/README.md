@@ -31,7 +31,7 @@ Uma linha por evidência, em `evidence.jsonl`. Sem payload de fonte restrita; s�
 - `script` é opcional; quando presente, é relativo à raiz do projeto.
 - `value` é o valor textual exato; `unit` e `context` delimitam o significado.
 - `hash` é `sha256:<64 hex>` do arquivo em `source_path`.
-- O log de execução é local-only (`~/Documents/dcj-private/provenance/openscience/`); o corpus público não carrega `run_id`.
+- O log de execução é local-only; o corpus público não carrega `run_id`.
 - `license` é explícita; fonte restrita = metadata-only com `payload:false`.
 - Nunca incluir dados de paciente, segredos ou payload NC/GPL.
 

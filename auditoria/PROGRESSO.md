@@ -2,10 +2,9 @@
 
 Memória entre contextos. Ao retomar: ler este arquivo e `git log` da branch.
 
-> **Nota de 2026-12-07:** a limpeza pós-auditoria removeu o caso simulado, as
-> simulações e `rules/` do repo; o material privado foi movido para
-> `~/Documents/dcj-private/`. O corpus foi ingerido e a suíte final tem 196
-> testes. As referências ao caso abaixo são registro histórico da auditoria.
+> **Nota de 2026-12-08:** materiais fora do escopo de pesquisa foram removidos
+> do repo; material privado foi movido para fora do repositório. O corpus foi
+> ingerido e a suíte final tem 195 testes.
 
 - Dossiê: `auditoria/DOSSIE_AUDITORIA_DCJ_STUDY.md`
 - Branch de trabalho: `claude/new-session-ukxwtl` (designada pelo ambiente da
@@ -261,7 +260,7 @@ antes de um ajuste de pontuação no script). As três foram corrigidas no commi
 `coloc_meta_stx6.py` e exige saída igual ao relatório versionado.
 
 Não coberto por essa regeneração: `make pdf` (feito à parte, na onda 6), as
-simulações e os scripts do caso de referência (fora do escopo) e o script R
+materiais fora do escopo e o script R
 (rodado à parte com R 4.5.3 / coloc 5.2.3 num ambiente temporário).
 
 ## Decisão 9 — publicação da branch
@@ -302,10 +301,10 @@ Feito, em um clone novo do commit `1a214a8`:
 4. `coloc.abf` real (R 4.5.3, coloc 5.2.3) reexecutado no clone: saída idêntica,
    byte a byte, à versionada; diferença máxima por variante contra o código do
    projeto 1,1e-16.
-5. Dados de origem e `caso_referencia/` sem alteração em relação a `e0765256`
-   (`git diff --stat e0765256 -- caso_referencia pipeline/data` só lista a
+5. Dados de origem sem alteração em relação a `e0765256`
+   (`git diff --stat e0765256 -- pipeline/data` só lista a
    proveniência nova e os dois arquivos derivados da validação).
-6. Guardas: os 5 de privacidade e os 8 de integridade de citação/DOI são
+6. Guardas: os guards de privacidade e os 8 de integridade de citação/DOI são
    idênticos, função a função, aos do commit-base. Removidos de
    `test_consistencia_docs.py`: só os quatro que o dossiê manda substituir
    (T1, T3). Alterado: `test_offset_genomico_verificado_sem_exagero` (aceita

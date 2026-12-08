@@ -33,7 +33,7 @@ const SKIP = [
   /^corpus\/releases\/[^/]+\.json$/,
 ];
 
-const FORBIDDEN = /(^|\/)(?:MEMORIA\.md|ARQUIVO_COMPLETO\.md)$|(^|\/)(?:memory|colaboracao|_PRIVADO_DCJ_NAO_COMPARTILHAR)\//;
+const FORBIDDEN = /(^|\/)(?:_PRIVADO_|dcj-private)|(^|\/)[^/]*\.bundle$|(^|\/)\.env(\..*)?$|(^|\/)pasted[^/]*$/;
 
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
