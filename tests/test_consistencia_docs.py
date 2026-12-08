@@ -171,7 +171,7 @@ def test_nada_rastreado_esta_no_gitignore():
 # ---------------------------------------------------------------- citável
 def test_citation_tem_doi_e_autor():
     txt = ler("CITATION.cff")
-    assert "10.5281/zenodo.23173672" in txt, "DOI ausente no CITATION.cff"
+    assert "10.5281/zenodo.22164909" in txt, "DOI-conceito ausente no CITATION.cff"
     assert "Araújo" in txt and "Arthur" in txt
 
 
