@@ -1,0 +1,26 @@
+{
+  "snapshot_id": "prion-integrated:intersection:nominal",
+  "study_id": "prion-integrated",
+  "track": "public",
+  "kind": "derived-intersection",
+  "method": "Exact case-insensitive symbol match; mouse symbols upper-cased; no synonym expansion, no pathway expansion.",
+  "inputs": {
+    "gwas_replicated_loci": ["PRNP", "GAL3ST1", "STX6"],
+    "cad5_core_named_in_prose": ["PRNP", "MEN1", "MAB21L2", "HAND2", "DCAF7", "NPBWR1", "MEPCE", "MDH2"],
+    "cad5_core_unnamed_gpi": 15,
+    "cad5_core_total": 23,
+    "crispra_symbols_available": 0,
+    "gse160208_symbols_available": 10
+  },
+  "result": {
+    "intersection_genes": ["PRNP"],
+    "intersection_count": 1,
+    "informative": false,
+    "reason": "PRNP is the assay readout itself: a Prnp knockout must reduce surface PrP by construction (positive control). The match is tautological and carries no target-prioritisation value."
+  },
+  "not_computable": [
+    "crispra-2026: 531 hits were not extracted (CC BY-NC 4.0, open_access=false, metadata-only gate).",
+    "gse160208: only the top-10 upregulation list is in the corpus, not the full 800-gene panel, so a symbol-level match against the 23 core genes is not exhaustive."
+  ],
+  "retrieved": "2026-10-25"
+}

@@ -1,4 +1,10 @@
 pipeline/data/GCST90001389_buildGRCh37.tsv.gz
+pipeline/data/*.part
+# Índices tabix que o htslib baixa para o diretório corrente ao consultar o
+# eQTL Catalogue, e cache descartável da checagem de offset (derivados)
+*.tbi
+pipeline/data/offset_ensembl_cache.json
+.pytest_cache/
 *.zip
 __pycache__/
 dist/
@@ -44,3 +50,23 @@ pasted*.jpeg
 MEDRXIV-*.pdf
 MEDRXIV-*.pdf_Zone.Identifier
 bioRxiv-*.pdf
+# Ambiente virtual local (make install)
+.venv/
+
+# ---------------------------------------------------------------------------
+# DIRETORIO PRIVADO (2026-12-07)
+# O material de caso, as cartas e o backup pre-filter foram movidos para
+# ~/Documents/dcj-private/, fora do repositorio. As regras abaixo ficam como
+# defesa em profundidade: se algo for copiado de volta, nao entra no git.
+# ---------------------------------------------------------------------------
+_PRIVADO_*/
+*.bundle
+.env
+.env.*
+!.env.example
+
+# Estado de ferramentas locais (nunca faz parte da pesquisa)
+.opencode/
+.claude/
+.remember/
+.openscience/

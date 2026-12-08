@@ -1,0 +1,167 @@
+{
+  "release_id": "corpus-v0.1-draft",
+  "study_id": "prion-integrated",
+  "scope": "corpus",
+  "track": "public",
+  "status": "draft",
+  "generated_at": "2026-10-22",
+  "regenerated_at": "2026-12-08",
+  "approved_by": null,
+  "approved_at": null,
+  "files": [
+    {
+      "path": "corpus/README.md",
+      "sha256": "sha256:c21c6736902a52b0bb3692c76961c710f5bd059d6c3de27ccb9e9a204bc07c32"
+    },
+    {
+      "path": "corpus/claims/README.md",
+      "sha256": "sha256:63322dab18560aeca1cbdc5d11aed22107bc21c337be5ba91f7333b0d330081a"
+    },
+    {
+      "path": "corpus/claims/cad5-ko.md",
+      "sha256": "sha256:d29c27f3baeac58fdfccd1386bc2b16c939f19fe6033797804f303e56707dfab"
+    },
+    {
+      "path": "corpus/claims/crispra-2026.md",
+      "sha256": "sha256:583043a5049c224fca0ead6eaa1d833d7720acf762373fcedc45a5ad27313561"
+    },
+    {
+      "path": "corpus/claims/dcj-gwas.md",
+      "sha256": "sha256:59e798863b4fd621baeed2cf5a71d055ebd7f7fff425488c4ca22b290bc017fe"
+    },
+    {
+      "path": "corpus/claims/gse140069.md",
+      "sha256": "sha256:54774ffa8a849abbb087ca3d1cb85d9f47dba988cb17525a38c27e549ab0621f"
+    },
+    {
+      "path": "corpus/claims/gse160208.md",
+      "sha256": "sha256:7a1697317379ea8024be4cd73a1c9542dc9da062f85a62ae8904089b839d5bd7"
+    },
+    {
+      "path": "corpus/claims/nfl-mde.md",
+      "sha256": "sha256:09d7ae672b720618dc6228798875374c27caee6c814575eb8111684634a99560"
+    },
+    {
+      "path": "corpus/claims/prion-integrated.md",
+      "sha256": "sha256:a24795767476bc8b2c1d511e1b32e4f292f47d75faf6fa371f9cd88772ed295c"
+    },
+    {
+      "path": "corpus/evidence/README.md",
+      "sha256": "sha256:8b8223b84f200a4ab42c2f75d0ef54ff54f06136bde2ede693ae9f8594fb8a91"
+    },
+    {
+      "path": "corpus/evidence/evidence.jsonl",
+      "sha256": "sha256:ce6f64012a7f9998a70ae7deb17508958c5420e250fbea1ef048f0347a9d95fb"
+    },
+    {
+      "path": "corpus/evidence/external/cad5-ko.json",
+      "sha256": "sha256:3d075bbb857ff7930e407935f07df91952f8dde9948027e4b88cb6c9ba795f50"
+    },
+    {
+      "path": "corpus/evidence/external/crispra-2026.json",
+      "sha256": "sha256:90cd373372f28fb71ad63dc345c77f9cba455d0bb47e015da481a3be08f758bc"
+    },
+    {
+      "path": "corpus/evidence/external/intersection-prion-integrated.json",
+      "sha256": "sha256:cae65934fd8695f94f33c0ff08f6e9358e0e3069289b2a2ccfd6df0f8e48c0ab"
+    },
+    {
+      "path": "corpus/evidence/external/stx6-multiomics.json",
+      "sha256": "sha256:2a608619d916bf37b043ff86fcfcf30322450a8b24dfb7c56ddcfb3d5abc4ff0"
+    },
+    {
+      "path": "corpus/findings/README.md",
+      "sha256": "sha256:a1c0a047a2168155a8c928a637dfe07a2c43187905fc07b7c7978c3965ae2add"
+    },
+    {
+      "path": "corpus/findings/cad5-ko.md",
+      "sha256": "sha256:578e49b5e7b0438ced77f306916ae48807a96eb1d4dbb45fdbf5447af3ff7a42"
+    },
+    {
+      "path": "corpus/findings/crispra-2026.md",
+      "sha256": "sha256:74b685aa6468847cb0e6e46fc3bf6236faf90fcdc5dfe9fefe487ba90ca5c28b"
+    },
+    {
+      "path": "corpus/findings/dcj-gwas.md",
+      "sha256": "sha256:bada0f60a98ca31be533c3cb31eb7e889dfa13f437d6719fd130c8009f34bed5"
+    },
+    {
+      "path": "corpus/findings/gse140069.md",
+      "sha256": "sha256:f783ad6d3704fee1d401b4d4127d5e926fe9b70e6a25916b6cc4df7c006bf57a"
+    },
+    {
+      "path": "corpus/findings/gse160208.md",
+      "sha256": "sha256:52211b6e829bcf25b987390a60f75913cdbe89eb17a57ed6fefa55e7e6cb42f5"
+    },
+    {
+      "path": "corpus/findings/nfl-mde.md",
+      "sha256": "sha256:66d64c85a888bd8073c9dd736eb8aab2c5c36b2011f19058a34e4f01960ce08b"
+    },
+    {
+      "path": "corpus/findings/prion-integrated.md",
+      "sha256": "sha256:f9b73d4d614b254de3b7533b7082b65aca33df79ad159ca2d411b138d6ba0854"
+    },
+    {
+      "path": "corpus/numbers.json",
+      "sha256": "sha256:c3bcf21b03bf8ad1b526c232d6a366ac035a0acbe01ea0a350a05ad105a1af95"
+    },
+    {
+      "path": "corpus/releases/README.md",
+      "sha256": "sha256:10662c369e48debe1a82b0345718747c1da851a8d93c89d6c15f69c635c9e6dd"
+    },
+    {
+      "path": "corpus/studies/INDEX.md",
+      "sha256": "sha256:98be78275b3c48263ef23bd4375e7f23d542e34e7ad355e52ff5358f279ffb82"
+    },
+    {
+      "path": "corpus/studies/cad5-ko.md",
+      "sha256": "sha256:137475c4ad836ecfbda69069503c11a05e92b3a5255fd92dfa7cfbf4a821fc96"
+    },
+    {
+      "path": "corpus/studies/crispra-2026.md",
+      "sha256": "sha256:41e1e4677d726f448ee58840ba3e280428cb10ceb404bf82cdd803819a07245f"
+    },
+    {
+      "path": "corpus/studies/dcj-gwas.md",
+      "sha256": "sha256:5037ae5cf2f2218c205d19c6c7ac4b97380d44a25b5d77d658483864ff026f5f"
+    },
+    {
+      "path": "corpus/studies/gse140069.md",
+      "sha256": "sha256:61639bddecc72c02c90356d36ec7c9cdc0b77c60ae42b6075916bc85f5397b45"
+    },
+    {
+      "path": "corpus/studies/gse160208.md",
+      "sha256": "sha256:2cd944457bfc7023d1e433d646c4e9e54329736066d07cfee1c6419999d30ecc"
+    },
+    {
+      "path": "corpus/studies/nfl-mde.md",
+      "sha256": "sha256:d11459e71a38cac6970ddd6cff58426f3dd8e96561ebb723efd25b7bf4ae0a80"
+    },
+    {
+      "path": "corpus/studies/prion-integrated.md",
+      "sha256": "sha256:d763027cc3fd404bb49119dabbe2ba07565a137cd68a72e95598c9b552049ff2"
+    },
+    {
+      "path": "corpus/validation/README.md",
+      "sha256": "sha256:87559d1806de0ab504c8b864d275a781262c9d63286a374971e19b98fd1deafb"
+    }
+  ],
+  "excluded": [
+    "MEMORIA.md",
+    "memory/",
+    "colaboracao/",
+    "ARQUIVO_COMPLETO.md",
+    "_PRIVADO_DCJ_NAO_COMPARTILHAR/"
+  ],
+  "licenses": {
+    "dcj-gwas": "GWAS Catalog / publica",
+    "gse160208": "GEO / publica",
+    "gse140069": "GEO / publica",
+    "caso-referencia": "projeto (simulado)",
+    "crispra-2026": "CC-BY-NC 4.0 -> metadata-only (abstract-level; 0 gene symbols)",
+    "cad5-ko": "CC BY 4.0 (main text extracted); supplement and Mendeley deposits unverified -> not extracted",
+    "prion-integrated": "mista, por estudo"
+  },
+  "validation": "corpus/validation/corpus-v0.1.json",
+  "notes": "Draft do corpus v0.1 regenerado em 2026-10-28: 34 arquivos. Acrescenta o estudo nfl-mde (MDE do NfL como funcao da correlacao intra-sujeito): encerra a referencia fantasma Millesi, registra que o longitudinal de Thompson 2018 existe so como Figura 4, e substitui o n unico por uma faixa de sensibilidade (10 a 91 por braco para -30%). Nenhum dado novo; nenhum payload. approved_by nulo de proposito; --release deve falhar ate aprovacao explicita."
+}

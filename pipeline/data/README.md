@@ -1,0 +1,46 @@
+# pipeline/data — dados derivados e proveniência
+
+> Regra do projeto: dado bruto grande não entra no git; dado derivado pequeno
+> entra com fonte, licença e checksum. Nenhum dado de paciente.
+
+## O que está versionado
+
+| Arquivo | Origem | Licença / limite |
+|---|---|---|
+| `GSE160208_series_matrix.txt.gz` | GEO GSE160208 (cérebro, 47 amostras) | GEO público; verificar os termos da série antes de redistribuir |
+| `GSE140069_series_matrix.txt.gz` | GEO GSE140069 (sangue, 57 vs 48) | GEO público; verificar os termos da série |
+| `GSE140069_dados_processados.xlsx` | suplemento oficial dos autores do GSE140069 | GEO/suplemento; citar o artigo original |
+| `eqtl_*_stx6.tsv`, `sqtl_*_stx6.tsv` | eQTL Catalogue release 8 (recorte regional de STX6) | dados abertos do eQTL Catalogue; release, commit e SHA-256 em `proveniencia_qtl.tsv` |
+| `stx6_crosscheck_input.tsv`, `stx6_crosscheck_colocR_output.tsv` | derivados da meta-eQTL + `coloc.abf` (R 4.5.3, coloc 5.2.3) | derivados do projeto; ver `relatorio_validacao_coloc_R.md` |
+| `proveniencia_qtl.tsv` | metadados de release, commit, janela, URL e SHA-256 dos caches | metadados do projeto |
+| `mirtarbase_MTI_hsa5.csv` | subconjunto do miRTarBase 10.0 (5 miRNAs do estudo; miRNA humano; Functional MTI; qualquer espécie de alvo) | **não é o dump completo**; miRTarBase 10.0 (Huang et al., Nucleic Acids Res 2022); citar a fonte e verificar os termos antes de redistribuir |
+| `mde_nfl_slope.json` | saída de `mde_nfl_slope.py` | derivado do projeto |
+| `alphagenome_loci_plan.json` | plano de coordenadas GRCh37/GRCh38; nenhum score | derivado do projeto; AlphaGenome não executado |
+
+## O que NÃO está versionado
+
+- `GCST90001389_buildGRCh37.tsv.gz` (197 MB): baixado por
+  `pipeline/scripts/obter_gwas.py`, que confere o MD5
+  `071790d80ccae0b41adabc7e0eefbf53`. Fonte: GWAS Catalog/GCST90001389.
+- `offset_ensembl_cache.json`: cache descartável da checagem de offset.
+- `*.part`: download em andamento.
+- `*.tbi`: índices tabix baixados pelo htslib.
+
+## Como regenerar
+
+```bash
+python pipeline/scripts/obter_gwas.py                 # GWAS + MD5
+python pipeline/scripts/obter_mirtarbase.py --csv caminho/MTI.csv
+python pipeline/scripts/registra_proveniencia_qtl.py  # confere SHA-256 dos caches
+```
+
+O dump completo do miRTarBase não é redistribuído: o repo guarda apenas o
+subconjunto dos 5 miRNAs usado na análise de integração. O script
+`obter_mirtarbase.py --check` confere o subconjunto contra o dump, quando ele
+estiver disponível localmente.
+
+## Regra de licença
+
+Se a licença de uma fonte não estiver registrada, o dado entra como
+**metadata-only** (ID, data e hash), nunca como payload. Foi por isso que o dump
+de 24 MB do miRTarBase saiu do git em 2026-12-07.

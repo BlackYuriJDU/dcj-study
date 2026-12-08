@@ -1,0 +1,170 @@
+miRTarBase ID,miRNA,Species (miRNA),Target Gene,Target Gene (Entrez ID),Species (Target Gene),Experiments,Support Type,References (PMID)
+MIRT003328,hsa-miR-16-5p,hsa,BRCA1,672.0,hsa,Luciferase reporter assay,Functional MTI,19144710.0
+MIRT003050,hsa-let-7i-5p,hsa,TLR4,7099.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,17660297.0
+MIRT001800,hsa-miR-16-5p,hsa,BCL2,596.0,hsa,Luciferase reporter assay,Functional MTI,17877811.0
+MIRT001800,hsa-miR-16-5p,hsa,BCL2,596.0,hsa,Luciferase reporter assay,Functional MTI,17877811.0
+MIRT001800,hsa-miR-16-5p,hsa,BCL2,596.0,hsa,Luciferase reporter assay,Functional MTI,17877811.0
+MIRT001800,hsa-miR-16-5p,hsa,BCL2,596.0,hsa,Luciferase reporter assay,Functional MTI,17877811.0
+MIRT001225,hsa-miR-16-5p,hsa,CCND1,595.0,hsa,Western blot,Functional MTI,18483394.0
+MIRT001226,hsa-miR-16-5p,hsa,CCNE1,898.0,hsa,qRT-PCR//Luciferase reporter assay//Western blot,Functional MTI,19591824.0
+MIRT001226,hsa-miR-16-5p,hsa,CCNE1,898.0,hsa,qRT-PCR//Luciferase reporter assay//Western blot,Functional MTI,19591824.0
+MIRT001225,hsa-miR-16-5p,hsa,CCND1,595.0,hsa,qRT-PCR//Luciferase reporter assay//Western blot,Functional MTI,19591824.0
+MIRT001225,hsa-miR-16-5p,hsa,CCND1,595.0,hsa,qRT-PCR//Luciferase reporter assay//Western blot,Functional MTI,19591824.0
+MIRT000577,hsa-miR-93-5p,hsa,CDKN1A,1026.0,hsa,qRT-PCR//Luciferase reporter assay//Western blot,Functional MTI,19153141.0
+MIRT004332,hsa-miR-93-5p,hsa,KAT2B,8850.0,hsa,Western blot//Luciferase reporter assay,Functional MTI,18728182.0
+MIRT001800,hsa-miR-16-5p,hsa,BCL2,596.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,18449891.0
+MIRT001225,hsa-miR-16-5p,hsa,CCND1,595.0,hsa,qRT-PCR//flow//Western blot,Functional MTI,18701644.0
+MIRT001225,hsa-miR-16-5p,hsa,CCND1,595.0,hsa,qRT-PCR//flow//Luciferase reporter assay//Western blot,Functional MTI,18701644.0
+MIRT001225,hsa-miR-16-5p,hsa,CCND1,595.0,hsa,qRT-PCR//flow//Western blot,Functional MTI,18701644.0
+MIRT001225,hsa-miR-16-5p,hsa,CCND1,595.0,hsa,qRT-PCR//flow//Luciferase reporter assay//Western blot,Functional MTI,18701644.0
+MIRT000940,hsa-miR-16-5p,hsa,CCND3,896.0,hsa,qRT-PCR//flow//Luciferase reporter assay//Western blot,Functional MTI,18701644.0
+MIRT001226,hsa-miR-16-5p,hsa,CCNE1,898.0,hsa,qRT-PCR//flow//Luciferase reporter assay//Western blot,Functional MTI,18701644.0
+MIRT000939,hsa-miR-16-5p,hsa,CDK6,1021.0,hsa,qRT-PCR//flow//Luciferase reporter assay//Western blot,Functional MTI,18701644.0
+MIRT000940,hsa-miR-16-5p,hsa,CCND3,896.0,hsa,qRT-PCR//flow//Western blot,Functional MTI,18701644.0
+MIRT001226,hsa-miR-16-5p,hsa,CCNE1,898.0,hsa,qRT-PCR//flow//Western blot,Functional MTI,18701644.0
+MIRT000939,hsa-miR-16-5p,hsa,CDK6,1021.0,hsa,qRT-PCR//flow//Western blot,Functional MTI,18701644.0
+MIRT004410,hsa-miR-93-5p,hsa,TUSC2,11334.0,hsa,Luciferase reporter assay//Western blot,Functional MTI,19671678.0
+MIRT000577,hsa-miR-93-5p,hsa,CDKN1A,1026.0,hsa,qRT-PCR//Luciferase reporter assay//Western blot,Functional MTI,20190813.0
+MIRT000536,hsa-miR-16-5p,hsa,ACVR2A,92.0,hsa,Review//Luciferase reporter assay//Western blot,Functional MTI,20216554.0
+MIRT001225,hsa-miR-16-5p,hsa,CCND1,595.0,hsa,Luciferase reporter assay,Functional MTI,19549910.0
+MIRT001800,hsa-miR-16-5p,hsa,BCL2,596.0,hsa,Luciferase reporter assay,Functional MTI,18449891.0
+MIRT001225,hsa-miR-16-5p,hsa,CCND1,595.0,hsa,Luciferase reporter assay,Functional MTI,18701644.0
+MIRT000940,hsa-miR-16-5p,hsa,CCND3,896.0,hsa,Luciferase reporter assay,Functional MTI,18701644.0
+MIRT001226,hsa-miR-16-5p,hsa,CCNE1,898.0,hsa,Luciferase reporter assay,Functional MTI,18701644.0
+MIRT000939,hsa-miR-16-5p,hsa,CDK6,1021.0,hsa,Luciferase reporter assay,Functional MTI,18701644.0
+MIRT001225,hsa-miR-16-5p,hsa,CCND1,595.0,hsa,Luciferase reporter assay,Functional MTI,18483394.0
+MIRT001800,hsa-miR-16-5p,hsa,BCL2,596.0,hsa,Luciferase reporter assay,Functional MTI,17351108.0
+MIRT001800,hsa-miR-16-5p,hsa,BCL2,596.0,hsa,Luciferase reporter assay,Functional MTI,17707831.0
+MIRT001225,hsa-miR-16-5p,hsa,CCND1,595.0,hsa,Luciferase reporter assay,Functional MTI,18931683.0
+MIRT003430,hsa-miR-16-5p,hsa,WNT3A,89780.0,hsa,Luciferase reporter assay,Functional MTI,18931683.0
+MIRT004410,hsa-miR-93-5p,hsa,TUSC2,11334.0,hsa,Luciferase reporter assay,Functional MTI,19671678.0
+MIRT000577,hsa-miR-93-5p,hsa,CDKN1A,1026.0,hsa,Luciferase reporter assay,Functional MTI,19153141.0
+MIRT004332,hsa-miR-93-5p,hsa,KAT2B,8850.0,hsa,Luciferase reporter assay,Functional MTI,18728182.0
+MIRT003890,hsa-miR-16-5p,hsa,VEGFA,7422.0,hsa,Luciferase reporter assay//Western blot,Functional MTI,19144909.0
+MIRT003890,hsa-miR-16-5p,hsa,VEGFA,7422.0,hsa,Luciferase reporter assay//Western blot,Functional MTI,19144909.0
+MIRT003890,hsa-miR-16-5p,hsa,VEGFA,7422.0,hsa,Luciferase reporter assay//Western blot,Functional MTI,19144909.0
+MIRT001800,hsa-miR-16-5p,hsa,BCL2,596.0,hsa,Immunohistochemistry//Microarray//Western blot,Functional MTI,20643754.0
+MIRT001800,hsa-miR-16-5p,hsa,BCL2,596.0,hsa,Western blot,Functional MTI,20876285.0
+MIRT000021,hsa-miR-93-5p,hsa,TP53INP1,94241.0,hsa,Luciferase reporter assay//Western blot,Functional MTI,18974142.0
+MIRT000021,hsa-miR-93-5p,hsa,TP53INP1,94241.0,hsa,Luciferase reporter assay//Western blot,Functional MTI,18974142.0
+MIRT005360,hsa-miR-16-5p,hsa,PPM1D,8493.0,hsa,Northern blot//qRT-PCR//Western blot,Functional MTI,20668064.0
+MIRT001800,hsa-miR-16-5p,hsa,BCL2,596.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,16166262.0
+MIRT005086,hsa-miR-16-5p,hsa,CAPRIN1,4076.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,19250063.0
+MIRT000270,hsa-miR-16-5p,hsa,HMGA1,3159.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,19250063.0
+MIRT000270,hsa-miR-16-5p,hsa,HMGA1,3159.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,19250063.0
+MIRT001226,hsa-miR-16-5p,hsa,CCNE1,898.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,19250063.0
+MIRT001226,hsa-miR-16-5p,hsa,CCNE1,898.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,19250063.0
+MIRT001800,hsa-miR-16-5p,hsa,BCL2,596.0,hsa,Luciferase reporter assay//Western blot,Functional MTI,19269153.0
+MIRT002472,hsa-miR-93-5p,hsa,E2F1,1869.0,hsa,Luciferase reporter assay//Western blot,Functional MTI,19486339.0
+MIRT003890,hsa-miR-16-5p,hsa,VEGFA,7422.0,hsa,ELISA//Luciferase reporter assay,Functional MTI,18320040.0
+MIRT004055,hsa-miR-93-5p,hsa,VEGFA,7422.0,hsa,ELISA//Luciferase reporter assay,Functional MTI,18320040.0
+MIRT002472,hsa-miR-93-5p,hsa,E2F1,1869.0,hsa,Luciferase reporter assay//Microarray//Western blot,Functional MTI,18328430.0
+MIRT000577,hsa-miR-93-5p,hsa,CDKN1A,1026.0,hsa,Luciferase reporter assay//Microarray//Western blot,Functional MTI,18328430.0
+MIRT004470,hsa-miR-16-5p,hsa,TPPP3,51673.0,hsa,Luciferase reporter assay,Functional MTI,15131085.0
+MIRT004104,hsa-miR-93-5p,hsa,ITGB8,3696.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,20956944.0
+MIRT001800,hsa-miR-16-5p,hsa,BCL2,596.0,hsa,Western blot,Functional MTI,19903841.0
+MIRT000266,hsa-miR-16-5p,hsa,BMI1,648.0,hsa,Luciferase reporter assay//Western blot,Functional MTI,19903841.0
+MIRT004637,hsa-miR-16-5p,hsa,MYB,4602.0,hsa,Luciferase reporter assay//Microarray//qRT-PCR,Functional MTI,21205891.0
+MIRT005554,hsa-miR-16-5p,hsa,CHUK,1147.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,20711193.0
+MIRT004637,hsa-miR-16-5p,hsa,MYB,4602.0,hsa,Luciferase reporter assay//Microarray//qRT-PCR,Functional MTI,21205891.0
+MIRT004637,hsa-miR-16-5p,hsa,MYB,4602.0,hsa,Luciferase reporter assay//Microarray//qRT-PCR,Functional MTI,21205891.0
+MIRT004637,hsa-miR-16-5p,hsa,MYB,4602.0,hsa,Luciferase reporter assay//Microarray//qRT-PCR,Functional MTI,21205891.0
+MIRT005360,hsa-miR-16-5p,hsa,PPM1D,8493.0,hsa,Immunoblot//Luciferase reporter assay//Northern blot//Western blot,Functional MTI,20668064.0
+MIRT005764,hsa-miR-16-5p,hsa,TP53,7157.0,hsa,Immunoblot//Luciferase reporter assay,Functional MTI,21205967.0
+MIRT006216,hsa-miR-93-5p,hsa,PTEN,5728.0,hsa,GFP reporter assay//qRT-PCR//Western blot,Functional MTI,22465665.0
+MIRT006216,hsa-miR-93-5p,hsa,PTEN,5728.0,hsa,GFP reporter assay//qRT-PCR//Western blot,Functional MTI,22465665.0
+MIRT006373,hsa-let-7i-5p,hsa,SOCS1,8651.0,hsa,Luciferase reporter assay,Functional MTI,21742974.0
+MIRT006401,hsa-let-7i-5p,hsa,IL13,3596.0,hsa,Luciferase reporter assay,Functional MTI,21616524.0
+MIRT006373,hsa-let-7i-5p,hsa,SOCS1,8651.0,hsa,Luciferase reporter assay,Functional MTI,21742974.0
+MIRT006216,hsa-miR-93-5p,hsa,PTEN,5728.0,hsa,GFP reporter assay//qRT-PCR//Western blot,Functional MTI,22465665.0
+MIRT006216,hsa-miR-93-5p,hsa,PTEN,5728.0,hsa,GFP reporter assay//qRT-PCR//Western blot,Functional MTI,22465665.0
+MIRT006401,hsa-let-7i-5p,hsa,IL13,3596.0,hsa,Luciferase reporter assay,Functional MTI,21616524.0
+MIRT006534,hsa-miR-16-5p,hsa,ZYX,7791.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,21360639.0
+MIRT006534,hsa-miR-16-5p,hsa,ZYX,7791.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,21360639.0
+MIRT006373,hsa-let-7i-5p,hsa,SOCS1,8651.0,hsa,Luciferase reporter assay,Functional MTI,21742974.0
+MIRT006216,hsa-miR-93-5p,hsa,PTEN,5728.0,hsa,GFP reporter assay//qRT-PCR//Western blot,Functional MTI,22465665.0
+MIRT006216,hsa-miR-93-5p,hsa,PTEN,5728.0,hsa,GFP reporter assay//qRT-PCR//Western blot,Functional MTI,22465665.0
+MIRT006401,hsa-let-7i-5p,hsa,IL13,3596.0,hsa,Luciferase reporter assay,Functional MTI,21616524.0
+MIRT006534,hsa-miR-16-5p,hsa,ZYX,7791.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,21360639.0
+MIRT006534,hsa-miR-16-5p,hsa,ZYX,7791.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,21360639.0
+MIRT001478,hsa-miR-16-5p,hsa,ARL2,402.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,21199864.0
+MIRT001478,hsa-miR-16-5p,hsa,ARL2,402.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,21199864.0
+MIRT006651,hsa-miR-16-5p,hsa,NCOR2,9612.0,hsa,Luciferase reporter assay,Functional MTI,22292036.0
+MIRT006657,hsa-miR-16-5p,hsa,Ccnd1,58919.0,rno,Western blot,Functional MTI,20621999.0
+MIRT006751,hsa-miR-16-5p,hsa,AXIN2,8313.0,hsa,Luciferase reporter assay,Functional MTI,21501592.0
+MIRT006794,hsa-miR-16-5p,hsa,KDR,3791.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,21885851.0
+MIRT006795,hsa-miR-16-5p,hsa,FGFR1,2260.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,21885851.0
+MIRT003890,hsa-miR-16-5p,hsa,VEGFA,7422.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,21885851.0
+MIRT000270,hsa-miR-16-5p,hsa,HMGA1,3159.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,22139073.0
+MIRT006804,hsa-miR-16-5p,hsa,HMGA2,8091.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,22139073.0
+MIRT006870,hsa-miR-16-5p,hsa,PIM1,5292.0,hsa,Luciferase reporter assay,Functional MTI,22970245.0
+MIRT006912,hsa-miR-16-5p,hsa,IFNG,3458.0,hsa,Luciferase reporter assay//qRT-PCR,Functional MTI,22379033.0
+MIRT001226,hsa-miR-16-5p,hsa,CCNE1,898.0,hsa,Luciferase reporter assay,Functional MTI,23083510.0
+MIRT003890,hsa-miR-16-5p,hsa,VEGFA,7422.0,hsa,Luciferase reporter assay,Functional MTI,23083510.0
+MIRT003890,hsa-miR-16-5p,hsa,VEGFA,7422.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,23104180.0
+MIRT003890,hsa-miR-16-5p,hsa,VEGFA,7422.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,23104180.0
+MIRT007185,hsa-miR-93-5p,hsa,LATS2,26524.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,23111389.0
+MIRT007301,hsa-miR-16-5p,hsa,UNG,7374.0,hsa,Luciferase reporter assay,Functional MTI,23228472.0
+MIRT001426,hsa-miR-16-5p,hsa,PTGS2,5743.0,hsa,Luciferase reporter assay,Functional MTI,23226427.0
+MIRT003329,hsa-miR-16-5p,hsa,AKT3,10000.0,hsa,Luciferase reporter assay,Functional MTI,23233752.0
+MIRT003890,hsa-miR-16-5p,hsa,VEGFA,7422.0,hsa,Luciferase reporter assay,Functional MTI,23233752.0
+MIRT024114,hsa-let-7i-5p,hsa,COPS8,10920.0,hsa,Western blot,Functional MTI,21530537.0
+MIRT024115,hsa-let-7i-5p,hsa,COPS6,10980.0,hsa,Western blot,Functional MTI,21530537.0
+MIRT024116,hsa-let-7i-5p,hsa,GPS1,2873.0,hsa,Western blot,Functional MTI,21530537.0
+MIRT001800,hsa-miR-16-5p,hsa,BCL2,596.0,hsa,Western blot,Functional MTI,16166262.0
+MIRT031373,hsa-miR-16-5p,hsa,RECK,8434.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,24852767.0
+MIRT052901,hsa-miR-16-5p,hsa,SOX6,55553.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,24852767.0
+MIRT052990,hsa-miR-93-5p,hsa,Sp7,170574.0,mmu,ChIP-seq//EMSA//Luciferase reporter assay,Functional MTI,22467200.0
+MIRT053085,hsa-miR-93-5p,hsa,SLC2A4,6517.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,23493574.0
+MIRT053088,hsa-miR-16-5p,hsa,IGF1R,3480.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,23507142.0
+MIRT053089,hsa-miR-16-5p,hsa,RAF1,5894.0,hsa,Luciferase reporter assay//Western blot,Functional MTI,23507142.0
+MIRT053090,hsa-miR-16-5p,hsa,KRAS,3845.0,hsa,Luciferase reporter assay//Western blot,Functional MTI,23507142.0
+MIRT000266,hsa-miR-16-5p,hsa,BMI1,648.0,hsa,GFP reporter assay//Western blot,Functional MTI,23686310.0
+MIRT053282,hsa-let-7i-5p,hsa,BMP4,652.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,23454123.0
+MIRT053282,hsa-let-7i-5p,hsa,BMP4,652.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,23454123.0
+MIRT001800,hsa-miR-16-5p,hsa,BCL2,596.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,23907579.0
+MIRT053620,hsa-miR-16-5p,hsa,SLC6A4,6532.0,hsa,qRT-PCR//Western blot,Functional MTI,22940131.0
+MIRT053634,hsa-miR-93-5p,hsa,DAB2,1601.0,hsa,Flow//Luciferase reporter assay//Microarray//qRT-PCR//Western blot,Functional MTI,24037530.0
+MIRT053874,hsa-miR-93-5p,hsa,SMAD7,4092.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,22286770.0
+MIRT054255,hsa-miR-93-5p,hsa,ZBTB4,57659.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,22752225.0
+MIRT054284,hsa-miR-16-5p,hsa,YAP1,10413.0,hsa,Flow//Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,25743273.0
+MIRT054284,hsa-miR-16-5p,hsa,YAP1,10413.0,hsa,Flow//Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,25743273.0
+MIRT053634,hsa-miR-93-5p,hsa,DAB2,1601.0,hsa,Flow//Luciferase reporter assay//Microarray//qRT-PCR//Western blot//colony formation,Functional MTI,24037530.0
+MIRT027974,hsa-miR-93-5p,hsa,TGFBR2,7048.0,hsa,ELISA//Immunohistochemistry//Luciferase reporter assay//Microarray//qRT-PCR//Western blot,Functional MTI,24606633.0
+MIRT054896,hsa-miR-16-5p,hsa,SOX5,6660.0,hsa,Luciferase reporter assay//Western blot,Functional MTI,25305446.0
+MIRT054909,hsa-miR-16-5p,hsa,BIRC5,332.0,hsa,Immunoblot//Luciferase reporter assay//qRT-PCR,Functional MTI,23380758.0
+MIRT437345,hsa-let-7i-5p,hsa,IGF1,3479.0,hsa,Luciferase reporter assay//Western blot,Functional MTI,25305490.0
+MIRT437349,hsa-miR-16-5p,hsa,RICTOR,253260.0,hsa,Luciferase reporter assay,Functional MTI,25311506.0
+MIRT031485,hsa-miR-16-5p,hsa,MTOR,2475.0,hsa,Luciferase reporter assay,Functional MTI,25311506.0
+MIRT437463,hsa-miR-16-5p,hsa,BDNF,627.0,hsa,Luciferase reporter assay//qRT-PCR//Western blot,Functional MTI,24026226.0
+MIRT437857,hsa-let-7i-5p,hsa,AGO1,26523.0,hsa,Immunohistochemistry//Immunoprecipitaion//Luciferase reporter assay//Northern blot//qRT-PCR//Western blot,Functional MTI,23426184.0
+MIRT438738,hsa-miR-16-5p,hsa,WNT4,54361.0,hsa,qRT-PCR//Western blot//YFP expression,Functional MTI,24130753.0
+MIRT438551,hsa-let-7i-5p,hsa,ASCL1,429.0,hsa,ChIP-seq//GFP reporter assay//Immunocytochemistry//Immunohistochemistry//Luciferase reporter assay//qRT-PCR,Functional MTI,23884650.0
+MIRT438551,hsa-let-7i-5p,hsa,ASCL1,429.0,hsa,ChIP-seq//GFP reporter assay//Immunocytochemistry//Immunohistochemistry//Luciferase reporter assay//qRT-PCR,Functional MTI,23884650.0
+MIRT438550,hsa-let-7i-5p,hsa,NEUROG1,4762.0,hsa,ChIP-seq//GFP reporter assay//Immunocytochemistry//Immunohistochemistry//Luciferase reporter assay//qRT-PCR,Functional MTI,23884650.0
+MIRT001800,hsa-miR-16-5p,hsa,BCL2,596.0,hsa,Western blot,Functional MTI,24148817.0
+MIRT001225,hsa-miR-16-5p,hsa,CCND1,595.0,hsa,Western blot,Functional MTI,24148817.0
+MIRT265077,hsa-miR-16-5p,hsa,CHEK1,1111.0,hsa,Luciferase reporter assay//Western blot,Functional MTI,24336073.0
+MIRT031934,hsa-miR-16-5p,hsa,WEE1,7465.0,hsa,Luciferase reporter assay//Western blot,Functional MTI,24336073.0
+MIRT438087,hsa-miR-93-5p,hsa,CXCL8,3576.0,hsa,Luciferase reporter assay//qRT-PCR,Functional MTI,24433094.0
+MIRT031639,hsa-miR-16-5p,hsa,MAP7,9053.0,hsa,Luciferase reporter assay//Western blot//Microarray//qRT-PCR,Functional MTI,23941513.0
+MIRT031639,hsa-miR-16-5p,hsa,MAP7,9053.0,hsa,Luciferase reporter assay//Western blot//Microarray//qRT-PCR,Functional MTI,23941513.0
+MIRT032053,hsa-miR-16-5p,hsa,CDS2,8760.0,hsa,Luciferase reporter assay//Western blot//Microarray//qRT-PCR,Functional MTI,23941513.0
+MIRT032053,hsa-miR-16-5p,hsa,CDS2,8760.0,hsa,Luciferase reporter assay//Western blot//Microarray//qRT-PCR,Functional MTI,23941513.0
+MIRT031524,hsa-miR-16-5p,hsa,PRDM4,11108.0,hsa,Luciferase reporter assay//Western blot//Microarray//qRT-PCR,Functional MTI,23941513.0
+MIRT031524,hsa-miR-16-5p,hsa,PRDM4,11108.0,hsa,Luciferase reporter assay//Western blot//Microarray//qRT-PCR,Functional MTI,23941513.0
+MIRT438738,hsa-miR-16-5p,hsa,WNT4,54361.0,hsa,qRT-PCR//Western blot//YFP expression,Functional MTI,24130753.0
+MIRT438551,hsa-let-7i-5p,hsa,ASCL1,429.0,hsa,ChIP-seq//GFP reporter assay//Immunocytochemistry//Immunohistochemistry//Luciferase reporter assay//qRT-PCR,Functional MTI,23884650.0
+MIRT438551,hsa-let-7i-5p,hsa,ASCL1,429.0,hsa,ChIP-seq//GFP reporter assay//Immunocytochemistry//Immunohistochemistry//Luciferase reporter assay//qRT-PCR,Functional MTI,23884650.0
+MIRT438550,hsa-let-7i-5p,hsa,NEUROG1,4762.0,hsa,ChIP-seq//GFP reporter assay//Immunocytochemistry//Immunohistochemistry//Luciferase reporter assay//qRT-PCR,Functional MTI,23884650.0
+MIRT001800,hsa-miR-16-5p,hsa,BCL2,596.0,hsa,Western blot,Functional MTI,24148817.0
+MIRT001225,hsa-miR-16-5p,hsa,CCND1,595.0,hsa,Western blot,Functional MTI,24148817.0
+MIRT265077,hsa-miR-16-5p,hsa,CHEK1,1111.0,hsa,Luciferase reporter assay//Western blot,Functional MTI,24336073.0
+MIRT031934,hsa-miR-16-5p,hsa,WEE1,7465.0,hsa,Luciferase reporter assay//Western blot,Functional MTI,24336073.0
+MIRT438087,hsa-miR-93-5p,hsa,CXCL8,3576.0,hsa,Luciferase reporter assay//qRT-PCR,Functional MTI,24433094.0
+MIRT031639,hsa-miR-16-5p,hsa,MAP7,9053.0,hsa,Luciferase reporter assay//Western blot//Microarray//qRT-PCR,Functional MTI,23941513.0
+MIRT031639,hsa-miR-16-5p,hsa,MAP7,9053.0,hsa,Luciferase reporter assay//Western blot//Microarray//qRT-PCR,Functional MTI,23941513.0
+MIRT032053,hsa-miR-16-5p,hsa,CDS2,8760.0,hsa,Luciferase reporter assay//Western blot//Microarray//qRT-PCR,Functional MTI,23941513.0
+MIRT032053,hsa-miR-16-5p,hsa,CDS2,8760.0,hsa,Luciferase reporter assay//Western blot//Microarray//qRT-PCR,Functional MTI,23941513.0
+MIRT031524,hsa-miR-16-5p,hsa,PRDM4,11108.0,hsa,Luciferase reporter assay//Western blot//Microarray//qRT-PCR,Functional MTI,23941513.0
+MIRT031524,hsa-miR-16-5p,hsa,PRDM4,11108.0,hsa,Luciferase reporter assay//Western blot//Microarray//qRT-PCR,Functional MTI,23941513.0
