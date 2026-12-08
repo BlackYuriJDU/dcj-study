@@ -176,11 +176,11 @@ def test_citation_tem_doi_e_autor():
 
 
 def test_readme_badge_doi():
-    for readme in ("README.md", "README.en.md"):
+    for readme in ("README.md", "README.pt-BR.md", "README.es.md"):
         txt = ler(readme)
         assert "zenodo.22164909" in txt, f"badge DOI ausente em {readme}"
-    assert not re.search(r"60 miRNAs sig\b", ler("README.md")), \
-        "número v1 (60 miRNAs sig) voltou ao README"
+        assert not re.search(r"60 miRNAs sig\b", txt), \
+            f"número v1 (60 miRNAs sig) voltou ao {readme}"
 
 
 def test_doi_contaminado_nao_e_anunciado():
@@ -191,8 +191,9 @@ def test_doi_contaminado_nao_e_anunciado():
     antigo.
     """
     contaminado = "22164910"
-    for rel in ("CITATION.cff", "README.md", "README.en.md",
-                "preprint/manuscrito_preprint.md"):
+    docs = sorted(str(p.relative_to(BASE)) for p in (BASE / "docs").rglob("*.md"))
+    for rel in ("CITATION.cff", "README.md", "README.pt-BR.md", "README.es.md",
+                "preprint/manuscrito_preprint.md", *docs):
         assert contaminado not in ler(rel), (
             f"{rel} anuncia o DOI contaminado (10.5281/zenodo.{contaminado}) "
             f"— resolve para o arquivo anterior à limpeza de privacidade")

@@ -217,7 +217,7 @@ def test_idade_sem_atribuicao_percentual(ms):
 
 
 def test_promessas_de_reprodutibilidade(ms):
-    en = ler("README.en.md")
+    en = ler("README.md")
     assert "Everything here is reproducible from standard-library Python" not in en
     assert "pure stdlib" not in en
     assert "requirements.txt" in en and "make dados-gwas" in en
@@ -231,7 +231,7 @@ def test_readmes_citam_os_numeros_corrigidos(coloc):
     a, _ = coloc
     pp = a["res"]["pp"]
     s = {p12: x for p12, x in C.sensibilidade_p12(a["tg"], a["te"], "cc", "quant")}
-    en, pt = ler("README.en.md"), ler("README.md")
+    en, pt, es = ler("README.md"), ler("README.pt-BR.md"), ler("README.es.md")
     assert f"PP.H4 = {pp[4]:.2f}" in en and f"{s[1e-6][4]:.2f} with p12 = 1e-6" in en
     assert f"PP.H4 = {pp[4]:.2f}".replace("0.", "0,") in pt
     assert "2,156 samples" in en and "2.156 amostras" in pt
@@ -240,4 +240,6 @@ def test_readmes_citam_os_numeros_corrigidos(coloc):
     assert "CORRECOES.md" in en and "CORRECOES.md" in pt
     assert "Colocalization is not mediation" in en
     assert "Colocalização não é mediação" in pt
+    assert f"PP.H4 = {pp[4]:.2f}" in es and "2,156 muestras" in es
+    assert "CORRECOES.md" in es and "Colocalización no es mediación" in es
 

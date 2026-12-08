@@ -1,0 +1,102 @@
+# dcj-study — reanálise independente de dados públicos da DCJ
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22164909.svg)](https://doi.org/10.5281/zenodo.22164909)
+[![CI](https://github.com/BlackYuriJDU/dcj-study/actions/workflows/ci.yml/badge.svg)](https://github.com/BlackYuriJDU/dcj-study/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+[English](README.md) · **Português (Brasil)** · [Español](README.es.md)
+
+> **A doença de Creutzfeldt-Jakob esporádica (DCJ esporádica, sCJD)** é uma doença cerebral rara e fatal. Este repositório confere do zero, de forma aberta, três conjuntos de dados públicos sobre ela: o maior estudo genético (GWAS GCST90001389), um estudo de expressão no cérebro (GSE160208) e um de microRNA no sangue (GSE140069). Só dados públicos e anonimizados; nenhum paciente novo.
+
+**Autor:** Arthur Araújo da Silva · pesquisador independente · Brasil · [GitHub](https://github.com/BlackYuriJDU)
+
+> **Situação.** Rascunho de preprint v0.5, sem revisão por pares. A correção da colocalização de STX6 (§4.7) foi verificada por três implementações; falta a revisão de um geneticista estatístico ([issue #5](https://github.com/BlackYuriJDU/dcj-study/issues/5)).
+
+---
+
+## Escolha seu caminho
+
+| Você é… | Leia | O que encontra |
+|---|---|---|
+| Curioso, sem formação em ciência | [Guia do convidado](docs/pt-BR/convidados.md) | A história em palavras simples, sem jargão |
+| Cientista ou revisor | [Guia científico](docs/pt-BR/cientistas.md) | Dados, métodos, priors, sensibilidade, limites |
+| Desenvolvedor ou engenheiro | [Guia do desenvolvedor](docs/pt-BR/desenvolvedores.md) | O pipeline em forma de código: arquitetura, testes, gates |
+
+Os mesmos três guias existem em [English](docs/en/) e [Español](docs/es/).
+
+## Resultado em 30 segundos
+
+| Resultado | Valor |
+|---|---|
+| Variantes do GWAS analisadas | 6.314.492 (0 malformadas) |
+| Loci publicados reproduzidos | 3/3 — PRNP (p = 1,62×10⁻¹⁵), GAL3ST1 (6,18×10⁻¹⁰), STX6 (7,51×10⁻⁹) |
+| Inflação genômica (λGC) | 1,0587; gradiente entre estratos de MAF 0,0156 |
+| Fine-mapping de STX6 (massa do cluster líder, r² ≥ 0,8) | 90,5% (painéis ALL e EUR) |
+| Colocalização STX6 × eQTL cerebral (5 coortes; 2.156 amostras) | **PP.H4 = 0,98** com os priors padrão do `coloc`; 0,83 com p12 = 1e-6 |
+| Expressão cerebral (GSE160208) | 441 de 742 genes estimáveis com FDR < 0,05 |
+| miRNA no sangue (GSE140069) | 89 → 1 significativo após ajuste por idade, sexo e RIN |
+| Testes | 244, nenhum pulado no CI |
+
+**Colocalização não é mediação.** PP.H4 = 0,98 sustenta uma variante causal compartilhada entre o risco de DCJ e a expressão de STX6, sob um modelo de uma variante causal. Não mostra que a expressão de STX6 causa a doença, e reproduz — não descobre — o que Jones et al. (2020) e Küçükali et al. (2025) já publicaram.
+
+## A correção de novembro de 2026
+
+A v0.4 afirmava que o sinal de STX6 **não** colocalizava com a expressão de STX6 no cérebro (H3 ≈ 0,995). Estava errado, e o erro era do nosso próprio código: o termo H4 era multiplicado por p1·p2·p12 em vez de p12. Corrigido e conferido variante a variante contra o `coloc.abf` 5.2.3 do R, o resultado é PP.H4 = 0,98. Cada número que mudou está listado, antes e depois, em [`CORRECOES.md`](CORRECOES.md). O repositório mantém o erro registrado de propósito.
+
+## Como reproduzir
+
+Python 3.12+ e cerca de 1 GB de disco.
+
+```bash
+git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
+make install                 # .venv + requirements.txt com versões fixadas
+make test                    # 244 testes; o CI falha se algum for pulado
+make dados-gwas              # baixa o GWAS (188 MB) e confere o MD5
+make relatorios-offline      # análises de cérebro e sangue, sem rede
+make relatorios-gwas         # controle de qualidade do GWAS e colocalização
+```
+
+Os detalhes, inclusive as etapas que dependem de rede, estão no [guia do desenvolvedor](docs/pt-BR/desenvolvedores.md).
+
+## O que este projeto demonstra
+
+Para quem avalia o trabalho, não só a biologia:
+
+- **Reprodutibilidade como contrato.** Cada número central é recalculado por um teste; um livro-razão de evidências que falha fechado (`corpus/`) liga cada afirmação a um arquivo, uma linha e um SHA-256.
+- **Estatística a partir dos princípios.** O núcleo estatístico (`pipeline/lib/`) é Python só com biblioteca padrão, conferido contra o `coloc` do R, SciPy e statsmodels.
+- **Autocorreção pública.** Uma conclusão publicada errada foi encontrada, corrigida, reverificada e documentada, em vez de trocada em silêncio.
+- **Escopo honesto.** Cada resultado diz o que não mostra.
+
+## Mapa do repositório
+
+| Caminho | Conteúdo |
+|---|---|
+| `preprint/` | Manuscrito (v0.5, em inglês) e PDF |
+| `pipeline/lib/` | Núcleo estatístico: colocalização, harmonização, OLS, acesso a GWAS/eQTL |
+| `pipeline/scripts/` | Scripts de análise, QC, figuras e PDF |
+| `pipeline/reports/` | Relatórios com todos os números intermediários, e figuras |
+| `pipeline/data/` | Dados derivados pequenos, proveniência e checksums |
+| `tests/` | Testes que recalculam os resultados centrais |
+| `corpus/` | Livro-razão de evidências: estudos, afirmações, evidências, números, manifesto |
+| `docs/` | Os três guias de leitura, em três idiomas |
+| `research/` | Estado da arte e notas de literatura |
+| `auditoria/` | Dossiê da auditoria de novembro de 2026 |
+| `CORRECOES.md` | Correções v0.4 → v0.5 com valores de antes e depois |
+
+## Dados
+
+- **GWAS:** GCST90001389 (GWAS Catalog; 4.110 casos / 13.569 controles; 6.314.492 variantes; GRCh37). MD5 `071790d80ccae0b41adabc7e0eefbf53`.
+- **Expressão cerebral:** GSE160208 (GEO; 47 amostras; painel NanoString de 800 genes).
+- **miRNA no sangue:** GSE140069 (GEO; 57 casos, 48 controles).
+- **eQTL:** eQTL Catalogue release 8 (GTEx v10 DLPFC/cerebelo, CommonMind, ROSMAP, BrainSeq), SHA-256 em `pipeline/data/proveniencia_qtl.tsv`.
+- **LD:** 1000 Genomes fase 3, via Ensembl REST.
+
+## Citação, licença, ética
+
+- **Cite** pelo [`CITATION.cff`](CITATION.cff). O DOI-conceito [10.5281/zenodo.22164909](https://doi.org/10.5281/zenodo.22164909) sempre aponta para a versão mais recente; a v0.5 terá DOI de versão próprio ao ser lançada.
+- **Licença:** MIT para código e documentação ([`LICENSE`](LICENSE)).
+- **Ética:** pesquisa computacional apenas com dados públicos e anonimizados. Nada aqui é conselho médico; para decisões médicas, procure um neurologista. No Brasil, a DCJ é doença de notificação compulsória.
+
+## Contato
+
+[Issues](https://github.com/BlackYuriJDU/dcj-study/issues) · [GitHub](https://github.com/BlackYuriJDU)
