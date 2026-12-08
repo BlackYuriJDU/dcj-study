@@ -13,7 +13,7 @@
 | `eqtl_*_stx6.tsv`, `sqtl_*_stx6.tsv` | eQTL Catalogue release 8 (recorte regional de STX6) | dados abertos do eQTL Catalogue; release, commit e SHA-256 em `proveniencia_qtl.tsv` |
 | `stx6_crosscheck_input.tsv`, `stx6_crosscheck_colocR_output.tsv` | derivados da meta-eQTL + `coloc.abf` (R 4.5.3, coloc 5.2.3) | derivados do projeto; ver `relatorio_validacao_coloc_R.md` |
 | `proveniencia_qtl.tsv` | metadados de release, commit, janela, URL e SHA-256 dos caches | metadados do projeto |
-| `mirtarbase_MTI_hsa5.csv` | subconjunto do miRTarBase 10.0 (5 miRNAs do estudo; miRNA humano; Functional MTI; qualquer espécie de alvo) | **não é o dump completo**; miRTarBase 10.0 (Huang et al., Nucleic Acids Res 2022); citar a fonte e verificar os termos antes de redistribuir |
+| `mirtarbase_MTI_hsa5.csv` | subconjunto do miRTarBase 10.0 (5 miRNAs do estudo; miRNA humano; Functional MTI; qualquer espécie de alvo) | **não é o dump completo**; miRTarBase 10.0 (Huang et al., Nucleic Acids Res 2022); citação obrigatória. **Licença dos dados não confirmada** (2026-12-08): o site do miRTarBase não pôde ser consultado nesta verificação; o artigo de 2025 é CC BY-NC 4.0, o que não cobre o banco. Mantido provisoriamente porque a análise exploratória cérebro × sangue e 8 testes dependem dele; se os termos proibirem a redistribuição, sai do repo antes da release (issue #6) |
 | `mde_nfl_slope.json` | saída de `mde_nfl_slope.py` | derivado do projeto |
 | `alphagenome_loci_plan.json` | plano de coordenadas GRCh37/GRCh38; nenhum score | derivado do projeto; AlphaGenome não executado |
 
