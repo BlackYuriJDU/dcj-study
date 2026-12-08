@@ -298,3 +298,11 @@ nem conclusão muda.
 
 **PDF:** `preprint/manuscrito_preprint.pdf` não foi regenerado nesta mudança. Rodar `make pdf`
 antes do release.
+
+## Renumeração das seções de Resultados (2026-12-08)
+
+O manuscrito saltava de §4.5 para §4.7. As seções foram renumeradas sem mudança de conteúdo:
+§4.7 → §4.6 (colocalização STX6), §4.8 → §4.7 (splicing), §4.9 → §4.8 (clumping cego),
+§4.10 → §4.9 (ética e escopo). Referências cruzadas no manuscrito e nos três READMEs foram
+atualizadas. As menções a "§4.7" acima e em `auditoria/` referem-se à numeração antiga e foram
+mantidas como registro.

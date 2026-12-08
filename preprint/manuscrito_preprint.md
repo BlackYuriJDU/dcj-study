@@ -1,9 +1,9 @@
 # Independent reanalysis of the largest sporadic Creutzfeldt–Jakob disease genome-wide association study confirms all published loci and reproduces the colocalization of the STX6 signal with brain STX6 expression
 
 **Arthur Araújo da Silva** — Independent Researcher, Brazil
-*Preprint draft v0.5 — 2026-11-11 — target: bioRxiv*
+*Preprint draft v0.5 — 2026-12-08 — target: bioRxiv*
 
-> **Review pending.** The §4.7 correction (STX6 colocalization) was verified by three implementations, but human review by a statistical geneticist is still pending.
+> **Review pending.** The §4.6 correction (STX6 colocalization) was verified by three implementations, but human review by a statistical geneticist is still pending.
 
 *Independent data-organization initiative. This work uses only publicly deposited, anonymized
 datasets; it involves no patient-identifiable data and makes no clinical claim.*
@@ -138,7 +138,7 @@ Streaming parse of the compressed sumstats (single pass, constant memory). Malfo
 GRCh37 gene coordinates retrieved live from Ensembl REST (never from memory) for PRNP, STX6, GAL3ST1 windows (±50 kb around lead).
 
 ### 3.3 Approximate-Bayes-factor fine-mapping
-Per-variant Wakefield ABF [6] with prior variance W = 0.04 on log(OR): ABF_i = √(SE²/(SE²+W))·exp(χ²ᵢW/(2(SE²+W))). Regional posteriors πᵢ ∝ ABFᵢ. Because individual genotypes are unavailable, we report **cluster-level credible mass**: variants are grouped by pairwise r² ≥ 0.80 with the regional lead using Ensembl REST LD (1000G phase 3 ALL); posterior mass of the lead cluster versus remainder quantifies whether the signal is one haplotype block or dispersed. This is explicitly an approximation — joint models (SuSiE/FINEMAP) require genotypes.
+Per-variant Wakefield ABF [6] with prior variance W = 0.04 on log(OR): ABF_i = √(SE²/(SE²+W))·exp(χ²ᵢW/(2(SE²+W))). Regional posteriors πᵢ ∝ ABFᵢ. Because neither individual genotypes nor in-sample LD are available, we report **cluster-level credible mass**: variants are grouped by pairwise r² ≥ 0.80 with the regional lead using Ensembl REST LD (1000G phase 3 ALL); posterior mass of the lead cluster versus remainder quantifies whether the signal is one haplotype block or dispersed. This is explicitly an approximation. Joint multi-signal models such as SuSiE-RSS and FINEMAP accept summary statistics together with an LD matrix, but the deposited GWAS provides no in-sample LD; with a reference panel, LD mismatch can create or hide signals, so these models were not run here.
 
 ### 3.4 Expression analyses
 GSE160208: Welch t-tests on log₂-transformed normalized intensities, frontal-cortex-only contrasts, Benjamini–Hochberg FDR. The original authors' criteria (p < 0.05, q ≤ 0.06, |log₂FC| > 1) are applied with the order of the filters as an explicit parameter (FDR over the whole test universe followed by the magnitude filter, or magnitude filter first), alongside our FDR < 0.05 criterion. GSE140069: log₂(x+1) transform; primary model = OLS log₂ ~ group + sex + age + RIN, fitted by QR decomposition (covariates from the series matrix; the original publication adjusted age); sensitivity analyses unadjusted and detection-filtered. Effect sizes as Cohen's d. In both datasets a feature with no variance is not estimable: it receives no p-value and is excluded from the FDR universe, which is stated with every count (counts over all measured features, as used in v0.4, are given alongside). Group and sex categories and numeric covariates are validated on input. The t distribution, Welch test, BH procedure and least-squares fit are checked in the test suite against SciPy, statsmodels and NumPy.
@@ -201,7 +201,7 @@ method leaves unattributed.
 ### 4.5 Expression signatures: the brain count is reproduced under a stated filter order; the blood signature is fragile under covariate adjustment
 Brain GSE160208: 58 of the 800 panel genes have no variance in frontal cortex and are not estimable; 441 of the 742 estimable genes are FDR < 0.05 (315 up, 126 down; 437 when the FDR is computed over all 800 genes, as in v0.4). Under the original authors' criteria (p < 0.05, q ≤ 0.06, |log₂FC| > 1) the count depends on the order of the filters: it is 184, the published count, when the magnitude filter is applied before the FDR, and 183 when the FDR is computed over the whole test universe (CCL4 is the borderline gene). We therefore report this as reproducing the published count under a stated filter order; an earlier comparison with the authors' supplementary gene list (August 2026, not repeated for this version) found the same top-ranked genes in each direction. The authors' q-values were not reproduced, and this is not an exact replication of their procedure. Blood GSE140069: 74 of the 939 miRNAs are constant across all samples and are not estimable. Among the 865 estimable miRNAs, unadjusted log₂-Welch yields 89 FDR-significant miRNAs (12↑/77↓; 84, 10↑/74↓, in the v0.4 universe of 939); OLS adjusting age+sex+RIN leaves **1** (hsa-miR-500a-3p) in either universe. That survivor is a detected/not-detected effect: the miRNA is above the detection floor in 27 of 57 cases and 46 of 48 controls, so its coefficient of −7.9 log₂ units reflects the detection rate rather than a several-hundred-fold change in abundance. The four discovery miRNAs retain direction and nominal significance (p = 7×10⁻⁴–4×10⁻²) but only hsa-miR-93-5p survives FDR within the detection-filtered universe (q = 0.048). Cases were on average 12.8 years older than controls (66.4 vs 53.6, Cohen's d = 1.07) with lower RNA integrity (RIN 5.59 vs 6.50, d = −0.71) — a textbook confounding structure that the original paper partially addressed (age via Partek GSA). We also fitted each covariate separately (OLS, 865 estimable miRNAs): the group-only model gives 92 FDR-significant miRNAs; adding age alone leaves 4, RNA integrity alone 28, sex alone 94, and all three 1 (v0.4 universe: 88, 4, 26, 85 and 1). All variance-inflation factors are below 1.4, so the coefficients are separately estimable. These are counts of tests crossing a threshold under different models. They show that the unadjusted signal does not survive adjustment for age and that RNA integrity alone already removes most of it; they are not additive, and they do not measure a proportion of the effect attributable to age. The corresponding attribution in v0.4 is withdrawn. Age-restricted analyses within age-overlapping strata (50–70 years, residual gap +2.7 years) leave 5–7 miRNAs, but are underpowered at 22–29 controls per stratum and bound rather than resolve any residual effect. Finally, an exploratory cross-compartment test (not performed by either original study) asks whether experimentally validated human targets of the four discovery blood miRNAs and of hsa-miR-500a-3p are over-represented among the up-regulated brain genes. With each miRNA's targets restricted to genes on the testable panel (N = 742, of which 315 are up-regulated), three miRNAs are testable: they have 13, 6 and 3 targets on the panel, of which 6, 3 and 1 are up-regulated (hypergeometric p = 0.50, 0.51 and 0.81); the other two have no validated target on the panel and cannot be tested. With so few targets and 42% of the panel up-regulated, the test has little power, and the null result neither supports nor argues against a relationship between the blood miRNAs and the cerebral transcriptional programme. (Version 0.4 ran this test with all genome-wide targets against N = 800, which gave incorrect expected counts and p-values.)
 
-### 4.7 Colocalization: support for a causal variant shared by the STX6 GWAS signal and the brain STX6 eQTL
+### 4.6 Colocalization: support for a causal variant shared by the STX6 GWAS signal and the brain STX6 eQTL
 Colocalization within a single GTEx tissue is power-limited (largest eQTL |z| = 3.8 in either
 tissue; concordant effect direction at 78–81% of variants). The five-cohort meta-eQTL is more
 informative: it makes the lead GWAS variant a **genome-wide significant STX6 eQTL
@@ -250,7 +250,7 @@ novelty.
 (H₄ = 0.9796, H₃ = 0.0204). Version 0.4 reported H₃ = 0.995 from an erroneous formula; see the
 correction notice at the top of this document.
 
-### 4.8 Splicing: no significant cis-sQTL for STX6 detected in any of the five brain cohorts
+### 4.7 Splicing: no significant cis-sQTL for STX6 detected in any of the five brain cohorts
 The eQTL Catalogue release 8 provides leafcutter splicing-QTL summary statistics for the same five
 brain cohorts. We scanned every significant intron-cluster whose cis window intersects the STX6
 region, harmonised variants to the GWAS and ran the colocalization per cohort × cluster
@@ -274,7 +274,7 @@ these five cohorts, we detected no splicing signal at STX6 to interpret.* A clai
 relative importance of expression versus splicing at this locus would require either unfiltered
 sQTL statistics or a cohort with adequate power for splicing effects.
 
-### 4.9 Blind clumping rediscovers all published loci
+### 4.8 Blind clumping rediscovers all published loci
 The blind scan produced 35 independent clusters; the top three are exactly PRNP (chr20:4,672,307;
 p = 1.62×10⁻¹⁵), GAL3ST1 (chr22:30,950,360; p = 6.18×10⁻¹⁰) and STX6 (chr1:180,961,245;
 p = 7.51×10⁻⁹) — **3/3 known loci rediscovered without any locus hint**, in correct significance
@@ -285,7 +285,7 @@ multi-omic analysis [4]. We re-observe it because an unbiased scan recovers it i
 which is a useful check on the analysis rather than a discovery; it still requires independent
 replication in a cohort with adequate power.
 
-### 4.10 Ethics and scope
+### 4.9 Ethics and scope
 No individual-level human data were generated or obtained beyond public deposits; no patient-identifiable information was processed. This work is a verification contribution and makes no clinical claims.
 
 ## 5. Discussion
@@ -303,7 +303,7 @@ built from eQTL Catalogue release 8 (2,156 samples), which makes the GWAS lead v
 genome-wide significant STX6 eQTL (p = 7.60×10⁻⁴⁷) with concordant effect direction in 89% of
 regional variants, and an approximate-Bayes-factor colocalization that gives a posterior
 probability of 0.98 for a shared causal variant under the default priors — 0.83 with a ten-fold
-smaller p₁₂, and stable to the effect prior, the meta-analysis model and the cohort set (§4.7).
+smaller p₁₂, and stable to the effect prior, the meta-analysis model and the cohort set (§4.6).
 This is corroboration of the published signal from an independent eQTL resource, not a new
 mechanistic claim: colocalization supports a shared variant under a single-causal-variant model
 and is not evidence of mediation. Version 0.4 of this preprint reached the opposite reading
@@ -328,12 +328,12 @@ Methodologically, the statistical core of this project (Bayes factors, colocaliz
 Finally, our cluster-level credible analysis shows the STX6 signal is one cohesive LD block whose posterior mass concentrates on the lead haplotype rather than dispersing across independent false positives. Formal joint fine-mapping with individual genotypes remains the gold standard; we offer ours as the honest ceiling achievable from summary statistics alone.
 
 ## 6. Limitations
-- Summary-statistics-only: no conditional/joint fine-mapping; cluster-level inference only.
+- Summary statistics without in-sample LD: no conditional/joint fine-mapping (SuSiE-RSS/FINEMAP with reference LD were not run); cluster-level inference only.
 - Expression datasets lack individual-level covariates for GSE160208 (no age/PMI metadata).
 - Our OLS implementation cannot reproduce Partek's gene-specific variance correction; differences in Section 4.5 may partly reflect estimator choice.
 - Colocalization assumes at most one causal variant per trait in the region and does not model LD. The H₄ posterior is sensitive to p₁₂ (0.98 with the default 10⁻⁵; 0.83 with 10⁻⁶), and within a block in near-perfect LD part of the H₃/H₄ separation comes from the prior. A high H₄ supports a shared causal variant; it is not evidence of mediation.
 - The two GTEx tissues share donors and are not independent cohorts; on their own they give H₄ of 0.70 and 0.57. The check against `coloc.abf` validates the implementation, not the model.
-- This version corrects an error that reversed the colocalization conclusion of v0.4. No statistical geneticist has reviewed the corrected §4.7.
+- This version corrects an error that reversed the colocalization conclusion of v0.4. No statistical geneticist has reviewed the corrected §4.6.
 - Brain eQTL cohorts (DLPFC/cerebellum, adult) only approximate the affected tissue and cell types in sCJD; cell-type-specific (e.g. microglial) eQTL may differ.
 - Single-author independent initiative; peer review pending (bioRxiv DOI upon submission).
 
@@ -350,7 +350,7 @@ input checksums are version-controlled at https://github.com/BlackYuriJDU/dcj-st
 are recorded in `CORRECOES.md`). The inferential statistics — approximate Bayes factors and
 colocalization, the t distribution, Benjamini–Hochberg FDR, Welch's test, ordinary least squares
 — are implemented from first principles in standard-library Python and checked in the test suite
-against independent references: `coloc.abf` 5.2.3 output for colocalization (§4.7), and SciPy,
+against independent references: `coloc.abf` 5.2.3 output for colocalization (§4.6), and SciPy,
 statsmodels and NumPy for the rest. External libraries: openpyxl (tabular input), matplotlib
 (figures), reportlab (PDF), pysam/htslib (remote tabix access to eQTL summary statistics), and
 NumPy, SciPy and statsmodels (tests). Versions are pinned in `requirements.txt`. The GWAS
