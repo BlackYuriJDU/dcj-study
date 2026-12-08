@@ -109,15 +109,28 @@ def _consultar_remoto(reg):
     return "\n".join(linhas)
 
 
+def _conferir(dados, reg, origem):
+    """Fail-closed: o conteúdo tem de ter o SHA-256 registrado na proveniência."""
+    got = hashlib.sha256(dados).hexdigest()
+    if got != reg["sha256"]:
+        raise SystemExit(
+            f"[ERRO] {origem} de {reg['dataset_id']}: SHA-256 {got[:12]}… difere do "
+            f"registrado ({reg['sha256'][:12]}…) em {PROVENIENCIA.name}. "
+            "Nada foi lido; rode registra_proveniencia_qtl.py para diagnosticar.")
+
+
 def _texto_cache(reg):
     cache = DATA / nome_cache(reg)
     if cache.exists():
-        return cache.read_text()
+        dados = cache.read_bytes()
+        _conferir(dados, reg, f"cache {cache.name}")
+        return dados.decode("utf-8")
     if reg["linhas"] == 0:
         return ""                       # dataset sem pares na janela (registrado)
     texto = _consultar_remoto(reg)
-    if texto:
-        cache.write_text(texto)
+    dados = texto.encode("utf-8")
+    _conferir(dados, reg, "download do eQTL Catalogue")
+    cache.write_bytes(dados)            # bytes: sem tradução de fim de linha
     return texto
 
 

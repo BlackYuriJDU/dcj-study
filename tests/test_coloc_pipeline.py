@@ -241,3 +241,55 @@ def test_relatorio_por_tecido_cita_os_numeros_recalculados(analise):
                       r"\*\*PP\.H4 = ([\d.]+)\*\*", txt, re.S)
         assert m, qtd
         assert float(m.group(1)) == pytest.approx(pp[4], abs=2e-3)
+
+
+# ------------------------------------------------ issue #6: cache conferido
+def _copiar_caches(tmp_path, monkeypatch):
+    import shutil
+    for p in F.DATA.glob("*qtl_*_stx6.tsv"):
+        shutil.copy(p, tmp_path / p.name)
+    monkeypatch.setattr(F, "DATA", tmp_path)
+
+
+def test_cache_qtl_integro_e_lido(tmp_path, monkeypatch):
+    _copiar_caches(tmp_path, monkeypatch)
+    reg = F.datasets("ge")[0]
+    assert len(F.ler_eqtl(reg)) == reg["linhas"]
+
+
+def test_cache_qtl_alterado_e_recusado(tmp_path, monkeypatch):
+    """Issue #6 (fontes_qtl.py:114): a análise lia os caches sem conferir o
+    SHA-256 registrado na proveniência; um cache trocado entrava calado."""
+    _copiar_caches(tmp_path, monkeypatch)
+    reg = F.datasets("ge")[0]
+    cache = tmp_path / F.nome_cache(reg)
+    linhas = cache.read_text().splitlines()
+    cache.write_text("\n".join(linhas[:-1]))          # perde uma variante
+    with pytest.raises(SystemExit, match="SHA-256"):
+        F.ler_eqtl(reg)
+
+
+def test_download_divergente_nao_vira_cache(tmp_path, monkeypatch):
+    """Sem cache, o texto baixado só é gravado se bater com o SHA-256."""
+    _copiar_caches(tmp_path, monkeypatch)
+    reg = F.datasets("ge")[0]
+    (tmp_path / F.nome_cache(reg)).unlink()
+    monkeypatch.setattr(F, "_consultar_remoto", lambda r: "1\tA\tG\trs1\t0.5\t0.1\t0.1\t0.2")
+    with pytest.raises(SystemExit, match="SHA-256"):
+        F.ler_eqtl(reg)
+    assert not (tmp_path / F.nome_cache(reg)).exists()
+
+
+def test_proveniencia_remota_indisponivel_falha(monkeypatch, capsys):
+    """Issue #6 (registra_proveniencia_qtl.py:58): sem rede, --remoto saía 0
+    como se a conferência tivesse passado."""
+    sys.path.insert(0, str(BASE / "pipeline" / "scripts"))
+    import registra_proveniencia_qtl as R
+
+    def sem_rede(reg):
+        raise OSError("sem rede")
+    monkeypatch.setattr(R.F, "_consultar_remoto", sem_rede)
+    monkeypatch.setattr(R.os, "chdir", lambda p: None)
+    monkeypatch.setattr(sys, "argv", ["registra_proveniencia_qtl.py", "--remoto"])
+    assert R.main() == 1
+    assert "indisponível" in capsys.readouterr().out
