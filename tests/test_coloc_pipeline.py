@@ -241,3 +241,100 @@ def test_relatorio_por_tecido_cita_os_numeros_recalculados(analise):
                       r"\*\*PP\.H4 = ([\d.]+)\*\*", txt, re.S)
         assert m, qtd
         assert float(m.group(1)) == pytest.approx(pp[4], abs=2e-3)
+
+
+# ------------------------------------------------ issue #6: cache conferido
+def _copiar_caches(tmp_path, monkeypatch):
+    import shutil
+    for p in F.DATA.glob("*qtl_*_stx6.tsv"):
+        shutil.copy(p, tmp_path / p.name)
+    monkeypatch.setattr(F, "DATA", tmp_path)
+
+
+def test_cache_qtl_integro_e_lido(tmp_path, monkeypatch):
+    _copiar_caches(tmp_path, monkeypatch)
+    reg = F.datasets("ge")[0]
+    assert len(F.ler_eqtl(reg)) == reg["linhas"]
+
+
+def test_cache_qtl_alterado_e_recusado(tmp_path, monkeypatch):
+    """Issue #6 (fontes_qtl.py:114): a análise lia os caches sem conferir o
+    SHA-256 registrado na proveniência; um cache trocado entrava calado."""
+    _copiar_caches(tmp_path, monkeypatch)
+    reg = F.datasets("ge")[0]
+    cache = tmp_path / F.nome_cache(reg)
+    linhas = cache.read_text().splitlines()
+    cache.write_text("\n".join(linhas[:-1]))          # perde uma variante
+    with pytest.raises(SystemExit, match="SHA-256"):
+        F.ler_eqtl(reg)
+
+
+def test_download_divergente_nao_vira_cache(tmp_path, monkeypatch):
+    """Sem cache, o texto baixado só é gravado se bater com o SHA-256."""
+    _copiar_caches(tmp_path, monkeypatch)
+    reg = F.datasets("ge")[0]
+    (tmp_path / F.nome_cache(reg)).unlink()
+    monkeypatch.setattr(F, "_consultar_remoto", lambda r: "1\tA\tG\trs1\t0.5\t0.1\t0.1\t0.2")
+    with pytest.raises(SystemExit, match="SHA-256"):
+        F.ler_eqtl(reg)
+    assert not (tmp_path / F.nome_cache(reg)).exists()
+
+
+def test_proveniencia_remota_indisponivel_falha(monkeypatch, capsys):
+    """Issue #6 (registra_proveniencia_qtl.py:58): sem rede, --remoto saía 0
+    como se a conferência tivesse passado."""
+    sys.path.insert(0, str(BASE / "pipeline" / "scripts"))
+    import registra_proveniencia_qtl as R
+
+    def sem_rede(reg):
+        raise OSError("sem rede")
+    monkeypatch.setattr(R.F, "_consultar_remoto", sem_rede)
+    monkeypatch.setattr(R.os, "chdir", lambda p: None)
+    monkeypatch.setattr(sys, "argv", ["registra_proveniencia_qtl.py", "--remoto"])
+    assert R.main() == 1
+    assert "indisponível" in capsys.readouterr().out
+
+
+# ------------------------------- issue #6: identidade da entrada do R
+def _entrada_mini(tmp_path, linhas):
+    p = tmp_path / "entrada.tsv"
+    p.write_text("pos_b37\tref\talt\tbeta_gwas\n"
+                 + "".join(f"{pos}\t{r}\t{a}\t0.1\n" for pos, r, a in linhas))
+    return p
+
+
+def test_saida_r_com_posicao_repetida_e_recusada(tmp_path):
+    """Issue #6 (crosscheck_coloc_R.py:186): sem alelos, uma posição repetida
+    (sítio multialélico) sobrescrevia uma variante pela outra, calada."""
+    sys.path.insert(0, str(BASE / "pipeline" / "scripts"))
+    import crosscheck_coloc_R as X
+    saida = tmp_path / "r.tsv"
+    saida.write_text("# coloc.abf: teste\npos_b37\tPP4_colocR\n10\t0.1\n10\t0.2\n")
+    with pytest.raises(SystemExit, match="repetida"):
+        X.ler_saida_r(saida)
+
+
+def test_saida_r_com_alelos_confere_a_entrada(tmp_path):
+    """Issue #6 (coloc_crosscheck_R.R:58): com ref/alt na saída do R, cada
+    variante é conferida contra a entrada antes da comparação."""
+    sys.path.insert(0, str(BASE / "pipeline" / "scripts"))
+    import crosscheck_coloc_R as X
+    entrada = _entrada_mini(tmp_path, [(10, "A", "G"), (20, "C", "T")])
+    ok = tmp_path / "ok.tsv"
+    ok.write_text("pos_b37\tref\talt\tPP4_colocR\n10\tA\tG\t0.1\n20\tC\tT\t0.9\n")
+    assert X.ler_saida_r(ok, entrada) == {10: 0.1, 20: 0.9}
+    trocado = tmp_path / "trocado.tsv"
+    trocado.write_text("pos_b37\tref\talt\tPP4_colocR\n10\tA\tG\t0.1\n20\tC\tA\t0.9\n")
+    with pytest.raises(SystemExit, match="alelos"):
+        X.ler_saida_r(trocado, entrada)
+
+
+def test_saida_r_de_outra_entrada_e_recusada_pelo_md5(tmp_path):
+    sys.path.insert(0, str(BASE / "pipeline" / "scripts"))
+    import crosscheck_coloc_R as X
+    entrada = _entrada_mini(tmp_path, [(10, "A", "G")])
+    saida = tmp_path / "r.tsv"
+    saida.write_text("# coloc.abf: teste; input_md5=00000000000000000000000000000000\n"
+                     "pos_b37\tref\talt\tPP4_colocR\n10\tA\tG\t0.1\n")
+    with pytest.raises(SystemExit, match="MD5"):
+        X.ler_saida_r(saida, entrada)

@@ -271,3 +271,35 @@ def test_relatorio_da_meta_eqtl_e_o_que_o_script_gera(tmp_path, monkeypatch, cap
         (BASE / "pipeline" / "reports" / nome).read_text(encoding="utf-8")), (
         f"{nome} está defasado em relação a coloc_meta_stx6.py — "
         "rode `make relatorios-gwas`")
+
+
+def test_lambda_gc_mediana_com_n_par():
+    """Com n par a mediana é a média dos dois valores do meio, não o maior
+    deles. Issue #6, gwas_fonte.py:31."""
+    M = GF.MEDIANA_CHI2_1GL
+    assert GF.lambda_gc([1.0, 2.0, 3.0, 4.0]) * M == pytest.approx(2.5)
+    assert GF.lambda_gc([1.0, 2.0, 3.0]) * M == pytest.approx(2.0)
+
+
+def test_obter_gwas_parcial_completo_nao_trava_em_416(tmp_path, monkeypatch):
+    """Issue #6 (obter_gwas.py:59): um .part já completo faz o pedido com
+    Range começar no fim do arquivo; o servidor responde 416 e o script
+    insistia até desistir. Agora o 416 devolve o parcial para o MD5 decidir."""
+    import urllib.error
+    sys.path.insert(0, str(BASE / "pipeline" / "scripts"))
+    import obter_gwas as O
+    gz = tmp_path / "gwas.tsv.gz"
+    parcial = tmp_path / "gwas.tsv.gz.part"
+    parcial.write_bytes(b"x" * 100)
+    monkeypatch.setattr(O, "GWAS_GZ", gz)
+    chamadas = []
+
+    def urlopen(req, timeout=None):
+        chamadas.append(req.get_header("Range"))
+        raise urllib.error.HTTPError(req.full_url, 416, "Range Not Satisfiable",
+                                     {}, None)
+    monkeypatch.setattr(O.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr("time.sleep", lambda s: None)
+    assert O.baixar() == parcial
+    assert chamadas == ["bytes=100-"]
+    assert parcial.read_bytes() == b"x" * 100

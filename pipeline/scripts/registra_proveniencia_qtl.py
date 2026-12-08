@@ -62,7 +62,9 @@ def main() -> int:
                 linha += " · remoto: " + ("idêntico" if igual else "DIFERENTE")
                 falhas += not igual
             except Exception as e:                       # rede/pysam
+                # sem conferência remota não há resultado: falha, não "ok"
                 linha += f" · remoto: indisponível ({type(e).__name__})"
+                falhas += 1
         print(linha)
     if escrever:
         if ausentes:

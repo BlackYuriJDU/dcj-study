@@ -7,21 +7,20 @@ Quais alvos priônicos sobrevivem à interseção entre genética humana (GWAS) 
 ## O que está estabelecido
 
 - Os três loci publicados são reproduzidos no QC do mesmo sumstats (`dcj-gwas:claim:001`; `dcj-gwas:replication:3of3` = 3).
-- A colocalização do STX6 com o eQTL cerebral é suportada: `dcj-gwas:coloc:meta_h4` = 0.9796 (5 coortes; 2.156 amostras; 0.8277 com p12 = 1e-6), com o `coloc.abf` real concordando a 1.55e-15 (`dcj-gwas:claim:007`). É uma variante causal compartilhada sob o modelo de um sinal por traço; **não é mediação** e não é descoberta nova.
+- A colocalização do STX6 com o eQTL cerebral é suportada: `dcj-gwas:coloc:meta_h4` = 0.9796 (5 coortes; 2.156 amostras; 0.8277 com p12 = 1e-6), com o `coloc.abf` real concordando a 1.83e-15 (`dcj-gwas:claim:007`). É uma variante causal compartilhada sob o modelo de um sinal por traço; **não é mediação** e não é descoberta nova.
 - O painel de expressão mostra upregulação neuroinflamatória/microglial, com TLR2 e C1QA no top 10, e downregulação de genes neuronais (`gse160208:claim:002`). É expressão (correlação), não causalidade.
 - No miRNA, o núcleo direcional do artigo é reproduzido, mas apenas miR-93-5p sobrevive ao FDR no universo filtrado (`gse140069:claim:003`; `gse140069:mir93:q_filtered` = 0.048). É um sinal frágil, não um biomarcador pronto.
 - A tela de perda de função em CAD5 validou 23 reguladores core da expressão de PrP de superfície, 15/21 deles na via do âncora GPI (`cad5-ko:claim:001`). É biologia de célula, não genética de risco.
 
 ## O que está sugerido
 
-- A direção GWAS × expressão é compatível; a colocalização do STX6 foi recalculada na v0.5: **PP.H4 = 0.9796** na meta de 5 coortes (2.156 amostras), 0.8277 com p12 = 1e-6, e o `coloc.abf` real concorda a 1.55e-15 (`dcj-gwas:claim:007`; `dcj-gwas:coloc:meta_h4` = 0.9796). O resultado **está ingerido no corpus** e sustenta uma variante causal compartilhada sob o modelo de um sinal por traço. Não é mediação, não é descoberta nova, e cobre só o STX6 (não PRNP nem GAL3ST1). A divisão H3/H4 depende de p12; o GTEx sozinho é inconclusivo; a colocalização não mostra que a expressão esteja no caminho causal.
+- A direção GWAS × expressão é compatível; a colocalização do STX6 foi recalculada na v0.5: **PP.H4 = 0.9796** na meta de 5 coortes (2.156 amostras), 0.8277 com p12 = 1e-6, e o `coloc.abf` real concorda a 1.83e-15 (`dcj-gwas:claim:007`; `dcj-gwas:coloc:meta_h4` = 0.9796). O resultado **está ingerido no corpus** e sustenta uma variante causal compartilhada sob o modelo de um sinal por traço. Não é mediação, não é descoberta nova, e cobre só o STX6 (não PRNP nem GAL3ST1). A divisão H3/H4 depende de p12; o GTEx sozinho é inconclusivo; a colocalização não mostra que a expressão esteja no caminho causal.
 - STX6 tem massa posterior concentrada em um cluster de LD (`dcj-gwas:claim:002`; `dcj-gwas:finemap:STX6_posterior` = 90.5), o que não é probabilidade causal nem colocalização.
 - A interseção GWAS × perturbação foi calculada em B2 e é **nominal**: 1 gene (PRNP), justamente o readout da tela de CAD5. Não é priorização útil (`prion-integrated:claim:001`).
 - A convergência transferível é de **via**, não de gene: âncora GPI (15/21 dos positivos core), N-glicosilação e proteostase de ER (HSPA5/BiP). Isso descreve como a célula regula PrP de superfície, não o que causa DCJ.
 
 ## O que não está sustentado
 
-- MYD88/CSF1 com FDR<1e-4 (`gse160208:claim:005`): o relatório do painel dirigido não documenta os genes nem o limiar. Isso não prova ausência no dataset completo.
 - “PRNP estável” (`gse160208:claim:003`; `gse160208:gene:PRNP` = -0.42, sem FDR no recorte).
 - STX6 90,5% como probabilidade causal: é massa posterior de um cluster de LD, não probabilidade causal (`dcj-gwas:claim:002`). A colocalização (`dcj-gwas:claim:007`; PP.H4 = 0.98) é evidência separada e **não é mediação**.
 - miRNA como biomarcador clínico pronto (`gse140069:claim:005`).
@@ -69,7 +68,7 @@ Quais alvos priônicos sobrevivem à interseção entre genética humana (GWAS) 
 - `dcj-gwas:claim:002` — STX6 é bloco haplotípico coeso; rs3747957 presente; sem modelo conjunto.
 - `gse160208:claim:002` — upregulação neuroinflamatória/microglial e downregulação neuronal.
 - `gse160208:claim:003` — PRNP não pode ser chamado de “estável” sem FDR.
-- `gse160208:claim:005` — MYD88/CSF1 com FDR<1e-4 não é sustentado pelo relatório.
+- `gse160208:claim:005` — MYD88 e CSF1 com FDR<1e-4 no painel dirigido (corrigido em 2026-12-08).
 - `gse140069:claim:003` — núcleo direcional reproduzido; só miR-93-5p sobrevive ao FDR no universo filtrado.
 - `gse140069:claim:005` — assinatura frágil sob ajuste padrão.
 - `dcj-gwas:claim:006` - n por estrato do preprint e do relatório coincidem (amostra de 1 em 10).

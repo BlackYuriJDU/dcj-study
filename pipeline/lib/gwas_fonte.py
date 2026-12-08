@@ -25,10 +25,18 @@ GWAS_MD5 = "071790d80ccae0b41adabc7e0eefbf53"
 MEDIANA_CHI2_1GL = 0.454936
 
 
+def mediana_ordenada(xs):
+    """Mediana de uma lista JÁ ORDENADA; com n par, a média dos dois do meio."""
+    n = len(xs)
+    if not n:
+        return float("nan")
+    meio = n // 2
+    return xs[meio] if n % 2 else (xs[meio - 1] + xs[meio]) / 2
+
+
 def lambda_gc(chi2_ordenado):
     """lambda_GC = mediana(chi2) / mediana teórica; recebe a lista ORDENADA."""
-    n = len(chi2_ordenado)
-    return chi2_ordenado[n // 2] / MEDIANA_CHI2_1GL if n else float("nan")
+    return mediana_ordenada(chi2_ordenado) / MEDIANA_CHI2_1GL
 
 
 def md5_arquivo(caminho, bloco=1 << 20):

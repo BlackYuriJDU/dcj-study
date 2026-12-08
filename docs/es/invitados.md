@@ -38,7 +38,7 @@ Una versión anterior de este proyecto decía lo contrario sobre STX6. Era falso
 
 ## ¿Por qué confiar?
 
-Cada número importante de este repositorio se recalcula automáticamente con un conjunto de 251 comprobaciones cada vez que algo cambia. Si un número del texto deja de coincidir con el cálculo, las comprobaciones fallan y el cambio se bloquea. Cualquiera con un ordenador puede ejecutarlas.
+Cada número importante de este repositorio se recalcula automáticamente con un conjunto de 268 comprobaciones cada vez que algo cambia. Si un número del texto deja de coincidir con el cálculo, las comprobaciones fallan y el cambio se bloquea. Cualquiera con un ordenador puede ejecutarlas.
 
 ## Palabras que pueden aparecer
 

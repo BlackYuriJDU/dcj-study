@@ -27,7 +27,7 @@ from pathlib import Path
 BASE = Path(__file__).resolve().parents[1]
 import sys as _sys
 _sys.path.insert(0, str(BASE / "lib"))
-from gwas_fonte import exigir_gwas, lambda_gc as _lambda_gc, MEDIANA_CHI2_1GL  # noqa: E402
+from gwas_fonte import exigir_gwas, lambda_gc as _lambda_gc, mediana_ordenada, MEDIANA_CHI2_1GL  # noqa: E402
 REPORTS = BASE / "reports"
 
 STX6_CHR = "1"
@@ -96,7 +96,7 @@ def main() -> None:
 
     chi2_vals.sort()
     n_chi = len(chi2_vals)
-    mediana_chi2 = chi2_vals[n_chi // 2] if n_chi else float("nan")
+    mediana_chi2 = mediana_ordenada(chi2_vals)
     lambda_gc = _lambda_gc(chi2_vals)      # mediana / 0.454936 (constante única)
 
     agora = datetime.date.today().isoformat()

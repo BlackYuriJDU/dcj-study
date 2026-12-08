@@ -112,12 +112,16 @@ def logdiff(a, b):
 # ---------------------------------------------------------------- fator de Bayes
 def log_abf(beta, se, w):
     """log do fator de Bayes aproximado de Wakefield (associação vs nulo)."""
-    if not se > 0:
+    if not (se > 0 and math.isfinite(se)):
         raise ValueError(f"erro-padrão inválido: {se!r}")
+    if not math.isfinite(beta):
+        raise ValueError(f"efeito inválido: {beta!r}")
     v = se * se
     r = w / (w + v)
     z = beta / se
-    return 0.5 * (math.log1p(-r) + r * z * z)
+    # log(1 − r) = log(V/(W+V)), calculado sem formar 1 − r: com V ≪ W o r
+    # arredondado vale 1 e log1p(−r) perde dígitos ou cai fora do domínio.
+    return 0.5 * (math.log(v) - math.log(w + v) + r * z * z)
 
 
 def abf(beta, se, w):

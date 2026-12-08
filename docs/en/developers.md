@@ -67,7 +67,7 @@ There is exactly one implementation; a test fails if any script defines its own 
 
 ```bash
 make install            # python3 -m venv .venv && pip install -r requirements.txt
-make test               # pytest tests/ -q -rs  (251 tests)
+make test               # pytest tests/ -q -rs  (268 tests)
 make dados-gwas         # obter_gwas.py: 188 MB download, MD5 check
 make relatorios-offline # versioned data only, no network
 make relatorios-gwas    # needs the GWAS file, no network

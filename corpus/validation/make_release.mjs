@@ -11,8 +11,9 @@
  *   node corpus/validation/make_release.mjs --check     # só compara, não escreve
  *   node corpus/validation/make_release.mjs --notes "texto"
  *
- * Campos de aprovação (`approved_by`, `approved_at`) são preservados como estão:
- * aprovar release não é trabalho de script.
+ * Campos de aprovação (`approved_by`, `approved_at`) são preservados só se nenhum
+ * arquivo mudou; se mudou, voltam a null (a aprovação era do conteúdo anterior).
+ * Aprovar release não é trabalho de script.
  */
 
 import fs from "node:fs";
@@ -83,8 +84,18 @@ if (checkOnly) {
 }
 
 const notes = arg("--notes", null) || manifest.notes;
+// Uma aprovação vale para o conteúdo aprovado. Se qualquer arquivo mudou, ela
+// não se estende ao conteúdo novo: approved_by/approved_at voltam a null.
+const mudou = added.length + removed.length + changed.length > 0;
+const aprovacao = mudou
+  ? { approved_by: null, approved_at: null }
+  : { approved_by: manifest.approved_by ?? null, approved_at: manifest.approved_at ?? null };
+if (mudou && manifest.approved_by) {
+  console.log(`aprovação de ${manifest.approved_by} removida: o conteúdo mudou e precisa de nova aprovação`);
+}
 const next = {
   ...manifest,
+  ...aprovacao,
   regenerated_at: new Date().toISOString().slice(0, 10),
   files,
   notes,
