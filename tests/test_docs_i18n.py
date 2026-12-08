@@ -1,0 +1,166 @@
+# -*- coding: utf-8 -*-
+"""
+test_docs_i18n.py — Os READMEs e os guias em três idiomas não podem divergir.
+
+O repositório tem um README por idioma (en, pt-BR, es) e três guias por idioma
+(cientistas, desenvolvedores, convidados). Tradução manual deriva com o tempo:
+um número corrigido em inglês e esquecido em espanhol é o mesmo tipo de erro
+que a auditoria de 2026-11 encontrou entre manuscrito e README. Este módulo
+falha quando:
+
+- falta um README ou um guia em algum idioma;
+- um link relativo de qualquer README ou guia aponta para arquivo inexistente;
+- um README ou guia não oferece os outros idiomas;
+- um número central some de algum guia científico ou README (comparado depois
+  de normalizar separador decimal e de milhar de cada idioma);
+- a contagem de testes anunciada nos textos difere da contagem real coletada.
+"""
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+
+BASE = Path(__file__).resolve().parents[1]
+
+READMES = {"en": "README.md", "pt-BR": "README.pt-BR.md", "es": "README.es.md"}
+GUIAS = {
+    "en": {"cientistas": "scientists.md", "devs": "developers.md", "convidados": "guests.md"},
+    "pt-BR": {"cientistas": "cientistas.md", "devs": "desenvolvedores.md", "convidados": "convidados.md"},
+    "es": {"cientistas": "cientificos.md", "devs": "desarrolladores.md", "convidados": "invitados.md"},
+}
+
+# Números centrais, já normalizados (ponto decimal, sem separador de milhar).
+NUMEROS_README = ["6314492", "1.62", "6.18", "7.51", "1.0587", "0.0156",
+                  "90.5", "2156", "0.98", "0.83", "441", "742"]
+NUMEROS_CIENTISTAS = NUMEROS_README[:-4] + [
+    "0.9796", "0.8277", "0.9600", "7.60", "9.74", "4110", "13569", "441", "742"]
+NUMEROS_CONVIDADOS = ["2156", "0.98"]
+
+
+def ler(rel):
+    return (BASE / rel).read_text(encoding="utf-8")
+
+
+def guia(lang, papel):
+    return f"docs/{lang}/{GUIAS[lang][papel]}"
+
+
+def todos_os_textos():
+    rels = list(READMES.values())
+    rels += [guia(l, p) for l in GUIAS for p in GUIAS[l]]
+    return rels
+
+
+def normalizar(txt, lang):
+    """Converte números do idioma para a forma 1234567.89."""
+    if lang == "pt-BR":
+        txt = re.sub(r"(?<=\d)\.(?=\d{3}\b)", "", txt)   # 6.314.492 → 6314492
+        txt = re.sub(r"(?<=\d),(?=\d)", ".", txt)         # 0,98 → 0.98
+    else:
+        txt = re.sub(r"(?<=\d),(?=\d{3}\b)", "", txt)    # 6,314,492 → 6314492
+    return txt
+
+
+def tem_numero(txt, n):
+    return re.search(rf"(?<![\d.]){re.escape(n)}(?![\d])", txt) is not None
+
+
+# ------------------------------------------------------------------ existência
+@pytest.mark.parametrize("rel", todos_os_textos())
+def test_arquivo_existe(rel):
+    assert (BASE / rel).is_file(), f"{rel} ausente"
+
+
+# ------------------------------------------------------------------ links
+LINK = re.compile(r"\]\(([^)\s]+)\)")
+
+
+@pytest.mark.parametrize("rel", todos_os_textos())
+def test_links_relativos_resolvem(rel):
+    origem = (BASE / rel).parent
+    quebrados = []
+    for alvo in LINK.findall(ler(rel)):
+        if re.match(r"^[a-z]+:", alvo) or alvo.startswith("#"):
+            continue
+        caminho = alvo.split("#", 1)[0]
+        if caminho and not (origem / caminho).exists():
+            quebrados.append(alvo)
+    assert not quebrados, f"{rel}: links quebrados {quebrados}"
+
+
+@pytest.mark.parametrize("lang", list(READMES))
+def test_readme_oferece_os_outros_idiomas(lang):
+    txt = ler(READMES[lang])
+    for outro, rel in READMES.items():
+        if outro != lang:
+            assert f"]({rel})" in txt, f"{READMES[lang]} não liga para {rel}"
+    for papel in GUIAS[lang]:
+        assert f"](docs/{lang}/{GUIAS[lang][papel]})" in txt, \
+            f"{READMES[lang]} não liga para o guia {papel}"
+
+
+@pytest.mark.parametrize("lang", list(GUIAS))
+@pytest.mark.parametrize("papel", ["cientistas", "devs", "convidados"])
+def test_guia_oferece_os_outros_idiomas(lang, papel):
+    txt = ler(guia(lang, papel))
+    for outro in GUIAS:
+        if outro != lang:
+            assert f"](../{outro}/{GUIAS[outro][papel]})" in txt, \
+                f"{guia(lang, papel)} não liga para a versão {outro}"
+    assert f"](../../{READMES[lang]})" in txt, \
+        f"{guia(lang, papel)} não volta ao README do próprio idioma"
+
+
+# ------------------------------------------------------------------ números
+@pytest.mark.parametrize("lang", list(READMES))
+def test_readme_tem_os_numeros_centrais(lang):
+    txt = normalizar(ler(READMES[lang]), lang)
+    faltam = [n for n in NUMEROS_README if not tem_numero(txt, n)]
+    assert not faltam, f"{READMES[lang]}: faltam {faltam}"
+
+
+@pytest.mark.parametrize("lang", list(GUIAS))
+def test_guia_cientifico_tem_os_numeros_centrais(lang):
+    txt = normalizar(ler(guia(lang, "cientistas")), lang)
+    faltam = [n for n in NUMEROS_CIENTISTAS if not tem_numero(txt, n)]
+    assert not faltam, f"{guia(lang, 'cientistas')}: faltam {faltam}"
+
+
+@pytest.mark.parametrize("lang", list(GUIAS))
+def test_guia_convidado_tem_os_numeros(lang):
+    txt = normalizar(ler(guia(lang, "convidados")), lang)
+    faltam = [n for n in NUMEROS_CONVIDADOS if not tem_numero(txt, n)]
+    assert not faltam, f"{guia(lang, 'convidados')}: faltam {faltam}"
+
+
+@pytest.mark.parametrize("lang", list(GUIAS))
+def test_guias_nao_apresentam_colocalizacao_como_causa(lang):
+    """A ressalva 'colocalização ≠ mediação/causa' existe nos três papéis."""
+    marcas = {"en": ("not mediation", "does not mean STX6 *causes*"),
+              "pt-BR": ("não é mediação", "quer dizer que o STX6 *causa*"),
+              "es": ("no es mediación", "significa que STX6 *cause*")}
+    sci, conv = marcas[lang]
+    assert sci in ler(guia(lang, "cientistas")).lower()
+    assert conv in ler(guia(lang, "convidados"))
+
+
+# ------------------------------------------------------------------ contagem
+def test_contagem_de_testes_anunciada_e_real():
+    """'195 tests' escrito à mão já divergiu da suíte (CHANGELOG dizia 196).
+    A contagem anunciada em cada texto tem de ser a coletada pelo pytest."""
+    saida = subprocess.run(
+        [sys.executable, "-m", "pytest", "--collect-only", "-q", "tests/"],
+        capture_output=True, text=True, cwd=BASE).stdout
+    m = re.search(r"(\d+) tests? collected", saida)
+    assert m, f"não consegui ler a coleta do pytest:\n{saida[-500:]}"
+    real = m.group(1)
+    padrao = re.compile(r"\b(\d{3}) (tests|testes|pruebas|checks|verificações|comprobaciones)\b")
+    tabela = re.compile(r"\| (?:Tests|Testes|Pruebas) \| (\d+)")
+    for rel in todos_os_textos():
+        txt = ler(rel)
+        anunciados = [a for a, _ in padrao.findall(txt)] + tabela.findall(txt)
+        for anunciado in anunciados:
+            assert anunciado == real, \
+                f"{rel} anuncia {anunciado} testes; a suíte tem {real}"
