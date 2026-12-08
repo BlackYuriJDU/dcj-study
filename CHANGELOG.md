@@ -11,6 +11,31 @@
 
 ---
 
+## 2026-12-08 — metadados de citação v0.5.0, numeração do manuscrito e fine-mapping
+
+- **O que mudou:** (1) seções de Resultados renumeradas (§4.5 seguia para §4.7;
+  agora §4.6 é a colocalização STX6), com referências cruzadas nos READMEs e nota
+  em `CORRECOES.md`; (2) `CITATION.cff` passa a `v0.5.0` e ao DOI-conceito
+  10.5281/zenodo.22164909 (deixa o DOI da v0.4, 23173672); (3) `.zenodo.json`
+  criado — com ele presente o Zenodo ignora o `CITATION.cff` ao arquivar a
+  release; (4) `tests/test_metadados_citacao.py` impede que título, versão,
+  autores, licença e data divirjam entre `CITATION.cff`, `.zenodo.json` e o
+  cabeçalho do manuscrito; (5) Métodos e Limitações deixam de dizer que
+  SuSiE/FINEMAP exigem genótipos: SuSiE-RSS e FINEMAP aceitam estatísticas-resumo
+  com matriz de LD, e o limite real é a falta de LD da própria amostra;
+  (6) data do manuscrito = data prevista da release (2026-12-08; se a release
+  sair em outra data, mudar nos três arquivos — o teste força a coerência);
+  (7) hash do manuscrito atualizado no ledger e manifesto regerado.
+- **Nota:** a contagem "196" da entrada de 2026-12-07 está correta para aquele
+  commit (`be5eb76`: 196 coletados) e foi mantida.
+- **Arquivos:** `preprint/manuscrito_preprint.md`, `README*.md`, `docs/**`,
+  `CITATION.cff`, `.zenodo.json`, `CORRECOES.md`, `tests/test_metadados_citacao.py`,
+  `tests/test_consistencia_docs.py`, `corpus/evidence/evidence.jsonl`,
+  `corpus/releases/corpus-v0.1.json`.
+- **Aceite:** `make test` → 251 passed, 0 skipped; `make corpus` → validate OK,
+  manifesto em dia. O PDF ainda não foi regenerado (fica para o pré-voo da
+  release, `make pdf`).
+
 ## 2026-12-07 — v0.5 reconciliada, corpus ingerido e repo enxuto
 
 - **O que mudou:** (1) a v0.5 do PR #1 (correção do STX6) foi reconciliada com o
