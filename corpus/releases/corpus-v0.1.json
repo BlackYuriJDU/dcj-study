@@ -35,7 +35,7 @@
     },
     {
       "path": "corpus/claims/gse160208.md",
-      "sha256": "sha256:7a1697317379ea8024be4cd73a1c9542dc9da062f85a62ae8904089b839d5bd7"
+      "sha256": "sha256:9120f8bf4a47744a482f317f938c2057308759a71e88d050ac54f89632d309b7"
     },
     {
       "path": "corpus/claims/nfl-mde.md",
@@ -51,7 +51,7 @@
     },
     {
       "path": "corpus/evidence/evidence.jsonl",
-      "sha256": "sha256:0a9b863982b9a3af2b649619dcddd9aede2352b562f5ef9f21d888a5e6dc79b7"
+      "sha256": "sha256:9514fdb2c2c2ab1bc6cb2a03ec0d90c91b9f1184c622909f7c5ee9223f495442"
     },
     {
       "path": "corpus/evidence/external/cad5-ko.json",
@@ -91,7 +91,7 @@
     },
     {
       "path": "corpus/findings/gse160208.md",
-      "sha256": "sha256:52211b6e829bcf25b987390a60f75913cdbe89eb17a57ed6fefa55e7e6cb42f5"
+      "sha256": "sha256:56b4a707ec7e9851fac7616a08153ce6f8f9262a7dc6b8e1b4de13995631ca28"
     },
     {
       "path": "corpus/findings/nfl-mde.md",
@@ -99,11 +99,11 @@
     },
     {
       "path": "corpus/findings/prion-integrated.md",
-      "sha256": "sha256:ce3cfd5e323aeb523fdb1971457fd00751234cc3b24cc1ed8d6e49535a4e4328"
+      "sha256": "sha256:e3ab850478747c6e1bb81dcd2c25d70e417c2a4cc1025a905b56c400db178fb7"
     },
     {
       "path": "corpus/numbers.json",
-      "sha256": "sha256:41a42ee3816582c3daf305363c9d713dcd3cecf91446265d889b2aed6cf45f34"
+      "sha256": "sha256:89deb9199b966e0b6ce3c51330bfaa836904b040d593d3c88091e2f055124250"
     },
     {
       "path": "corpus/releases/README.md",

@@ -21,7 +21,6 @@ Quais alvos priônicos sobrevivem à interseção entre genética humana (GWAS) 
 
 ## O que não está sustentado
 
-- MYD88/CSF1 com FDR<1e-4 (`gse160208:claim:005`): o relatório do painel dirigido não documenta os genes nem o limiar. Isso não prova ausência no dataset completo.
 - “PRNP estável” (`gse160208:claim:003`; `gse160208:gene:PRNP` = -0.42, sem FDR no recorte).
 - STX6 90,5% como probabilidade causal: é massa posterior de um cluster de LD, não probabilidade causal (`dcj-gwas:claim:002`). A colocalização (`dcj-gwas:claim:007`; PP.H4 = 0.98) é evidência separada e **não é mediação**.
 - miRNA como biomarcador clínico pronto (`gse140069:claim:005`).
@@ -69,7 +68,7 @@ Quais alvos priônicos sobrevivem à interseção entre genética humana (GWAS) 
 - `dcj-gwas:claim:002` — STX6 é bloco haplotípico coeso; rs3747957 presente; sem modelo conjunto.
 - `gse160208:claim:002` — upregulação neuroinflamatória/microglial e downregulação neuronal.
 - `gse160208:claim:003` — PRNP não pode ser chamado de “estável” sem FDR.
-- `gse160208:claim:005` — MYD88/CSF1 com FDR<1e-4 não é sustentado pelo relatório.
+- `gse160208:claim:005` — MYD88 e CSF1 com FDR<1e-4 no painel dirigido (corrigido em 2026-12-08).
 - `gse140069:claim:003` — núcleo direcional reproduzido; só miR-93-5p sobrevive ao FDR no universo filtrado.
 - `gse140069:claim:005` — assinatura frágil sob ajuste padrão.
 - `dcj-gwas:claim:006` - n por estrato do preprint e do relatório coincidem (amostra de 1 em 10).

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "numbers": [
     {
       "number_id": "dcj-gwas:qc:variant_count",
@@ -657,6 +657,22 @@
       "unit": "posterior",
       "evidence_id": "dcj-gwas:coloc:r_crosscheck",
       "context": "PP.H4 do coloc.abf real (coloc 5.2.3) na entrada de 390 variantes; diferenca maxima por variante 1.83e-15."
+    },
+    {
+      "number_id": "gse160208:fdr:MYD88",
+      "study_id": "gse160208",
+      "value": "3.11e-05",
+      "unit": "q_fdr",
+      "evidence_id": "gse160208:fdr:MYD88",
+      "context": "MYD88: q(FDR) no cortex frontal, Welch + BH no universo de 742 genes estimaveis (p = 1.68e-07)."
+    },
+    {
+      "number_id": "gse160208:fdr:CSF1",
+      "study_id": "gse160208",
+      "value": "5.63e-05",
+      "unit": "q_fdr",
+      "evidence_id": "gse160208:fdr:CSF1",
+      "context": "CSF1: q(FDR) no cortex frontal, Welch + BH no universo de 742 genes estimaveis (p = 7.95e-07)."
     }
   ]
 }
