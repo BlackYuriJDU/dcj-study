@@ -2,6 +2,11 @@
 
 Memória entre contextos. Ao retomar: ler este arquivo e `git log` da branch.
 
+> **Nota de 2026-12-07:** a limpeza pós-auditoria removeu o caso simulado, as
+> simulações e `rules/` do repo; o material privado foi movido para
+> `~/Documents/dcj-private/`. O corpus foi ingerido e a suíte final tem 196
+> testes. As referências ao caso abaixo são registro histórico da auditoria.
+
 - Dossiê: `auditoria/DOSSIE_AUDITORIA_DCJ_STUDY.md`
 - Branch de trabalho: `claude/new-session-ukxwtl` (designada pelo ambiente da
   sessão na nuvem; equivale à `correcao/auditoria-2026-11` pedida no prompt —
