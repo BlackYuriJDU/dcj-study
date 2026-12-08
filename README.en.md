@@ -8,6 +8,8 @@
 
 **Independent researcher:** Arthur Araújo da Silva · Brazil · [GitHub](https://github.com/BlackYuriJDU)
 
+> **Review pending.** The §4.7 correction (STX6 colocalization) was verified by three implementations, but human review by a statistical geneticist is still pending.
+
 ---
 
 ## What this repository is — and is not
