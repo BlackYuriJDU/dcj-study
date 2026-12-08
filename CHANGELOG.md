@@ -11,6 +11,34 @@
 
 ---
 
+## 2026-12-08 — issue #6: nove achados prioritários triados
+
+- **O que mudou:** (1) `coloc_abf.log_abf` calcula log(1−r) como log V − log(W+V)
+  (antes perdia dígitos e quebrava com EP ≪ √W) e recusa β/EP não finitos;
+  (2) mediana com n par = média dos dois do meio (`gwas_fonte.mediana_ordenada`,
+  usada por `lambda_gc` e pelo QC) — λ do GWAS completo muda na 8ª casa, 1,0587
+  publicado não muda; (3) caches de eQTL/sQTL conferidos pelo SHA-256 antes de
+  ler e antes de gravar o download; `registra_proveniencia_qtl.py --remoto` sem
+  rede falha; (4) `obter_gwas.py` trata HTTP 416 (parcial completo) mandando o
+  arquivo para o MD5; (5) `validate.mjs` procura chave privada em qualquer
+  arquivo do corpus; `make_release.mjs` anula `approved_by/approved_at` quando o
+  conteúdo muda; (6) crosscheck com o R confere input_md5 e alelos por variante
+  e recusa posição repetida; o `.R` grava esses campos (não executado aqui, sem
+  R); (7) `gse160208:claim:005` corrigido: MYD88 (q 3.11e-05) e CSF1
+  (q 5.63e-05) têm FDR<1e-4 — o claim antigo dizia o contrário; (8) licença do
+  subconjunto do miRTarBase registrada como não confirmada (mantido por decisão
+  do autor até a conferência dos termos).
+- **Já resolvido antes:** `registra_proveniencia_qtl.py:75` (cache ausente não
+  é regravado como vazio) — o código atual já recusa `--escrever`.
+- **Arquivos:** `pipeline/lib/{coloc_abf,gwas_fonte,fontes_qtl}.py`,
+  `pipeline/scripts/{qc_gwas_gcst90001389,obter_gwas,registra_proveniencia_qtl,crosscheck_coloc_R}.py`,
+  `pipeline/scripts/coloc_crosscheck_R.R`, `corpus/validation/{validate,make_release}.mjs`,
+  `corpus/**`, `pipeline/reports/relatorio_{qc_gwas_gcst90001389,validacao_coloc_R}.md`,
+  `pipeline/data/README.md`, `tests/**`, `README*.md`, `docs/**`.
+- **Aceite:** `make test` → 268 passed, 0 skipped; `make corpus` → OK;
+  `registra_proveniencia_qtl.py --remoto` → 10/10 idênticos ao eQTL Catalogue;
+  `obter_gwas.py` com `.part` completo → 416 → MD5 confere.
+
 ## 2026-12-08 — metadados de citação v0.5.0, numeração do manuscrito e fine-mapping
 
 - **O que mudou:** (1) seções de Resultados renumeradas (§4.5 seguia para §4.7;
