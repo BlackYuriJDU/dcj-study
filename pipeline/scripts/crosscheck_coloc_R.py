@@ -22,6 +22,7 @@ Se R e o pacote `coloc` estiverem instalados, `coloc_crosscheck_R.R` roda o
 essa comparação no relatório.
 """
 import csv
+import hashlib
 import re
 import sys
 import datetime
@@ -70,12 +71,44 @@ def ler_entrada(caminho):
     return pos, tg, te
 
 
-def ler_saida_r(caminho):
-    """{pos: SNP.PP.H4 do coloc.abf}. Linhas '#' (versões do R) são ignoradas."""
+def ler_saida_r(caminho, entrada=None):
+    """{pos: SNP.PP.H4 do coloc.abf}. Linhas '#' (versões do R) são ignoradas.
+
+    Fail-closed (issue #6): posição repetida é recusada (sem alelos, um sítio
+    multialélico sobrescreveria uma variante pela outra). Com `entrada`, se a
+    saída trouxer `input_md5=` no cabeçalho, o MD5 da entrada tem de bater; se
+    trouxer colunas ref/alt, cada variante tem de ter os mesmos alelos."""
     with open(caminho, encoding="utf-8") as fh:
-        corpo = [l for l in fh if not l.startswith("#")]
-    return {int(r["pos_b37"]): float(r["PP4_colocR"])
-            for r in csv.DictReader(corpo, delimiter="\t")}
+        texto = fh.read()
+    comentarios = [l for l in texto.splitlines() if l.startswith("#")]
+    corpo = [l for l in texto.splitlines() if not l.startswith("#")]
+    linhas = list(csv.DictReader(corpo, delimiter="\t"))
+    saida = {}
+    for r in linhas:
+        pos = int(r["pos_b37"])
+        if pos in saida:
+            raise SystemExit(f"[ERRO] {caminho}: posição repetida {pos}; sem "
+                             "identidade de alelos a comparação é ambígua.")
+        saida[pos] = float(r["PP4_colocR"])
+    if entrada is not None:
+        m = re.search(r"input_md5=([0-9a-f]{32})", " ".join(comentarios))
+        if m:
+            got = hashlib.md5(Path(entrada).read_bytes()).hexdigest()
+            if got != m.group(1):
+                raise SystemExit(f"[ERRO] {caminho} veio de outra entrada: MD5 "
+                                 f"registrado {m.group(1)}, entrada atual {got}.")
+        if linhas and "ref" in linhas[0] and "alt" in linhas[0]:
+            with open(entrada, encoding="utf-8") as fh:
+                alelos = {int(r["pos_b37"]): (r["ref"], r["alt"])
+                          for r in csv.DictReader(fh, delimiter="\t")}
+            for r in linhas:
+                pos = int(r["pos_b37"])
+                if alelos.get(pos) != (r["ref"], r["alt"]):
+                    raise SystemExit(
+                        f"[ERRO] {caminho}: alelos de {pos} na saída do R "
+                        f"({r['ref']}/{r['alt']}) diferem da entrada "
+                        f"({'/'.join(alelos[pos]) if pos in alelos else 'ausente'}).")
+    return saida
 
 
 def cabecalho_r(caminho):
@@ -182,7 +215,7 @@ def main() -> None:
         L.append("- O conjunto de posições difere da entrada da v0.4; o "
                  "oráculo acima continua valendo para a entrada congelada.")
     if SAIDA_R.exists():
-        r_a = ler_saida_r(SAIDA_R)
+        r_a = ler_saida_r(SAIDA_R, ENTRADA)
         if set(r_a) == set(pos_a):
             dif_a = max(abs(a - r_a[p])
                         for a, p in zip(res_a["snp_pp_h4"], pos_a))

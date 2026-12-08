@@ -293,3 +293,48 @@ def test_proveniencia_remota_indisponivel_falha(monkeypatch, capsys):
     monkeypatch.setattr(sys, "argv", ["registra_proveniencia_qtl.py", "--remoto"])
     assert R.main() == 1
     assert "indisponível" in capsys.readouterr().out
+
+
+# ------------------------------- issue #6: identidade da entrada do R
+def _entrada_mini(tmp_path, linhas):
+    p = tmp_path / "entrada.tsv"
+    p.write_text("pos_b37\tref\talt\tbeta_gwas\n"
+                 + "".join(f"{pos}\t{r}\t{a}\t0.1\n" for pos, r, a in linhas))
+    return p
+
+
+def test_saida_r_com_posicao_repetida_e_recusada(tmp_path):
+    """Issue #6 (crosscheck_coloc_R.py:186): sem alelos, uma posição repetida
+    (sítio multialélico) sobrescrevia uma variante pela outra, calada."""
+    sys.path.insert(0, str(BASE / "pipeline" / "scripts"))
+    import crosscheck_coloc_R as X
+    saida = tmp_path / "r.tsv"
+    saida.write_text("# coloc.abf: teste\npos_b37\tPP4_colocR\n10\t0.1\n10\t0.2\n")
+    with pytest.raises(SystemExit, match="repetida"):
+        X.ler_saida_r(saida)
+
+
+def test_saida_r_com_alelos_confere_a_entrada(tmp_path):
+    """Issue #6 (coloc_crosscheck_R.R:58): com ref/alt na saída do R, cada
+    variante é conferida contra a entrada antes da comparação."""
+    sys.path.insert(0, str(BASE / "pipeline" / "scripts"))
+    import crosscheck_coloc_R as X
+    entrada = _entrada_mini(tmp_path, [(10, "A", "G"), (20, "C", "T")])
+    ok = tmp_path / "ok.tsv"
+    ok.write_text("pos_b37\tref\talt\tPP4_colocR\n10\tA\tG\t0.1\n20\tC\tT\t0.9\n")
+    assert X.ler_saida_r(ok, entrada) == {10: 0.1, 20: 0.9}
+    trocado = tmp_path / "trocado.tsv"
+    trocado.write_text("pos_b37\tref\talt\tPP4_colocR\n10\tA\tG\t0.1\n20\tC\tA\t0.9\n")
+    with pytest.raises(SystemExit, match="alelos"):
+        X.ler_saida_r(trocado, entrada)
+
+
+def test_saida_r_de_outra_entrada_e_recusada_pelo_md5(tmp_path):
+    sys.path.insert(0, str(BASE / "pipeline" / "scripts"))
+    import crosscheck_coloc_R as X
+    entrada = _entrada_mini(tmp_path, [(10, "A", "G")])
+    saida = tmp_path / "r.tsv"
+    saida.write_text("# coloc.abf: teste; input_md5=00000000000000000000000000000000\n"
+                     "pos_b37\tref\talt\tPP4_colocR\n10\tA\tG\t0.1\n")
+    with pytest.raises(SystemExit, match="MD5"):
+        X.ler_saida_r(saida, entrada)

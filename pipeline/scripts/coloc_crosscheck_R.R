@@ -51,10 +51,13 @@ cat(sprintf("nsnps=%d · PP.H0=%.3g H1=%.3g H2=%.3g H3=%.6f H4=%.6f\n",
 r <- res$results
 pp4 <- r$SNP.PP.H4[match(snp, r$snp)]
 saida <- "pipeline/data/stx6_crosscheck_colocR_output.tsv"
-writeLines(sprintf("# coloc.abf: coloc %s, %s; PP.H3=%.6f PP.H4=%.6f; nsnps=%d",
+# input_md5 e ref/alt deixam o Python conferir que esta saída é desta entrada,
+# variante por variante (issue #6).
+entrada_md5 <- unname(tools::md5sum("pipeline/data/stx6_crosscheck_input.tsv"))
+writeLines(sprintf("# coloc.abf: coloc %s, %s; PP.H3=%.6f PP.H4=%.6f; nsnps=%d; input_md5=%s",
                    as.character(packageVersion("coloc")), R.version.string,
-                   s["PP.H3.abf"], s["PP.H4.abf"], s["nsnps"]), saida)
+                   s["PP.H3.abf"], s["PP.H4.abf"], s["nsnps"], entrada_md5), saida)
 suppressWarnings(write.table(
-  data.frame(pos_b37 = d$pos_b37, PP4_colocR = pp4), saida,
+  data.frame(pos_b37 = d$pos_b37, ref = d$ref, alt = d$alt, PP4_colocR = pp4), saida,
   sep = "\t", row.names = FALSE, quote = FALSE, append = TRUE))
 cat("[ok] saida: pipeline/data/stx6_crosscheck_colocR_output.tsv\n")
