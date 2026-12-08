@@ -185,10 +185,10 @@ def run() -> None:
         print(f"ok: {entry['locus']} {v['chrom']}:{v['pos']} {v['ref']}>{v['alt']}")
 
     OUT_RESULTS.parent.mkdir(parents=True, exist_ok=True)
-    OUT_RESULTS.write_text(
-        json.dumps({"generated_at": datetime.now(timezone.utc).isoformat(), "loci": results},
-                   indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8")
+    with OUT_RESULTS.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(
+            {"generated_at": datetime.now(timezone.utc).isoformat(), "loci": results},
+            indent=2, ensure_ascii=False) + "\n")
     print(f"escrito: {OUT_RESULTS}")
 
 
@@ -199,7 +199,8 @@ def main() -> None:
 
     data = plan()
     OUT_PLAN.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PLAN.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    with OUT_PLAN.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
     print(f"plano: {OUT_PLAN}")
     print(f"assembly: {data['assembly_used']} (liftover verificado em {data['liftover']['verified_on']})")
