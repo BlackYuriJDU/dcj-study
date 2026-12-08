@@ -8,6 +8,8 @@
 
 **Pesquisador independente:** Arthur Araújo da Silva · Brasil · [GitHub](https://github.com/BlackYuriJDU)
 
+> **Revisão pendente.** A correção do §4.7 (colocalização STX6) foi verificada por três implementações, mas a revisão humana de genética estatística ainda está pendente.
+
 ---
 
 ## O que este repositório é — e o que não é

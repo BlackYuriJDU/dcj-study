@@ -3,6 +3,8 @@
 **Arthur Araújo da Silva** — Independent Researcher, Brazil
 *Preprint draft v0.5 — 2026-11-11 — target: bioRxiv*
 
+> **Review pending.** The §4.7 correction (STX6 colocalization) was verified by three implementations, but human review by a statistical geneticist is still pending.
+
 *Independent data-organization initiative. This work uses only publicly deposited, anonymized
 datasets; it involves no patient-identifiable data and makes no clinical claim.*
 
