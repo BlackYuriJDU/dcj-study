@@ -376,3 +376,24 @@ def test_descricao_das_hipoteses():
     assert "distint" in h["H3"]
     assert "compartilhad" in h["H4"]
     assert "distint" not in h["H2"]
+
+
+# ------------------------------------------- issue #6: precisão e entradas
+def test_log_abf_preciso_quando_ep_muito_menor_que_w():
+    """log(1−r) com r = W/(W+V) arredondado perde dígitos quando V ≪ W e
+    quebra (domain error) quando r arredonda para 1. A forma log(V/(W+V))
+    é exata. Issue #6, coloc_abf.py:120."""
+    import coloc_abf as C
+    w = 0.04
+    for se in (1e-3, 1e-6, 1e-9, 1e-12):
+        v = se * se
+        exato = 0.5 * (math.log(v) - math.log(w + v))
+        assert C.log_abf(0.0, se, w) == pytest.approx(exato, rel=1e-14)
+
+
+@pytest.mark.parametrize("beta,se", [(math.nan, 0.1), (math.inf, 0.1),
+                                     (0.1, math.inf), (0.1, math.nan)])
+def test_log_abf_recusa_entrada_nao_finita(beta, se):
+    import coloc_abf as C
+    with pytest.raises(ValueError):
+        C.log_abf(beta, se, 0.04)
