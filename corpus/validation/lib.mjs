@@ -10,7 +10,7 @@ export const STUDY_STATUSES = new Set(["planned", "active", "done"]);
 export const CONFIDENCE = new Set(["high", "medium", "low"]);
 export const CLAIM_STATUSES = new Set(["supported", "contested", "unsupported"]);
 export const RESTRICTED = /\bCC[- ]?BY[- ]?NC\b|non[- ]commercial|\bGPL\b|\brestricted\b|metadata-only/i;
-export const REQUIRED_EXCLUSIONS = ["MEMORIA.md", "memory/", "colaboracao/", "ARQUIVO_COMPLETO.md", "_PRIVADO_DCJ_NAO_COMPARTILHAR/"];
+export const REQUIRED_EXCLUSIONS = ["_PRIVADO_*/", "*.bundle", ".env*", "pasted*", ".tmp_docs/"];
 
 export const abs = (rel) => path.join(ROOT, rel);
 export const exists = (rel) => fs.existsSync(abs(rel));

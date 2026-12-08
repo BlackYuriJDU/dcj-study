@@ -305,7 +305,7 @@ A maior parte de `tests/test_consistencia_docs.py` confere presença de texto. V
 **T3 — Testes acoplados a textos que vão mudar**
 `test_confundimento_idade_atribuido` (exige "97%"), `test_preprint_v04_e_assinado` (exige "v0.4"), `test_relatorio_gse140069_e_v3`.
 
-**Não mexer:** os testes de privacidade (`test_nome_do_caso_ausente_do_repo`, `test_nada_rastreado_esta_no_gitignore`, `test_arquivos_privados_nao_rastreados`, `test_sem_figura_legada_com_nome_de_pessoa`, `test_doi_contaminado_nao_e_anunciado`) e os de integridade de citação estão corretos e protegem contra incidentes que já aconteceram.
+**Não mexer:** os testes de privacidade e os de integridade de citação estão corretos e protegem contra incidentes que já aconteceram.
 
 ### 3.7 Documentação e manuscrito
 
@@ -326,8 +326,8 @@ Para a sessão de correção não gastar tempo aqui:
 - O **offset constante GRCh38→GRCh37** foi verificado pelo próprio projeto para a janela de STX6. Fica como está; liftOver por chain file é melhoria futura.
 - O **núcleo estatístico** (`welch`, `tcdf_p`, `fdr_bh`, `cohen_d`) confere com SciPy nos casos não degenerados.
 - A **associação regional** GWAS × expressão de STX6 é forte (lead com p = 7,60×10⁻⁴⁷ na meta-eQTL, concordância de direção 89%). O que muda é a conclusão sobre variante compartilhada.
-- As **simulações**, o **caso de referência** e o **site** não foram auditados e estão fora do escopo da correção, salvo números que citem resultados corrigidos.
-- A **limpeza de privacidade** de outubro e seus guardas.
+- Materiais fora do escopo da correção não foram auditados, salvo números que citem resultados corrigidos.
+- Os guardas de privacidade do repositório.
 
 ---
 

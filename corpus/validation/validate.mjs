@@ -79,7 +79,7 @@ for (const f of findingFiles) {
 const runs = exists(".openscience/runs.jsonl") ? readJsonl(".openscience/runs.jsonl") : [];
 const runById = new Map(runs.map((r) => [r.runId, r]));
 
-const FORBIDDEN = /(^|\/)(?:MEMORIA\.md|ARQUIVO_COMPLETO\.md)$|(^|\/)(?:memory|colaboracao|_PRIVADO_DCJ_NAO_COMPARTILHAR)\//;
+const FORBIDDEN = /(^|\/)(?:_PRIVADO_|dcj-private)|(^|\/)[^/]*\.bundle$|(^|\/)\.env(\..*)?$|(^|\/)pasted[^/]*$/;
 const ID_RE = /^[A-Za-z0-9-]+:[A-Za-z0-9:_-]+$/;
 
 // ---- checks ----

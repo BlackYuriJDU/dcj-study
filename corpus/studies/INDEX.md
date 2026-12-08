@@ -16,7 +16,7 @@
 
 ## Legenda
 
-- **Trilha:** `public` (dados públicos/anonimizados), `simulated` (não usado; o caso simulado saiu do repo em 2026-12-07), `real` (não usar sem aprovação; nenhum dado de paciente).
+- **Trilha:** `public` (dados públicos/anonimizados), `simulated` (não usado), `real` (não usar sem aprovação; nenhum dado de paciente).
 - **Status:** `planned` (só card), `active` (evidência em construção), `done` (evidência validada e registrada).
 
 ## Roteamento

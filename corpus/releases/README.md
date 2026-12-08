@@ -14,11 +14,11 @@ Um release é um pacote publicável. Só existe depois que o ledger valida e o `
     { "path": "corpus/findings/dcj-gwas.md", "sha256": "sha256:..." }
   ],
   "excluded": [
-    "MEMORIA.md",
-    "memory/",
-    "colaboracao/",
-    "ARQUIVO_COMPLETO.md",
-    "_PRIVADO_DCJ_NAO_COMPARTILHAR/"
+    "_PRIVADO_*/",
+    "*.bundle",
+    ".env*",
+    "pasted*",
+    ".tmp_docs/"
   ],
   "licenses": {
     "dcj-gwas": "public",
@@ -43,7 +43,7 @@ O rascunho atual é `corpus/releases/corpus-v0.1.json`: **34 arquivos** com SHA-
 2. Todo número do release em `numbers.json`.
 3. Todo claim com evidência.
 4. Nenhum payload NC/GPL/restrito.
-5. `public-face` check: sem `MEMORIA.md`, `memory/`, `colaboracao/`, `ARQUIVO_COMPLETO.md`, `_PRIVADO_DCJ_NAO_COMPARTILHAR/`.
+5. `public-face` check: sem `_PRIVADO_*/`, `*.bundle`, `.env*`, `pasted*`, `.tmp_docs/`.
 6. Aprovação explícita do proprietário antes de publicar (push, Zenodo, e-mail).
 
 ## Regra

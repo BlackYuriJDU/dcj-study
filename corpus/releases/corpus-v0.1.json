@@ -147,17 +147,16 @@
     }
   ],
   "excluded": [
-    "MEMORIA.md",
-    "memory/",
-    "colaboracao/",
-    "ARQUIVO_COMPLETO.md",
-    "_PRIVADO_DCJ_NAO_COMPARTILHAR/"
+    "_PRIVADO_*/",
+    "*.bundle",
+    ".env*",
+    "pasted*",
+    ".tmp_docs/"
   ],
   "licenses": {
     "dcj-gwas": "GWAS Catalog / publica",
     "gse160208": "GEO / publica",
     "gse140069": "GEO / publica",
-    "caso-referencia": "projeto (simulado)",
     "crispra-2026": "CC-BY-NC 4.0 -> metadata-only (abstract-level; 0 gene symbols)",
     "cad5-ko": "CC BY 4.0 (main text extracted); supplement and Mendeley deposits unverified -> not extracted",
     "prion-integrated": "mista, por estudo"

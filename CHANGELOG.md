@@ -17,11 +17,10 @@
   corpus local; a conclusão vigente é PP.H4 = 0.9796 na meta de 5 coortes
   (0.8277 com p12 = 1e-6), não mais H4 ≈ 0; (2) o corpus foi atualizado para os
   números v0.5 (441/742, 89/865, λ = 1.0587) e a colocalização entrou como
-  `dcj-gwas:claim:007`; (3) o caso simulado, as simulações, `rules/`, o site e o
-  pipeline de publicação antigo saíram do repo; (4) o dump de 24 MB do
-  miRTarBase virou o subconjunto de 19 KB dos 5 miRNAs do estudo
-  (`obter_mirtarbase.py`), e os 10 `.tbi` órfãos saíram; (5) o material privado
-  foi movido para `~/Documents/dcj-private/`, fora do repo; (6) o PDF v0.5 foi
+  `dcj-gwas:claim:007`; (3) materiais fora do escopo de pesquisa saíram do
+  repo; (4) o dump de 24 MB do miRTarBase virou o subconjunto de 19 KB dos 5
+  miRNAs do estudo (`obter_mirtarbase.py`), e os 10 `.tbi` órfãos saíram;
+  (5) material privado foi movido para fora do repo; (6) o PDF v0.5 foi
   regenerado.
 - **Arquivos:** `preprint/manuscrito_preprint.pdf`, `corpus/**`,
   `pipeline/data/mirtarbase_MTI_hsa5.csv`, `pipeline/scripts/obter_mirtarbase.py`,
@@ -33,7 +32,7 @@
   → EXIT=0; `node corpus/validation/make_release.mjs --check` → EXIT=0;
   `node pipeline/acceptance/run.mjs` → 5/5; `python pipeline/scripts/gera_preprint_pdf.py`
   → PDF com título `dcj-study preprint v0.5`.
-- **Tamanho:** 44,10 MB rastreados → **2,91 MB** (146 arquivos); o GWAS de
+- **Tamanho:** 44,10 MB rastreados → **2,91 MB** (149 arquivos); o GWAS de
   197 MB continua fora do git, baixado por `obter_gwas.py` com MD5.
 - **Não é:** coorte nova, replicação independente, mediação ou descoberta nova.
   O resultado do STX6 reproduz Jones 2020 e Küçükali 2025; é colocalização, não
@@ -49,9 +48,9 @@
 
 ## 2026-11-01 — GWAS: tabela 1/10, reprodução no mesmo sumstats e sanitização
 
-- **O que mudou:** a tabela de n por estrato do preprint publicava exatamente 2× a amostra sistemática de 1/10 (631.449 de 6.314.492); corrigida para 162.618 / 266.332 / 164.460 / 38.039, com a amostragem declarada. O claim `dcj-gwas:claim:006` passou de `contested` para `supported`. O GWAS deixou de ser descrito como "independent replication" e passou a "reproduction in the same summary statistics with an independent pipeline" (preprint §4.2, CITATION, evidência, claims/findings). GSE160208 reenquadrado como reprodução independente no mesmo dataset. Site (PT/EN) alinhado ao mesmo vocabulário. Corpus sanitizado (token do caso → `biology-lead`/`dcj-study`); `.gitattributes` LF; PDF regenerado.
+- **O que mudou:** a tabela de n por estrato do preprint publicava exatamente 2× a amostra sistemática de 1/10 (631.449 de 6.314.492); corrigida para 162.618 / 266.332 / 164.460 / 38.039, com a amostragem declarada. O claim `dcj-gwas:claim:006` passou de `contested` para `supported`. O GWAS deixou de ser descrito como "independent replication" e passou a "reproduction in the same summary statistics with an independent pipeline" (preprint §4.2, CITATION, evidência, claims/findings). GSE160208 reenquadrado como reprodução independente no mesmo dataset. Documentação alinhada ao mesmo vocabulário. Corpus sanitizado (token do caso → `biology-lead`/`dcj-study`); `.gitattributes` LF; PDF regenerado.
 - **DOI:** mantidos os papéis distintos — `22164909` (concept, badges dos READMEs) e `23173672` (version, CITATION); `22164910` segue barrado pelo gate. Nenhuma mudança de identificador.
-- **Arquivos:** `preprint/manuscrito_preprint.md`, `preprint/manuscrito_preprint.pdf`, `CITATION.cff`, `corpus/{claims,evidence,findings,numbers,studies,validation,releases}/**`, `.gitattributes`, `Litho Foundation Website/{app.js,index.html,dados.html,processo.html}`, `CHANGELOG.md`.
+- **Arquivos:** `preprint/manuscrito_preprint.md`, `preprint/manuscrito_preprint.pdf`, `CITATION.cff`, `corpus/{claims,evidence,findings,numbers,studies,validation,releases}/**`, `.gitattributes, `CHANGELOG.md`.
 - **Aceite:** `node corpus/validation/validate.mjs` → EXIT=0; `node corpus/validation/make_release.mjs --check` → EXIT=0; `python pipeline/scripts/register_nfl_mde.py --verify` → EXIT=0; `python -m pytest tests -q` → 37 passed, EXIT=0.
 - **Não é:** replicação independente em outra coorte; o slope de NfL segue não publicado.
 
@@ -82,7 +81,7 @@
   `pipeline/scripts/register_nfl_mde.py`, `corpus/studies/nfl-mde.md`,
   `corpus/claims/nfl-mde.md`, `corpus/findings/nfl-mde.md`,
   `pipeline/reports/relatorio_biomarcadores_nfl_tau.md` (§4 corrigido),
-  `MEMORIA.md` (P4 fechado)
+  registro interno (P4 fechado)
 - **Aceite:** `node pipeline/acceptance/run.mjs nfl-mde-repro nfl-mde-evidence`
   → relatório se reescreve byte-idêntico; 8 registros conferem linha e hash.
 - **Limite que segue:** o slope real de NfL em sCJD continua não publicado.

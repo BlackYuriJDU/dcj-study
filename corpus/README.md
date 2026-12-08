@@ -36,7 +36,7 @@ corpus/
 - **Evidência ou não aconteceu:** todo número tem `evidence_id` resolvível para `source_path:source_line`, `script` e hash SHA-256.
 - **Fail-closed:** se o ledger não valida, o relatório não sai.
 - **Licença antes de conteúdo:** fonte `license-required` ou `non-commercial` entra como ID + data + hash, nunca como payload.
-- **Public face:** o material privado (notas de caso, cartas, dossiê) mora fora do repositório, em `~/Documents/dcj-private/`; o release público não o inclui.
+- **Public face:** material privado mora fora do repositório; o release público não o inclui.
 - **Sem segredos:** `.env`, `.tavily_key` e credenciais nunca entram aqui.
 
 ## Escrita permitida
@@ -124,7 +124,7 @@ Cada item: `{ "number_id": "...", "study_id": "...", "value": "...", "unit": "..
 
 ## Logs de execução (local-only)
 
-- O log de runs (`runs.jsonl`, `provenance.jsonl`) fica em `~/Documents/dcj-private/provenance/openscience/`, **fora do repositório**.
+- O log de runs fica fora do repositório.
 - O corpus público **não** carrega `run_id`: a prova pública é o par `source_path:source_line` + hash SHA-256 do arquivo-fonte.
 - Se uma execução futura precisar de log, registre-o no diretório local; não versione o log.
 
