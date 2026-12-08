@@ -19,6 +19,7 @@ também baixa esse `md5sum.txt` e falha se o valor remoto divergir do fixado
 """
 import os
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -80,6 +81,11 @@ def baixar():
             if not total or parcial.stat().st_size >= total:
                 return parcial
             motivo = "conexão encerrada antes do fim"
+        except urllib.error.HTTPError as e:
+            if e.code == 416 and ja:            # Range começa no fim: o parcial
+                print("      parcial já completo; o MD5 decide.", flush=True)
+                return parcial                  # está inteiro (ou corrompido)
+            motivo = str(e)
         except OSError as e:                    # URLError, reset, timeout
             motivo = str(e)
         if tentativa == TENTATIVAS:
