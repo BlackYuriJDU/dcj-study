@@ -1,0 +1,70 @@
+# -*- coding: utf-8 -*-
+"""test_corpus_gates.py — os gates do corpus (Node) recusam o que devem recusar.
+
+Cada teste copia o repositório para um diretório temporário e roda os .mjs
+lá, de modo que nada no corpus real é alterado. Node é exigido (o CI já roda
+`node corpus/validation/validate.mjs`); sem Node o teste falha, não pula.
+"""
+import json
+import shutil
+import subprocess
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parents[1]
+IGNORAR = shutil.ignore_patterns(".git", ".venv", "__pycache__", "*.tsv.gz",
+                                 "*.part", ".pytest_cache")
+
+
+def _copia(tmp_path):
+    destino = tmp_path / "repo"
+    shutil.copytree(BASE, destino, ignore=IGNORAR)
+    return destino
+
+
+def _node(repo, *args):
+    return subprocess.run(["node", *args], cwd=repo, capture_output=True,
+                          text=True, timeout=120)
+
+
+def test_copia_limpa_valida():
+    """Controle: a cópia sem alteração passa nos dois gates."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        repo = _copia(Path(d))
+        assert _node(repo, "corpus/validation/validate.mjs").returncode == 0
+        assert _node(repo, "corpus/validation/make_release.mjs",
+                     "--check").returncode == 0
+
+
+def test_chave_privada_em_arquivo_sem_extensao_de_texto(tmp_path):
+    """Issue #6 (validate.mjs:355): a busca por chave privada só olhava
+    arquivos .md/.json/...; um .pem ou .key passava."""
+    repo = _copia(tmp_path)
+    (repo / "corpus" / "deploy.pem").write_text(
+        "-----BEGIN OPENSSH PRIVATE KEY-----\nAAAA\n-----END OPENSSH PRIVATE KEY-----\n")
+    r = _node(repo, "corpus/validation/validate.mjs")
+    assert r.returncode == 1
+    assert "private key in corpus/deploy.pem" in r.stdout
+
+
+def test_aprovacao_cai_quando_o_conteudo_muda(tmp_path):
+    """Issue #6 (make_release.mjs:87): regerar o manifesto com arquivos
+    mudados preservava approved_by/approved_at, estendendo a aprovação a um
+    conteúdo que ninguém aprovou."""
+    repo = _copia(tmp_path)
+    manifesto = repo / "corpus" / "releases" / "corpus-v0.1.json"
+    m = json.loads(manifesto.read_text(encoding="utf-8"))
+    m["approved_by"], m["approved_at"] = "revisor", "2026-12-01"
+    manifesto.write_text(json.dumps(m, indent=2) + "\n", encoding="utf-8")
+    # sem mudança de conteúdo, a aprovação fica
+    assert _node(repo, "corpus/validation/make_release.mjs").returncode == 0
+    m = json.loads(manifesto.read_text(encoding="utf-8"))
+    assert m["approved_by"] == "revisor"
+    # com mudança, cai
+    alvo = repo / "corpus" / "numbers.json"
+    alvo.write_text(alvo.read_text(encoding="utf-8") + "\n", encoding="utf-8")
+    r = _node(repo, "corpus/validation/make_release.mjs")
+    assert r.returncode == 0
+    m = json.loads(manifesto.read_text(encoding="utf-8"))
+    assert m["approved_by"] is None and m["approved_at"] is None
+    assert "aprovação" in r.stdout

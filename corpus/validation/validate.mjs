@@ -352,9 +352,11 @@ run("secrets", (errors) => {
     if (/^\.env/i.test(base) || base === ".tavily_key" || /^id_(rsa|ed25519)$/i.test(base)) {
       errors.push(`secret-like filename: ${rel}`);
     }
+    // Chave privada: todo arquivo, qualquer extensão (.pem, .key, sem extensão).
+    const raw = fs.readFileSync(p, "latin1");
+    if (/-----BEGIN (?:RSA |EC |DSA |OPENSSH |ENCRYPTED )?PRIVATE KEY-----/.test(raw)) errors.push(`private key in ${rel}`);
     if (!textExt.test(p)) continue;
     const text = fs.readFileSync(p, "utf8");
-    if (/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/.test(text)) errors.push(`private key in ${rel}`);
     if (/\bsk-[A-Za-z0-9]{20,}\b/.test(text) || /\bghp_[A-Za-z0-9]{20,}\b/.test(text) || /\bgithub_pat_[A-Za-z0-9_]{20,}\b/.test(text) || /\btvly-[A-Za-z0-9]{20,}\b/.test(text)) {
       errors.push(`token-like string in ${rel}`);
     }
