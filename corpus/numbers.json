@@ -656,7 +656,7 @@
       "value": "0.979605",
       "unit": "posterior",
       "evidence_id": "dcj-gwas:coloc:r_crosscheck",
-      "context": "PP.H4 do coloc.abf real (coloc 5.2.3) na entrada de 390 variantes; diferenca maxima por variante 1.55e-15."
+      "context": "PP.H4 do coloc.abf real (coloc 5.2.3) na entrada de 390 variantes; diferenca maxima por variante 1.83e-15."
     }
   ]
 }

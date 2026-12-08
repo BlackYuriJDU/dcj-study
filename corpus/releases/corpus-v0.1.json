@@ -51,7 +51,7 @@
     },
     {
       "path": "corpus/evidence/evidence.jsonl",
-      "sha256": "sha256:cf1c3fdc0c3c88595d646c8c40f21184175e4393558e1d0e8f93f27975e4f194"
+      "sha256": "sha256:0a9b863982b9a3af2b649619dcddd9aede2352b562f5ef9f21d888a5e6dc79b7"
     },
     {
       "path": "corpus/evidence/external/cad5-ko.json",
@@ -83,7 +83,7 @@
     },
     {
       "path": "corpus/findings/dcj-gwas.md",
-      "sha256": "sha256:bada0f60a98ca31be533c3cb31eb7e889dfa13f437d6719fd130c8009f34bed5"
+      "sha256": "sha256:e61bf020c5c016583586ac97ae4cefee968d0002cc4e5fe81c4a2ea333c586db"
     },
     {
       "path": "corpus/findings/gse140069.md",
@@ -99,11 +99,11 @@
     },
     {
       "path": "corpus/findings/prion-integrated.md",
-      "sha256": "sha256:f9b73d4d614b254de3b7533b7082b65aca33df79ad159ca2d411b138d6ba0854"
+      "sha256": "sha256:ce3cfd5e323aeb523fdb1971457fd00751234cc3b24cc1ed8d6e49535a4e4328"
     },
     {
       "path": "corpus/numbers.json",
-      "sha256": "sha256:c3bcf21b03bf8ad1b526c232d6a366ac035a0acbe01ea0a350a05ad105a1af95"
+      "sha256": "sha256:41a42ee3816582c3daf305363c9d713dcd3cecf91446265d889b2aed6cf45f34"
     },
     {
       "path": "corpus/releases/README.md",
