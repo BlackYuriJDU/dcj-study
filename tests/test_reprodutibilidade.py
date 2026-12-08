@@ -271,3 +271,11 @@ def test_relatorio_da_meta_eqtl_e_o_que_o_script_gera(tmp_path, monkeypatch, cap
         (BASE / "pipeline" / "reports" / nome).read_text(encoding="utf-8")), (
         f"{nome} está defasado em relação a coloc_meta_stx6.py — "
         "rode `make relatorios-gwas`")
+
+
+def test_lambda_gc_mediana_com_n_par():
+    """Com n par a mediana é a média dos dois valores do meio, não o maior
+    deles. Issue #6, gwas_fonte.py:31."""
+    M = GF.MEDIANA_CHI2_1GL
+    assert GF.lambda_gc([1.0, 2.0, 3.0, 4.0]) * M == pytest.approx(2.5)
+    assert GF.lambda_gc([1.0, 2.0, 3.0]) * M == pytest.approx(2.0)

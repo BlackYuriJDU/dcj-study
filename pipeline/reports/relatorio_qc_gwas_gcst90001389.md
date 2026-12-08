@@ -1,5 +1,5 @@
 # QC independente — GWAS sCJD GCST90001389 (REAIS, 4.110 casos × 13.569 controles)
-*`qc_gwas_gcst90001389.py` em 2026-11-11. Fonte: GWAS Catalog/EBI, GRCh37, consórcio MRC Prion Unit (PMID 32949544).*
+*`qc_gwas_gcst90001389.py` em 2026-12-08. Fonte: GWAS Catalog/EBI, GRCh37, consórcio MRC Prion Unit (PMID 32949544).*
 
 ## 1. Integridade
 - Variantes processadas: **6,314,492** · Linhas malformadas: **0** (0.0000%)
