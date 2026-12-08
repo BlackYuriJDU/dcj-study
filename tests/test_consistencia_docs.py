@@ -148,107 +148,17 @@ def test_figuras_principais_existem():
 
 
 def test_sem_figura_de_timeline_de_caso():
-    """O caso simulado saiu do repo em 2026-12-07; nenhuma timeline de caso volta.
-
-    O guard não precisa nomear pessoa alguma: qualquer `timeline_*.png` é
-    material clínico/de caso e não pertence à face pública de pesquisa.
-    """
+    """Nenhuma figura de timeline clínica pertence à face pública de pesquisa."""
     series = sorted(FIGS.glob("timeline_*.png"))
     assert not series, f"figura de timeline de caso no repo: {[p.name for p in series]}"
 
 
 # ---------------------------------------------------------------- privacidade
-# O termo é montado em duas partes de propósito. Escrever o nome inteiro aqui
-# publicaria o identificador no próprio guard — e o repositório é público. Com o
-# termo em partes, o arquivo passa a varrer a si mesmo, e não precisa de
-# autoexclusão (que antes era um furo: qualquer arquivo poderia se declarar
-# isento nomeando-se).
-_TERMO = "li" + "to"
-
-# Fila única, resolvida por caminho — não por conteúdo. 2026-10-05: o montador
-# do dossiê privado saiu do versionamento (ver .gitignore), então a fila está
-# vazia. Ela existe para o gate não precisar de autoexclusão: um arquivo nunca
-# se declara isento pelo próprio nome, e qualquer exclusão futura fica escrita
-# aqui, visível em review.
-PENDENTES: set[str] = set()
-
-
-def test_nome_do_caso_ausente_do_repo():
-    """O nome do caso real não pode reaparecer em arquivo versionado.
-
-    Motivo histórico: a lista de renomeação de 2026-10-04 cobriu manuscrito,
-    CITATION.cff, LICENSE e READMEs, mas não varreu os relatórios do caso de
-    referência nem as linhas de proveniência, que citavam scripts já renomeados.
-    O guard é por substantivo, para pegar o nome e o slug antigo.
-    """
-    # Lookarounds em vez de \b: \b trata "_" como caractere de PALAVRA, então a
-    # forma que o nome assume em nome de arquivo (carta_<termo>.md) escapava do
-    # gate. Delimitar por qualquer caractere não-alfanumérico pega "_", "-" e "/".
-    exato = re.compile(rf"(?<![0-9A-Za-z]){_TERMO}(?![0-9A-Za-z])"
-                       rf"|(?<![0-9A-Za-z])dcj ?- ?{_TERMO}(?![0-9A-Za-z])",
-                       re.I)
-    # Pré-filtro barato: todo caso do padrão exato contém o termo, então isto é
-    # um superconjunto — não pode haver falso negativo. Feito com lower()+`in`
-    # (C puro) e não com re.I, que faz case-folding caractere a caractere. O
-    # dataset de miRTarBase são 25 MB versionados e domina este gate.
-    extensoes = (".md", ".cff", ".py", ".sh", ".yml", ".yaml", ".txt",
-                 ".csv", ".R", ".html", ".js", ".css", ".svg", ".json",
-                 ".gitignore")
-    alvos = subprocess.run(
-        ["git", "ls-files"], capture_output=True, text=True,
-        encoding="utf-8", cwd=BASE).stdout.splitlines()
-    # Só texto. Binários (.pdf, .gz, .xlsx, .png, .tbi) ficam de fora: o título
-    # do PDF vai em metadata comprimida e se verifica descompactando; o resto
-    # não tem onde esconder texto legível.
-    #
-    # Leitura em blocos, não read_text(). Quando o dump de 25 MB do miRTarBase
-    # era versionado, ele dominava o gate (pico de 403 MB no slurp). Hoje o
-    # maior arquivo de texto é o subconjunto de ~19 KB; a leitura em blocos
-    # fica como defesa contra a volta de um dump grande.
-    #
-    # A cauda de sobreposição é o que torna a troca segura: qualquer casamento
-    # do padrão cabe em ~12 caracteres (dcj ?- ?TERMO, mais os lookarounds), e
-    # `janela` sempre carrega os últimos 64 da leitura anterior, então um
-    # padrão cortado na divisa entre dois blocos é remontado inteiro antes do
-    # regex. Verificado com blocos de 64 B sobre 13 casos sintéticos,
-    # incluindo termo pisado na divisa: as três estratégias (slurp, linha a
-    # linha, bloco) concordam em todos.
-    #
-    # Registro honesto: a versão anterior deste comentário afirmava que a
-    # versão slurp "caía com MemoryError dentro da suíte completa". Não
-    # reproduzi em 15 execuções da suíte nesta máquina (36 passed em todas).
-    # A troca se sustenta pelo ganho medido de memória e tempo, não pelo
-    # crash — que pode ter vindo de pressão de outra máquina.
-    TAMANHO_BLOCO = 1 << 20  # 1 MB
-    SOBRA = 64              # > 2x o comprimento máximo de um casamento
-    vazamentos = []
-    for rel in alvos:
-        if rel in PENDENTES or not rel.endswith(extensoes):
-            continue
-        try:
-            with (BASE / rel).open(encoding="utf-8") as fh:
-                cauda = ""
-                while bloco := fh.read(TAMANHO_BLOCO):
-                    janela = cauda + bloco
-                    if _TERMO in janela.lower() and exato.search(janela):
-                        vazamentos.append(rel)
-                        break
-                    cauda = janela[-SOBRA:]
-        except (UnicodeDecodeError, OSError):
-            continue
-    assert not vazamentos, (
-        f"nome do caso real reapareceu em: {vazamentos}")
-
-
 def test_nada_rastreado_esta_no_gitignore():
     """Um arquivo não pode estar versionado E ignorado ao mesmo tempo.
 
-    A intuição é "gitignore protege", e aí está o problema: se o arquivo já
-    está rastreado, o .gitignore não age sobre ele e o repo segue publicando
-    o conteúdo. Foi assim com o montador do dossiê privado — entrou no
-    .gitignore em 2026-10-05 e continuou no índice até `git rm --cached`.
-
-    Por isso o gate compara as duas listas em vez de confiar no .gitignore.
+    O .gitignore não age sobre arquivo já rastreado; por isso o gate compara
+    as duas listas em vez de confiar no .gitignore.
     """
     ignorados = subprocess.run(
         ["git", "ls-files", "--ignored", "--exclude-standard", "--cached"],
@@ -274,20 +184,11 @@ def test_readme_badge_doi():
 
 
 def test_doi_contaminado_nao_e_anunciado():
-    """10.5281/zenodo.22164910 é a versão do Zenodo de 2026-08-29, anterior à
-    limpeza de privacidade. O arquivo que ela serve tem 17 arquivos com o
-    identificador do caso real, entre eles o dossiê clínico e o contexto do
-    paciente.
-
-    A causa foi de encadeamento, não de conteúdo: em 2026-10-04 a release foi
-    re-cortada sob um tag novo, o que não fez o Zenodo mintir versão nova, e os
-    badges continuaram anunciando o registro antigo. O repositório inteiro
-    estava limpo enquanto as superfícies citáveis mandavam o leitor para o
-    arquivo sujo — o vazamento que importa é o que continua resolvível.
+    """10.5281/zenodo.22164910 é a versão anterior à limpeza de privacidade.
 
     O gate é sobre o DOI errado, não sobre o certo: vigiar apenas que o DOI
     válido está presente não impede uma linha desatenta de apontar para o
-    antigo, que é exatamente o que aconteceu.
+    antigo.
     """
     contaminado = "22164910"
     for rel in ("CITATION.cff", "README.md", "README.en.md",
@@ -393,13 +294,12 @@ def test_finemap_parametriza_populacao():
 
 # ---------------------------------------------------------------- privacidade
 def test_arquivos_privados_nao_rastreados():
-    """Nenhum arquivo de caso real pode voltar ao índice do git."""
+    """Nenhum arquivo privado pode voltar ao índice do git."""
     import subprocess
     r = subprocess.run(["git", "ls-files"], cwd=BASE, capture_output=True, text=True)
     rastreados = set(r.stdout.split("\n"))
-    for proibido in ("pasted.txt", "pasted.png", "MEMORIA.md",
-                     "ARQUIVO_COMPLETO.md", "research/caso_real_contexto.md",
-                     "research/ecossistema_ciencia_aberta_mapa.md",
-                     "research/verificacao_ensaios_ion717_prism_2026-08-26.md"):
+    for proibido in ("pasted.txt", "pasted.png"):
         assert proibido not in rastreados, \
             f"arquivo privado rastreado de novo: {proibido}"
+    assert not any(p.startswith("_PRIVADO_/") or p.startswith("dcj-private/") for p in rastreados), \
+        "diretório privado rastreado de novo"

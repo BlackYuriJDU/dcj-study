@@ -32,7 +32,7 @@
 | Colocalização STX6 × eQTL cerebral (5 coortes; 2.156 amostras) | **PP.H4 = 0,98** com priors padrão do `coloc`; 0,83 com p12 = 1×10⁻⁶ |
 | Expressão cerebral (GSE160208) | 441 de 742 genes estimáveis com FDR < 0,05 |
 | miRNA sanguíneo (GSE140069) | 89 → 1 significativo após ajuste por idade, sexo e RIN |
-| Testes | 196, sem pulos no CI; cada resultado central é recalculado contra uma referência independente |
+| Testes | 195, sem pulos no CI; cada resultado central tem teste de reprodutibilidade, com referência independente onde declarado |
 
 > **Leia junto:** [`preprint/manuscrito_preprint.md`](preprint/manuscrito_preprint.md) (v0.5) e [`CORRECOES.md`](CORRECOES.md), que lista cada número que mudou da v0.4 para a v0.5.
 
@@ -104,7 +104,7 @@ O núcleo estatístico (`pipeline/lib/`) usa apenas a biblioteca padrão. Os pac
 
 ## Escopo e ética
 
-Este repositório publica **pesquisa**. Não publica cartas, materiais de advocacy, sites institucionais ou dossiês clínicos. Conteúdo informativo não substitui avaliação médica. No Brasil, a DCJ é de notificação compulsória.
+Este repositório publica apenas **pesquisa computacional sobre sCJD**, com dados públicos e anonimizados. Não contém dados de pacientes nem material clínico. Conteúdo informativo não substitui avaliação médica. No Brasil, a DCJ é de notificação compulsória.
 
 ## Contato
 

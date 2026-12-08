@@ -32,7 +32,7 @@
 | STX6 × brain eQTL colocalization (5 cohorts; 2,156 samples) | **PP.H4 = 0.98** with default `coloc` priors; 0.83 with p12 = 1e-6 |
 | Brain expression (GSE160208) | 441 of 742 estimable genes at FDR < 0.05 |
 | Blood miRNA (GSE140069) | 89 → 1 significant after adjustment for age, sex and RIN |
-| Tests | 196, none skipped in CI; every headline result is recomputed against an independent reference |
+| Tests | 195, none skipped in CI; every headline result has a reproducibility test, with an independent reference where declared |
 
 > **Read with:** [`preprint/manuscrito_preprint.md`](preprint/manuscrito_preprint.md) (v0.5) and [`CORRECOES.md`](CORRECOES.md), which lists every number that changed from v0.4 to v0.5.
 
@@ -104,7 +104,7 @@ The statistical core (`pipeline/lib/`) uses the standard library only. The packa
 
 ## Scope and ethics
 
-This repository publishes **research**. It does not publish letters, advocacy material, institutional websites or clinical dossiers. Informational content is not a substitute for medical evaluation. In Brazil, CJD is a notifiable disease.
+This repository publishes **computational research on sCJD only**, using public, anonymised data. It contains no patient data or clinical material. Informational content is not a substitute for medical evaluation. In Brazil, CJD is a notifiable disease.
 
 ## Contact
 
