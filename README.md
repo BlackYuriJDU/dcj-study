@@ -10,7 +10,7 @@
 
 **Author:** Arthur Araújo da Silva · independent researcher · Brazil · [GitHub](https://github.com/BlackYuriJDU)
 
-> **Status.** Preprint draft v0.5, not peer-reviewed. The STX6 colocalization correction (§4.7) was verified by three implementations; review by a statistical geneticist is still pending ([issue #5](https://github.com/BlackYuriJDU/dcj-study/issues/5)).
+> **Status.** Preprint draft v0.5, not peer-reviewed. The STX6 colocalization correction (§4.6) was verified by three implementations; review by a statistical geneticist is still pending ([issue #5](https://github.com/BlackYuriJDU/dcj-study/issues/5)).
 
 ---
 
