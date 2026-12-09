@@ -15,8 +15,8 @@ identifiers:
     value: 10.5281/zenodo.22164909
     description: "Concept DOI: always resolves to the latest version"
   - type: doi
-    value: 10.5281/zenodo.24977398
-    description: "Version DOI of v0.5.0"
+    value: 10.5281/zenodo.24989976
+    description: "Version DOI of v0.5.1"
 repository-code: "https://github.com/BlackYuriJDU/dcj-study"
 abstract: "End-to-end independent reanalysis of the largest sCJD GWAS (GCST90001389) from summary statistics: all three published loci are reproduced from the deposited statistics; cluster-level fine-mapping with 1000G LD via Ensembl REST; stratified genomic-inflation diagnostics; colocalization of the STX6 signal with brain STX6 expression (posterior 0.98 for a shared causal variant under default coloc priors; corrected in November 2026); reproduction of the published brain-expression DEG count (GSE160208) under a stated filter order; covariate-adjusted reassessment of blood miRNA signature (GSE140069). Statistical core in standard-library Python, tested against coloc, SciPy and statsmodels."
 keywords:

@@ -93,7 +93,7 @@ Para quem avalia o trabalho, não só a biologia:
 
 ## Citação, licença, ética
 
-- **Cite** pelo [`CITATION.cff`](CITATION.cff). O DOI-conceito [10.5281/zenodo.22164909](https://doi.org/10.5281/zenodo.22164909) sempre aponta para a versão mais recente; a v0.5.0 tem o DOI de versão [10.5281/zenodo.24977398](https://doi.org/10.5281/zenodo.24977398).
+- **Cite** pelo [`CITATION.cff`](CITATION.cff). O DOI-conceito [10.5281/zenodo.22164909](https://doi.org/10.5281/zenodo.22164909) sempre aponta para a versão mais recente; a v0.5.1 tem o DOI de versão [10.5281/zenodo.24989976](https://doi.org/10.5281/zenodo.24989976).
 - **Licença:** MIT para código e documentação ([`LICENSE`](LICENSE)).
 - **Ética:** pesquisa computacional apenas com dados públicos e anonimizados. Nada aqui é conselho médico; para decisões médicas, procure um neurologista. No Brasil, a DCJ é doença de notificação compulsória.
 

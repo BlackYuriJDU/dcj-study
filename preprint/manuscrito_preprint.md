@@ -355,7 +355,7 @@ small-RNA-seq), both from the NCBI Gene Expression Omnibus.
 ## 8. Code availability
 All analysis code, reports containing every intermediate number, figure-generation scripts and
 input checksums are version-controlled at https://github.com/BlackYuriJDU/dcj-study
-(release `v0.5.0`; archived on Zenodo, doi:10.5281/zenodo.24977398; the corrections described in this version
+(release `v0.5.1`; archived on Zenodo, doi:10.5281/zenodo.24989976; the corrections described in this version
 are recorded in `CORRECOES.md`). The inferential statistics — approximate Bayes factors and
 colocalization, the t distribution, Benjamini–Hochberg FDR, Welch's test, ordinary least squares
 — are implemented from first principles in standard-library Python and checked in the test suite

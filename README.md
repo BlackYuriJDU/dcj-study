@@ -93,7 +93,7 @@ For anyone evaluating the work, not only the biology:
 
 ## Citation, licence, ethics
 
-- **Cite** via [`CITATION.cff`](CITATION.cff). The concept DOI [10.5281/zenodo.22164909](https://doi.org/10.5281/zenodo.22164909) always resolves to the latest version; v0.5.0 has the version DOI [10.5281/zenodo.24977398](https://doi.org/10.5281/zenodo.24977398).
+- **Cite** via [`CITATION.cff`](CITATION.cff). The concept DOI [10.5281/zenodo.22164909](https://doi.org/10.5281/zenodo.22164909) always resolves to the latest version; v0.5.1 has the version DOI [10.5281/zenodo.24989976](https://doi.org/10.5281/zenodo.24989976).
 - **Licence:** MIT for code and documentation ([`LICENSE`](LICENSE)).
 - **Ethics:** computational research on public, anonymised data only. Nothing here is medical advice; for medical decisions, see a neurologist.
 
