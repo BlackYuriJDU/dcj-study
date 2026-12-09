@@ -299,15 +299,26 @@ def main() -> None:
             L.append(f"| {rotulo} | indisponível | indisponível | 0 | — |")
         else:
             L.append(f"| {rotulo} | {h5:.4f} | {h6:.4f} | {n} | {neg} |")
-    L += ["", "O PP.H4 fica em 0,979 ou mais para todo ρ até 0,97 e também "
-          "com um só tecido do GTEx. Com ρ alto o GLS passa a dar peso "
-          "negativo a um dos tecidos do GTEx (a partir de ρ ≈ 0,7, sem mudar "
-          "o PP.H4), e em ρ = 0,99 a estimativa combinada sai do intervalo "
-          "dos dados e o PP.H4 cai. Um ρ tão alto exigiria todos os doadores "
-          "em comum e correlação de expressão do STX6 perto de 1 entre "
-          "córtex e cerebelo, o que não é plausível. Dentro do que é "
-          "plausível, a conclusão da colocalização não depende da "
-          "sobreposição de doadores.", ""]
+    rho_099 = next((h5 for nome, h5, _h6, _n, _neg in so["linhas"]
+                    if nome == "GLS, ρ = 0.99"), None)
+    if rho_099 is None:
+        texto_sobreposicao = (
+            "A grade de ρ é discreta; não permite inferir o comportamento em "
+            "valores intermediários ou estabelecer um limiar contínuo. "
+            "Interprete estas linhas apenas como análises de sensibilidade."
+        )
+    else:
+        texto_sobreposicao = (
+            "Na grade discreta testada, o PP.H4 permanece em 0,979 ou mais nos "
+            "cenários de independência, ρ estimado, 0,50, 0,90 e 0,97, e também "
+            "nas análises com um só tecido do GTEx. No cenário de estresse "
+            f"ρ = 0,99, o PP.H4 cai para {rho_099:.4f}. A grade não demonstra "
+            "o comportamento em todos os valores intermediários nem estabelece "
+            "um limiar contínuo entre 0,97 e 0,99; estes resultados devem ser "
+            "lidos como análises de sensibilidade, não como uma estimativa da "
+            "correlação real entre os tecidos."
+        )
+    L += ["", texto_sobreposicao, ""]
 
     # variantes
     snp = res["snp_pp_h4"]
