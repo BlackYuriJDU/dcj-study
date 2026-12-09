@@ -21,8 +21,9 @@ from reportlab.lib import colors
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
-from reportlab.platypus import (Paragraph, SimpleDocTemplate, Spacer, Table,
-                                TableStyle)
+from reportlab.platypus import (Image, KeepTogether, Paragraph,
+                                SimpleDocTemplate, Spacer, Table, TableStyle)
+from reportlab.lib.utils import ImageReader
 
 BASE = Path(__file__).resolve().parents[2]
 SRC = BASE / "preprint" / "manuscrito_preprint.md"
@@ -64,6 +65,24 @@ MONO = ParagraphStyle("mono", parent=estilos["Code"], fontSize=7.5,
 # Bloco de citação do Markdown ("> ..."): usado na nota de correção da v0.5.
 NOTA = ParagraphStyle("nota", parent=BODY, leftIndent=10, rightIndent=6,
                       backColor=colors.whitesmoke, borderPadding=3)
+
+
+LEGENDA = ParagraphStyle("legenda", parent=BODY, fontSize=8.5, leading=11)
+# Figura no Markdown: uma linha "![legenda](caminho a partir da raiz do repo)".
+FIGURA = re.compile(r"^!\[(.+)\]\((.+)\)$")
+LARGURA_UTIL = A4[0] - 4 * cm
+
+
+def figura(legenda: str, caminho: str):
+    """Imagem na largura útil da página, com a proporção original, e a
+    legenda logo abaixo; as duas ficam juntas na mesma página."""
+    arq = BASE / caminho
+    if not arq.is_file():
+        raise FileNotFoundError(f"figura citada no manuscrito não existe: {caminho}")
+    w, h = ImageReader(str(arq)).getSize()
+    img = Image(str(arq), width=LARGURA_UTIL, height=LARGURA_UTIL * h / w)
+    return KeepTogether([img, Spacer(1, 3),
+                         Paragraph(inline(legenda), LEGENDA), Spacer(1, 8)])
 
 
 def inline(t: str) -> str:
@@ -126,6 +145,11 @@ def main():
             tabbuf.append(l)
             continue
         flush_tab()
+        fig = FIGURA.match(l.strip())
+        if fig:
+            flush_para()
+            story.append(figura(fig.group(1), fig.group(2)))
+            continue
         # bloco de citação: tira o marcador e muda o estilo do parágrafo
         em_nota = l.startswith(">")
         if em_nota != estado["nota"]:

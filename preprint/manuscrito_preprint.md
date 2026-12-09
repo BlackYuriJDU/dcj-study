@@ -163,7 +163,7 @@ Zero malformed records among 6,314,492 lines. Global λ_GC = 1.0587 over all var
 
 Gradient 0.0156 — inconsistent with major residual population stratification, which preferentially inflates common variants.
 
-### 4.2 Independent replication of all three loci
+### 4.2 Reproduction of all three loci in the same summary statistics
 | Locus | Our best hit (GRCh37) | p | β | Annotation |
 |---|---|---|---|---|
 | PRNP | chr20:4,672,307 C>T | 1.62×10⁻¹⁵ | −0.219 | PRNP region; rs60704301/rs2093390/rs4254562 |
@@ -200,6 +200,15 @@ method leaves unattributed.
 
 ### 4.5 Expression signatures: the brain count is reproduced under a stated filter order; the blood signature is fragile under covariate adjustment
 Brain GSE160208: 58 of the 800 panel genes have no variance in frontal cortex and are not estimable; 441 of the 742 estimable genes are FDR < 0.05 (315 up, 126 down; 437 when the FDR is computed over all 800 genes, as in v0.4). Under the original authors' criteria (p < 0.05, q ≤ 0.06, |log₂FC| > 1) the count depends on the order of the filters: it is 184, the published count, when the magnitude filter is applied before the FDR, and 183 when the FDR is computed over the whole test universe (CCL4 is the borderline gene). We therefore report this as reproducing the published count under a stated filter order; an earlier comparison with the authors' supplementary gene list (August 2026, not repeated for this version) found the same top-ranked genes in each direction. The authors' q-values were not reproduced, and this is not an exact replication of their procedure. Blood GSE140069: 74 of the 939 miRNAs are constant across all samples and are not estimable. Among the 865 estimable miRNAs, unadjusted log₂-Welch yields 89 FDR-significant miRNAs (12↑/77↓; 84, 10↑/74↓, in the v0.4 universe of 939); OLS adjusting age+sex+RIN leaves **1** (hsa-miR-500a-3p) in either universe. That survivor is a detected/not-detected effect: the miRNA is above the detection floor in 27 of 57 cases and 46 of 48 controls, so its coefficient of −7.9 log₂ units reflects the detection rate rather than a several-hundred-fold change in abundance. The four discovery miRNAs retain direction and nominal significance (p = 7×10⁻⁴–4×10⁻²) but only hsa-miR-93-5p survives FDR within the detection-filtered universe (q = 0.048). Cases were on average 12.8 years older than controls (66.4 vs 53.6, Cohen's d = 1.07) with lower RNA integrity (RIN 5.59 vs 6.50, d = −0.71) — a textbook confounding structure that the original paper partially addressed (age via Partek GSA). We also fitted each covariate separately (OLS, 865 estimable miRNAs): the group-only model gives 92 FDR-significant miRNAs; adding age alone leaves 4, RNA integrity alone 28, sex alone 94, and all three 1 (v0.4 universe: 88, 4, 26, 85 and 1). All variance-inflation factors are below 1.4, so the coefficients are separately estimable. These are counts of tests crossing a threshold under different models. They show that the unadjusted signal does not survive adjustment for age and that RNA integrity alone already removes most of it; they are not additive, and they do not measure a proportion of the effect attributable to age. The corresponding attribution in v0.4 is withdrawn. Age-restricted analyses within age-overlapping strata (50–70 years, residual gap +2.7 years) leave 5–7 miRNAs, but are underpowered at 22–29 controls per stratum and bound rather than resolve any residual effect. Finally, an exploratory cross-compartment test (not performed by either original study) asks whether experimentally validated human targets of the four discovery blood miRNAs and of hsa-miR-500a-3p are over-represented among the up-regulated brain genes. With each miRNA's targets restricted to genes on the testable panel (N = 742, of which 315 are up-regulated), three miRNAs are testable: they have 13, 6 and 3 targets on the panel, of which 6, 3 and 1 are up-regulated (hypergeometric p = 0.50, 0.51 and 0.81); the other two have no validated target on the panel and cannot be tested. With so few targets and 42% of the panel up-regulated, the test has little power, and the null result neither supports nor argues against a relationship between the blood miRNAs and the cerebral transcriptional programme. (Version 0.4 ran this test with all genome-wide targets against N = 800, which gave incorrect expected counts and p-values.)
+
+
+Figures 1–3 show the two expression analyses of this section.
+
+![**Figure 1.** Frontal-cortex expression in GSE160208 (14 sCJD, 10 controls; NanoString 800-gene panel). Each point is one of the 742 estimable genes (Welch t-test on log₂ normalized intensities). Colour marks Benjamini–Hochberg FDR < 0.05 (red, higher in sCJD; blue, lower; 441 genes); the dashed line is the largest p-value with FDR < 0.05. Labels: the four most significant genes in each direction.](pipeline/reports/figuras/volcano_gse160208.png)
+
+![**Figure 2.** Whole-blood microRNAs in GSE140069 (57 sCJD, 48 controls). Each point is one of the 865 estimable miRNAs (OLS of log₂(x+1) on group, age, sex and RIN). Colour marks FDR < 0.05: only hsa-miR-500a-3p, whose coefficient reflects its detection rate rather than its abundance (see text). Labels: the six most significant miRNAs.](pipeline/reports/figuras/volcano_gse140069.png)
+
+![**Figure 3.** The 25 genes with the largest absolute difference in mean log₂ expression between sCJD and control frontal cortex (GSE160208), as per-gene z-scores across the 24 samples (10 controls, left; 14 sCJD, right). Genes are chosen by effect size, not by significance.](pipeline/reports/figuras/heatmap_top_genes.png)
 
 ### 4.6 Colocalization: support for a causal variant shared by the STX6 GWAS signal and the brain STX6 eQTL
 Colocalization within a single GTEx tissue is power-limited (largest eQTL |z| = 3.8 in either
@@ -402,7 +411,6 @@ responsibility for the content.
     tissues. *Science* 2020;369(6509):1318–1330. doi:10.1126/science.aaz1776 (PMID 32913098).
 
 ---
-*Figures: volcano_gse160208.png, volcano_gse140069.png, heatmap_top_genes.png
-(pipeline/reports/figuras/). Fine-mapping numbers from relatorio_finemap_loci.md v2 and
+*Figures 1–3 are generated by `pipeline/scripts/gera_figuras.py` into `pipeline/reports/figuras/`. Fine-mapping numbers from relatorio_finemap_loci.md v2 and
 relatorio_lambda_gc.md. Colocalization checked against `coloc.abf` 5.2.3; the other inferential
 statistics are checked against SciPy and statsmodels in the test suite.*
