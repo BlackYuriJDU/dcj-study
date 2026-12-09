@@ -31,9 +31,10 @@ def test_copia_limpa_valida():
     import tempfile
     with tempfile.TemporaryDirectory() as d:
         repo = _copia(Path(d))
-        assert _node(repo, "corpus/validation/validate.mjs").returncode == 0
-        assert _node(repo, "corpus/validation/make_release.mjs",
-                     "--check").returncode == 0
+        validation = _node(repo, "corpus/validation/validate.mjs")
+        assert validation.returncode == 0, validation.stdout
+        release = _node(repo, "corpus/validation/make_release.mjs", "--check")
+        assert release.returncode == 0, release.stdout
 
 
 def test_chave_privada_em_arquivo_sem_extensao_de_texto(tmp_path):
