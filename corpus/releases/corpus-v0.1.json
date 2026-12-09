@@ -51,7 +51,7 @@
     },
     {
       "path": "corpus/evidence/evidence.jsonl",
-      "sha256": "sha256:86b61d69e9975faafc98199b12f1e3948e8f71a5b26a880ff2cd1ca494eb6833"
+      "sha256": "sha256:d3cc21f754ae6b17bb0d069b10d1cbe0aadca413b91c342ef114a6ce41575fa1"
     },
     {
       "path": "corpus/evidence/external/cad5-ko.json",
