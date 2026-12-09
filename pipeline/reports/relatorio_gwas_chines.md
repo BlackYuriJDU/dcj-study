@@ -4,7 +4,7 @@
 
 ## Disponibilidade dos dados
 
-O texto do artigo no PubMed Central (PMC13774030) não traz declaração de depósito das estatísticas-resumo (conferido em 2026-12-09). Sem elas não há comparação variante a variante; esta página registra o que o artigo reporta e o poder da amostra.
+A declaração de disponibilidade do artigo no PubMed Central (PMC13774030) informa que as estatísticas-resumo do GWAS foram depositadas no Genome Variation Map (GVM), accession GVP000095. Este é o depósito declarado pelos autores; o acesso para download e o conteúdo dos arquivos ainda não foram verificados. Por isso, esta página não faz comparação variante a variante: registra o que o artigo reporta e o poder da amostra.
 
 ## O que o artigo reporta para os loci europeus
 
