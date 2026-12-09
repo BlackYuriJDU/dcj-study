@@ -39,6 +39,9 @@ def test_relatorio_e_o_que_o_script_gera(tmp_path, monkeypatch):
     gerado = (tmp_path / "relatorio_gwas_chines.md").read_text(encoding="utf-8")
     versionado = (RAIZ / "pipeline" / "reports" / "relatorio_gwas_chines.md").read_text(encoding="utf-8")
     assert sem_data(gerado) == sem_data(versionado)
+    assert "GVP000095" in gerado
+    assert "ainda não foram verificados" in gerado
+    assert "não traz declaração de depósito" not in gerado
 
 
 @pytest.mark.parametrize("arq", ["docs/pt-BR/cientistas.md", "docs/en/scientists.md",
