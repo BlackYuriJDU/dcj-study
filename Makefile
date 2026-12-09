@@ -35,6 +35,7 @@ relatorios-offline:
 	$(PY) $(S)/analise_gse140069_idade.py
 	$(PY) $(S)/analise_integrada_cerebro_sangue.py
 	$(PY) $(S)/gera_figuras.py
+	$(PY) $(S)/ancestralidade_eas.py
 
 # --- Precisa do arquivo do GWAS (make dados-gwas); sem rede ------------------
 relatorios-gwas:

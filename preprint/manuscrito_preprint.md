@@ -1,7 +1,7 @@
 # Independent reanalysis of the largest sporadic Creutzfeldt–Jakob disease genome-wide association study confirms all published loci and reproduces the colocalization of the STX6 signal with brain STX6 expression
 
 **Arthur Araújo da Silva** — Independent Researcher, Brazil
-*Preprint draft v0.5 — 2026-12-08 — target: bioRxiv*
+*Preprint draft v0.5 — 2026-12-09 — target: bioRxiv*
 
 > **Review pending.** The §4.6 correction (STX6 colocalization) was verified by three implementations, but human review by a statistical geneticist is still pending.
 

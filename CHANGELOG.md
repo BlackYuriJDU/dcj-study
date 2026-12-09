@@ -11,6 +11,19 @@
 
 ---
 
+## 2026-12-09 — release v0.5.1
+
+- Versão em `CITATION.cff` e `.zenodo.json` passa a v0.5.1 (PRs #17, #18 e
+  #19: figuras no PDF, oráculo R no CI, sensibilidade sem palindrômicas,
+  sobreposição de doadores do GTEx e GWAS chinês). O DOI de versão da v0.5.1
+  é registrado depois que o Zenodo o emitir.
+- `ancestralidade_eas.py` entra em `make relatorios-offline` e no conjunto
+  esperado de `test_makefile_tem_alvo_que_regenera_todos_os_relatorios`.
+- Disponibilidade dos dados do GWAS chinês: a declaração do artigo (PMC13774030)
+  informa depósito no Genome Variation Map, GVP000095; acesso e conteúdo ainda
+  não conferidos.
+- Aceite: `python -m pytest tests/ -q` e `make -n relatorios | grep ancestralidade_eas`.
+
 ## 2026-12-09 — issues #14 (GWAS chinês) e #15 (doadores do GTEx)
 
 - **#15:** `harmoniza.rho_nulo` estima a correlação dos z entre GTEx_v10
