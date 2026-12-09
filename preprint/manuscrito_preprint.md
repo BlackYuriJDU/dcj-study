@@ -204,11 +204,11 @@ Brain GSE160208: 58 of the 800 panel genes have no variance in frontal cortex an
 
 Figures 1–3 show the two expression analyses of this section.
 
-![**Figure 1.** Frontal-cortex expression in GSE160208 (14 sCJD, 10 controls; NanoString 800-gene panel). Each point is one of the 742 estimable genes (Welch t-test on log₂ normalized intensities). Colour marks Benjamini–Hochberg FDR < 0.05 (red, higher in sCJD; blue, lower; 441 genes); the dashed line is the largest p-value with FDR < 0.05. Labels: the four most significant genes in each direction.](pipeline/reports/figuras/volcano_gse160208.png)
+![**Figure 1.** Frontal-cortex expression in GSE160208 (14 sCJD, 10 controls; NanoString 800-gene panel). Each point is one of the 742 estimable genes (Welch t-test on log₂ normalized intensities). Colour marks Benjamini–Hochberg FDR < 0.05 (red, higher in sCJD; blue, lower; 441 genes); the dashed line is the largest p-value with FDR < 0.05. Labels: the four most significant genes in each direction.](../pipeline/reports/figuras/volcano_gse160208.png)
 
-![**Figure 2.** Whole-blood microRNAs in GSE140069 (57 sCJD, 48 controls). Each point is one of the 865 estimable miRNAs (OLS of log₂(x+1) on group, age, sex and RIN). Colour marks FDR < 0.05: only hsa-miR-500a-3p, whose coefficient reflects its detection rate rather than its abundance (see text). Labels: the six most significant miRNAs.](pipeline/reports/figuras/volcano_gse140069.png)
+![**Figure 2.** Whole-blood microRNAs in GSE140069 (57 sCJD, 48 controls). Each point is one of the 865 estimable miRNAs (OLS of log₂(x+1) on group, age, sex and RIN). Colour marks FDR < 0.05: only hsa-miR-500a-3p, whose coefficient reflects its detection rate rather than its abundance (see text). Labels: the six most significant miRNAs.](../pipeline/reports/figuras/volcano_gse140069.png)
 
-![**Figure 3.** The 25 genes with the largest absolute difference in mean log₂ expression between sCJD and control frontal cortex (GSE160208), as per-gene z-scores across the 24 samples (10 controls, left; 14 sCJD, right). Genes are chosen by effect size, not by significance.](pipeline/reports/figuras/heatmap_top_genes.png)
+![**Figure 3.** The 25 genes with the largest absolute difference in mean log₂ expression between sCJD and control frontal cortex (GSE160208), as per-gene z-scores across the 24 samples (10 controls, left; 14 sCJD, right). Genes are chosen by effect size, not by significance.](../pipeline/reports/figuras/heatmap_top_genes.png)
 
 ### 4.6 Colocalization: support for a causal variant shared by the STX6 GWAS signal and the brain STX6 eQTL
 Colocalization within a single GTEx tissue is power-limited (largest eQTL |z| = 3.8 in either

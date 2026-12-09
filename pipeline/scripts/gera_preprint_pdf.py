@@ -68,7 +68,8 @@ NOTA = ParagraphStyle("nota", parent=BODY, leftIndent=10, rightIndent=6,
 
 
 LEGENDA = ParagraphStyle("legenda", parent=BODY, fontSize=8.5, leading=11)
-# Figura no Markdown: uma linha "![legenda](caminho a partir da raiz do repo)".
+# Figura no Markdown: uma linha "![legenda](caminho relativo ao manuscrito)",
+# o mesmo que um leitor de Markdown resolve.
 FIGURA = re.compile(r"^!\[(.+)\]\((.+)\)$")
 LARGURA_UTIL = A4[0] - 4 * cm
 
@@ -76,7 +77,7 @@ LARGURA_UTIL = A4[0] - 4 * cm
 def figura(legenda: str, caminho: str):
     """Imagem na largura útil da página, com a proporção original, e a
     legenda logo abaixo; as duas ficam juntas na mesma página."""
-    arq = BASE / caminho
+    arq = (SRC.parent / caminho).resolve()
     if not arq.is_file():
         raise FileNotFoundError(f"figura citada no manuscrito não existe: {caminho}")
     w, h = ImageReader(str(arq)).getSize()

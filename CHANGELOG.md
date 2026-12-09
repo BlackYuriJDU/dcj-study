@@ -32,9 +32,19 @@
   `docs/en/scientists.md`, `corpus/**`, `README*.md`.
 - **Aceite:** `make test` → 279 passed; `make corpus` → OK; o workflow
   `oraculo-r.yml` verde no PR.
-- **Pendente:** versionar a saída nova do R (com `input_md5` e alelos) a
-  partir do artefato do workflow e inverter
-  `test_saida_r_versionada_e_do_formato_antigo`.
+- **Oráculo R executado (2026-12-09):** o primeiro run do `oraculo-r.yml`
+  (run 48230435377; R 4.5.3, `coloc` 5.2.3 do conda-forge) rodou o
+  `coloc_crosscheck_R.R` novo, e a conferência estrita passou: diferença
+  máxima por variante 1,83e-15, `input_md5=fadce8ef…`. A saída nova (com MD5 e
+  alelos) passa a ser a versionada; o teste do formato antigo foi invertido
+  (`test_saida_r_versionada_passa_no_modo_estrito`) e
+  `relatorio_validacao_coloc_R.md` regerado. Fecha o pendente A3 da auditoria
+  da v0.5.0.
+- **Revisão do #17 (CodeRabbit):** as imagens do manuscrito usam caminhos
+  relativos ao próprio manuscrito (`../pipeline/reports/figuras/…`), que um
+  leitor de Markdown resolve; `gera_preprint_pdf.py` e o teste resolvem do
+  mesmo lugar. O teste do PDF conta só as imagens que não são máscara de
+  transparência (`/SMask`) e exige exatamente 3.
 
 ---
 

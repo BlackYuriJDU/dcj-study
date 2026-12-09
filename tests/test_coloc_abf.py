@@ -451,10 +451,12 @@ def test_oraculo_estrito_recusa(tmp_path, caso):
         M.conferir(f, M.ENTRADA)
 
 
-def test_saida_r_versionada_e_do_formato_antigo():
-    """A saída do R versionada ainda não tem input_md5 nem alelos: o modo
-    estrito a recusa. Quando o workflow oraculo-r.yml gravar a saída nova e
-    ela for versionada, este teste passa a falhar e deve ser invertido."""
+def test_saida_r_versionada_passa_no_modo_estrito():
+    """A saída do R versionada veio do workflow oraculo-r.yml (R 4.5.3,
+    coloc 5.2.3, run 48230435377, 2026-12-09): traz input_md5 e alelos, e
+    coincide com a implementação do projeto a ≤ 1e-12 por variante."""
     M = _confere()
-    with pytest.raises(SystemExit):
-        M.conferir(M.SAIDA_R, M.ENTRADA)
+    dif, h4 = M.conferir(M.SAIDA_R, M.ENTRADA)
+    assert dif <= 1e-12
+    assert h4 == pytest.approx(0.979605, abs=1e-6)
+    assert "input_md5=fadce8ef76e8aa7418632072ab22d760" in M.SAIDA_R.read_text(encoding="utf-8")
