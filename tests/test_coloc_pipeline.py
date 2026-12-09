@@ -358,8 +358,8 @@ def test_sensibilidade_sem_palindromicas(analise):
 def test_sobreposicao_de_doadores_gtex(analise):
     """Issue #15, como análise de sensibilidade. Valores de referência de uma
     implementação independente (GLS em NumPy fora do repositório, mesmos
-    caches): ρ nas variantes nulas 0,260 (305 variantes); varredura de ρ com
-    PP.H4 ≥ 0,979 até ρ = 0,97 e 0,5973 em ρ = 0,99; pesos negativos contados
+    caches): grade discreta de ρ com 0,260 (305 variantes nulas estimadas),
+    pontos 0,50/0,90/0,97 e teste de estresse 0,99; pesos negativos contados
     nas 390 variantes casadas: 0 até 0,5, 344 em 0,9, 355 em 0,97 e 0,99."""
     a, _ = analise
     so = a["sobre"]
@@ -418,3 +418,19 @@ def test_rho_e_pp_h4_do_gtex_nas_docs_sao_os_calculados(analise, arq):
                   if rot.startswith(("GLS, ρ estimado", "Um só tecido"))]
     lo, hi = f"{min(corrigidos):.4f}", f"{max(corrigidos):.4f}"
     assert lo in txt and hi in txt, (arq, lo, hi)
+ 
+def test_textos_sobre_rho_nao_extrapolam_a_grade():
+    materiais = {
+        "pipeline/reports/relatorio_coloc_meta_stx6.md": "grade discreta",
+        "preprint/manuscrito_preprint.md": "tested discrete sensitivity scenarios",
+        "docs/pt-BR/cientistas.md": "grade discreta",
+        "docs/en/scientists.md": "discrete grid",
+        "docs/es/cientificos.md": "cuadrícula discreta",
+    }
+    for relativo, frase in materiais.items():
+        texto = (BASE / relativo).read_text(encoding="utf-8")
+        assert frase in texto, relativo
+        assert "for every ρ up to 0.97" not in texto, relativo
+        assert "todo ρ até 0,97" not in texto, relativo
+        assert "para todo ρ hasta 0,97" not in texto, relativo
+
