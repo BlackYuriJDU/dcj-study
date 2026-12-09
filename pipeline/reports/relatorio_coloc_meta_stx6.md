@@ -91,19 +91,25 @@ Heterogeneidade entre conjuntos nas 390 variantes: Q de Cochran com p < 0,05 em 
 
 O resultado não depende das variantes palindrômicas.
 
-## Sobreposição de doadores entre os dois tecidos do GTEx
+## Sobreposição de doadores entre os dois tecidos do GTEx (sensibilidade)
 
-GTEx_v10 DLPFC e GTEx_v10 cerebelo vêm do mesmo estudo e, em boa parte, dos mesmos doadores; a análise principal os trata como independentes. A correlação dos z entre os dois, nas 305 variantes com |z| < 2 em ambos, é ρ = 0.260; ela entra na meta por mínimos quadrados generalizados (GLS).
+GTEx_v10 DLPFC e GTEx_v10 cerebelo vêm do mesmo estudo e, em boa parte, dos mesmos doadores; a análise principal os trata como independentes. A correlação ρ entre os erros dos dois não é conhecida, então a meta é refeita por mínimos quadrados generalizados (GLS) numa grade de ρ, e também com um só tecido do GTEx, o que não depende de ρ. Estas linhas são análises de sensibilidade, não uma correção.
 
-| Meta-eQTL | PP.H4 (p12 = 10⁻⁵) | PP.H4 (p12 = 10⁻⁶) | n | variantes com peso negativo |
+O valor estimado, ρ = 0.260, é a correlação dos z nas 305 variantes com |z| < 2 nos dois tecidos. Como essas variantes são escolhidas pelos próprios z, a estimativa pode estar enviesada e serve só como um ponto da grade.
+
+| Meta-eQTL | PP.H4 (p12 = 10⁻⁵) | PP.H4 (p12 = 10⁻⁶) | n | variantes casadas com peso negativo |
 |---|---|---|---|---|
 | Independentes (análise principal) | 0.9796 | 0.8277 | 390 | 0 |
-| GLS, ρ nas variantes nulas (0.26) | 0.9796 | 0.8274 | 390 | 0 |
+| GLS, ρ estimado nas variantes nulas (0.26) | 0.9796 | 0.8274 | 390 | 0 |
+| GLS, ρ = 0.50 | 0.9795 | 0.8273 | 390 | 0 |
+| GLS, ρ = 0.90 | 0.9795 | 0.8266 | 390 | 344 |
+| GLS, ρ = 0.97 | 0.9791 | 0.8242 | 390 | 355 |
+| GLS, ρ = 0.99 | 0.5973 | 0.1292 | 390 | 355 |
+| GLS, ρ máximo (0.991): todos os doadores em comum e correlação de expressão 1 | 0.5973 | 0.1292 | 390 | 355 |
 | Um só tecido do GTEx (sem cerebelo) | 0.9795 | 0.8268 | 374 | 0 |
 | Um só tecido do GTEx (sem DLPFC) | 0.9796 | 0.8276 | 373 | 0 |
-| Diagnóstico: GLS com ρ máximo (0.991) | 0.5973 | 0.1292 | 390 | 520 |
 
-As três correções defensáveis (GLS com o ρ estimado e um só tecido do GTEx, de um lado ou de outro) deixam o PP.H4 onde estava. A última linha não é uma correção: supõe todos os doadores em comum e correlação 1 entre a expressão do STX6 no córtex e no cerebelo, o que não é plausível, e por isso o GLS dá peso negativo ao cerebelo (a estimativa combinada sai do intervalo dos dados). Fica no relatório para mostrar por que esse cenário foi descartado.
+O PP.H4 fica em 0,979 ou mais para todo ρ até 0,97 e também com um só tecido do GTEx. Com ρ alto o GLS passa a dar peso negativo a um dos tecidos do GTEx (a partir de ρ ≈ 0,7, sem mudar o PP.H4), e em ρ = 0,99 a estimativa combinada sai do intervalo dos dados e o PP.H4 cai. Um ρ tão alto exigiria todos os doadores em comum e correlação de expressão do STX6 perto de 1 entre córtex e cerebelo, o que não é plausível. Dentro do que é plausível, a conclusão da colocalização não depende da sobreposição de doadores.
 
 ## Variantes
 

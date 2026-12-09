@@ -22,6 +22,13 @@
   0,991) dá 0,5973, mas com peso negativo no cerebelo em 520 variantes:
   fica como diagnóstico do cenário descartado, não como correção. Frase nova
   nas limitações do manuscrito; docs de cientistas atualizadas.
+- **#15, segunda revisão do CodeRabbit:** as linhas viram análise de
+  sensibilidade, não correção: o ρ = 0,26 vem de variantes escolhidas pelos
+  próprios z e pode estar enviesado. A meta por GLS é refeita numa grade de ρ
+  (0,26; 0,5; 0,9; 0,97; 0,99; 0,991): PP.H4 ≥ 0,979 até ρ = 0,97 e 0,5973 em
+  ρ = 0,99. Pesos negativos passam a ser contados nas 390 variantes casadas
+  (antes: 520 em todas as variantes da meta). Se ρ não puder ser estimado, a
+  análise principal segue e a sensibilidade fica marcada como indisponível.
 - **#14:** `ancestralidade_eas.py` gera `relatorio_gwas_chines.md` com o que o
   GWAS chinês (A R et al., Alzheimer's & Dementia 2026, doi:10.1002/alz.71999)
   reporta para PRNP, STX6 e GAL3ST1 (p = 0,078, 0,58, 0,58) e o poder da
@@ -36,7 +43,7 @@
 - **Segunda rota:** ρ, os PP.H4 e os poderes foram calculados antes por
   implementação independente (NumPy/SciPy) e são os valores de referência
   dos testes novos.
-- **Aceite:** `make test` → 298 passed; `make corpus` → OK.
+- **Aceite:** `make test` → 299 passed; `make corpus` → OK.
 
 ---
 

@@ -214,7 +214,9 @@ def meta_gls_par(por_dataset, par, rho, min_datasets=MIN_DATASETS):
     w2 = (a − c)/det, det = ab − c². Um peso negativo indica que a correção
     extrapola (estimativas diferentes com rho perto de 1); a função o
     devolve em stats["pesos_negativos"] em vez de esconder.
-    Devolve (meta, stats) com meta[chave] = {"beta", "se", "k"}."""
+    Devolve (meta, stats) com meta[chave] = {"beta", "se", "k",
+    "peso_negativo"}; stats["pesos_negativos"] conta todas as variantes da
+    meta, antes do casamento com o GWAS."""
     id1, id2 = par
     stats = Counter()
     todas = set()
@@ -239,12 +241,16 @@ def meta_gls_par(por_dataset, par, rho, min_datasets=MIN_DATASETS):
             c = rho * v1["se"] * v2["se"]
             det = a * b - c * c
             w1, w2 = (b - c) / det, (a - c) / det
-            if w1 < 0 or w2 < 0:
+            negativo = w1 < 0 or w2 < 0
+            if negativo:
                 stats["pesos_negativos"] += 1
             num += w1 * v1["beta"] + w2 * v2["beta"]
             prec += w1 + w2
             stats["com_o_par"] += 1
-        meta[chave] = {"beta": num / prec, "se": math.sqrt(1.0 / prec), "k": k}
+        else:
+            negativo = False
+        meta[chave] = {"beta": num / prec, "se": math.sqrt(1.0 / prec), "k": k,
+                       "peso_negativo": negativo}
     stats["na_meta"] = len(meta)
     return meta, stats
 
