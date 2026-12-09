@@ -11,6 +11,31 @@
 
 ---
 
+## 2026-12-09 — figuras no preprint (verificação independente da v0.5.0)
+
+- **O que mudou:** (1) o PDF do preprint passa a embutir as figuras 1–3 com
+  legenda (`gera_preprint_pdf.py` lê `![legenda](caminho)` do Markdown); até a
+  v0.5.0 o PDF não tinha nenhuma figura; (2) rótulos e títulos das figuras em
+  inglês, sem "(real)"; (3) a linha tracejada dos volcanos fica no maior p com
+  FDR < 0,05, e não em p = 0,05 nominal, que deixava pontos cinza acima dela;
+  (4) título da §4.2 passa de "Independent replication" para "Reproduction …
+  in the same summary statistics", alinhado ao vocabulário de 2026-12-03.
+- **Verificação independente que motivou a entrada** (fora do repo, outra
+  implementação): PP.H4 = 0,979605 (diferença por variante ≤ 3,7e-14 contra a
+  saída do `coloc.abf`); GSE160208 742 estimáveis / 441 com q < 0,05, MYD88 q
+  3,11e-05, CSF1 q 5,63e-05; 12/12 referências conferidas no Crossref. Não
+  refeitos: λ do GWAS completo e a execução do `coloc_crosscheck_R.R` novo.
+- **Arquivos:** `pipeline/scripts/{gera_figuras,gera_preprint_pdf}.py`,
+  `pipeline/reports/figuras/*.png`, `preprint/manuscrito_preprint.{md,pdf}`,
+  `tests/test_figuras_preprint.py`, `corpus/evidence/evidence.jsonl`,
+  `corpus/releases/corpus-v0.1.json`, `README*.md`, `docs/**`.
+- **Aceite:** `make test` → 272 passed; `make corpus` → OK; o PDF tem as 3
+  figuras (`test_pdf_embute_as_figuras`).
+- **Não é:** release. A tag `v0.5.0` continua apontando para `e63e6a8`; a
+  v0.5.1 depende de autorização.
+
+---
+
 ## 2026-12-08 — issue #6: nove achados prioritários triados
 
 - **O que mudou:** (1) `coloc_abf.log_abf` calcula log(1−r) como log V − log(W+V)
