@@ -15,8 +15,8 @@
 
 - Versão em `CITATION.cff` e `.zenodo.json` passa a v0.5.1 (PRs #17, #18 e
   #19: figuras no PDF, oráculo R no CI, sensibilidade sem palindrômicas,
-  sobreposição de doadores do GTEx e GWAS chinês). O DOI de versão da v0.5.1
-  é registrado depois que o Zenodo o emitir.
+  sobreposição de doadores do GTEx e GWAS chinês). DOI de versão da v0.5.1:
+  10.5281/zenodo.24989976 (conceito: 10.5281/zenodo.22164909).
 - `ancestralidade_eas.py` entra em `make relatorios-offline` e no conjunto
   esperado de `test_makefile_tem_alvo_que_regenera_todos_os_relatorios`.
 - Disponibilidade dos dados do GWAS chinês: a declaração do artigo (PMC13774030)
@@ -47,8 +47,9 @@
   reporta para PRNP, STX6 e GAL3ST1 (p = 0,078, 0,58, 0,58) e o poder da
   amostra (143/301) para os efeitos europeus: 0,15 a 0,22, com OR com sinal
   e frequências do alelo de efeito supostas (STX6 nas duas orientações da
-  MAF europeia; GAL3ST1 de 0,2 a 0,8). O texto no PMC não declara depósito
-  das estatísticas-resumo. Revisão do CodeRabbit no PR #19: a primeira versão
+  MAF europeia; GAL3ST1 de 0,2 a 0,8). A declaração de disponibilidade do
+  artigo (PMC13774030) informa depósito no Genome Variation Map, GVP000095;
+  acesso e conteúdo ainda não conferidos. Revisão do CodeRabbit no PR #19: a primeira versão
   usava |beta| (OR invertido em relação ao mostrado) e dizia que p = 0,58 era
   o resultado "mais provável"; os dois erros foram corrigidos, e as docs
   passaram a ter os números de ρ, do PP.H4 corrigido (0,9795 a 0,9796; antes
