@@ -38,7 +38,7 @@ Una versión anterior de este proyecto decía lo contrario sobre STX6. Era falso
 
 ## ¿Por qué confiar?
 
-Cada número importante de este repositorio se recalcula automáticamente con un conjunto de 279 comprobaciones cada vez que algo cambia. Si un número del texto deja de coincidir con el cálculo, las comprobaciones fallan y el cambio se bloquea. Cualquiera con un ordenador puede ejecutarlas.
+Las comprobaciones automáticas protegen las principales afirmaciones numéricas del proyecto. Los scripts de cálculo se vuelven a ejecutar o se comparan con los informes generados, y los valores de correlación GTEx que aparecen en la guía científica se contrastan con el análisis de sensibilidad. Si un resultado comprobado o un registro de evidencia no coincide, CI falla. Esto no significa que cada frase tenga su propia aserción numérica; significa que los resultados centrales cubiertos explícitamente por las pruebas cuentan con salvaguardas automáticas.
 
 ## Palabras que pueden aparecer
 

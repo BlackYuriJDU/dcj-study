@@ -38,7 +38,7 @@ Uma versão anterior deste projeto dizia o contrário sobre o STX6. Estava errad
 
 ## Por que confiar?
 
-Cada número importante deste repositório é recalculado automaticamente por um conjunto de 279 verificações sempre que algo muda. Se um número do texto deixar de bater com a conta, as verificações falham e a mudança é bloqueada. Qualquer pessoa com um computador pode rodá-las.
+Os testes automáticos protegem as principais afirmações numéricas do projeto. Os scripts de cálculo são executados ou comparados com os relatórios gerados, e os valores de correlação GTEx mostrados no guia científico são conferidos contra a análise de sensibilidade. Se um resultado coberto ou registro de evidência divergir, o CI falha. Isso não significa que cada frase tenha uma asserção numérica própria; significa que os resultados centrais explicitamente cobertos pelos testes têm proteção automatizada.
 
 ## Palavras que podem aparecer
 

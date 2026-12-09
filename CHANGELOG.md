@@ -11,6 +11,55 @@
 
 ---
 
+## 2026-12-09 — release v0.5.1
+
+- Versão em `CITATION.cff` e `.zenodo.json` passa a v0.5.1 (PRs #17, #18 e
+  #19: figuras no PDF, oráculo R no CI, sensibilidade sem palindrômicas,
+  sobreposição de doadores do GTEx e GWAS chinês). O DOI de versão da v0.5.1
+  é registrado depois que o Zenodo o emitir.
+- `ancestralidade_eas.py` entra em `make relatorios-offline` e no conjunto
+  esperado de `test_makefile_tem_alvo_que_regenera_todos_os_relatorios`.
+- Disponibilidade dos dados do GWAS chinês: a declaração do artigo (PMC13774030)
+  informa depósito no Genome Variation Map, GVP000095; acesso e conteúdo ainda
+  não conferidos.
+- Aceite: `python -m pytest tests/ -q` e `make -n relatorios | grep ancestralidade_eas`.
+
+## 2026-12-09 — issues #14 (GWAS chinês) e #15 (doadores do GTEx)
+
+- **#15:** `harmoniza.rho_nulo` estima a correlação dos z entre GTEx_v10
+  DLPFC e cerebelo nas variantes nulas (ρ = 0,260; 305 variantes) e
+  `harmoniza.meta_gls_par` faz a meta por GLS com esse ρ. Nova seção em
+  `relatorio_coloc_meta_stx6.md`: PP.H4 0,9796 (independentes), 0,9796 (GLS),
+  0,9795 (sem cerebelo), 0,9796 (sem DLPFC); com p12 = 10⁻⁶, 0,8268–0,8277.
+  A cota "todos os doadores em comum com correlação de expressão 1" (ρ =
+  0,991) dá 0,5973, mas com peso negativo no cerebelo em 520 variantes:
+  fica como diagnóstico do cenário descartado, não como correção. Frase nova
+  nas limitações do manuscrito; docs de cientistas atualizadas.
+- **#15, segunda revisão do CodeRabbit:** as linhas viram análise de
+  sensibilidade, não correção: o ρ = 0,26 vem de variantes escolhidas pelos
+  próprios z e pode estar enviesado. A meta por GLS é refeita numa grade de ρ
+  (0,26; 0,5; 0,9; 0,97; 0,99; 0,991): PP.H4 ≥ 0,979 até ρ = 0,97 e 0,5973 em
+  ρ = 0,99. Pesos negativos passam a ser contados nas 390 variantes casadas
+  (antes: 520 em todas as variantes da meta). Se ρ não puder ser estimado, a
+  análise principal segue e a sensibilidade fica marcada como indisponível.
+- **#14:** `ancestralidade_eas.py` gera `relatorio_gwas_chines.md` com o que o
+  GWAS chinês (A R et al., Alzheimer's & Dementia 2026, doi:10.1002/alz.71999)
+  reporta para PRNP, STX6 e GAL3ST1 (p = 0,078, 0,58, 0,58) e o poder da
+  amostra (143/301) para os efeitos europeus: 0,15 a 0,22, com OR com sinal
+  e frequências do alelo de efeito supostas (STX6 nas duas orientações da
+  MAF europeia; GAL3ST1 de 0,2 a 0,8). O texto no PMC não declara depósito
+  das estatísticas-resumo. Revisão do CodeRabbit no PR #19: a primeira versão
+  usava |beta| (OR invertido em relação ao mostrado) e dizia que p = 0,58 era
+  o resultado "mais provável"; os dois erros foram corrigidos, e as docs
+  passaram a ter os números de ρ, do PP.H4 corrigido (0,9795 a 0,9796; antes
+  arredondado para "0,980") e do poder conferidos contra o cálculo.
+- **Segunda rota:** ρ, os PP.H4 e os poderes foram calculados antes por
+  implementação independente (NumPy/SciPy) e são os valores de referência
+  dos testes novos.
+- **Aceite:** `make test` → 299 passed; `make corpus` → OK.
+
+---
+
 ## 2026-12-09 — issues #11 (palindrômicas) e #12 (oráculo R no CI)
 
 - **O que mudou:** (1) `coloc_meta_stx6.py` refaz a colocalização sem as 59

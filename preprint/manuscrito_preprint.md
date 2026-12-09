@@ -1,7 +1,7 @@
 # Independent reanalysis of the largest sporadic Creutzfeldt–Jakob disease genome-wide association study confirms all published loci and reproduces the colocalization of the STX6 signal with brain STX6 expression
 
 **Arthur Araújo da Silva** — Independent Researcher, Brazil
-*Preprint draft v0.5 — 2026-12-08 — target: bioRxiv*
+*Preprint draft v0.5 — 2026-12-09 — target: bioRxiv*
 
 > **Review pending.** The §4.6 correction (STX6 colocalization) was verified by three implementations, but human review by a statistical geneticist is still pending.
 
@@ -341,7 +341,7 @@ Finally, our cluster-level credible analysis shows the STX6 signal is one cohesi
 - Expression datasets lack individual-level covariates for GSE160208 (no age/PMI metadata).
 - Our OLS implementation cannot reproduce Partek's gene-specific variance correction; differences in Section 4.5 may partly reflect estimator choice.
 - Colocalization assumes at most one causal variant per trait in the region and does not model LD. The H₄ posterior is sensitive to p₁₂ (0.98 with the default 10⁻⁵; 0.83 with 10⁻⁶), and within a block in near-perfect LD part of the H₃/H₄ separation comes from the prior. A high H₄ supports a shared causal variant; it is not evidence of mediation.
-- The two GTEx tissues share donors and are not independent cohorts; on their own they give H₄ of 0.70 and 0.57. The check against `coloc.abf` validates the implementation, not the model.
+- The two GTEx tissues share donors and are not independent cohorts; on their own they give H₄ of 0.70 and 0.57. In the tested discrete sensitivity scenarios (independence, estimated ρ = 0.26, 0.50, 0.90 and 0.97), H₄ remains at or above 0.979; with a single GTEx tissue it is 0.9795–0.9796. In the ρ = 0.99 stress test, H₄ falls to 0.5973. The estimated ρ uses the selected |z| < 2 subset and may be biased. These grid points do not establish the result for every intermediate correlation or a continuous threshold between 0.97 and 0.99; they are sensitivity analyses, not an estimate of the actual error correlation. The check against `coloc.abf` validates the implementation, not the model.
 - This version corrects an error that reversed the colocalization conclusion of v0.4. No statistical geneticist has reviewed the corrected §4.6.
 - Brain eQTL cohorts (DLPFC/cerebellum, adult) only approximate the affected tissue and cell types in sCJD; cell-type-specific (e.g. microglial) eQTL may differ.
 - Single-author independent initiative; peer review pending (bioRxiv DOI upon submission).

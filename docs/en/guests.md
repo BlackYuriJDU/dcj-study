@@ -38,7 +38,7 @@ An earlier version of this project said the opposite about STX6. That was wrong.
 
 ## Why should anyone trust it?
 
-Every important number in this repository is recalculated automatically by a set of 279 checks each time something changes. If a number in the text stops matching the calculation, the checks fail and the change is blocked. Anyone with a computer can run them.
+Automated checks protect the project's key numerical claims. The calculation scripts are rerun or compared with generated reports, and the GTEx correlation values shown in the scientific guide are checked against the sensitivity analysis. If a checked result or evidence record diverges, CI fails. This does not mean every sentence has its own numerical assertion; it means the core results explicitly covered by the tests have automated safeguards.
 
 ## Words you might see
 

@@ -1,5 +1,5 @@
 # Colocalização STX6 — meta-eQTL de cinco conjuntos cerebrais × GWAS sCJD
-*`coloc_meta_stx6.py` em 2026-12-08. Meta-análise por variância inversa (efeito fixo) de 5 conjuntos do eQTL Catalogue r8 (2.156 amostras no total; proveniência e checksums em `pipeline/data/proveniencia_qtl.tsv`) contra o GWAS de sCJD (GCST90001389, n = 17.679). Colocalização: implementação única em `pipeline/lib/coloc_abf.py`, conforme o pacote R `coloc`.*
+*`coloc_meta_stx6.py` em 2026-12-09. Meta-análise por variância inversa (efeito fixo) de 5 conjuntos do eQTL Catalogue r8 (2.156 amostras no total; proveniência e checksums em `pipeline/data/proveniencia_qtl.tsv`) contra o GWAS de sCJD (GCST90001389, n = 17.679). Colocalização: implementação única em `pipeline/lib/coloc_abf.py`, conforme o pacote R `coloc`.*
 
 > **Correção de 2026-11.** As versões até a v0.4 deste relatório davam PP.H4 ≈ 0 e H3 ≈ 0,995. O número vinha de um erro de fórmula: o termo de H4 era multiplicado por p1·p2·p12 em vez de p12 (um fator de 10⁻⁸ com os priors padrão). Com a combinação correta e os mesmos dados, PP.H4 ≈ 0,98. Ver `CORRECOES.md` e `relatorio_validacao_coloc_R.md`.
 
@@ -90,6 +90,26 @@ Heterogeneidade entre conjuntos nas 390 variantes: Q de Cochran com p < 0,05 em 
 | p12 = 10⁻⁶ | 0.8277 | 390 | 0.8355 | 331 |
 
 O resultado não depende das variantes palindrômicas.
+
+## Sobreposição de doadores entre os dois tecidos do GTEx (sensibilidade)
+
+GTEx_v10 DLPFC e GTEx_v10 cerebelo vêm do mesmo estudo e, em boa parte, dos mesmos doadores; a análise principal os trata como independentes. A correlação ρ entre os erros dos dois não é conhecida, então a meta é refeita por mínimos quadrados generalizados (GLS) numa grade de ρ, e também com um só tecido do GTEx, o que não depende de ρ. Estas linhas são análises de sensibilidade, não uma correção.
+
+O valor estimado, ρ = 0.260, é a correlação dos z nas 305 variantes com |z| < 2 nos dois tecidos. Como essas variantes são escolhidas pelos próprios z, a estimativa pode estar enviesada e serve só como um ponto da grade.
+
+| Meta-eQTL | PP.H4 (p12 = 10⁻⁵) | PP.H4 (p12 = 10⁻⁶) | n | variantes casadas com peso negativo |
+|---|---|---|---|---|
+| Independentes (análise principal) | 0.9796 | 0.8277 | 390 | 0 |
+| GLS, ρ estimado nas variantes nulas (0.26) | 0.9796 | 0.8274 | 390 | 0 |
+| GLS, ρ = 0.50 | 0.9795 | 0.8273 | 390 | 0 |
+| GLS, ρ = 0.90 | 0.9795 | 0.8266 | 390 | 344 |
+| GLS, ρ = 0.97 | 0.9791 | 0.8242 | 390 | 355 |
+| GLS, ρ = 0.99 | 0.5973 | 0.1292 | 390 | 355 |
+| GLS, ρ máximo (0.991): todos os doadores em comum e correlação de expressão 1 | 0.5973 | 0.1292 | 390 | 355 |
+| Um só tecido do GTEx (sem cerebelo) | 0.9795 | 0.8268 | 374 | 0 |
+| Um só tecido do GTEx (sem DLPFC) | 0.9796 | 0.8276 | 373 | 0 |
+
+Na grade discreta testada, o PP.H4 permanece em 0,979 ou mais nos cenários de independência, ρ estimado, 0,50, 0,90 e 0,97, e também nas análises com um só tecido do GTEx. No cenário de estresse ρ = 0,99, o PP.H4 cai para 0.5973. A grade não demonstra o comportamento em todos os valores intermediários nem estabelece um limiar contínuo entre 0,97 e 0,99; estes resultados devem ser lidos como análises de sensibilidade, não como uma estimativa da correlação real entre os tecidos.
 
 ## Variantes
 

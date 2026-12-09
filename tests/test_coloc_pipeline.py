@@ -353,3 +353,90 @@ def test_sensibilidade_sem_palindromicas(analise):
         assert (n_com, n_sem) == (390, 331)
         assert h4_com == pytest.approx(ref[rotulo][0], abs=1e-6)
         assert h4_sem == pytest.approx(ref[rotulo][1], abs=1e-6)
+
+
+def test_sobreposicao_de_doadores_gtex(analise):
+    """Issue #15, como análise de sensibilidade. Valores de referência de uma
+    implementação independente (GLS em NumPy fora do repositório, mesmos
+    caches): grade discreta de ρ com 0,260 (305 variantes nulas estimadas),
+    pontos 0,50/0,90/0,97 e teste de estresse 0,99; pesos negativos contados
+    nas 390 variantes casadas: 0 até 0,5, 344 em 0,9, 355 em 0,97 e 0,99."""
+    a, _ = analise
+    so = a["sobre"]
+    assert so["indisponivel"] is None
+    assert so["rho"] == pytest.approx(0.260, abs=5e-4)
+    assert so["n_nulas"] == 305
+    assert so["rho_max"] == pytest.approx(0.9906, abs=1e-4)
+    ref = [(0.9796, 0.8277, 390, 0), (0.9796, 0.8274, 390, 0),
+           (0.9795, 0.8273, 390, 0), (0.9795, 0.8266, 390, 344),
+           (0.9791, 0.8242, 390, 355), (0.5973, 0.1292, 390, 355),
+           (0.5973, 0.1292, 390, 355), (0.9795, 0.8268, 374, 0),
+           (0.9796, 0.8276, 373, 0)]
+    assert len(so["linhas"]) == len(ref)
+    for (rot, h5, h6, n, neg), (r5, r6, rn, rneg) in zip(so["linhas"], ref):
+        assert h5 == pytest.approx(r5, abs=6e-5), rot
+        assert h6 == pytest.approx(r6, abs=6e-5), rot
+        assert (n, neg) == (rn, rneg), rot
+
+
+def test_sensibilidade_indisponivel_nao_derruba_a_analise(monkeypatch):
+    """Se ρ não puder ser estimado, a análise principal segue e a
+    sensibilidade fica marcada como indisponível (CodeRabbit, PR #19)."""
+    import coloc_meta_stx6 as META
+    import harmoniza as H
+    def falha(*a, **k):
+        raise ValueError("sem variantes nulas em comum")
+    monkeypatch.setattr(H, "rho_nulo", falha)
+    monkeypatch.setattr(META, "carregar_gwas_regiao", lambda: mini_gwas()[0])
+    a = META.analisar()
+    assert a["res"]["pp"][4] == pytest.approx(0.979605, abs=1e-6)
+    assert a["sobre"]["indisponivel"] == "sem variantes nulas em comum"
+    assert a["sobre"]["rho"] is None
+
+
+def test_gls_com_rho_zero_e_a_meta_ivw():
+    import harmoniza as H
+    d = {"a": {(1, "A", "G"): {"beta": 0.2, "se": 0.1}},
+         "b": {(1, "A", "G"): {"beta": 0.1, "se": 0.2}},
+         "c": {(1, "A", "G"): {"beta": 0.3, "se": 0.15}}}
+    m1, _ = H.meta_ivw(d)
+    m2, _ = H.meta_gls_par(d, ("a", "b"), 0.0)
+    k = (1, "A", "G")
+    assert m2[k]["beta"] == pytest.approx(m1[k]["beta"], abs=1e-12)
+    assert m2[k]["se"] == pytest.approx(m1[k]["se"], abs=1e-12)
+
+
+@pytest.mark.parametrize("arq", ["docs/pt-BR/cientistas.md", "docs/en/scientists.md",
+                                 "docs/es/cientificos.md"])
+def test_rho_e_pp_h4_do_gtex_nas_docs_sao_os_calculados(analise, arq):
+    """ρ e o PP.H4 corrigido citados nas docs saem do cálculo (CodeRabbit, PR #19)."""
+    a, _ = analise
+    so = a["sobre"]
+    txt = (BASE / arq).read_text(encoding="utf-8").replace(",", ".")
+    assert f"ρ = {so['rho']:.2f}" in txt, arq
+    corrigidos = [h5 for rot, h5, *_ in so["linhas"]
+                  if rot.startswith(("GLS, ρ estimado", "Um só tecido"))]
+    lo, hi = f"{min(corrigidos):.4f}", f"{max(corrigidos):.4f}"
+    assert lo in txt and hi in txt, (arq, lo, hi)
+
+    rho_099 = next(
+        h5 for nome, h5, _h6, _n, _neg in so["linhas"]
+        if nome == "GLS, ρ = 0.99"
+    )
+    assert f"{rho_099:.4f}" in txt, (arq, rho_099)
+ 
+def test_textos_sobre_rho_nao_extrapolam_a_grade():
+    materiais = {
+        "pipeline/reports/relatorio_coloc_meta_stx6.md": "grade discreta",
+        "preprint/manuscrito_preprint.md": "tested discrete sensitivity scenarios",
+        "docs/pt-BR/cientistas.md": "grade discreta",
+        "docs/en/scientists.md": "discrete grid",
+        "docs/es/cientificos.md": "cuadrícula discreta",
+    }
+    for relativo, frase in materiais.items():
+        texto = (BASE / relativo).read_text(encoding="utf-8")
+        assert frase in texto, relativo
+        assert "for every ρ up to 0.97" not in texto, relativo
+        assert "todo ρ até 0,97" not in texto, relativo
+        assert "para todo ρ hasta 0,97" not in texto, relativo
+

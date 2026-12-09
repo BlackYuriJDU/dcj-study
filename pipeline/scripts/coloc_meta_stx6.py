@@ -16,6 +16,7 @@ W, ao modelo de meta-análise e à composição dos conjuntos.
 
 Saída: pipeline/reports/relatorio_coloc_meta_stx6.md
 """
+import math
 import sys
 import datetime
 from pathlib import Path
@@ -110,10 +111,53 @@ def analisar(gwas=None):
         com = C.coloc(tg, te, "cc", "quant", sdY2=1.0, priors=priors)["pp"]
         sem = C.coloc(tg_np, te_np, "cc", "quant", sdY2=1.0, priors=priors)["pp"]
         palin["linhas"].append((rotulo, com[4], len(pares), sem[4], len(fica)))
+    # Issue #15: GTEx_v10 DLPFC e cerebelo vêm dos mesmos doadores e entram
+    # na meta como independentes. Análise de SENSIBILIDADE, não correção: ρ dos
+    # erros não é conhecido; o valor estimado nas variantes nulas (|z| < 2)
+    # vem de um subconjunto selecionado pelos próprios z e pode estar
+    # enviesado. Por isso a meta por GLS é refeita numa grade de ρ, e o PP.H4
+    # também é recalculado com um só tecido do GTEx (sem depender de ρ).
+    # Pesos negativos são contados nas variantes casadas com o GWAS.
+    g_dl, g_ce = "QTD000176", "QTD000166"
+    sobre = {"linhas": [], "indisponivel": None}
+    try:
+        rho, n_nulas = H.rho_nulo(por_dataset, g_dl, g_ce)
+    except ValueError as erro:          # sensibilidade indisponível não
+        rho, n_nulas = None, 0          # derruba a análise principal
+        sobre["indisponivel"] = str(erro)
+    n_dl = next(r["n_amostras"] for r, _, _ in resumo if r["dataset_id"] == g_dl)
+    n_ce = next(r["n_amostras"] for r, _, _ in resumo if r["dataset_id"] == g_ce)
+    rho_max = min(n_dl, n_ce) / math.sqrt(n_dl * n_ce)
+    sobre.update({"rho": rho, "n_nulas": n_nulas, "rho_max": rho_max})
+    cenarios = [("Independentes (análise principal)", "ivw", por_dataset, 0.0)]
+    if rho is not None:
+        cenarios.append((f"GLS, ρ estimado nas variantes nulas ({rho:.2f})",
+                         "gls", por_dataset, rho))
+    for r_ in (0.5, 0.9, 0.97, 0.99):
+        cenarios.append((f"GLS, ρ = {r_:.2f}", "gls", por_dataset, r_))
+    cenarios.append((f"GLS, ρ máximo ({rho_max:.3f}): todos os doadores em "
+                     "comum e correlação de expressão 1", "gls", por_dataset,
+                     rho_max))
+    cenarios.append(("Um só tecido do GTEx (sem cerebelo)", "ivw",
+                     {k: v for k, v in por_dataset.items() if k != g_ce}, 0.0))
+    cenarios.append(("Um só tecido do GTEx (sem DLPFC)", "ivw",
+                     {k: v for k, v in por_dataset.items() if k != g_dl}, 0.0))
+    for rotulo, tipo, pdset, r_ in cenarios:
+        meta_s = (H.meta_ivw(pdset)[0] if tipo == "ivw"
+                  else H.meta_gls_par(pdset, (g_dl, g_ce), r_)[0])
+        pares_s, _, tg_s, te_s = casar(meta_s, gwas)
+        if not tg_s:
+            sobre["linhas"].append((rotulo, None, None, 0, 0))
+            continue
+        h5 = C.coloc(tg_s, te_s, "cc", "quant", sdY2=1.0)["pp"][4]
+        h6 = C.coloc(tg_s, te_s, "cc", "quant", sdY2=1.0,
+                     priors=(1e-4, 1e-4, 1e-6))["pp"][4]
+        neg = sum(1 for p in pares_s if p["qtl"].get("peso_negativo"))
+        sobre["linhas"].append((rotulo, h5, h6, len(tg_s), neg))
     return {"gwas": gwas, "por_dataset": por_dataset, "resumo": resumo,
             "meta": meta, "st_meta": st_meta, "pares": pares,
             "st_gwas": st_gwas, "tg": tg, "te": te, "res": res, "sens": sens,
-            "palin": palin}
+            "palin": palin, "sobre": sobre}
 
 
 def main() -> None:
@@ -229,6 +273,52 @@ def main() -> None:
     for rotulo, h4_com, n_com, h4_sem, n_sem in pal["linhas"]:
         L.append(f"| {rotulo} | {h4_com:.4f} | {n_com} | {h4_sem:.4f} | {n_sem} |")
     L += ["", "O resultado não depende das variantes palindrômicas.", ""]
+
+    so = a["sobre"]
+    L += ["## Sobreposição de doadores entre os dois tecidos do GTEx "
+          "(sensibilidade)", "",
+          "GTEx_v10 DLPFC e GTEx_v10 cerebelo vêm do mesmo estudo e, em boa "
+          "parte, dos mesmos doadores; a análise principal os trata como "
+          "independentes. A correlação ρ entre os erros dos dois não é "
+          "conhecida, então a meta é refeita por mínimos quadrados "
+          "generalizados (GLS) numa grade de ρ, e também com um só tecido do "
+          "GTEx, o que não depende de ρ. Estas linhas são análises de "
+          "sensibilidade, não uma correção."]
+    if so["rho"] is not None:
+        L += ["", f"O valor estimado, ρ = {so['rho']:.3f}, é a correlação dos "
+              f"z nas {so['n_nulas']} variantes com |z| < 2 nos dois tecidos. "
+              "Como essas variantes são escolhidas pelos próprios z, a "
+              "estimativa pode estar enviesada e serve só como um ponto da "
+              "grade."]
+    else:
+        L += ["", f"ρ não pôde ser estimado: {so['indisponivel']}"]
+    L += ["", "| Meta-eQTL | PP.H4 (p12 = 10⁻⁵) | PP.H4 (p12 = 10⁻⁶) | n | "
+          "variantes casadas com peso negativo |", "|---|---|---|---|---|"]
+    for rotulo, h5, h6, n, neg in so["linhas"]:
+        if h5 is None:
+            L.append(f"| {rotulo} | indisponível | indisponível | 0 | — |")
+        else:
+            L.append(f"| {rotulo} | {h5:.4f} | {h6:.4f} | {n} | {neg} |")
+    rho_099 = next((h5 for nome, h5, _h6, _n, _neg in so["linhas"]
+                    if nome == "GLS, ρ = 0.99"), None)
+    if rho_099 is None:
+        texto_sobreposicao = (
+            "A grade de ρ é discreta; não permite inferir o comportamento em "
+            "valores intermediários ou estabelecer um limiar contínuo. "
+            "Interprete estas linhas apenas como análises de sensibilidade."
+        )
+    else:
+        texto_sobreposicao = (
+            "Na grade discreta testada, o PP.H4 permanece em 0,979 ou mais nos "
+            "cenários de independência, ρ estimado, 0,50, 0,90 e 0,97, e também "
+            "nas análises com um só tecido do GTEx. No cenário de estresse "
+            f"ρ = 0,99, o PP.H4 cai para {rho_099:.4f}. A grade não demonstra "
+            "o comportamento em todos os valores intermediários nem estabelece "
+            "um limiar contínuo entre 0,97 e 0,99; estes resultados devem ser "
+            "lidos como análises de sensibilidade, não como uma estimativa da "
+            "correlação real entre os tecidos."
+        )
+    L += ["", texto_sobreposicao, ""]
 
     # variantes
     snp = res["snp_pp_h4"]
