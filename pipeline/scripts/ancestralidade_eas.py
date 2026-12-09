@@ -9,10 +9,13 @@ analysis of sporadic Creutzfeldt-Jakob disease in a Chinese population.
 Alzheimer's & Dementia 2026;22(11):e71999. doi:10.1002/alz.71999, PMID
 43040576, PMC13774030. 143 casos e 301 controles.
 
-O artigo não traz declaração de depósito das estatísticas-resumo no texto do
-PMC (conferido em 2026-12-09); os valores abaixo são os que o próprio artigo
-reporta para os loci europeus. O script só calcula o poder que essa amostra
-tinha para os efeitos estimados no GWAS europeu (GCST90001389).
+A declaração de disponibilidade do artigo informa que as estatísticas-resumo
+do GWAS foram depositadas no Genome Variation Map (GVM), accession GVP000095.
+Este registro confirma o depósito declarado pelos autores; o acesso para
+download e o conteúdo dos arquivos depositados ainda não foram verificados.
+Os valores abaixo reproduzem o que o artigo reporta para os loci europeus. O
+script só calcula o poder que essa amostra tinha para os efeitos estimados no
+GWAS europeu (GCST90001389).
 
 Uso:  python pipeline/scripts/ancestralidade_eas.py
 Saída: pipeline/reports/relatorio_gwas_chines.md
@@ -77,10 +80,13 @@ def main() -> None:
          "& Dementia 2026;22(11):e71999, doi:10.1002/alz.71999 (PMID "
          f"43040576), {N_CASOS} casos e {N_CONTROLES} controles.*", "",
          "## Disponibilidade dos dados", "",
-         "O texto do artigo no PubMed Central (PMC13774030) não traz "
-         "declaração de depósito das estatísticas-resumo (conferido em "
-         "2026-12-09). Sem elas não há comparação variante a variante; esta "
-         "página registra o que o artigo reporta e o poder da amostra.", "",
+         "A declaração de disponibilidade do artigo no PubMed Central "
+         "(PMC13774030) informa que as estatísticas-resumo do GWAS foram "
+         "depositadas no Genome Variation Map (GVM), accession GVP000095. "
+         "Este é o depósito declarado pelos autores; o acesso para download "
+         "e o conteúdo dos arquivos ainda não foram verificados. Por isso, "
+         "esta página não faz comparação variante a variante: registra o que "
+         "o artigo reporta e o poder da amostra.", "",
          "## O que o artigo reporta para os loci europeus", ""]
     for gene, texto in REPORTADO.items():
         L.append(f"- **{gene}:** {texto}")
