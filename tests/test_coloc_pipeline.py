@@ -418,6 +418,12 @@ def test_rho_e_pp_h4_do_gtex_nas_docs_sao_os_calculados(analise, arq):
                   if rot.startswith(("GLS, ρ estimado", "Um só tecido"))]
     lo, hi = f"{min(corrigidos):.4f}", f"{max(corrigidos):.4f}"
     assert lo in txt and hi in txt, (arq, lo, hi)
+
+    rho_099 = next(
+        h5 for nome, h5, _h6, _n, _neg in so["linhas"]
+        if nome == "GLS, ρ = 0.99"
+    )
+    assert f"{rho_099:.4f}" in txt, (arq, rho_099)
  
 def test_textos_sobre_rho_nao_extrapolam_a_grade():
     materiais = {
