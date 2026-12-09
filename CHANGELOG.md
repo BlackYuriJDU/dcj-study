@@ -11,6 +11,29 @@
 
 ---
 
+## 2026-12-09 — issues #14 (GWAS chinês) e #15 (doadores do GTEx)
+
+- **#15:** `harmoniza.rho_nulo` estima a correlação dos z entre GTEx_v10
+  DLPFC e cerebelo nas variantes nulas (ρ = 0,260; 305 variantes) e
+  `harmoniza.meta_gls_par` faz a meta por GLS com esse ρ. Nova seção em
+  `relatorio_coloc_meta_stx6.md`: PP.H4 0,9796 (independentes), 0,9796 (GLS),
+  0,9795 (sem cerebelo), 0,9796 (sem DLPFC); com p12 = 10⁻⁶, 0,8268–0,8277.
+  A cota "todos os doadores em comum com correlação de expressão 1" (ρ =
+  0,991) dá 0,5973, mas com peso negativo no cerebelo em 520 variantes:
+  fica como diagnóstico do cenário descartado, não como correção. Frase nova
+  nas limitações do manuscrito; docs de cientistas atualizadas.
+- **#14:** `ancestralidade_eas.py` gera `relatorio_gwas_chines.md` com o que o
+  GWAS chinês (A R et al., Alzheimer's & Dementia 2026, doi:10.1002/alz.71999)
+  reporta para PRNP, STX6 e GAL3ST1 (p = 0,078, 0,58, 0,58) e o poder da
+  amostra (143/301) para os efeitos europeus: 0,178 (STX6), 0,163–0,217
+  (GAL3ST1). O texto no PMC não declara depósito das estatísticas-resumo.
+- **Segunda rota:** ρ, os PP.H4 e os poderes foram calculados antes por
+  implementação independente (NumPy/SciPy) e são os valores de referência
+  dos testes novos.
+- **Aceite:** `make test` → 287 passed; `make corpus` → OK.
+
+---
+
 ## 2026-12-09 — issues #11 (palindrômicas) e #12 (oráculo R no CI)
 
 - **O que mudou:** (1) `coloc_meta_stx6.py` refaz a colocalização sem as 59

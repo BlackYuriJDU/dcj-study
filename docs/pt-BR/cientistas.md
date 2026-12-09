@@ -79,9 +79,9 @@ A v0.4 reportava H3 ≈ 0,995 (sem colocalização). Duas cópias da mesma combi
 - Só estatísticas-resumo. Fine-mapping conjunto de múltiplos sinais (SuSiE-RSS, FINEMAP) precisa de LD da própria amostra; o LD de referência do 1000G é uma aproximação, por isso a massa é reportada por cluster.
 - O `coloc.abf` supõe no máximo uma variante causal por traço; ainda não foram rodados `coloc.susie` nem análise condicional.
 - Sem as 59 variantes palindrômicas, o PP.H4 fica em 0,981 (0,836 com p12 = 10⁻⁶): o resultado não depende delas (`relatorio_coloc_meta_stx6.md`).
-- Metanálise de efeito fixo entre coortes de eQTL que podem compartilhar doadores do GTEx; a sobreposição não é modelada.
+- Os dois tecidos do GTEx compartilham doadores. Com a correlação dos z estimada nas variantes nulas (ρ = 0,26) numa meta por GLS, ou com um só tecido do GTEx, o PP.H4 continua em 0,980 (`relatorio_coloc_meta_stx6.md`).
 - Tecido adulto em bulk (DLPFC, cerebelo) aproxima, mas não é, o tecido afetado na DCJ.
-- GWAS de ancestralidade europeia. O GWAS chinês de DCJ esporádica de 2026 (143 casos, 301 controles; Alzheimer's & Dementia, doi:10.1002/alz.71999) é muito menor e relatou só loci sugestivos, então uma replicação entre ancestralidades ainda não tem poder adequado.
+- GWAS de ancestralidade europeia. O GWAS chinês de DCJ esporádica de 2026 (143 casos, 301 controles; Alzheimer's & Dementia, doi:10.1002/alz.71999) é muito menor e relatou só loci sugestivos, então uma replicação entre ancestralidades ainda não tem poder adequado: para os efeitos europeus do STX6 e do GAL3ST1 o poder é de 0,16 a 0,22, e o artigo reporta p = 0,58 nos dois (`relatorio_gwas_chines.md`).
 - Autor único; sem revisão por pares.
 
 ## 8. Pontos abertos de revisão

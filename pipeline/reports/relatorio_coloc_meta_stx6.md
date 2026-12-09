@@ -1,5 +1,5 @@
 # Colocalização STX6 — meta-eQTL de cinco conjuntos cerebrais × GWAS sCJD
-*`coloc_meta_stx6.py` em 2026-12-08. Meta-análise por variância inversa (efeito fixo) de 5 conjuntos do eQTL Catalogue r8 (2.156 amostras no total; proveniência e checksums em `pipeline/data/proveniencia_qtl.tsv`) contra o GWAS de sCJD (GCST90001389, n = 17.679). Colocalização: implementação única em `pipeline/lib/coloc_abf.py`, conforme o pacote R `coloc`.*
+*`coloc_meta_stx6.py` em 2026-12-09. Meta-análise por variância inversa (efeito fixo) de 5 conjuntos do eQTL Catalogue r8 (2.156 amostras no total; proveniência e checksums em `pipeline/data/proveniencia_qtl.tsv`) contra o GWAS de sCJD (GCST90001389, n = 17.679). Colocalização: implementação única em `pipeline/lib/coloc_abf.py`, conforme o pacote R `coloc`.*
 
 > **Correção de 2026-11.** As versões até a v0.4 deste relatório davam PP.H4 ≈ 0 e H3 ≈ 0,995. O número vinha de um erro de fórmula: o termo de H4 era multiplicado por p1·p2·p12 em vez de p12 (um fator de 10⁻⁸ com os priors padrão). Com a combinação correta e os mesmos dados, PP.H4 ≈ 0,98. Ver `CORRECOES.md` e `relatorio_validacao_coloc_R.md`.
 
@@ -90,6 +90,20 @@ Heterogeneidade entre conjuntos nas 390 variantes: Q de Cochran com p < 0,05 em 
 | p12 = 10⁻⁶ | 0.8277 | 390 | 0.8355 | 331 |
 
 O resultado não depende das variantes palindrômicas.
+
+## Sobreposição de doadores entre os dois tecidos do GTEx
+
+GTEx_v10 DLPFC e GTEx_v10 cerebelo vêm do mesmo estudo e, em boa parte, dos mesmos doadores; a análise principal os trata como independentes. A correlação dos z entre os dois, nas 305 variantes com |z| < 2 em ambos, é ρ = 0.260; ela entra na meta por mínimos quadrados generalizados (GLS).
+
+| Meta-eQTL | PP.H4 (p12 = 10⁻⁵) | PP.H4 (p12 = 10⁻⁶) | n | variantes com peso negativo |
+|---|---|---|---|---|
+| Independentes (análise principal) | 0.9796 | 0.8277 | 390 | 0 |
+| GLS, ρ nas variantes nulas (0.26) | 0.9796 | 0.8274 | 390 | 0 |
+| Um só tecido do GTEx (sem cerebelo) | 0.9795 | 0.8268 | 374 | 0 |
+| Um só tecido do GTEx (sem DLPFC) | 0.9796 | 0.8276 | 373 | 0 |
+| Diagnóstico: GLS com ρ máximo (0.991) | 0.5973 | 0.1292 | 390 | 520 |
+
+As três correções defensáveis (GLS com o ρ estimado e um só tecido do GTEx, de um lado ou de outro) deixam o PP.H4 onde estava. A última linha não é uma correção: supõe todos os doadores em comum e correlação 1 entre a expressão do STX6 no córtex e no cerebelo, o que não é plausível, e por isso o GLS dá peso negativo ao cerebelo (a estimativa combinada sai do intervalo dos dados). Fica no relatório para mostrar por que esse cenário foi descartado.
 
 ## Variantes
 

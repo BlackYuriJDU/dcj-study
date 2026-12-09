@@ -38,7 +38,7 @@ Uma versão anterior deste projeto dizia o contrário sobre o STX6. Estava errad
 
 ## Por que confiar?
 
-Cada número importante deste repositório é recalculado automaticamente por um conjunto de 279 verificações sempre que algo muda. Se um número do texto deixar de bater com a conta, as verificações falham e a mudança é bloqueada. Qualquer pessoa com um computador pode rodá-las.
+Cada número importante deste repositório é recalculado automaticamente por um conjunto de 287 verificações sempre que algo muda. Se um número do texto deixar de bater com a conta, as verificações falham e a mudança é bloqueada. Qualquer pessoa com um computador pode rodá-las.
 
 ## Palavras que podem aparecer
 

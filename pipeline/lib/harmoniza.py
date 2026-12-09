@@ -184,6 +184,71 @@ def meta_ivw(por_dataset, min_datasets=MIN_DATASETS, aleatorio=False):
     return meta, stats
 
 
+def rho_nulo(por_dataset, id1, id2, z_max=2.0):
+    """Correlação de Pearson dos z (beta/se) de dois conjuntos nas variantes
+    que os dois trazem e que são "nulas" nos dois (|z| < z_max). Estima a
+    correlação dos erros de estimação quando os conjuntos têm amostras em
+    comum (issue #15). Devolve (rho, n_variantes)."""
+    a, b = por_dataset[id1], por_dataset[id2]
+    pares = [(a[k]["beta"] / a[k]["se"], b[k]["beta"] / b[k]["se"])
+             for k in set(a) & set(b)]
+    pares = [(x, y) for x, y in pares if abs(x) < z_max and abs(y) < z_max]
+    n = len(pares)
+    if n < 3:
+        raise ValueError(f"só {n} variantes nulas em comum entre {id1} e {id2}")
+    mx = sum(x for x, _ in pares) / n
+    my = sum(y for _, y in pares) / n
+    sxy = sum((x - mx) * (y - my) for x, y in pares)
+    sxx = sum((x - mx) ** 2 for x, _ in pares)
+    syy = sum((y - my) ** 2 for _, y in pares)
+    return sxy / math.sqrt(sxx * syy), n
+
+
+def meta_gls_par(por_dataset, par, rho, min_datasets=MIN_DATASETS):
+    """Meta de efeito fixo por mínimos quadrados generalizados quando dois
+    conjuntos (`par`) têm erros correlacionados (rho); os demais são
+    independentes. Com rho = 0 coincide com `meta_ivw`.
+
+    Para o par, a inversa da covariância 2×2 [[a, c], [c, b]] (a = se1²,
+    b = se2², c = rho·se1·se2) dá os pesos w1 = (b − c)/det e
+    w2 = (a − c)/det, det = ab − c². Um peso negativo indica que a correção
+    extrapola (estimativas diferentes com rho perto de 1); a função o
+    devolve em stats["pesos_negativos"] em vez de esconder.
+    Devolve (meta, stats) com meta[chave] = {"beta", "se", "k"}."""
+    id1, id2 = par
+    stats = Counter()
+    todas = set()
+    for d in por_dataset.values():
+        todas |= set(d)
+    meta = {}
+    for chave in todas:
+        presentes = {n: d[chave] for n, d in por_dataset.items() if chave in d}
+        k = len(presentes)
+        if k < min_datasets:
+            continue
+        num = prec = 0.0
+        for n, v in presentes.items():
+            if n in (id1, id2) and id1 in presentes and id2 in presentes:
+                continue
+            w = 1.0 / v["se"] ** 2
+            num += w * v["beta"]
+            prec += w
+        if id1 in presentes and id2 in presentes:
+            v1, v2 = presentes[id1], presentes[id2]
+            a, b = v1["se"] ** 2, v2["se"] ** 2
+            c = rho * v1["se"] * v2["se"]
+            det = a * b - c * c
+            w1, w2 = (b - c) / det, (a - c) / det
+            if w1 < 0 or w2 < 0:
+                stats["pesos_negativos"] += 1
+            num += w1 * v1["beta"] + w2 * v2["beta"]
+            prec += w1 + w2
+            stats["com_o_par"] += 1
+        meta[chave] = {"beta": num / prec, "se": math.sqrt(1.0 / prec), "k": k}
+    stats["na_meta"] = len(meta)
+    return meta, stats
+
+
 def indexar_gwas(registros):
     """registros: iterável de dicts com pos, outro, efeito, beta, se, eaf, p
     (posição no MESMO build das chaves depois de aplicado o offset).

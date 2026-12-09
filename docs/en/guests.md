@@ -38,7 +38,7 @@ An earlier version of this project said the opposite about STX6. That was wrong.
 
 ## Why should anyone trust it?
 
-Every important number in this repository is recalculated automatically by a set of 279 checks each time something changes. If a number in the text stops matching the calculation, the checks fail and the change is blocked. Anyone with a computer can run them.
+Every important number in this repository is recalculated automatically by a set of 287 checks each time something changes. If a number in the text stops matching the calculation, the checks fail and the change is blocked. Anyone with a computer can run them.
 
 ## Words you might see
 

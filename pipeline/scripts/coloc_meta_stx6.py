@@ -16,6 +16,7 @@ W, ao modelo de meta-análise e à composição dos conjuntos.
 
 Saída: pipeline/reports/relatorio_coloc_meta_stx6.md
 """
+import math
 import sys
 import datetime
 from pathlib import Path
@@ -110,10 +111,38 @@ def analisar(gwas=None):
         com = C.coloc(tg, te, "cc", "quant", sdY2=1.0, priors=priors)["pp"]
         sem = C.coloc(tg_np, te_np, "cc", "quant", sdY2=1.0, priors=priors)["pp"]
         palin["linhas"].append((rotulo, com[4], len(pares), sem[4], len(fica)))
+    # Issue #15: GTEx_v10 DLPFC e cerebelo vêm dos mesmos doadores e entram
+    # na meta como independentes. Correção por GLS com a correlação dos z nas
+    # variantes nulas, comparada com usar um só tecido do GTEx; a cota com
+    # rho = Ns/√(N1·N2) e correlação de expressão 1 é mostrada só como
+    # diagnóstico, porque gera pesos negativos.
+    g_dl, g_ce = "QTD000176", "QTD000166"
+    rho, n_nulas = H.rho_nulo(por_dataset, g_dl, g_ce)
+    n_dl = next(r["n_amostras"] for r, _, _ in resumo if r["dataset_id"] == g_dl)
+    n_ce = next(r["n_amostras"] for r, _, _ in resumo if r["dataset_id"] == g_ce)
+    rho_max = min(n_dl, n_ce) / math.sqrt(n_dl * n_ce)
+    sobre = {"rho": rho, "n_nulas": n_nulas, "rho_max": rho_max, "linhas": []}
+    for rotulo, meta_s, st_s in (
+            ("Independentes (análise principal)",
+             *H.meta_ivw(por_dataset)),
+            (f"GLS, ρ nas variantes nulas ({rho:.2f})",
+             *H.meta_gls_par(por_dataset, (g_dl, g_ce), rho)),
+            ("Um só tecido do GTEx (sem cerebelo)",
+             *H.meta_ivw({k: v for k, v in por_dataset.items() if k != g_ce})),
+            ("Um só tecido do GTEx (sem DLPFC)",
+             *H.meta_ivw({k: v for k, v in por_dataset.items() if k != g_dl})),
+            (f"Diagnóstico: GLS com ρ máximo ({rho_max:.3f})",
+             *H.meta_gls_par(por_dataset, (g_dl, g_ce), rho_max))):
+        _, _, tg_s, te_s = casar(meta_s, gwas)
+        h5 = C.coloc(tg_s, te_s, "cc", "quant", sdY2=1.0)["pp"][4]
+        h6 = C.coloc(tg_s, te_s, "cc", "quant", sdY2=1.0,
+                     priors=(1e-4, 1e-4, 1e-6))["pp"][4]
+        sobre["linhas"].append((rotulo, h5, h6, len(tg_s),
+                                st_s.get("pesos_negativos", 0)))
     return {"gwas": gwas, "por_dataset": por_dataset, "resumo": resumo,
             "meta": meta, "st_meta": st_meta, "pares": pares,
             "st_gwas": st_gwas, "tg": tg, "te": te, "res": res, "sens": sens,
-            "palin": palin}
+            "palin": palin, "sobre": sobre}
 
 
 def main() -> None:
@@ -229,6 +258,28 @@ def main() -> None:
     for rotulo, h4_com, n_com, h4_sem, n_sem in pal["linhas"]:
         L.append(f"| {rotulo} | {h4_com:.4f} | {n_com} | {h4_sem:.4f} | {n_sem} |")
     L += ["", "O resultado não depende das variantes palindrômicas.", ""]
+
+    so = a["sobre"]
+    L += ["## Sobreposição de doadores entre os dois tecidos do GTEx", "",
+          "GTEx_v10 DLPFC e GTEx_v10 cerebelo vêm do mesmo estudo e, em boa "
+          "parte, dos mesmos doadores; a análise principal os trata como "
+          "independentes. A correlação dos z entre os dois, nas "
+          f"{so['n_nulas']} variantes com |z| < 2 em ambos, é ρ = "
+          f"{so['rho']:.3f}; ela entra na meta por mínimos quadrados "
+          "generalizados (GLS).", "",
+          "| Meta-eQTL | PP.H4 (p12 = 10⁻⁵) | PP.H4 (p12 = 10⁻⁶) | n | "
+          "variantes com peso negativo |",
+          "|---|---|---|---|---|"]
+    for rotulo, h5, h6, n, neg in so["linhas"]:
+        L.append(f"| {rotulo} | {h5:.4f} | {h6:.4f} | {n} | {neg} |")
+    L += ["", "As três correções defensáveis (GLS com o ρ estimado e um só "
+          "tecido do GTEx, de um lado ou de outro) deixam o PP.H4 onde "
+          "estava. A última linha não é uma correção: supõe todos os doadores "
+          "em comum e correlação 1 entre a expressão do STX6 no córtex e no "
+          "cerebelo, o que não é plausível, e por isso o GLS dá peso negativo "
+          "ao cerebelo (a estimativa combinada sai do intervalo dos dados). "
+          "Fica no relatório para mostrar por que esse cenário foi "
+          "descartado.", ""]
 
     # variantes
     snp = res["snp_pp_h4"]

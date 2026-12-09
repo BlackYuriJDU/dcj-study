@@ -353,3 +353,36 @@ def test_sensibilidade_sem_palindromicas(analise):
         assert (n_com, n_sem) == (390, 331)
         assert h4_com == pytest.approx(ref[rotulo][0], abs=1e-6)
         assert h4_sem == pytest.approx(ref[rotulo][1], abs=1e-6)
+
+
+def test_sobreposicao_de_doadores_gtex(analise):
+    """Issue #15. Valores de referência de uma implementação independente
+    (GLS em NumPy fora do repositório, com os mesmos caches): ρ dos z nas
+    variantes nulas = 0,260 (305 variantes); PP.H4 0,9796/0,8274 com o GLS;
+    0,9795/0,8268 sem o cerebelo; 0,9796/0,8276 sem o DLPFC; e o cenário de
+    ρ máximo (0,9906) dá 0,5973/0,1292 com pesos negativos."""
+    a, _ = analise
+    so = a["sobre"]
+    assert so["rho"] == pytest.approx(0.260, abs=5e-4)
+    assert so["n_nulas"] == 305
+    assert so["rho_max"] == pytest.approx(0.9906, abs=1e-4)
+    ref = [(0.9796, 0.8277, 390, False), (0.9796, 0.8274, 390, False),
+           (0.9795, 0.8268, 374, False), (0.9796, 0.8276, 373, False),
+           (0.5973, 0.1292, 390, True)]
+    for (rot, h5, h6, n, neg), (r5, r6, rn, rneg) in zip(so["linhas"], ref):
+        assert h5 == pytest.approx(r5, abs=6e-5), rot
+        assert h6 == pytest.approx(r6, abs=6e-5), rot
+        assert n == rn, rot
+        assert (neg > 0) == rneg, rot
+
+
+def test_gls_com_rho_zero_e_a_meta_ivw():
+    import harmoniza as H
+    d = {"a": {(1, "A", "G"): {"beta": 0.2, "se": 0.1}},
+         "b": {(1, "A", "G"): {"beta": 0.1, "se": 0.2}},
+         "c": {(1, "A", "G"): {"beta": 0.3, "se": 0.15}}}
+    m1, _ = H.meta_ivw(d)
+    m2, _ = H.meta_gls_par(d, ("a", "b"), 0.0)
+    k = (1, "A", "G")
+    assert m2[k]["beta"] == pytest.approx(m1[k]["beta"], abs=1e-12)
+    assert m2[k]["se"] == pytest.approx(m1[k]["se"], abs=1e-12)
