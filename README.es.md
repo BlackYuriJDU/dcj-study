@@ -50,7 +50,7 @@ Python 3.12+ y cerca de 1 GB de disco.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + requirements.txt con versiones fijadas
-make test                    # 299 pruebas; el CI falla si alguna se omite
+make test                    # 300 pruebas; el CI falla si alguna se omite
 make dados-gwas              # descarga el GWAS (188 MB) y verifica el MD5
 make relatorios-offline      # análisis de cerebro y sangre, sin red
 make relatorios-gwas         # control de calidad del GWAS y colocalización
