@@ -1,5 +1,5 @@
 # Colocalização STX6 — meta-eQTL de cinco conjuntos cerebrais × GWAS sCJD
-*`coloc_meta_stx6.py` em 2026-11-11. Meta-análise por variância inversa (efeito fixo) de 5 conjuntos do eQTL Catalogue r8 (2.156 amostras no total; proveniência e checksums em `pipeline/data/proveniencia_qtl.tsv`) contra o GWAS de sCJD (GCST90001389, n = 17.679). Colocalização: implementação única em `pipeline/lib/coloc_abf.py`, conforme o pacote R `coloc`.*
+*`coloc_meta_stx6.py` em 2026-12-08. Meta-análise por variância inversa (efeito fixo) de 5 conjuntos do eQTL Catalogue r8 (2.156 amostras no total; proveniência e checksums em `pipeline/data/proveniencia_qtl.tsv`) contra o GWAS de sCJD (GCST90001389, n = 17.679). Colocalização: implementação única em `pipeline/lib/coloc_abf.py`, conforme o pacote R `coloc`.*
 
 > **Correção de 2026-11.** As versões até a v0.4 deste relatório davam PP.H4 ≈ 0 e H3 ≈ 0,995. O número vinha de um erro de fórmula: o termo de H4 era multiplicado por p1·p2·p12 em vez de p12 (um fator de 10⁻⁸ com os priors padrão). Com a combinação correta e os mesmos dados, PP.H4 ≈ 0,98. Ver `CORRECOES.md` e `relatorio_validacao_coloc_R.md`.
 
@@ -79,6 +79,17 @@ O cenário p1 = p2 = 10⁻⁶, p12 = 10⁻⁷, que versões anteriores chamavam 
 | Só GTEx_v10 cerebelo (variantes da análise principal) | 0.0513 | 0.5672 | 380 |
 
 Heterogeneidade entre conjuntos nas 390 variantes: Q de Cochran com p < 0,05 em 36; I² > 50% em 51. Os dois tecidos do GTEx compartilham doadores e não são coortes independentes; sozinhos, cada um dá H4 bem menor (linhas "Só GTEx").
+
+## Sensibilidade às variantes palindrômicas
+
+59 das 390 variantes casadas são palindrômicas (A/T ou C/G): os alelos não permitem conferir a fita, e a análise principal assume que as duas fontes usam a fita direta. Sem elas:
+
+| Priors | PP.H4, todas | n | PP.H4, sem palindrômicas | n |
+|---|---|---|---|---|
+| padrão (p12 = 10⁻⁵) | 0.9796 | 390 | 0.9807 | 331 |
+| p12 = 10⁻⁶ | 0.8277 | 390 | 0.8355 | 331 |
+
+O resultado não depende das variantes palindrômicas.
 
 ## Variantes
 

@@ -78,7 +78,7 @@ A v0.4 reportava H3 ≈ 0,995 (sem colocalização). Duas cópias da mesma combi
 
 - Só estatísticas-resumo. Fine-mapping conjunto de múltiplos sinais (SuSiE-RSS, FINEMAP) precisa de LD da própria amostra; o LD de referência do 1000G é uma aproximação, por isso a massa é reportada por cluster.
 - O `coloc.abf` supõe no máximo uma variante causal por traço; ainda não foram rodados `coloc.susie` nem análise condicional.
-- Ainda não há análise de sensibilidade sem as 59 variantes palindrômicas.
+- Sem as 59 variantes palindrômicas, o PP.H4 fica em 0,981 (0,836 com p12 = 10⁻⁶): o resultado não depende delas (`relatorio_coloc_meta_stx6.md`).
 - Metanálise de efeito fixo entre coortes de eQTL que podem compartilhar doadores do GTEx; a sobreposição não é modelada.
 - Tecido adulto em bulk (DLPFC, cerebelo) aproxima, mas não é, o tecido afetado na DCJ.
 - GWAS de ancestralidade europeia. O GWAS chinês de DCJ esporádica de 2026 (143 casos, 301 controles; Alzheimer's & Dementia, doi:10.1002/alz.71999) é muito menor e relatou só loci sugestivos, então uma replicação entre ancestralidades ainda não tem poder adequado.

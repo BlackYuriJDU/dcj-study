@@ -11,6 +11,33 @@
 
 ---
 
+## 2026-12-09 — issues #11 (palindrômicas) e #12 (oráculo R no CI)
+
+- **O que mudou:** (1) `coloc_meta_stx6.py` refaz a colocalização sem as 59
+  variantes palindrômicas (A/T, C/G), nos priors padrão e com p12 = 10⁻⁶; nova
+  seção em `relatorio_coloc_meta_stx6.md`: PP.H4 0,9796 → 0,9807 (padrão) e
+  0,8277 → 0,8355 (p12 = 10⁻⁶), com 331 variantes; a linha "ainda não há
+  análise sem as palindrômicas" sai das docs de cientistas; (2) workflow
+  `oraculo-r.yml` (manual, semanal e em PRs que tocam a colocalização) instala
+  R 4.5 + `coloc` 5.2.3 por conda-forge, roda `coloc_crosscheck_R.R` e
+  `confere_oraculo_r.py`, que falha sem `input_md5`, com alelo divergente,
+  variante faltando ou |Δ SNP.PP.H4| > 1e-12; a saída do R vira artefato. O
+  job `consistencia` não depende de R.
+- **Segunda rota:** os quatro PP.H4 da tabela de palindrômicas foram
+  calculados antes por uma implementação independente (NumPy/SciPy, fora do
+  repo) e entram como valores de referência no teste.
+- **Arquivos:** `pipeline/scripts/{coloc_meta_stx6,confere_oraculo_r}.py`,
+  `.github/workflows/oraculo-r.yml`, `pipeline/reports/relatorio_coloc_meta_stx6.md`,
+  `tests/{test_coloc_pipeline,test_coloc_abf}.py`, `docs/*/cient*.md`,
+  `docs/en/scientists.md`, `corpus/**`, `README*.md`.
+- **Aceite:** `make test` → 279 passed; `make corpus` → OK; o workflow
+  `oraculo-r.yml` verde no PR.
+- **Pendente:** versionar a saída nova do R (com `input_md5` e alelos) a
+  partir do artefato do workflow e inverter
+  `test_saida_r_versionada_e_do_formato_antigo`.
+
+---
+
 ## 2026-12-09 — figuras no preprint (verificação independente da v0.5.0)
 
 - **O que mudou:** (1) o PDF do preprint passa a embutir as figuras 1–3 com
