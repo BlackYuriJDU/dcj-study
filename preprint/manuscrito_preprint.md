@@ -346,7 +346,7 @@ small-RNA-seq), both from the NCBI Gene Expression Omnibus.
 ## 8. Code availability
 All analysis code, reports containing every intermediate number, figure-generation scripts and
 input checksums are version-controlled at https://github.com/BlackYuriJDU/dcj-study
-(release `v1.0.0-preprint-clean`; archived on Zenodo; the corrections described in this version
+(release `v0.5.0`; archived on Zenodo, doi:10.5281/zenodo.24977398; the corrections described in this version
 are recorded in `CORRECOES.md`). The inferential statistics — approximate Bayes factors and
 colocalization, the t distribution, Benjamini–Hochberg FDR, Welch's test, ordinary least squares
 — are implemented from first principles in standard-library Python and checked in the test suite
@@ -359,7 +359,12 @@ GWAS Catalog and verifies its MD5. `make relatorios` regenerates the analysis re
 committed scripts; the steps that need the GWAS file or network access (Ensembl, NCBI) are
 separate targets.
 
-## 9. References
+## 9. Use of AI tools
+AI-assisted tools (Claude, Anthropic) were used for code development, documentation and
+editing. The author reviewed and verified all code, analyses and text and takes full
+responsibility for the content.
+
+## 10. References
 1. Jones E, Hummerich H, Viré E, et al. Identification of novel risk loci and causal insights for
    sporadic Creutzfeldt–Jakob disease: a genome-wide association study. *Lancet Neurol*
    2020;19(10):840–848. doi:10.1016/S1474-4422(20)30273-8 (PMID 32949544; PMCID PMC8220892).
