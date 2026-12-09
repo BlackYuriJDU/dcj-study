@@ -1,0 +1,50 @@
+name: Oráculo R (coloc.abf 5.2.3)
+
+# Issue #12: substitui o oráculo R gravado em arquivo por uma execução real.
+# Workflow separado: o job principal `consistencia` não depende de R.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"          # segundas, 06:17 UTC
+  pull_request:
+    paths:
+      - "pipeline/lib/coloc_abf.py"
+      - "pipeline/scripts/coloc_crosscheck_R.R"
+      - "pipeline/scripts/confere_oraculo_r.py"
+      - "pipeline/data/stx6_crosscheck_input.tsv"
+      - ".github/workflows/oraculo-r.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  coloc-r:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: oraculo-r
+          create-args: >-
+            -c conda-forge
+            r-base=4.5
+            r-coloc=5.2.3
+            python=3.13
+          cache-environment: true
+      - name: Versões
+        run: |
+          Rscript -e 'cat(R.version.string, "| coloc", as.character(packageVersion("coloc")), "\n")'
+          python --version
+      - name: coloc.abf real sobre a entrada versionada
+        run: Rscript pipeline/scripts/coloc_crosscheck_R.R
+      - name: Conferência estrita (MD5, alelos, |Δ SNP.PP.H4| ≤ 1e-12)
+        run: python pipeline/scripts/confere_oraculo_r.py
+      - name: Guardar a saída do R
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stx6_crosscheck_colocR_output
+          path: pipeline/data/stx6_crosscheck_colocR_output.tsv

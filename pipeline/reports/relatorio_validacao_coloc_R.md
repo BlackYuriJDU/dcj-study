@@ -1,6 +1,6 @@
 # Validação da colocalização contra o pacote R `coloc`
 
-*`crosscheck_coloc_R.py` em 2026-12-08. Compara a implementação única do projeto (`pipeline/lib/coloc_abf.py`) com a saída do `coloc.abf` real (R 4.5, coloc 5.2.3, executado em 2026-08-29) guardada em `tests/fixtures/`.*
+*`crosscheck_coloc_R.py` em 2026-12-09. Compara a implementação única do projeto (`pipeline/lib/coloc_abf.py`) com a saída do `coloc.abf` real (R 4.5, coloc 5.2.3, executado em 2026-08-29) guardada em `tests/fixtures/`.*
 
 ## O que aconteceu (registro da correção de 2026-11)
 
@@ -31,7 +31,7 @@ A fórmula antiga foi removida de todo o código. O que valida a implementação
 
 - `pipeline/data/stx6_crosscheck_input.tsv`: 390 variantes; PP.H4 = 0.979605, PP.H3 = 0.020388, PP.H2 = 7.04e-06.
 - Mesmas 390 posições da entrada da v0.4. O efeito do eQTL-meta mudou em 1 variante(s) (chr1:180,975,614): sítio multialélico em que a versão anterior somava efeitos de alelos diferentes.
-- `coloc.abf` real executado sobre a entrada atual (`pipeline/data/stx6_crosscheck_colocR_output.tsv`; coloc.abf: coloc 5.2.3, R version 4.5.3 (2026-03-11); PP.H3=0.020388 PP.H4=0.979605; nsnps=390): **diferença máxima por variante 1.83e-15**.
+- `coloc.abf` real executado sobre a entrada atual (`pipeline/data/stx6_crosscheck_colocR_output.tsv`; coloc.abf: coloc 5.2.3, R version 4.5.3 (2026-03-11); PP.H3=0.020388 PP.H4=0.979605; nsnps=390; input_md5=fadce8ef76e8aa7418632072ab22d760): **diferença máxima por variante 1.83e-15**.
 
 ## Fine-mapping: mesmo fator de Bayes
 

@@ -98,9 +98,22 @@ def analisar(gwas=None):
         sens.append((f"Só {rot[so]} (variantes da análise principal)",)
                     + h4_de({so: por_dataset[so]}, gwas, restringir_a=chaves,
                             min_datasets=1))
+    # Issue #11: a fita das variantes A/T e C/G não pode ser conferida pelos
+    # alelos; a colocalização é refeita sem elas, nos priors padrão e com
+    # p12 = 10⁻⁶ (o cenário conservador do relatório).
+    fica = [i for i, p in enumerate(pares)
+            if not H.palindromico(p["ref"], p["alt"])]
+    tg_np, te_np = [tg[i] for i in fica], [te[i] for i in fica]
+    palin = {"n_palindromicas": len(pares) - len(fica), "linhas": []}
+    for rotulo, priors in (("padrão (p12 = 10⁻⁵)", C.PRIORS_PADRAO),
+                           ("p12 = 10⁻⁶", (1e-4, 1e-4, 1e-6))):
+        com = C.coloc(tg, te, "cc", "quant", sdY2=1.0, priors=priors)["pp"]
+        sem = C.coloc(tg_np, te_np, "cc", "quant", sdY2=1.0, priors=priors)["pp"]
+        palin["linhas"].append((rotulo, com[4], len(pares), sem[4], len(fica)))
     return {"gwas": gwas, "por_dataset": por_dataset, "resumo": resumo,
             "meta": meta, "st_meta": st_meta, "pares": pares,
-            "st_gwas": st_gwas, "tg": tg, "te": te, "res": res, "sens": sens}
+            "st_gwas": st_gwas, "tg": tg, "te": te, "res": res, "sens": sens,
+            "palin": palin}
 
 
 def main() -> None:
@@ -204,6 +217,18 @@ def main() -> None:
           f"Cochran com p < 0,05 em {q05}; I² > 50% em {i50}. Os dois tecidos "
           "do GTEx compartilham doadores e não são coortes independentes; "
           "sozinhos, cada um dá H4 bem menor (linhas \"Só GTEx\").", ""]
+
+    pal = a["palin"]
+    L += ["## Sensibilidade às variantes palindrômicas", "",
+          f"{pal['n_palindromicas']} das {len(pares)} variantes casadas são "
+          "palindrômicas (A/T ou C/G): os alelos não permitem conferir a fita, "
+          "e a análise principal assume que as duas fontes usam a fita direta. "
+          "Sem elas:", "",
+          "| Priors | PP.H4, todas | n | PP.H4, sem palindrômicas | n |",
+          "|---|---|---|---|---|"]
+    for rotulo, h4_com, n_com, h4_sem, n_sem in pal["linhas"]:
+        L.append(f"| {rotulo} | {h4_com:.4f} | {n_com} | {h4_sem:.4f} | {n_sem} |")
+    L += ["", "O resultado não depende das variantes palindrômicas.", ""]
 
     # variantes
     snp = res["snp_pp_h4"]

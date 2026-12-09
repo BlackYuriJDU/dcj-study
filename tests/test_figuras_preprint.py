@@ -22,13 +22,26 @@ def test_manuscrito_cita_as_figuras_numeradas():
     assert len(figs) == 3
     for i, (legenda, caminho) in enumerate(figs, 1):
         assert legenda.startswith(f"**Figure {i}.**")
-        assert (RAIZ / caminho).is_file(), caminho
+        # relativo ao manuscrito, como um leitor de Markdown resolve
+        assert (MD.parent / caminho).resolve().is_file(), caminho
+
+
+def _imagens_de_figura(dados: bytes) -> set:
+    """Objetos de imagem do PDF que não são máscara de transparência
+    (/SMask) de outra imagem: um PNG com alfa vira imagem + máscara, e uma
+    máscara pode ser partilhada por duas figuras."""
+    imagens, atual = set(), None
+    for m in re.finditer(rb"(\d+) 0 obj|/Subtype\s*/Image", dados):
+        if m.group(1):
+            atual = int(m.group(1))
+        elif atual is not None:
+            imagens.add(atual)
+    mascaras = {int(x) for x in re.findall(rb"/SMask\s+(\d+)\s+0\s+R", dados)}
+    return imagens - mascaras
 
 
 def test_pdf_embute_as_figuras():
-    dados = PDF.read_bytes()
-    # cada PNG vira ao menos um XObject de imagem (mais a máscara, se tem alfa)
-    assert len(re.findall(rb"/Subtype\s*/Image", dados)) >= len(_figuras())
+    assert len(_imagens_de_figura(PDF.read_bytes())) == len(_figuras()) == 3
 
 
 def test_rotulos_das_figuras_em_ingles():

@@ -78,7 +78,7 @@ v0.4 reported H3 ≈ 0.995 (no colocalization). Two copies of the same wrong com
 
 - Summary statistics only. Joint multi-signal fine-mapping (SuSiE-RSS, FINEMAP) needs in-sample LD; reference LD from 1000G is an approximation, which is why mass is reported per cluster.
 - `coloc.abf` assumes at most one causal variant per trait; `coloc.susie` or conditional analysis has not yet been run.
-- No sensitivity analysis yet that drops the 59 palindromic variants from the colocalization.
+- Without the 59 palindromic variants, PP.H4 is 0.981 (0.836 with p12 = 10⁻⁶): the result does not depend on them (`relatorio_coloc_meta_stx6.md`).
 - Fixed-effect meta-analysis across eQTL cohorts that may share GTEx donors; overlap is not modelled.
 - Adult bulk tissue (DLPFC, cerebellum) approximates, but is not, the tissue affected in sCJD.
 - European-ancestry GWAS. The 2026 Chinese sCJD GWAS (143 cases, 301 controls; Alzheimer's & Dementia, doi:10.1002/alz.71999) is far smaller and reported suggestive loci only, so a cross-ancestry replication is not yet adequately powered.

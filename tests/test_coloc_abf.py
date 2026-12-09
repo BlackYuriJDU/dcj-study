@@ -397,3 +397,66 @@ def test_log_abf_recusa_entrada_nao_finita(beta, se):
     import coloc_abf as C
     with pytest.raises(ValueError):
         C.log_abf(beta, se, 0.04)
+
+
+# ------------------------------------------------ oráculo R estrito (issue #12)
+def _saida_r_sintetica(tmp_path, entrada, md5=None, com_alelos=True, delta=0.0):
+    """Saída no formato novo do coloc_crosscheck_R.R, com o SNP.PP.H4 da
+    própria implementação (+ delta), para testar só a conferência."""
+    import csv as _csv
+    import hashlib as _hl
+    import sys as _sys
+    _sys.path.insert(0, str(BASE / "pipeline" / "scripts"))
+    from crosscheck_coloc_R import ler_entrada
+    pos, tg, te = ler_entrada(entrada)
+    pp = C.coloc(tg, te, "cc", "quant", sdY2=1.0)["snp_pp_h4"]
+    with open(entrada, encoding="utf-8") as fh:
+        al = {int(r["pos_b37"]): (r["ref"], r["alt"])
+              for r in _csv.DictReader(fh, delimiter="\t")}
+    md5 = md5 or _hl.md5(Path(entrada).read_bytes()).hexdigest()
+    linhas = [f"# coloc.abf: teste; input_md5={md5}"]
+    linhas.append("pos_b37\tref\talt\tPP4_colocR" if com_alelos else "pos_b37\tPP4_colocR")
+    for p, v in zip(pos, pp):
+        v += delta
+        linhas.append(f"{p}\t{al[p][0]}\t{al[p][1]}\t{v!r}" if com_alelos else f"{p}\t{v!r}")
+    f = tmp_path / "saida_r.tsv"
+    f.write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    return f
+
+
+def _confere():
+    import sys as _sys
+    _sys.path.insert(0, str(BASE / "pipeline" / "scripts"))
+    import confere_oraculo_r
+    return confere_oraculo_r
+
+
+def test_oraculo_estrito_aceita_saida_coerente(tmp_path):
+    M = _confere()
+    f = _saida_r_sintetica(tmp_path, M.ENTRADA)
+    dif, h4 = M.conferir(f, M.ENTRADA)
+    assert dif <= 1e-12 and h4 == pytest.approx(0.979605, abs=1e-6)
+
+
+@pytest.mark.parametrize("caso", ["sem_md5", "md5_errado", "sem_alelos", "diferenca"])
+def test_oraculo_estrito_recusa(tmp_path, caso):
+    M = _confere()
+    kw = {"sem_md5": {}, "md5_errado": {"md5": "0" * 32},
+          "sem_alelos": {"com_alelos": False}, "diferenca": {"delta": 1e-9}}[caso]
+    f = _saida_r_sintetica(tmp_path, M.ENTRADA, **kw)
+    if caso == "sem_md5":
+        f.write_text("\n".join(l for l in f.read_text().splitlines()
+                               if not l.startswith("#")) + "\n")
+    with pytest.raises(SystemExit):
+        M.conferir(f, M.ENTRADA)
+
+
+def test_saida_r_versionada_passa_no_modo_estrito():
+    """A saída do R versionada veio do workflow oraculo-r.yml (R 4.5.3,
+    coloc 5.2.3, run 48230435377, 2026-12-09): traz input_md5 e alelos, e
+    coincide com a implementação do projeto a ≤ 1e-12 por variante."""
+    M = _confere()
+    dif, h4 = M.conferir(M.SAIDA_R, M.ENTRADA)
+    assert dif <= 1e-12
+    assert h4 == pytest.approx(0.979605, abs=1e-6)
+    assert "input_md5=fadce8ef76e8aa7418632072ab22d760" in M.SAIDA_R.read_text(encoding="utf-8")

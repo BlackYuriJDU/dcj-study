@@ -78,7 +78,7 @@ La v0.4 reportaba H3 ≈ 0.995 (sin colocalización). Dos copias de la misma com
 
 - Solo estadísticas resumidas. El fine-mapping conjunto de múltiples señales (SuSiE-RSS, FINEMAP) necesita LD de la propia muestra; el LD de referencia de 1000G es una aproximación, por eso la masa se reporta por clúster.
 - `coloc.abf` supone como máximo una variante causal por rasgo; aún no se han ejecutado `coloc.susie` ni análisis condicional.
-- Aún no hay análisis de sensibilidad sin las 59 variantes palindrómicas.
+- Sin las 59 variantes palindrómicas, el PP.H4 queda en 0,981 (0,836 con p12 = 10⁻⁶): el resultado no depende de ellas (`relatorio_coloc_meta_stx6.md`).
 - Metaanálisis de efectos fijos entre cohortes de eQTL que pueden compartir donantes de GTEx; el solapamiento no se modela.
 - Tejido adulto en bulk (DLPFC, cerebelo) aproxima, pero no es, el tejido afectado en la ECJ.
 - GWAS de ascendencia europea. El GWAS chino de ECJ esporádica de 2026 (143 casos, 301 controles; Alzheimer's & Dementia, doi:10.1002/alz.71999) es mucho menor y solo reportó loci sugestivos, así que una replicación entre ascendencias aún no tiene potencia suficiente.

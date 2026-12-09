@@ -338,3 +338,18 @@ def test_saida_r_de_outra_entrada_e_recusada_pelo_md5(tmp_path):
                      "pos_b37\tref\talt\tPP4_colocR\n10\tA\tG\t0.1\n")
     with pytest.raises(SystemExit, match="MD5"):
         X.ler_saida_r(saida, entrada)
+
+
+def test_sensibilidade_sem_palindromicas(analise):
+    """Issue #11. Valores de referência calculados por uma implementação
+    independente (log-ABF de Wakefield + combinação do coloc, em NumPy/SciPy,
+    fora do repositório) sobre stx6_crosscheck_input.tsv."""
+    a, _ = analise
+    pal = a["palin"]
+    assert pal["n_palindromicas"] == 59
+    ref = {"padrão (p12 = 10⁻⁵)": (0.979605, 0.980698),
+           "p12 = 10⁻⁶": (0.827677, 0.835546)}
+    for rotulo, h4_com, n_com, h4_sem, n_sem in pal["linhas"]:
+        assert (n_com, n_sem) == (390, 331)
+        assert h4_com == pytest.approx(ref[rotulo][0], abs=1e-6)
+        assert h4_sem == pytest.approx(ref[rotulo][1], abs=1e-6)
