@@ -109,7 +109,7 @@ O valor estimado, ρ = 0.260, é a correlação dos z nas 305 variantes com |z| 
 | Um só tecido do GTEx (sem cerebelo) | 0.9795 | 0.8268 | 374 | 0 |
 | Um só tecido do GTEx (sem DLPFC) | 0.9796 | 0.8276 | 373 | 0 |
 
-O PP.H4 fica em 0,979 ou mais para todo ρ até 0,97 e também com um só tecido do GTEx. Com ρ alto o GLS passa a dar peso negativo a um dos tecidos do GTEx (a partir de ρ ≈ 0,7, sem mudar o PP.H4), e em ρ = 0,99 a estimativa combinada sai do intervalo dos dados e o PP.H4 cai. Um ρ tão alto exigiria todos os doadores em comum e correlação de expressão do STX6 perto de 1 entre córtex e cerebelo, o que não é plausível. Dentro do que é plausível, a conclusão da colocalização não depende da sobreposição de doadores.
+Na grade discreta testada, o PP.H4 permanece em 0,979 ou mais nos cenários de independência, ρ estimado, 0,50, 0,90 e 0,97, e também nas análises com um só tecido do GTEx. No cenário de estresse ρ = 0,99, o PP.H4 cai para 0.5973. A grade não demonstra o comportamento em todos os valores intermediários nem estabelece um limiar contínuo entre 0,97 e 0,99; estes resultados devem ser lidos como análises de sensibilidade, não como uma estimativa da correlação real entre os tecidos.
 
 ## Variantes
 
