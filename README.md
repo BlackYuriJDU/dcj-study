@@ -50,7 +50,7 @@ Python 3.12+ and about 1 GB of disk.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + pinned requirements.txt
-make test                    # 299 tests; CI fails if any is skipped
+make test                    # 300 tests; CI fails if any is skipped
 make dados-gwas              # downloads the GWAS (188 MB) and checks its MD5
 make relatorios-offline      # brain + blood analyses, no network needed
 make relatorios-gwas         # GWAS QC and colocalization
