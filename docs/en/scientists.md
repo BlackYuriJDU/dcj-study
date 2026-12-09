@@ -79,9 +79,9 @@ v0.4 reported H3 ≈ 0.995 (no colocalization). Two copies of the same wrong com
 - Summary statistics only. Joint multi-signal fine-mapping (SuSiE-RSS, FINEMAP) needs in-sample LD; reference LD from 1000G is an approximation, which is why mass is reported per cluster.
 - `coloc.abf` assumes at most one causal variant per trait; `coloc.susie` or conditional analysis has not yet been run.
 - Without the 59 palindromic variants, PP.H4 is 0.981 (0.836 with p12 = 10⁻⁶): the result does not depend on them (`relatorio_coloc_meta_stx6.md`).
-- The two GTEx tissues share donors. With the z correlation estimated on null variants (ρ = 0.26) in a GLS meta-analysis, or with a single GTEx tissue, PP.H4 stays at 0.980 (`relatorio_coloc_meta_stx6.md`).
+- The two GTEx tissues share donors. With the z correlation estimated on null variants (ρ = 0.26) in a GLS meta-analysis, or with a single GTEx tissue, PP.H4 stays between 0.9795 and 0.9796 (0.9796 in the main analysis) (`relatorio_coloc_meta_stx6.md`).
 - Adult bulk tissue (DLPFC, cerebellum) approximates, but is not, the tissue affected in sCJD.
-- European-ancestry GWAS. The 2026 Chinese sCJD GWAS (143 cases, 301 controls; Alzheimer's & Dementia, doi:10.1002/alz.71999) is far smaller and reported suggestive loci only, so a cross-ancestry replication is not yet adequately powered: power for the European STX6 and GAL3ST1 effects is 0.16–0.22, and the paper reports p = 0.58 at both (`relatorio_gwas_chines.md`).
+- European-ancestry GWAS. The 2026 Chinese sCJD GWAS (143 cases, 301 controls; Alzheimer's & Dementia, doi:10.1002/alz.71999) is far smaller and reported suggestive loci only, so a cross-ancestry replication is not yet adequately powered: power for the European STX6 and GAL3ST1 effects is 0.15 to 0.22 (two-sided, α = 0.05, with assumed allele frequencies, since East Asian frequencies are not available), and the paper reports p = 0.58 at both (`relatorio_gwas_chines.md`).
 - Single author; not peer-reviewed.
 
 ## 8. Open review items

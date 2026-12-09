@@ -25,12 +25,18 @@
 - **#14:** `ancestralidade_eas.py` gera `relatorio_gwas_chines.md` com o que o
   GWAS chinês (A R et al., Alzheimer's & Dementia 2026, doi:10.1002/alz.71999)
   reporta para PRNP, STX6 e GAL3ST1 (p = 0,078, 0,58, 0,58) e o poder da
-  amostra (143/301) para os efeitos europeus: 0,178 (STX6), 0,163–0,217
-  (GAL3ST1). O texto no PMC não declara depósito das estatísticas-resumo.
+  amostra (143/301) para os efeitos europeus: 0,15 a 0,22, com OR com sinal
+  e frequências do alelo de efeito supostas (STX6 nas duas orientações da
+  MAF europeia; GAL3ST1 de 0,2 a 0,8). O texto no PMC não declara depósito
+  das estatísticas-resumo. Revisão do CodeRabbit no PR #19: a primeira versão
+  usava |beta| (OR invertido em relação ao mostrado) e dizia que p = 0,58 era
+  o resultado "mais provável"; os dois erros foram corrigidos, e as docs
+  passaram a ter os números de ρ, do PP.H4 corrigido (0,9795 a 0,9796; antes
+  arredondado para "0,980") e do poder conferidos contra o cálculo.
 - **Segunda rota:** ρ, os PP.H4 e os poderes foram calculados antes por
   implementação independente (NumPy/SciPy) e são os valores de referência
   dos testes novos.
-- **Aceite:** `make test` → 287 passed; `make corpus` → OK.
+- **Aceite:** `make test` → 298 passed; `make corpus` → OK.
 
 ---
 

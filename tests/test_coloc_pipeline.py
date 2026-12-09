@@ -386,3 +386,16 @@ def test_gls_com_rho_zero_e_a_meta_ivw():
     k = (1, "A", "G")
     assert m2[k]["beta"] == pytest.approx(m1[k]["beta"], abs=1e-12)
     assert m2[k]["se"] == pytest.approx(m1[k]["se"], abs=1e-12)
+
+
+@pytest.mark.parametrize("arq", ["docs/pt-BR/cientistas.md", "docs/en/scientists.md",
+                                 "docs/es/cientificos.md"])
+def test_rho_e_pp_h4_do_gtex_nas_docs_sao_os_calculados(analise, arq):
+    """ρ e o PP.H4 corrigido citados nas docs saem do cálculo (CodeRabbit, PR #19)."""
+    a, _ = analise
+    so = a["sobre"]
+    txt = (BASE / arq).read_text(encoding="utf-8").replace(",", ".")
+    assert f"ρ = {so['rho']:.2f}" in txt, arq
+    corrigidos = [h5 for rot, h5, *_ in so["linhas"][1:4]]
+    lo, hi = f"{min(corrigidos):.4f}", f"{max(corrigidos):.4f}"
+    assert lo in txt and hi in txt, (arq, lo, hi)

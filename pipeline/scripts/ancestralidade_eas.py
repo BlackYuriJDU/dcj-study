@@ -34,26 +34,30 @@ REPORTADO = {
     "STX6": "variante líder europeia: p = 0,58",
     "GAL3ST1": "variante líder europeia: p = 0,58",
 }
-# Efeito europeu (beta do lead no GCST90001389, relatorio_finemap_loci.md) e
-# frequência usada: STX6 com a MAF da entrada da colocalização; GAL3ST1 sem
-# frequência no repositório, então uma faixa (o artigo diz que as frequências
-# são parecidas nas duas ancestralidades).
-LOCI = [("STX6", "chr1:180,961,245", -0.149, [0.419624]),
-        ("GAL3ST1", "chr22:30,950,360", -0.169, [0.2, 0.3, 0.4, 0.5])]
+# Efeito europeu: beta do lead no GCST90001389 (relatorio_finemap_loci.md),
+# com sinal. A frequência é a do ALELO DE EFEITO nos controles, que não está
+# no repositório para a coorte chinesa: no STX6, a MAF europeia da entrada da
+# colocalização (0,42) nas duas orientações, porque não se sabe qual alelo ela
+# descreve; no GAL3ST1, uma faixa de 0,2 a 0,8 (o artigo diz que as
+# frequências são parecidas nas duas ancestralidades).
+LOCI = [("STX6", "chr1:180,961,245", -0.149, [0.419624, 1 - 0.419624]),
+        ("GAL3ST1", "chr22:30,950,360", -0.169,
+         [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8])]
 
 
 def poder(beta, f0, n_casos=N_CASOS, n_controles=N_CONTROLES, alfa=0.05):
-    """Teste alélico bilateral: f0 = frequência do alelo nos controles, f1
-    nos casos pelo OR; SE do log OR pelo método de Woolf com 2N alelos.
-    Devolve (z esperado, poder)."""
-    oddsr = math.exp(abs(beta))
+    """Teste alélico bilateral: f0 = frequência do ALELO DE EFEITO nos
+    controles, OR = exp(beta) com o sinal (o mesmo OR mostrado no
+    relatório), f1 nos casos pelo OR; SE do log OR pelo método de Woolf com
+    2N alelos. Devolve (|z| esperado, poder = P(p < alfa))."""
+    oddsr = math.exp(beta)
     o1 = oddsr * f0 / (1 - f0)
     f1 = o1 / (1 + o1)
     se = math.sqrt(1 / (2 * n_casos * f1 * (1 - f1))
                    + 1 / (2 * n_controles * f0 * (1 - f0)))
-    z = abs(math.log(oddsr)) / se
+    z = math.log(oddsr) / se
     zc = Z.inv_cdf(1 - alfa / 2)
-    return z, Z.cdf(z - zc) + Z.cdf(-z - zc)
+    return abs(z), Z.cdf(z - zc) + Z.cdf(-z - zc)
 
 
 def linhas_de_poder():
@@ -82,24 +86,28 @@ def main() -> None:
         L.append(f"- **{gene}:** {texto}")
     L += ["", "## Poder para os efeitos europeus", "",
           "Teste alélico bilateral, α = 0,05; efeito = beta do lead no GWAS "
-          "europeu (GCST90001389); a última coluna encolhe o log OR em 30% "
+          "europeu (GCST90001389), com sinal; a frequência é a suposta para o "
+          "alelo de efeito nos controles chineses (não há frequências do Leste "
+          "Asiático no repositório); a última coluna encolhe o log OR em 30% "
           "(maldição do vencedor).", "",
-          "| Locus | Lead europeu (b37) | OR europeu | Frequência usada | "
+          "| Locus | Lead europeu (b37) | OR europeu | Freq. do alelo de efeito (suposta) | "
           "z esperado | Poder | Poder com encolhimento |",
           "|---|---|---|---|---|---|---|"]
     for gene, pos, orr, f, z, pw, pwe in linhas_de_poder():
         L.append(f"| {gene} | {pos} | {orr:.3f} | {f:.3f} | {z:.2f} | "
                  f"{pw:.3f} | {pwe:.3f} |")
+    virg = lambda x: f"{x:.2f}".replace(".", ",")
+    pws = [pw for *_, pw, _ in linhas_de_poder()]
+    pes = [pe for *_, pe in linhas_de_poder()]
     L += ["", "## Leitura", "",
-          "Com 143 casos, o poder para os efeitos do STX6 e do GAL3ST1 fica "
-          "entre 0,16 e 0,22 (0,11 a 0,13 com encolhimento). O p = 0,58 nos "
-          "dois loci é o resultado mais provável mesmo que o efeito seja o "
-          "mesmo das populações europeias: a amostra não confirma nem "
-          "contradiz o STX6 e o GAL3ST1. No PRNP o códon 129 quase não varia "
-          "nessa coorte (140 dos 143 casos MM), o que tira poder por outro "
-          "motivo. Frequência do STX6: MAF da entrada da colocalização, "
-          "europeia; frequências do Leste Asiático não estão no repositório.",
-          ""]
+          f"Com {N_CASOS} casos, o poder para os efeitos europeus do STX6 e do "
+          f"GAL3ST1 fica entre {virg(min(pws))} e {virg(max(pws))} "
+          f"({virg(min(pes))} a {virg(max(pes))} com encolhimento), conforme a "
+          "frequência suposta. Mesmo que o efeito seja o mesmo das populações "
+          "europeias, um resultado não significativo era o mais provável; o "
+          "p = 0,58 nos dois loci não confirma nem contradiz o STX6 e o "
+          f"GAL3ST1. No PRNP o códon 129 quase não varia nessa coorte (140 dos "
+          f"{N_CASOS} casos MM), o que tira poder por outro motivo.", ""]
     REPORTS.mkdir(exist_ok=True)
     saida = REPORTS / "relatorio_gwas_chines.md"
     saida.write_text("\n".join(L), encoding="utf-8")
