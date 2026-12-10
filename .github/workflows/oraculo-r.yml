@@ -12,6 +12,7 @@ on:
       - "pipeline/scripts/coloc_crosscheck_R.R"
       - "pipeline/scripts/confere_oraculo_r.py"
       - "pipeline/data/stx6_crosscheck_input.tsv"
+      - "pipeline/data/kiaa1614_crosscheck_input.tsv"
       - ".github/workflows/oraculo-r.yml"
 
 permissions:
@@ -42,9 +43,19 @@ jobs:
         run: Rscript pipeline/scripts/coloc_crosscheck_R.R
       - name: Conferência estrita (MD5, alelos, |Δ SNP.PP.H4| ≤ 1e-12)
         run: python pipeline/scripts/confere_oraculo_r.py
+      - name: KIAA1614 (issue #13) — coloc.abf real e conferência estrita
+        run: |
+          Rscript pipeline/scripts/coloc_crosscheck_R.R \
+            pipeline/data/kiaa1614_crosscheck_input.tsv \
+            pipeline/data/kiaa1614_crosscheck_colocR_output.tsv
+          python pipeline/scripts/confere_oraculo_r.py \
+            pipeline/data/kiaa1614_crosscheck_colocR_output.tsv \
+            pipeline/data/kiaa1614_crosscheck_input.tsv
       - name: Guardar a saída do R
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: stx6_crosscheck_colocR_output
-          path: pipeline/data/stx6_crosscheck_colocR_output.tsv
+          path: |
+            pipeline/data/stx6_crosscheck_colocR_output.tsv
+            pipeline/data/kiaa1614_crosscheck_colocR_output.tsv

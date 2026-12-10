@@ -20,7 +20,12 @@
 
 suppressMessages(library(coloc))
 
-d <- read.delim("pipeline/data/stx6_crosscheck_input.tsv", check.names = FALSE)
+# Argumentos opcionais: entrada e saída (padrão: a região de STX6). O
+# workflow também roda a entrada de KIAA1614 (issue #13).
+args <- commandArgs(trailingOnly = TRUE)
+entrada <- if (length(args) >= 1) args[1] else "pipeline/data/stx6_crosscheck_input.tsv"
+saida <- if (length(args) >= 2) args[2] else "pipeline/data/stx6_crosscheck_colocR_output.tsv"
+d <- read.delim(entrada, check.names = FALSE)
 cat("variantes:", nrow(d), "\n")
 
 N_GWAS <- 17679
@@ -50,14 +55,13 @@ cat(sprintf("nsnps=%d · PP.H0=%.3g H1=%.3g H2=%.3g H3=%.6f H4=%.6f\n",
 # coloc.abf pode reordenar as variantes: alinhar pela identificação
 r <- res$results
 pp4 <- r$SNP.PP.H4[match(snp, r$snp)]
-saida <- "pipeline/data/stx6_crosscheck_colocR_output.tsv"
 # input_md5 e ref/alt deixam o Python conferir que esta saída é desta entrada,
 # variante por variante (issue #6).
-entrada_md5 <- unname(tools::md5sum("pipeline/data/stx6_crosscheck_input.tsv"))
+entrada_md5 <- unname(tools::md5sum(entrada))
 writeLines(sprintf("# coloc.abf: coloc %s, %s; PP.H3=%.6f PP.H4=%.6f; nsnps=%d; input_md5=%s",
                    as.character(packageVersion("coloc")), R.version.string,
                    s["PP.H3.abf"], s["PP.H4.abf"], s["nsnps"], entrada_md5), saida)
 suppressWarnings(write.table(
   data.frame(pos_b37 = d$pos_b37, ref = d$ref, alt = d$alt, PP4_colocR = pp4), saida,
   sep = "\t", row.names = FALSE, quote = FALSE, append = TRUE))
-cat("[ok] saida: pipeline/data/stx6_crosscheck_colocR_output.tsv\n")
+cat("[ok] saida:", saida, "\n")

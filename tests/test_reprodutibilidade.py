@@ -205,7 +205,7 @@ def test_makefile_tem_alvo_que_regenera_todos_os_relatorios():
                  "coloc_stx6_eqtl.py", "coloc_meta_stx6.py",
                  "coloc_sqtl_stx6.py", "gera_figuras_v2.py", "finemap_ld.py",
                  "valida_offset_grch38_grch37.py", "crosscheck_coloc_R.py",
-                 "ancestralidade_eas.py"}
+                 "ancestralidade_eas.py", "coloc_kiaa1614.py"}
     assert esperados <= chamados, sorted(esperados - chamados)
     for s in chamados:
         assert (BASE / "pipeline" / "scripts" / s).exists(), s

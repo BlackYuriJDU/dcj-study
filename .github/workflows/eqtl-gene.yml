@@ -1,0 +1,58 @@
+name: eQTL de gene vizinho (eQTL Catalogue)
+
+# Issue #13: baixa os eQTL de KIAA1614 nos mesmos cinco datasets cerebrais dos
+# caches de STX6. O ambiente de chat não alcança o ftp.ebi.ac.uk; o Actions
+# alcança. Os caches e a proveniência saem como artefato para revisão e
+# versionamento; este workflow não faz commit.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "pipeline/scripts/obter_eqtl_gene.py"
+      - "pipeline/lib/fontes_qtl.py"
+      - ".github/workflows/eqtl-gene.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  obter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Instalar pysam
+        run: pip install pysam==0.24.1
+      - name: Conferir que os caches de STX6 continuam idênticos ao remoto
+        # o tabix sobre HTTPS do EBI falha às vezes no meio do arquivo:
+        # até 3 rodadas completas; falha só se as três falharem
+        run: |
+          for i in 1 2 3; do
+            python pipeline/scripts/registra_proveniencia_qtl.py --remoto && exit 0
+            echo "::warning::conferência remota falhou (rodada $i)"; sleep 30
+          done
+          exit 1
+      - name: Baixar os eQTL de KIAA1614
+        id: baixar
+        if: always()
+        run: python pipeline/scripts/obter_eqtl_gene.py KIAA1614
+      - name: Os caches baixados agora são idênticos aos versionados?
+        if: always() && steps.baixar.outcome == 'success'
+        # depois que os caches entram no git, cada rodada vira uma conferência
+        # de reprodutibilidade contra o arquivo remoto
+        run: |
+          if git ls-files --error-unmatch pipeline/data/eqtl_QTD000075_kiaa1614.tsv >/dev/null 2>&1; then
+            git diff --exit-code -- 'pipeline/data/eqtl_*_kiaa1614.tsv'
+          else
+            echo "caches de KIAA1614 ainda não versionados"
+          fi
+      - name: Guardar caches e proveniência
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eqtl_kiaa1614
+          path: |
+            pipeline/data/eqtl_*_kiaa1614.tsv
+            pipeline/data/proveniencia_qtl_kiaa1614.tsv

@@ -11,6 +11,32 @@
 
 ---
 
+## 2026-12-09 — issue #13 (KIAA1614 × STX6)
+
+- `fontes_qtl.py` recebe o gene como parâmetro (STX6 continua o padrão; caches e
+  hashes de STX6 inalterados). `obter_eqtl_gene.py` + workflow `eqtl-gene.yml`
+  baixam os eQTL de KIAA1614 (ENSG00000135835, conferido no Open Targets por
+  busca e por consulta direta) nos mesmos cinco conjuntos, mesma janela e mesmo
+  formato; caches e `proveniencia_qtl_kiaa1614.tsv` vêm do run 48436752845. Dois
+  runs independentes deram o mesmo SHA-256 para CommonMind e ROSMAP, e o mesmo
+  workflow conferiu os caches de STX6 idênticos ao remoto.
+- `coloc_kiaa1614.py` → `relatorio_coloc_kiaa1614.md`: na meta, KIAA1614 tem
+  PP.H3 = 0,9997 e PP.H4 = 4×10⁻⁶ (STX6, mesmas 390 variantes: PP.H4 = 0,9796).
+  O eQTL mais forte de KIAA1614 (rs12144934, p = 1,9×10⁻²⁰) não tem sinal no
+  GWAS (p = 0,85); os conjuntos críveis de 95% não têm variante em comum. Só o
+  GTEx_v10 DLPFC sozinho dá PP.H4 = 0,81. Um segundo eQTL de KIAA1614 escondido
+  pelo modelo de uma variante causal não fica excluído: o gene-alvo continua em
+  aberto (issue #10). Parágrafo novo no §4.6 do manuscrito e nas três docs de
+  cientistas.
+- O oráculo R (`oraculo-r.yml`) passa a rodar também a entrada de KIAA1614, e
+  `confere_oraculo_r.py` confere PP.H3 e PP.H4 do resumo do R (≤ 1e-6), não só
+  o SNP.PP.H4.
+- Os caches de KIAA1614 têm exatamente as mesmas variantes que os de STX6
+  (testado), por isso a entrada versionada de STX6 reproduz o relatório sem o
+  GWAS completo.
+- Aceite: `pytest tests/test_coloc_kiaa1614.py tests/test_obter_eqtl_gene.py` e
+  o job `coloc-r` do workflow `oraculo-r.yml`.
+
 ## 2026-12-09 — release v0.5.1
 
 - Versão em `CITATION.cff` e `.zenodo.json` passa a v0.5.1 (PRs #17, #18 e
