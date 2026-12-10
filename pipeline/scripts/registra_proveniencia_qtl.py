@@ -56,7 +56,7 @@ def main() -> int:
                 f"linhas={str(n):<5} sha256={(sha or '-')[:12]}… {estado}"
         if remoto:
             try:
-                texto = F._consultar_remoto(r)
+                texto = F.consultar_com_retentativa(r)
                 local = cache.read_text() if cache.exists() else ""
                 igual = texto == local
                 linha += " · remoto: " + ("idêntico" if igual else "DIFERENTE")

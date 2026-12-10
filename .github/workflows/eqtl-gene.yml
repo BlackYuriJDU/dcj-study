@@ -35,9 +35,11 @@ jobs:
           done
           exit 1
       - name: Baixar os eQTL de KIAA1614
+        id: baixar
         if: always()
         run: python pipeline/scripts/obter_eqtl_gene.py KIAA1614
       - name: Os caches baixados agora são idênticos aos versionados?
+        if: always() && steps.baixar.outcome == 'success'
         # depois que os caches entram no git, cada rodada vira uma conferência
         # de reprodutibilidade contra o arquivo remoto
         run: |

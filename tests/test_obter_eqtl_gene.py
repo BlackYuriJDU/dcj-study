@@ -113,3 +113,37 @@ def test_falha_no_meio_nao_troca_o_conjunto_ativo(tmp_path, monkeypatch):
         mod.main()
     assert ativo.read_text() == "antigo\n"
     assert destino.read_text() == "antigo\n"
+
+
+def test_publicacao_falha_e_volta_ao_conjunto_anterior(tmp_path, monkeypatch):
+    """Se uma troca falhar no meio, caches e proveniência voltam juntos ao
+    estado anterior (achado do CodeRabbit no PR #21)."""
+    import os as _os
+    monkeypatch.setattr(F, "DATA", tmp_path)
+    mod = _script()
+    destino = tmp_path / "prov.tsv"
+    destino.write_text("prov antiga\n")
+    area = tmp_path / "area"
+    area.mkdir()
+    novos = []
+    for i in range(3):
+        (tmp_path / f"c{i}.tsv").write_text(f"antigo {i}\n")
+        n = area / f"c{i}.tsv"
+        n.write_text(f"novo {i}\n")
+        novos.append(n)
+    real = _os.replace
+    chamadas = []
+
+    def replace(a, b):
+        chamadas.append(b)
+        if len(chamadas) == 3:
+            raise OSError("disco")
+        return real(a, b)
+
+    monkeypatch.setattr(mod.os, "replace", replace)
+    with pytest.raises(OSError):
+        mod.publicar(novos, destino, "prov nova\n")
+    for i in range(3):
+        assert (tmp_path / f"c{i}.tsv").read_text() == f"antigo {i}\n"
+    assert destino.read_text() == "prov antiga\n"
+    assert not list(tmp_path.glob("*.novo"))

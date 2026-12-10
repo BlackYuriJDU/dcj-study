@@ -39,7 +39,8 @@ assert JANELA_B38[1] >= REGIAO_B37[1] - OFFSET_B38_B37
 
 __all__ = ["STX6", "KIAA1614", "GENES", "REGIAO_B37", "OFFSET_B38_B37", "JANELA_B38", "PROVENIENCIA",
            "carregar_proveniencia", "datasets", "ler_eqtl", "ler_sqtl",
-           "sha256_arquivo", "url_origem", "nome_cache"]
+           "sha256_arquivo", "url_origem", "nome_cache",
+           "consultar_com_retentativa"]
 
 
 def sha256_arquivo(caminho):
@@ -118,6 +119,23 @@ def _consultar_remoto(reg):
             linhas.append("\t".join([f[2], f[3], f[4], f[18], f[8], f[9],
                                      f[10], f[0], f[16]]))
     return "\n".join(linhas)
+
+
+def consultar_com_retentativa(reg, tentativas=4, espera=15):
+    """Leitura remota com novas tentativas: o tabix sobre HTTPS do EBI falha
+    às vezes no meio do arquivo ("iteration failed"). Cada tentativa reabre o
+    arquivo e lê a janela inteira de novo; nada parcial é devolvido."""
+    import time
+    for i in range(1, tentativas + 1):
+        try:
+            return _consultar_remoto(reg)
+        except (OSError, ValueError) as erro:
+            if i == tentativas:
+                raise
+            print(f"[aviso] {reg['dataset_id']}: tentativa {i} falhou "
+                  f"({type(erro).__name__}: {erro}); nova tentativa em "
+                  f"{espera * i} s")
+            time.sleep(espera * i)
 
 
 def _conferir(dados, reg, origem):

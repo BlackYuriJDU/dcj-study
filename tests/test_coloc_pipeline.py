@@ -289,6 +289,7 @@ def test_proveniencia_remota_indisponivel_falha(monkeypatch, capsys):
     def sem_rede(reg):
         raise OSError("sem rede")
     monkeypatch.setattr(R.F, "_consultar_remoto", sem_rede)
+    monkeypatch.setattr("time.sleep", lambda s: None)   # novas tentativas
     monkeypatch.setattr(R.os, "chdir", lambda p: None)
     monkeypatch.setattr(sys, "argv", ["registra_proveniencia_qtl.py", "--remoto"])
     assert R.main() == 1

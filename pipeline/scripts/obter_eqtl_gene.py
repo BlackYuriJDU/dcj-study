@@ -31,20 +31,48 @@ TENTATIVAS = 4
 
 
 def consultar_com_retentativa(reg, espera=15):
-    """Leitura remota com novas tentativas: o tabix sobre HTTPS do EBI falha
-    às vezes no meio do arquivo ("iteration failed"). Cada tentativa reabre o
-    arquivo e lê a janela inteira de novo; nada parcial é gravado."""
-    import time
-    for i in range(1, TENTATIVAS + 1):
+    """Ver fontes_qtl.consultar_com_retentativa (a mesma usada na conferência
+    remota dos caches de STX6)."""
+    return F.consultar_com_retentativa(reg, TENTATIVAS, espera)
+
+
+def publicar(novos, destino, texto_proveniencia):
+    """Troca o conjunto ativo (caches + proveniência) de uma vez só.
+
+    Cada arquivo novo é copiado primeiro para o mesmo diretório do alvo
+    (`*.novo`) e só então trocado com os.replace, que é atômico. Os ativos
+    são guardados antes; se qualquer troca falhar, tudo o que já foi trocado
+    volta ao estado anterior. A proveniência é a última a trocar."""
+    backup = Path(tempfile.mkdtemp(prefix="eqtl_bak_"))
+    pares = []
+    try:
+        for c in novos:
+            tmp = F.DATA / (c.name + ".novo")
+            shutil.copyfile(c, tmp)
+            pares.append((tmp, F.DATA / c.name))
+        tmp = destino.with_name(destino.name + ".novo")
+        tmp.write_text(texto_proveniencia, encoding="utf-8")
+        pares.append((tmp, destino))
+        trocados = []
         try:
-            return F._consultar_remoto(reg)
-        except (OSError, ValueError) as erro:
-            if i == TENTATIVAS:
-                raise
-            print(f"[aviso] {reg['dataset_id']}: tentativa {i} falhou "
-                  f"({type(erro).__name__}: {erro}); nova tentativa em "
-                  f"{espera * i} s")
-            time.sleep(espera * i)
+            for tmp, alvo in pares:
+                if alvo.exists():
+                    shutil.copyfile(alvo, backup / alvo.name)
+                os.replace(tmp, alvo)
+                trocados.append(alvo)
+        except OSError:
+            for alvo in reversed(trocados):
+                guardado = backup / alvo.name
+                if guardado.exists():
+                    os.replace(guardado, alvo)
+                else:
+                    alvo.unlink()
+            raise
+    finally:
+        for tmp, _ in pares:
+            if tmp.exists():
+                tmp.unlink()
+        shutil.rmtree(backup, ignore_errors=True)
 
 
 COLUNAS = ["study_id", "dataset_id", "estudo", "rotulo", "tecido",
@@ -109,9 +137,7 @@ def main() -> int:
             linhas_tsv.append("\t".join(str(r[c]) for c in COLUNAS))
     finally:
         os.chdir(aqui)
-    for cache in novos:                         # troca só no fim
-        shutil.move(str(cache), str(F.DATA / cache.name))
-    destino.write_text("\n".join(linhas_tsv) + "\n", encoding="utf-8")
+    publicar(novos, destino, "\n".join(linhas_tsv) + "\n")
     print(f"[ok] {destino}")
     return 0
 
