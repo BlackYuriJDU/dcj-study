@@ -37,6 +37,15 @@ jobs:
       - name: Baixar os eQTL de KIAA1614
         if: always()
         run: python pipeline/scripts/obter_eqtl_gene.py KIAA1614
+      - name: Os caches baixados agora são idênticos aos versionados?
+        # depois que os caches entram no git, cada rodada vira uma conferência
+        # de reprodutibilidade contra o arquivo remoto
+        run: |
+          if git ls-files --error-unmatch pipeline/data/eqtl_QTD000075_kiaa1614.tsv >/dev/null 2>&1; then
+            git diff --exit-code -- 'pipeline/data/eqtl_*_kiaa1614.tsv'
+          else
+            echo "caches de KIAA1614 ainda não versionados"
+          fi
       - name: Guardar caches e proveniência
         if: always()
         uses: actions/upload-artifact@v4
