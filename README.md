@@ -35,7 +35,7 @@ The same three guides exist in [Português](docs/pt-BR/) and [Español](docs/es/
 | STX6 × brain eQTL colocalization (5 cohorts; 2,156 samples) | **PP.H4 = 0.98** with default `coloc` priors; 0.83 with p12 = 1e-6 |
 | Brain expression (GSE160208) | 441 of 742 estimable genes at FDR < 0.05 |
 | Blood miRNA (GSE140069) | 89 → 1 significant after adjustment for age, sex and RIN |
-| Tests | 324, none skipped in CI |
+| Tests | 325, none skipped in CI |
 
 **Colocalization is not mediation.** PP.H4 = 0.98 supports one causal variant shared by sCJD risk and STX6 expression, under a single-causal-variant model. It does not show that STX6 expression causes the disease, and it reproduces — it does not discover — what Jones et al. (2020) and Küçükali et al. (2025) published.
 
@@ -50,7 +50,7 @@ Python 3.12+ and about 1 GB of disk.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + pinned requirements.txt
-make test                    # 324 tests; CI fails if any is skipped
+make test                    # 325 tests; CI fails if any is skipped
 make dados-gwas              # downloads the GWAS (188 MB) and checks its MD5
 make relatorios-offline      # brain + blood analyses, no network needed
 make relatorios-gwas         # GWAS QC and colocalization

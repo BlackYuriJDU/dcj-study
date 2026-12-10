@@ -67,7 +67,7 @@ Existe exactamente una implementación; una prueba falla si algún script define
 
 ```bash
 make install            # python3 -m venv .venv && pip install -r requirements.txt
-make test               # pytest tests/ -q -rs  (324 pruebas)
+make test               # pytest tests/ -q -rs  (325 pruebas)
 make dados-gwas         # obter_gwas.py: descarga de 188 MB, verificación MD5
 make relatorios-offline # solo datos versionados, sin red
 make relatorios-gwas    # necesita el archivo del GWAS, sin red

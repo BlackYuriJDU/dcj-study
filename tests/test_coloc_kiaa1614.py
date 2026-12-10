@@ -123,3 +123,14 @@ def test_relatorio_sai_mesmo_sem_o_lider_do_gwas(tmp_path, monkeypatch):
     txt = (tmp_path / "relatorio_coloc_kiaa1614.md").read_text(encoding="utf-8")
     assert "não está entre as variantes casadas" in txt
     assert "Separar os sinais pede" in txt
+
+
+def test_conjuntos_pareados_por_id_e_nao_por_posicao():
+    a = [("A", "Q1", 1, 0, 1, 1e-3), ("B", "Q2", 2, 0, 1, 1e-3)]
+    b = [("B", "Q2", 20, 0, 1, 1e-4), ("A", "Q1", 10, 0, 1, 1e-4)]
+    pares = K.parear_conjuntos(a, b)
+    assert [(x[1], y[1]) for x, y in pares] == [("Q1", "Q1"), ("Q2", "Q2")]
+    with pytest.raises(SystemExit):
+        K.parear_conjuntos(a, b[:1])
+    with pytest.raises(SystemExit):
+        K.parear_conjuntos(a, [b[0], b[0]])

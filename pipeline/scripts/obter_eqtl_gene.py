@@ -68,8 +68,6 @@ def publicar(novos, destino, texto_proveniencia):
             pendente = None
             feitos.append((alvo, bak))
     except OSError:
-        if pendente is not None and pendente.exists():
-            pendente.unlink()                    # alvo intacto: cópia sobra
         falhas = []
         for alvo, bak in reversed(feitos):       # tenta restaurar todos
             try:
@@ -82,6 +80,11 @@ def publicar(novos, destino, texto_proveniencia):
         if falhas:
             print("[ERRO] restauração incompleta: " + "; ".join(falhas),
                   file=sys.stderr)
+        try:                                     # limpeza só depois de restaurar
+            if pendente is not None and pendente.exists():
+                pendente.unlink()                # alvo intacto: cópia sobra
+        except OSError as erro:
+            print(f"[aviso] backup sobrou: {pendente} ({erro})", file=sys.stderr)
         raise                                    # o erro original da troca
     finally:
         for tmp, _ in pares:

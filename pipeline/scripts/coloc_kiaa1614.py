@@ -139,6 +139,16 @@ def exportar_entrada_r(pares, caminho=None):
                 q["k"], min(f, 1.0 - f))) + "\n")
 
 
+def parear_conjuntos(a, b):
+    """Pareia as linhas por conjunto dos dois genes pelo dataset_id, nunca
+    pela posição; recusa conjunto faltante ou repetido."""
+    ia, ib = [x[1] for x in a], [x[1] for x in b]
+    if len(set(ia)) != len(ia) or len(set(ib)) != len(ib) or set(ia) != set(ib):
+        raise SystemExit(f"[ERRO] conjuntos não pareiam: {ia} × {ib}")
+    por_id = {x[1]: x for x in b}
+    return [(x, por_id[x[1]]) for x in a]
+
+
 def _f(x, d=4):
     return "—" if x is None or (isinstance(x, float) and math.isnan(x)) \
         else f"{x:.{d}f}"
@@ -208,8 +218,8 @@ def main(gwas=None) -> None:
           "| Conjunto | n | PP.H4 STX6 | PP.H4 KIAA1614 | menor p do eQTL "
           "STX6 | menor p do eQTL KIAA1614 |", "|---|---|---|---|---|---|"]
     n_de = {r["dataset_id"]: r["n_amostras"] for r, _, _ in s["resumo"]}
-    for (rot, ds, h4s, _h3s, _ns, ps), (_r, _d, h4k, _h3k, _nk, pk) in zip(
-            s["por_conjunto"], k["por_conjunto"]):
+    for (rot, ds, h4s, _h3s, _ns, ps), (_r, _d, h4k, _h3k, _nk, pk) in \
+            parear_conjuntos(s["por_conjunto"], k["por_conjunto"]):
         L.append(f"| {rot} ({ds}) | {n_de[ds]} | {_f(h4s)} | {_f(h4k)} | "
                  f"{_p(ps)} | {_p(pk)} |")
     L += ["", "## Leitura", ""]
