@@ -48,34 +48,41 @@ def publicar(novos, destino, texto_proveniencia):
     fica no disco se a própria restauração falhar."""
     sufixo = str(os.getpid())
     pares = []
-    for c in novos:
-        tmp = F.DATA / f"{c.name}.novo.{sufixo}"
-        shutil.copyfile(c, tmp)
-        pares.append((tmp, F.DATA / c.name))
-    tmp = destino.with_name(f"{destino.name}.novo.{sufixo}")
-    tmp.write_text(texto_proveniencia, encoding="utf-8")
-    pares.append((tmp, destino))
     feitos = []                                  # (alvo, backup ou None)
     pendente = None              # backup do alvo cuja troca ainda não ocorreu
     try:
+        for c in novos:                          # registra antes de escrever
+            tmp = F.DATA / f"{c.name}.novo.{sufixo}"
+            pares.append((tmp, F.DATA / c.name))
+            shutil.copyfile(c, tmp)
+        tmp = destino.with_name(f"{destino.name}.novo.{sufixo}")
+        pares.append((tmp, destino))
+        tmp.write_text(texto_proveniencia, encoding="utf-8")
         for tmp, alvo in pares:
             bak = None
             if alvo.exists():
                 bak = alvo.with_name(f"{alvo.name}.bak.{sufixo}")
-                shutil.copyfile(alvo, bak)
                 pendente = bak
+                shutil.copyfile(alvo, bak)
             os.replace(tmp, alvo)
             pendente = None
             feitos.append((alvo, bak))
     except OSError:
         if pendente is not None and pendente.exists():
             pendente.unlink()                    # alvo intacto: cópia sobra
-        for alvo, bak in reversed(feitos):
-            if bak is not None:
-                os.replace(bak, alvo)            # se falhar, o .bak fica
-            else:
-                alvo.unlink()
-        raise
+        falhas = []
+        for alvo, bak in reversed(feitos):       # tenta restaurar todos
+            try:
+                if bak is not None:
+                    os.replace(bak, alvo)
+                else:
+                    alvo.unlink()
+            except OSError as erro:              # o .bak fica no disco
+                falhas.append(f"{alvo.name} ({erro}); backup: {bak}")
+        if falhas:
+            print("[ERRO] restauração incompleta: " + "; ".join(falhas),
+                  file=sys.stderr)
+        raise                                    # o erro original da troca
     finally:
         for tmp, _ in pares:
             if tmp.exists():

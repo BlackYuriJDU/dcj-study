@@ -163,3 +163,62 @@ def test_publicacao_com_sucesso_nao_deixa_sobras(tmp_path, monkeypatch):
     assert (tmp_path / "c0.tsv").read_text() == "novo\n"
     assert destino.read_text() == "prov nova\n"
     assert sorted(x.name for x in tmp_path.iterdir()) == ["area", "c0.tsv", "prov.tsv"]
+
+
+def test_restauracao_continua_e_propaga_o_erro_original(tmp_path, monkeypatch, capsys):
+    """Uma restauração que falha não interrompe as outras; o backup dela fica
+    e o erro propagado é o da troca, não o da restauração."""
+    import os as _os
+    monkeypatch.setattr(F, "DATA", tmp_path)
+    mod = _script()
+    destino = tmp_path / "prov.tsv"
+    destino.write_text("prov antiga\n")
+    area = tmp_path / "area"
+    area.mkdir()
+    novos = []
+    for i in range(3):
+        (tmp_path / f"c{i}.tsv").write_text(f"antigo {i}\n")
+        (area / f"c{i}.tsv").write_text(f"novo {i}\n")
+        novos.append(area / f"c{i}.tsv")
+    real = _os.replace
+    chamadas = []
+
+    def replace(a, b):
+        chamadas.append((str(a), str(b)))
+        if len(chamadas) == 3:
+            raise OSError("troca")
+        if ".bak." in str(a) and str(b).endswith("c1.tsv"):
+            raise OSError("restauração")
+        return real(a, b)
+
+    monkeypatch.setattr(mod.os, "replace", replace)
+    with pytest.raises(OSError, match="troca"):
+        mod.publicar(novos, destino, "prov nova\n")
+    assert (tmp_path / "c0.tsv").read_text() == "antigo 0\n"   # restaurado
+    assert (tmp_path / "c2.tsv").read_text() == "antigo 2\n"   # nunca trocado
+    assert list(tmp_path.glob("c1.tsv.bak.*"))                  # backup mantido
+    assert "restauração incompleta" in capsys.readouterr().err
+    assert not list(tmp_path.glob("*.novo.*"))
+
+
+def test_copia_que_falha_nao_deixa_temporarios(tmp_path, monkeypatch):
+    monkeypatch.setattr(F, "DATA", tmp_path)
+    mod = _script()
+    area = tmp_path / "area"
+    area.mkdir()
+    for i in range(2):
+        (area / f"c{i}.tsv").write_text("novo\n")
+    real = mod.shutil.copyfile
+    n = []
+
+    def copia(a, b):
+        n.append(1)
+        real(a, b)
+        if len(n) == 2:
+            raise OSError("disco cheio")
+
+    monkeypatch.setattr(mod.shutil, "copyfile", copia)
+    with pytest.raises(OSError):
+        mod.publicar([area / "c0.tsv", area / "c1.tsv"], tmp_path / "p.tsv", "x\n")
+    assert not list(tmp_path.glob("*.novo.*"))
+    assert not (tmp_path / "c0.tsv").exists()
