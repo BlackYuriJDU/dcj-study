@@ -81,8 +81,17 @@ def test_relatorio_versionado_e_o_que_o_script_gera(tmp_path, monkeypatch):
         return re.sub(r"\b20\d\d-\d\d-\d\d\b", "<data>", t)
     gerado = (tmp_path / "relatorio_coloc_kiaa1614.md").read_text(encoding="utf-8")
     assert sem_data(gerado) == sem_data(RELATORIO.read_text(encoding="utf-8"))
+    # valor a valor, não byte a byte: p_de_z usa math.erfc, cujo último dígito
+    # pode variar com a libm da máquina (o CI e o ambiente local diferem)
     versionada = BASE / "pipeline" / "data" / "kiaa1614_crosscheck_input.tsv"
-    assert (tmp_path / "entrada.tsv").read_bytes() == versionada.read_bytes()
+    ger = (tmp_path / "entrada.tsv").read_text().splitlines()
+    ver = versionada.read_text().splitlines()
+    assert ger[0] == ver[0] and len(ger) == len(ver) == 391
+    for lg, lv in zip(ger[1:], ver[1:]):
+        g, v = lg.split("\t"), lv.split("\t")
+        assert g[:3] == v[:3] and g[9] == v[9]
+        assert [float(x) for x in g[3:9] + g[10:]] == pytest.approx(
+            [float(x) for x in v[3:9] + v[10:]], rel=1e-12)
 
 
 @pytest.mark.parametrize("arq,dec", [("docs/en/scientists.md", "."),
