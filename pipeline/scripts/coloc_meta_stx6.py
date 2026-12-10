@@ -35,10 +35,10 @@ LEAD_GWAS_B37 = 180_961_245
 PRIORS_ALTERNATIVOS = (1e-6, 1e-6, 1e-7)   # antes rotulado "conservador"
 
 
-def carregar_eqtl():
+def carregar_eqtl(gene="STX6"):
     """{dataset_id: variantes deduplicadas}, [(registro, stats, sdY_estimado)]."""
     por_dataset, resumo = {}, []
-    for reg in datasets("ge"):
+    for reg in datasets("ge", gene):
         variantes, st = H.deduplicar(ler_eqtl(reg))
         por_dataset[reg["dataset_id"]] = variantes
         sdy = C.estimar_sdY([v["se"] for v in variantes.values()],

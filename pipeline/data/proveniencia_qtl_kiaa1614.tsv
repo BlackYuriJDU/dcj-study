@@ -1,0 +1,17 @@
+# Proveniência dos caches de eQTL de KIAA1614 (pipeline/data/eqtl_*_kiaa1614.tsv)
+# fonte: eQTL Catalogue (https://www.ebi.ac.uk/eqtl/), sumstats em https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/sumstats/
+# release: r8
+# metadata_repositorio: https://github.com/eQTL-Catalogue/eQTL-Catalogue-resources
+# metadata_arquivo: data_tables/dataset_metadata_r8.tsv
+# metadata_commit: 7a5b65b
+# n_amostras: os mesmos da proveniência de STX6 (mesmos datasets)
+# janela_b38: chr1:180930000-181132000 (a mesma dos caches de STX6)
+# filtro_ge: molecular_trait_id == ENSG00000135835 (KIAA1614), arquivo <dataset>.all.tsv.gz
+# data_obtencao_ge: 2026-12-10 (GitHub Actions, run 48436752845)
+# colunas_cache_ge: pos_b38, ref, alt, rsid, pvalue, beta, se, maf (efeito = ALT)
+study_id	dataset_id	estudo	rotulo	tecido	quant_method	n_amostras	arquivo	linhas	sha256
+QTS000008	QTD000075	CommonMind	CommonMind DLPFC	brain (DLPFC)	ge	586	eqtl_QTD000075_kiaa1614.tsv	887	fd6cecb2a3617345a94b0f85888a54ceaf0117970a314bc5b30f143420b20058
+QTS000025	QTD000434	ROSMAP	ROSMAP DLPFC	brain (DLPFC)	ge	560	eqtl_QTD000434_kiaa1614.tsv	711	5b59402f90a0ea34b48b796638cb96a5028727b6617a86490f6eb54d86ac5262
+QTS000005	QTD000051	BrainSeq	BrainSeq DLPFC	brain (DLPFC)	ge	479	eqtl_QTD000051_kiaa1614.tsv	1167	9a7a7c9c27ef0873fd2bcd8d2bf0f2b5234c66de40865eafc4558db411660c40
+QTS000015	QTD000176	GTEx_v10	GTEx_v10 DLPFC	brain (DLPFC), sample_group brain_frontal_cortex	ge	268	eqtl_QTD000176_kiaa1614.tsv	582	90458b11f5a5dc6ee5135bdf8bf2989688ff566dd25917558d4a4e875a494434
+QTS000015	QTD000166	GTEx_v10	GTEx_v10 cerebelo	brain (cerebellum)	ge	263	eqtl_QTD000166_kiaa1614.tsv	606	09e17b6318d75e5ce1ef3bd9ea028d5f32531dd47381b459c939d574c385345f

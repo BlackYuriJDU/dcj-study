@@ -67,7 +67,7 @@ A região está em LD quase perfeito. Se as 390 variantes fossem intercambiávei
 ## 5. Interpretação
 
 - **Colocalização não é mediação.** PP.H4 sustenta uma variante causal compartilhada sob um modelo de uma variante causal. Não coloca a expressão de STX6 no caminho causal.
-- **O gene-alvo não fica decidido por esta análise.** Na Open Targets Platform (release de dados 26.12), o mesmo conjunto credível do GWAS também colocaliza com eQTLs cerebrais do gene vizinho KIAA1614 (H4 ≈ 0,97), e os escores locus-to-gene favorecem STX6 (0,47) sobre KIAA1614 (0,15). Compartilhar a variante com a expressão de um gene não exclui outro.
+- **O gene-alvo não fica decidido por esta análise.** Na Open Targets Platform (release de dados 26.12), o mesmo conjunto credível do GWAS também colocaliza com eQTLs cerebrais do gene vizinho KIAA1614 (H4 ≈ 0,97), e os escores locus-to-gene favorecem STX6 (0,47) sobre KIAA1614 (0,15). Compartilhar a variante com a expressão de um gene não exclui outro. Com o mesmo pipeline, os mesmos conjuntos e os mesmos priors de STX6, o meta-eQTL de KIAA1614 aponta para outra variante (H3 = 0,9997, H4 = 4×10⁻⁶); só o GTEx v10 DLPFC sozinho dá H4 = 0,81. Um segundo eQTL de KIAA1614, mais fraco e escondido pelo modelo de uma variante causal, não fica excluído (`relatorio_coloc_kiaa1614.md`).
 - A queda de 89 para 1 no GSE140069 indica que o sinal sem ajuste é em grande parte confundido pela idade; não mede uma proporção do efeito atribuível à idade.
 
 ## 6. A correção v0.4 → v0.5

@@ -44,6 +44,7 @@ relatorios-gwas:
 	$(PY) $(S)/clumping_descoberta.py
 	$(PY) $(S)/coloc_stx6_eqtl.py
 	$(PY) $(S)/coloc_meta_stx6.py
+	$(PY) $(S)/coloc_kiaa1614.py
 	$(PY) $(S)/coloc_sqtl_stx6.py
 	$(PY) $(S)/gera_figuras_v2.py
 

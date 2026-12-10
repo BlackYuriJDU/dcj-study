@@ -9,7 +9,10 @@ Usado pelo workflow `.github/workflows/oraculo-r.yml` logo depois de
   - a saída do R não trouxer `input_md5=` no cabeçalho ou as colunas ref/alt;
   - o MD5 registrado não for o da entrada atual, ou um alelo divergir;
   - alguma variante da entrada faltar na saída do R;
-  - a diferença máxima de SNP.PP.H4, variante a variante, passar de TOL.
+  - a diferença máxima de SNP.PP.H4, variante a variante, passar de TOL;
+  - PP.H3 ou PP.H4 do resumo do R (6 casas no cabeçalho) diferir do projeto
+    em mais de 1e-6 (issue #13: com PP.H4 ≈ 0, o SNP.PP.H4 sozinho não
+    confere a conclusão).
 
 Uso (na raiz do repositório):
     python pipeline/scripts/confere_oraculo_r.py [saida_r] [entrada]
@@ -52,6 +55,14 @@ def conferir(saida_r=SAIDA_R, entrada=ENTRADA, tol=TOL):
     if not dif <= tol:
         raise SystemExit(f"[ERRO] diferença máxima por variante {dif:.3e} > "
                          f"{tol:g} entre o projeto e o coloc.abf do R.")
+    import re
+    for h in (3, 4):
+        m = re.search(rf"PP\.H{h}=([0-9.eE+-]+)", cabecalho)
+        if m is None:
+            raise SystemExit(f"[ERRO] {saida_r}: sem PP.H{h} no cabeçalho.")
+        if abs(float(m.group(1)) - res["pp"][h]) > 1e-6:
+            raise SystemExit(f"[ERRO] PP.H{h}: R {m.group(1)} × projeto "
+                             f"{res['pp'][h]:.6f}.")
     return dif, res["pp"][4]
 
 

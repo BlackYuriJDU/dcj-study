@@ -67,7 +67,7 @@ The region is in near-perfect LD. If all 390 variants were exchangeable, the pri
 ## 5. Interpretation
 
 - **Colocalization is not mediation.** PP.H4 supports a shared causal variant under a single-causal-variant model. It does not place STX6 expression on the causal path.
-- **The target gene is not settled by this analysis.** In Open Targets Platform (data release 26.12), the same GWAS credible set also colocalizes with brain eQTLs for the neighbouring gene KIAA1614 (H4 ≈ 0.97), and locus-to-gene scores favour STX6 (0.47) over KIAA1614 (0.15). A shared variant with one gene's expression does not exclude another.
+- **The target gene is not settled by this analysis.** In Open Targets Platform (data release 26.12), the same GWAS credible set also colocalizes with brain eQTLs for the neighbouring gene KIAA1614 (H4 ≈ 0.97), and locus-to-gene scores favour STX6 (0.47) over KIAA1614 (0.15). A shared variant with one gene's expression does not exclude another. With the same pipeline, datasets and priors as STX6, the KIAA1614 meta-eQTL points to a different variant (H3 = 0.9997, H4 = 4×10⁻⁶); only GTEx v10 DLPFC alone gives H4 = 0.81. A weaker secondary KIAA1614 eQTL masked by the single-causal-variant model is not excluded (`relatorio_coloc_kiaa1614.md`).
 - The GSE140069 drop from 89 to 1 means the unadjusted signal is largely confounded by age; it does not measure a proportion of the effect attributable to age.
 
 ## 6. The v0.4 → v0.5 correction

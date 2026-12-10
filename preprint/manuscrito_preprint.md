@@ -254,6 +254,20 @@ The result reproduces work already reported independently [1,4], which linked th
 to STX6 expression using larger designs that include protein-level QTLs; we make no claim of
 novelty.
 
+*Neighbouring gene KIAA1614.* Open Targets Platform (data release 26.12) also reports
+colocalization of this GWAS credible set with brain eQTLs for the neighbouring gene KIAA1614
+(H₄ ≈ 0.97 in several GTEx v10 brain regions). We repeated the analysis for KIAA1614 with the same
+five eQTL datasets, window, harmonization and priors (`relatorio_coloc_kiaa1614.md`). The KIAA1614
+meta-eQTL points to a different variant: H₃ = 0.9997 and H₄ = 4×10⁻⁶, on the same 390 variants
+that give H₄ = 0.9796 for STX6. Its strongest eQTL (chr1:180,901,122, rs12144934; p = 1.9×10⁻²⁰)
+carries no GWAS signal (p = 0.85), and the 95% credible sets of the two genes share no variant.
+GTEx v10 DLPFC alone gives H₄ = 0.81 for KIAA1614, closer to the Open Targets result; the three
+larger DLPFC cohorts pull the meta-analysis towards the main KIAA1614 eQTL. This does not exclude
+KIAA1614. Under the single-causal-variant model, a weaker secondary KIAA1614 eQTL coinciding with
+the GWAS signal would be masked (the KIAA1614 meta-eQTL z at the GWAS lead is −4.49, which partial
+LD with the main eQTL could also produce). Separating the signals requires `coloc.susie` or
+conditional analysis with in-sample LD, so the target gene remains open.
+
 *Implementation check.* Per-variant posteriors from our implementation match the R package
 `coloc.abf` (coloc 5.2.3) to within 2×10⁻¹⁵ on all 390 variants, and the summary posteriors match
 (H₄ = 0.9796, H₃ = 0.0204). Version 0.4 reported H₃ = 0.995 from an erroneous formula; see the
