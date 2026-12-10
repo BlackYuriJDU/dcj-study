@@ -146,4 +146,20 @@ def test_publicacao_falha_e_volta_ao_conjunto_anterior(tmp_path, monkeypatch):
     for i in range(3):
         assert (tmp_path / f"c{i}.tsv").read_text() == f"antigo {i}\n"
     assert destino.read_text() == "prov antiga\n"
-    assert not list(tmp_path.glob("*.novo"))
+    assert not list(tmp_path.glob("*.novo.*"))
+    assert not list(tmp_path.glob("*.bak.*"))
+
+
+def test_publicacao_com_sucesso_nao_deixa_sobras(tmp_path, monkeypatch):
+    monkeypatch.setattr(F, "DATA", tmp_path)
+    mod = _script()
+    destino = tmp_path / "prov.tsv"
+    destino.write_text("prov antiga\n")
+    (tmp_path / "c0.tsv").write_text("antigo\n")
+    area = tmp_path / "area"
+    area.mkdir()
+    (area / "c0.tsv").write_text("novo\n")
+    mod.publicar([area / "c0.tsv"], destino, "prov nova\n")
+    assert (tmp_path / "c0.tsv").read_text() == "novo\n"
+    assert destino.read_text() == "prov nova\n"
+    assert sorted(x.name for x in tmp_path.iterdir()) == ["area", "c0.tsv", "prov.tsv"]

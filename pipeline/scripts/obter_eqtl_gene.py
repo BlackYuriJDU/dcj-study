@@ -39,40 +39,50 @@ def consultar_com_retentativa(reg, espera=15):
 def publicar(novos, destino, texto_proveniencia):
     """Troca o conjunto ativo (caches + proveniência) de uma vez só.
 
-    Cada arquivo novo é copiado primeiro para o mesmo diretório do alvo
-    (`*.novo`) e só então trocado com os.replace, que é atômico. Os ativos
-    são guardados antes; se qualquer troca falhar, tudo o que já foi trocado
-    volta ao estado anterior. A proveniência é a última a trocar."""
-    backup = Path(tempfile.mkdtemp(prefix="eqtl_bak_"))
+    Cada arquivo novo é copiado primeiro para o diretório do alvo, com nome
+    próprio deste processo (`*.novo.<pid>`), e só então trocado com
+    os.replace, que é atômico. O ativo vira `*.bak.<pid>` no mesmo diretório
+    (rollback sem cruzar sistemas de arquivos). A proveniência é a última a
+    trocar. Se uma troca falhar, o que já foi trocado volta ao estado
+    anterior; um backup só é apagado depois que deixa de ser necessário, e
+    fica no disco se a própria restauração falhar."""
+    sufixo = str(os.getpid())
     pares = []
+    for c in novos:
+        tmp = F.DATA / f"{c.name}.novo.{sufixo}"
+        shutil.copyfile(c, tmp)
+        pares.append((tmp, F.DATA / c.name))
+    tmp = destino.with_name(f"{destino.name}.novo.{sufixo}")
+    tmp.write_text(texto_proveniencia, encoding="utf-8")
+    pares.append((tmp, destino))
+    feitos = []                                  # (alvo, backup ou None)
+    pendente = None              # backup do alvo cuja troca ainda não ocorreu
     try:
-        for c in novos:
-            tmp = F.DATA / (c.name + ".novo")
-            shutil.copyfile(c, tmp)
-            pares.append((tmp, F.DATA / c.name))
-        tmp = destino.with_name(destino.name + ".novo")
-        tmp.write_text(texto_proveniencia, encoding="utf-8")
-        pares.append((tmp, destino))
-        trocados = []
-        try:
-            for tmp, alvo in pares:
-                if alvo.exists():
-                    shutil.copyfile(alvo, backup / alvo.name)
-                os.replace(tmp, alvo)
-                trocados.append(alvo)
-        except OSError:
-            for alvo in reversed(trocados):
-                guardado = backup / alvo.name
-                if guardado.exists():
-                    os.replace(guardado, alvo)
-                else:
-                    alvo.unlink()
-            raise
+        for tmp, alvo in pares:
+            bak = None
+            if alvo.exists():
+                bak = alvo.with_name(f"{alvo.name}.bak.{sufixo}")
+                shutil.copyfile(alvo, bak)
+                pendente = bak
+            os.replace(tmp, alvo)
+            pendente = None
+            feitos.append((alvo, bak))
+    except OSError:
+        if pendente is not None and pendente.exists():
+            pendente.unlink()                    # alvo intacto: cópia sobra
+        for alvo, bak in reversed(feitos):
+            if bak is not None:
+                os.replace(bak, alvo)            # se falhar, o .bak fica
+            else:
+                alvo.unlink()
+        raise
     finally:
         for tmp, _ in pares:
             if tmp.exists():
                 tmp.unlink()
-        shutil.rmtree(backup, ignore_errors=True)
+    for _, bak in feitos:                        # sucesso: backups dispensáveis
+        if bak is not None and bak.exists():
+            bak.unlink()
 
 
 COLUNAS = ["study_id", "dataset_id", "estudo", "rotulo", "tecido",
