@@ -110,3 +110,16 @@ def test_numeros_de_kiaa1614_nos_textos_sao_os_calculados(a, arq, dec):
     assert h3 in txt, (arq, h3)
     assert h4_txt in txt, (arq, h4_txt)
     assert f"{gtex:.2f}".replace(".", dec) in txt, (arq, gtex)
+
+
+def test_relatorio_sai_mesmo_sem_o_lider_do_gwas(tmp_path, monkeypatch):
+    """Sem a variante líder no índice, o sentido fica indisponível e o
+    relatório ainda é escrito (achado do CodeRabbit no PR #21)."""
+    gwas = {pos: v for pos, v in mini_gwas()[0].items()
+            if pos != M.LEAD_GWAS_B37}
+    monkeypatch.setattr(K, "REPORTS", tmp_path)
+    monkeypatch.setattr(K, "ENTRADA_R", tmp_path / "entrada.tsv")
+    K.main(gwas)
+    txt = (tmp_path / "relatorio_coloc_kiaa1614.md").read_text(encoding="utf-8")
+    assert "não está entre as variantes casadas" in txt
+    assert "Separar os sinais pede" in txt

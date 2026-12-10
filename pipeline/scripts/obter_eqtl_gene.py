@@ -19,6 +19,7 @@ oficial do eQTL Catalogue r8.
 """
 import datetime
 import os
+import shutil
 import sys
 import tempfile
 from pathlib import Path
@@ -84,14 +85,20 @@ def main() -> int:
     regs = [r for r in regs if r["quant_method"] == "ge"]
     linhas_tsv = cabecalho(gene, gene_id, meta) + ["\t".join(COLUNAS)]
     aqui = Path.cwd()
+    # Tudo é baixado e conferido numa área temporária; os caches e a
+    # proveniência ativos só são trocados depois que o conjunto inteiro deu
+    # certo. Uma falha no meio deixa o conjunto anterior intacto.
+    area = Path(tempfile.mkdtemp(prefix="eqtl_"))
+    novos = []
     os.chdir(tempfile.mkdtemp(prefix="tbi_"))   # os .tbi ficam fora do repo
     try:
         for r in regs:
             r = dict(r, gene=gene)
             texto = consultar_com_retentativa(r)
             dados = texto.encode("utf-8")
-            cache = F.DATA / F.nome_cache(r)
+            cache = area / F.nome_cache(r)
             cache.write_bytes(dados)
+            novos.append(cache)
             n = len(texto.splitlines())
             sha = F.sha256_arquivo(cache)
             print(f"{r['dataset_id']} {r['rotulo']:<20} n={r['n_amostras']:<4} "
@@ -102,6 +109,8 @@ def main() -> int:
             linhas_tsv.append("\t".join(str(r[c]) for c in COLUNAS))
     finally:
         os.chdir(aqui)
+    for cache in novos:                         # troca só no fim
+        shutil.move(str(cache), str(F.DATA / cache.name))
     destino.write_text("\n".join(linhas_tsv) + "\n", encoding="utf-8")
     print(f"[ok] {destino}")
     return 0

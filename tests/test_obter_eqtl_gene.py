@@ -87,3 +87,29 @@ def test_retentativa_desiste_e_propaga(monkeypatch):
     monkeypatch.setattr(F, "_consultar_remoto", remoto)
     with pytest.raises(OSError):
         mod.consultar_com_retentativa({"dataset_id": "X"}, espera=0)
+
+
+def test_falha_no_meio_nao_troca_o_conjunto_ativo(tmp_path, monkeypatch):
+    destino = tmp_path / "proveniencia_qtl_kiaa1614.tsv"
+    destino.write_text("antigo\n")
+    monkeypatch.setattr(F, "GENES", dict(F.GENES, KIAA1614=(F.KIAA1614, destino)))
+    stx6 = F.datasets("ge")
+    ativo = tmp_path / F.nome_cache(dict(stx6[0], gene="KIAA1614"))
+    ativo.write_text("antigo\n")
+    chamadas = []
+
+    def remoto(reg):
+        chamadas.append(reg["dataset_id"])
+        if len(chamadas) == 3:
+            raise OSError("rede")
+        return "1\tA\tG\trs1\t0.5\t0.1\t0.1\t0.2"
+
+    monkeypatch.setattr(F, "_consultar_remoto", remoto)
+    monkeypatch.setattr(F, "DATA", tmp_path)
+    mod = _script()
+    monkeypatch.setattr(mod, "TENTATIVAS", 1)
+    monkeypatch.setattr(sys, "argv", ["obter_eqtl_gene.py", "KIAA1614"])
+    with pytest.raises(OSError):
+        mod.main()
+    assert ativo.read_text() == "antigo\n"
+    assert destino.read_text() == "antigo\n"

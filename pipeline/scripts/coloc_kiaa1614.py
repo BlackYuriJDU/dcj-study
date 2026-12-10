@@ -226,11 +226,13 @@ def main(gwas=None) -> None:
               "Isso não elimina KIAA1614. O `coloc.abf` supõe no máximo uma "
               "variante causal por traço; se KIAA1614 tiver um segundo eQTL, "
               "mais fraco, que coincida com o sinal do GWAS, a análise o "
-              "esconde atrás do eQTL principal. No líder do GWAS o z do "
-              "meta-eQTL de KIAA1614 é "
-              f"{_br(k['sentido']['z_eqtl'], 2, sinal=True)}: isso é compatível "
-              "com um segundo eQTL, mas também pode vir de LD parcial com o "
-              "eQTL principal. Separar os sinais pede "
+              "esconde atrás do eQTL principal. "
+              + ("No líder do GWAS o z do meta-eQTL de KIAA1614 é "
+                 f"{_br(k['sentido']['z_eqtl'], 2, sinal=True)}: isso é "
+                 "compatível com um segundo eQTL, mas também pode vir de LD "
+                 "parcial com o eQTL principal. "
+                 if k["sentido"] is not None else "")
+              + "Separar os sinais pede "
               "`coloc.susie` ou análise condicional com LD da amostra "
               "(issue #10).", "",
               "Sozinho, o GTEx_v10 DLPFC dá PP.H4 = "
