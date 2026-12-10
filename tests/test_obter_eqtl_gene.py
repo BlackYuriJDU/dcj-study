@@ -1,0 +1,63 @@
+# -*- coding: utf-8 -*-
+"""Issue #13: obter_eqtl_gene.py usa os mesmos datasets, a mesma janela e o
+mesmo formato dos caches de STX6, mudando só o gene. Testado sem rede."""
+import importlib.util
+import sys
+from pathlib import Path
+
+import pytest
+
+BASE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(BASE / "pipeline" / "lib"))
+import fontes_qtl as F  # noqa: E402
+
+
+def _script():
+    spec = importlib.util.spec_from_file_location(
+        "obter_eqtl_gene", BASE / "pipeline" / "scripts" / "obter_eqtl_gene.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_stx6_continua_padrao():
+    reg = F.datasets("ge")[0]
+    assert reg["gene"] == "STX6"
+    assert F.nome_cache(reg).endswith("_stx6.tsv")
+    assert F.GENES["STX6"][0] == F.STX6 == "ENSG00000135823"
+    # ID conferido no Open Targets (busca por símbolo e consulta direta)
+    assert F.GENES["KIAA1614"][0] == "ENSG00000135835"
+
+
+def test_baixa_kiaa1614_nos_mesmos_datasets(tmp_path, monkeypatch):
+    destino = tmp_path / "proveniencia_qtl_kiaa1614.tsv"
+    monkeypatch.setattr(F, "GENES", dict(F.GENES, KIAA1614=(F.KIAA1614, destino)))
+    vistos = []
+
+    def remoto(reg):
+        vistos.append((reg["dataset_id"], reg["gene"]))
+        return "180950000\tA\tG\trs1\t0.5\t0.1\t0.1\t0.2"
+
+    stx6 = F.datasets("ge")                       # lê do DATA real
+    monkeypatch.setattr(F, "_consultar_remoto", remoto)
+    monkeypatch.setattr(F, "DATA", tmp_path)
+    mod = _script()
+    monkeypatch.setattr(sys, "argv", ["obter_eqtl_gene.py", "KIAA1614"])
+    assert mod.main() == 0
+    assert vistos == [(r["dataset_id"], "KIAA1614") for r in stx6]
+    meta, regs = F.carregar_proveniencia("KIAA1614")
+    assert [r["dataset_id"] for r in regs] == [r["dataset_id"] for r in stx6]
+    assert [r["n_amostras"] for r in regs] == [r["n_amostras"] for r in stx6]
+    assert "ENSG00000135835" in meta["filtro_ge"]
+    for r in regs:
+        cache = tmp_path / F.nome_cache(r)
+        assert cache.name.endswith("_kiaa1614.tsv")
+        assert F.sha256_arquivo(cache) == r["sha256"] and r["linhas"] == 1
+        assert F.ler_eqtl(r)[0][:3] == (180950000, "A", "G")
+
+
+@pytest.mark.parametrize("arg", [[], ["STX6"], ["XYZ"]])
+def test_argumento_invalido(monkeypatch, arg):
+    mod = _script()
+    monkeypatch.setattr(sys, "argv", ["obter_eqtl_gene.py"] + arg)
+    assert mod.main() == 2

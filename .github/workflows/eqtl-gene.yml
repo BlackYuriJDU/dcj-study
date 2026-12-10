@@ -1,0 +1,39 @@
+name: eQTL de gene vizinho (eQTL Catalogue)
+
+# Issue #13: baixa os eQTL de KIAA1614 nos mesmos cinco datasets cerebrais dos
+# caches de STX6. O ambiente de chat não alcança o ftp.ebi.ac.uk; o Actions
+# alcança. Os caches e a proveniência saem como artefato para revisão e
+# versionamento; este workflow não faz commit.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "pipeline/scripts/obter_eqtl_gene.py"
+      - "pipeline/lib/fontes_qtl.py"
+      - ".github/workflows/eqtl-gene.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  obter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Instalar pysam
+        run: pip install pysam==0.24.1
+      - name: Conferir que os caches de STX6 continuam idênticos ao remoto
+        run: python pipeline/scripts/registra_proveniencia_qtl.py --remoto
+      - name: Baixar os eQTL de KIAA1614
+        run: python pipeline/scripts/obter_eqtl_gene.py KIAA1614
+      - name: Guardar caches e proveniência
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eqtl_kiaa1614
+          path: |
+            pipeline/data/eqtl_*_kiaa1614.tsv
+            pipeline/data/proveniencia_qtl_kiaa1614.tsv

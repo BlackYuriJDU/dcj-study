@@ -22,6 +22,12 @@ DATA = Path(__file__).resolve().parents[1] / "data"
 PROVENIENCIA = DATA / "proveniencia_qtl.tsv"
 
 STX6 = "ENSG00000135823"
+KIAA1614 = "ENSG00000135835"   # gene vizinho no mesmo bloco (issue #13)
+# gene -> (Ensembl ID, arquivo de proveniência). STX6 é o padrão de tudo.
+GENES = {
+    "STX6": (STX6, PROVENIENCIA),
+    "KIAA1614": (KIAA1614, DATA / "proveniencia_qtl_kiaa1614.tsv"),
+}
 REGIAO_B37 = (180_900_000, 181_100_000)
 OFFSET_B38_B37 = -30_864
 JANELA_B38 = (180_930_000, 181_132_000)
@@ -31,7 +37,7 @@ URL_BASE = "https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/sumstats"
 assert JANELA_B38[0] <= REGIAO_B37[0] - OFFSET_B38_B37
 assert JANELA_B38[1] >= REGIAO_B37[1] - OFFSET_B38_B37
 
-__all__ = ["STX6", "REGIAO_B37", "OFFSET_B38_B37", "JANELA_B38", "PROVENIENCIA",
+__all__ = ["STX6", "KIAA1614", "GENES", "REGIAO_B37", "OFFSET_B38_B37", "JANELA_B38", "PROVENIENCIA",
            "carregar_proveniencia", "datasets", "ler_eqtl", "ler_sqtl",
            "sha256_arquivo", "url_origem", "nome_cache"]
 
@@ -44,13 +50,15 @@ def sha256_arquivo(caminho):
     return h.hexdigest()
 
 
-def carregar_proveniencia():
+def carregar_proveniencia(gene="STX6"):
     """(metadados, registros): metadados = {chave: valor} das linhas '# chave: valor';
-    registros = lista de dicts, uma por dataset, com n_amostras já inteiro."""
-    if not PROVENIENCIA.exists():
-        raise SystemExit(f"[ERRO] proveniência ausente: {PROVENIENCIA}")
+    registros = lista de dicts, uma por dataset, com n_amostras já inteiro e
+    a chave "gene" (símbolo) que decide o cache e o filtro remoto."""
+    arquivo = GENES[gene][1]
+    if not arquivo.exists():
+        raise SystemExit(f"[ERRO] proveniência ausente: {arquivo}")
     meta, corpo = {}, []
-    with PROVENIENCIA.open(encoding="utf-8") as fh:
+    with arquivo.open(encoding="utf-8") as fh:
         for linha in fh:
             if linha.startswith("#"):
                 if ":" in linha:
@@ -62,13 +70,14 @@ def carregar_proveniencia():
     for r in registros:
         r["n_amostras"] = int(r["n_amostras"])
         r["linhas"] = int(r["linhas"])
+        r["gene"] = gene
     return meta, registros
 
 
-def datasets(quant_method):
+def datasets(quant_method, gene="STX6"):
     """Registros de proveniência de um método ('ge' = expressão; 'leafcutter' =
     splicing), na ordem do arquivo."""
-    _, regs = carregar_proveniencia()
+    _, regs = carregar_proveniencia(gene)
     sel = [r for r in regs if r["quant_method"] == quant_method]
     if not sel:
         raise ValueError(f"nenhum dataset com quant_method={quant_method!r}")
@@ -77,7 +86,8 @@ def datasets(quant_method):
 
 def nome_cache(reg):
     prefixo = "eqtl" if reg["quant_method"] == "ge" else "sqtl"
-    return f"{prefixo}_{reg['dataset_id']}_stx6.tsv"
+    gene = reg.get("gene", "STX6").lower()
+    return f"{prefixo}_{reg['dataset_id']}_{gene}.tsv"
 
 
 def url_origem(reg):
@@ -91,12 +101,13 @@ def _consultar_remoto(reg):
     do cache original, para que o SHA-256 da proveniência continue conferindo).
     Exige pysam e rede; o índice .tbi é baixado para o diretório corrente."""
     import pysam
+    gene_id = GENES[reg.get("gene", "STX6")][0]
     tb = pysam.TabixFile(url_origem(reg))
     linhas = []
     for linha in tb.fetch("1", *JANELA_B38):
         f = linha.split("\t")
         if reg["quant_method"] == "ge":
-            if f[0] != STX6:
+            if f[0] != gene_id:
                 continue
             linhas.append("\t".join(map(str, (
                 int(f[2]), f[3], f[4], f[18], float(f[8]), float(f[9]),
@@ -135,7 +146,7 @@ def _texto_cache(reg):
 
 
 def ler_eqtl(reg):
-    """eQTL de STX6: [(pos_b38, ref, alt, rsid, p, beta, se, maf)].
+    """eQTL do gene do registro (STX6 por padrão): [(pos_b38, ref, alt, rsid, p, beta, se, maf)].
     Efeito = alelo ALT (convenção do eQTL Catalogue)."""
     out = []
     for linha in _texto_cache(reg).splitlines():
