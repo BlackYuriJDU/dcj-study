@@ -26,6 +26,26 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 import fontes_qtl as F  # noqa: E402
 
+TENTATIVAS = 4
+
+
+def consultar_com_retentativa(reg, espera=15):
+    """Leitura remota com novas tentativas: o tabix sobre HTTPS do EBI falha
+    às vezes no meio do arquivo ("iteration failed"). Cada tentativa reabre o
+    arquivo e lê a janela inteira de novo; nada parcial é gravado."""
+    import time
+    for i in range(1, TENTATIVAS + 1):
+        try:
+            return F._consultar_remoto(reg)
+        except (OSError, ValueError) as erro:
+            if i == TENTATIVAS:
+                raise
+            print(f"[aviso] {reg['dataset_id']}: tentativa {i} falhou "
+                  f"({type(erro).__name__}: {erro}); nova tentativa em "
+                  f"{espera * i} s")
+            time.sleep(espera * i)
+
+
 COLUNAS = ["study_id", "dataset_id", "estudo", "rotulo", "tecido",
            "quant_method", "n_amostras", "arquivo", "linhas", "sha256"]
 
@@ -68,7 +88,7 @@ def main() -> int:
     try:
         for r in regs:
             r = dict(r, gene=gene)
-            texto = F._consultar_remoto(r)
+            texto = consultar_com_retentativa(r)
             dados = texto.encode("utf-8")
             cache = F.DATA / F.nome_cache(r)
             cache.write_bytes(dados)

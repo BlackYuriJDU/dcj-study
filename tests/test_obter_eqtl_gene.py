@@ -61,3 +61,29 @@ def test_argumento_invalido(monkeypatch, arg):
     mod = _script()
     monkeypatch.setattr(sys, "argv", ["obter_eqtl_gene.py"] + arg)
     assert mod.main() == 2
+
+
+def test_retentativa_relê_a_janela_inteira(monkeypatch):
+    mod = _script()
+    chamadas = []
+
+    def remoto(reg):
+        chamadas.append(1)
+        if len(chamadas) < 3:
+            raise ValueError("iteration failed (error code -2)")
+        return "ok"
+
+    monkeypatch.setattr(F, "_consultar_remoto", remoto)
+    assert mod.consultar_com_retentativa({"dataset_id": "X"}, espera=0) == "ok"
+    assert len(chamadas) == 3
+
+
+def test_retentativa_desiste_e_propaga(monkeypatch):
+    mod = _script()
+
+    def remoto(reg):
+        raise OSError("rede")
+
+    monkeypatch.setattr(F, "_consultar_remoto", remoto)
+    with pytest.raises(OSError):
+        mod.consultar_com_retentativa({"dataset_id": "X"}, espera=0)
