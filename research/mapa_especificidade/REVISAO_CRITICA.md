@@ -56,7 +56,7 @@
 - Correção: escrever "confirmada no Still (inflamação estéril); não confirmada no pós-operatório (PBMC); indeterminada na sepse".
 
 **12. Há metadados suspeitos no pareamento do GSE184047. Gravidade: baixa a média.**
-- Evidência: 7 dos 46 pares têm sexo discordante entre T0 e POD no GEO (RG003, RG012, RG019, RG066, RG071, RG820, RG867). Idade e PCR batem. As 4 sondas de X do recorte não separam sexo, então não consegui verificar.
+- Evidência: 7 dos 46 pares têm sexo discordante entre T0 e POD no GEO (os códigos dos pares não são publicados aqui; podem ser conferidos nos metadados públicos da série). Idade e PCR batem. As 4 sondas de X do recorte não separam sexo, então não consegui verificar.
 - Correção: checar com sondas de X/Y (XIST e chrY) na matriz completa. Se forem pares trocados, excluí-los.
 
 **13. Desvios e imprecisões menores. Gravidade: baixa.**
