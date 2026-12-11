@@ -18,17 +18,17 @@ Os "negativos" do GSE179325 **não são saudáveis**: são pessoas com sintomas,
 
 ## Resultado 1 — AIM2
 
-Δβ ajustado por idade, sexo e 6 frações celulares (EpiDISH). A linha "grave − leve" também ajusta pela coorte (Discovery/Validation); com coorte, leve − negativo fica em −0,028 (cg10636246).
+Δβ ajustado por idade, sexo e 6 frações celulares (EpiDISH RPC com intercepto, como o `DoRPC`; corrigido após a revisão do CodeRabbit, mudanças ≤ 0,003). A linha "grave − leve" também ajusta pela coorte (Discovery/Validation); com coorte, leve − negativo fica em −0,028 (cg10636246).
 
 | Contraste | cg10636246 | cg17515347 |
 |---|---|---|
-| **sCJD − controle** (GSE156994, mesmo modelo) | −0,042 [−0,055; −0,029] | −0,057 [−0,079; −0,034] |
-| COVID leve − negativo | −0,032 [−0,044; −0,019] | −0,033 [−0,058; −0,009] |
-| COVID grave − negativo | −0,036 [−0,052; −0,020] | −0,062 [−0,094; −0,030] |
-| **COVID grave − leve** (+ coorte) | **−0,003 [−0,015; +0,010], p = 0,68** | −0,028 [−0,053; −0,002], p = 0,03 |
-| GSE199591 grave − leve | ausente na matriz dos autores | −0,049 [−0,079; −0,020] |
-| GSE174818 COVID − não COVID (internados) | −0,040 [−0,054; −0,026] | −0,110 [−0,149; −0,071] |
-| GSE174818 óbito − sobrevida | −0,000 [−0,014; +0,013] | −0,011 [−0,049; +0,028] |
+| **sCJD − controle** (GSE156994, mesmo modelo) | −0,044 [−0,057; −0,031] | −0,061 [−0,083; −0,038] |
+| COVID leve − negativo | −0,033 [−0,045; −0,020] | −0,034 [−0,059; −0,009] |
+| COVID grave − negativo | −0,037 [−0,053; −0,022] | −0,065 [−0,096; −0,033] |
+| **COVID grave − leve** (+ coorte) | **−0,003 [−0,016; +0,010], p = 0,64** | −0,030 [−0,055; −0,004], p = 0,02 |
+| GSE199591 grave − leve | ausente na matriz dos autores | −0,050 [−0,079; −0,020] |
+| GSE174818 COVID − não COVID (internados) | −0,039 [−0,052; −0,025] | −0,109 [−0,147; −0,071] |
+| GSE174818 óbito − sobrevida | −0,004 [−0,018; +0,010] | −0,017 [−0,055; +0,022] |
 
 - **cg10636246:** a queda aparece na infecção, não na gravidade. Leve e grave caem igual, e óbito não muda nada. A hipótese pré-registrada H3a ("marca gravidade") fica **refutada para este CpG**. H3b ("específico de prion") fica **refutada**.
 - **cg17515347:** tem algum componente de gravidade, fraco e heterogêneo (some na coorte Validation, n = 15 graves).
@@ -76,10 +76,15 @@ Aplicar o mesmo teste a **doença grave não infecciosa** e a **outra demência 
 ## Reprodução
 
 ```bash
+pip install -r requirements.txt   # ambiente desta pasta (inclui scikit-learn e rdata)
 # matrizes processadas do GEO: GSE179325_B.Methylation.txt.gz, GSE199591_COVID_Matrix_processed.txt.gz, GSE174818_matrix_processed.csv.gz (+ series matrix)
-python -I scripts/extrai_cpgs.py MATRIZ.gz cpgs_alvo.txt sub_GSEXXXX.tsv   # 38 CpGs + 333 da referência EpiDISH (recortes já em dados/)
-python -I scripts/teste_covid.py DIR_RECORTES DIR_SERIES GSE156994_series_matrix.txt.gz gse156994_betas_min.parquet ../dados/gse156994_metadados.tsv centDHSbloodDMC.m.rda dados
-python -I scripts/conferencia_pos_revisao.py
+python -I scripts/gera_lista_cpgs.py dados/cpgs38.txt centDHSbloodDMC.m.rda cpgs_alvo.txt   # 38 CpGs + 333 da referência EpiDISH
+python -I scripts/extrai_cpgs.py GSE179325_B.Methylation.txt.gz cpgs_alvo.txt RECORTES/sub_GSE179325.tsv
+python -I scripts/extrai_cpgs.py GSE199591_COVID_Matrix_processed.txt.gz cpgs_alvo.txt RECORTES/sub_GSE199591.tsv
+python -I scripts/extrai_cpgs.py GSE174818_matrix_processed.csv.gz cpgs_alvo.txt RECORTES/sub_GSE174818.tsv
+ARGS="RECORTES DIR_SERIES GSE156994_series_matrix.txt.gz gse156994_betas_min.parquet ../execucao_onda1_v2.1/dados/gse156994_metadados.tsv centDHSbloodDMC.m.rda dados"
+python -I scripts/teste_covid.py $ARGS
+python -I scripts/conferencia_pos_revisao.py $ARGS   # grava dados/conferencia_pos_revisao.txt
 ```
 
 Nota: os recortes `sub_GSE*.tsv` (CpGs extraídos das matrizes do GEO) não são versionados; regenere com `scripts/extrai_cpgs.py`. Os metadados e betas do GSE156994 vêm da onda 1 (PR #22, `research/execucao_onda1_v2.1/`).

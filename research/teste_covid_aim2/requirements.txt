@@ -1,0 +1,9 @@
+# Ambiente do teste COVID (research/teste_covid_aim2) e do mapa de especificidade. Separado do requirements.txt da
+# raiz, que é o do pipeline principal e do CI. Testado com Python 3.13.
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+statsmodels==0.15.0
+scikit-learn==1.10.0
+rdata==1.1.0
+pyarrow==26.0.1

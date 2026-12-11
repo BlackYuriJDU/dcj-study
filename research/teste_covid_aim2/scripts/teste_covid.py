@@ -17,7 +17,9 @@ def deconv(B):
     common = ref.index.intersection(B.index); R = ref.loc[common]; res = {}
     for g in B.columns:
         y = B.loc[common, g]; ok = y.notna()
-        w = np.clip(sm.RLM(y[ok].values, R[ok].values, M=sm.robust.norms.HuberT()).fit(maxiter=200).params, 0, None)
+        # como o EpiDISH::DoRPC: rlm(amostra ~ referência) com intercepto, descartado antes de truncar e normalizar
+        X = sm.add_constant(R[ok].values, has_constant='add')
+        w = np.clip(sm.RLM(y[ok].values, X, M=sm.robust.norms.HuberT()).fit(maxiter=200).params[1:], 0, None)
         res[g] = w / w.sum()
     return pd.DataFrame(res, index=R.columns).T, len(common)
 def series_meta(path):
