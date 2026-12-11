@@ -105,7 +105,7 @@ Script: `scripts/h2_sinais_imagem.py`; saídas `dados/h2_*.tsv`.
   - correlação por amostra com os betas dos autores, mediana 0,996;
   - por CpG, 0,76 (0,70 nos 38);
   - distribuição bimodal esperada.
-- **Sexo:** pelo cromossomo X, 4 amostras têm sexo anotado discordante (Control54, Control55, Control77, sCJD61; Control55 e Control77 no mesmo chip, possível troca). Excluí-las não muda os resultados dos três CpGs testados (os dois do AIM2 e o do FKBP5), nem no contraste caso-controle nem na inclinação com o MRC (`dados/h3_sensibilidade_sexo.txt`). Não repeti a sensibilidade nos outros 35 CpGs.
+- **Sexo:** pelo cromossomo X, 4 amostras têm sexo anotado discordante (1 caso e 3 controles; duas delas no mesmo chip, possível troca). Os rótulos dessas amostras não são publicados aqui; o script os identifica a partir dos dados públicos. Excluí-las não muda os resultados dos três CpGs testados (os dois do AIM2 e o do FKBP5), nem no contraste caso-controle nem na inclinação com o MRC (`dados/h3_sensibilidade_sexo.txt`). Não repeti a sensibilidade nos outros 35 CpGs.
 
 **Células.** Neutrófilos maiores na sCJD (mediana 0,80 vs 0,69; p = 3×10⁻¹²), linfócitos menores. A direção se mantém com NNLS e com só sondas tipo I. Os níveis absolutos não são calibrados (308/333 sondas tipo II sem BMIQ), então não comparo contagens com as do artigo.
 

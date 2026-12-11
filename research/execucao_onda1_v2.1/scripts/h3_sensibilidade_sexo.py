@@ -1,4 +1,5 @@
 """H3: checagem de sexo pelo cromossomo X e sensibilidade sem as amostras discordantes.
+A saída traz só a contagem das discordantes, sem rótulos de amostra.
 Uso: python h3_sensibilidade_sexo.py BETAS_MIN.parquet MANIFESTO_LIMPO_CSV METADADOS.tsv CELULAS.tsv SAIDA_TXT"""
 import sys, numpy as np, pandas as pd, statsmodels.formula.api as smf
 bp, manp, metap, celp, out = sys.argv[1:6]
@@ -10,7 +11,9 @@ medx = B.loc[x, meta.index].median()
 meta['sexo_x'] = np.where(medx > 0.4, 'female', 'male')
 disc = meta[meta.sexo.str.lower() != meta.sexo_x]
 L = [f'CpGs do X: {len(x)}; mediana do beta no X: homens anotados {medx[meta.feminino==0].median():.3f}, mulheres {medx[meta.feminino==1].median():.3f}',
-     'Discordantes (sexo anotado vs X): ' + ', '.join(f'{r.nome} (anotado {r.sexo}, X={medx[g]:.2f}, chip {r.chip})' for g, r in disc.iterrows())]
+     # só contagens: os rótulos e diagnósticos por amostra não são publicados
+     f'Discordantes (sexo anotado vs X): {len(disc)} ({int((disc.caso == 1).sum())} caso(s), {int((disc.caso == 0).sum())} controle(s)); '
+     f'chips com mais de uma discordante: {int((disc.chip.value_counts() > 1).sum())}']
 d = meta.join(cel); d['grav'] = 20 - d.mrc
 for rot, dd in [('todos', d), ('sem discordantes de sexo', d.drop(disc.index))]:
     for cg in ['cg10636246', 'cg17515347', 'cg03546163']:
