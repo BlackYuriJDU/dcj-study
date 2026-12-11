@@ -13,6 +13,7 @@
 | [`cad5-ko`](cad5-ko.md) | public | active | Quais genes regulam a PrP de superfície em CAD5? | Beauchemin & Supattapone 2026 (Sci Rep; CAD5) | CC BY 4.0 (paper); suplemento a verificar → metadata-only | 8/23 core e 15/21 GPI registrados; suplemento pendente → B3 |
 | [`prion-integrated`](prion-integrated.md) | public | active | Quais alvos sobrevivem a GWAS × perturbação? | derivado dos acima | mista, por estudo | B2 concluído: interseção = 1 gene tautológico (PRNP); C pendente |
 | [`nfl-mde`](nfl-mde.md) | public | done | Quanto n o ensaio precisa p/ detectar mudança de NfL, e o que falta publicar? | Thompson 2018 (JNNP; 45 vs. 24); longitudinal só na Fig. 4 | pública; PDF não redistribuído | Slope segue não publicado; só dado novo fecha |
+| [`sangue-metilacao`](sangue-metilacao.md) | public | done | A assinatura de metilação do sangue da sCJD é específica de prion? | GSE156994 + COVID (GSE179325) + mapa (4 coortes) | GEO / pública | Fechado como negativo de especificidade |
 
 ## Legenda
 
