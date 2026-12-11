@@ -11,14 +11,15 @@ CPG38 = ['cg10636246','cg02481950','cg14427590','cg05740793','cg13965201','cg215
 FOCO = {'cg10636246': 'AIM2_1', 'cg17515347': 'AIM2_2', 'cg03546163': 'FKBP5'}
 meta = pd.read_csv(meta_p, sep='\t').set_index('gsm')
 B = pd.read_parquet(bmin_p)[meta.index]
-# 1) deconvolução celular (EpiDISH RPC = regressão robusta de Huber, depois truncar em 0 e normalizar)
+# 1) deconvolução celular (EpiDISH RPC = regressão robusta de Huber com intercepto; intercepto descartado, truncar em 0 e normalizar)
 ref = rdata.conversion.convert(rdata.parser.parse_file(rda))['centDHSbloodDMC.m'].to_pandas()
 common = ref.index.intersection(B.index); R = ref.loc[common]
 cells = {}
 for g in B.columns:
     y = B.loc[common, g]; ok = y.notna()
-    fit = sm.RLM(y[ok].values, R[ok].values, M=sm.robust.norms.HuberT()).fit(maxiter=200)
-    w = np.clip(fit.params, 0, None); cells[g] = w / w.sum()
+    # como o EpiDISH::DoRPC: rlm(amostra ~ referência) COM intercepto, que é descartado antes de truncar e normalizar
+    fit = sm.RLM(y[ok].values, sm.add_constant(R[ok].values, has_constant='add'), M=sm.robust.norms.HuberT()).fit(maxiter=200)
+    w = np.clip(fit.params[1:], 0, None); cells[g] = w / w.sum()
 CEL = pd.DataFrame(cells, index=R.columns).T
 CEL['Gran'] = CEL.Neutro + CEL.Eosino
 CEL.to_csv(f'{out}/h3_proporcoes_celulares.tsv', sep='\t')

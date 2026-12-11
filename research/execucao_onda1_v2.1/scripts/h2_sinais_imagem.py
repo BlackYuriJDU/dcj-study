@@ -15,7 +15,9 @@ def familia(t):
     if m: return 'dMRI_' + m.group(1)
     if re.search(r'NODDI|ICVF', t2): return 'dMRI_ICVF'
     if 'thickness' in t2: return 'espessura'
-    if 'area' in t2: return 'area'
+    if re.search(r'\bintensity\b', t2): return 'intensidade_T1'   # ex.: "aseg lh intensity Accumbens-area" mede intensidade, não área
+    if 'aseg' in t2 and 'Holes' not in t2: return 'volume'   # estruturas do aseg são volumes (ex.: "Left-Accumbens-area")
+    if re.search(r'\barea\b', t2): return 'area'
     if re.search(r'volume|Vol\b|vol\b|FAST|FIRST', t2): return 'volume'
     if re.search(r'SWI|T2star|QSM', t2): return 'ferro_T2*'
     return 'outro'

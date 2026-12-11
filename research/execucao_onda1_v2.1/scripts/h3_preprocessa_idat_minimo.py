@@ -5,7 +5,7 @@ intensidades fora da banda (out-of-band) das sondas tipo I; (3) viés de corante
 média(NORM_C,NORM_G verde)/média(NORM_A,NORM_T vermelho); (4) beta = M/(M+U+100); intensidade total < 1000 -> NaN.
 Não aplica BMIQ nem ComBat (os betas dos autores, ChAMP+BMIQ+ComBat+RefBase, ficam como comparação).
 Uso: python h3_preprocessa_idat_minimo.py DIR_IDAT MANIFESTO_LIMPO_CSV SAIDA_PARQUET"""
-import sys, os, glob, re, numpy as np, pandas as pd
+import pathlib, sys, os, glob, re, numpy as np, pandas as pd
 from multiprocessing import Pool
 from methylprep.files import IdatDataset
 from methylprep.models import Channel
@@ -43,5 +43,6 @@ if __name__ == '__main__':
         res = p.map(proc, bases)
     B = pd.concat({g: b for g, b, _ in res}, axis=1)
     B.to_parquet(out)
-    pd.DataFrame([q for _, _, q in res]).to_csv(out.replace('.parquet', '_qc.tsv'), sep='\t', index=False)
+    qc_path = pathlib.Path(out).with_name(pathlib.Path(out).stem + '_qc.tsv')   # sempre distinto da saída dos betas
+    pd.DataFrame([q for _, _, q in res]).to_csv(qc_path, sep='\t', index=False)
     print(B.shape)

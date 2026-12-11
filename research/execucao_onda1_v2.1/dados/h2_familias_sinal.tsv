@@ -1,7 +1,6 @@
 	n	n	n_sinal	n_sinal	pos	pos	neg	neg
 locus	gal	stx6	gal	stx6	gal	stx6	gal	stx6
 familia								
-area		3.0		3.0		2.0		1.0
 contraste_cinza_branca	27.0	53.0	27.0	50.0	27.0	0.0	0.0	50.0
 dMRI_FA	14.0		14.0		0.0		14.0	
 dMRI_ICVF	46.0		46.0		0.0		46.0	
@@ -12,5 +11,6 @@ dMRI_L3	10.0		10.0		10.0		0.0
 dMRI_MD	22.0		22.0		22.0		0.0	
 dMRI_MO	2.0	2.0	2.0	2.0	0.0	2.0	2.0	0.0
 espessura		7.0		7.0		0.0		7.0
-outro	3.0	8.0	3.0	8.0	1.0	4.0	2.0	4.0
-volume	3.0	14.0	3.0	14.0	3.0	0.0	0.0	14.0
+intensidade_T1	2.0	3.0	2.0	3.0	0.0	3.0	2.0	0.0
+outro		4.0		4.0		3.0		1.0
+volume	4.0	18.0	4.0	18.0	4.0	0.0	0.0	18.0
