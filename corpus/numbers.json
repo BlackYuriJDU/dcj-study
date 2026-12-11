@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-12-08",
+  "updated": "2026-12-11",
   "numbers": [
     {
       "number_id": "dcj-gwas:qc:variant_count",
@@ -673,6 +673,70 @@
       "unit": "q_fdr",
       "evidence_id": "gse160208:fdr:CSF1",
       "context": "CSF1: q(FDR) no cortex frontal, Welch + BH no universo de 742 genes estimaveis (p = 7.95e-07)."
+    },
+    {
+      "number_id": "sangue-metilacao:ref:aim2_scjd",
+      "study_id": "sangue-metilacao",
+      "value": "-0.0438",
+      "unit": "delta_beta",
+      "evidence_id": "sangue-metilacao:ref:aim2_scjd",
+      "context": "AIM2 cg10636246, sCJD menos controle no GSE156994, mesmo modelo usado nas coortes de COVID (sem chip)."
+    },
+    {
+      "number_id": "sangue-metilacao:covid:aim2_grave",
+      "study_id": "sangue-metilacao",
+      "value": "-0.0373",
+      "unit": "delta_beta",
+      "evidence_id": "sangue-metilacao:covid:aim2_grave",
+      "context": "AIM2 cg10636246, COVID grave menos negativo, ajustado por idade, sexo e 6 frações celulares; n=574."
+    },
+    {
+      "number_id": "sangue-metilacao:covid:aim2_leve",
+      "study_id": "sangue-metilacao",
+      "value": "-0.0326",
+      "unit": "delta_beta",
+      "evidence_id": "sangue-metilacao:covid:aim2_leve",
+      "context": "AIM2 cg10636246, COVID leve menos negativo, mesmo modelo; n=574."
+    },
+    {
+      "number_id": "sangue-metilacao:covid:classif_grave",
+      "study_id": "sangue-metilacao",
+      "value": "0.823",
+      "unit": "proporcao",
+      "evidence_id": "sangue-metilacao:covid:classif_grave",
+      "context": "Classificador congelado dos 38 CpGs treinado no GSE156994 marca 93/113 COVID graves como sCJD (IC95% de Wilson 0,742–0,882)."
+    },
+    {
+      "number_id": "sangue-metilacao:mapa:aim2_still",
+      "study_id": "sangue-metilacao",
+      "value": "-0.0244",
+      "unit": "delta_beta",
+      "evidence_id": "sangue-metilacao:mapa:aim2_still",
+      "context": "AIM2 cg10636246, Still menos saudáveis do mesmo arquivo; IC95% −0,0444 a −0,0045; n=50 vs 50."
+    },
+    {
+      "number_id": "sangue-metilacao:mapa:classif_still",
+      "study_id": "sangue-metilacao",
+      "value": "0.820",
+      "unit": "proporcao",
+      "evidence_id": "sangue-metilacao:mapa:classif_still",
+      "context": "Classificador congelado marca 41/50 pacientes com Still como sCJD (IC95% 0,692–0,902); saudáveis do mesmo arquivo 6/50."
+    },
+    {
+      "number_id": "sangue-metilacao:mapa:classif_sepse",
+      "study_id": "sangue-metilacao",
+      "value": "0.773",
+      "unit": "proporcao",
+      "evidence_id": "sangue-metilacao:mapa:classif_sepse",
+      "context": "Classificador congelado marca 17/22 pacientes com sepse como sCJD (IC95% 0,566–0,899)."
+    },
+    {
+      "number_id": "sangue-metilacao:mapa:sobreviventes_chip",
+      "study_id": "sangue-metilacao",
+      "value": "0",
+      "unit": "cpgs",
+      "evidence_id": "sangue-metilacao:mapa:sobreviventes_chip",
+      "context": "Com o chip como efeito fixo na sCJD, nenhum dos 38 CpGs passa no critério pré-registrado de sobrevivente contra todas as doenças não priônicas."
     }
   ]
 }
