@@ -1,0 +1,25 @@
+trait	gal	stx6	concorda
+wg lh intensity-contrast bankssts	1.0	-1.0	False
+wg lh intensity-contrast caudalmiddlefrontal	1.0	-1.0	False
+wg lh intensity-contrast fusiform	1.0	-1.0	False
+wg lh intensity-contrast inferiorparietal	1.0	-1.0	False
+wg lh intensity-contrast inferiortemporal	1.0	-1.0	False
+wg lh intensity-contrast isthmuscingulate	1.0	-1.0	False
+wg lh intensity-contrast lateraloccipital	1.0	-1.0	False
+wg lh intensity-contrast middletemporal	1.0	-1.0	False
+wg lh intensity-contrast precuneus	1.0	-1.0	False
+wg lh intensity-contrast rostralmiddlefrontal	1.0	-1.0	False
+wg lh intensity-contrast superiorparietal	1.0	-1.0	False
+wg lh intensity-contrast superiortemporal	1.0	-1.0	False
+wg rh intensity-contrast bankssts	1.0	-1.0	False
+wg rh intensity-contrast caudalmiddlefrontal	1.0	-1.0	False
+wg rh intensity-contrast fusiform	1.0	-1.0	False
+wg rh intensity-contrast inferiorparietal	1.0	-1.0	False
+wg rh intensity-contrast inferiortemporal	1.0	-1.0	False
+wg rh intensity-contrast isthmuscingulate	1.0	-1.0	False
+wg rh intensity-contrast lateraloccipital	1.0	-1.0	False
+wg rh intensity-contrast middletemporal	1.0	-1.0	False
+wg rh intensity-contrast precuneus	1.0	-1.0	False
+wg rh intensity-contrast superiorparietal	1.0	-1.0	False
+wg rh intensity-contrast superiortemporal	1.0	-1.0	False
+wg rh intensity-contrast supramarginal	1.0	-1.0	False

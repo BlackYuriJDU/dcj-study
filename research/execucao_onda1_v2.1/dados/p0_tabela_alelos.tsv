@@ -1,0 +1,12 @@
+# P0/H1: alelo de risco por estudo, alinhado ao haplótipo do 1000G EUR (fase a partir de genótipos faseados, Ensembl REST, 2026-12-11)
+# Haplótipo raro do STX6 (freq EUR ~0,42): rs11586493-G / rs3747957-A / rs1044595-C / rs1411478-A / rs10753232-T
+locus	estudo	snp	alelo_risco_segundo_fonte	freq_EUR_do_alelo_de_risco	haplotipo_do_risco	fonte	sinal_no_Open_Targets	sinal_correto
+STX6	sCJD Jones 2020 (GCST90001389)	rs11586493	G (A tem beta -0,149 no arquivo)	0.431	raro	arquivo de sumário + Ensembl	referência	referência
+STX6	sCJD Jones 2020	rs10753232	T (beta +0,142)	0.430	raro	arquivo do repo (stx6_crosscheck_input.tsv)	-	-
+STX6	PSP Höglinger 2011 (GCST001116)	rs1411478	A (MAF caso 0,50 vs controle 0,42; OR do maior 0,73)	0.430	raro	Tabela 2 do artigo (PMC3125476)	-1	+1 (concordante)
+STX6	PSP Farrell 2024 (GCST90451697)	rs1044595	C (texto do artigo; catálogo diz T)	0.426	raro	texto do artigo + Ensembl	-1	+1 (concordante)
+STX6	PSP Wang 2024 (GCST90854369)	rs10753232	T (beta +0,31)	0.430	raro	Open Targets + Ensembl	sem sinal	+1 (concordante)
+STX6	PSP Chen 2018 (GCST006418)	rs? (lead 1_180983158_C_T)	não conferido	-	-	-	sem sinal	não conferido
+GAL3ST1	sCJD Jones 2020	rs2267161	C (T tem beta -0,168)	0.674	comum	arquivo + Ensembl	referência	referência
+GAL3ST1	sCJD Jones 2020	rs2267158	T (C tem beta -0,169)	0.661	comum	arquivo + Ensembl	-	-
+PRNP	sCJD Jones 2020	rs2093390 (lead OT)	C (T tem beta -0,219)	0.710	comum	Open Targets + Ensembl	-	-
