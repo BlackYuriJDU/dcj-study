@@ -76,9 +76,11 @@ Aplicar o mesmo teste a **doença grave não infecciosa** e a **outra demência 
 ## Reprodução
 
 ```bash
+cd research/teste_covid_aim2      # a partir da raiz do repositório
 pip install -r requirements.txt   # ambiente desta pasta (inclui scikit-learn e rdata)
 # matrizes processadas do GEO: GSE179325_B.Methylation.txt.gz, GSE199591_COVID_Matrix_processed.txt.gz, GSE174818_matrix_processed.csv.gz (+ series matrix)
 python -I scripts/gera_lista_cpgs.py dados/cpgs38.txt centDHSbloodDMC.m.rda cpgs_alvo.txt   # 38 CpGs + 333 da referência EpiDISH
+mkdir -p RECORTES
 python -I scripts/extrai_cpgs.py GSE179325_B.Methylation.txt.gz cpgs_alvo.txt RECORTES/sub_GSE179325.tsv
 python -I scripts/extrai_cpgs.py GSE199591_COVID_Matrix_processed.txt.gz cpgs_alvo.txt RECORTES/sub_GSE199591.tsv
 python -I scripts/extrai_cpgs.py GSE174818_matrix_processed.csv.gz cpgs_alvo.txt RECORTES/sub_GSE174818.tsv
