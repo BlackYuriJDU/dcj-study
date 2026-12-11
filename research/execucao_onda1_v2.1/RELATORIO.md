@@ -120,7 +120,7 @@ Script: `scripts/h2_sinais_imagem.py`; saídas `dados/h2_*.tsv`.
 
 - **Inclinação dentro dos casos:** +0,0035 de β por ponto de MRC (β independentes com ajuste celular; p = 3×10⁻⁵). A linearidade não é rejeitada: spline cúbico natural com 3 graus de liberdade contra a reta, p = 0,83 (`scripts/h3_robustez.py`, `dados/h3_robustez.txt`); 0,91 na especificação do revisor.
 - **A inclinação resiste a:**
-  - permutação (0 de 2.000 permutações com inclinação tão grande; p = 0,0005; `scripts/h3_robustez.py`);
+  - permutação de Freedman–Lane, que permuta os resíduos do modelo sem o MRC e mantém a relação do MRC com idade, sexo e células (0 de 2.000 permutações com t tão grande; p = 0,0005, o menor valor possível com 2.000; `scripts/h3_robustez.py`);
   - ajuste celular por RPC (meu) e por NNLS ou neutrófilos em spline (revisor);
   - chip (p = 0,0018; calculado só pelo revisor);
   - códon 129 (p = 0,0003; calculado só pelo revisor);

@@ -3,7 +3,8 @@
 Relatório: `RELATORIO.md`. Dados brutos grandes não ficam aqui (IDATs 2 GB, series matrix 470 MB), nem os genótipos individuais do 1000G.
 
 ```bash
-# 0. Ambiente (antes de qualquer script)
+# 0. Ambiente (antes de qualquer script), a partir da raiz do repositório
+cd research/execucao_onda1_v2.1
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 
@@ -22,9 +23,11 @@ python -I scripts/p0_fase_haplotipos_stx6.py /tmp/p0          # saída igual a d
 python -I scripts/h2_sinais_imagem.py dados/ot_coloc_scjd.tsv dados
 
 # H3 — GSE156994
-#   baixar: https://ftp.ncbi.nlm.nih.gov/geo/series/GSE156nnn/GSE156994/suppl/GSE156994_RAW.tar (+ matrix/GSE156994_series_matrix.txt.gz)
-#   manifesto: GPL13534_HumanMethylation450_15017482_v.1.1.csv.gz dentro do tar; remover as 7 linhas de cabeçalho
-#   e cortar as linhas de controle para 4 campos (ver RELATORIO.md §4)
+#   baixar de https://ftp.ncbi.nlm.nih.gov/geo/series/GSE156nnn/GSE156994/: suppl/GSE156994_RAW.tar,
+#   suppl/GSE156994_sCJDvsCtrl_ChAMP_SampleSheet.csv.gz e matrix/GSE156994_series_matrix.txt.gz
+#   mkdir RAW_DIR && tar -xf GSE156994_RAW.tar -C RAW_DIR      # IDATs GSM*_Grn.idat.gz e GSM*_Red.idat.gz
+#   manifesto: RAW_DIR/GPL13534_HumanMethylation450_15017482_v.1.1.csv.gz (veio no tar); remover as 7 linhas de
+#   cabeçalho, cortar as linhas de controle para 4 campos (ver RELATORIO.md §4) e salvar como manifest_450k_mp.csv
 #   referência celular: EpiDISH data/centDHSbloodDMC.m.rda (github.com/sjczheng/EpiDISH)
 python -I scripts/h3_preprocessa_idat_minimo.py RAW_DIR manifest_450k_mp.csv gse156994_betas_min.parquet   # grava também gse156994_betas_min_qc.tsv
 python -I scripts/h3_metadados.py GSE156994_series_matrix.txt.gz GSE156994_sCJDvsCtrl_ChAMP_SampleSheet.csv.gz RAW_DIR dados/gse156994_metadados.tsv

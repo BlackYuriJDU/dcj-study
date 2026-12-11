@@ -1,3 +1,3 @@
 Casos com MRC: n = 81
-cg10636246: inclinação +0.00354 por ponto de MRC (p = 2.9e-05); spline 3 gl vs reta: F p = 0.83; permutação bilateral: 0/2000 ≥ |observado| → p = 0.0005
-cg17515347: inclinação +0.00636 por ponto de MRC (p = 9.2e-05); spline 3 gl vs reta: F p = 0.99; permutação bilateral: 0/2000 ≥ |observado| → p = 0.0005
+cg10636246 (n completo = 81): inclinação +0.00354 por ponto de MRC (p = 2.9e-05); spline 3 gl vs reta: F p = 0.83; Freedman–Lane bilateral (t do MRC): 0/2000 ≥ |observado| → p = 0.0005
+cg17515347 (n completo = 78): inclinação +0.00636 por ponto de MRC (p = 9.2e-05); spline 3 gl vs reta: F p = 0.99; Freedman–Lane bilateral (t do MRC): 0/2000 ≥ |observado| → p = 0.0005
