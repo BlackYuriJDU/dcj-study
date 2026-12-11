@@ -1,0 +1,37 @@
+== Proporções celulares (EpiDISH RPC sobre betas mínimos) ==
+CpGs de referência usados: 333/333
+Neutro: sCJD mediana 0.724 vs controle 0.619; Mann-Whitney p=1.69e-12
+Gran: sCJD mediana 0.724 vs controle 0.622; Mann-Whitney p=1.88e-12
+CD4T: sCJD mediana 0.078 vs controle 0.117; Mann-Whitney p=2.51e-09
+B: sCJD mediana 0.037 vs controle 0.051; Mann-Whitney p=3.24e-08
+NK: sCJD mediana 0.046 vs controle 0.073; Mann-Whitney p=1.25e-08
+Mono: sCJD mediana 0.074 vs controle 0.081; Mann-Whitney p=4.72e-03
+CD8T: sCJD mediana 0.027 vs controle 0.037; Mann-Whitney p=1.07e-02
+Dentro dos casos (n=81): Spearman MRC x neutrófilos rho=-0.194 p=8.23e-02 (MRC baixo = mais grave)
+Granulócitos > 0,75: sCJD 41, controles 3 (artigo: 58 e 16)
+
+== 38 CpGs: resumo ==
+min_caso_sem_celula: p<0,05 em 32/38; p<0,05/38 em 28
+min_caso_com_celula: p<0,05 em 38/38; p<0,05/38 em 37
+autores_caso: p<0,05 em 38/38; p<0,05/38 em 38
+min_mrc_casos_com_celula: p<0,05 em 4/38; p<0,05/38 em 2
+autores_mrc_casos: p<0,05 em 5/38; p<0,05/38 em 0
+autores_caso|grav: p<0,05 em 24/38; p<0,05/38 em 10
+autores_grav|caso: p<0,05 em 4/38; p<0,05/38 em 1
+min_caso|grav_cel: p<0,05 em 11/38; p<0,05/38 em 2
+min_grav|caso_cel: p<0,05 em 10/38; p<0,05/38 em 2
+Sinal de (menor MRC = mais grave) igual ao sinal caso-controle (betas dos autores): 21/38
+Idem, betas mínimos com ajuste celular: 22/38
+
+== CpGs em foco ==
+cg10636246 (AIM2_1): min_caso_sem_celula_b=-0.0595; min_caso_sem_celula_p=7.91e-14; min_caso_com_celula_b=-0.0452; min_caso_com_celula_p=2.37e-09; autores_caso_b=-0.0405; autores_caso_p=2.72e-10; min_mrc_casos_sem_celula_b=0.00369; min_mrc_casos_sem_celula_p=3.39e-05; min_mrc_casos_com_celula_b=0.00337; min_mrc_casos_com_celula_p=5.84e-05; autores_mrc_casos_b=0.00277; autores_mrc_casos_p=0.00135; autores_caso|grav_b=0.00412; autores_caso|grav_p=0.766; autores_grav|caso_b=-0.00291; autores_grav|caso_p=0.00116; min_caso|grav_cel_b=0.015; min_caso|grav_cel_p=0.29; min_grav|caso_cel_b=-0.00359; min_grav|caso_cel_p=6.43e-05
+cg17515347 (AIM2_2): min_caso_sem_celula_b=-0.0692; min_caso_sem_celula_p=7.21e-08; min_caso_com_celula_b=-0.0546; min_caso_com_celula_p=2.11e-05; autores_caso_b=-0.0474; autores_caso_p=7.71e-08; min_mrc_casos_sem_celula_b=0.00604; min_mrc_casos_sem_celula_p=0.000658; min_mrc_casos_com_celula_b=0.00604; min_mrc_casos_com_celula_p=0.000186; autores_mrc_casos_b=0.00383; autores_mrc_casos_p=0.00457; autores_caso|grav_b=0.0125; autores_caso|grav_p=0.498; autores_grav|caso_b=-0.00381; autores_grav|caso_p=0.00146; min_caso|grav_cel_b=0.0523; min_caso|grav_cel_p=0.0272; min_grav|caso_cel_b=-0.00668; min_grav|caso_cel_p=9.26e-06
+cg03546163 (FKBP5): min_caso_sem_celula_b=-0.0982; min_caso_sem_celula_p=5.41e-12; min_caso_com_celula_b=-0.0761; min_caso_com_celula_p=2.75e-08; autores_caso_b=-0.0535; autores_caso_p=1.18e-07; min_mrc_casos_sem_celula_b=0.00427; min_mrc_casos_sem_celula_p=0.0168; min_mrc_casos_com_celula_b=0.00232; min_mrc_casos_com_celula_p=0.185; autores_mrc_casos_b=0.00173; autores_mrc_casos_p=0.243; autores_caso|grav_b=-0.00751; autores_caso|grav_p=0.717; autores_grav|caso_b=-0.0023; autores_grav|caso_p=0.0835; min_caso|grav_cel_b=-0.0122; min_caso|grav_cel_p=0.613; min_grav|caso_cel_b=-0.00334; min_grav|caso_cel_p=0.0277
+
+== Estratos de gravidade (betas dos autores, já corrigidos para célula; média e IC95% bootstrap) ==
+cg10636246 (AIM2_1): 0_controle n=105 média=0.2537 [0.2450; 0.2631] | 1_caso_MRC>=10 n=20 média=0.2369 [0.2167; 0.2557] | 2_caso_MRC<10 n=61 média=0.2111 [0.2006; 0.2222] | 3_caso_MRC_ausente n=33 média=0.2017 [0.1885; 0.2145]
+   leve vs controle: Mann-Whitney p=0.28; grave vs leve: p=0.0162
+cg17515347 (AIM2_2): 0_controle n=105 média=0.6013 [0.5906; 0.6123] | 1_caso_MRC>=10 n=20 média=0.5899 [0.5659; 0.6141] | 2_caso_MRC<10 n=61 média=0.5513 [0.5345; 0.5680] | 3_caso_MRC_ausente n=33 média=0.5325 [0.5103; 0.5556]
+   leve vs controle: Mann-Whitney p=0.551; grave vs leve: p=0.0369
+cg03546163 (FKBP5): 0_controle n=105 média=0.5501 [0.5377; 0.5619] | 1_caso_MRC>=10 n=20 média=0.5207 [0.4906; 0.5516] | 2_caso_MRC<10 n=61 média=0.5072 [0.4889; 0.5252] | 3_caso_MRC_ausente n=33 média=0.4571 [0.4292; 0.4860]
+   leve vs controle: Mann-Whitney p=0.0749; grave vs leve: p=0.706

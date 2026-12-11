@@ -1,0 +1,8 @@
+CpGs do X: 11135; mediana do beta no X: homens anotados 0.246, mulheres 0.544
+Discordantes (sexo anotado vs X): Control54 (anotado Male, X=0.50, chip 3998426116), Control55 (anotado Female, X=0.29, chip 100946200085), Control77 (anotado Male, X=0.55, chip 100946200085), sCJD61 (anotado Male, X=0.53, chip 3999442091)
+[todos] cg10636246: caso-controle b=-0.0452 p=2.37e-09 (n=219); MRC nos casos b=0.0034/ponto p=5.84e-05 (n=81)
+[todos] cg17515347: caso-controle b=-0.0546 p=2.11e-05 (n=210); MRC nos casos b=0.0060/ponto p=1.86e-04 (n=78)
+[todos] cg03546163: caso-controle b=-0.0761 p=2.75e-08 (n=216); MRC nos casos b=0.0023/ponto p=1.85e-01 (n=80)
+[sem discordantes de sexo] cg10636246: caso-controle b=-0.0452 p=3.24e-09 (n=215); MRC nos casos b=0.0034/ponto p=6.59e-05 (n=80)
+[sem discordantes de sexo] cg17515347: caso-controle b=-0.0543 p=2.60e-05 (n=206); MRC nos casos b=0.0060/ponto p=1.83e-04 (n=77)
+[sem discordantes de sexo] cg03546163: caso-controle b=-0.0766 p=2.89e-08 (n=212); MRC nos casos b=0.0023/ponto p=1.85e-01 (n=79)
