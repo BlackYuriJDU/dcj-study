@@ -84,7 +84,8 @@ mkdir -p RECORTES
 python -I scripts/extrai_cpgs.py GSE179325_B.Methylation.txt.gz cpgs_alvo.txt RECORTES/sub_GSE179325.tsv
 python -I scripts/extrai_cpgs.py GSE199591_COVID_Matrix_processed.txt.gz cpgs_alvo.txt RECORTES/sub_GSE199591.tsv
 python -I scripts/extrai_cpgs.py GSE174818_matrix_processed.csv.gz cpgs_alvo.txt RECORTES/sub_GSE174818.tsv
-ARGS="RECORTES DIR_SERIES GSE156994_series_matrix.txt.gz gse156994_betas_min.parquet ../execucao_onda1_v2.1/dados/gse156994_metadados.tsv centDHSbloodDMC.m.rda dados"
+# as series matrix do GEO (GSE179325, GSE199591, GSE174818) ficam nesta pasta (.)
+ARGS="RECORTES . GSE156994_series_matrix.txt.gz gse156994_betas_min.parquet ../execucao_onda1_v2.1/dados/gse156994_metadados.tsv centDHSbloodDMC.m.rda dados"
 python -I scripts/teste_covid.py $ARGS
 python -I scripts/conferencia_pos_revisao.py $ARGS   # grava dados/conferencia_pos_revisao.txt
 ```
