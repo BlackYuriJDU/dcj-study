@@ -43,6 +43,19 @@ The same three guides exist in [Português](docs/pt-BR/) and [Español](docs/es/
 
 v0.4 said the STX6 signal did **not** colocalize with brain STX6 expression (H3 ≈ 0.995). That was wrong, and the error was in our own code: the H4 term was multiplied by p1·p2·p12 instead of p12. Fixed and checked variant by variant against R `coloc.abf` 5.2.3, the answer is PP.H4 = 0.98. Every number that changed is listed, before and after, in [`CORRECOES.md`](CORRECOES.md). The repository keeps the error on record on purpose.
 
+## Wave 2 (December 2026, exploratory)
+
+New analyses after v0.5, not yet in the preprint. Each one was re-run blind by an independent second analysis, which reproduced the numbers.
+
+| Question | Answer | Report |
+|---|---|---|
+| Is the PRNP signal anything beyond codon 129? | No detectable second signal: the whole locus fits a genotype-only codon-129 model (second free SNP, empirical p = 0.78) | [`research/onda2_prnp`](research/onda2_prnp/RELATORIO.md) |
+| Does the PRNP–eQTL colocalization in peripheral tissues mean expression mediates risk? | No: there the PRNP eQTL is the codon-129 haplotype itself; codon 129 is not a PRNP eQTL in brain | same |
+| Does more cerebellar PRNP expression (variant independent of codon 129) raise risk? | No evidence of an increase: OR 0.93–0.94 per SD, p 0.07–0.11 after conditioning on codon 129. Hypothesis, not a finding | same |
+| Does the STX6 risk signal colocalize with STX6 expression in myeloid cells? | Not at rest (7 datasets, PP.H4 ≤ 0.14). Yes in **stimulated** monocytes and macrophages, in two independent studies (PP.H4 0.64–0.98), where the risk allele **lowers** STX6, the opposite of brain | [`research/onda2_stx6`](research/onda2_stx6/RELATORIO.md) |
+
+The stimulated-cell analysis was chosen after seeing Open Targets, so it is exploratory; colocalization is not mediation.
+
 ## Reproduce it
 
 Python 3.12+ and about 1 GB of disk.
@@ -79,7 +92,7 @@ For anyone evaluating the work, not only the biology:
 | `tests/` | Tests that recompute the headline results |
 | `corpus/` | Evidence ledger: studies, claims, evidence, numbers, release manifest |
 | `docs/` | The three reader guides, in three languages |
-| `research/` | State of the art and literature notes |
+| `research/` | State of the art, literature notes and wave 2 analyses (`onda2_*`) |
 | `auditoria/` | Dossier of the November 2026 audit |
 | `CORRECOES.md` | v0.4 → v0.5 corrections with before/after values |
 
