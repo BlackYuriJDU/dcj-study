@@ -7,7 +7,7 @@
 | Pergunta | Resposta | Natureza |
 |---|---|---|
 | O sinal de sCJD em STX6 colocaliza com eQTL de STX6 em células mieloides em repouso? | Não. PP.H4 de 0,03 a 0,14 em 7 conjuntos naive (monócitos, macrófagos, micróglia). No Fairfax naive, PP.H3 = 0,999: há eQTL de STX6, mas de outra variante | Extensão |
-| E em células estimuladas? | Sim, em dois estudos independentes: Fairfax monócitos LPS 2 h (PP.H4 0,98) e IFNγ 24 h (0,97); Nedelec macrófagos com Listeria (0,87) e Salmonella (0,64). Mais fraco em Alasoo IFNγ e Salmonella (0,20) e Quach LPS 6 h (0,15) | Extensão; o bloco foi definido depois de ver o Open Targets |
+| E em células estimuladas? | Pelo coloc ABF, sim, em dois estudos (ver a linha abaixo, que corrige isto): Fairfax monócitos LPS 2 h (PP.H4 0,98) e IFNγ 24 h (0,97); Nedelec macrófagos com Listeria (0,87) e Salmonella (0,64). Mais fraco em Alasoo IFNγ e Salmonella (0,20) e Quach LPS 6 h (0,15) | Extensão; o bloco foi definido depois de ver o Open Targets |
 | Com vários sinais por traço (§5b)? | Só o Fairfax LPS 2 h se mantém (coloc.susie PP.H4 0,96). IFNγ e Salmonella viram H3 (outra variante); Listeria não tem conjunto credível. **A replicação em dois estudos não se sustenta** | Extensão; corrige a linha acima |
 | Em que sentido? | No cérebro, o alelo de risco aumenta STX6 (z de +3,1 a +10,0 no líder do GWAS). Nas células estimuladas, diminui (z de −4,4 a −6,6) | Extensão |
 
@@ -45,14 +45,14 @@ O Open Targets 26.12 dá o mesmo quadro por outro método (COLOC_PIP_ECAVIAR): H
 
 ## 4. Interpretação
 
-1. Este é um eQTL de resposta: o efeito da variante de risco sobre STX6 em monócitos e macrófagos aparece com estímulo inflamatório e tem sentido oposto ao do cérebro. Isso se repete em dois estudos independentes (Fairfax e Nedelec), com estímulos diferentes.
+1. Pelo coloc ABF, parecia um eQTL de resposta: o efeito da variante de risco sobre STX6 em monócitos e macrófagos aparece com estímulo inflamatório e tem sentido oposto ao do cérebro, em dois estudos (Fairfax e Nedelec). A análise com vários sinais (§5b) não sustenta essa replicação: só Fairfax LPS 2 h continua colocalizando (PP.H4 0,96); Fairfax IFNγ e Nedelec Salmonella passam a H3 (outra variante) e Nedelec Listeria não tem conjunto credível. O que resta é um achado de um estudo e uma condição, exploratório.
 2. Colocalização não é mediação. O resultado diz que a mesma variante provavelmente move o risco e a expressão de STX6 nesses contextos. Não diz qual contexto importa para a doença.
 3. Sentido oposto entre tecidos é comum em eQTL e não indica, por si, dois mecanismos. Também não decide se mais ou menos STX6 aumenta o risco: no cérebro, mais STX6 acompanha o risco; nas células estimuladas, menos.
 4. Na busca no PubMed (13/12/2026; STX6 com monócito, macrófago ou micróglia, eQTL e doença priônica ou PSP), o único artigo encontrado foi Jones 2024 (camundongos Stx6 KO). Não encontrei artigo que descreva esse eQTL de resposta no contexto de sCJD, mas a busca não é exaustiva. Küçükali 2025 (Brain) e os GWAS de PSP precisam ser lidos com essa pergunta antes de qualquer alegação de novidade.
 
 ## 5. Limitações
 
-- Os três conjuntos do Alasoo vêm das mesmas 84 pessoas, e o Fairfax e o Quach repetem doadores entre condições. Por isso a replicação independente conta por estudo (Fairfax e Nedelec), não por conjunto.
+- Os três conjuntos do Alasoo vêm das mesmas 84 pessoas, e o Fairfax e o Quach repetem doadores entre condições. Por isso a replicação independente conta por estudo, não por conjunto. Com coloc.susie (§5b), só um estudo (Fairfax) sustenta a colocalização.
 - BrainSeq, Quach, Perez e Nedelec têm ancestralidade mista. Neles, a MAF do eQTL discorda da do GWAS em dezenas de variantes, o que indica LD diferente do europeu.
 
 - O bloco estimulado foi definido depois de ver o Open Targets, então não é confirmatório. O bloco naive era pré-definido e deu nulo.
