@@ -15,7 +15,7 @@
 
 - GWAS GCST90001389 (Jones et al. 2020; 4.110 casos e 13.569 controles; GRCh37), baixado por `pipeline/scripts/obter_gwas.py`, MD5 conferido (071790d8…). Janela chr20:4,40–4,95 Mb: `dados/gwas_prnp.tsv`.
 - Haplótipos faseados do 1000G fase 3, 503 pessoas EUR, 16.710 SNVs bialélicos na mesma janela (`scripts/obter_1000g_prnp.py`; SHA-256 do arquivo gerado 7ebf118f…, não versionado por tamanho).
-- eQTL de PRNP (ENSG00000171867), eQTL Catalogue r8, sumstats completas por tabix remoto (`scripts/obter_eqtl_prnp.py`): GTEx (rotulado v10 nos metadados; ver §3.2) fibroblasto (QTD000216), artéria tibial (QTD000141), DLPFC (QTD000176), cerebelo (QTD000166); CommonMind (QTD000075), ROSMAP (QTD000434), BrainSeq (QTD000051). GRCh38; b37 = b38 − 19.354 na janela, conferido em rs1799990 (4.699.605 → 4.680.251) e rs2093390.
+- eQTL de PRNP (ENSG00000171867), eQTL Catalogue r8, sumstats completas por tabix remoto (`scripts/obter_eqtl_prnp.py`): GTEx (rotulado v10 nos metadados; ver §3.2) fibroblasto (QTD000216), artéria tibial (QTD000141), DLPFC (QTD000176), cerebelo (QTD000166); CommonMind (QTD000075), ROSMAP (QTD000434), BrainSeq (QTD000051). GRCh38; b37 = b38 − 19.353 até b38 4.519.935 e b38 − 19.354 depois, conferido contra o painel (a primeira versão usava −19.354 em toda a janela; ver §6) e em rs1799990 (4.699.605 → 4.680.251) e rs2093390.
 
 ## 2. Métodos
 
@@ -23,7 +23,7 @@
 
 **eQTL × 129 (`scripts/eqtl_vs_129.py`).** Líder do eQTL em cada conjunto, z no 129, correlação de dose no 1000G EUR e z condicional aproximado z_a|b = (z_a − r z_b)/√(1 − r²).
 
-**Imputação de z (`scripts/impg_alvo.py`).** O rs17327121 não está nos sumstats do GWAS. O z foi imputado por ImpG (Pasaniuc et al. 2014) com LD do 1000G EUR, janelas de ±50 e ±150 kb e λ = 0,1 ou 0,2. O z de teste é z_imp/√(wᵀRw); o efeito na escala verdadeira é z_imp/r²_pred, com EP √(wᵀRw)/r²_pred. Calibração por deixar de fora 40 SNPs observados: correlação 0,995 a 0,996. Como o 129 (a 85,7 kb do alvo) também tem sinal na janela, z_imp/r²_pred mistura o efeito do alvo com o vazamento do 129 por LD. Por isso o efeito também é estimado condicional ao 129 (`scripts/impg_condicional.py`): GLS de z_g = b·R_g,alvo + a·m_g, em que m_g é a sombra do 129 ou o efeito aditivo do 129 projetado por LD, com S = R_gg + λI e EP sanduíche com R_gg.
+**Imputação de z (`scripts/impg_alvo.py`).** O rs17327121 não está nos sumstats do GWAS. O z foi imputado por ImpG (Pasaniuc et al. 2014) com LD do 1000G EUR, janelas de ±50 e ±150 kb e λ = 0,1 ou 0,2. O z de teste é z_imp/√(wᵀRw); o efeito na escala verdadeira é z_imp/r²_pred, com EP √(wᵀRw)/r²_pred. Calibração por deixar de fora 40 SNPs observados: correlação 0,995 a 0,996. É otimista: os SNPs deixados de fora têm r²_pred mediano de 0,97 a 0,99, contra 0,71 no alvo, e a conferência no Claude Science estima a incerteza real cerca de 20% maior. Como o 129 (a 85,7 kb do alvo) também tem sinal na janela, z_imp/r²_pred mistura o efeito do alvo com o vazamento do 129 por LD. Por isso o efeito também é estimado condicional ao 129 (`scripts/impg_condicional.py`): GLS de z_g = b·R_g,alvo + a·m_g, em que m_g é a sombra do 129 ou o efeito aditivo do 129 projetado por LD, com S = R_gg + λI e EP sanduíche com R_gg.
 
 **Razão de Wald (`scripts/wald_cerebelo.py`).** β_GWAS = z na escala verdadeira × 0,0262 (mediana do EP do GWAS para MAF ≈ 0,4 na janela). β_eQTL = −0,723 (EP 0,065; alelo T, expressão normalizada do eQTL Catalogue). EP por delta de segunda ordem. Usa-se a coluna `beta` do GWAS, que é coerente com o EP e o p; a coluna `odds_ratio` não é exp(beta) neste arquivo (registro do revisor).
 
@@ -37,11 +37,13 @@
 |---|---|---|---|---|---|---|---|
 | GTEx fibroblasto | 483 | rs35519959 | 6,83 | 6,73 | 0,67 | 2,30 | 1,98 |
 | GTEx artéria tibial | 584 | rs6052771 | 4,89 | 4,59 | 0,94 | 1,76 | −0,55 |
-| GTEx DLPFC | 175 | rs1776954 | −2,64 | 0,11 | 0,02 | — | — |
+| GTEx DLPFC | 175 | rs1776954* | −2,64 | 0,11 | 0,02 | — | — |
 | CommonMind DLPFC | 586 | rs6052790 | 3,75 | 0,86 | 0,02 | — | — |
-| ROSMAP DLPFC | 560 | rs2326510 | 2,46 | 1,12 | 0,01 | — | — |
-| BrainSeq DLPFC | 479 | rs1029273 | 3,18 | 2,20 | 0,25 | — | — |
+| ROSMAP DLPFC | 560 | rs2199566* | −2,94 | 1,12 | 0,001 | — | — |
+| BrainSeq DLPFC | 479 | rs159795 | −3,68 | 2,20 | 0,002 | — | — |
 | GTEx cerebelo | 209 | rs17327121 | −11,18 | −1,27 | 0,003 | −11,27 | −1,87 |
+
+\* Líder entre as variantes que casam com o painel. O líder global é um SNV fora do painel no GTEx DLPFC (rs297761, z −2,73) e uma indel no ROSMAP (rs11482503, z 3,06). Nenhum é eQTL forte, e o z no 129 não muda.
 
 Os n são AN/2 dos próprios arquivos. Para os quatro conjuntos GTEx eles coincidem com os n do GTEx v8 (483, 584, 175, 209), enquanto os metadados r8 do eQTL Catalogue os rotulam GTEx_v10 com n 649, 689, 268 e 263. O pipeline principal usa os n dos metadados (268 e 263) na meta do STX6; a discrepância precisa ser investigada numa issue própria. No GWAS, os líderes do eQTL periférico caem exatamente na sombra do 129 (resíduo padronizado 0,0 e 0,13).
 
@@ -93,6 +95,13 @@ Um revisor (subagente, sem acesso ao raciocínio desta análise) reexecutou os s
 - **"Descontada a sombra".** Retirado: a sombra num SNP independente do 129 é ruído do painel (DP ≈ 1,1).
 - **n dos conjuntos GTEx.** Os n vêm agora do campo AN; a divergência com os metadados fica registrada no §3.2.
 - **Frases.** "Não precisa de nenhuma variante além do 129" passou a "compatível só com o 129, com poder limitado"; "não mostra efeito" passou a "sem aumento; sinal nominal no sentido oposto".
+
+Conferência independente no Claude Science (prompts cegos, gabarito aberto só depois; 13/12/2026): todos os números dos três prompts reproduziram dentro das tolerâncias. Correções que vieram dela:
+
+- **Deslocamento entre builds.** Não é constante na janela: −19.353 até b38 4.519.935 e −19.354 depois. Com −19.354 em tudo, 361 variantes do BrainSeq abaixo desse ponto não casavam com o painel. O líder do BrainSeq passou de rs1029273 (z 3,18; r² 0,25 com o 129) para rs159795 (z −3,68; r² 0,002), e o do ROSMAP de rs2326510 (z 2,46) para rs2199566 (z −2,94). A conclusão não muda: o 129 não é eQTL de PRNP no cérebro. O líder global agora também é reportado quando fica fora do painel (GTEx DLPFC, ROSMAP).
+- **Calibração da imputação otimista.** Registrada no §2.
+- **`effect_allele_frequency` trocada em 276 SNPs do GWAS.** Nada aqui usa essa coluna (frequências vêm do painel); os sinais de beta concordam com os vizinhos em LD.
+- **Vazamento do 129 na imputação.** Achado também pelo Claude Science (z padronizado 1,0 a 2,1 tirando o sinal esperado do 129), de acordo com o §3.3.
 
 Revisão automática do PR (CodeRabbit), também incorporada:
 
