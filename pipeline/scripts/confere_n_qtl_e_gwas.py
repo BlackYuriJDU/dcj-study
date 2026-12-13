@@ -253,12 +253,18 @@ def conferir_eaf_stx6():
 def _leitura_ld(ea):
     inc = sum(v[1] for v in ea["ld"].values())
     if inc == 0 and ea["ld"]["trocada"][0] > 0:
-        return ("Ele é coerente em todas as classes, inclusive nas variantes "
-                "de EAF trocada: o β está orientado ao effect_allele declarado; "
-                "só a coluna de frequência está no outro alelo. A MAF não muda "
-                "com essa troca, então os λ por faixa de MAF e a "
-                "colocalização não são afetados. No locus PRNP a mesma troca "
-                "aparece em 276 variantes (achado da conferência cega 01).")
+        t = ea["ld"]["trocada"][0]
+        return (f"Nenhuma variante testada é incoerente, inclusive as {t} de "
+                f"EAF trocada que passam no filtro (das {ea['cont']['trocada']}; "
+                "as demais não são testadas). O teste é relativo ao líder: "
+                "inverter todos os β não o mudaria, então ele não prova a "
+                "orientação absoluta. O que ele mostra é que as variantes de "
+                "EAF trocada estão orientadas como as de EAF correta; se a "
+                "troca viesse de β invertido, elas apareceriam incoerentes. "
+                "A MAF não muda com a troca, então os λ por faixa de MAF não "
+                "são afetados, e a colocalização usa só β e EP. No locus PRNP "
+                "a mesma troca aparece em 276 variantes (achado da conferência "
+                "cega 01).")
     return (f"**Há {inc} variantes com sinal incoerente com o LD**: a "
             "orientação de β precisa ser revista antes de qualquer conclusão.")
 
@@ -297,7 +303,8 @@ def main() -> None:
     L += ["", "Os três conjuntos fora do GTEx servem de controle positivo: o n "
           "da metadata é exatamente o n inferido. Nos dois GTEx, o n inferido "
           "é o tamanho amostral do **GTEx v8** (córtex frontal BA9 = 175; "
-          "cerebelo = 209), embora a metadata r8 rotule os conjuntos como "
+          "cerebelo = 209; estimativas pela granularidade, que coincidem com "
+          "os n publicados do GTEx v8), embora a metadata r8 rotule os conjuntos como "
           "GTEx_v10 com 268 e 263. O erro é nosso, não do eQTL Catalogue: o "
           "r8 reprocessa o GTEx v10 mantendo os mesmos IDs de conjunto do v8, "
           "e, segundo os mantenedores (issue #58 de "

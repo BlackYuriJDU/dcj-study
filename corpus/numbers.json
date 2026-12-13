@@ -600,7 +600,7 @@
       "value": "0.9796",
       "unit": "posterior",
       "evidence_id": "dcj-gwas:coloc:meta_h4",
-      "context": "PP.H4 da meta-eQTL de 5 coortes (2.156 amostras) com priors padrao do coloc."
+      "context": "PP.H4 da meta-eQTL de 5 coortes (2.156 amostras pela metadata r8; ~2.009 estimadas pela MAF dos arquivos) com priors padrao do coloc."
     },
     {
       "number_id": "dcj-gwas:coloc:meta_h3",

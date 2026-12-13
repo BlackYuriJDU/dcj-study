@@ -44,7 +44,8 @@ def test_classificar_eaf():
 
 def test_leitura_ld_denuncia_incoerencia():
     ea = {"ld": {"ok": [5, 1], "trocada": [3, 0], "ambigua": [0, 0],
-                 "diverge": [0, 0]}}
+                 "diverge": [0, 0]},
+          "cont": {"ok": 9, "trocada": 6, "ambigua": 0, "diverge": 0}}
     assert "incoerente" in K._leitura_ld(ea)
     ea["ld"]["ok"][1] = 0
-    assert "coerente em todas" in K._leitura_ld(ea)
+    assert "Nenhuma variante testada" in K._leitura_ld(ea)

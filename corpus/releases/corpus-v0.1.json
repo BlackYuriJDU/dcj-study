@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/claims/dcj-gwas.md",
-      "sha256": "sha256:59e798863b4fd621baeed2cf5a71d055ebd7f7fff425488c4ca22b290bc017fe"
+      "sha256": "sha256:a1179946469a2061766139a6d44a6febd7e9b18f00a09927d1dd3ac21118a37b"
     },
     {
       "path": "corpus/claims/gse140069.md",
@@ -55,7 +55,7 @@
     },
     {
       "path": "corpus/evidence/evidence.jsonl",
-      "sha256": "sha256:1e2518516d096811e80f6e668ed1f995a3f2b63caa17a7c2f6c2d5e602666617"
+      "sha256": "sha256:dac3c7c7cc8491547c77b11c2e3838cae9725622b5f4b15a84ddf3d279556733"
     },
     {
       "path": "corpus/evidence/external/cad5-ko.json",
@@ -87,7 +87,7 @@
     },
     {
       "path": "corpus/findings/dcj-gwas.md",
-      "sha256": "sha256:e61bf020c5c016583586ac97ae4cefee968d0002cc4e5fe81c4a2ea333c586db"
+      "sha256": "sha256:d1234c868a1c4e08ff73dd62c1eadcbba43c88003f952c718513f7f6e0fdb5ac"
     },
     {
       "path": "corpus/findings/gse140069.md",
@@ -103,7 +103,7 @@
     },
     {
       "path": "corpus/findings/prion-integrated.md",
-      "sha256": "sha256:e3ab850478747c6e1bb81dcd2c25d70e417c2a4cc1025a905b56c400db178fb7"
+      "sha256": "sha256:b317aa270f3781fb8627e68887aecd8d8e8f6e8594bdcea7ff3033bfdfe77bba"
     },
     {
       "path": "corpus/findings/sangue-metilacao.md",
@@ -111,7 +111,7 @@
     },
     {
       "path": "corpus/numbers.json",
-      "sha256": "sha256:5acc64cc1c37136272ed006cb78532568f171ab16e544e57ac68196b38933303"
+      "sha256": "sha256:3787e9ffcd481332d5f507cdeaf46a32111d48bc20f9b345dcf7c3c2f596ac53"
     },
     {
       "path": "corpus/releases/README.md",

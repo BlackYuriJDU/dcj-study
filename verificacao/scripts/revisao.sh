@@ -41,7 +41,9 @@ data() { sed -E 's/20[0-9]{2}-[0-9]{2}-[0-9]{2}/AAAA-MM-DD/g'; }
 
 "$PY" pipeline/scripts/coloc_meta_stx6.py
 "$PY" pipeline/scripts/coloc_kiaa1614.py
+"$PY" pipeline/scripts/confere_n_qtl_e_gwas.py
 for f in pipeline/reports/relatorio_coloc_meta_stx6.md \
+	pipeline/reports/relatorio_conferencia_n_qtl_gwas.md \
 	pipeline/reports/relatorio_coloc_kiaa1614.md \
 	pipeline/data/kiaa1614_crosscheck_input.tsv; do
 	git show "$REV:$f" | data > "$TMP/versionado"

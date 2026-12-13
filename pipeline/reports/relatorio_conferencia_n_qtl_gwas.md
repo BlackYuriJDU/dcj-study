@@ -20,7 +20,7 @@ A MAF publicada pelo eQTL Catalogue é calculada nos indivíduos do próprio con
 | KIAA1614 | GTEx_v10 DLPFC (QTD000176) | 268 | 0.000 | 175 **≠** | 0.993 | 582 |
 | KIAA1614 | GTEx_v10 cerebelo (QTD000166) | 263 | 0.002 | 209 **≠** | 0.987 | 606 |
 
-Os três conjuntos fora do GTEx servem de controle positivo: o n da metadata é exatamente o n inferido. Nos dois GTEx, o n inferido é o tamanho amostral do **GTEx v8** (córtex frontal BA9 = 175; cerebelo = 209), embora a metadata r8 rotule os conjuntos como GTEx_v10 com 268 e 263. O erro é nosso, não do eQTL Catalogue: o r8 reprocessa o GTEx v10 mantendo os mesmos IDs de conjunto do v8, e, segundo os mantenedores (issue #58 de eQTL-Catalogue/eQTL-Catalogue-resources), a metadata r8 já é pública mas as sumstats r8 do GTEx ainda não estavam no FTP. Os arquivos que baixamos com esses IDs são, portanto, os do release 7 (GTEx v8), e o n certo para eles é o da metadata r7.
+Os três conjuntos fora do GTEx servem de controle positivo: o n da metadata é exatamente o n inferido. Nos dois GTEx, o n inferido é o tamanho amostral do **GTEx v8** (córtex frontal BA9 = 175; cerebelo = 209; estimativas pela granularidade, que coincidem com os n publicados do GTEx v8), embora a metadata r8 rotule os conjuntos como GTEx_v10 com 268 e 263. O erro é nosso, não do eQTL Catalogue: o r8 reprocessa o GTEx v10 mantendo os mesmos IDs de conjunto do v8, e, segundo os mantenedores (issue #58 de eQTL-Catalogue/eQTL-Catalogue-resources), a metadata r8 já é pública mas as sumstats r8 do GTEx ainda não estavam no FTP. Os arquivos que baixamos com esses IDs são, portanto, os do release 7 (GTEx v8), e o n certo para eles é o da metadata r7.
 
 ### Efeito na meta do STX6
 
@@ -61,7 +61,7 @@ Variantes do GWAS na janela: 411; casadas com o painel (503 EUR, GRCh37) pelos d
 
 Exemplos de EAF trocada: 180.961.121 G>A: EAF 0.303, painel 0.679; 180.957.130 C>A: EAF 0.303, painel 0.679; 180.956.195 T>C: EAF 0.303, painel 0.679.
 
-Teste de sinal: para variantes com |r| ≥ 0,3 com o líder (chr1:180.961.245, z = -5.78) e |z| ≥ 2, o sinal de z × z_líder deve ser o sinal de r (r calculado com as dosagens do alelo de efeito). Ele é coerente em todas as classes, inclusive nas variantes de EAF trocada: o β está orientado ao effect_allele declarado; só a coluna de frequência está no outro alelo. A MAF não muda com essa troca, então os λ por faixa de MAF e a colocalização não são afetados. No locus PRNP a mesma troca aparece em 276 variantes (achado da conferência cega 01).
+Teste de sinal: para variantes com |r| ≥ 0,3 com o líder (chr1:180.961.245, z = -5.78) e |z| ≥ 2, o sinal de z × z_líder deve ser o sinal de r (r calculado com as dosagens do alelo de efeito). Nenhuma variante testada é incoerente, inclusive as 23 de EAF trocada que passam no filtro (das 47; as demais não são testadas). O teste é relativo ao líder: inverter todos os β não o mudaria, então ele não prova a orientação absoluta. O que ele mostra é que as variantes de EAF trocada estão orientadas como as de EAF correta; se a troca viesse de β invertido, elas apareceriam incoerentes. A MAF não muda com a troca, então os λ por faixa de MAF não são afetados, e a colocalização usa só β e EP. No locus PRNP a mesma troca aparece em 276 variantes (achado da conferência cega 01).
 
 ## O que fazer com isso
 

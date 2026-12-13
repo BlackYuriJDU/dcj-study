@@ -116,7 +116,7 @@ Claims atomicos do estudo. Cada claim cita `evidence_ids` e `number_ids`; ambos 
     "claim_id": "dcj-gwas:claim:007",
     "study_id": "dcj-gwas",
     "track": "public",
-    "claim": "O sinal de STX6 colocaliza com o eQTL cerebral de STX6: PP.H4 = 0.9796 na meta de 5 coortes (2.156 amostras) com os priors padrao do coloc; 0.8277 com p12 = 1e-6. O resultado reproduz Jones et al. 2020 e Kucukali et al. 2025; nao e mediacao nem descoberta nova.",
+    "claim": "O sinal de STX6 colocaliza com o eQTL cerebral de STX6: PP.H4 = 0.9796 na meta de 5 coortes (2.156 amostras pela metadata r8; ~2.009 estimadas pela MAF dos arquivos) com os priors padrao do coloc; 0.8277 com p12 = 1e-6. O resultado reproduz Jones et al. 2020 e Kucukali et al. 2025; nao e mediacao nem descoberta nova.",
     "evidence_ids": [
       "dcj-gwas:coloc:meta_h4",
       "dcj-gwas:coloc:meta_h3",

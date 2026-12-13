@@ -314,7 +314,8 @@ Conferência planejada como C1 na onda 2. Script, testes e números:
 [`relatorio_conferencia_n_qtl_gwas.md`](pipeline/reports/relatorio_conferencia_n_qtl_gwas.md).
 
 **G8 revisto.** A MAF publicada pelo eQTL Catalogue é k/(2n). Nos caches do GTEx DLPFC
-(QTD000176) e cerebelo (QTD000166) ela só fecha com n = 175 e 209, os tamanhos do **GTEx v8**,
+(QTD000176) e cerebelo (QTD000166) ela só fecha com n = 175 e 209 (estimativa pela granularidade; são exatamente os
+tamanhos publicados do **GTEx v8**),
 embora a metadata r8 rotule os conjuntos como GTEx_v10 com 268 e 263. Nos outros três conjuntos o
 n da metadata fecha exatamente (controle positivo). O erro foi nosso, não do eQTL Catalogue: o r8
 mantém os IDs de conjunto do GTEx v8 para o v10, e as sumstats r8 do GTEx ainda não estavam no FTP
@@ -341,6 +342,8 @@ nas análises do repositório, que usam só β e EP:
   β/EP reproduz o p_value (mediana |Δz| ≈ 3×10⁻⁶), OR/IC não (mediana |Δz| ≈ 0,38). β/EP/p e
   OR/IC vêm de modelos diferentes.
 - `effect_allele_frequency` está no outro alelo em 47 das 388 variantes da janela do STX6
-  casadas com o 1000G EUR (e em 276 no locus PRNP). O teste de sinal por LD com o líder é
-  coerente em todas, inclusive nessas: o β está no alelo de efeito declarado, só a EAF está
-  trocada. A MAF não muda, então λ por faixa de MAF e colocalização não são afetados.
+  casadas com o 1000G EUR (e em 276 no locus PRNP). O teste de sinal por LD com o líder não
+  acha incoerência nas 23 delas que passam no filtro (|r| ≥ 0,3 e |z| ≥ 2; as outras 24 não são
+  testadas): elas estão orientadas como as de EAF correta. O teste é relativo ao líder e não prova
+  a orientação absoluta. A MAF não muda com a troca, então λ por faixa de MAF não é afetado; a
+  colocalização usa só β e EP.
