@@ -166,7 +166,8 @@ for (ld, z), (n, solto, estrito, falho) in sorted(cont.items()):
     lo, hi = wilson(estrito, n)
     print(f"| {ld} | {z} | {n} | {solto} ({solto / n:.1%}) | {estrito} ({estrito / n:.1%}) | "
           f"{lo:.2f}–{hi:.2f} | {falho} |")
-if not cont or any(c[0] != 200 for c in cont.values()):
+esperados = {(ld, z) for ld in ("R do painel", "R bootstrap") for z in (0, 3, 4, 5, 6)}
+if set(cont) != esperados or any(c[0] != 200 for c in cont.values()):
     falhas.append("03 prompt 3: cenários ausentes ou com n ≠ 200")
 
 print("\n## Resultado\n")

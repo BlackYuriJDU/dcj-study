@@ -5,7 +5,8 @@
 #
 # Os scripts do pipeline escrevem em caminhos versionados. Por isso o alvo
 # recusa rodar se esses arquivos tiverem mudanças locais, e os devolve ao
-# estado do HEAD ao sair, com sucesso ou não. Arquivos temporários ficam num
+# estado do HEAD ao sair, com sucesso ou não. Não edite esses arquivos
+# enquanto o alvo roda. Arquivos temporários ficam num
 # diretório privado (mktemp -d), apagado na saída.
 #
 # Uso: sh verificacao/scripts/revisao.sh <python>
@@ -18,8 +19,18 @@ TOCADOS="pipeline/reports/relatorio_coloc_meta_stx6.md
 pipeline/reports/relatorio_coloc_kiaa1614.md
 pipeline/data/kiaa1614_crosscheck_input.tsv"
 
+# Uma execução por checkout: mkdir é atômico.
+TRAVA="$(git rev-parse --git-dir)/dcj-revisao.lock"
+if ! mkdir "$TRAVA" 2>/dev/null; then
+	echo "revisao: outra execução está em andamento ($TRAVA)." >&2
+	exit 2
+fi
+trap 'rmdir "$TRAVA"' EXIT
+
+# Recusa se houver mudanças no índice ou na árvore de trabalho desses arquivos,
+# porque a limpeza os devolve ao HEAD nos dois lugares.
 # shellcheck disable=SC2086
-if ! git diff --quiet HEAD -- $TOCADOS; then
+if ! git diff --cached --quiet HEAD -- $TOCADOS || ! git diff --quiet -- $TOCADOS; then
 	echo "revisao: há mudanças locais em arquivos que o alvo reescreve:" >&2
 	git diff --stat HEAD -- $TOCADOS >&2
 	echo "Faça commit ou stash antes de rodar." >&2
@@ -31,6 +42,7 @@ limpar() {
 	# shellcheck disable=SC2086
 	git checkout -q "$REV" -- $TOCADOS
 	rm -rf "$TMP"
+	rmdir "$TRAVA"
 }
 trap limpar EXIT
 trap 'exit 130' INT TERM
