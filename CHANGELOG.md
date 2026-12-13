@@ -11,6 +11,35 @@
 
 ---
 
+## 2026-12-13 — issue #10 (colocalização com múltiplos sinais)
+
+- `pipeline/lib/susie_rss.py`: SuSiE-RSS (IBSS sobre estatísticas suficientes,
+  como `susieR::susie_rss` 0.14.2 pelo caminho de `coloc::runsusie`),
+  `coloc.susie` (coloc 5.2.3; reusa `coloc_abf.combinar`) e o diagnóstico
+  z × LD do susieR (`estimate_s_rss`, `kriging_rss`), em biblioteca padrão.
+- `obter_ld_1000g.py` (`make dados-ld`) → `pipeline/data/ld_1000g_eur_stx6.tsv.gz`:
+  dosagens de 503 europeus do 1000 Genomes phase 3 (GRCh37) para 388 das 390
+  variantes harmonizadas (2 sem registro no painel). O LD é de REFERÊNCIA.
+- `coloc_susie_stx6.py` → `relatorio_coloc_susie_stx6.md`: STX6 tem 1 sinal no
+  GWAS e 1 no eQTL, conjuntos sobrepostos, `coloc.susie` H4 = 0,9598
+  (p12 = 5e-6; 0,9795 com p12 = 1e-5, igual ao coloc.abf). KIAA1614 tem 4
+  sinais de eQTL (um sem efeito marginal, p = 0,31) e nenhum colocaliza com o
+  GWAS (H4 ≤ 0,0101; H3 ≥ 0,908). λ = 0,0037 (GWAS), 0,0953 (eQTL STX6),
+  0,0614 (eQTL KIAA1614); nenhuma variante suspeita de troca de alelo.
+  Sensibilidades (sem palindrômicas, só k = 5, n do eQTL = 1.000) não mudam
+  as conclusões.
+- Oráculo R: `coloc_susie_R.R` roda susieR 0.14.2 + coloc 5.2.3 reais;
+  `confere_coloc_susie_R.py` confere sinais, conjuntos, PIP, lbf, V, ELBO e
+  PP.H0–H4 (|Δ| ≤ 1e-6; observado ≤ 1,3e-7) e o diagnóstico (logLR ≤ 0,05,
+  mesmas suspeitas). Saídas versionadas em `pipeline/data/*_coloc_susie_R_output.tsv`;
+  o workflow `oraculo-r.yml` passa a rodá-las.
+- Manuscrito: §3.5 (método), §4.6 (parágrafo novo), resumo, discussão,
+  limitações (LD de referência pode criar ou esconder sinais), referências
+  13–15 (Wallace 2021; Zou 2022; 1000 Genomes 2015, conferidas no PubMed).
+  Guias de cientistas nas três línguas. Hash do manuscrito atualizado no corpus.
+- Aceite: `pytest tests/test_susie_rss.py` (15 testes; inclui o relatório
+  versionado × script) e o job `coloc-r` do `oraculo-r.yml`.
+
 ## 2026-12-09 — issue #13 (KIAA1614 × STX6)
 
 - `fontes_qtl.py` recebe o gene como parâmetro (STX6 continua o padrão; caches e

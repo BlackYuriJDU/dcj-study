@@ -67,7 +67,7 @@ The region is in near-perfect LD. If all 390 variants were exchangeable, the pri
 ## 5. Interpretation
 
 - **Colocalization is not mediation.** PP.H4 supports a shared causal variant under a single-causal-variant model. It does not place STX6 expression on the causal path.
-- **The target gene is not settled by this analysis.** In Open Targets Platform (data release 26.12), the same GWAS credible set also colocalizes with brain eQTLs for the neighbouring gene KIAA1614 (H4 ≈ 0.97), and locus-to-gene scores favour STX6 (0.47) over KIAA1614 (0.15). A shared variant with one gene's expression does not exclude another. With the same pipeline, datasets and priors as STX6, the KIAA1614 meta-eQTL points to a different variant (H3 = 0.9997, H4 = 4×10⁻⁶); only GTEx v10 DLPFC alone gives H4 = 0.81. A weaker secondary KIAA1614 eQTL masked by the single-causal-variant model is not excluded (`relatorio_coloc_kiaa1614.md`).
+- **The target gene is not settled by this analysis.** In Open Targets Platform (data release 26.12), the same GWAS credible set also colocalizes with brain eQTLs for the neighbouring gene KIAA1614 (H4 ≈ 0.97), and locus-to-gene scores favour STX6 (0.47) over KIAA1614 (0.15). A shared variant with one gene's expression does not exclude another. With the same pipeline, datasets and priors as STX6, the KIAA1614 meta-eQTL points to a different variant (H3 = 0.9997, H4 = 4×10⁻⁶); only GTEx v10 DLPFC alone gives H4 = 0.81. Allowing several signals per trait (SuSiE-RSS + `coloc.susie`, 1000G EUR reference LD; `relatorio_coloc_susie_stx6.md`), the KIAA1614 eQTL has four credible sets and none colocalizes with the GWAS (H4 ≤ 0.010), while STX6 keeps one signal per trait and H4 = 0.96. The data point to STX6, not KIAA1614; reference LD can create or hide signals, and only in-sample LD would settle the question.
 - The GSE140069 drop from 89 to 1 means the unadjusted signal is largely confounded by age; it does not measure a proportion of the effect attributable to age.
 
 ## 6. The v0.4 → v0.5 correction
@@ -76,8 +76,8 @@ v0.4 reported H3 ≈ 0.995 (no colocalization). Two copies of the same wrong com
 
 ## 7. Limitations
 
-- Summary statistics only. Joint multi-signal fine-mapping (SuSiE-RSS, FINEMAP) needs in-sample LD; reference LD from 1000G is an approximation, which is why mass is reported per cluster.
-- `coloc.abf` assumes at most one causal variant per trait; `coloc.susie` or conditional analysis has not yet been run.
+- Summary statistics only. Multi-signal fine-mapping (SuSiE-RSS) uses reference LD (503 Europeans from 1000G), not in-sample LD; discordance between z-scores and LD can create or hide signals (λ = 0.004 for the GWAS, 0.095 for the STX6 meta-eQTL).
+- `coloc.abf` assumes at most one causal variant per trait; `coloc.susie` (issue #10) relaxes this and gives H4 = 0.96 for STX6, but depends on reference LD.
 - Without the 59 palindromic variants, PP.H4 is 0.981 (0.836 with p12 = 10⁻⁶): the result does not depend on them (`relatorio_coloc_meta_stx6.md`).
 - The two GTEx tissues share donors. The discrete grid tested independence, estimated ρ = 0.26, 0.50, 0.90, 0.97 and the 0.99 stress test, as well as single-tissue analyses. At the tested points through 0.97, PP.H4 remains at or above 0.979; with a single GTEx tissue it is 0.9795–0.9796; at ρ = 0.99 it falls to 0.5973. The grid does not establish results for every intermediate value or a continuous threshold between 0.97 and 0.99. The estimated ρ = 0.26 comes from a subset of null variants selected by their own z-scores and may be biased; treat it as a sensitivity scenario, not a definitive estimate of the actual error correlation (`relatorio_coloc_meta_stx6.md`).
 - Adult bulk tissue (DLPFC, cerebellum) approximates, but is not, the tissue affected in sCJD.

@@ -11,7 +11,7 @@
 PY := .venv/bin/python
 S  := pipeline/scripts
 
-.PHONY: install test dados-gwas conferir-dados relatorios relatorios-offline \
+.PHONY: install test dados-gwas dados-ld conferir-dados relatorios relatorios-offline \
         relatorios-gwas relatorios-rede pdf corpus aceite clean
 
 install:
@@ -36,6 +36,7 @@ relatorios-offline:
 	$(PY) $(S)/analise_integrada_cerebro_sangue.py
 	$(PY) $(S)/gera_figuras.py
 	$(PY) $(S)/ancestralidade_eas.py
+	$(PY) $(S)/coloc_susie_stx6.py
 
 # --- Precisa do arquivo do GWAS (make dados-gwas); sem rede ------------------
 relatorios-gwas:
@@ -56,6 +57,11 @@ relatorios-rede:
 	LD_POP=1000GENOMES:phase_3:EUR $(PY) $(S)/finemap_ld.py
 	$(PY) $(S)/valida_offset_grch38_grch37.py
 	$(PY) $(S)/crosscheck_coloc_R.py
+
+# Dosagens 1000G EUR para o LD de referência do SuSiE-RSS (issue #10). O
+# arquivo gerado é versionado; este alvo só refaz o download e o recorte.
+dados-ld:
+	$(PY) $(S)/obter_ld_1000g.py
 
 relatorios: relatorios-offline relatorios-gwas relatorios-rede
 

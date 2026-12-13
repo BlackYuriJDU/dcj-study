@@ -1,0 +1,200 @@
+# -*- coding: utf-8 -*-
+"""test_susie_rss.py — SuSiE-RSS e coloc.susie do projeto (issue #10).
+
+Três níveis:
+1. peças numéricas contra numpy/scipy (Brent, autodecomposição, correlação);
+2. comportamento em dados sintéticos com resposta conhecida (dois sinais
+   independentes → dois conjuntos credíveis, cada um com sua causal);
+3. a região real de STX6 e KIAA1614 contra a saída versionada do susieR
+   0.14.2 + coloc 5.2.3 (pipeline/data/*_coloc_susie_R_output.tsv), e o
+   relatório versionado contra o que o script gera.
+"""
+import gzip
+import math
+import random
+import re
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+from scipy import optimize
+
+BASE = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(BASE / "pipeline" / "lib"))
+sys.path.insert(0, str(BASE / "pipeline" / "scripts"))
+import coloc_abf as C  # noqa: E402
+import susie_rss as S  # noqa: E402
+
+
+# ------------------------------------------------------------ peças numéricas
+@pytest.mark.parametrize("f,a,b", [
+    (lambda x: (x - 1.3) ** 2, -30.0, 15.0),
+    (lambda x: math.cosh(x - 2.0) + 0.1 * x, -5.0, 5.0),
+    (lambda x: -math.log(x) + x / 3.0, 1e-6, 10.0),
+])
+def test_brent_igual_ao_scipy(f, a, b):
+    x = S.fmin_brent(f, a, b)
+    ref = optimize.minimize_scalar(f, bounds=(a, b), method="bounded",
+                                   options={"xatol": 1e-10}).x
+    assert abs(x - ref) < 1e-6
+
+
+def test_autodecomposicao_igual_ao_numpy():
+    rng = np.random.default_rng(7)
+    X = rng.normal(size=(40, 25))
+    A = np.corrcoef(X, rowvar=False)
+    vals, vecs = S.autodecomposicao(A.tolist())
+    ref = np.linalg.eigvalsh(A)
+    assert np.allclose(vals, ref, atol=1e-11)
+    V = np.array(vecs)
+    assert np.allclose(V @ np.diag(vals) @ V.T, A, atol=1e-11)
+    assert np.allclose(V.T @ V, np.eye(25), atol=1e-11)
+
+
+def test_ld_igual_ao_corrcoef():
+    rng = np.random.default_rng(3)
+    G = rng.integers(0, 3, size=(12, 80))
+    R = S.ld_de_dosagens(G.tolist())
+    assert np.allclose(R, np.corrcoef(G), atol=1e-13)
+
+
+def test_ld_recusa_monomorfica():
+    with pytest.raises(ValueError, match="monomórfica"):
+        S.ld_de_dosagens([[0, 1, 2, 1], [1, 1, 1, 1]])
+
+
+# ------------------------------------------------------- sintéticos (resposta)
+def _bloco(p, rho):
+    return [[1.0 if i == j else rho for j in range(p)] for i in range(p)]
+
+
+def _dois_blocos(p=10, rho=0.9):
+    R = [[0.0] * (2 * p) for _ in range(2 * p)]
+    for off in (0, p):
+        for i in range(p):
+            for j in range(p):
+                R[off + i][off + j] = 1.0 if i == j else rho
+    return R
+
+
+def test_dois_sinais_independentes_viram_dois_conjuntos():
+    """z esperado (sem ruído) de duas causais em blocos sem LD entre si: o
+    SuSiE tem de achar dois conjuntos, cada um com a sua causal."""
+    R = _dois_blocos()
+    b = [0.0] * 20
+    b[3], b[14] = 8.0, -6.0
+    z = [sum(R[i][j] * b[j] for j in range(20)) for i in range(20)]
+    f = S.run_susie(z, R, 5000)
+    assert len(f["sets"]["cs"]) == 2
+    cs = [set(c) for c in f["sets"]["cs"]]
+    assert any(3 in c for c in cs) and any(14 in c for c in cs)
+    assert all(c <= set(range(10)) or c <= set(range(10, 20)) for c in cs)
+
+
+def test_sem_sinal_nao_ha_conjunto():
+    R = _bloco(15, 0.3)
+    z = [0.1 * ((-1) ** i) for i in range(15)]
+    f = S.run_susie(z, R, 5000)
+    assert f["sets"]["cs"] == []
+    assert S.coloc_susie(f, f) == []
+
+
+def test_coloc_susie_usa_combinar_do_coloc_abf():
+    """Com um sinal por traço, o par do coloc.susie é exatamente o coloc.abf
+    (combine.abf) aplicado aos lbf do efeito — nenhuma fórmula nova."""
+    R = _bloco(12, 0.5)
+    b = [0.0] * 12
+    b[5] = 7.0
+    z = [sum(R[i][j] * b[j] for j in range(12)) for i in range(12)]
+    f1 = S.run_susie(z, R, 10000)
+    f2 = S.run_susie([0.8 * x for x in z], R, 2000)
+    (par,) = S.coloc_susie(f1, f2)
+    l1 = f1["lbf_variable"][par["idx1"]]
+    l2 = f2["lbf_variable"][par["idx2"]]
+    assert par["pp"] == C.combinar(l1, l2, 1e-4, 1e-4, 5e-6)
+    assert par["pp"][4] > 0.9 and par["hit1"] == par["hit2"] == 5
+
+
+def test_elbo_nao_diminui():
+    R = _dois_blocos(8, 0.7)
+    rnd = random.Random(11)
+    b = [0.0] * 16
+    b[2], b[12] = 5.0, 4.0
+    z = [sum(R[i][j] * b[j] for j in range(16)) + rnd.gauss(0, 1) for i in range(16)]
+    f = S.run_susie(z, R, 3000)
+    assert all(b2 >= b1 - 1e-8 for b1, b2 in zip(f["elbo"], f["elbo"][1:]))
+
+
+# --------------------------------------------- região real × saída do R real
+@pytest.mark.parametrize("gene", ["stx6", "kiaa1614"])
+def test_susie_e_coloc_susie_iguais_ao_R(gene):
+    """Sinais, conjuntos, PIP, lbf, V, ELBO e PP.H0–H4 de cada par conferidos
+    contra susieR 0.14.2 + coloc 5.2.3 (|Δ| ≤ 1e-6). O diagnóstico de LD é
+    conferido no workflow do oráculo R (mais lento)."""
+    import confere_coloc_susie_R as X
+    d = X.conferir(gene, kriging=False)
+    assert max(d.values()) < 1e-6
+
+
+def test_arquivo_de_ld_tem_proveniencia():
+    with gzip.open(BASE / "pipeline/data/ld_1000g_eur_stx6.tsv.gz", "rt") as fh:
+        cab = [next(fh) for _ in range(4)]
+        corpo = fh.read().splitlines()
+    assert "ALL.chr1.phase3_shapeit2_mvncall_integrated_v5b" in cab[0]
+    assert "superpop=EUR n=503" in cab[1]
+    assert len(cab[2].split("=", 1)[1].strip().split(",")) == 503
+    assert len(corpo) == 388
+    assert all(len(l.split("\t")[5]) == 503 for l in corpo)
+
+
+def _diag_do_R(gene):
+    """Diagnóstico z × LD lido da saída do R (a conferência estrita
+    Python × R está em confere_coloc_susie_R.py; aqui economiza minutos)."""
+    import confere_coloc_susie_R as X
+    _, tab = X.ler_saida_r(X.saida_r(gene))
+
+    def diag(nome):
+        z = X._vet(tab, nome, "z_std_diff")
+        lr = X._vet(tab, nome, "logLR")
+        return z, lr, X._vet(tab, nome, "lambda_s")[0]
+    return {"gwas": diag("gwas"), "eqtl": diag("eqtl")}
+
+
+def test_relatorio_versionado_e_o_que_o_script_gera(tmp_path, monkeypatch, capsys):
+    import coloc_susie_stx6 as M
+    fontes = {"STX6": _diag_do_R("stx6"), "KIAA1614": _diag_do_R("kiaa1614")}
+    chamadas = []
+
+    def falso(z, autos, n):
+        gene = "STX6" if len(chamadas) < 2 else "KIAA1614"
+        traco = "gwas" if n == M.N_GWAS else "eqtl"
+        chamadas.append(traco)
+        zd, lr, lam = fontes[gene][traco]
+        zz = S._ajustar_z(z, n)
+        sus = [i for i, (a, b) in enumerate(zip(lr, zz)) if a > 2 and abs(b) > 2]
+        return {"s": lam, "k": {"z_std_diff": zd, "logLR": lr, "z": zz},
+                "suspeitas": sus, "max_abs_zdiff": max(abs(x) for x in zd)}
+    monkeypatch.setattr(M, "diagnostico", falso)
+    monkeypatch.setattr(M.S, "autodecomposicao", lambda R: None)
+    monkeypatch.setattr(M, "REPORTS", tmp_path)
+    M.main()
+    capsys.readouterr()
+    nome = "relatorio_coloc_susie_stx6.md"
+
+    def sem_data(t):
+        return re.sub(r"\b20\d\d-\d\d-\d\d\b", "<data>", t)
+    gerado = sem_data((tmp_path / nome).read_text(encoding="utf-8"))
+    versionado = sem_data((BASE / "pipeline/reports" / nome).read_text(encoding="utf-8"))
+    assert gerado == versionado, "relatório defasado: rode coloc_susie_stx6.py"
+
+
+def test_relatorio_cumpre_o_aceite_da_issue_10():
+    txt = (BASE / "pipeline/reports/relatorio_coloc_susie_stx6.md").read_text(
+        encoding="utf-8")
+    assert "O LD é de painel de referência" in txt
+    assert "pode criar sinais que não existem ou esconder sinais" in txt
+    assert "### Sinais encontrados pelo SuSiE-RSS" in txt
+    assert "### coloc.susie: cada par de sinais" in txt
+    assert "### Discordância entre z e LD de referência" in txt
+    assert "Colocalização não é mediação" in txt
