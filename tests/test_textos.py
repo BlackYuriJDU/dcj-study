@@ -234,12 +234,12 @@ def test_readmes_citam_os_numeros_corrigidos(coloc):
     en, pt, es = ler("README.md"), ler("README.pt-BR.md"), ler("README.es.md")
     assert f"PP.H4 = {pp[4]:.2f}" in en and f"{s[1e-6][4]:.2f} with p12 = 1e-6" in en
     assert f"PP.H4 = {pp[4]:.2f}".replace("0.", "0,") in pt
-    assert "2,156 samples" in en and "2.156 amostras" in pt
+    assert "2,009 samples" in en and "2.009 amostras" in pt
     assert "441 of 742 estimable genes" in en and "89 → 1 significant" in en
     assert "exact replication" not in en
     assert "CORRECOES.md" in en and "CORRECOES.md" in pt
     assert "Colocalization is not mediation" in en
     assert "Colocalização não é mediação" in pt
-    assert f"PP.H4 = {pp[4]:.2f}" in es and "2,156 muestras" in es
+    assert f"PP.H4 = {pp[4]:.2f}" in es and "2,009 muestras" in es
     assert "CORRECOES.md" in es and "Colocalización no es mediación" in es
 

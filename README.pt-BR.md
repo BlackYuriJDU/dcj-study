@@ -36,10 +36,10 @@ Os mesmos três guias existem em [English](docs/en/) e [Español](docs/es/).
 | Loci publicados reproduzidos | 3/3 — PRNP (p = 1,62×10⁻¹⁵), GAL3ST1 (6,18×10⁻¹⁰), STX6 (7,51×10⁻⁹) |
 | Inflação genômica (λGC) | 1,0587; gradiente entre estratos de MAF 0,0156 |
 | Fine-mapping de STX6 (massa do cluster líder, r² ≥ 0,8) | 90,5% (painéis ALL e EUR) |
-| Colocalização STX6 × eQTL cerebral (5 coortes; 2.156 amostras) | **PP.H4 = 0,98** com os priors padrão do `coloc`; 0,83 com p12 = 1e-6 |
+| Colocalização STX6 × eQTL cerebral (5 coortes; 2.009 amostras) | **PP.H4 = 0,98** com os priors padrão do `coloc`; 0,83 com p12 = 1e-6 |
 | Expressão cerebral (GSE160208) | 441 de 742 genes estimáveis com FDR < 0,05 |
 | miRNA no sangue (GSE140069) | 89 → 1 significativo após ajuste por idade, sexo e RIN |
-| Testes | 358, nenhum pulado no CI |
+| Testes | 363, nenhum pulado no CI |
 
 **Colocalização não é mediação.** PP.H4 = 0,98 sustenta uma variante causal compartilhada entre o risco de DCJ e a expressão de STX6, sob um modelo de uma variante causal. Não mostra que a expressão de STX6 causa a doença, e reproduz — não descobre — o que Jones et al. (2020) e Küçükali et al. (2025) já publicaram.
 
@@ -67,7 +67,7 @@ Python 3.12+ e cerca de 1 GB de disco.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + requirements.txt com versões fixadas
-make test                    # 358 testes; o CI falha se algum for pulado
+make test                    # 363 testes; o CI falha se algum for pulado
 make dados-gwas              # baixa o GWAS (188 MB) e confere o MD5
 make relatorios-offline      # análises de cérebro e sangue, sem rede
 make relatorios-gwas         # controle de qualidade do GWAS e colocalização
@@ -105,7 +105,7 @@ Para quem avalia o trabalho, não só a biologia:
 - **GWAS:** GCST90001389 (GWAS Catalog; 4.110 casos / 13.569 controles; 6.314.492 variantes; GRCh37). MD5 `071790d80ccae0b41adabc7e0eefbf53`.
 - **Expressão cerebral:** GSE160208 (GEO; 47 amostras; painel NanoString de 800 genes).
 - **miRNA no sangue:** GSE140069 (GEO; 57 casos, 48 controles).
-- **eQTL:** eQTL Catalogue release 8 (GTEx v10 DLPFC/cerebelo, CommonMind, ROSMAP, BrainSeq), SHA-256 em `pipeline/data/proveniencia_qtl.tsv`.
+- **eQTL:** eQTL Catalogue release 8 (GTEx DLPFC/cerebelo — arquivos do release 7, GTEx v8; ver `relatorio_conferencia_n_qtl_gwas.md` —, CommonMind, ROSMAP, BrainSeq), SHA-256 em `pipeline/data/proveniencia_qtl.tsv`.
 - **LD:** 1000 Genomes fase 3, via Ensembl REST.
 
 ## Citação, licença, ética

@@ -36,10 +36,10 @@ The same three guides exist in [Português](docs/pt-BR/) and [Español](docs/es/
 | Published loci reproduced | 3/3 — PRNP (p = 1.62×10⁻¹⁵), GAL3ST1 (6.18×10⁻¹⁰), STX6 (7.51×10⁻⁹) |
 | Genomic inflation (λGC) | 1.0587; MAF-stratum gradient 0.0156 |
 | STX6 fine-mapping (lead-cluster mass, r² ≥ 0.8) | 90.5% (ALL and EUR panels) |
-| STX6 × brain eQTL colocalization (5 cohorts; 2,156 samples) | **PP.H4 = 0.98** with default `coloc` priors; 0.83 with p12 = 1e-6 |
+| STX6 × brain eQTL colocalization (5 cohorts; 2,009 samples) | **PP.H4 = 0.98** with default `coloc` priors; 0.83 with p12 = 1e-6 |
 | Brain expression (GSE160208) | 441 of 742 estimable genes at FDR < 0.05 |
 | Blood miRNA (GSE140069) | 89 → 1 significant after adjustment for age, sex and RIN |
-| Tests | 358, none skipped in CI |
+| Tests | 363, none skipped in CI |
 
 **Colocalization is not mediation.** PP.H4 = 0.98 supports one causal variant shared by sCJD risk and STX6 expression, under a single-causal-variant model. It does not show that STX6 expression causes the disease, and it reproduces — it does not discover — what Jones et al. (2020) and Küçükali et al. (2025) published.
 
@@ -67,7 +67,7 @@ Python 3.12+ and about 1 GB of disk.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + pinned requirements.txt
-make test                    # 358 tests; CI fails if any is skipped
+make test                    # 363 tests; CI fails if any is skipped
 make dados-gwas              # downloads the GWAS (188 MB) and checks its MD5
 make relatorios-offline      # brain + blood analyses, no network needed
 make relatorios-gwas         # GWAS QC and colocalization
@@ -105,7 +105,7 @@ For anyone evaluating the work, not only the biology:
 - **GWAS:** GCST90001389 (GWAS Catalog; 4,110 cases / 13,569 controls; 6,314,492 variants; GRCh37). MD5 `071790d80ccae0b41adabc7e0eefbf53`.
 - **Brain expression:** GSE160208 (GEO; 47 samples; 800-gene NanoString panel).
 - **Blood miRNA:** GSE140069 (GEO; 57 cases, 48 controls).
-- **eQTL:** eQTL Catalogue release 8 (GTEx v10 DLPFC/cerebellum, CommonMind, ROSMAP, BrainSeq), SHA-256 in `pipeline/data/proveniencia_qtl.tsv`.
+- **eQTL:** eQTL Catalogue release 8 (GTEx DLPFC/cerebellum — release-7 GTEx v8 files, see `relatorio_conferencia_n_qtl_gwas.md` —, CommonMind, ROSMAP, BrainSeq), SHA-256 in `pipeline/data/proveniencia_qtl.tsv`.
 - **LD:** 1000 Genomes phase 3, via Ensembl REST.
 
 ## Citation, licence, ethics

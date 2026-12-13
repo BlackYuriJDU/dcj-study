@@ -53,6 +53,7 @@ relatorios-gwas:
 	$(PY) $(S)/coloc_meta_stx6.py
 	$(PY) $(S)/coloc_kiaa1614.py
 	$(PY) $(S)/coloc_sqtl_stx6.py
+	$(PY) $(S)/confere_n_qtl_e_gwas.py
 	$(PY) $(S)/gera_figuras_v2.py
 
 # --- Precisa do GWAS E de rede (Ensembl REST, NCBI E-utilities) --------------

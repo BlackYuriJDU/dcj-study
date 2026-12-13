@@ -33,10 +33,10 @@ GUIAS = {
 
 # Números centrais, já normalizados (ponto decimal, sem separador de milhar).
 NUMEROS_README = ["6314492", "1.62", "6.18", "7.51", "1.0587", "0.0156",
-                  "90.5", "2156", "0.98", "0.83", "441", "742"]
+                  "90.5", "2009", "0.98", "0.83", "441", "742"]
 NUMEROS_CIENTISTAS = NUMEROS_README[:-4] + [
     "0.9796", "0.8277", "0.9600", "7.60", "9.74", "4110", "13569", "441", "742"]
-NUMEROS_CONVIDADOS = ["2156", "0.98"]
+NUMEROS_CONVIDADOS = ["2009", "0.98"]
 
 
 def ler(rel):

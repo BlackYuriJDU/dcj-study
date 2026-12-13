@@ -306,3 +306,44 @@ O manuscrito saltava de §4.5 para §4.7. As seções foram renumeradas sem muda
 §4.10 → §4.9 (ética e escopo). Referências cruzadas no manuscrito e nos três READMEs foram
 atualizadas. As menções a "§4.7" acima e em `auditoria/` referem-se à numeração antiga e foram
 mantidas como registro.
+
+## n estimado dos dois conjuntos do GTEx e consistência interna do GWAS (2026-12-13)
+
+Conferência planejada como C1 na onda 2. Script, testes e números:
+`pipeline/scripts/confere_n_qtl_e_gwas.py`, `tests/test_confere_n_qtl_gwas.py`,
+[`relatorio_conferencia_n_qtl_gwas.md`](pipeline/reports/relatorio_conferencia_n_qtl_gwas.md).
+
+**G8 revisto.** A MAF publicada pelo eQTL Catalogue é k/(2n). Nos caches do GTEx DLPFC
+(QTD000176) e cerebelo (QTD000166) ela só fecha com n = 175 e 209 (estimativa pela granularidade; são exatamente os
+tamanhos publicados do **GTEx v8**),
+embora a metadata r8 rotule os conjuntos como GTEx_v10 com 268 e 263. Nos outros três conjuntos o
+n da metadata fecha exatamente (controle positivo). O erro foi nosso, não do eQTL Catalogue: o r8
+mantém os IDs de conjunto do GTEx v8 para o v10, e as sumstats r8 do GTEx ainda não estavam no FTP
+(issue #58 de eQTL-Catalogue/eQTL-Catalogue-resources); os arquivos que baixamos são os do release 7.
+A coluna `n_amostras` da proveniência continua registrando a metadata r8; o número de amostras que
+de fato gerou os arquivos é o do release 7.
+
+| Resultado | Antes | Depois |
+|---|---|---|
+| Amostras da meta cerebral do STX6 | 2.156 (metadata) | **~2.009** estimadas pela MAF dos arquivos (2.156 pela metadata) |
+| PP.H4 principal (sdY = 1) | 0,9796 | 0,9796 (n não entra no fator de Bayes) |
+| sdY estimado, GTEx DLPFC / cerebelo | 0,81 / 1,00 | 0,65 / 0,89 com os n estimados |
+| Cenário GLS extremo (todos os doadores em comum): ρ máximo e PP.H4 | 0,991; 0,597 | 0,915; 0,979 com os n estimados |
+
+O relatório da meta mantém o n da metadata no cenário GLS, porque ele dá o pior caso, e passa a
+citar os n estimados. O manuscrito v0.5.1 diz "GTEx v10 … n=268 … n=263" e "2,156 samples": **a
+corrigir na próxima versão do preprint** (o PDF publicado não é reescrito). O corpus de evidências
+mantém 2.156 como "pela metadata" até essa versão.
+
+**GWAS GCST90001389 (o arquivo depositado).** Duas inconsistências do próprio arquivo, sem efeito
+nas análises do repositório, que usam só β e EP:
+
+- sinal(β) ≠ sinal(log OR) em 1.193.436 variantes (18,9%), mas em nenhuma das 213 com p < 10⁻⁵;
+  β/EP reproduz o p_value (mediana |Δz| ≈ 3×10⁻⁶), OR/IC não (mediana |Δz| ≈ 0,38). β/EP/p e
+  OR/IC vêm de modelos diferentes.
+- `effect_allele_frequency` está no outro alelo em 47 das 388 variantes da janela do STX6
+  casadas com o 1000G EUR (e em 276 no locus PRNP). O teste de sinal por LD com o líder não
+  acha incoerência nas 23 delas que passam no filtro (|r| ≥ 0,3 e |z| ≥ 2; as outras 24 não são
+  testadas). O teste é relativo ao líder e não prova
+  a orientação absoluta nem a causa da troca. A MAF não muda com a troca, então λ por faixa de MAF não é afetado; a
+  colocalização usa só β e EP.

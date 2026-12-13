@@ -1,5 +1,5 @@
 # Colocalização STX6 — meta-eQTL de cinco conjuntos cerebrais × GWAS sCJD
-*`coloc_meta_stx6.py` em 2026-12-09. Meta-análise por variância inversa (efeito fixo) de 5 conjuntos do eQTL Catalogue r8 (2.156 amostras no total; proveniência e checksums em `pipeline/data/proveniencia_qtl.tsv`) contra o GWAS de sCJD (GCST90001389, n = 17.679). Colocalização: implementação única em `pipeline/lib/coloc_abf.py`, conforme o pacote R `coloc`.*
+*`coloc_meta_stx6.py` em 2026-12-13. Meta-análise por variância inversa (efeito fixo) de 5 conjuntos do eQTL Catalogue r8 (2.156 amostras pela metadata, ~2.009 estimadas pela MAF dos arquivos; proveniência e checksums em `pipeline/data/proveniencia_qtl.tsv`) contra o GWAS de sCJD (GCST90001389, n = 17.679). Colocalização: implementação única em `pipeline/lib/coloc_abf.py`, conforme o pacote R `coloc`.*
 
 > **Correção de 2026-11.** As versões até a v0.4 deste relatório davam PP.H4 ≈ 0 e H3 ≈ 0,995. O número vinha de um erro de fórmula: o termo de H4 era multiplicado por p1·p2·p12 em vez de p12 (um fator de 10⁻⁸ com os priors padrão). Com a combinação correta e os mesmos dados, PP.H4 ≈ 0,98. Ver `CORRECOES.md` e `relatorio_validacao_coloc_R.md`.
 
@@ -13,7 +13,7 @@
 | GTEx_v10 DLPFC (QTD000176) | 268 | 582 | 549 | 33 | 0 | 44 | 0.81 |
 | GTEx_v10 cerebelo (QTD000166) | 263 | 606 | 573 | 33 | 0 | 45 | 1.00 |
 
-Os tamanhos amostrais vêm da metadata oficial r8 (GTEx: 268 e 263; total 2.156). Eles não entram no fator de Bayes, que é calculado a partir de β e erro-padrão. *sdY estimado* = √mediana(EP²·2n·MAF·(1−MAF)), a mesma estimativa do `coloc`; valores abaixo de 1 são esperados porque o EP reflete a variância residual depois das covariáveis. A análise usa sdY = 1 (expressão normalizada antes do mapeamento); a tabela de sensibilidade a W abaixo cobre o intervalo correspondente.
+Os tamanhos amostrais da tabela vêm da metadata oficial r8 (GTEx: 268 e 263; total 2.156). Os arquivos do GTEx, porém, são os do release 7, do GTEx v8 (n estimado pela granularidade das MAFs: 175 e 209, os n publicados do v8; total 2.009), porque as sumstats r8 do GTEx ainda não estão no FTP (`relatorio_conferencia_n_qtl_gwas.md`); com esses n o sdY estimado cai e o cenário GLS de ρ máximo fica menos extremo. Os n não entram no fator de Bayes, que é calculado a partir de β e erro-padrão. *sdY estimado* = √mediana(EP²·2n·MAF·(1−MAF)), a mesma estimativa do `coloc`; valores abaixo de 1 são esperados porque o EP reflete a variância residual depois das covariáveis. A análise usa sdY = 1 (expressão normalizada antes do mapeamento); a tabela de sensibilidade a W abaixo cobre o intervalo correspondente.
 
 ## Harmonização
 

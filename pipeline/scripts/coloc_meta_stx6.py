@@ -174,7 +174,7 @@ def main() -> None:
     L = ["# Colocalização STX6 — meta-eQTL de cinco conjuntos cerebrais × GWAS sCJD",
          f"*`coloc_meta_stx6.py` em {hoje}. Meta-análise por variância inversa "
          f"(efeito fixo) de {len(resumo)} conjuntos do eQTL Catalogue r8 "
-         f"({n_total:,}".replace(",", ".") + " amostras no total; "
+         f"({n_total:,}".replace(",", ".") + " amostras pela metadata, ~2.009 estimadas pela MAF dos arquivos; "
          "proveniência e checksums em `pipeline/data/proveniencia_qtl.tsv`) "
          "contra o GWAS de sCJD (GCST90001389, n = 17.679). Colocalização: "
          "implementação única em `pipeline/lib/coloc_abf.py`, conforme o "
@@ -196,8 +196,14 @@ def main() -> None:
                  f"{st['posicoes_multialelicas']} | {st['indels']} | "
                  f"{sdy:.2f} |")
     L += ["",
-          "Os tamanhos amostrais vêm da metadata oficial r8 (GTEx: 268 e 263; "
-          "total 2.156). Eles não entram no fator de Bayes, que é calculado a "
+          "Os tamanhos amostrais da tabela vêm da metadata oficial r8 (GTEx: "
+          "268 e 263; total 2.156). Os arquivos do GTEx, porém, são "
+          "os do release 7, do GTEx v8 (n estimado pela granularidade das MAFs: "
+          "175 e 209, os n publicados do v8; total 2.009), porque as sumstats "
+          "r8 do GTEx ainda não estão no FTP "
+          "(`relatorio_conferencia_n_qtl_gwas.md`); com esses n o sdY "
+          "estimado cai e o cenário GLS de ρ máximo fica menos extremo. Os n "
+          "não entram no fator de Bayes, que é calculado a "
           "partir de β e erro-padrão. *sdY estimado* = "
           "√mediana(EP²·2n·MAF·(1−MAF)), a mesma estimativa do `coloc`; valores "
           "abaixo de 1 são esperados porque o EP reflete a variância residual "
