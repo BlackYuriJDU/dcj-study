@@ -307,7 +307,7 @@ O manuscrito saltava de §4.5 para §4.7. As seções foram renumeradas sem muda
 atualizadas. As menções a "§4.7" acima e em `auditoria/` referem-se à numeração antiga e foram
 mantidas como registro.
 
-## n real dos dois conjuntos do GTEx e consistência interna do GWAS (2026-12-13)
+## n estimado dos dois conjuntos do GTEx e consistência interna do GWAS (2026-12-13)
 
 Conferência planejada como C1 na onda 2. Script, testes e números:
 `pipeline/scripts/confere_n_qtl_e_gwas.py`, `tests/test_confere_n_qtl_gwas.py`,

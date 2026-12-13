@@ -65,7 +65,7 @@ Teste de sinal: para variantes com |r| ≥ 0,3 com o líder (chr1:180.961.245, z
 
 ## O que fazer com isso
 
-- Citar a meta cerebral do STX6 como 2.009 amostras pelos arquivos (2.156 pela metadata r8).
+- Citar a meta cerebral do STX6 como 2.009 amostras estimadas pela MAF dos arquivos (2.156 pela metadata r8).
 - Não usar OR/IC nem EAF deste GWAS para orientar alelos ou calcular z; usar β e EP.
 - Quando as sumstats r8 (GTEx v10) do GTEx forem publicadas, baixar de novo e refazer a meta: os SHA-256 da proveniência denunciam a troca.
 - Avisar os mantenedores do GWAS Catalog (EAF trocada; OR/IC inconsistentes com p) — só com aprovação do Arthur, que envia.

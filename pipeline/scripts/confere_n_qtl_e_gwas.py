@@ -7,7 +7,7 @@ o resultado principal, mas precisavam ser medidas e registradas.
 1. Tamanho amostral real dos caches de eQTL (planejado como C1 na onda 2).
    O eQTL Catalogue publica a MAF de cada variante calculada nos próprios
    indivíduos do conjunto, ou seja MAF = k/(2n) com k inteiro. O menor n que
-   torna (quase) todas as MAFs múltiplos de 1/(2n) é o n que gerou o arquivo.
+   torna (quase) todas as MAFs múltiplos de 1/(2n) é a estimativa do n que gerou o arquivo.
    Comparamos com o n da metadata r8 (coluna n_amostras da proveniência).
    Para os dois GTEx, a metadata r8 diz "GTEx_v10" com 268 e 263, mas os
    arquivos no FTP com esses IDs são os do release 7 (GTEx v8: 175 e 209). A meta do STX6 é refeita com esses n.
@@ -371,7 +371,7 @@ def main() -> None:
           "do alelo de efeito). " + _leitura_ld(ea),
           "", "## O que fazer com isso", "",
           f"- Citar a meta cerebral do STX6 como {_br(inferido['n_total'])} "
-          f"amostras pelos arquivos ({_br(base['n_total'])} pela metadata r8).",
+          f"amostras estimadas pela MAF dos arquivos ({_br(base['n_total'])} pela metadata r8).",
           "- Não usar OR/IC nem EAF deste GWAS para orientar alelos ou "
           "calcular z; usar β e EP.",
           "- Quando as sumstats r8 (GTEx v10) do GTEx forem publicadas, baixar "
