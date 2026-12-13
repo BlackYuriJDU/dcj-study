@@ -107,7 +107,7 @@ El código y los nombres de archivo están en portugués; las guías explican ca
 - **GWAS:** GCST90001389 (GWAS Catalog; 4,110 casos / 13,569 controles; 6,314,492 variantes; GRCh37). MD5 `071790d80ccae0b41adabc7e0eefbf53`.
 - **Expresión cerebral:** GSE160208 (GEO; 47 muestras; panel NanoString de 800 genes).
 - **miARN en sangre:** GSE140069 (GEO; 57 casos, 48 controles).
-- **eQTL:** eQTL Catalogue release 8 (GTEx v10 DLPFC/cerebelo, CommonMind, ROSMAP, BrainSeq), SHA-256 en `pipeline/data/proveniencia_qtl.tsv`.
+- **eQTL:** eQTL Catalogue release 8 (GTEx DLPFC/cerebelo — archivos del release 7, GTEx v8; ver `relatorio_conferencia_n_qtl_gwas.md` —, CommonMind, ROSMAP, BrainSeq), SHA-256 en `pipeline/data/proveniencia_qtl.tsv`.
 - **LD:** 1000 Genomes fase 3, vía Ensembl REST.
 
 ## Cita, licencia, ética

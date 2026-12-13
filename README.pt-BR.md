@@ -105,7 +105,7 @@ Para quem avalia o trabalho, não só a biologia:
 - **GWAS:** GCST90001389 (GWAS Catalog; 4.110 casos / 13.569 controles; 6.314.492 variantes; GRCh37). MD5 `071790d80ccae0b41adabc7e0eefbf53`.
 - **Expressão cerebral:** GSE160208 (GEO; 47 amostras; painel NanoString de 800 genes).
 - **miRNA no sangue:** GSE140069 (GEO; 57 casos, 48 controles).
-- **eQTL:** eQTL Catalogue release 8 (GTEx v10 DLPFC/cerebelo, CommonMind, ROSMAP, BrainSeq), SHA-256 em `pipeline/data/proveniencia_qtl.tsv`.
+- **eQTL:** eQTL Catalogue release 8 (GTEx DLPFC/cerebelo — arquivos do release 7, GTEx v8; ver `relatorio_conferencia_n_qtl_gwas.md` —, CommonMind, ROSMAP, BrainSeq), SHA-256 em `pipeline/data/proveniencia_qtl.tsv`.
 - **LD:** 1000 Genomes fase 3, via Ensembl REST.
 
 ## Citação, licença, ética
