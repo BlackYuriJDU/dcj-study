@@ -54,8 +54,6 @@ jobs:
           Rscript pipeline/scripts/coloc_crosscheck_R.R \
             pipeline/data/kiaa1614_crosscheck_input.tsv \
             pipeline/data/kiaa1614_crosscheck_colocR_output.tsv
-            pipeline/data/stx6_coloc_susie_R_output.tsv
-            pipeline/data/kiaa1614_coloc_susie_R_output.tsv
           python pipeline/scripts/confere_oraculo_r.py \
             pipeline/data/kiaa1614_crosscheck_colocR_output.tsv \
             pipeline/data/kiaa1614_crosscheck_input.tsv
