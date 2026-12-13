@@ -325,13 +325,13 @@ de fato gerou os arquivos é o do release 7.
 
 | Resultado | Antes | Depois |
 |---|---|---|
-| Amostras da meta cerebral do STX6 | 2.156 (metadata) | **2.009** pelos arquivos (2.156 pela metadata) |
+| Amostras da meta cerebral do STX6 | 2.156 (metadata) | **~2.009** estimadas pela MAF dos arquivos (2.156 pela metadata) |
 | PP.H4 principal (sdY = 1) | 0,9796 | 0,9796 (n não entra no fator de Bayes) |
-| sdY estimado, GTEx DLPFC / cerebelo | 0,81 / 1,00 | 0,65 / 0,89 com os n reais |
-| Cenário GLS extremo (todos os doadores em comum): ρ máximo e PP.H4 | 0,991; 0,597 | 0,915; 0,979 com os n reais |
+| sdY estimado, GTEx DLPFC / cerebelo | 0,81 / 1,00 | 0,65 / 0,89 com os n estimados |
+| Cenário GLS extremo (todos os doadores em comum): ρ máximo e PP.H4 | 0,991; 0,597 | 0,915; 0,979 com os n estimados |
 
 O relatório da meta mantém o n da metadata no cenário GLS, porque ele dá o pior caso, e passa a
-citar os n reais. O manuscrito v0.5.1 diz "GTEx v10 … n=268 … n=263" e "2,156 samples": **a
+citar os n estimados. O manuscrito v0.5.1 diz "GTEx v10 … n=268 … n=263" e "2,156 samples": **a
 corrigir na próxima versão do preprint** (o PDF publicado não é reescrito). O corpus de evidências
 mantém 2.156 como "pela metadata" até essa versão.
 
@@ -344,6 +344,6 @@ nas análises do repositório, que usam só β e EP:
 - `effect_allele_frequency` está no outro alelo em 47 das 388 variantes da janela do STX6
   casadas com o 1000G EUR (e em 276 no locus PRNP). O teste de sinal por LD com o líder não
   acha incoerência nas 23 delas que passam no filtro (|r| ≥ 0,3 e |z| ≥ 2; as outras 24 não são
-  testadas): elas estão orientadas como as de EAF correta. O teste é relativo ao líder e não prova
-  a orientação absoluta. A MAF não muda com a troca, então λ por faixa de MAF não é afetado; a
+  testadas). O teste é relativo ao líder e não prova
+  a orientação absoluta nem a causa da troca. A MAF não muda com a troca, então λ por faixa de MAF não é afetado; a
   colocalização usa só β e EP.

@@ -1,4 +1,4 @@
-name: Oráculo R (coloc.abf 5.2.3)
+name: Oráculo R (coloc 5.2.3, susieR 0.14.2)
 
 # Issue #12: substitui o oráculo R gravado em arquivo por uma execução real.
 # Workflow separado: o job principal `consistencia` não depende de R.
@@ -13,6 +13,11 @@ on:
       - "pipeline/scripts/confere_oraculo_r.py"
       - "pipeline/data/stx6_crosscheck_input.tsv"
       - "pipeline/data/kiaa1614_crosscheck_input.tsv"
+      - "pipeline/lib/susie_rss.py"
+      - "pipeline/scripts/coloc_susie_R.R"
+      - "pipeline/scripts/coloc_susie_stx6.py"
+      - "pipeline/scripts/confere_coloc_susie_R.py"
+      - "pipeline/data/ld_1000g_eur_stx6.tsv.gz"
       - ".github/workflows/oraculo-r.yml"
 
 permissions:
@@ -33,11 +38,12 @@ jobs:
             -c conda-forge
             r-base=4.5
             r-coloc=5.2.3
+            r-susier=0.14.2
             python=3.13
           cache-environment: true
       - name: Versões
         run: |
-          Rscript -e 'cat(R.version.string, "| coloc", as.character(packageVersion("coloc")), "\n")'
+          Rscript -e 'cat(R.version.string, "| coloc", as.character(packageVersion("coloc")), "| susieR", as.character(packageVersion("susieR")), "\n")'
           python --version
       - name: coloc.abf real sobre a entrada versionada
         run: Rscript pipeline/scripts/coloc_crosscheck_R.R
@@ -51,6 +57,13 @@ jobs:
           python pipeline/scripts/confere_oraculo_r.py \
             pipeline/data/kiaa1614_crosscheck_colocR_output.tsv \
             pipeline/data/kiaa1614_crosscheck_input.tsv
+      - name: Issue #10 — susieR + coloc.susie reais e conferência estrita
+        # O conferidor usa só a biblioteca padrão; o diagnóstico z × LD em
+        # Python puro leva alguns minutos.
+        run: |
+          Rscript pipeline/scripts/coloc_susie_R.R stx6
+          Rscript pipeline/scripts/coloc_susie_R.R kiaa1614
+          python pipeline/scripts/confere_coloc_susie_R.py
       - name: Guardar a saída do R
         if: always()
         uses: actions/upload-artifact@v4
@@ -59,3 +72,5 @@ jobs:
           path: |
             pipeline/data/stx6_crosscheck_colocR_output.tsv
             pipeline/data/kiaa1614_crosscheck_colocR_output.tsv
+            pipeline/data/stx6_coloc_susie_R_output.tsv
+            pipeline/data/kiaa1614_coloc_susie_R_output.tsv

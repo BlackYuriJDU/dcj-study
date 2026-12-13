@@ -53,6 +53,8 @@ done
 
 (cd research/onda2_stx6 && "$PY" -I scripts/stx6_mieloide_vs_cerebro.py dados dados_estimulados) > "$TMP/resultado_novo.tsv"
 cmp research/onda2_stx6/resultado.tsv "$TMP/resultado_novo.tsv"
+(cd research/onda2_stx6 && "$PY" -I scripts/coloc_susie_estimulados.py dados dados_estimulados) > "$TMP/resultado_susie_novo.tsv"
+cmp research/onda2_stx6/resultado_susie.tsv "$TMP/resultado_susie_novo.tsv"
 
 "$PY" -I verificacao/scripts/concordancia.py > "$TMP/concordancia.md"
 echo "revisao: todos os números conferem com o commit $REV."

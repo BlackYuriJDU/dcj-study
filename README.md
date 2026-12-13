@@ -39,7 +39,7 @@ The same three guides exist in [Português](docs/pt-BR/) and [Español](docs/es/
 | STX6 × brain eQTL colocalization (5 cohorts; 2,009 samples) | **PP.H4 = 0.98** with default `coloc` priors; 0.83 with p12 = 1e-6 |
 | Brain expression (GSE160208) | 441 of 742 estimable genes at FDR < 0.05 |
 | Blood miRNA (GSE140069) | 89 → 1 significant after adjustment for age, sex and RIN |
-| Tests | 331, none skipped in CI |
+| Tests | 363, none skipped in CI |
 
 **Colocalization is not mediation.** PP.H4 = 0.98 supports one causal variant shared by sCJD risk and STX6 expression, under a single-causal-variant model. It does not show that STX6 expression causes the disease, and it reproduces — it does not discover — what Jones et al. (2020) and Küçükali et al. (2025) published.
 
@@ -56,7 +56,7 @@ New analyses after v0.5, not yet in the preprint. Each one was re-run blind by a
 | Is the PRNP signal anything beyond codon 129? | No detectable second signal: the whole locus fits a genotype-only codon-129 model (second free SNP, empirical p = 0.78) | [`research/onda2_prnp`](research/onda2_prnp/RELATORIO.md) |
 | Does the PRNP–eQTL colocalization in peripheral tissues mean expression mediates risk? | No: there the PRNP eQTL is the codon-129 haplotype itself; codon 129 is not a PRNP eQTL in brain | same |
 | Does more cerebellar PRNP expression (variant independent of codon 129) raise risk? | No evidence of an increase: OR 0.93–0.94 per SD, p 0.07–0.11 after conditioning on codon 129. Hypothesis, not a finding | same |
-| Does the STX6 risk signal colocalize with STX6 expression in myeloid cells? | Not at rest (7 datasets, PP.H4 ≤ 0.14). Yes in **stimulated** monocytes and macrophages, in two independent studies (PP.H4 0.64–0.98), where the risk allele **lowers** STX6, the opposite of brain | [`research/onda2_stx6`](research/onda2_stx6/RELATORIO.md) |
+| Does the STX6 risk signal colocalize with STX6 expression in myeloid cells? | Not at rest (7 datasets, PP.H4 ≤ 0.14). Single-signal coloc suggested yes in **stimulated** monocytes and macrophages (two studies), with the risk allele **lowering** STX6, the opposite of brain. Allowing several signals per trait (SuSiE), only LPS-stimulated monocytes (one study) still colocalize (PP.H4 0.96) | [`research/onda2_stx6`](research/onda2_stx6/RELATORIO.md) |
 
 The stimulated-cell analysis was chosen after seeing Open Targets, so it is exploratory; colocalization is not mediation.
 
@@ -67,7 +67,7 @@ Python 3.12+ and about 1 GB of disk.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + pinned requirements.txt
-make test                    # 331 tests; CI fails if any is skipped
+make test                    # 363 tests; CI fails if any is skipped
 make dados-gwas              # downloads the GWAS (188 MB) and checks its MD5
 make relatorios-offline      # brain + blood analyses, no network needed
 make relatorios-gwas         # GWAS QC and colocalization

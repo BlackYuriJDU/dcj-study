@@ -39,7 +39,7 @@ Las mismas tres guías existen en [English](docs/en/) y [Português](docs/pt-BR/
 | Colocalización STX6 × eQTL cerebral (5 cohortes; 2,009 muestras) | **PP.H4 = 0.98** con los priors por defecto de `coloc`; 0.83 con p12 = 1e-6 |
 | Expresión cerebral (GSE160208) | 441 de 742 genes estimables con FDR < 0.05 |
 | miARN en sangre (GSE140069) | 89 → 1 significativo tras ajustar por edad, sexo y RIN |
-| Pruebas | 331, ninguna omitida en CI |
+| Pruebas | 363, ninguna omitida en CI |
 
 **Colocalización no es mediación.** PP.H4 = 0.98 respalda una variante causal compartida entre el riesgo de ECJ y la expresión de STX6, bajo un modelo de una sola variante causal. No demuestra que la expresión de STX6 cause la enfermedad, y reproduce —no descubre— lo que Jones et al. (2020) y Küçükali et al. (2025) ya publicaron.
 
@@ -56,7 +56,7 @@ Análisis nuevos posteriores a la v0.5, todavía fuera del preprint. Cada uno fu
 | ¿La señal de PRNP va más allá del codón 129? | Sin segunda señal detectable: todo el locus se ajusta a un efecto solo genotípico del codón 129 (segundo SNP libre, p empírico 0,78) | [`research/onda2_prnp`](research/onda2_prnp/RELATORIO.md) |
 | ¿La colocalización con eQTL de PRNP en tejidos periféricos indica mediación por la expresión? | No: allí el eQTL de PRNP es el propio haplotipo del codón 129; en el cerebro el codón 129 no es eQTL de PRNP | ídem |
 | ¿Más expresión de PRNP en el cerebelo (variante independiente del 129) aumenta el riesgo? | Sin evidencia de aumento: OR 0,93 a 0,94 por DE, p 0,07 a 0,11 condicional al 129. Hipótesis, no hallazgo | ídem |
-| ¿La señal de riesgo en STX6 colocaliza con la expresión de STX6 en células mieloides? | En reposo, no (7 conjuntos, PP.H4 ≤ 0,14). En monocitos y macrófagos **estimulados**, sí, en dos estudios independientes (PP.H4 0,64 a 0,98), y allí el alelo de riesgo **disminuye** STX6, lo opuesto al cerebro | [`research/onda2_stx6`](research/onda2_stx6/RELATORIO.md) |
+| ¿La señal de riesgo en STX6 colocaliza con la expresión de STX6 en células mieloides? | En reposo, no (7 conjuntos, PP.H4 ≤ 0,14). El coloc de una señal sugería que sí en monocitos y macrófagos **estimulados** (dos estudios), con el alelo de riesgo **disminuyendo** STX6, lo opuesto al cerebro. Admitiendo varias señales por rasgo (SuSiE), solo los monocitos con LPS (un estudio) siguen colocalizando (PP.H4 0,96) | [`research/onda2_stx6`](research/onda2_stx6/RELATORIO.md) |
 
 El análisis de células estimuladas se eligió después de ver Open Targets, así que es exploratorio; colocalización no es mediación.
 
@@ -67,7 +67,7 @@ Python 3.12+ y cerca de 1 GB de disco.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + requirements.txt con versiones fijadas
-make test                    # 331 pruebas; el CI falla si alguna se omite
+make test                    # 363 pruebas; el CI falla si alguna se omite
 make dados-gwas              # descarga el GWAS (188 MB) y verifica el MD5
 make relatorios-offline      # análisis de cerebro y sangre, sin red
 make relatorios-gwas         # control de calidad del GWAS y colocalización

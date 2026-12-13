@@ -174,7 +174,7 @@ def main() -> None:
     L = ["# Colocalização STX6 — meta-eQTL de cinco conjuntos cerebrais × GWAS sCJD",
          f"*`coloc_meta_stx6.py` em {hoje}. Meta-análise por variância inversa "
          f"(efeito fixo) de {len(resumo)} conjuntos do eQTL Catalogue r8 "
-         f"({n_total:,}".replace(",", ".") + " amostras pela metadata, 2.009 nos arquivos; "
+         f"({n_total:,}".replace(",", ".") + " amostras pela metadata, ~2.009 estimadas pela MAF dos arquivos; "
          "proveniência e checksums em `pipeline/data/proveniencia_qtl.tsv`) "
          "contra o GWAS de sCJD (GCST90001389, n = 17.679). Colocalização: "
          "implementação única em `pipeline/lib/coloc_abf.py`, conforme o "

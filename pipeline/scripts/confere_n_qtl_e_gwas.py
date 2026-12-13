@@ -258,9 +258,9 @@ def _leitura_ld(ea):
                 f"EAF trocada que passam no filtro (das {ea['cont']['trocada']}; "
                 "as demais não são testadas). O teste é relativo ao líder: "
                 "inverter todos os β não o mudaria, então ele não prova a "
-                "orientação absoluta. O que ele mostra é que as variantes de "
-                "EAF trocada estão orientadas como as de EAF correta; se a "
-                "troca viesse de β invertido, elas apareceriam incoerentes. "
+                "orientação absoluta nem identifica a causa da troca de EAF; "
+                "mostra só que as variantes testadas têm sinal coerente com o "
+                "líder. "
                 "A MAF não muda com a troca, então os λ por faixa de MAF não "
                 "são afetados, e a colocalização usa só β e EP. No locus PRNP "
                 "a mesma troca aparece em 276 variantes (achado da conferência "
@@ -329,9 +329,9 @@ def main() -> None:
           "sdY = 1, sem n. O n entra em dois diagnósticos: o sdY estimado "
           "(fica mais perto de 0,6–0,9, compatível com expressão normalizada) "
           "e o ρ máximo do cenário de doadores em comum, √(n_menor/n_maior). "
-          "Com os n reais esse cenário extremo deixa de derrubar o PP.H4. O "
+          "Com os n estimados esse cenário extremo deixa de derrubar o PP.H4. O "
           "relatório da meta continua usando o n da metadata, que dá o pior "
-          "caso; o número honesto de amostras é a segunda coluna.", "",
+          "caso; a melhor estimativa do número de amostras é a segunda coluna.", "",
           "## 2. Consistência interna do arquivo do GWAS", "",
           f"Linhas: {_br(cg['linhas'])} · malformadas ou com OR/IC/EP ≤ 0: "
           f"{_br(cg['malformadas'])}.", "",

@@ -34,7 +34,7 @@ Os três conjuntos fora do GTEx servem de controle positivo: o n da metadata é 
 | ρ máximo do cenário GLS (doadores em comum) | 0.991 | 0.915 |
 | PP.H4 nesse cenário (padrão / p12 = 10⁻⁶) | 0.5973 / 0.1292 | 0.9794 / 0.8265 |
 
-O PP.H4 principal é idêntico porque o fator de Bayes usa β, EP e sdY = 1, sem n. O n entra em dois diagnósticos: o sdY estimado (fica mais perto de 0,6–0,9, compatível com expressão normalizada) e o ρ máximo do cenário de doadores em comum, √(n_menor/n_maior). Com os n reais esse cenário extremo deixa de derrubar o PP.H4. O relatório da meta continua usando o n da metadata, que dá o pior caso; o número honesto de amostras é a segunda coluna.
+O PP.H4 principal é idêntico porque o fator de Bayes usa β, EP e sdY = 1, sem n. O n entra em dois diagnósticos: o sdY estimado (fica mais perto de 0,6–0,9, compatível com expressão normalizada) e o ρ máximo do cenário de doadores em comum, √(n_menor/n_maior). Com os n estimados esse cenário extremo deixa de derrubar o PP.H4. O relatório da meta continua usando o n da metadata, que dá o pior caso; a melhor estimativa do número de amostras é a segunda coluna.
 
 ## 2. Consistência interna do arquivo do GWAS
 
@@ -61,7 +61,7 @@ Variantes do GWAS na janela: 411; casadas com o painel (503 EUR, GRCh37) pelos d
 
 Exemplos de EAF trocada: 180.961.121 G>A: EAF 0.303, painel 0.679; 180.957.130 C>A: EAF 0.303, painel 0.679; 180.956.195 T>C: EAF 0.303, painel 0.679.
 
-Teste de sinal: para variantes com |r| ≥ 0,3 com o líder (chr1:180.961.245, z = -5.78) e |z| ≥ 2, o sinal de z × z_líder deve ser o sinal de r (r calculado com as dosagens do alelo de efeito). Nenhuma variante testada é incoerente, inclusive as 23 de EAF trocada que passam no filtro (das 47; as demais não são testadas). O teste é relativo ao líder: inverter todos os β não o mudaria, então ele não prova a orientação absoluta. O que ele mostra é que as variantes de EAF trocada estão orientadas como as de EAF correta; se a troca viesse de β invertido, elas apareceriam incoerentes. A MAF não muda com a troca, então os λ por faixa de MAF não são afetados, e a colocalização usa só β e EP. No locus PRNP a mesma troca aparece em 276 variantes (achado da conferência cega 01).
+Teste de sinal: para variantes com |r| ≥ 0,3 com o líder (chr1:180.961.245, z = -5.78) e |z| ≥ 2, o sinal de z × z_líder deve ser o sinal de r (r calculado com as dosagens do alelo de efeito). Nenhuma variante testada é incoerente, inclusive as 23 de EAF trocada que passam no filtro (das 47; as demais não são testadas). O teste é relativo ao líder: inverter todos os β não o mudaria, então ele não prova a orientação absoluta nem identifica a causa da troca de EAF; mostra só que as variantes testadas têm sinal coerente com o líder. A MAF não muda com a troca, então os λ por faixa de MAF não são afetados, e a colocalização usa só β e EP. No locus PRNP a mesma troca aparece em 276 variantes (achado da conferência cega 01).
 
 ## O que fazer com isso
 
