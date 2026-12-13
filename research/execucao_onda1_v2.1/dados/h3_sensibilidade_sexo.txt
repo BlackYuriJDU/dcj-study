@@ -1,0 +1,8 @@
+CpGs do X: 11135; mediana do beta no X: homens anotados 0.246, mulheres 0.544
+Discordantes (sexo anotado vs X): 4 (1 caso(s), 3 controle(s)); chips com mais de uma discordante: 1
+[todos] cg10636246: caso-controle b=-0.0466 p=1.68e-09 (n=219); MRC nos casos b=0.0035/ponto p=2.90e-05 (n=81)
+[todos] cg17515347: caso-controle b=-0.0582 p=8.37e-06 (n=210); MRC nos casos b=0.0064/ponto p=9.24e-05 (n=78)
+[todos] cg03546163: caso-controle b=-0.0768 p=3.49e-08 (n=216); MRC nos casos b=0.0025/ponto p=1.61e-01 (n=80)
+[sem discordantes de sexo] cg10636246: caso-controle b=-0.0465 p=2.50e-09 (n=215); MRC nos casos b=0.0035/ponto p=3.35e-05 (n=80)
+[sem discordantes de sexo] cg17515347: caso-controle b=-0.0581 p=1.04e-05 (n=206); MRC nos casos b=0.0063/ponto p=9.40e-05 (n=77)
+[sem discordantes de sexo] cg03546163: caso-controle b=-0.0775 p=3.67e-08 (n=212); MRC nos casos b=0.0025/ponto p=1.61e-01 (n=79)

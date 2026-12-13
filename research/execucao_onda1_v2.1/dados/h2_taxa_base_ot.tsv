@@ -1,0 +1,9 @@
+# Taxa de base: credible sets de GWAS de outras doenças com colocalização GWAS-GWAS no Open Targets com BIG40 (Smith SM) ou Fu J.
+# Fonte: Open Targets Platform GraphQL via conector MCP, consultado em 2026-12-11 (colocalisationView, studyTypes=[gwas], busca por PUBLICATION_FIRST_AUTHOR).
+# Colunas: estudo, doença, n_credible_sets, n_com_>=1_coloc_imagem, n_com_>=20_coloc_imagem, ids_>=20 (lead GRCh38: big40/fu)
+estudo	doenca	n_cs	n_cs_ge1	n_cs_ge20	detalhe_ge20
+GCST90027158	Alzheimer (Bellenguez 2022)	83	7	4	17_46720553 (409/353, MAPT); 17_46111701 (16/33); 7_54881563 (47/14); 16_30010081 (21/2)
+GCST009325	Parkinson (Nalls 2019)	25	2	1	17_46145094 (406/349, MAPT)
+GCST90027164	ELA (van Rheenen 2021)	13	1	0	3_39467477 (4/14 = 18)
+GCST004132	Crohn (de Lange 2017)	104	9	1	4_102267552 (182/0)
+GCST90001389	sCJD (Jones 2020)	3	2	2	STX6 1_180992109 (65/22); GAL3ST1 22_30554373 (95/59); PRNP 0

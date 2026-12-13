@@ -1,0 +1,9 @@
+# Ambiente da execução da onda 1 (research/execucao_onda1_v2.1). Separado do requirements.txt da raiz,
+# que é o do pipeline principal e do CI. Testado com Python 3.13.
+pandas==3.0.5
+numpy==2.5.3
+scipy==1.18.1
+statsmodels==0.15.0
+pyarrow==26.0.1
+rdata==1.1.0
+methylprep==1.7.1   # só o leitor de IDAT (IdatDataset); o pipeline completo dele não roda com pandas 3
