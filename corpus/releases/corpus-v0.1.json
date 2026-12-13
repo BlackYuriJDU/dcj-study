@@ -5,7 +5,7 @@
   "track": "public",
   "status": "draft",
   "generated_at": "2026-10-22",
-  "regenerated_at": "2026-12-11",
+  "regenerated_at": "2026-12-13",
   "approved_by": null,
   "approved_at": null,
   "files": [
@@ -47,7 +47,7 @@
     },
     {
       "path": "corpus/claims/sangue-metilacao.md",
-      "sha256": "sha256:154f4d508cc404fc2679f67858499d683b568bd47c3174c9e7870b958146288d"
+      "sha256": "sha256:fadb57530d16946f5422b6f4122939625fa56a5d1c23edd82abfdf7b6de5dba3"
     },
     {
       "path": "corpus/evidence/README.md",
@@ -107,7 +107,7 @@
     },
     {
       "path": "corpus/findings/sangue-metilacao.md",
-      "sha256": "sha256:74edf306f4dde2c99df775dcfdd325e493495c9d9e277a339dd78fab18ec91d0"
+      "sha256": "sha256:a583e599137a27edbb96c97c8e5fcc6b118e3c503971a53380062e178f9e88a1"
     },
     {
       "path": "corpus/numbers.json",
@@ -151,7 +151,7 @@
     },
     {
       "path": "corpus/studies/sangue-metilacao.md",
-      "sha256": "sha256:fb3a637427b0650bb7542c4b946badc3d311f01e10455d0a9bdf23219e6977e1"
+      "sha256": "sha256:4d125080eca11ec62aec1eb410214ed063eff0696214a5f32613dc7ee66d68b5"
     },
     {
       "path": "corpus/validation/README.md",

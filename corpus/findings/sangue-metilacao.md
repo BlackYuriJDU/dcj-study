@@ -6,12 +6,12 @@ A assinatura de metilação do sangue da sCJD (AIM2 cg10636246 e 38 CpGs de Dabi
 
 ## O que sabemos
 
-- **Estabelecido:** o AIM2 cai em outras doenças graves e inflamatórias quase tanto quanto na sCJD. Na sCJD, `sangue-metilacao:ref:aim2_scjd` = -0.0438; na COVID grave, `sangue-metilacao:covid:aim2_grave` = -0.0373; na COVID leve, `sangue-metilacao:covid:aim2_leve` = -0.0326; na doença de Still, `sangue-metilacao:mapa:aim2_still` = -0.0244 (`sangue-metilacao:claim:001`).
+- **Estabelecido:** o AIM2 cai também na COVID-19, com Δβ da mesma ordem que na sCJD, e na doença de Still, com cerca de 55% do efeito da sCJD. Na sepse, no linfoma T e na reação a droga a queda é menor e o IC95% cruza o zero (`research/mapa_especificidade/RELATORIO_MAPA.md`, §2). Na sCJD, `sangue-metilacao:ref:aim2_scjd` = -0.0438; na COVID grave, `sangue-metilacao:covid:aim2_grave` = -0.0373; na COVID leve, `sangue-metilacao:covid:aim2_leve` = -0.0326; na doença de Still, `sangue-metilacao:mapa:aim2_still` = -0.0244 (`sangue-metilacao:claim:001`).
 - **Estabelecido:** o classificador congelado dos 38 CpGs marca como sCJD a maioria dos pacientes com COVID grave (`sangue-metilacao:covid:classif_grave` = 0.823), Still (`sangue-metilacao:mapa:classif_still` = 0.820) e sepse (`sangue-metilacao:mapa:classif_sepse` = 0.773) (`sangue-metilacao:claim:002`).
 
 ## O que sugerimos
 
-- **Sugerido:** a assinatura mede gravidade e inflamação sistêmica, não prion. O AIM2 acompanha a escala MRC dentro dos casos de sCJD (relatório da onda 1), o que é compatível com essa leitura, mas a onda 1 ainda não está neste ramo do corpus.
+- **Sugerido:** a assinatura acompanha inflamação sistêmica ou infecção, não prion. Dentro da sCJD, o AIM2 acompanha a escala MRC (`research/execucao_onda1_v2.1/RELATORIO.md`, §4). Dentro da COVID, ele não acompanha a gravidade: leve e grave caem igual e óbito não muda nada (`research/teste_covid_aim2/RELATORIO_COVID.md`, Resultado 1). Por isso a leitura é "inflamação", não "gravidade em geral"; o gradiente na sCJD pode refletir inflamação sistêmica tardia.
 
 ## O que não sabemos
 
