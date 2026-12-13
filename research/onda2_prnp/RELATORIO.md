@@ -45,7 +45,7 @@
 
 \* Líder entre as variantes que casam com o painel. O líder global é um SNV fora do painel no GTEx DLPFC (rs297761, z −2,73) e uma indel no ROSMAP (rs11482503, z 3,06). Nenhum é eQTL forte, e o z no 129 não muda.
 
-Os n são AN/2 dos próprios arquivos. Para os quatro conjuntos GTEx eles coincidem com os n do GTEx v8 (483, 584, 175, 209), enquanto os metadados r8 do eQTL Catalogue os rotulam GTEx_v10 com n 649, 689, 268 e 263. O pipeline principal usa os n dos metadados (268 e 263) na meta do STX6; a discrepância precisa ser investigada numa issue própria. No GWAS, os líderes do eQTL periférico caem exatamente na sombra do 129 (resíduo padronizado 0,0 e 0,13).
+Os n são AN/2 dos próprios arquivos. Para os quatro conjuntos GTEx eles coincidem com os n do GTEx v8 (483, 584, 175, 209), enquanto os metadados r8 do eQTL Catalogue os rotulam GTEx_v10 com n 649, 689, 268 e 263. O pipeline principal usa os n dos metadados (268 e 263) na meta do STX6; a discrepância foi confirmada depois pela granularidade das MAFs: os arquivos do GTEx são do v8 (`pipeline/reports/relatorio_conferencia_n_qtl_gwas.md`). No GWAS, os líderes do eQTL periférico caem exatamente na sombra do 129 (resíduo padronizado 0,0 e 0,13).
 
 **3.3 Cerebelo.** z do alelo T de rs17327121 imputado no GWAS:
 

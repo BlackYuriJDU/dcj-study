@@ -17,7 +17,7 @@ Es una **auditoría y reproducción**, no un estudio de descubrimiento. La relac
 | GWAS GCST90001389 | GWAS Catalog | 4,110 casos / 13,569 controles; 6,314,492 variantes; GRCh37 | Estadísticas resumidas de la fase de descubrimiento; MD5 `071790d80ccae0b41adabc7e0eefbf53` |
 | GSE160208 | GEO | 47 muestras de cerebro; panel NanoString de 800 genes | Panel de neuroinflamación por región |
 | GSE140069 | GEO | 57 casos, 48 controles; miARN de sangre total | Edad, sexo y RIN disponibles como covariables |
-| eQTL cerebral | eQTL Catalogue release 8 | GTEx v10 (DLPFC, cerebelo), CommonMind, ROSMAP, BrainSeq; 2,156 muestras | SHA-256 por archivo en `pipeline/data/proveniencia_qtl.tsv` |
+| eQTL cerebral | eQTL Catalogue release 8 | GTEx (DLPFC, cerebelo; rotulado v10, pero los archivos usan los 175 y 209 donantes de GTEx v8), CommonMind, ROSMAP, BrainSeq; 2,009 muestras | SHA-256 por archivo en `pipeline/data/proveniencia_qtl.tsv` |
 | Referencia de LD | 1000 Genomes fase 3 vía Ensembl REST | Paneles ALL y EUR | Usada para agrupar variantes, no para fine-mapping conjunto |
 
 ## 3. Métodos
