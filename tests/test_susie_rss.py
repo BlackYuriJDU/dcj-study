@@ -238,3 +238,41 @@ def test_relatorio_cumpre_o_aceite_da_issue_10():
     assert "### coloc.susie: cada par de sinais" in txt
     assert "### Discordância entre z e LD de referência" in txt
     assert "Colocalização não é mediação" in txt
+
+
+# ------------------------------- poder para um 2º sinal (prompt 3, pacote 03)
+def test_poder_segundo_sinal_relatorio_e_o_que_o_tsv_gera(tmp_path, monkeypatch):
+    """O relatório de poder é função do TSV versionado de 2.000 simulações."""
+    import poder_segundo_sinal_stx6 as P
+    linhas = P.ler_tsv()
+    assert len(linhas) == 2 * 5 * 200
+    for c in P.CONDICOES:
+        for t in P.TS:
+            assert sum(r["condicao"] == c and int(r["t"]) == t for r in linhas) == 200
+    monkeypatch.setattr(P, "SAIDA_MD", tmp_path / "poder.md")
+    P._init()
+    P.escrever_md(linhas, 200)
+    assert (tmp_path / "poder.md").read_text(encoding="utf-8") == \
+        (BASE / "pipeline/reports/relatorio_poder_segundo_sinal_stx6.md").read_text(
+            encoding="utf-8")
+
+
+@pytest.mark.parametrize("cond,t,rep", [("painel", 5, 7), ("bootstrap", 0, 3),
+                                        ("bootstrap", 4, 11)])
+def test_poder_segundo_sinal_simulacao_e_reprodutivel(cond, t, rep):
+    """Semente por (condição, t, repetição): refazer uma simulação dá a mesma
+    linha do TSV, em qualquer ordem e número de processos."""
+    import poder_segundo_sinal_stx6 as P
+    P._init()
+    nova = {k: str(v) for k, v in P.simular((cond, t, rep)).items()}
+    velha = next(r for r in P.ler_tsv() if r["condicao"] == cond
+                 and int(r["t"]) == t and int(r["rep"]) == rep)
+    assert nova == velha
+
+
+def test_poder_ic_exato_confere_com_scipy():
+    import poder_segundo_sinal_stx6 as P
+    from scipy.stats import binomtest
+    for x, n in ((0, 200), (1, 200), (76, 200), (200, 200)):
+        ci = binomtest(x, n).proportion_ci(method="exact")
+        assert P.ic_exato(x, n) == pytest.approx((ci.low, ci.high), abs=1e-12)

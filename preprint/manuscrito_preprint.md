@@ -277,8 +277,12 @@ has no marginal association and may be an artefact of reference LD. Excluding pa
 restricting to variants present in all five cohorts or lowering the eQTL sample size to 1,000 leaves
 these conclusions unchanged. The z-scores fit the reference LD closely for the GWAS (λ = 0.004) and
 less closely for the meta-eQTL (λ = 0.095 for STX6), and no variant is flagged as a likely allele
-switch. Reference LD can create or hide signals: a weak secondary GWAS signal could go undetected,
-and the meta-eQTL, which combines cohorts with different variant coverage, does not have a single
+switch. Reference LD can create or hide signals: a weak secondary GWAS signal could go undetected.
+In 200 simulations per scenario with a second GWAS signal at a variant with r² < 0.2 to the lead
+(`relatorio_poder_segundo_sinal_stx6.md`), SuSiE-RSS detected it in 13%, 34%, 59% and 78% of runs
+for expected marginal z of 3, 4, 5 and 6 (one spurious second signal in 200 single-signal runs); a
+blind independent run in R gave 19%, 38%, 60% and 84%. The single GWAS signal therefore does not
+exclude a secondary signal of marginal z up to about 5. In addition, the meta-eQTL, which combines cohorts with different variant coverage, does not have a single
 sample size. Within these limits, the data point to STX6 rather than KIAA1614 as the gene whose
 brain expression shares the GWAS signal; this is colocalization, not mediation.
 
@@ -365,7 +369,7 @@ Methodologically, the statistical core of this project (Bayes factors, colocaliz
 Finally, our cluster-level credible analysis shows the STX6 signal is one cohesive LD block whose posterior mass concentrates on the lead haplotype rather than dispersing across independent false positives. Formal joint fine-mapping with individual genotypes remains the gold standard; we offer ours as the honest ceiling achievable from summary statistics alone.
 
 ## 6. Limitations
-- Summary statistics without in-sample LD: joint fine-mapping (SuSiE-RSS, `coloc.susie`) uses 1000 Genomes EUR reference LD, whose discordance with the z-scores can create or hide signals (λ = 0.004 for the GWAS, 0.095 for the STX6 meta-eQTL); the single-variant fine-mapping is cluster-level only.
+- Summary statistics without in-sample LD: joint fine-mapping (SuSiE-RSS, `coloc.susie`) uses 1000 Genomes EUR reference LD, whose discordance with the z-scores can create or hide signals (λ = 0.004 for the GWAS, 0.095 for the STX6 meta-eQTL), and has limited power for a weak second GWAS signal (59% at marginal z = 5 in simulation); the single-variant fine-mapping is cluster-level only.
 - Expression datasets lack individual-level covariates for GSE160208 (no age/PMI metadata).
 - Our OLS implementation cannot reproduce Partek's gene-specific variance correction; differences in Section 4.5 may partly reflect estimator choice.
 - The main colocalization (`coloc.abf`) assumes at most one causal variant per trait in the region and does not model LD; allowing several signals per trait (`coloc.susie`, reference LD) gives H₄ = 0.96 for STX6 and no colocalizing signal for KIAA1614. The H₄ posterior is sensitive to p₁₂ (0.98 with the default 10⁻⁵; 0.83 with 10⁻⁶), and within a block in near-perfect LD part of the H₃/H₄ separation comes from the prior. A high H₄ supports a shared causal variant; it is not evidence of mediation.

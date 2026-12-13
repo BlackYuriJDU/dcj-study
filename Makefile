@@ -11,7 +11,7 @@
 PY := .venv/bin/python
 S  := pipeline/scripts
 
-.PHONY: install test dados-gwas dados-ld relatorios-susie conferir-dados relatorios relatorios-offline \
+.PHONY: install test dados-gwas dados-ld relatorios-susie poder-susie conferir-dados relatorios relatorios-offline \
         relatorios-gwas relatorios-rede pdf corpus aceite clean
 
 install:
@@ -69,6 +69,12 @@ relatorios-susie: relatorios-gwas
 	$(PY) $(S)/coloc_susie_stx6.py
 
 relatorios: relatorios-offline relatorios-gwas relatorios-rede relatorios-susie
+
+# Simulação de poder para um 2º sinal no GWAS (2.000 ajustes SuSiE-RSS,
+# ~10 min com 4 processos). Fora de `relatorios` por ser lenta; o TSV e o
+# relatório gerados são versionados e conferidos em tests/test_susie_rss.py.
+poder-susie:
+	$(PY) $(S)/poder_segundo_sinal_stx6.py
 
 pdf:
 	$(PY) $(S)/gera_preprint_pdf.py

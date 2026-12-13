@@ -13,6 +13,18 @@
 
 ## 2026-12-13 — issue #10 (colocalização com múltiplos sinais)
 
+- Poder para um 2º sinal no GWAS (prompt 3 do pacote cego 03 do Claude
+  Science): `poder_segundo_sinal_stx6.py` (`make poder-susie`, ~10 min) →
+  `relatorio_poder_segundo_sinal_stx6.md` + `poder_segundo_sinal_stx6_simulacoes.tsv`.
+  200 simulações por cenário, z ~ N(Rλ, R), 2º sinal em variante com r² < 0,2
+  com a líder: poder 0,13 / 0,34 / 0,59 / 0,78 para z marginal 3/4/5/6 (LD do
+  painel; bootstrap 0,20 / 0,38 / 0,62 / 0,75); falsos 2º sinais 1/200 e 0/200.
+  O Claude Science, às cegas em R, deu 0,19 / 0,38 / 0,60 / 0,84; IC 95% se
+  sobrepõem. Prompts 1 e 2 do pacote bateram com o gabarito em tudo.
+  Manuscrito §4.6 e limitações, guias de cientistas. Aceite:
+  `pytest tests/test_susie_rss.py -k poder` (TSV → relatório; sementes
+  reprodutíveis; IC exato × scipy).
+
 - `pipeline/lib/susie_rss.py`: SuSiE-RSS (IBSS sobre estatísticas suficientes,
   como `susieR::susie_rss` 0.14.2 pelo caminho de `coloc::runsusie`),
   `coloc.susie` (coloc 5.2.3; reusa `coloc_abf.combinar`) e o diagnóstico
