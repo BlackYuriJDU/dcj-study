@@ -218,8 +218,12 @@ for q, nome in NOMES4.items():
     deles_pares = [d for d in linhas if d["hit_eqtl"]]
     print(linha(f"{nome}: pares coloc.susie", len(pares), len(deles_pares), 0))
     for h3, h4, hit_g, hit in pares:
-        d = next((d for d in deles_pares if d["hit_eqtl"].split("_")[0] == hit
-                  and d["hit_gwas"].split("_")[0] == hit_g), None)
+        cand = [d for d in deles_pares if d["hit_eqtl"].split("_")[0] == hit
+                and d["hit_gwas"].split("_")[0] == hit_g]
+        # Um par cego casa com um só par do repositório; com hits repetidos, o de H4 mais próximo.
+        d = min(cand, key=lambda d: abs(float(d["susie_H4"]) - float(h4)), default=None)
+        if d is not None:
+            deles_pares.remove(d)
         if d is None:
             falhas.append(f"04: {nome}, par com {hit} ausente")
             continue
