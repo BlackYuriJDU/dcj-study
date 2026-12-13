@@ -30,7 +30,7 @@ Os "negativos" do GSE179325 **não são saudáveis**: são pessoas com sintomas,
 | GSE174818 COVID − não COVID (internados) | −0,039 [−0,052; −0,025] | −0,109 [−0,147; −0,071] |
 | GSE174818 óbito − sobrevida | −0,004 [−0,018; +0,010] | −0,017 [−0,055; +0,022] |
 
-- **cg10636246:** a queda aparece na infecção, não na gravidade. Leve e grave caem igual, e óbito não muda nada. A hipótese pré-registrada H3a ("marca gravidade") fica **refutada para este CpG**. H3b ("específico de prion") fica **refutada**.
+- **cg10636246:** a queda aparece já na infecção leve. Os dados não mostraram diferença entre grave e leve nem entre óbito e sobrevida, mas os ICs não excluem diferenças pequenas (até cerca de ±0,015). A hipótese pré-registrada H3a ("marca gravidade", com tendência negativo > leve > grave) fica **não sustentada para este CpG**; não está refutada. H3b ("específico de prion", |Δβ| < 0,01 entre grave e negativo) fica **refutada**: o Δβ é −0,037 e o IC95% exclui −0,01.
 - **cg17515347:** tem algum componente de gravidade, fraco e heterogêneo (some na coorte Validation, n = 15 graves).
 - **Escala:** o nível basal do cg10636246 no EPIC (~0,11) é menos da metade do do 450K (~0,25). Em Δβ absoluto, o efeito é do mesmo tamanho da sCJD; em termos relativos, é cerca do dobro.
 - **Robustez:** o Δβ grave − negativo do cg10636246 fica entre −0,030 e −0,044 com RPC, NNLS, neutrófilos em spline, só a faixa de neutrófilos comum aos grupos, coorte ou lâmina (revisor).

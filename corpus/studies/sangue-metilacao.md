@@ -34,7 +34,7 @@ Dabin et al. (2020) descreveram 38 CpGs diferencialmente metilados no sangue de 
 
 ## Resultado
 
-Não é específica. O AIM2 cai na COVID-19 (leve e grave) e na doença de Still quase tanto quanto na sCJD, e o classificador congelado marca como sCJD a maioria dos pacientes com COVID grave, Still e sepse. Nenhum dos 38 CpGs sobrevive ao critério pré-registrado contra todas as doenças não priônicas quando o chip entra no modelo da sCJD.
+Não é específica. O AIM2 cai na COVID-19 (leve e grave) com Δβ da mesma ordem que na sCJD e na doença de Still com cerca de 55% do efeito, e o classificador congelado marca como sCJD a maioria dos pacientes com COVID grave, Still e sepse. Nenhum dos 38 CpGs sobrevive ao critério pré-registrado contra todas as doenças não priônicas quando o chip entra no modelo da sCJD.
 
 ## Classificação
 

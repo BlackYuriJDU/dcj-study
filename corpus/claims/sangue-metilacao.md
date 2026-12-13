@@ -8,12 +8,12 @@ Claims atômicos do estudo de especificidade da assinatura de metilação do san
     "claim_id": "sangue-metilacao:claim:001",
     "study_id": "sangue-metilacao",
     "track": "public",
-    "claim": "A hipometilação do AIM2 (cg10636246) não é específica da sCJD: com o mesmo modelo (idade, sexo e frações celulares), o Δβ é −0,0438 na sCJD (GSE156994), −0,0373 na COVID grave e −0,0326 na COVID leve (GSE179325), e −0,0244 na doença de Still do adulto (GSE229738).",
+    "claim": "A hipometilação do AIM2 (cg10636246) não é específica da sCJD: com ajuste por idade, sexo e frações celulares, o Δβ é −0,0438 na sCJD (GSE156994), −0,0373 na COVID grave e −0,0326 na COVID leve (GSE179325, modelo conjunto do teste COVID), e −0,0244 na doença de Still do adulto (GSE229738, um modelo por contraste).",
     "evidence_ids": ["sangue-metilacao:ref:aim2_scjd", "sangue-metilacao:covid:aim2_grave", "sangue-metilacao:covid:aim2_leve", "sangue-metilacao:mapa:aim2_still"],
     "number_ids": ["sangue-metilacao:ref:aim2_scjd", "sangue-metilacao:covid:aim2_grave", "sangue-metilacao:covid:aim2_leve", "sangue-metilacao:mapa:aim2_still"],
     "confidence": "high",
     "status": "supported",
-    "limits": "Comparação entre coortes, plataformas (450K e EPIC) e laboratórios diferentes; o GSE156994 foi pré-processado de IDAT sem normalização entre arrays. A conclusão é de não especificidade, não de igualdade de efeito."
+    "limits": "Comparação entre coortes, plataformas (450K e EPIC) e laboratórios diferentes; o GSE156994 foi pré-processado de IDAT sem normalização entre arrays. Os modelos não são idênticos: com um modelo por contraste (research/mapa_especificidade/dados/aim2_mapa.tsv), a COVID grave dá −0,0428. A conclusão é de não especificidade, não de igualdade de efeito."
   },
   {
     "claim_id": "sangue-metilacao:claim:002",
