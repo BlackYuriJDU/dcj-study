@@ -52,7 +52,7 @@ Análisis nuevos posteriores a la v0.5, todavía fuera del preprint. Cada uno fu
 | ¿La señal de PRNP va más allá del codón 129? | Sin segunda señal detectable: todo el locus se ajusta a un efecto solo genotípico del codón 129 (segundo SNP libre, p empírico 0,78) | [`research/onda2_prnp`](research/onda2_prnp/RELATORIO.md) |
 | ¿La colocalización con eQTL de PRNP en tejidos periféricos indica mediación por la expresión? | No: allí el eQTL de PRNP es el propio haplotipo del codón 129; en el cerebro el codón 129 no es eQTL de PRNP | ídem |
 | ¿Más expresión de PRNP en el cerebelo (variante independiente del 129) aumenta el riesgo? | Sin evidencia de aumento: OR 0,93 a 0,94 por DE, p 0,07 a 0,11 condicional al 129. Hipótesis, no hallazgo | ídem |
-| ¿La señal de riesgo en STX6 colocaliza con la expresión de STX6 en células mieloides? | En reposo, no (7 conjuntos, PP.H4 ≤ 0,14). En monocitos y macrófagos **estimulados**, sí, en dos estudios independientes (PP.H4 0,64 a 0,98), y allí el alelo de riesgo **disminuye** STX6, lo opuesto al cerebro | [`research/onda2_stx6`](research/onda2_stx6/RELATORIO.md) |
+| ¿La señal de riesgo en STX6 colocaliza con la expresión de STX6 en células mieloides? | En reposo, no (7 conjuntos, PP.H4 ≤ 0,14). El coloc de una señal sugería que sí en monocitos y macrófagos **estimulados** (dos estudios), con el alelo de riesgo **disminuyendo** STX6, lo opuesto al cerebro. Admitiendo varias señales por rasgo (SuSiE), solo los monocitos con LPS (un estudio) siguen colocalizando (PP.H4 0,96) | [`research/onda2_stx6`](research/onda2_stx6/RELATORIO.md) |
 
 El análisis de células estimuladas se eligió después de ver Open Targets, así que es exploratorio; colocalización no es mediación.
 

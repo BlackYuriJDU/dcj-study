@@ -52,7 +52,7 @@ New analyses after v0.5, not yet in the preprint. Each one was re-run blind by a
 | Is the PRNP signal anything beyond codon 129? | No detectable second signal: the whole locus fits a genotype-only codon-129 model (second free SNP, empirical p = 0.78) | [`research/onda2_prnp`](research/onda2_prnp/RELATORIO.md) |
 | Does the PRNP–eQTL colocalization in peripheral tissues mean expression mediates risk? | No: there the PRNP eQTL is the codon-129 haplotype itself; codon 129 is not a PRNP eQTL in brain | same |
 | Does more cerebellar PRNP expression (variant independent of codon 129) raise risk? | No evidence of an increase: OR 0.93–0.94 per SD, p 0.07–0.11 after conditioning on codon 129. Hypothesis, not a finding | same |
-| Does the STX6 risk signal colocalize with STX6 expression in myeloid cells? | Not at rest (7 datasets, PP.H4 ≤ 0.14). Yes in **stimulated** monocytes and macrophages, in two independent studies (PP.H4 0.64–0.98), where the risk allele **lowers** STX6, the opposite of brain | [`research/onda2_stx6`](research/onda2_stx6/RELATORIO.md) |
+| Does the STX6 risk signal colocalize with STX6 expression in myeloid cells? | Not at rest (7 datasets, PP.H4 ≤ 0.14). Single-signal coloc suggested yes in **stimulated** monocytes and macrophages (two studies), with the risk allele **lowering** STX6, the opposite of brain. Allowing several signals per trait (SuSiE), only LPS-stimulated monocytes (one study) still colocalize (PP.H4 0.96) | [`research/onda2_stx6`](research/onda2_stx6/RELATORIO.md) |
 
 The stimulated-cell analysis was chosen after seeing Open Targets, so it is exploratory; colocalization is not mediation.
 

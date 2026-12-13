@@ -1,4 +1,4 @@
-# Onda 2, E4b: o risco de sCJD em STX6 colocaliza com eQTL de STX6 em monócitos e macrófagos estimulados, com sentido oposto ao do cérebro
+# Onda 2, E4b: o risco de sCJD em STX6 colocaliza com eQTL de STX6 em monócitos estimulados com LPS, com sentido oposto ao do cérebro; com vários sinais por traço, o resto da replicação some
 
 **Data:** 13/12/2026 · **Tipo:** análise exploratória. O bloco naive foi fixado antes de ver resultados; o bloco estimulado foi acrescentado depois de ver no Open Targets 26.12 que as colocalizações mieloides de STX6 eram só em células estimuladas. · **Base:** `main` em 6bc3e5c.
 
@@ -8,6 +8,7 @@
 |---|---|---|
 | O sinal de sCJD em STX6 colocaliza com eQTL de STX6 em células mieloides em repouso? | Não. PP.H4 de 0,03 a 0,14 em 7 conjuntos naive (monócitos, macrófagos, micróglia). No Fairfax naive, PP.H3 = 0,999: há eQTL de STX6, mas de outra variante | Extensão |
 | E em células estimuladas? | Sim, em dois estudos independentes: Fairfax monócitos LPS 2 h (PP.H4 0,98) e IFNγ 24 h (0,97); Nedelec macrófagos com Listeria (0,87) e Salmonella (0,64). Mais fraco em Alasoo IFNγ e Salmonella (0,20) e Quach LPS 6 h (0,15) | Extensão; o bloco foi definido depois de ver o Open Targets |
+| Com vários sinais por traço (§5b)? | Só o Fairfax LPS 2 h se mantém (coloc.susie PP.H4 0,96). IFNγ e Salmonella viram H3 (outra variante); Listeria não tem conjunto credível. **A replicação em dois estudos não se sustenta** | Extensão; corrige a linha acima |
 | Em que sentido? | No cérebro, o alelo de risco aumenta STX6 (z de +3,1 a +10,0 no líder do GWAS). Nas células estimuladas, diminui (z de −4,4 a −6,6) | Extensão |
 
 ## 2. Dados e métodos
@@ -61,6 +62,29 @@ O Open Targets 26.12 dá o mesmo quadro por outro método (COLOC_PIP_ECAVIAR): H
 - O offset b38→b37 constante (−30.864) foi validado para a região de STX6 no pipeline principal.
 - Micróglia (n 104) tem pouco poder.
 
+## 5b. Vários sinais por traço (SuSiE-RSS + coloc.susie)
+
+O coloc ABF supõe uma variante causal por traço. `scripts/coloc_susie_estimulados.py` refaz os conjuntos-chave com SuSiE-RSS (L = 10) e coloc.susie (p12 = 5×10⁻⁶), usando a implementação do PR #28 (`pipeline/lib/susie_rss.py`, conferida contra susieR 0.14.2 e coloc 5.2.3) e o LD de 503 europeus do 1000G (variantes com genótipo no painel: 359 a 387 por conjunto). Saída em `resultado_susie.tsv`.
+
+| Conjunto | Conjuntos credíveis do eQTL (líder b37, tamanho) | Contém o líder do GWAS? | coloc.susie PP.H3 / PP.H4 | ABF nas mesmas variantes | λ LD do eQTL |
+|---|---|---|---|---|---|
+| CommonMind DLPFC | 180.943.529 (21) | sim | 0,04 / **0,96** | 0,98 | 0,03 |
+| ROSMAP DLPFC | 180.950.869 (21) | sim | 0,04 / **0,96** | 0,98 | 0,01 |
+| BrainSeq DLPFC | 180.949.780 (19) | sim | 0,04 / **0,96** | 0,98 | 0,13 |
+| Fairfax monócito, repouso | 180.994.590 (7) | não | **1,00** / 0,00 | 0,00 | 0,01 |
+| Fairfax monócito, LPS 2 h | 180.949.628 (21) | sim | 0,04 / **0,96** | 0,98 | 0,00 |
+| Fairfax monócito, IFNγ 24 h | 181.012.797 (14) | não | **0,99** / 0,01 | 0,97 | 0,01 |
+| Nedelec macrófago, Listeria | nenhum | — | — | 0,87 | 0,12 |
+| Nedelec macrófago, Salmonella | 180.994.590 (2); 181.008.916 (4) | não | **0,95** / 0,00; 0,93 / 0,07 | 0,64 | 0,17 |
+
+O GWAS tem um só conjunto credível (22 variantes, com o líder) em todas as linhas.
+
+Leitura:
+1. **Só o Fairfax LPS 2 h se mantém.** O conjunto do eQTL contém o líder do GWAS, e o coloc.susie dá 0,96, igual ao cérebro.
+2. **Fairfax IFNγ 24 h e Nedelec Salmonella caem.** Com vários sinais, o eQTL principal fica em outra variante (180.994.590, a mesma do Fairfax em repouso, ou 181.012.797/181.008.916), e o par vira H3. O ABF dava H4 alto porque forçava um sinal só.
+3. **Nedelec Listeria não tem conjunto credível** com n = 163; não dá para dizer nada.
+4. Portanto, a "replicação em dois estudos independentes" do §1 **não se sustenta** com vários sinais por traço. O que sobra é um contexto (monócitos com LPS por 2 h, n = 256, microarray) em que a variante de risco colocaliza com menos STX6. Os macrófagos do Nedelec têm λ de 0,12 a 0,17 (ancestralidade mista, LD diferente do painel), o que torna o SuSiE menos confiável ali.
+
 ## 6. Conferência independente
 
 O Arthur rodou o prompt cego no Claude Science (13/12/2026), com liftover pela cadeia hg38ToHg19 da UCSC (pyliftover) em vez do offset. As 1.168 posições mapearam com o mesmo deslocamento de 30.864. Os 21 conjuntos reproduziram PP.H3, PP.H4 (com os dois p12) e o z no líder até a terceira casa decimal. Os pontos novos da conferência estão no §5. A conferência também registrou que `beta` e `odds_ratio` do GWAS discordam de sinal em cerca de 10% das variantes; aqui só se usa `beta`, que é coerente com o EP e o p (ver `research/onda2_prnp`).
@@ -79,6 +103,7 @@ cd research/onda2_stx6
 python3 -I scripts/obter_eqtl_mieloide.py dados naive
 python3 -I scripts/obter_eqtl_mieloide.py dados_estimulados estimulados
 python3 -I scripts/stx6_mieloide_vs_cerebro.py dados dados_estimulados > resultado.tsv
+python3 -I scripts/coloc_susie_estimulados.py dados dados_estimulados > resultado_susie.tsv   # usa pipeline/lib/susie_rss.py (PR #28)
 ```
 
 Precisa de `pipeline/data/GCST90001389_buildGRCh37.tsv.gz` (baixado por `pipeline/scripts/obter_gwas.py`), pysam e rede.
