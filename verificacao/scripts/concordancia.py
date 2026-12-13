@@ -217,8 +217,9 @@ for q, nome in NOMES4.items():
         x.split(",") for x in r["pares(PP.H3,PP.H4,hit_GWAS,hit_eQTL)"].split(";")]
     deles_pares = [d for d in linhas if d["hit_eqtl"]]
     print(linha(f"{nome}: pares coloc.susie", len(pares), len(deles_pares), 0))
-    for h3, h4, _, hit in pares:
-        d = next((d for d in linhas if d["hit_eqtl"].split("_")[0] == hit), None)
+    for h3, h4, hit_g, hit in pares:
+        d = next((d for d in deles_pares if d["hit_eqtl"].split("_")[0] == hit
+                  and d["hit_gwas"].split("_")[0] == hit_g), None)
         if d is None:
             falhas.append(f"04: {nome}, par com {hit} ausente")
             continue
