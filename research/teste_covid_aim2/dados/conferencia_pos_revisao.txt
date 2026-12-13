@@ -1,0 +1,6 @@
+GSE179325 cg10636246 grave - leve (células + coorte): -0.0031 [-0.0157; +0.0096] p=0.636
+GSE179325 cg10636246 negativo - leve (células + coorte): +0.0280 [+0.0153; +0.0408] p=1.85e-05
+GSE179325 cg17515347 grave - leve (células + coorte): -0.0297 [-0.0553; -0.0040] p=0.0235
+GSE179325 cg17515347 negativo - leve (células + coorte): +0.0327 [+0.0069; +0.0585] p=0.0131
+GSE174818 ancorado nos próprios não-COVID: UTI_SEM_COVID 9/26
+GSE174818 ancorado nos próprios não-COVID: UTI_COVID 72/102
