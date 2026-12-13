@@ -92,6 +92,14 @@ def test_autores_iguais_e_na_mesma_ordem():
     assert afil_cff == afil_zen
 
 
+def test_orcid_igual_nos_dois():
+    """Issue #16: o ORCID do autor aparece no CITATION.cff e no .zenodo.json."""
+    cff = [a.get("orcid", "").replace("https://orcid.org/", "") for a in _cff()["authors"]]
+    zen = [c.get("orcid", "") for c in _zenodo()["creators"]]
+    assert cff == zen
+    assert all(re.fullmatch(r"\d{4}-\d{4}-\d{4}-\d{3}[\dX]", o) for o in zen), zen
+
+
 def test_zenodo_tipo_e_descricao_sem_alegacoes_retiradas():
     zen = _zenodo()
     assert zen["upload_type"] == "software"

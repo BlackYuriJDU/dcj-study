@@ -8,9 +8,13 @@
 
 > **Sporadic Creutzfeldt–Jakob disease (sCJD)** is a rare, fatal brain disease. This repository re-checks, from scratch and in the open, three public datasets about it: the largest genetic study (GWAS GCST90001389), a brain expression study (GSE160208) and a blood microRNA study (GSE140069). Public, anonymised data only; no new patients.
 
-**Author:** Arthur Araújo da Silva · independent researcher · Brazil · [GitHub](https://github.com/BlackYuriJDU)
+**Author:** Arthur Araújo da Silva · independent researcher · Brazil · [GitHub](https://github.com/BlackYuriJDU) · [ORCID](https://orcid.org/0009-0002-6850-5120)
 
 > **Status.** Preprint draft v0.5, not peer-reviewed. The STX6 colocalization correction (§4.6) was verified by three implementations; review by a statistical geneticist is still pending ([issue #5](https://github.com/BlackYuriJDU/dcj-study/issues/5)).
+
+> **Use of AI.** Most code and text were written with AI assistance (Claude, Anthropic) under the author's direction. Results are checked against R, SciPy and statsmodels in the test suite, and three analyses were re-implemented blind by a second AI system ([`verificacao/`](verificacao/)). That is a reproducibility check, not human review.
+
+**Start here:** [Findings at a glance](FINDINGS.md) · [Reviewer guide](REVIEW.md) · [How to contribute](CONTRIBUTING.md)
 
 ---
 
@@ -35,13 +39,26 @@ The same three guides exist in [Português](docs/pt-BR/) and [Español](docs/es/
 | STX6 × brain eQTL colocalization (5 cohorts; 2,156 samples) | **PP.H4 = 0.98** with default `coloc` priors; 0.83 with p12 = 1e-6 |
 | Brain expression (GSE160208) | 441 of 742 estimable genes at FDR < 0.05 |
 | Blood miRNA (GSE140069) | 89 → 1 significant after adjustment for age, sex and RIN |
-| Tests | 357, none skipped in CI |
+| Tests | 358, none skipped in CI |
 
 **Colocalization is not mediation.** PP.H4 = 0.98 supports one causal variant shared by sCJD risk and STX6 expression, under a single-causal-variant model. It does not show that STX6 expression causes the disease, and it reproduces — it does not discover — what Jones et al. (2020) and Küçükali et al. (2025) published.
 
 ## The November 2026 correction
 
 v0.4 said the STX6 signal did **not** colocalize with brain STX6 expression (H3 ≈ 0.995). That was wrong, and the error was in our own code: the H4 term was multiplied by p1·p2·p12 instead of p12. Fixed and checked variant by variant against R `coloc.abf` 5.2.3, the answer is PP.H4 = 0.98. Every number that changed is listed, before and after, in [`CORRECOES.md`](CORRECOES.md). The repository keeps the error on record on purpose.
+
+## Wave 2 (December 2026, exploratory)
+
+New analyses after v0.5, not yet in the preprint. Each one was re-run blind by an independent second analysis, which reproduced the numbers.
+
+| Question | Answer | Report |
+|---|---|---|
+| Is the PRNP signal anything beyond codon 129? | No detectable second signal: the whole locus fits a genotype-only codon-129 model (second free SNP, empirical p = 0.78) | [`research/onda2_prnp`](research/onda2_prnp/RELATORIO.md) |
+| Does the PRNP–eQTL colocalization in peripheral tissues mean expression mediates risk? | No: there the PRNP eQTL is the codon-129 haplotype itself; codon 129 is not a PRNP eQTL in brain | same |
+| Does more cerebellar PRNP expression (variant independent of codon 129) raise risk? | No evidence of an increase: OR 0.93–0.94 per SD, p 0.07–0.11 after conditioning on codon 129. Hypothesis, not a finding | same |
+| Does the STX6 risk signal colocalize with STX6 expression in myeloid cells? | Not at rest (7 datasets, PP.H4 ≤ 0.14). Yes in **stimulated** monocytes and macrophages, in two independent studies (PP.H4 0.64–0.98), where the risk allele **lowers** STX6, the opposite of brain | [`research/onda2_stx6`](research/onda2_stx6/RELATORIO.md) |
+
+The stimulated-cell analysis was chosen after seeing Open Targets, so it is exploratory; colocalization is not mediation.
 
 ## Reproduce it
 
@@ -50,7 +67,7 @@ Python 3.12+ and about 1 GB of disk.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + pinned requirements.txt
-make test                    # 357 tests; CI fails if any is skipped
+make test                    # 358 tests; CI fails if any is skipped
 make dados-gwas              # downloads the GWAS (188 MB) and checks its MD5
 make relatorios-offline      # brain + blood analyses, no network needed
 make relatorios-gwas         # GWAS QC and colocalization
@@ -79,7 +96,7 @@ For anyone evaluating the work, not only the biology:
 | `tests/` | Tests that recompute the headline results |
 | `corpus/` | Evidence ledger: studies, claims, evidence, numbers, release manifest |
 | `docs/` | The three reader guides, in three languages |
-| `research/` | State of the art and literature notes |
+| `research/` | State of the art, literature notes and wave 2 analyses (`onda2_*`) |
 | `auditoria/` | Dossier of the November 2026 audit |
 | `CORRECOES.md` | v0.4 → v0.5 corrections with before/after values |
 

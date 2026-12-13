@@ -8,9 +8,13 @@
 
 > **La enfermedad de Creutzfeldt-Jakob esporádica (ECJ esporádica, sCJD)** es una enfermedad cerebral rara y mortal. Este repositorio revisa desde cero, de forma abierta, tres conjuntos de datos públicos sobre ella: el mayor estudio genético (GWAS GCST90001389), un estudio de expresión en el cerebro (GSE160208) y uno de microARN en sangre (GSE140069). Solo datos públicos y anonimizados; ningún paciente nuevo.
 
-**Autor:** Arthur Araújo da Silva · investigador independiente · Brasil · [GitHub](https://github.com/BlackYuriJDU)
+**Autor:** Arthur Araújo da Silva · investigador independiente · Brasil · [GitHub](https://github.com/BlackYuriJDU) · [ORCID](https://orcid.org/0009-0002-6850-5120)
 
 > **Estado.** Borrador de preprint v0.5, sin revisión por pares. La corrección de la colocalización de STX6 (§4.6) fue verificada por tres implementaciones; falta la revisión de un genetista estadístico ([issue #5](https://github.com/BlackYuriJDU/dcj-study/issues/5)).
+
+> **Uso de IA.** La mayor parte del código y del texto se escribió con ayuda de IA (Claude, de Anthropic), bajo la dirección del autor. Los resultados se comparan con R, SciPy y statsmodels en las pruebas, y tres análisis fueron rehechos a ciegas por un segundo sistema de IA ([`verificacao/`](verificacao/)). Eso comprueba la reproducibilidad; no sustituye la revisión humana.
+
+**Empiece aquí:** [Hallazgos en una página](FINDINGS.md) (en inglés) · [Guía para revisores](REVIEW.md) (en inglés) · [Cómo contribuir](CONTRIBUTING.md)
 
 ---
 
@@ -35,13 +39,26 @@ Las mismas tres guías existen en [English](docs/en/) y [Português](docs/pt-BR/
 | Colocalización STX6 × eQTL cerebral (5 cohortes; 2,156 muestras) | **PP.H4 = 0.98** con los priors por defecto de `coloc`; 0.83 con p12 = 1e-6 |
 | Expresión cerebral (GSE160208) | 441 de 742 genes estimables con FDR < 0.05 |
 | miARN en sangre (GSE140069) | 89 → 1 significativo tras ajustar por edad, sexo y RIN |
-| Pruebas | 357, ninguna omitida en CI |
+| Pruebas | 358, ninguna omitida en CI |
 
 **Colocalización no es mediación.** PP.H4 = 0.98 respalda una variante causal compartida entre el riesgo de ECJ y la expresión de STX6, bajo un modelo de una sola variante causal. No demuestra que la expresión de STX6 cause la enfermedad, y reproduce —no descubre— lo que Jones et al. (2020) y Küçükali et al. (2025) ya publicaron.
 
 ## La corrección de noviembre de 2026
 
 La v0.4 afirmaba que la señal de STX6 **no** colocalizaba con la expresión de STX6 en el cerebro (H3 ≈ 0.995). Era falso, y el error estaba en nuestro propio código: el término H4 se multiplicaba por p1·p2·p12 en lugar de p12. Corregido y comprobado variante por variante contra `coloc.abf` 5.2.3 de R, el resultado es PP.H4 = 0.98. Cada número que cambió aparece, antes y después, en [`CORRECOES.md`](CORRECOES.md) (en portugués). El repositorio conserva el error registrado a propósito.
+
+## Ola 2 (diciembre de 2026, exploratoria)
+
+Análisis nuevos posteriores a la v0.5, todavía fuera del preprint. Cada uno fue rehecho a ciegas por un segundo análisis independiente, que reprodujo los números.
+
+| Pregunta | Respuesta | Informe |
+|---|---|---|
+| ¿La señal de PRNP va más allá del codón 129? | Sin segunda señal detectable: todo el locus se ajusta a un efecto solo genotípico del codón 129 (segundo SNP libre, p empírico 0,78) | [`research/onda2_prnp`](research/onda2_prnp/RELATORIO.md) |
+| ¿La colocalización con eQTL de PRNP en tejidos periféricos indica mediación por la expresión? | No: allí el eQTL de PRNP es el propio haplotipo del codón 129; en el cerebro el codón 129 no es eQTL de PRNP | ídem |
+| ¿Más expresión de PRNP en el cerebelo (variante independiente del 129) aumenta el riesgo? | Sin evidencia de aumento: OR 0,93 a 0,94 por DE, p 0,07 a 0,11 condicional al 129. Hipótesis, no hallazgo | ídem |
+| ¿La señal de riesgo en STX6 colocaliza con la expresión de STX6 en células mieloides? | En reposo, no (7 conjuntos, PP.H4 ≤ 0,14). En monocitos y macrófagos **estimulados**, sí, en dos estudios independientes (PP.H4 0,64 a 0,98), y allí el alelo de riesgo **disminuye** STX6, lo opuesto al cerebro | [`research/onda2_stx6`](research/onda2_stx6/RELATORIO.md) |
+
+El análisis de células estimuladas se eligió después de ver Open Targets, así que es exploratorio; colocalización no es mediación.
 
 ## Cómo reproducirlo
 
@@ -50,7 +67,7 @@ Python 3.12+ y cerca de 1 GB de disco.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + requirements.txt con versiones fijadas
-make test                    # 357 pruebas; el CI falla si alguna se omite
+make test                    # 358 pruebas; el CI falla si alguna se omite
 make dados-gwas              # descarga el GWAS (188 MB) y verifica el MD5
 make relatorios-offline      # análisis de cerebro y sangre, sin red
 make relatorios-gwas         # control de calidad del GWAS y colocalización
@@ -79,7 +96,7 @@ Para quien evalúa el trabajo, no solo la biología:
 | `tests/` | Pruebas que recalculan los resultados principales |
 | `corpus/` | Registro de evidencias: estudios, afirmaciones, evidencias, números, manifiesto |
 | `docs/` | Las tres guías de lectura, en tres idiomas |
-| `research/` | Estado del arte y notas de literatura |
+| `research/` | Estado del arte, notas de literatura y análisis de la ola 2 (`onda2_*`) |
 | `auditoria/` | Dosier de la auditoría de noviembre de 2026 |
 | `CORRECOES.md` | Correcciones v0.4 → v0.5 con valores de antes y después |
 
