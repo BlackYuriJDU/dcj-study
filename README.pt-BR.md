@@ -43,6 +43,19 @@ Os mesmos três guias existem em [English](docs/en/) e [Español](docs/es/).
 
 A v0.4 afirmava que o sinal de STX6 **não** colocalizava com a expressão de STX6 no cérebro (H3 ≈ 0,995). Estava errado, e o erro era do nosso próprio código: o termo H4 era multiplicado por p1·p2·p12 em vez de p12. Corrigido e conferido variante a variante contra o `coloc.abf` 5.2.3 do R, o resultado é PP.H4 = 0,98. Cada número que mudou está listado, antes e depois, em [`CORRECOES.md`](CORRECOES.md). O repositório mantém o erro registrado de propósito.
 
+## Onda 2 (dezembro de 2026, exploratória)
+
+Análises novas depois da v0.5, ainda fora do preprint. Cada uma foi refeita às cegas por uma segunda análise independente, que reproduziu os números.
+
+| Pergunta | Resposta | Relatório |
+|---|---|---|
+| O sinal do PRNP vai além do códon 129? | Sem segundo sinal detectável: o locus inteiro se ajusta a um efeito só genotípico do códon 129 (segundo SNP livre, p empírico 0,78) | [`research/onda2_prnp`](research/onda2_prnp/RELATORIO.md) |
+| A colocalização com eQTL de PRNP em tecidos periféricos indica mediação pela expressão? | Não: ali o eQTL de PRNP é o próprio haplótipo do códon 129; no cérebro o códon 129 não é eQTL de PRNP | idem |
+| Mais expressão de PRNP no cerebelo (variante independente do 129) aumenta o risco? | Sem evidência de aumento: OR 0,93 a 0,94 por DP, p 0,07 a 0,11 condicional ao 129. Hipótese, não achado | idem |
+| O sinal de risco em STX6 colocaliza com a expressão de STX6 em células mieloides? | Em repouso, não (7 conjuntos, PP.H4 ≤ 0,14). Em monócitos e macrófagos **estimulados**, sim, em dois estudos independentes (PP.H4 0,64 a 0,98), e lá o alelo de risco **diminui** STX6, o oposto do cérebro | [`research/onda2_stx6`](research/onda2_stx6/RELATORIO.md) |
+
+A análise das células estimuladas foi escolhida depois de ver o Open Targets, então é exploratória; colocalização não é mediação.
+
 ## Como reproduzir
 
 Python 3.12+ e cerca de 1 GB de disco.
@@ -79,7 +92,7 @@ Para quem avalia o trabalho, não só a biologia:
 | `tests/` | Testes que recalculam os resultados centrais |
 | `corpus/` | Livro-razão de evidências: estudos, afirmações, evidências, números, manifesto |
 | `docs/` | Os três guias de leitura, em três idiomas |
-| `research/` | Estado da arte e notas de literatura |
+| `research/` | Estado da arte, notas de literatura e análises da onda 2 (`onda2_*`) |
 | `auditoria/` | Dossiê da auditoria de novembro de 2026 |
 | `CORRECOES.md` | Correções v0.4 → v0.5 com valores de antes e depois |
 
