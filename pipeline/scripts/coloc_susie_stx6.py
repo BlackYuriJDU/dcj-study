@@ -370,7 +370,9 @@ def main():
     L += ["## Leitura", "", leitura("STX6"), leitura("KIAA1614")
           + (" O \"segundo eQTL escondido\" que a análise de uma variante não "
              "podia excluir não é o sinal do GWAS."
-             if resumo["KIAA1614"][2] and max(r["pp"][4] for r in resumo["KIAA1614"][2]) < 0.2
+             if resumo["KIAA1614"][2]
+             and max(r["pp"][4] for r in resumo["KIAA1614"][2]) < 0.2
+             and min(r["pp"][3] for r in resumo["KIAA1614"][2]) > 0.8
              else ""),
           "- **O que isto não mostra.** Colocalização não é mediação. Com LD "
           "de referência, um sinal secundário fraco do GWAS pode ficar abaixo "
