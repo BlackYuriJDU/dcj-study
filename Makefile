@@ -67,8 +67,8 @@ pdf:
 # --- Para revisores (REVIEW.md): precisa do GWAS (baixado aqui) e não de rede -
 # Refaz a meta-coloc cerebral do STX6 (§4.6), a do KIAA1614 e a tabela do STX6
 # em células mieloides (research/onda2_stx6), e confere contra os
-# arquivos do commit atual (HEAD). Só a data AAAA-MM-DD pode mudar. Deixa a
-# árvore de trabalho como estava (ver verificacao/scripts/revisao.sh).
+# arquivos do commit atual (HEAD), numa worktree temporária. Só a data
+# AAAA-MM-DD pode mudar. Não escreve no checkout (verificacao/scripts/revisao.sh).
 revisao: dados-gwas
 	sh verificacao/scripts/revisao.sh $(PY)
 

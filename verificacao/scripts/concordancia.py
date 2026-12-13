@@ -2,9 +2,9 @@
 """Compara as respostas cegas do Claude Science com os resultados do repositório.
 
 Uso (da raiz do repositório):
-    python3 -I verificacao/scripts/concordancia.py > /tmp/c.md && mv /tmp/c.md verificacao/CONCORDANCIA.md
+    t=$(mktemp) && python3 -I verificacao/scripts/concordancia.py > "$t" && mv "$t" verificacao/CONCORDANCIA.md
 
-(o relatório só é substituído se a conferência passar; numa falha, /tmp/c.md
+(o relatório só é substituído se a conferência passar; numa falha, "$t"
 guarda o diagnóstico)
 
 Só biblioteca padrão. Lê:
