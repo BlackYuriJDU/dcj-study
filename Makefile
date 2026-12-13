@@ -6,13 +6,15 @@
 #   make relatorios     regenera TODOS os relatórios e figuras das análises
 #                       (= relatorios-offline + relatorios-gwas + relatorios-rede)
 #   make pdf            regenera o PDF do preprint
+#   make revisao        para revisores: refaz a coloc do STX6 (cérebro e mieloides)
+#                       e falha se algum número divergir do que está versionado
 #   make clean          remove só derivados não versionados (nunca dados)
 
 PY := .venv/bin/python
 S  := pipeline/scripts
 
 .PHONY: install test dados-gwas conferir-dados relatorios relatorios-offline \
-        relatorios-gwas relatorios-rede pdf corpus aceite clean
+        relatorios-gwas relatorios-rede pdf corpus aceite revisao clean
 
 install:
 	python3 -m venv .venv
@@ -61,6 +63,14 @@ relatorios: relatorios-offline relatorios-gwas relatorios-rede
 
 pdf:
 	$(PY) $(S)/gera_preprint_pdf.py
+
+# --- Para revisores (REVIEW.md): precisa do GWAS (baixado aqui) e não de rede -
+# Refaz a meta-coloc cerebral do STX6 (§4.6), a do KIAA1614 e a tabela do STX6
+# em células mieloides (research/onda2_stx6), e confere contra os
+# arquivos do commit atual (HEAD), numa worktree temporária. Só a data
+# AAAA-MM-DD pode mudar. Não escreve no checkout (verificacao/scripts/revisao.sh).
+revisao: dados-gwas
+	sh verificacao/scripts/revisao.sh $(PY)
 
 # Camada de evidência: valida o ledger e o manifesto de release.
 corpus:
