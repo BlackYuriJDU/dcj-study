@@ -18,7 +18,7 @@ Trata-se de **auditoria e reprodução**, não de estudo de descoberta. A relaç
 | GSE160208 | GEO | 47 amostras de cérebro; painel NanoString de 800 genes | Painel de neuroinflamação por região |
 | GSE140069 | GEO | 57 casos, 48 controles; miRNA de sangue total | Idade, sexo e RIN disponíveis como covariáveis |
 | eQTL cerebral | eQTL Catalogue release 8 | GTEx v10 (DLPFC, cerebelo), CommonMind, ROSMAP, BrainSeq; 2.156 amostras | SHA-256 por arquivo em `pipeline/data/proveniencia_qtl.tsv` |
-| Referência de LD | 1000 Genomes fase 3 via Ensembl REST | Painéis ALL e EUR | Usada para agrupar variantes, não para fine-mapping conjunto |
+| Referência de LD | 1000 Genomes fase 3: Ensembl REST (painéis ALL e EUR) e VCF fase 3 (503 EUR, GRCh37) | 390 variantes do locus STX6 (388 no painel VCF) | Ensembl REST: agrupar variantes na massa credível por cluster. VCF EUR: matriz de LD do fine-mapping de múltiplos sinais (SuSiE-RSS + `coloc.susie`) |
 
 ## 3. Métodos
 

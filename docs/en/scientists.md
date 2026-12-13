@@ -18,7 +18,7 @@ This is an **audit and reproduction**, not a discovery study. The STX6 expressio
 | GSE160208 | GEO | 47 brain samples; NanoString 800-gene panel | Regional neuroinflammation panel |
 | GSE140069 | GEO | 57 cases, 48 controls; whole-blood miRNA | Age, sex and RIN available as covariates |
 | Brain eQTL | eQTL Catalogue release 8 | GTEx v10 (DLPFC, cerebellum), CommonMind, ROSMAP, BrainSeq; 2,156 samples | SHA-256 per file in `pipeline/data/proveniencia_qtl.tsv` |
-| LD reference | 1000 Genomes phase 3 via Ensembl REST | ALL and EUR panels | Used for clustering, not for joint fine-mapping |
+| LD reference | 1000 Genomes phase 3: Ensembl REST (ALL and EUR panels) and phase 3 VCF (503 EUR, GRCh37) | 390 variants of the STX6 locus (388 in the VCF panel) | Ensembl REST: clustering for cluster-level credible mass. EUR VCF: LD matrix for multi-signal fine-mapping (SuSiE-RSS + `coloc.susie`) |
 
 ## 3. Methods
 

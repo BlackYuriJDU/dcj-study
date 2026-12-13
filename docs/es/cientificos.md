@@ -18,7 +18,7 @@ Es una **auditoría y reproducción**, no un estudio de descubrimiento. La relac
 | GSE160208 | GEO | 47 muestras de cerebro; panel NanoString de 800 genes | Panel de neuroinflamación por región |
 | GSE140069 | GEO | 57 casos, 48 controles; miARN de sangre total | Edad, sexo y RIN disponibles como covariables |
 | eQTL cerebral | eQTL Catalogue release 8 | GTEx v10 (DLPFC, cerebelo), CommonMind, ROSMAP, BrainSeq; 2,156 muestras | SHA-256 por archivo en `pipeline/data/proveniencia_qtl.tsv` |
-| Referencia de LD | 1000 Genomes fase 3 vía Ensembl REST | Paneles ALL y EUR | Usada para agrupar variantes, no para fine-mapping conjunto |
+| Referencia de LD | 1000 Genomes fase 3: Ensembl REST (paneles ALL y EUR) y VCF fase 3 (503 EUR, GRCh37) | 390 variantes del locus STX6 (388 en el panel VCF) | Ensembl REST: agrupar variantes en la masa creíble por clúster. VCF EUR: matriz de LD del fine-mapping de múltiples señales (SuSiE-RSS + `coloc.susie`) |
 
 ## 3. Métodos
 
