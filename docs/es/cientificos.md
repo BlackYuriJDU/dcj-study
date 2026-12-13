@@ -18,7 +18,7 @@ Es una **auditoría y reproducción**, no un estudio de descubrimiento. La relac
 | GSE160208 | GEO | 47 muestras de cerebro; panel NanoString de 800 genes | Panel de neuroinflamación por región |
 | GSE140069 | GEO | 57 casos, 48 controles; miARN de sangre total | Edad, sexo y RIN disponibles como covariables |
 | eQTL cerebral | eQTL Catalogue release 8 | GTEx v10 (DLPFC, cerebelo), CommonMind, ROSMAP, BrainSeq; 2,156 muestras | SHA-256 por archivo en `pipeline/data/proveniencia_qtl.tsv` |
-| Referencia de LD | 1000 Genomes fase 3 vía Ensembl REST | Paneles ALL y EUR | Usada para agrupar variantes, no para fine-mapping conjunto |
+| Referencia de LD | 1000 Genomes fase 3: Ensembl REST (paneles ALL y EUR) y VCF fase 3 (503 EUR, GRCh37) | 390 variantes del locus STX6 (388 en el panel VCF) | Ensembl REST: agrupar variantes en la masa creíble por clúster. VCF EUR: matriz de LD del fine-mapping de múltiples señales (SuSiE-RSS + `coloc.susie`) |
 
 ## 3. Métodos
 
@@ -67,7 +67,7 @@ La región está en LD casi perfecto. Si las 390 variantes fueran intercambiable
 ## 5. Interpretación
 
 - **Colocalización no es mediación.** PP.H4 respalda una variante causal compartida bajo un modelo de una sola variante causal. No sitúa la expresión de STX6 en la vía causal.
-- **Este análisis no decide el gen diana.** En Open Targets Platform (versión de datos 26.12), el mismo conjunto creíble del GWAS también colocaliza con eQTL cerebrales del gen vecino KIAA1614 (H4 ≈ 0.97), y las puntuaciones locus-to-gene favorecen a STX6 (0.47) sobre KIAA1614 (0.15). Compartir la variante con la expresión de un gen no excluye a otro. Con el mismo pipeline, los mismos conjuntos y los mismos priors que STX6, el meta-eQTL de KIAA1614 apunta a otra variante (H3 = 0.9997, H4 = 4×10⁻⁶); solo GTEx v10 DLPFC por sí solo da H4 = 0.81. No se descarta un segundo eQTL de KIAA1614, más débil, oculto por el modelo de una variante causal (`relatorio_coloc_kiaa1614.md`).
+- **Este análisis no decide el gen diana.** En Open Targets Platform (versión de datos 26.12), el mismo conjunto creíble del GWAS también colocaliza con eQTL cerebrales del gen vecino KIAA1614 (H4 ≈ 0.97), y las puntuaciones locus-to-gene favorecen a STX6 (0.47) sobre KIAA1614 (0.15). Compartir la variante con la expresión de un gen no excluye a otro. Con el mismo pipeline, los mismos conjuntos y los mismos priors que STX6, el meta-eQTL de KIAA1614 apunta a otra variante (H3 = 0.9997, H4 = 4×10⁻⁶); solo GTEx v10 DLPFC por sí solo da H4 = 0.81. Admitiendo varias señales por rasgo (SuSiE-RSS + `coloc.susie`, LD de referencia 1000G EUR; `relatorio_coloc_susie_stx6.md`), el eQTL de KIAA1614 tiene cuatro conjuntos creíbles y ninguno colocaliza con el GWAS (H4 máximo = 0.0101 con p12 = 5×10⁻⁶, el valor por defecto de `coloc.susie`; 0.0200 con p12 = 10⁻⁵), mientras que STX6 mantiene una señal por rasgo y H4 = 0.96 (0.98 con p12 = 10⁻⁵). Los datos apuntan a STX6, no a KIAA1614; el LD de referencia puede crear u ocultar señales, y solo el LD de la propia muestra cerraría la pregunta.
 - La caída de 89 a 1 en GSE140069 indica que la señal sin ajuste está en gran parte confundida por la edad; no mide una proporción del efecto atribuible a la edad.
 
 ## 6. La corrección v0.4 → v0.5
@@ -76,8 +76,8 @@ La v0.4 reportaba H3 ≈ 0.995 (sin colocalización). Dos copias de la misma com
 
 ## 7. Limitaciones
 
-- Solo estadísticas resumidas. El fine-mapping conjunto de múltiples señales (SuSiE-RSS, FINEMAP) necesita LD de la propia muestra; el LD de referencia de 1000G es una aproximación, por eso la masa se reporta por clúster.
-- `coloc.abf` supone como máximo una variante causal por rasgo; aún no se han ejecutado `coloc.susie` ni análisis condicional.
+- Solo estadísticas resumidas. El fine-mapping de múltiples señales (SuSiE-RSS) usa LD de referencia (503 europeos de 1000G), no de la propia muestra; la discordancia entre z y LD puede crear u ocultar señales (λ = 0.004 en el GWAS, 0.095 en el meta-eQTL de STX6). Encontrar una sola señal en el GWAS no excluye una 2ª señal débil: en simulación (ruido alrededor de un z marginal esperado de 3, 4, 5 y 6; los conteos no están condicionados al z observado), SuSiE-RSS encuentra la 2ª señal junto a la del líder en 25, 63, 112 y 141 de 200 veces (`relatorio_poder_segundo_sinal_stx6.md`; una verificación ciega en R dio 37, 67, 111 y 149).
+- `coloc.abf` supone como máximo una variante causal por rasgo; `coloc.susie` (issue #10) relaja esto y da H4 = 0.96 para STX6, pero depende del LD de referencia.
 - Sin las 59 variantes palindrómicas, el PP.H4 queda en 0,981 (0,836 con p12 = 10⁻⁶): el resultado no depende de ellas (`relatorio_coloc_meta_stx6.md`).
 - Los dos tejidos de GTEx comparten donantes. La cuadrícula discreta evaluó independencia, ρ estimado = 0,26, 0,50, 0,90, 0,97 y la prueba de estrés 0,99, además de los análisis con un solo tejido. En los puntos probados hasta 0,97, PP.H4 se mantiene en 0,979 o más; con un solo tejido GTEx queda entre 0,9795 y 0,9796; con ρ = 0,99 baja a 0,5973. La cuadrícula no demuestra resultados para todos los valores intermedios ni establece un umbral continuo entre 0,97 y 0,99. El ρ = 0,26 estimado procede de un subconjunto de variantes nulas seleccionado por sus propios valores z y puede estar sesgado; debe tratarse como un escenario de sensibilidad, no como una estimación definitiva de la correlación real de los errores (`relatorio_coloc_meta_stx6.md`).
 - Tejido adulto en bulk (DLPFC, cerebelo) aproxima, pero no es, el tejido afectado en la ECJ.
