@@ -79,14 +79,15 @@ boot = np.array(boot); m['z_sombra_sd'] = boot.std(0)
 m['resid'] = m.z_alt - m.z_sombra
 m['resid_pad'] = m.resid / np.sqrt(1 + m.z_sombra_sd**2)
 top_obs = m.loc[m.z_alt.abs().idxmax()]; top_exp = m.loc[m.z_sombra.abs().idxmax()]
+_id = lambda v: None if pd.isna(v) or v == '' else str(v)   # JSON válido: sem NaN
 res = dict(rMM_vs_MV=rMM, rVV_vs_MV=rVV, freq_129_MM_MV_VV=pg.tolist(),
            z129_obs=z129_obs, z129_sombra=float(zexp[i129]), z_het_alvo=float(z_het_obs),
            z_het_sombra=float(-z_het(rMM, rVV)), n_snps=int(len(m)),
            sombra=resumo('z_sombra'), aditivo_LD=resumo('z_aditivo'),
-           lider_obs=dict(pos=int(top_obs.pos), id=top_obs.id, z=float(top_obs.z_alt), z_sombra=float(top_obs.z_sombra)),
-           lider_sombra=dict(pos=int(top_exp.pos), id=top_exp.id, z=float(top_exp.z_alt), z_sombra=float(top_exp.z_sombra)),
+           lider_obs=dict(pos=int(top_obs.pos), id=_id(top_obs.id), z=float(top_obs.z_alt), z_sombra=float(top_obs.z_sombra)),
+           lider_sombra=dict(pos=int(top_exp.pos), id=_id(top_exp.id), z=float(top_exp.z_alt), z_sombra=float(top_exp.z_sombra)),
            max_resid_pad=float(m.resid_pad.abs().max()),
            n_resid_pad_maior_4=int((m.resid_pad.abs() > 4).sum()))
-json.dump(res, open(out + '_resumo.json', 'w'), indent=1, default=float)
+json.dump(res, open(out + '_resumo.json', 'w'), indent=1, default=float, allow_nan=False)
 m[['pos','id','ref','alt','af','z_alt','z_sombra','z_sombra_sd','z_aditivo','r_129','resid','resid_pad']].to_csv(out + '_por_snp.tsv', sep='\t', index=False)
-print(json.dumps(res, indent=1, default=float))
+print(json.dumps(res, indent=1, default=float, allow_nan=False))

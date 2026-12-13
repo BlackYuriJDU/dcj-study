@@ -17,7 +17,8 @@ def imp(target, col):
     var0 = float(w @ R[:-1,:-1] @ w)          # variância de z_imp sob H0 (LD sem regularização)
     return float(w @ obs[col].to_numpy()), float(w @ Stg), len(obs), var0
 z, q, n, v0 = imp(alvo, 'z_alt')
-# z de teste = z_imp/sqrt(var0); efeito sem viés: E[z_imp] = q * z_verdadeiro
+# z de teste = z_imp/sqrt(var0). z_imp/q só é o efeito do alvo sem viés se o alvo for o único sinal da
+# janela; aqui o 129 (a 85,7 kb) também é. Para o efeito condicional ao 129 use impg_condicional.py.
 print(f"alvo {alvo}: z_imp_bruto={z:.3f} r2_pred={q:.3f} var0={v0:.3f} z_padronizado={z/np.sqrt(v0):.3f} "
       f"z_escala_verdadeira={z/q:.3f} (EP {np.sqrt(v0)/q:.3f}) n_snps={n} lambda={lam}")
 # calibração: deixar de fora SNPs observados com MAF>0,05 a até 50 kb do alvo e comparar
