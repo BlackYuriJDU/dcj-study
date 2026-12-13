@@ -20,7 +20,7 @@ A MAF publicada pelo eQTL Catalogue é calculada nos indivíduos do próprio con
 | KIAA1614 | GTEx_v10 DLPFC (QTD000176) | 268 | 0.000 | 175 **≠** | 0.993 | 582 |
 | KIAA1614 | GTEx_v10 cerebelo (QTD000166) | 263 | 0.002 | 209 **≠** | 0.987 | 606 |
 
-Os três conjuntos fora do GTEx servem de controle positivo: o n da metadata é exatamente o n inferido. Nos dois GTEx, o n inferido é o tamanho amostral do **GTEx v8** (córtex frontal BA9 = 175; cerebelo = 209), embora a metadata r8 rotule os conjuntos como GTEx_v10 com 268 e 263. Os arquivos que baixamos foram calculados em menos doadores do que a metadata indica. A conclusão vale para os arquivos (o que entra na análise), não para o que o eQTL Catalogue pretendia publicar.
+Os três conjuntos fora do GTEx servem de controle positivo: o n da metadata é exatamente o n inferido. Nos dois GTEx, o n inferido é o tamanho amostral do **GTEx v8** (córtex frontal BA9 = 175; cerebelo = 209), embora a metadata r8 rotule os conjuntos como GTEx_v10 com 268 e 263. O erro é nosso, não do eQTL Catalogue: o r8 reprocessa o GTEx v10 mantendo os mesmos IDs de conjunto do v8, e, segundo os mantenedores (issue #58 de eQTL-Catalogue/eQTL-Catalogue-resources), a metadata r8 já é pública mas as sumstats r8 do GTEx ainda não estavam no FTP. Os arquivos que baixamos com esses IDs são, portanto, os do release 7 (GTEx v8), e o n certo para eles é o da metadata r7.
 
 ### Efeito na meta do STX6
 
@@ -67,4 +67,5 @@ Teste de sinal: para variantes com |r| ≥ 0,3 com o líder (chr1:180.961.245, z
 
 - Citar a meta cerebral do STX6 como 2.009 amostras pelos arquivos (2.156 pela metadata r8).
 - Não usar OR/IC nem EAF deste GWAS para orientar alelos ou calcular z; usar β e EP.
-- Avisar o eQTL Catalogue (rótulo GTEx_v10 em arquivos do v8) e os mantenedores do GWAS Catalog (EAF trocada; OR/IC inconsistentes com p) — só com aprovação do Arthur, que envia.
+- Quando as sumstats r8 (GTEx v10) do GTEx forem publicadas, baixar de novo e refazer a meta: os SHA-256 da proveniência denunciam a troca.
+- Avisar os mantenedores do GWAS Catalog (EAF trocada; OR/IC inconsistentes com p) — só com aprovação do Arthur, que envia.

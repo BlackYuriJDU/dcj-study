@@ -9,8 +9,8 @@ o resultado principal, mas precisavam ser medidas e registradas.
    indivíduos do conjunto, ou seja MAF = k/(2n) com k inteiro. O menor n que
    torna (quase) todas as MAFs múltiplos de 1/(2n) é o n que gerou o arquivo.
    Comparamos com o n da metadata r8 (coluna n_amostras da proveniência).
-   Para os dois GTEx, a metadata diz "GTEx_v10" com 268 e 263, mas os arquivos
-   são do GTEx v8 (175 e 209). A meta do STX6 é refeita com esses n.
+   Para os dois GTEx, a metadata r8 diz "GTEx_v10" com 268 e 263, mas os
+   arquivos no FTP com esses IDs são os do release 7 (GTEx v8: 175 e 209). A meta do STX6 é refeita com esses n.
    O n só entra no sdY estimado e no ρ máximo do cenário GLS de doadores em
    comum; o fator de Bayes principal (sdY = 1) não depende de n.
 
@@ -298,10 +298,13 @@ def main() -> None:
           "da metadata é exatamente o n inferido. Nos dois GTEx, o n inferido "
           "é o tamanho amostral do **GTEx v8** (córtex frontal BA9 = 175; "
           "cerebelo = 209), embora a metadata r8 rotule os conjuntos como "
-          "GTEx_v10 com 268 e 263. Os arquivos que baixamos foram calculados "
-          "em menos doadores do que a metadata indica. A conclusão vale para "
-          "os arquivos (o que entra na análise), não para o que o eQTL "
-          "Catalogue pretendia publicar.", "",
+          "GTEx_v10 com 268 e 263. O erro é nosso, não do eQTL Catalogue: o "
+          "r8 reprocessa o GTEx v10 mantendo os mesmos IDs de conjunto do v8, "
+          "e, segundo os mantenedores (issue #58 de "
+          "eQTL-Catalogue/eQTL-Catalogue-resources), a metadata r8 já é "
+          "pública mas as sumstats r8 do GTEx ainda não estavam no FTP. Os "
+          "arquivos que baixamos com esses IDs são, portanto, os do release 7 "
+          "(GTEx v8), e o n certo para eles é o da metadata r7.", "",
           "### Efeito na meta do STX6", "",
           "| | n da metadata | n inferido |", "|---|---|---|",
           f"| Soma dos n | {_br(base['n_total'])} | {_br(inferido['n_total'])} |",
@@ -364,9 +367,11 @@ def main() -> None:
           f"amostras pelos arquivos ({_br(base['n_total'])} pela metadata r8).",
           "- Não usar OR/IC nem EAF deste GWAS para orientar alelos ou "
           "calcular z; usar β e EP.",
-          "- Avisar o eQTL Catalogue (rótulo GTEx_v10 em arquivos do v8) e os "
-          "mantenedores do GWAS Catalog (EAF trocada; OR/IC inconsistentes "
-          "com p) — só com aprovação do Arthur, que envia.", ""]
+          "- Quando as sumstats r8 (GTEx v10) do GTEx forem publicadas, baixar "
+          "de novo e refazer a meta: os SHA-256 da proveniência denunciam a "
+          "troca.",
+          "- Avisar os mantenedores do GWAS Catalog (EAF trocada; OR/IC "
+          "inconsistentes com p) — só com aprovação do Arthur, que envia.", ""]
     saida = REPORTS / "relatorio_conferencia_n_qtl_gwas.md"
     saida.write_text("\n".join(L), encoding="utf-8")
     print(f"[OK] {saida.relative_to(RAIZ)}")

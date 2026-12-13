@@ -316,8 +316,11 @@ Conferência planejada como C1 na onda 2. Script, testes e números:
 **G8 revisto.** A MAF publicada pelo eQTL Catalogue é k/(2n). Nos caches do GTEx DLPFC
 (QTD000176) e cerebelo (QTD000166) ela só fecha com n = 175 e 209, os tamanhos do **GTEx v8**,
 embora a metadata r8 rotule os conjuntos como GTEx_v10 com 268 e 263. Nos outros três conjuntos o
-n da metadata fecha exatamente (controle positivo). A coluna `n_amostras` da proveniência continua
-sendo o que a metadata diz; o número de amostras que de fato gerou os arquivos é outro.
+n da metadata fecha exatamente (controle positivo). O erro foi nosso, não do eQTL Catalogue: o r8
+mantém os IDs de conjunto do GTEx v8 para o v10, e as sumstats r8 do GTEx ainda não estavam no FTP
+(issue #58 de eQTL-Catalogue/eQTL-Catalogue-resources); os arquivos que baixamos são os do release 7.
+A coluna `n_amostras` da proveniência continua registrando a metadata r8; o número de amostras que
+de fato gerou os arquivos é o do release 7.
 
 | Resultado | Antes | Depois |
 |---|---|---|

@@ -17,7 +17,7 @@ This is an **audit and reproduction**, not a discovery study. The STX6 expressio
 | GWAS GCST90001389 | GWAS Catalog | 4,110 sCJD cases / 13,569 controls; 6,314,492 variants; GRCh37 | Discovery-stage summary statistics; MD5 `071790d80ccae0b41adabc7e0eefbf53` |
 | GSE160208 | GEO | 47 brain samples; NanoString 800-gene panel | Regional neuroinflammation panel |
 | GSE140069 | GEO | 57 cases, 48 controls; whole-blood miRNA | Age, sex and RIN available as covariates |
-| Brain eQTL | eQTL Catalogue release 8 | GTEx (DLPFC, cerebellum; labelled v10, but the files use the 175 and 209 GTEx v8 donors), CommonMind, ROSMAP, BrainSeq; 2,009 samples | SHA-256 per file in `pipeline/data/proveniencia_qtl.tsv` |
+| Brain eQTL | eQTL Catalogue release 8 | GTEx (DLPFC, cerebellum; r8 metadata says v10, but the files currently on the FTP are the release-7 GTEx v8 ones, 175 and 209 donors), CommonMind, ROSMAP, BrainSeq; 2,009 samples | SHA-256 per file in `pipeline/data/proveniencia_qtl.tsv` |
 | LD reference | 1000 Genomes phase 3 via Ensembl REST | ALL and EUR panels | Used for clustering, not for joint fine-mapping |
 
 ## 3. Methods

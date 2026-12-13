@@ -13,7 +13,7 @@
 | GTEx_v10 DLPFC (QTD000176) | 268 | 582 | 549 | 33 | 0 | 44 | 0.81 |
 | GTEx_v10 cerebelo (QTD000166) | 263 | 606 | 573 | 33 | 0 | 45 | 1.00 |
 
-Os tamanhos amostrais da tabela vêm da metadata oficial r8 (GTEx: 268 e 263; total 2.156). Os arquivos do GTEx, porém, foram calculados nos doadores do GTEx v8 (175 e 209; total 2.009), como mostra a granularidade das MAFs (`relatorio_conferencia_n_qtl_gwas.md`); com esses n o sdY estimado cai e o cenário GLS de ρ máximo fica menos extremo. Os n não entram no fator de Bayes, que é calculado a partir de β e erro-padrão. *sdY estimado* = √mediana(EP²·2n·MAF·(1−MAF)), a mesma estimativa do `coloc`; valores abaixo de 1 são esperados porque o EP reflete a variância residual depois das covariáveis. A análise usa sdY = 1 (expressão normalizada antes do mapeamento); a tabela de sensibilidade a W abaixo cobre o intervalo correspondente.
+Os tamanhos amostrais da tabela vêm da metadata oficial r8 (GTEx: 268 e 263; total 2.156). Os arquivos do GTEx, porém, são os do release 7, calculados nos doadores do GTEx v8 (175 e 209; total 2.009), porque as sumstats r8 do GTEx ainda não estão no FTP; é o que mostra a granularidade das MAFs (`relatorio_conferencia_n_qtl_gwas.md`); com esses n o sdY estimado cai e o cenário GLS de ρ máximo fica menos extremo. Os n não entram no fator de Bayes, que é calculado a partir de β e erro-padrão. *sdY estimado* = √mediana(EP²·2n·MAF·(1−MAF)), a mesma estimativa do `coloc`; valores abaixo de 1 são esperados porque o EP reflete a variância residual depois das covariáveis. A análise usa sdY = 1 (expressão normalizada antes do mapeamento); a tabela de sensibilidade a W abaixo cobre o intervalo correspondente.
 
 ## Harmonização
 
