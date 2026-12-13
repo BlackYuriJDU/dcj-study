@@ -51,6 +51,9 @@ O Open Targets 26.12 dá o mesmo quadro por outro método (COLOC_PIP_ECAVIAR): H
 
 ## 5. Limitações
 
+- Os três conjuntos do Alasoo vêm das mesmas 84 pessoas, e o Fairfax e o Quach repetem doadores entre condições. Por isso a replicação independente conta por estudo (Fairfax e Nedelec), não por conjunto.
+- BrainSeq, Quach, Perez e Nedelec têm ancestralidade mista. Neles, a MAF do eQTL discorda da do GWAS em dezenas de variantes, o que indica LD diferente do europeu.
+
 - O bloco estimulado foi definido depois de ver o Open Targets, então não é confirmatório. O bloco naive era pré-definido e deu nulo.
 - O coloc ABF supõe uma variante causal; o 1q25 pode ter mais de uma (ver issue #10, coloc.susie).
 - O Fairfax é microarray de uma sonda; o Nedelec é RNA-seq. Os n são de 163 a 420.
@@ -58,14 +61,18 @@ O Open Targets 26.12 dá o mesmo quadro por outro método (COLOC_PIP_ECAVIAR): H
 - O offset b38→b37 constante (−30.864) foi validado para a região de STX6 no pipeline principal.
 - Micróglia (n 104) tem pouco poder.
 
-## 6. Próximos testes
+## 6. Conferência independente
+
+O Arthur rodou o prompt cego no Claude Science (13/12/2026), com liftover pela cadeia hg38ToHg19 da UCSC (pyliftover) em vez do offset. As 1.168 posições mapearam com o mesmo deslocamento de 30.864. Os 21 conjuntos reproduziram PP.H3, PP.H4 (com os dois p12) e o z no líder até a terceira casa decimal. Os pontos novos da conferência estão no §5. A conferência também registrou que `beta` e `odds_ratio` do GWAS discordam de sinal em cerca de 10% das variantes; aqui só se usa `beta`, que é coerente com o EP e o p (ver `research/onda2_prnp`).
+
+## 7. Próximos testes
 
 1. coloc.susie nos conjuntos estimulados, para ver se a variante colocalizada é a mesma do cérebro.
 2. Testar a interação do eQTL com o estímulo nos dados do Fairfax (efeito no LPS menos no naive) e conferir se o sentido se mantém.
 3. Ler Küçükali 2025 e os GWAS de PSP (o alelo de risco de STX6 é compartilhado) procurando resultados em células imunes.
 4. Conferir no Claude Science, às cegas, a tabela do §3.
 
-## 7. Reprodução
+## 8. Reprodução
 
 ```bash
 cd research/onda2_stx6
