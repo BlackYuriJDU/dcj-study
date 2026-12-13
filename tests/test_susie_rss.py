@@ -9,6 +9,7 @@ Três níveis:
    0.14.2 + coloc 5.2.3 (pipeline/data/*_coloc_susie_R_output.tsv), e o
    relatório versionado contra o que o script gera.
 """
+import csv
 import gzip
 import math
 import random
@@ -294,7 +295,7 @@ def test_poder_numeros_do_manuscrito_e_guias_saem_do_tsv():
     man = " ".join((BASE / "preprint/manuscrito_preprint.md").read_text(
         encoding="utf-8").split())
     assert f"lead's in {nosso} of 200 runs" in man
-    assert f"blind independent run in R gave {cs}." in man
+    assert f"blind independent run in R (its per-simulation table is versioned) gave {cs}." in man
     assert f"({res[('painel', 5)]} of 200 simulated signals of marginal z = 5" in man
     assert "(one spurious second signal in 200 single-signal runs)" in man
     assert res[("painel", 0)] == 1
@@ -337,3 +338,27 @@ def test_conferidor_recusa_fracao_e_n_cs_errado(tmp_path, monkeypatch, traco, q,
     monkeypatch.setattr(X, "saida_r", lambda gene: arq)
     with pytest.raises(SystemExit, match=msg):
         X.conferir("stx6", kriging=False)
+
+
+def test_contagens_do_claude_science_saem_da_tabela_versionada():
+    """CLAUDE_SCIENCE (citado no relatório, manuscrito e guias) é recontado
+    da tabela por simulação que a conferência cega produziu, com o desfecho
+    principal deste projeto (líder em um conjunto e 2º sinal em outro)."""
+    import hashlib
+    import poder_segundo_sinal_stx6 as P
+    arq = BASE / "pipeline/data/claude_science_p3_simulacoes.csv"
+    assert hashlib.sha256(arq.read_bytes()).hexdigest() == \
+        "c6b2399dff6889469e5cb8d5f7f4bdb5bf9f455c26db6b8f6f052dca44fb39b6"
+    with arq.open(encoding="utf-8") as fh:
+        linhas = list(csv.DictReader(fh))
+    cond = {"R do painel": "painel", "R bootstrap": "bootstrap"}
+    for (c, t), (estrito, recuperada) in P.CLAUDE_SCIENCE.items():
+        g = [r for r in linhas if cond[r["LD_no_ajuste"]] == c
+             and int(r["z_marginal_2o"]) == t]
+        assert len(g) == P.NSIM_CLAUDE_SCIENCE
+        if t == 0:
+            assert sum(int(r["n_CS"]) >= 2 for r in g) == estrito == recuperada
+        else:
+            assert sum(r["segundo_detectado"] == "1" for r in g) == recuperada
+            assert sum(r["segundo_detectado"] == "1" and r["lead_em_CS"] == "1"
+                       for r in g) == estrito

@@ -40,7 +40,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
 import sys
+import tempfile
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -281,14 +283,27 @@ def main(argv=None):
     tarefas = [(c, t, i) for c in CONDICOES for t in TS for i in range(1, a.nsim + 1)]
     with Pool(a.proc, initializer=_init) as pool:
         linhas = pool.map(simular, tarefas, chunksize=4)
+    # TSV e relatório são montados num diretório temporário próprio desta
+    # execução e só então promovidos juntos: uma interrupção não deixa TSV
+    # parcial nem TSV novo ao lado de relatório velho.
     REPORTS.mkdir(exist_ok=True)
-    with SAIDA_TSV.open("w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, CAMPOS, delimiter="\t", lineterminator="\n")
-        w.writeheader()
-        w.writerows(linhas)
-    linhas = ler_tsv()
-    _init()
-    escrever_md(linhas, a.nsim)
+    global SAIDA_MD
+    final_md = SAIDA_MD
+    with tempfile.TemporaryDirectory(dir=REPORTS, prefix=".poder.") as tmp:
+        tsv = Path(tmp) / SAIDA_TSV.name
+        with tsv.open("w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, CAMPOS, delimiter="\t", lineterminator="\n")
+            w.writeheader()
+            w.writerows(linhas)
+        linhas = ler_tsv(tsv)
+        _init()
+        SAIDA_MD = Path(tmp) / final_md.name
+        try:
+            escrever_md(linhas, a.nsim)
+        finally:
+            md_tmp, SAIDA_MD = SAIDA_MD, final_md
+        os.replace(tsv, SAIDA_TSV)
+        os.replace(md_tmp, SAIDA_MD)
     for r in resumir(linhas):
         print(r)
     print(f"gravado {SAIDA_MD}")

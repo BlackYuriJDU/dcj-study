@@ -281,7 +281,7 @@ switch. Reference LD can create or hide signals: a weak secondary GWAS signal co
 In 200 simulations per scenario with a second GWAS signal at a variant with r² < 0.2 to the lead
 (`relatorio_poder_segundo_sinal_stx6.md`), SuSiE-RSS found it as a second credible set next to the
 lead's in 25, 63, 112 and 141 of 200 runs for expected marginal z of 3, 4, 5 and 6 (one spurious
-second signal in 200 single-signal runs); a blind independent run in R gave 37, 67, 111 and 149. The
+second signal in 200 single-signal runs); a blind independent run in R (its per-simulation table is versioned) gave 37, 67, 111 and 149. The
 single GWAS signal therefore does not exclude a secondary signal of marginal z up to about 6. In addition, the meta-eQTL, which combines cohorts with different variant coverage, does not have a single
 sample size. Within these limits, the data point to STX6 rather than KIAA1614 as the gene whose
 brain expression shares the GWAS signal; this is colocalization, not mediation.
