@@ -5,7 +5,7 @@
   "track": "public",
   "status": "draft",
   "generated_at": "2026-10-22",
-  "regenerated_at": "2026-12-10",
+  "regenerated_at": "2026-12-11",
   "approved_by": null,
   "approved_at": null,
   "files": [
@@ -46,12 +46,16 @@
       "sha256": "sha256:a24795767476bc8b2c1d511e1b32e4f292f47d75faf6fa371f9cd88772ed295c"
     },
     {
+      "path": "corpus/claims/sangue-metilacao.md",
+      "sha256": "sha256:154f4d508cc404fc2679f67858499d683b568bd47c3174c9e7870b958146288d"
+    },
+    {
       "path": "corpus/evidence/README.md",
       "sha256": "sha256:69c086c4bd442f9398cf990b68350813ceaa16f5a0fbda84b0b8c025fbf02e2b"
     },
     {
       "path": "corpus/evidence/evidence.jsonl",
-      "sha256": "sha256:9dd5cc07b11fb1aa3f5d1600fae189647edc6b4b79cb65b4c8a1be0e8f8d2d53"
+      "sha256": "sha256:4e536ffd6b7af7434f50eb0c106b0cce5f43511676ee41f47788f8e7983fa45d"
     },
     {
       "path": "corpus/evidence/external/cad5-ko.json",
@@ -102,8 +106,12 @@
       "sha256": "sha256:e3ab850478747c6e1bb81dcd2c25d70e417c2a4cc1025a905b56c400db178fb7"
     },
     {
+      "path": "corpus/findings/sangue-metilacao.md",
+      "sha256": "sha256:74edf306f4dde2c99df775dcfdd325e493495c9d9e277a339dd78fab18ec91d0"
+    },
+    {
       "path": "corpus/numbers.json",
-      "sha256": "sha256:89deb9199b966e0b6ce3c51330bfaa836904b040d593d3c88091e2f055124250"
+      "sha256": "sha256:5acc64cc1c37136272ed006cb78532568f171ab16e544e57ac68196b38933303"
     },
     {
       "path": "corpus/releases/README.md",
@@ -111,7 +119,7 @@
     },
     {
       "path": "corpus/studies/INDEX.md",
-      "sha256": "sha256:8a8b2744afe9fb6a6b7e1f97d31385ff9dd54384358a416098160ff2da7be97b"
+      "sha256": "sha256:f5616dac8760cea840f52eeeeb5cea6b83232548ed1fb680052176f81fa1725a"
     },
     {
       "path": "corpus/studies/cad5-ko.md",
@@ -140,6 +148,10 @@
     {
       "path": "corpus/studies/prion-integrated.md",
       "sha256": "sha256:d763027cc3fd404bb49119dabbe2ba07565a137cd68a72e95598c9b552049ff2"
+    },
+    {
+      "path": "corpus/studies/sangue-metilacao.md",
+      "sha256": "sha256:fb3a637427b0650bb7542c4b946badc3d311f01e10455d0a9bdf23219e6977e1"
     },
     {
       "path": "corpus/validation/README.md",

@@ -1,0 +1,2 @@
+Calibração: estudos com 3 credible sets = 804; fração com P ≤ 0.0172 (P da sCJD sob independência) = 0.0162; só SuSiE-inf: 0.0318 (n=157); fração com ≥ 2 positivos = 0.0473
+Intercepto aleatório de estudo: tau = 0.449 (-LL 37822.4 contra 38009.6 com tau = 0); sCJD P(X ≥ 2) = 0.0225 (independente: 0.0172)
