@@ -11,6 +11,10 @@
 # Uso: sh verificacao/scripts/revisao.sh <python>
 set -eu
 RAIZ=$(git rev-parse --show-toplevel)
+# Variáveis herdadas do git (p. ex. GIT_INDEX_FILE num hook) fariam a worktree
+# temporária escrever no índice ou no repositório do usuário.
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_OBJECT_DIRECTORY \
+	GIT_ALTERNATE_OBJECT_DIRECTORIES GIT_PREFIX
 PY=${1:-.venv/bin/python}
 case $PY in /*) ;; */*) PY=$RAIZ/$PY ;; esac
 GWAS=pipeline/data/GCST90001389_buildGRCh37.tsv.gz
@@ -30,6 +34,8 @@ trap 'exit 130' INT TERM
 git -C "$RAIZ" worktree add -q --detach "$WT" "$REV"
 ln -s "$RAIZ/$GWAS" "$WT/$GWAS"
 cd "$WT"
+# O GWAS precisa ser exatamente o arquivo fixado (MD5 em pipeline/lib/gwas_fonte.py).
+"$PY" pipeline/scripts/obter_gwas.py --conferir
 
 data() { sed -E 's/20[0-9]{2}-[0-9]{2}-[0-9]{2}/AAAA-MM-DD/g'; }
 
