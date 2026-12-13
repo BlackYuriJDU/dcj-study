@@ -2,7 +2,10 @@
 """Compara as respostas cegas do Claude Science com os resultados do repositório.
 
 Uso (da raiz do repositório):
-    python3 -I verificacao/scripts/concordancia.py > verificacao/CONCORDANCIA.md
+    python3 -I verificacao/scripts/concordancia.py > /tmp/c.md && mv /tmp/c.md verificacao/CONCORDANCIA.md
+
+(o relatório só é substituído se a conferência passar; numa falha, /tmp/c.md
+guarda o diagnóstico)
 
 Só biblioteca padrão. Lê:
   - verificacao/02-stx6/resultados/coloc_stx6_sCJD.csv  x  research/onda2_stx6/resultado.tsv
