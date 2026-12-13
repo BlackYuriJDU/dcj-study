@@ -65,7 +65,7 @@ def main():
         f1, f2 = S.run_susie(z1, R, N_GWAS), S.run_susie(z2, R, n)
         cc = S.coloc_susie(f1, f2, 1e-4, 1e-4, 5e-6)
         abf = C.coloc([(p["beta_gwas"], p["se_gwas"]) for p in pares],
-                      [(p["qtl"]["beta"], p["qtl"]["se"]) for p in pares], "cc", "quant", sdY2=1.0)["pp"][4]
+                      [(p["qtl"]["beta"], p["qtl"]["se"]) for p in pares], "cc", "quant", sdY2=1.0, priors=(1e-4, 1e-4, 5e-6))["pp"][4]
         prs = ";".join(f"{r['pp'][3]:.3f},{r['pp'][4]:.3f},{chaves[r['hit1']][0]},{chaves[r['hit2']][0]}"
                        for r in cc) or "—"
         autos = S.autodecomposicao(R)

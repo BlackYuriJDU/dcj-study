@@ -146,6 +146,61 @@ Sem gabarito. Regra do notebook: um conjunto credível com a variante simulada e
 | R do painel | 5 | 200 | 120 (60.0%) | 111 (55.5%) | 0.49–0.62 | 0 |
 | R do painel | 6 | 200 | 168 (84.0%) | 149 (74.5%) | 0.68–0.80 | 0 |
 
+## 04 · coloc.susie nos mieloides estimulados (STX6)
+
+Repositório: `research/onda2_stx6/resultado_susie.tsv`. Tolerâncias do GABARITO.md: ±0,05 em PP; mesma variante líder do conjunto credível do eQTL e mesmo tamanho; λ ±20% (mínimo 0,01). O ABF usa p12 = 5×10⁻⁶ dos dois lados.
+
+| Valor | Repositório | Claude Science | Diferença | Tolerância | Dentro |
+|---|---|---|---|---|---|
+| CommonMind DLPFC: ABF H4 | 0.957 | 0.957 | 0 | 0.05 | sim |
+| CommonMind DLPFC: λ do eQTL | 0.028 | 0.0276 | 0.0004 | 0.01 | sim |
+| CommonMind DLPFC: conjuntos credíveis do eQTL | 1 | 1 | 0 | 0 | sim |
+| CommonMind DLPFC: tamanho do conjunto 180943529 | 21 | 21 | 0 | 0 | sim |
+| CommonMind DLPFC: coloc.susie H3 (eQTL 180943529) | 0.043 | 0.043 | 0 | 0.05 | sim |
+| CommonMind DLPFC: coloc.susie H4 (eQTL 180943529) | 0.957 | 0.957 | 0 | 0.05 | sim |
+| ROSMAP DLPFC: ABF H4 | 0.959 | 0.959 | 0 | 0.05 | sim |
+| ROSMAP DLPFC: λ do eQTL | 0.007 | 0.007 | 0 | 0.01 | sim |
+| ROSMAP DLPFC: conjuntos credíveis do eQTL | 1 | 1 | 0 | 0 | sim |
+| ROSMAP DLPFC: tamanho do conjunto 180950869 | 21 | 21 | 0 | 0 | sim |
+| ROSMAP DLPFC: coloc.susie H3 (eQTL 180950869) | 0.042 | 0.042 | 0 | 0.05 | sim |
+| ROSMAP DLPFC: coloc.susie H4 (eQTL 180950869) | 0.958 | 0.958 | 0 | 0.05 | sim |
+| BrainSeq DLPFC: ABF H4 | 0.959 | 0.959 | 0 | 0.05 | sim |
+| BrainSeq DLPFC: λ do eQTL | 0.129 | 0.129 | 0 | 0.0258 | sim |
+| BrainSeq DLPFC: conjuntos credíveis do eQTL | 1 | 1 | 0 | 0 | sim |
+| BrainSeq DLPFC: tamanho do conjunto 180949780 | 19 | 19 | 0 | 0 | sim |
+| BrainSeq DLPFC: coloc.susie H3 (eQTL 180949780) | 0.041 | 0.041 | 0 | 0.05 | sim |
+| BrainSeq DLPFC: coloc.susie H4 (eQTL 180949780) | 0.959 | 0.959 | 0 | 0.05 | sim |
+| Fairfax monócito repouso: ABF H4 | 0 | 0 | 0 | 0.05 | sim |
+| Fairfax monócito repouso: λ do eQTL | 0.006 | 0.00645 | 0.00045 | 0.01 | sim |
+| Fairfax monócito repouso: conjuntos credíveis do eQTL | 1 | 1 | 0 | 0 | sim |
+| Fairfax monócito repouso: tamanho do conjunto 180994590 | 7 | 7 | 0 | 0 | sim |
+| Fairfax monócito repouso: coloc.susie H3 (eQTL 180994590) | 1 | 1 | 0 | 0.05 | sim |
+| Fairfax monócito repouso: coloc.susie H4 (eQTL 180994590) | 0 | 0 | 0 | 0.05 | sim |
+| Fairfax LPS 2 h: ABF H4 | 0.958 | 0.958 | 0 | 0.05 | sim |
+| Fairfax LPS 2 h: λ do eQTL | 0.004 | 0.00422 | 0.00022 | 0.01 | sim |
+| Fairfax LPS 2 h: conjuntos credíveis do eQTL | 1 | 1 | 0 | 0 | sim |
+| Fairfax LPS 2 h: tamanho do conjunto 180949628 | 21 | 21 | 0 | 0 | sim |
+| Fairfax LPS 2 h: coloc.susie H3 (eQTL 180949628) | 0.042 | 0.042 | 0 | 0.05 | sim |
+| Fairfax LPS 2 h: coloc.susie H4 (eQTL 180949628) | 0.958 | 0.958 | 0 | 0.05 | sim |
+| Fairfax IFNγ 24 h: ABF H4 | 0.943 | 0.943 | 0 | 0.05 | sim |
+| Fairfax IFNγ 24 h: λ do eQTL | 0.012 | 0.0121 | 0.0001 | 0.01 | sim |
+| Fairfax IFNγ 24 h: conjuntos credíveis do eQTL | 1 | 1 | 0 | 0 | sim |
+| Fairfax IFNγ 24 h: tamanho do conjunto 181012797 | 14 | 14 | 0 | 0 | sim |
+| Fairfax IFNγ 24 h: coloc.susie H3 (eQTL 181012797) | 0.99 | 0.99 | 0 | 0.05 | sim |
+| Fairfax IFNγ 24 h: coloc.susie H4 (eQTL 181012797) | 0.009 | 0.009 | 0 | 0.05 | sim |
+| Nedelec Listeria: ABF H4 | 0.774 | 0.774 | 0 | 0.05 | sim |
+| Nedelec Listeria: λ do eQTL | 0.123 | 0.123 | 0 | 0.0246 | sim |
+| Nedelec Listeria: conjuntos credíveis do eQTL | 0 | 0 | 0 | 0 | sim |
+| Nedelec Salmonella: ABF H4 | 0.474 | 0.474 | 0 | 0.05 | sim |
+| Nedelec Salmonella: λ do eQTL | 0.17 | 0.17 | 0 | 0.034 | sim |
+| Nedelec Salmonella: conjuntos credíveis do eQTL | 2 | 2 | 0 | 0 | sim |
+| Nedelec Salmonella: tamanho do conjunto 180994590 | 2 | 2 | 0 | 0 | sim |
+| Nedelec Salmonella: tamanho do conjunto 181008916 | 4 | 4 | 0 | 0 | sim |
+| Nedelec Salmonella: coloc.susie H3 (eQTL 180994590) | 0.949 | 0.949 | 0 | 0.05 | sim |
+| Nedelec Salmonella: coloc.susie H4 (eQTL 180994590) | 0.001 | 0.001 | 0 | 0.05 | sim |
+| Nedelec Salmonella: coloc.susie H3 (eQTL 181008916) | 0.929 | 0.929 | 0 | 0.05 | sim |
+| Nedelec Salmonella: coloc.susie H4 (eQTL 181008916) | 0.071 | 0.071 | 0 | 0.05 | sim |
+
 ## Resultado
 
 Todos os valores comparados estão dentro da tolerância declarada no gabarito.

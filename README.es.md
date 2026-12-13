@@ -12,7 +12,7 @@
 
 > **Estado.** Borrador de preprint v0.5, sin revisión por pares. La corrección de la colocalización de STX6 (§4.6) fue verificada por tres implementaciones; falta la revisión de un genetista estadístico ([issue #5](https://github.com/BlackYuriJDU/dcj-study/issues/5)).
 
-> **Uso de IA.** La mayor parte del código y del texto se escribió con ayuda de IA (Claude, de Anthropic), bajo la dirección del autor. Los resultados se comparan con R, SciPy y statsmodels en las pruebas, y tres análisis fueron rehechos a ciegas por un segundo sistema de IA ([`verificacao/`](verificacao/)). Eso comprueba la reproducibilidad; no sustituye la revisión humana.
+> **Uso de IA.** La mayor parte del código y del texto se escribió con ayuda de IA (Claude, de Anthropic), bajo la dirección del autor. Los resultados se comparan con R, SciPy y statsmodels en las pruebas, y cuatro análisis fueron rehechos a ciegas por un segundo sistema de IA ([`verificacao/`](verificacao/)). Eso comprueba la reproducibilidad; no sustituye la revisión humana.
 
 **Empiece aquí:** [Hallazgos en una página](FINDINGS.md) (en inglés) · [Guía para revisores](REVIEW.md) (en inglés) · [Cómo contribuir](CONTRIBUTING.md)
 

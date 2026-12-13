@@ -11,6 +11,7 @@ Só biblioteca padrão. Lê:
   - verificacao/02-stx6/resultados/coloc_stx6_sCJD.csv  x  research/onda2_stx6/resultado.tsv
   - verificacao/01-prnp/resultados/p2_eqtl_by_dataset.csv  x  valores do GABARITO.md (PR #27)
   - verificacao/03-stx6-coloc-susie/resultados/*.csv  x  valores do GABARITO.md (PR #28)
+  - verificacao/04-stx6-susie-estimulados/resultados/*.csv  x  research/onda2_stx6/resultado_susie.tsv (PR #31)
 Sai com código 1 se algum valor passar da tolerância declarada no gabarito.
 """
 import csv
@@ -169,6 +170,58 @@ for (ld, z), (n, solto, estrito, falho) in sorted(cont.items()):
 esperados = {(ld, z) for ld in ("R do painel", "R bootstrap") for z in (0, 3, 4, 5, 6)}
 if set(cont) != esperados or any(c[0] != 200 for c in cont.values()):
     falhas.append("03 prompt 3: cenários ausentes ou com n ≠ 200")
+
+# ---------------------------------------------------------------- pacote 04
+print("\n## 04 · coloc.susie nos mieloides estimulados (STX6)\n")
+print("Repositório: `research/onda2_stx6/resultado_susie.tsv`. Tolerâncias do GABARITO.md: ±0,05 em PP; "
+      "mesma variante líder do conjunto credível do eQTL e mesmo tamanho; λ ±20% (mínimo 0,01). "
+      "O ABF usa p12 = 5×10⁻⁶ dos dois lados.\n")
+print(CAB)
+NOMES4 = {"QTD000075": "CommonMind DLPFC", "QTD000434": "ROSMAP DLPFC", "QTD000051": "BrainSeq DLPFC",
+          "QTD000081": "Fairfax monócito repouso", "QTD000083": "Fairfax LPS 2 h",
+          "QTD000082": "Fairfax IFNγ 24 h", "QTD000379": "Nedelec Listeria",
+          "QTD000389": "Nedelec Salmonella"}
+with open(RAIZ / "research/onda2_stx6/resultado_susie.tsv", encoding="utf-8") as f:
+    nosso4 = {r["conjunto"].split()[0]: r for r in csv.DictReader(f, delimiter="\t")}
+with open(V / "04-stx6-susie-estimulados/resultados/coloc_susie_e_abf.csv", encoding="utf-8") as f:
+    deles4 = list(csv.DictReader(f))
+with open(V / "04-stx6-susie-estimulados/resultados/conjuntos_crediveis_susie.csv", encoding="utf-8") as f:
+    cs4 = list(csv.DictReader(f))
+with open(V / "04-stx6-susie-estimulados/resultados/diagnostico_LD_lambda_kriging.csv", encoding="utf-8") as f:
+    lam4 = {r["traco"]: float(r["lambda"]) for r in csv.DictReader(f)}
+if set(nosso4) != set(NOMES4):
+    falhas.append("04: conjuntos do resultado_susie.tsv diferentes dos 8 esperados")
+for q, nome in NOMES4.items():
+    r = nosso4.get(q)
+    linhas = [d for d in deles4 if d["dataset"] == nome]
+    if r is None or not linhas:
+        falhas.append(f"04: {nome} ausente")
+        continue
+    print(linha(f"{nome}: ABF H4", float(r["PP.H4_ABF_mesmas_variantes"]), float(linhas[0]["abf_H4"]), 0.05))
+    ref_l = float(r["lambda_LD_eQTL"])
+    if nome in lam4:
+        print(linha(f"{nome}: λ do eQTL", ref_l, lam4[nome], max(0.2 * ref_l, 0.01)))
+    else:
+        falhas.append(f"04: λ ausente para {nome}")
+    nossos_cs = [] if r["CS_eQTL(lead_b37,tam,contém_líder)"] == "nenhum" else [
+        c.split(",") for c in r["CS_eQTL(lead_b37,tam,contém_líder)"].split(";")]
+    deles_cs = [c for c in cs4 if c["trait"] == nome and c["cs"]]
+    print(linha(f"{nome}: conjuntos credíveis do eQTL", len(nossos_cs), len(deles_cs), 0))
+    for pos, tam, _ in nossos_cs:
+        d = next((c for c in deles_cs if c["top"].split("_")[0] == pos), None)
+        if d is None:
+            falhas.append(f"04: {nome}, conjunto com líder {pos} ausente")
+            continue
+        print(linha(f"{nome}: tamanho do conjunto {pos}", int(tam), int(d["size"]), 0))
+    pares = [] if r["pares(PP.H3,PP.H4,hit_GWAS,hit_eQTL)"] == "—" else [
+        x.split(",") for x in r["pares(PP.H3,PP.H4,hit_GWAS,hit_eQTL)"].split(";")]
+    for h3, h4, _, hit in pares:
+        d = next((d for d in linhas if d["hit_eqtl"].split("_")[0] == hit), None)
+        if d is None:
+            falhas.append(f"04: {nome}, par com {hit} ausente")
+            continue
+        print(linha(f"{nome}: coloc.susie H3 (eQTL {hit})", float(h3), float(d["susie_H3"]), 0.05))
+        print(linha(f"{nome}: coloc.susie H4 (eQTL {hit})", float(h4), float(d["susie_H4"]), 0.05))
 
 print("\n## Resultado\n")
 if falhas:

@@ -1,0 +1,8 @@
+dataset,eqtl_effect,hit_eqtl,r_lead,H3,H4
+Fairfax IFNγ 24 h,L1,181012797_C_T,0.4,0.99,0.009
+Fairfax IFNγ 24 h,L2,180994590_G_A,-0.309,0.099,0.772
+Nedelec Listeria,L1,181006930_A_G,0.762,0.303,0.678
+Nedelec Salmonella,L2,180994590_G_A,-0.309,0.949,0.001
+Nedelec Salmonella,L1,181008916_T_C,0.764,0.929,0.071
+Nedelec Salmonella,L3,180920181_C_T,0.481,0.227,0.263
+Fairfax LPS 2 h,L1,180949628_C_A,0.998,0.042,0.958
