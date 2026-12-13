@@ -362,3 +362,20 @@ def test_contagens_do_claude_science_saem_da_tabela_versionada():
             assert sum(r["segundo_detectado"] == "1" for r in g) == recuperada
             assert sum(r["segundo_detectado"] == "1" and r["lead_em_CS"] == "1"
                        for r in g) == estrito
+
+
+def test_poder_nsim_nao_canonico_nao_substitui_versionados(tmp_path, monkeypatch):
+    """--nsim ≠ 200 grava no diretório experimental, nunca nos arquivos
+    versionados que manuscrito e guias citam."""
+    import poder_segundo_sinal_stx6 as P
+    tsv, md = tmp_path / "canon.tsv", tmp_path / "canon.md"
+    tsv.write_text("velho", encoding="utf-8")
+    md.write_text("velho", encoding="utf-8")
+    monkeypatch.setattr(P, "SAIDA_TSV", tsv)
+    monkeypatch.setattr(P, "SAIDA_MD", md)
+    monkeypatch.setattr(P, "EXPERIMENTAL", tmp_path / "exp")
+    P.main(["--nsim", "1", "--proc", "2"])
+    assert tsv.read_text(encoding="utf-8") == "velho"
+    assert md.read_text(encoding="utf-8") == "velho"
+    assert P.ler_tsv(tmp_path / "exp" / "canon.tsv")
+    assert (tmp_path / "exp" / "canon.md").read_text(encoding="utf-8").strip()

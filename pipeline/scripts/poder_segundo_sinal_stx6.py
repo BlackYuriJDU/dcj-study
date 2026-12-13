@@ -57,6 +57,9 @@ import susie_rss as S  # noqa: E402
 REPORTS = BASE / "pipeline/reports"
 SAIDA_MD = REPORTS / "relatorio_poder_segundo_sinal_stx6.md"
 SAIDA_TSV = REPORTS / "poder_segundo_sinal_stx6_simulacoes.tsv"
+# Execuções com --nsim diferente do perfil canônico (200) não substituem os
+# arquivos versionados: vão para este diretório (ignorado pelo git).
+EXPERIMENTAL = REPORTS / "poder_experimental"
 TS = (0, 3, 4, 5, 6)
 CONDICOES = ("painel", "bootstrap")
 R2_MAX = 0.2
@@ -90,8 +93,11 @@ def _preparar():
             "lam_lider": v["z1"][lider], "cand": cand}
 
 
-def _init():
-    _G.update(_preparar())
+def _init(estado=None):
+    """Sem argumento, lê as entradas; com `estado`, usa o instantâneo que o
+    processo pai leu uma vez (todas as simulações e o relatório usam a mesma
+    geração do painel de LD)."""
+    _G.update(_preparar() if estado is None else estado)
 
 
 def _r_bootstrap(rng):
@@ -281,32 +287,38 @@ def main(argv=None):
     if a.nsim < 1 or a.proc < 1:
         ap.error("--nsim e --proc devem ser ≥ 1")
     tarefas = [(c, t, i) for c in CONDICOES for t in TS for i in range(1, a.nsim + 1)]
-    with Pool(a.proc, initializer=_init) as pool:
+    estado = _preparar()
+    with Pool(a.proc, initializer=_init, initargs=(estado,)) as pool:
         linhas = pool.map(simular, tarefas, chunksize=4)
-    # TSV e relatório são montados num diretório temporário próprio desta
-    # execução e só então promovidos juntos: uma interrupção não deixa TSV
-    # parcial nem TSV novo ao lado de relatório velho.
-    REPORTS.mkdir(exist_ok=True)
     global SAIDA_MD
-    final_md = SAIDA_MD
-    with tempfile.TemporaryDirectory(dir=REPORTS, prefix=".poder.") as tmp:
-        tsv = Path(tmp) / SAIDA_TSV.name
+    final_md, final_tsv = SAIDA_MD, SAIDA_TSV
+    if a.nsim != NSIM_CLAUDE_SCIENCE:
+        final_md = EXPERIMENTAL / final_md.name
+        final_tsv = EXPERIMENTAL / final_tsv.name
+    # TSV e relatório são montados num diretório temporário desta execução e
+    # promovidos por dois os.replace seguidos. Uma falha antes da promoção não
+    # toca os arquivos publicados; uma interrupção entre as duas trocas (janela
+    # de microssegundos) pode deixar TSV novo com relatório velho até a
+    # próxima execução bem-sucedida, e o teste de relatório × TSV acusa isso.
+    final_md.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=final_md.parent, prefix=".poder.") as tmp:
+        tsv = Path(tmp) / final_tsv.name
         with tsv.open("w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, CAMPOS, delimiter="\t", lineterminator="\n")
             w.writeheader()
             w.writerows(linhas)
         linhas = ler_tsv(tsv)
-        _init()
+        _init(estado)
         SAIDA_MD = Path(tmp) / final_md.name
         try:
             escrever_md(linhas, a.nsim)
         finally:
             md_tmp, SAIDA_MD = SAIDA_MD, final_md
-        os.replace(tsv, SAIDA_TSV)
-        os.replace(md_tmp, SAIDA_MD)
+        os.replace(tsv, final_tsv)
+        os.replace(md_tmp, final_md)
     for r in resumir(linhas):
         print(r)
-    print(f"gravado {SAIDA_MD}")
+    print(f"gravado {final_md}")
 
 
 if __name__ == "__main__":
