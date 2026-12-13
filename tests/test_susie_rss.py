@@ -151,10 +151,14 @@ def test_arquivo_de_ld_tem_proveniencia():
 def test_readme_de_dados_tem_o_sha256_dos_arquivos_novos():
     import hashlib
     readme = (BASE / "pipeline/data/README.md").read_text(encoding="utf-8")
+    linhas = readme.splitlines()
     for nome in ("ld_1000g_eur_stx6.tsv.gz", "stx6_coloc_susie_R_output.tsv",
                  "kiaa1614_coloc_susie_R_output.tsv"):
         sha = hashlib.sha256((BASE / "pipeline/data" / nome).read_bytes()).hexdigest()
-        assert sha in readme, f"SHA-256 de {nome} ausente ou defasado no README de dados"
+        # a linha da tabela que nomeia o arquivo é a que traz o SEU SHA-256
+        linha = [l for l in linhas if l.startswith(f"| `{nome}` |")]
+        assert len(linha) == 1, f"{nome}: esperada uma linha própria no README"
+        assert sha in linha[0], f"SHA-256 de {nome} ausente ou trocado no README"
 
 
 def test_ld_recusa_linhas_de_tamanhos_diferentes():
@@ -276,3 +280,60 @@ def test_poder_ic_exato_confere_com_scipy():
     for x, n in ((0, 200), (1, 200), (76, 200), (200, 200)):
         ci = binomtest(x, n).proportion_ci(method="exact")
         assert P.ic_exato(x, n) == pytest.approx((ci.low, ci.high), abs=1e-12)
+
+
+def test_poder_numeros_do_manuscrito_e_guias_saem_do_tsv():
+    """Regra de números em prosa: as contagens citadas no manuscrito e nos
+    guias são as do TSV (desfecho principal) e as do Claude Science."""
+    import poder_segundo_sinal_stx6 as P
+    res = {(c, t): x for c, t, n, x, *_ in P.resumir(P.ler_tsv())}
+    nosso = ", ".join(str(res[("painel", t)]) for t in P.TS[1:-1]) + \
+        f" and {res[('painel', 6)]}"
+    cs = ", ".join(str(P.CLAUDE_SCIENCE[("painel", t)][0]) for t in P.TS[1:-1]) + \
+        f" and {P.CLAUDE_SCIENCE[('painel', 6)][0]}"
+    man = " ".join((BASE / "preprint/manuscrito_preprint.md").read_text(
+        encoding="utf-8").split())
+    assert f"lead's in {nosso} of 200 runs" in man
+    assert f"blind independent run in R gave {cs}." in man
+    assert f"({res[('painel', 5)]} of 200 simulated signals of marginal z = 5" in man
+    assert "(one spurious second signal in 200 single-signal runs)" in man
+    assert res[("painel", 0)] == 1
+    for guia, e in (("docs/en/scientists.md", "and"), ("docs/pt-BR/cientistas.md", "e"),
+                    ("docs/es/cientificos.md", "y")):
+        txt = (BASE / guia).read_text(encoding="utf-8")
+        n2 = ", ".join(str(res[("painel", t)]) for t in P.TS[1:-1]) + \
+            f" {e} {res[('painel', 6)]}"
+        c2 = ", ".join(str(P.CLAUDE_SCIENCE[("painel", t)][0]) for t in P.TS[1:-1]) + \
+            f" {e} {P.CLAUDE_SCIENCE[('painel', 6)][0]}"
+        assert n2 in txt and c2 in txt, guia
+
+
+def test_poder_recusa_nsim_nao_positivo(tmp_path, monkeypatch):
+    import poder_segundo_sinal_stx6 as P
+    monkeypatch.setattr(P, "SAIDA_TSV", tmp_path / "x.tsv")
+    with pytest.raises(SystemExit):
+        P.main(["--nsim", "0"])
+    assert not (tmp_path / "x.tsv").exists()
+
+
+def test_susie_recusa_z_infinito():
+    with pytest.raises(ValueError, match="infinito"):
+        S.susie_rss([float("inf"), 1.0], [[1.0, 0.0], [0.0, 1.0]], 100)
+
+
+@pytest.mark.parametrize("traco,q,valor,msg", [
+    ("coloc", "idx1", "0.5", "não inteiro"),
+    ("gwas", "n_cs", "0", "n_cs"),
+])
+def test_conferidor_recusa_fracao_e_n_cs_errado(tmp_path, monkeypatch, traco, q,
+                                                valor, msg):
+    import confere_coloc_susie_R as X
+    linhas = X.saida_r("stx6").read_text(encoding="utf-8").splitlines()
+    alvo = f"{traco}\t{q}\t0\t"
+    i = next(k for k, l in enumerate(linhas) if l.startswith(alvo))
+    linhas[i] = alvo + valor
+    arq = tmp_path / "saida.tsv"
+    arq.write_text("\n".join(linhas) + "\n", encoding="utf-8")
+    monkeypatch.setattr(X, "saida_r", lambda gene: arq)
+    with pytest.raises(SystemExit, match=msg):
+        X.conferir("stx6", kriging=False)

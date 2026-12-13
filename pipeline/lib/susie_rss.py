@@ -213,6 +213,8 @@ def susie_rss(z, R, n, L=10, max_iter=100, tol=1e-3, coverage=0.95,
     if not n > 1:
         raise ValueError("n deve ser > 1")
     z = [0.0 if (x is None or math.isnan(x)) else x for x in z]
+    if any(math.isinf(x) for x in z):
+        raise ValueError("z infinito: estatística inválida na entrada")
     # ajuste de z por n (susie_rss)
     zadj = [math.sqrt((n - 1.0) / (x * x + n - 2.0)) * x for x in z]
     XtX = [[(n - 1.0) * x for x in linha] for linha in R]
@@ -275,8 +277,8 @@ def susie_rss(z, R, n, L=10, max_iter=100, tol=1e-3, coverage=0.95,
                + _dot(betabar, _matvec(XtX, betabar)) - XB2 + postb2)
         obj = (-n / 2.0 * math.log(2.0 * math.pi * sigma2)
                - ER2 / (2.0 * sigma2) - sum(KL))
-        if math.isinf(obj):
-            raise ValueError("objetivo infinito")
+        if not math.isfinite(obj):
+            raise ValueError(f"objetivo não finito: {obj!r}")
         elbo.append(obj)
         if elbo[-1] - elbo[-2] < tol:
             convergiu = True

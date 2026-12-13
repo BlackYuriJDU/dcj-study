@@ -24,6 +24,7 @@ import csv
 import datetime
 import gzip
 import hashlib
+import io
 import math
 import sys
 from pathlib import Path
@@ -48,10 +49,28 @@ PALINDROMICOS = ({"A", "T"}, {"C", "G"})
 
 
 # ------------------------------------------------------------------ entrada
+_INSTANTANEOS = {}
+
+
+def _bytes(caminho):
+    """Lê cada arquivo de entrada uma vez por execução: o MD5 impresso e as
+    análises (SuSiE, coloc.abf) usam o mesmo instantâneo, mesmo que o
+    arquivo seja substituído no meio da execução."""
+    chave = str(Path(caminho).resolve())
+    if chave not in _INSTANTANEOS:
+        _INSTANTANEOS[chave] = Path(caminho).read_bytes()
+    return _INSTANTANEOS[chave]
+
+
+def _texto(caminho):
+    return io.StringIO(_bytes(caminho).decode("utf-8"))
+
+
 def ler_ld(caminho=LD):
     """{(pos, ref, alt): [dosagens]} na ordem do arquivo."""
     out = {}
-    with gzip.open(caminho, "rt", encoding="utf-8") as fh:
+    with io.TextIOWrapper(gzip.GzipFile(fileobj=io.BytesIO(_bytes(caminho))),
+                          encoding="utf-8") as fh:
         linhas = [l for l in fh if not l.startswith("#")]
     for r in csv.DictReader(linhas, delimiter="\t"):
         out[(int(r["pos_b37"]), r["ref"], r["alt"])] = [int(c) for c in r["dosagens"]]
@@ -63,7 +82,7 @@ def carregar(gene, ld=None):
     Devolve dict com chaves, z1 (GWAS), z2 (eQTL), b/se, k, p, palindrômica
     e as variantes da entrada sem genótipo."""
     ld = ler_ld() if ld is None else ld
-    with ENTRADAS[gene].open(encoding="utf-8") as fh:
+    with _texto(ENTRADAS[gene]) as fh:
         rows = list(csv.DictReader(fh, delimiter="\t"))
     v = {"chaves": [], "z1": [], "z2": [], "p1": [], "p2": [], "k": [],
          "palin": [], "dos": [], "sem_ld": []}
@@ -110,7 +129,7 @@ def coloc_pares(f1, f2, priors=PRIORS_SUSIE):
 
 
 def abf_entrada(gene, chaves, priors=C.PRIORS_PADRAO):
-    with ENTRADAS[gene].open(encoding="utf-8") as fh:
+    with _texto(ENTRADAS[gene]) as fh:
         rows = {(int(r["pos_b37"]), r["ref"], r["alt"]): r
                 for r in csv.DictReader(fh, delimiter="\t")}
     t1 = [(float(rows[c]["beta_gwas"]), float(rows[c]["se_gwas"])) for c in chaves]
@@ -254,10 +273,11 @@ def sensibilidades(gene, v, R, diag1, diag2):
 
 
 def md5(p):
-    return hashlib.md5(Path(p).read_bytes()).hexdigest()
+    return hashlib.md5(_bytes(p)).hexdigest()
 
 
 def main():
+    _INSTANTANEOS.clear()
     hoje = datetime.date.today().isoformat()
     ld = ler_ld()
     md5s = {g: md5(p) for g, p in ENTRADAS.items()}

@@ -17,10 +17,12 @@
   Science): `poder_segundo_sinal_stx6.py` (`make poder-susie`, ~10 min) →
   `relatorio_poder_segundo_sinal_stx6.md` + `poder_segundo_sinal_stx6_simulacoes.tsv`.
   200 simulações por cenário, z ~ N(Rλ, R), 2º sinal em variante com r² < 0,2
-  com a líder: poder 0,13 / 0,34 / 0,59 / 0,78 para z marginal 3/4/5/6 (LD do
-  painel; bootstrap 0,20 / 0,38 / 0,62 / 0,75); falsos 2º sinais 1/200 e 0/200.
-  O Claude Science, às cegas em R, deu 0,19 / 0,38 / 0,60 / 0,84; IC 95% se
-  sobrepõem. Prompts 1 e 2 do pacote bateram com o gabarito em tudo.
+  com a líder. Desfecho principal (após revisão do CodeRabbit): conjunto da
+  líder E outro conjunto com a variante simulada; 25 / 63 / 112 / 141 de 200
+  para z marginal 3/4/5/6 (LD do painel; bootstrap 37 / 71 / 112 / 136);
+  falsos 2º sinais 1/200 e 0/200. "Variante recuperada" (contagem antiga, sem
+  exigir a líder) fica como coluna à parte. O Claude Science, às cegas em R,
+  recontado com o mesmo desfecho: 37 / 67 / 111 / 149; IC 95% se sobrepõem. Prompts 1 e 2 do pacote bateram com o gabarito em tudo.
   Manuscrito §4.6 e limitações, guias de cientistas. Aceite:
   `pytest tests/test_susie_rss.py -k poder` (TSV → relatório; sementes
   reprodutíveis; IC exato × scipy).

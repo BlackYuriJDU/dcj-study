@@ -11,7 +11,7 @@
 PY := .venv/bin/python
 S  := pipeline/scripts
 
-.PHONY: install test dados-gwas dados-ld relatorios-susie poder-susie conferir-dados relatorios relatorios-offline \
+.PHONY: install test dados-gwas dados-ld relatorios-susie poder-susie relatorios-offline-base conferir-dados relatorios relatorios-offline \
         relatorios-gwas relatorios-rede pdf corpus aceite clean
 
 install:
@@ -29,14 +29,18 @@ conferir-dados:
 	$(PY) $(S)/registra_proveniencia_qtl.py
 
 # --- Só dados versionados: não precisa de rede nem do GWAS -------------------
-relatorios-offline:
+# relatorios-offline = relatorios-offline-base + SuSiE; o alvo completo
+# (relatorios) roda a base e só UMA vez o SuSiE, depois das exportações.
+relatorios-offline: relatorios-offline-base
+	$(PY) $(S)/coloc_susie_stx6.py
+
+relatorios-offline-base:
 	$(PY) $(S)/analise_gse160208.py
 	$(PY) $(S)/analise_gse140069.py
 	$(PY) $(S)/analise_gse140069_idade.py
 	$(PY) $(S)/analise_integrada_cerebro_sangue.py
 	$(PY) $(S)/gera_figuras.py
 	$(PY) $(S)/ancestralidade_eas.py
-	$(PY) $(S)/coloc_susie_stx6.py
 
 # --- Precisa do arquivo do GWAS (make dados-gwas); sem rede ------------------
 relatorios-gwas:
@@ -63,12 +67,13 @@ relatorios-rede:
 dados-ld:
 	$(PY) $(S)/obter_ld_1000g.py
 
-# O relatório SuSiE lê kiaa1614_crosscheck_input.tsv, que relatorios-gwas
-# regrava: no alvo completo ele roda de novo depois das exportações.
-relatorios-susie: relatorios-gwas
+# O relatório SuSiE lê kiaa1614_crosscheck_input.tsv (regravado por
+# relatorios-gwas) e stx6_crosscheck_input.tsv (regravado por
+# relatorios-rede): no alvo completo ele roda uma vez, depois dos dois.
+relatorios-susie: relatorios-gwas relatorios-rede
 	$(PY) $(S)/coloc_susie_stx6.py
 
-relatorios: relatorios-offline relatorios-gwas relatorios-rede relatorios-susie
+relatorios: relatorios-offline-base relatorios-gwas relatorios-rede relatorios-susie
 
 # Simulação de poder para um 2º sinal no GWAS (2.000 ajustes SuSiE-RSS,
 # ~10 min com 4 processos). Fora de `relatorios` por ser lenta; o TSV e o

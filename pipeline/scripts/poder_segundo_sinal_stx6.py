@@ -19,8 +19,13 @@ implementação):
   "R bootstrap": o ajuste usa o LD de uma reamostragem com reposição das
   503 pessoas (imita parte da diferença entre painel e amostra do GWAS; é
   uma subestimativa dessa diferença, porque reamostra as mesmas pessoas).
-- Detecção: algum conjunto credível contém a variante simulada e NÃO
-  contém a líder. Falso 2º sinal (t = 0): ≥ 2 conjuntos credíveis.
+- 2º sinal detectado (desfecho principal): um conjunto credível contém a
+  líder e OUTRO conjunto contém a variante simulada (sem a líder). Quando
+  o 2º sinal é forte, o SuSiE às vezes perde o conjunto da líder e só
+  recupera a variante simulada: isso não mostra dois sinais e é contado à
+  parte ("variante recuperada"). Falso 2º sinal (t = 0): ≥ 2 conjuntos.
+  (O prompt 3 e a primeira versão deste script contavam só a variante
+  recuperada; o CodeRabbit apontou a diferença no PR #28.)
 - 200 repetições por cenário; IC 95% exato (Clopper-Pearson).
 
 Sementes determinísticas por (condição, t, repetição): o resultado não
@@ -54,7 +59,19 @@ TS = (0, 3, 4, 5, 6)
 CONDICOES = ("painel", "bootstrap")
 R2_MAX = 0.2
 CAMPOS = ("condicao", "t", "rep", "var_2o", "r2_com_lider", "n_cs",
-          "lider_em_cs", "segundo_detectado", "convergiu")
+          "lider_em_cs", "variante_recuperada", "segundo_detectado",
+          "convergiu")
+# Contagens do Claude Science (às cegas, em R, 200 repetições por cenário;
+# p3_simulacoes_individuais.csv do pacote 03): (2º sinal com a líder em
+# outro conjunto, variante recuperada em qualquer conjunto sem a líder).
+# t = 0: falsos 2º sinais (≥ 2 conjuntos).
+CLAUDE_SCIENCE = {
+    ("painel", 0): (0, 0), ("painel", 3): (37, 38), ("painel", 4): (67, 75),
+    ("painel", 5): (111, 120), ("painel", 6): (149, 168),
+    ("bootstrap", 0): (1, 1), ("bootstrap", 3): (29, 30),
+    ("bootstrap", 4): (74, 79), ("bootstrap", 5): (114, 129),
+    ("bootstrap", 6): (153, 163)}
+NSIM_CLAUDE_SCIENCE = 200
 
 _G = {}
 
@@ -101,13 +118,16 @@ def simular(args):
     Rfit = R if cond == "painel" else _r_bootstrap(rng)
     f = S.run_susie(z.tolist(), Rfit.tolist(), M.N_GWAS, L=10)
     cs = f["sets"]["cs"]
+    lider_em_cs = any(lider in c for c in cs)
+    recuperada = j is not None and any(j in c and lider not in c for c in cs)
     return {"condicao": cond, "t": t, "rep": rep,
             "var_2o": "" if j is None else "%d_%s_%s" % _G["v"]["chaves"][j],
             "r2_com_lider": "" if j is None else f"{R[lider, j] ** 2:.4f}",
             "n_cs": len(cs),
-            "lider_em_cs": int(any(lider in c for c in cs)),
+            "lider_em_cs": int(lider_em_cs),
+            "variante_recuperada": "" if j is None else int(recuperada),
             "segundo_detectado": "" if j is None else
-            int(any(j in c and lider not in c for c in cs)),
+            int(recuperada and lider_em_cs),
             "convergiu": int(bool(f["converged"]))}
 
 
@@ -118,7 +138,10 @@ def ic_exato(x, n, a=0.05):
 
 
 def resumir(linhas):
-    """[(cond, t, n, x, taxa, lo, hi, frac_lider)] na ordem de CONDICOES × TS."""
+    """[(cond, t, n, x, taxa, lo, hi, recuperada, frac_lider)] na ordem de
+    CONDICOES × TS. x = 2º sinal com a líder em outro conjunto (t > 0) ou
+    falsos 2º sinais (t = 0); recuperada = variante simulada em algum
+    conjunto sem a líder, com ou sem o conjunto da líder."""
     out = []
     for cond in CONDICOES:
         for t in TS:
@@ -126,10 +149,13 @@ def resumir(linhas):
             if not g:
                 continue
             n = len(g)
-            x = (sum(int(r["n_cs"]) >= 2 for r in g) if t == 0 else
-                 sum(int(r["segundo_detectado"]) == 1 for r in g))
+            if t == 0:
+                x = rec = sum(int(r["n_cs"]) >= 2 for r in g)
+            else:
+                x = sum(int(r["segundo_detectado"]) == 1 for r in g)
+                rec = sum(int(r["variante_recuperada"]) == 1 for r in g)
             lo, hi = ic_exato(x, n)
-            out.append((cond, t, n, x, x / n, lo, hi,
+            out.append((cond, t, n, x, x / n, lo, hi, rec,
                         sum(int(r["lider_em_cs"]) for r in g) / n))
     return out
 
@@ -151,6 +177,37 @@ def _p(x):
     return f"{x:.2f}".replace(".", ",")
 
 
+def _pct(x):
+    return f"{100 * x:.0f}%"
+
+
+def comparar_claude_science(res, nsim):
+    """Linhas de leitura que comparam com o Claude Science; só fazem sentido
+    com o mesmo número de repetições (200). Sobreposição dos IC 95% exatos,
+    calculada, não suposta."""
+    if nsim != NSIM_CLAUDE_SCIENCE:
+        return [f"- Conferência independente: não comparada aqui ({nsim} "
+                f"repetições; o Claude Science rodou {NSIM_CLAUDE_SCIENCE})."]
+    sem = []
+    for cond, t, n, x, tx, lo, hi, rec, fl in res:
+        xc = CLAUDE_SCIENCE[(cond, t)][0]
+        lo2, hi2 = ic_exato(xc, NSIM_CLAUDE_SCIENCE)
+        if hi < lo2 or hi2 < lo:
+            sem.append(f"{cond}, z = {t}")
+    cs = {k: v[0] / NSIM_CLAUDE_SCIENCE for k, v in CLAUDE_SCIENCE.items()}
+    txt = ("- Conferência independente: o Claude Science, às cegas e em R "
+           "(susieR, outra implementação e outras sementes), com o mesmo "
+           "desenho e o desfecho principal recontado das suas simulações "
+           "individuais, deu " + " / ".join(_p(cs[("painel", t)]) for t in TS[1:])
+           + " (painel) e " + " / ".join(_p(cs[("bootstrap", t)]) for t in TS[1:])
+           + f" (bootstrap), com falsos 2º sinais "
+           f"{CLAUDE_SCIENCE[('painel', 0)][0]}/{NSIM_CLAUDE_SCIENCE} e "
+           f"{CLAUDE_SCIENCE[('bootstrap', 0)][0]}/{NSIM_CLAUDE_SCIENCE}. ")
+    txt += ("Os IC 95% exatos se sobrepõem em todos os cenários."
+            if not sem else "Os IC 95% NÃO se sobrepõem em: " + "; ".join(sem) + ".")
+    return [txt]
+
+
 def escrever_md(linhas, nsim):
     G = _G or _preparar()
     res = resumir(linhas)
@@ -165,30 +222,35 @@ def escrever_md(linhas, nsim):
          f"- Candidatas ao 2º sinal (r² < 0,2 com a líder): {len(G['cand'])}.",
          f"- {nsim} repetições por cenário; SuSiE-RSS L = 10, n = {M.N_GWAS:,}; "
          f"ajustes sem convergência: {nconv}.",
-         "- Detecção: um conjunto credível com a variante simulada e sem a "
-         "líder. Falso 2º sinal (t = 0): ≥ 2 conjuntos credíveis.", "",
-         "| LD no ajuste | z marginal esperado do 2º sinal | n | detectados "
-         "| taxa | IC 95% (exato) | líder em algum conjunto |",
-         "|---|---|---|---|---|---|---|"]
-    for cond, t, n, x, tx, lo, hi, fl in res:
+         "- **2º sinal detectado**: um conjunto credível contém a líder e "
+         "outro contém a variante simulada. **Variante recuperada**: algum "
+         "conjunto sem a líder contém a variante simulada, mesmo que o "
+         "conjunto da líder tenha sumido (isso não mostra dois sinais). "
+         "Falso 2º sinal (t = 0): ≥ 2 conjuntos credíveis.", "",
+         "| LD no ajuste | z marginal esperado do 2º sinal | n | 2º sinal "
+         "detectado | taxa | IC 95% (exato) | variante recuperada "
+         "| líder em algum conjunto |",
+         "|---|---|---|---|---|---|---|---|"]
+    for cond, t, n, x, tx, lo, hi, rec, fl in res:
         rot = "0 (só 1 sinal: falso 2º)" if t == 0 else str(t)
         L.append(f"| {'painel' if cond == 'painel' else 'bootstrap das 503'} "
-                 f"| {rot} | {n} | {x} | {_p(tx)} | {_p(lo)}–{_p(hi)} | {_p(fl)} |")
+                 f"| {rot} | {n} | {x} | {_p(tx)} | {_p(lo)}–{_p(hi)} "
+                 f"| {'—' if t == 0 else _p(rec / n)} | {_p(fl)} |")
     L += ["", "### Poder por r² entre o 2º sinal e a líder (LD do painel)", "",
           "| z | faixa de r² | n | poder |", "|---|---|---|---|"]
     for t, rot, n, pw in por_r2(linhas):
         L.append(f"| {t} | {rot} | {n} | {_p(pw)} |")
-    pw = {(c, t): tx for c, t, n, x, tx, lo, hi, fl in res}
-    cont = {(c, t): f"{x}/{n}" for c, t, n, x, tx, lo, hi, fl in res}
+    pw = {(c, t): tx for c, t, n, x, tx, lo, hi, rec, fl in res}
+    cont = {(c, t): f"{x}/{n}" for c, t, n, x, tx, lo, hi, rec, fl in res}
+    falha = {t: 1 - pw[("painel", t)] for t in TS[1:]}
     L += ["", "## Leitura", "",
-          f"- Com LD do painel, o poder é {_p(pw[('painel', 3)])} com z = 3, "
-          f"{_p(pw[('painel', 4)])} com z = 4, {_p(pw[('painel', 5)])} com "
-          f"z = 5 e {_p(pw[('painel', 6)])} com z = 6 (bootstrap: "
-          f"{_p(pw[('bootstrap', 3)])}, {_p(pw[('bootstrap', 4)])}, "
-          f"{_p(pw[('bootstrap', 5)])}, {_p(pw[('bootstrap', 6)])}). Não ver "
-          "um 2º sinal **não exclui** um sinal secundário de z marginal até "
-          "~5 (passa despercebido em cerca de metade das vezes ou mais), e "
-          "mesmo com z = 6 cerca de 1 em 4 escapa.",
+          "- Com LD do painel, o poder é "
+          + ", ".join(f"{_p(pw[('painel', t)])} com z = {t}" for t in TS[1:])
+          + " (bootstrap: "
+          + ", ".join(_p(pw[("bootstrap", t)]) for t in TS[1:])
+          + "). Não ver um 2º sinal **não exclui** um sinal secundário: com "
+          f"z = 4 ele escapa em {_pct(falha[4])} das vezes, com z = 5 em "
+          f"{_pct(falha[5])} e com z = 6 ainda em {_pct(falha[6])}.",
           f"- Falsos 2º sinais com um único sinal real: "
           f"{cont[('painel', 0)]} (painel) e {cont[('bootstrap', 0)]} "
           "(bootstrap). O bootstrap reamostra as mesmas 503 pessoas e "
@@ -198,13 +260,8 @@ def escrever_md(linhas, nsim):
           "n; um 2º sinal com r² ≥ 0,2 com a líder não foi simulado. A "
           "colocalização de STX6 (H4 = 0,96) diz respeito ao sinal "
           "principal; um 2º sinal fraco não detectado não entraria no "
-          "coloc.susie.",
-          "- Conferência independente: o Claude Science, às cegas e em R "
-          "(susieR, outra implementação e outras sementes), obteve com o "
-          "mesmo desenho 0,19 / 0,38 / 0,60 / 0,84 (painel) e 0,15 / 0,40 / "
-          "0,65 / 0,82 (bootstrap), com falsos 2º sinais 0/200 e 1/200. As "
-          "diferenças cabem no erro de Monte Carlo (os IC 95% se sobrepõem em "
-          "todos os cenários) e a conclusão é a mesma.", ""]
+          "coloc.susie."]
+    L += comparar_claude_science(res, nsim) + [""]
     REPORTS.mkdir(exist_ok=True)
     SAIDA_MD.write_text("\n".join(L), encoding="utf-8")
 
@@ -219,6 +276,8 @@ def main(argv=None):
     ap.add_argument("--nsim", type=int, default=200)
     ap.add_argument("--proc", type=int, default=4)
     a = ap.parse_args(argv)
+    if a.nsim < 1 or a.proc < 1:
+        ap.error("--nsim e --proc devem ser ≥ 1")
     tarefas = [(c, t, i) for c in CONDICOES for t in TS for i in range(1, a.nsim + 1)]
     with Pool(a.proc, initializer=_init) as pool:
         linhas = pool.map(simular, tarefas, chunksize=4)

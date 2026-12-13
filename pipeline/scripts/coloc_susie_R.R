@@ -95,10 +95,18 @@ if (!is.null(res$summary) && "PP.H4.abf" %in% names(res$summary)) {
 }
 out <- do.call(rbind, linhas)
 md5 <- unname(c(tools::md5sum(copia_ent), tools::md5sum(copia_ld)))
-con <- file(saida, "w")
+# Grava num temporário único ao lado e só então substitui a saída
+# versionada: uma execução interrompida deixa o oráculo anterior intacto.
+parcial <- tempfile(pattern = paste0(basename(saida), "."),
+                    tmpdir = dirname(saida), fileext = ".part")
+con <- file(parcial, "w")
 writeLines(sprintf("# coloc %s, susieR %s, %s; input_md5=%s; ld_md5=%s; nsnps=%d",
                    packageVersion("coloc"), packageVersion("susieR"),
                    R.version.string, md5[1], md5[2], length(snp)), con)
 write.table(out, con, sep = "\t", quote = FALSE, row.names = FALSE)
 close(con)
+if (!file.rename(parcial, saida)) {
+  unlink(parcial)
+  stop("não consegui substituir ", saida)
+}
 cat("gravado", saida, "\n")
