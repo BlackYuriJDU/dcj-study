@@ -25,8 +25,13 @@ saida <- sprintf("pipeline/data/%s_coloc_susie_R_output.tsv", gene)
 N_GWAS <- 17679
 N_EQTL <- 2156            # soma dos cinco conjuntos (proveniencia_qtl.tsv)
 
-d <- read.delim(entrada, check.names = FALSE)
-g <- read.delim(gzfile(arq_ld), comment.char = "#", colClasses = c(
+# Lê e assina as MESMAS cópias: as entradas são copiadas para um diretório
+# temporário antes de ler, e o MD5 registrado é o dessas cópias.
+tmp <- tempfile("coloc_susie_"); dir.create(tmp)
+copia_ent <- file.path(tmp, basename(entrada)); copia_ld <- file.path(tmp, basename(arq_ld))
+stopifnot(file.copy(entrada, copia_ent), file.copy(arq_ld, copia_ld))
+d <- read.delim(copia_ent, check.names = FALSE)
+g <- read.delim(gzfile(copia_ld), comment.char = "#", colClasses = c(
   "integer", "character", "character", "character", "numeric", "character"))
 chave_d <- paste(d$pos_b37, d$ref, d$alt, sep = ":")
 chave_g <- paste(g$pos_b37, g$ref, g$alt, sep = ":")
@@ -89,7 +94,7 @@ if (!is.null(res$summary) && "PP.H4.abf" %in% names(res$summary)) {
   }
 }
 out <- do.call(rbind, linhas)
-md5 <- unname(c(tools::md5sum(entrada), tools::md5sum(arq_ld)))
+md5 <- unname(c(tools::md5sum(copia_ent), tools::md5sum(copia_ld)))
 con <- file(saida, "w")
 writeLines(sprintf("# coloc %s, susieR %s, %s; input_md5=%s; ld_md5=%s; nsnps=%d",
                    packageVersion("coloc"), packageVersion("susieR"),

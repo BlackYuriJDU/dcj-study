@@ -177,8 +177,8 @@ def bloco_gene(gene, v, R, f1, f2, diag2, md5s):
           f"(`{ENTRADAS[gene].name}`, MD5 {md5s[gene]}); sem genótipo no "
           f"painel: " + ", ".join(_pos(c) for c in v["sem_ld"]) + ".", "",
           "### Sinais encontrados pelo SuSiE-RSS (L = 10, cobertura 95%, "
-          "pureza mínima |r| ≥ 0,5)", "",
-          "| Traço | Sinal | variantes no conjunto | pureza mín. |r| | "
+          "pureza mínima \\|r\\| ≥ 0,5)", "",
+          "| Traço | Sinal | variantes no conjunto | pureza mín. \\|r\\| | "
           "cobertura | V estimado | variante de maior posterior | p dessa variante | "
           "contém o lead do GWAS |",
           "|---|---|---|---|---|---|---|---|---|"]
@@ -230,7 +230,7 @@ def sensibilidades(gene, v, R, diag1, diag2):
     casos = [("Análise principal", lambda i: True, N_EQTL)]
     susp = set(diag1["suspeitas"]) | set(diag2["suspeitas"])
     casos.append((f"Sem as {len(susp)} variantes suspeitas no kriging "
-                  "(logLR > 2 e |z| > 2, em algum traço)",
+                  "(logLR > 2 e \\|z\\| > 2, em algum traço)",
                   lambda i: i not in susp, N_EQTL))
     casos.append(("Sem palindrômicas (A/T, C/G)",
                   lambda i: not v["palin"][i], N_EQTL))
@@ -241,6 +241,9 @@ def sensibilidades(gene, v, R, diag1, diag2):
     out = []
     for rot, manter, n2 in casos:
         w, Rw = subconjunto(v, R, manter)
+        if not w["chaves"]:
+            out.append((rot, 0, "—", "—", "não se aplica (nenhuma variante)", "—"))
+            continue
         f1, f2 = ajustar(w, Rw, n2=n2)
         ps = coloc_pares(f1, f2)
         out.append((rot, len(w["chaves"]), len(f1["sets"]["cs"]),
@@ -286,12 +289,15 @@ def main():
          "residual fixa em 1 e variância do prior de cada efeito estimada, "
          "como faz o `coloc::runsusie`.", ""]
     resumo = {}
-    autos = None
-    diag1 = None
+    chaves_base = None
     for gene in ("STX6", "KIAA1614"):
         v = carregar(gene, ld)
         R = S.ld_de_dosagens(v["dos"])
-        if autos is None:
+        # Os dois genes usam as mesmas variantes e o mesmo GWAS: a base de
+        # autovetores e o diagnóstico do GWAS só são reaproveitados se a lista
+        # ordenada de variantes for idêntica.
+        if v["chaves"] != chaves_base:
+            chaves_base = v["chaves"]
             autos = S.autodecomposicao(R)
             diag1 = diagnostico(v["z1"], autos, N_GWAS)
         diag2 = diagnostico(v["z2"], autos, N_EQTL)
@@ -302,8 +308,8 @@ def main():
               "estimate_s_rss e kriging_rss)", "",
               "λ (s) mede quanto os z se afastam do que o LD prevê (0 = "
               "consistentes). Uma variante é *suspeita* quando o logLR de "
-              "troca de alelo passa de 2 e |z| > 2.", "",
-              "| Traço | λ | maior |z padronizado da diferença| | "
+              "troca de alelo passa de 2 e \\|z\\| > 2.", "",
+              "| Traço | λ | maior \\|z padronizado da diferença\\| | "
               "variantes suspeitas |", "|---|---|---|---|"]
         for nome, dg in (("GWAS sCJD", diag1), (f"eQTL {gene}", diag2)):
             sus = ", ".join(_pos(v["chaves"][i]) for i in dg["suspeitas"]) or "nenhuma"
@@ -320,29 +326,52 @@ def main():
         for rot, n, a, b, h4, h3 in sensibilidades(gene, v, R, diag1, diag2):
             L.append(f"| {rot} | {n} | {a} | {b} | {h4} | {h3} |")
         L.append("")
-        resumo[gene] = (s1, s2, pares)
+        alt = coloc_pares(f1, f2, (1e-4, 1e-4, 1e-5))
+        resumo[gene] = (s1, s2, pares, alt)
 
-    s1, s2, pares = resumo["STX6"]
-    k1, k2, kp = resumo["KIAA1614"]
-    h4_stx6 = ", ".join(_f(r["pp"][4]) for r in pares)
-    max_kiaa = max((r["pp"][4] for r in kp), default=float("nan"))
     def nsin(k):
         return "1 sinal" if k == 1 else f"{k} sinais"
-    fracos_k = sum(1 for x in k2 if x["p_top"] > 1e-3)
-    L += ["## Leitura", "",
-          f"- **STX6.** O SuSiE-RSS encontra {nsin(len(s1))} no GWAS e "
-          f"{nsin(len(s2))} no eQTL de STX6, com conjuntos credíveis que se "
-          f"sobrepõem; o coloc.susie dá H4 = {h4_stx6} "
-          "(p12 = 5×10⁻⁶; 0,98 com o p12 = 10⁻⁵ da §4.6). Admitir mais de um "
-          "sinal não muda a conclusão da §4.6 com estes dados e este LD de "
-          "referência.",
-          f"- **KIAA1614.** O eQTL de KIAA1614 tem {nsin(len(k2))}"
-          + (f" ({fracos_k} sem efeito marginal; ver a cautela)" if fracos_k else "")
-          + "; nenhum colocaliza com o sinal do GWAS (maior H4 entre os pares "
-          f"= {_f(max_kiaa)}; H3 domina em todos) e nenhum conjunto credível "
-          "do eQTL contém variante do conjunto do GWAS. O \"segundo eQTL "
-          "escondido\" que a análise de uma variante não podia excluir não é o "
-          "sinal do GWAS.",
+
+    def leitura(gene):
+        s1, s2, pares, alt = resumo[gene]
+        fracos = sum(1 for x in s2 if x["p_top"] > 1e-3)
+        txt = (f"- **{gene}.** O SuSiE-RSS encontra {nsin(len(s1))} no GWAS e "
+               f"{nsin(len(s2))} no eQTL de {gene}"
+               + (f" ({fracos} sem efeito marginal; ver a cautela)" if fracos else ""))
+        if not pares:
+            return txt + ("; sem conjunto credível em algum traço, nenhum par "
+                          "foi avaliado.")
+        h4 = [r["pp"][4] for r in pares]
+        h3 = [r["pp"][3] for r in pares]
+        comuns = [len(s1[next(k for k, x in enumerate(s1) if x["L"] == r["idx1"])]["membros"]
+                      & s2[next(k for k, x in enumerate(s2) if x["L"] == r["idx2"])]["membros"])
+                  for r in pares]
+        h4s = ", ".join(_f(x) for x in h4)
+        h4a = ", ".join(_f(r["pp"][4]) for r in alt)
+        if max(h4) >= 0.8:
+            return txt + (f"; o coloc.susie dá H4 = {h4s} (p12 = 5×10⁻⁶; {h4a} "
+                          "com p12 = 10⁻⁵, o da §4.6), e "
+                          + ("os conjuntos credíveis do par colocalizado se "
+                             "sobrepõem" if comuns[h4.index(max(h4))] else
+                             "os conjuntos credíveis não têm variante em comum")
+                          + ". Admitir mais de um sinal não muda a conclusão "
+                          "da §4.6 com estes dados e este LD de referência.")
+        if max(h4) < 0.2 and min(h3) > 0.8:
+            return txt + (f"; nenhum par colocaliza (maior H4 = {_f(max(h4))} "
+                          f"com p12 = 5×10⁻⁶, {_f(max(r['pp'][4] for r in alt))} "
+                          "com p12 = 10⁻⁵; H3 domina em todos), e "
+                          + ("nenhum conjunto credível do eQTL tem variante do "
+                             "conjunto do GWAS" if not any(comuns) else
+                             "há variantes em comum entre conjuntos credíveis")
+                          + ".")
+        return txt + (f"; resultado inconclusivo (H4 = {h4s}; H3 = "
+                      + ", ".join(_f(x) for x in h3) + ").")
+
+    L += ["## Leitura", "", leitura("STX6"), leitura("KIAA1614")
+          + (" O \"segundo eQTL escondido\" que a análise de uma variante não "
+             "podia excluir não é o sinal do GWAS."
+             if resumo["KIAA1614"][2] and max(r["pp"][4] for r in resumo["KIAA1614"][2]) < 0.2
+             else ""),
           "- **O que isto não mostra.** Colocalização não é mediação. Com LD "
           "de referência, um sinal secundário fraco do GWAS pode ficar abaixo "
           "do que o SuSiE-RSS detecta, e o resultado depende de os z da "

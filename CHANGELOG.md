@@ -24,7 +24,7 @@
   GWAS e 1 no eQTL, conjuntos sobrepostos, `coloc.susie` H4 = 0,9598
   (p12 = 5e-6; 0,9795 com p12 = 1e-5, igual ao coloc.abf). KIAA1614 tem 4
   sinais de eQTL (um sem efeito marginal, p = 0,31) e nenhum colocaliza com o
-  GWAS (H4 ≤ 0,0101; H3 ≥ 0,908). λ = 0,0037 (GWAS), 0,0953 (eQTL STX6),
+  GWAS (maior H4 = 0,0101 com p12 = 5e-6, 0,0200 com 1e-5; H3 ≥ 0,908). λ = 0,0037 (GWAS), 0,0953 (eQTL STX6),
   0,0614 (eQTL KIAA1614); nenhuma variante suspeita de troca de alelo.
   Sensibilidades (sem palindrômicas, só k = 5, n do eQTL = 1.000) não mudam
   as conclusões.
@@ -37,7 +37,7 @@
   limitações (LD de referência pode criar ou esconder sinais), referências
   13–15 (Wallace 2021; Zou 2022; 1000 Genomes 2015, conferidas no PubMed).
   Guias de cientistas nas três línguas. Hash do manuscrito atualizado no corpus.
-- Aceite: `pytest tests/test_susie_rss.py` (15 testes; inclui o relatório
+- Aceite: `pytest tests/test_susie_rss.py` (19 testes; inclui o relatório
   versionado × script) e o job `coloc-r` do `oraculo-r.yml`.
 
 ## 2026-12-09 — issue #13 (KIAA1614 × STX6)

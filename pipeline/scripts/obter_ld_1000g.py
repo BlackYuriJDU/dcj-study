@@ -17,7 +17,8 @@ Regras de casamento (mesmas da harmonização GWAS × eQTL):
 - REF/ALT trocados em relação ao VCF: a dosagem é 2 − dosagem do ALT do VCF;
 - palindrômicas (A/T, C/G) são casadas pela orientação literal — a mesma
   suposição de fita direta da análise principal (ver relatório);
-- sem registro compatível: a variante fica fora do LD e é reportada.
+- sem registro compatível, ou monomórfica nos 503 europeus: a variante fica
+  fora do LD e é reportada.
 
 Saída: pipeline/data/ld_1000g_eur_stx6.tsv.gz (versionada, ~100 KB).
 Colunas: pos_b37, ref, alt, id_1000g, freq_alt_eur, dosagens (string de
@@ -32,7 +33,10 @@ Requer rede e pysam (tabix remoto). Os dados do 1000 Genomes são abertos
 import csv
 import gzip
 import hashlib
+import io
+import os
 import sys
+import tempfile
 import urllib.request
 from pathlib import Path
 
@@ -74,21 +78,20 @@ def main():
     variantes = ler_entrada()
     pos_min = min(p for p, _, _ in variantes)
     pos_max = max(p for p, _, _ in variantes)
-    tmp = Path("/tmp/dcj_1000g")
-    tmp.mkdir(exist_ok=True)
-    # htslib grava o .tbi no diretório corrente: trabalhar fora do repo
-    import os
+    # htslib grava o .tbi no diretório corrente: trabalhar num diretório
+    # temporário privado, fora do repo, e voltar antes de apagá-lo
     cwd = os.getcwd()
-    os.chdir(tmp)
-    try:
-        vcf = pysam.VariantFile(VCF)
-        vcf.subset_samples(eur)
-        ordem = list(vcf.header.samples)
-        por_pos = {}
-        for rec in vcf.fetch("1", pos_min - 1, pos_max + 1):
-            por_pos.setdefault(rec.pos, []).append(rec)
-    finally:
-        os.chdir(cwd)
+    with tempfile.TemporaryDirectory(prefix="dcj_1000g_") as tmp:
+        os.chdir(tmp)
+        try:
+            vcf = pysam.VariantFile(VCF)
+            vcf.subset_samples(eur)
+            ordem = list(vcf.header.samples)
+            por_pos = {}
+            for rec in vcf.fetch("1", pos_min - 1, pos_max + 1):
+                por_pos.setdefault(rec.pos, []).append(rec)
+        finally:
+            os.chdir(cwd)
 
     linhas, faltam, trocadas = [], [], 0
     for pos, ref, alt in variantes:
@@ -114,13 +117,17 @@ def main():
         if len(ds) != len(ordem):
             faltam.append((pos, ref, alt))
             continue
+        if len(set(ds)) == 1:
+            faltam.append((pos, ref, alt))      # monomórfica: LD indefinido
+            continue
         trocadas += troca
         linhas.append((pos, ref, alt, rec.id or ".",
                        sum(ds) / (2 * len(ds)), "".join(map(str, ds))))
 
-    # mtime=0 e nome vazio: o .gz é byte a byte reprodutível
-    import io
-    with open(SAIDA, "wb") as bruto, gzip.GzipFile(
+    # mtime=0 e nome vazio: o .gz é byte a byte reprodutível. Grava num
+    # temporário ao lado e só substitui o arquivo versionado no fim.
+    parcial = SAIDA.with_suffix(".gz.part")
+    with open(parcial, "wb") as bruto, gzip.GzipFile(
             filename="", mode="wb", fileobj=bruto, compresslevel=9,
             mtime=0) as gz, io.TextIOWrapper(gz, encoding="utf-8") as fh:
         fh.write(f"# fonte={VCF}\n# superpop={SUPERPOP} n={len(ordem)}\n")
@@ -128,11 +135,12 @@ def main():
         fh.write("pos_b37\tref\talt\tid_1000g\tfreq_alt_eur\tdosagens\n")
         for pos, ref, alt, rid, f, ds in linhas:
             fh.write(f"{pos}\t{ref}\t{alt}\t{rid}\t{f:.6f}\t{ds}\n")
+    os.replace(parcial, SAIDA)
     sha = hashlib.sha256(SAIDA.read_bytes()).hexdigest()
     print(f"amostras EUR: {len(ordem)} · variantes casadas: {len(linhas)}/"
           f"{len(variantes)} (REF/ALT trocados no VCF: {trocadas})")
     for f in faltam:
-        print("sem genótipo de referência:", *f)
+        print("sem genótipo de referência utilizável:", *f)
     print(f"gravado {SAIDA.relative_to(BASE.parent)} sha256={sha}")
 
 

@@ -56,7 +56,12 @@ def _matvec(M, v):
 
 def ld_de_dosagens(dosagens):
     """Matriz de correlação de Pearson entre variantes (linhas = variantes,
-    colunas = indivíduos), como `cor()` do R. Variante monomórfica: erro."""
+    colunas = indivíduos), como `cor()` do R. Variante monomórfica ou
+    linhas de tamanhos diferentes: erro."""
+    tamanhos = {len(d) for d in dosagens}
+    if len(tamanhos) != 1 or 0 in tamanhos:
+        raise ValueError("todas as variantes precisam de dosagens para os "
+                         f"mesmos indivíduos (tamanhos: {sorted(tamanhos)})")
     pad = []
     for i, d in enumerate(dosagens):
         n = len(d)
@@ -293,6 +298,8 @@ def susie_rss(z, R, n, L=10, max_iter=100, tol=1e-3, coverage=0.95,
 
 def run_susie(z, R, n, maxit=100, **kw):
     """coloc::runsusie: repete com max_iter × 100 enquanto não convergir."""
+    if not maxit > 0:
+        raise ValueError(f"maxit deve ser positivo: {maxit!r}")
     while True:
         fit = susie_rss(z, R, n, max_iter=maxit, **kw)
         if fit["converged"]:

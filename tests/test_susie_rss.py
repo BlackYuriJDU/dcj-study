@@ -148,6 +148,33 @@ def test_arquivo_de_ld_tem_proveniencia():
     assert all(len(l.split("\t")[5]) == 503 for l in corpo)
 
 
+def test_readme_de_dados_tem_o_sha256_dos_arquivos_novos():
+    import hashlib
+    readme = (BASE / "pipeline/data/README.md").read_text(encoding="utf-8")
+    for nome in ("ld_1000g_eur_stx6.tsv.gz", "stx6_coloc_susie_R_output.tsv",
+                 "kiaa1614_coloc_susie_R_output.tsv"):
+        sha = hashlib.sha256((BASE / "pipeline/data" / nome).read_bytes()).hexdigest()
+        assert sha in readme, f"SHA-256 de {nome} ausente ou defasado no README de dados"
+
+
+def test_ld_recusa_linhas_de_tamanhos_diferentes():
+    with pytest.raises(ValueError, match="mesmos indivíduos"):
+        S.ld_de_dosagens([[0, 1], [0, 1, 2]])
+
+
+def test_run_susie_recusa_maxit_nao_positivo():
+    with pytest.raises(ValueError, match="maxit"):
+        S.run_susie([1.0, 2.0], [[1.0, 0.0], [0.0, 1.0]], 100, maxit=0)
+
+
+def test_conferidor_recusa_nan_e_indices_fora_de_sequencia():
+    import confere_coloc_susie_R as X
+    with pytest.raises(SystemExit):
+        X._perto([0.0, float("nan")], [0.0, 0.0], 1e-6, "teste")
+    with pytest.raises(SystemExit):
+        X._vet({("gwas", "pip"): {0: 0.1, 2: 0.2}}, "gwas", "pip")
+
+
 def _diag_do_R(gene):
     """Diagnóstico z × LD lido da saída do R (a conferência estrita
     Python × R está em confere_coloc_susie_R.py; aqui economiza minutos)."""

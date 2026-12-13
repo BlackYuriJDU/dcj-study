@@ -13,9 +13,9 @@ Tamanhos amostrais passados ao SuSiE-RSS: GWAS n = 17,679; meta-eQTL n = 2,156 (
 
 Variantes: 388 de 390 da entrada (`stx6_crosscheck_input.tsv`, MD5 fadce8ef76e8aa7418632072ab22d760); sem genótipo no painel: chr1:181,023,605 C>T, chr1:181,042,659 G>T.
 
-### Sinais encontrados pelo SuSiE-RSS (L = 10, cobertura 95%, pureza mínima |r| ≥ 0,5)
+### Sinais encontrados pelo SuSiE-RSS (L = 10, cobertura 95%, pureza mínima \|r\| ≥ 0,5)
 
-| Traço | Sinal | variantes no conjunto | pureza mín. |r| | cobertura | V estimado | variante de maior posterior | p dessa variante | contém o lead do GWAS |
+| Traço | Sinal | variantes no conjunto | pureza mín. \|r\| | cobertura | V estimado | variante de maior posterior | p dessa variante | contém o lead do GWAS |
 |---|---|---|---|---|---|---|---|---|
 | GWAS sCJD | 1 (L1) | 22 | 0.982 | 0.968 | 0.0018 | chr1:180,961,245 G>A | 7.51e-09 | sim |
 | eQTL STX6 | 1 (L1) | 18 | 0.994 | 0.956 | 0.0833 | chr1:180,951,692 A>G | 3.44e-47 | sim |
@@ -40,9 +40,9 @@ Priors do coloc.susie: p1 = p2 = 10⁻⁴, **p12 = 5×10⁻⁶** (o coloc.abf da
 
 ### Discordância entre z e LD de referência (susieR: estimate_s_rss e kriging_rss)
 
-λ (s) mede quanto os z se afastam do que o LD prevê (0 = consistentes). Uma variante é *suspeita* quando o logLR de troca de alelo passa de 2 e |z| > 2.
+λ (s) mede quanto os z se afastam do que o LD prevê (0 = consistentes). Uma variante é *suspeita* quando o logLR de troca de alelo passa de 2 e \|z\| > 2.
 
-| Traço | λ | maior |z padronizado da diferença| | variantes suspeitas |
+| Traço | λ | maior \|z padronizado da diferença\| | variantes suspeitas |
 |---|---|---|---|
 | GWAS sCJD | 0.0037 | 4.95 | nenhuma |
 | eQTL STX6 | 0.0953 | 3.76 | nenhuma |
@@ -55,7 +55,7 @@ Frequências: a maior diferença entre a MAF do GWAS e a MAF dos 503 europeus do
 | Variação | variantes | sinais GWAS | sinais eQTL | H4 por par | H3 por par |
 |---|---|---|---|---|---|
 | Análise principal | 388 | 1 | 1 | 0.9598 | 0.0401 |
-| Sem as 0 variantes suspeitas no kriging (logLR > 2 e |z| > 2, em algum traço) | 388 | 1 | 1 | 0.9598 | 0.0401 |
+| Sem as 0 variantes suspeitas no kriging (logLR > 2 e \|z\| > 2, em algum traço) | 388 | 1 | 1 | 0.9598 | 0.0401 |
 | Sem palindrômicas (A/T, C/G) | 329 | 1 | 1 | 0.9619 | 0.0380 |
 | Só variantes presentes nos 5 conjuntos de eQTL | 344 | 1 | 1 | 0.9599 | 0.0401 |
 | n do eQTL = 1.000 (n efetivo menor: doadores do GTEx em comum, heterogeneidade) | 388 | 1 | 1 | 0.9597 | 0.0403 |
@@ -64,9 +64,9 @@ Frequências: a maior diferença entre a MAF do GWAS e a MAF dos 503 europeus do
 
 Variantes: 388 de 390 da entrada (`kiaa1614_crosscheck_input.tsv`, MD5 db7204e466be6b6b7611f47016574622); sem genótipo no painel: chr1:181,023,605 C>T, chr1:181,042,659 G>T.
 
-### Sinais encontrados pelo SuSiE-RSS (L = 10, cobertura 95%, pureza mínima |r| ≥ 0,5)
+### Sinais encontrados pelo SuSiE-RSS (L = 10, cobertura 95%, pureza mínima \|r\| ≥ 0,5)
 
-| Traço | Sinal | variantes no conjunto | pureza mín. |r| | cobertura | V estimado | variante de maior posterior | p dessa variante | contém o lead do GWAS |
+| Traço | Sinal | variantes no conjunto | pureza mín. \|r\| | cobertura | V estimado | variante de maior posterior | p dessa variante | contém o lead do GWAS |
 |---|---|---|---|---|---|---|---|---|
 | GWAS sCJD | 1 (L1) | 22 | 0.982 | 0.968 | 0.0018 | chr1:180,961,245 G>A | 7.51e-09 | sim |
 | eQTL KIAA1614 | 1 (L4) | 3 | 1.000 | 0.997 | 0.0114 | chr1:180,938,850 G>A | 9.01e-17 | não |
@@ -99,9 +99,9 @@ Priors do coloc.susie: p1 = p2 = 10⁻⁴, **p12 = 5×10⁻⁶** (o coloc.abf da
 
 ### Discordância entre z e LD de referência (susieR: estimate_s_rss e kriging_rss)
 
-λ (s) mede quanto os z se afastam do que o LD prevê (0 = consistentes). Uma variante é *suspeita* quando o logLR de troca de alelo passa de 2 e |z| > 2.
+λ (s) mede quanto os z se afastam do que o LD prevê (0 = consistentes). Uma variante é *suspeita* quando o logLR de troca de alelo passa de 2 e \|z\| > 2.
 
-| Traço | λ | maior |z padronizado da diferença| | variantes suspeitas |
+| Traço | λ | maior \|z padronizado da diferença\| | variantes suspeitas |
 |---|---|---|---|
 | GWAS sCJD | 0.0037 | 4.95 | nenhuma |
 | eQTL KIAA1614 | 0.0614 | 4.23 | nenhuma |
@@ -114,14 +114,14 @@ Frequências: a maior diferença entre a MAF do GWAS e a MAF dos 503 europeus do
 | Variação | variantes | sinais GWAS | sinais eQTL | H4 por par | H3 por par |
 |---|---|---|---|---|---|
 | Análise principal | 388 | 1 | 4 | 0.0101, 6.76e-06, 2.86e-06, 0.0009 | 0.9082, 0.9997, 0.9997, 0.9206 |
-| Sem as 0 variantes suspeitas no kriging (logLR > 2 e |z| > 2, em algum traço) | 388 | 1 | 4 | 0.0101, 6.76e-06, 2.86e-06, 0.0009 | 0.9082, 0.9997, 0.9997, 0.9206 |
+| Sem as 0 variantes suspeitas no kriging (logLR > 2 e \|z\| > 2, em algum traço) | 388 | 1 | 4 | 0.0101, 6.76e-06, 2.86e-06, 0.0009 | 0.9082, 0.9997, 0.9997, 0.9206 |
 | Sem palindrômicas (A/T, C/G) | 329 | 1 | 4 | 0.0087, 7.09e-06, 2.98e-06, 0.0009 | 0.9210, 0.9997, 0.9997, 0.9170 |
 | Só variantes presentes nos 5 conjuntos de eQTL | 344 | 1 | 4 | 0.0096, 6.79e-06, 2.87e-06, 0.0012 | 0.9179, 0.9997, 0.9997, 0.8978 |
 | n do eQTL = 1.000 (n efetivo menor: doadores do GTEx em comum, heterogeneidade) | 388 | 1 | 4 | 0.0140, 6.81e-06, 2.86e-06, 0.0011 | 0.8772, 0.9997, 0.9997, 0.9037 |
 
 ## Leitura
 
-- **STX6.** O SuSiE-RSS encontra 1 sinal no GWAS e 1 sinal no eQTL de STX6, com conjuntos credíveis que se sobrepõem; o coloc.susie dá H4 = 0.9598 (p12 = 5×10⁻⁶; 0,98 com o p12 = 10⁻⁵ da §4.6). Admitir mais de um sinal não muda a conclusão da §4.6 com estes dados e este LD de referência.
-- **KIAA1614.** O eQTL de KIAA1614 tem 4 sinais (1 sem efeito marginal; ver a cautela); nenhum colocaliza com o sinal do GWAS (maior H4 entre os pares = 0.0101; H3 domina em todos) e nenhum conjunto credível do eQTL contém variante do conjunto do GWAS. O "segundo eQTL escondido" que a análise de uma variante não podia excluir não é o sinal do GWAS.
+- **STX6.** O SuSiE-RSS encontra 1 sinal no GWAS e 1 sinal no eQTL de STX6; o coloc.susie dá H4 = 0.9598 (p12 = 5×10⁻⁶; 0.9795 com p12 = 10⁻⁵, o da §4.6), e os conjuntos credíveis do par colocalizado se sobrepõem. Admitir mais de um sinal não muda a conclusão da §4.6 com estes dados e este LD de referência.
+- **KIAA1614.** O SuSiE-RSS encontra 1 sinal no GWAS e 4 sinais no eQTL de KIAA1614 (1 sem efeito marginal; ver a cautela); nenhum par colocaliza (maior H4 = 0.0101 com p12 = 5×10⁻⁶, 0.0200 com p12 = 10⁻⁵; H3 domina em todos), e nenhum conjunto credível do eQTL tem variante do conjunto do GWAS. O "segundo eQTL escondido" que a análise de uma variante não podia excluir não é o sinal do GWAS.
 - **O que isto não mostra.** Colocalização não é mediação. Com LD de referência, um sinal secundário fraco do GWAS pode ficar abaixo do que o SuSiE-RSS detecta, e o resultado depende de os z da meta-eQTL serem coerentes com um único LD europeu. A confirmação definitiva pede LD da própria amostra (genótipos do consórcio) ou um GWAS maior.
 

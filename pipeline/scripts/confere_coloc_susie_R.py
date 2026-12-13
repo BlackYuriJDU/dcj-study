@@ -46,13 +46,20 @@ def ler_saida_r(caminho):
     cab = texto[0]
     tab = {}
     for r in csv.DictReader(texto[1:], delimiter="\t"):
-        tab.setdefault((r["traco"], r["quantidade"]), {})[int(r["indice"])] = float(r["valor"])
+        d = tab.setdefault((r["traco"], r["quantidade"]), {})
+        i = int(r["indice"])
+        if i in d:
+            _falhar(f"índice repetido na saída do R: {r['traco']}/{r['quantidade']}[{i}]")
+        d[i] = float(r["valor"])
     return cab, tab
 
 
 def _vet(tab, traco, q):
+    """Valores na ordem dos índices; exige exatamente 0, 1, …, n−1."""
     d = tab.get((traco, q), {})
-    return [d[i] for i in sorted(d)]
+    if sorted(d) != list(range(len(d))):
+        _falhar(f"índices fora da sequência 0..{len(d) - 1} em {traco}/{q}")
+    return [d[i] for i in range(len(d))]
 
 
 def _md5(p):
@@ -66,6 +73,8 @@ def _falhar(msg):
 def _perto(a, b, tol, rot):
     if len(a) != len(b):
         _falhar(f"{rot}: tamanhos {len(a)} × {len(b)}")
+    if not all(math.isfinite(x) for x in list(a) + list(b)):
+        _falhar(f"{rot}: valor não finito")
     dmax = max((abs(x - y) for x, y in zip(a, b)), default=0.0)
     if not dmax <= tol:
         _falhar(f"{rot}: |Δ| máx = {dmax:.3g} > {tol:g}")
@@ -96,7 +105,8 @@ def conferir(gene, kriging=True):
         if int(_vet(tab, nome, "niter")[0]) != f["niter"]:
             _falhar(f"{gene}/{nome}: iterações R {_vet(tab, nome, 'niter')} × {f['niter']}")
         e_r = _vet(tab, nome, "elbo_final")[0]
-        if abs(e_r - f["elbo"][-1]) > 1e-9 * abs(e_r):
+        if not (math.isfinite(e_r) and math.isfinite(f["elbo"][-1])) or \
+                abs(e_r - f["elbo"][-1]) > 1e-9 * abs(e_r):
             _falhar(f"{gene}/{nome}: ELBO R {e_r} × {f['elbo'][-1]}")
         d[f"{nome}.V"] = _perto(_vet(tab, nome, "V"), f["V"], TOL, f"{gene}/{nome} V")
         # A ordem dos conjuntos é por pureza decrescente; purezas iguais a

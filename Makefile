@@ -11,7 +11,7 @@
 PY := .venv/bin/python
 S  := pipeline/scripts
 
-.PHONY: install test dados-gwas dados-ld conferir-dados relatorios relatorios-offline \
+.PHONY: install test dados-gwas dados-ld relatorios-susie conferir-dados relatorios relatorios-offline \
         relatorios-gwas relatorios-rede pdf corpus aceite clean
 
 install:
@@ -63,7 +63,12 @@ relatorios-rede:
 dados-ld:
 	$(PY) $(S)/obter_ld_1000g.py
 
-relatorios: relatorios-offline relatorios-gwas relatorios-rede
+# O relatório SuSiE lê kiaa1614_crosscheck_input.tsv, que relatorios-gwas
+# regrava: no alvo completo ele roda de novo depois das exportações.
+relatorios-susie: relatorios-gwas
+	$(PY) $(S)/coloc_susie_stx6.py
+
+relatorios: relatorios-offline relatorios-gwas relatorios-rede relatorios-susie
 
 pdf:
 	$(PY) $(S)/gera_preprint_pdf.py

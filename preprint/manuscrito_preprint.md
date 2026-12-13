@@ -272,7 +272,7 @@ signals per trait (SuSiE-RSS with 1000 Genomes EUR reference LD; §3.5), the GWA
 set (22 variants, containing the lead) and the STX6 meta-eQTL one (18 variants, also containing the
 GWAS lead); `coloc.susie` gives H₄ = 0.96 for that pair (p₁₂ = 5×10⁻⁶; 0.98 with p₁₂ = 10⁻⁵, the
 same as the single-variant analysis). The KIAA1614 meta-eQTL has four credible sets, none of which
-shares a variant with the GWAS set, and no pair colocalizes (H₄ ≤ 0.010, H₃ ≥ 0.91); one of the four
+shares a variant with the GWAS set, and no pair colocalizes (highest H₄ = 0.0101 with p₁₂ = 5×10⁻⁶ and 0.020 with p₁₂ = 10⁻⁵; H₃ ≥ 0.91); one of the four
 has no marginal association and may be an artefact of reference LD. Excluding palindromic variants,
 restricting to variants present in all five cohorts or lowering the eQTL sample size to 1,000 leaves
 these conclusions unchanged. The z-scores fit the reference LD closely for the GWAS (λ = 0.004) and
