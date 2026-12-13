@@ -1,0 +1,16 @@
+Estudos GWAS: 168166; de imagem (Smith SM, Fu J): 10763; de doença (nCases > 0, sem imagem): 32148; neurológicos/psiquiátricos: 2373
+Partes de colocalização: 200; linhas GWAS-GWAS: 204952035; pares (credible set, imagem) contados nas duas direções: 6153638 (linhas imagem-imagem entram duas vezes, sem efeito sobre Y1/Y20); loci com QTL: 1050032
+Credible sets de doença: 192785; com covariáveis completas: 192547
+sCJD: 20:4691661 n_img=0 maf=0.300 -log10p=14.8 nvar=4 metodo=SuSiE-inf qtl=1; 22:30554373 n_img=154 maf=0.325 -log10p=9.2 nvar=2 metodo=SuSiE-inf qtl=0; 1:180992109 n_img=87 maf=0.420 -log10p=8.1 nvar=22 metodo=SuSiE-inf qtl=1
+[primária] Y1: taxa no universo 0.0646 (n=192544); sCJD observado 2/3; previstos 0.083, 0.018, 0.160; esperado 0.26; P(X ≥ obs) = 0.01721
+[pareamento] sCJD 20:4691661 (Y1=0): taxa de Y1 nos 200 vizinhos = 0.095; Y20 = 0.015; com QTL 0.78; estudos distintos 56
+[pareamento] sCJD 22:30554373 (Y1=1): taxa de Y1 nos 200 vizinhos = 0.035; Y20 = 0.010; com QTL 0.69; estudos distintos 47
+[pareamento] sCJD 1:180992109 (Y1=1): taxa de Y1 nos 200 vizinhos = 0.090; Y20 = 0.020; com QTL 0.73; estudos distintos 72
+[pareamento] Poisson-binomial com as taxas dos vizinhos (informativo): P(X ≥ 2) = 0.01443
+[estrato neuro] taxa de Y1 em doenças neurológicas/psiquiátricas: 0.1046 (n=10499); demais: 0.0622
+[estrato neuro] Y1: taxa no universo 0.1046 (n=10499); sCJD observado 2/3; previstos 0.185, 0.033, 0.255; esperado 0.47; P(X ≥ obs) = 0.05859
+[sens a: sem MHC e MAPT] Y1: taxa no universo 0.0622 (n=191463); sCJD observado 2/3; previstos 0.083, 0.019, 0.157; esperado 0.26; P(X ≥ obs) = 0.01695
+[sens b: Y20] Y20: taxa no universo 0.0147 (n=192544); sCJD observado 2/3; previstos 0.012, 0.001, 0.022; esperado 0.04; P(X ≥ obs) = 0.000318
+[sens c: sem QTL] Y1: taxa no universo 0.0646 (n=192544); sCJD observado 2/3; previstos 0.065, 0.049, 0.139; esperado 0.25; P(X ≥ obs) = 0.01808
+[sens d: 1 por região de 1 Mb por estudo] Y1: taxa no universo 0.0671 (n=168460); sCJD observado 2/3; previstos 0.085, 0.018, 0.167; esperado 0.27; P(X ≥ obs) = 0.01808
+Critério pré-registrado: primária P = 0.01721 (≤ 0,05: True); vizinhos abaixo da fração observada 0.667: True; sensibilidade (a) P = 0.01695 (≤ 0,05: True) → enriquecimento sustentado

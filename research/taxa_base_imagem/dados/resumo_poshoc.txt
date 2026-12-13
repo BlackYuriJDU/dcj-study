@@ -1,0 +1,11 @@
+[pós-hoc só linhas com h4 ≥ 0,8] Yc: taxa 0.0496 (n=192544); sCJD 2/3 (0, 1, 1); previstos 0.081, 0.020, 0.120; P(X≥obs) = 0.01344
+[pós-hoc sem estudos com UK Biobank nas coortes] Y1: taxa 0.0548 (n=136236); sCJD 2/3 (0, 1, 1); previstos 0.071, 0.015, 0.133; P(X≥obs) = 0.01229
+[pós-hoc só projeto GCST (GWAS Catalog)] Y1: taxa 0.0621 (n=171785); sCJD 2/3 (0, 1, 1); previstos 0.084, 0.019, 0.158; P(X≥obs) = 0.01734
+Estudos com UK Biobank no universo: 0.292 dos credible sets; projetos: {'GCST': 171788, 'FINNGEN_R12': 20759}
+Coortes do GWAS da sCJD no Open Targets: ['Dutch controls' 'French controls' 'German controls' 'German sCJD cases'
+ 'Italian controls' 'Other sCJD cases' 'Spanish controls' 'UK controls'
+ 'UK sCJD cases' 'US controls' 'US sCJD cases']
+quantil da sCJD em mlp: 0.79, 0.43, 0.14
+quantil da sCJD em nvar: 0.50, 0.40, 0.75
+quantil da sCJD em maf: 0.69, 0.73, 0.88
+quantil da sCJD em lN: 0.08, 0.08, 0.08

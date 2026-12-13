@@ -1,0 +1,11 @@
+modelo	grupo	positivos	n	taxa	ic_inf	ic_sup	prob_mediana
+pré-registrado: betas dos autores (corrigidos para célula)	NEGATIVE	32	101	0.31683168316831684	0.23423526311676574	0.412850914277241	0.11014365402511078
+pré-registrado: betas dos autores (corrigidos para célula)	MILD	186	360	0.5166666666666667	0.46514274492323726	0.5678386531804731	0.5353835032413206
+pré-registrado: betas dos autores (corrigidos para célula)	SEVERE	93	113	0.8230088495575221	0.742375590039561	0.8824026413930539	0.9351395158181901
+pré-registrado: betas dos autores (corrigidos para célula) (exploratório, outro lote)	GSE174818 UTI_SEM_COVID	0	26	0.0			0.0006556163912371295
+pré-registrado: betas dos autores (corrigidos para célula) (exploratório, outro lote)	GSE174818 UTI_COVID	17	102	0.16666666666666666			0.03418895002995624
+sensibilidade: betas mínimos (sem correção celular)	NEGATIVE	22	101	0.21782178217821782	0.14847681268900093	0.30784513626933374	0.020353506810884048
+sensibilidade: betas mínimos (sem correção celular)	MILD	99	360	0.275	0.23143368766626343	0.3233174379336487	0.09676715300020064
+sensibilidade: betas mínimos (sem correção celular)	SEVERE	70	113	0.6194690265486725	0.527418793342239	0.7036635662287283	0.8094747779567388
+sensibilidade: betas mínimos (sem correção celular) (exploratório, outro lote)	GSE174818 UTI_SEM_COVID	1	26	0.038461538461538464			0.0033647989494743585
+sensibilidade: betas mínimos (sem correção celular) (exploratório, outro lote)	GSE174818 UTI_COVID	27	102	0.2647058823529412			0.07087328400291676

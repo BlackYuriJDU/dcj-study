@@ -46,12 +46,16 @@
       "sha256": "sha256:a24795767476bc8b2c1d511e1b32e4f292f47d75faf6fa371f9cd88772ed295c"
     },
     {
+      "path": "corpus/claims/sangue-metilacao.md",
+      "sha256": "sha256:fadb57530d16946f5422b6f4122939625fa56a5d1c23edd82abfdf7b6de5dba3"
+    },
+    {
       "path": "corpus/evidence/README.md",
       "sha256": "sha256:69c086c4bd442f9398cf990b68350813ceaa16f5a0fbda84b0b8c025fbf02e2b"
     },
     {
       "path": "corpus/evidence/evidence.jsonl",
-      "sha256": "sha256:b6bf5e3af83d64cc3047b467f9dc66899fba28490e350462bd282290f0e95770"
+      "sha256": "sha256:e9415a0e145690d8a3208f70367f7a1bdba6f6112e0b35f436d747187aac57c7"
     },
     {
       "path": "corpus/evidence/external/cad5-ko.json",
@@ -102,8 +106,12 @@
       "sha256": "sha256:e3ab850478747c6e1bb81dcd2c25d70e417c2a4cc1025a905b56c400db178fb7"
     },
     {
+      "path": "corpus/findings/sangue-metilacao.md",
+      "sha256": "sha256:cd2643990cfd2352fea875d62600f565bad9dab54557b06d235cb7da1e1387b9"
+    },
+    {
       "path": "corpus/numbers.json",
-      "sha256": "sha256:89deb9199b966e0b6ce3c51330bfaa836904b040d593d3c88091e2f055124250"
+      "sha256": "sha256:5acc64cc1c37136272ed006cb78532568f171ab16e544e57ac68196b38933303"
     },
     {
       "path": "corpus/releases/README.md",
@@ -111,7 +119,7 @@
     },
     {
       "path": "corpus/studies/INDEX.md",
-      "sha256": "sha256:8a8b2744afe9fb6a6b7e1f97d31385ff9dd54384358a416098160ff2da7be97b"
+      "sha256": "sha256:f5616dac8760cea840f52eeeeb5cea6b83232548ed1fb680052176f81fa1725a"
     },
     {
       "path": "corpus/studies/cad5-ko.md",
@@ -140,6 +148,10 @@
     {
       "path": "corpus/studies/prion-integrated.md",
       "sha256": "sha256:d763027cc3fd404bb49119dabbe2ba07565a137cd68a72e95598c9b552049ff2"
+    },
+    {
+      "path": "corpus/studies/sangue-metilacao.md",
+      "sha256": "sha256:4d125080eca11ec62aec1eb410214ed063eff0696214a5f32613dc7ee66d68b5"
     },
     {
       "path": "corpus/validation/README.md",
