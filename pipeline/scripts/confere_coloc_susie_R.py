@@ -154,6 +154,9 @@ def conferir(gene, kriging=True):
     pares = {(r["idx1"], r["idx2"]): r["pp"] for r in M.coloc_pares(f1, f2)}
     i1 = [int(x) for x in _vet(tab, "coloc", "idx1")]
     i2 = [int(x) for x in _vet(tab, "coloc", "idx2")]
+    if len(i1) != len(pares) or len(i2) != len(pares):
+        _falhar(f"{gene}: coloc.susie tem {len(i1)}/{len(i2)} índices "
+                f"para {len(pares)} pares")
     chaves = list(zip(i1, i2))
     if sorted(chaves) != sorted(pares):
         _falhar(f"{gene}: pares do coloc.susie diferem")

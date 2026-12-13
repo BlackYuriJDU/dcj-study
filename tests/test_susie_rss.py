@@ -175,6 +175,19 @@ def test_conferidor_recusa_nan_e_indices_fora_de_sequencia():
         X._vet({("gwas", "pip"): {0: 0.1, 2: 0.2}}, "gwas", "pip")
 
 
+def test_conferidor_recusa_indice_de_par_a_mais(tmp_path, monkeypatch):
+    """Uma linha extra (e em sequência) só em idx1 não pode sumir no zip."""
+    import confere_coloc_susie_R as X
+    orig = X.saida_r("stx6").read_text(encoding="utf-8")
+    n_idx1 = sum(1 for l in orig.splitlines() if l.startswith("coloc\tidx1\t"))
+    extra = tmp_path / "stx6_extra.tsv"
+    extra.write_text(orig.rstrip("\n") + f"\ncoloc\tidx1\t{n_idx1}\t1\n",
+                     encoding="utf-8")
+    monkeypatch.setattr(X, "saida_r", lambda gene: extra)
+    with pytest.raises(SystemExit, match="índices"):
+        X.conferir("stx6", kriging=False)
+
+
 def _diag_do_R(gene):
     """Diagnóstico z × LD lido da saída do R (a conferência estrita
     Python × R está em confere_coloc_susie_R.py; aqui economiza minutos)."""
