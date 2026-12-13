@@ -26,7 +26,9 @@ import gzip
 import hashlib
 import io
 import math
+import os
 import sys
+import tempfile
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1]
@@ -402,7 +404,16 @@ def main():
           "um GWAS maior.", ""]
     REPORTS.mkdir(exist_ok=True)
     destino = REPORTS / "relatorio_coloc_susie_stx6.md"
-    destino.write_text("\n".join(L) + "\n", encoding="utf-8")
+    # Grava ao lado do destino e troca só depois de a escrita terminar: uma
+    # falha no meio não apaga o relatório anterior.
+    fd, tmp = tempfile.mkstemp(dir=REPORTS, prefix=".coloc_susie.", suffix=".md")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write("\n".join(L) + "\n")
+        os.replace(tmp, destino)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
     print(f"gravado {destino}")
 
 
