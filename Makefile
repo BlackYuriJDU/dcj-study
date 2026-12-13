@@ -67,12 +67,17 @@ pdf:
 # --- Para revisores (REVIEW.md): precisa do GWAS (baixado aqui) e não de rede -
 # Refaz a meta-coloc cerebral do STX6 (§4.6), a do KIAA1614 e a tabela do STX6
 # em células mieloides (research/onda2_stx6), e confere contra os arquivos
-# versionados. Só a linha de data dos relatórios pode mudar.
+# versionados. Só a data (AAAA-MM-DD) dos relatórios pode mudar; o resto da
+# linha, inclusive os tamanhos de amostra, é comparado.
 revisao: dados-gwas
 	$(PY) $(S)/coloc_meta_stx6.py
 	$(PY) $(S)/coloc_kiaa1614.py
-	git diff --exit-code -I '20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]' -- \
-		pipeline/reports/relatorio_coloc_meta_stx6.md pipeline/reports/relatorio_coloc_kiaa1614.md
+	@for r in pipeline/reports/relatorio_coloc_meta_stx6.md pipeline/reports/relatorio_coloc_kiaa1614.md; do \
+		git show HEAD:$$r | sed -E 's/20[0-9]{2}-[0-9]{2}-[0-9]{2}/AAAA-MM-DD/g' > /tmp/dcj_rel_versionado.md; \
+		sed -E 's/20[0-9]{2}-[0-9]{2}-[0-9]{2}/AAAA-MM-DD/g' $$r > /tmp/dcj_rel_novo.md; \
+		diff -u /tmp/dcj_rel_versionado.md /tmp/dcj_rel_novo.md || exit 1; \
+		git checkout -q -- $$r; \
+	done
 	cd research/onda2_stx6 && ../../$(PY) -I scripts/stx6_mieloide_vs_cerebro.py dados dados_estimulados > /tmp/dcj_resultado_stx6.tsv
 	cmp research/onda2_stx6/resultado.tsv /tmp/dcj_resultado_stx6.tsv
 	$(PY) -I verificacao/scripts/concordancia.py > /dev/null

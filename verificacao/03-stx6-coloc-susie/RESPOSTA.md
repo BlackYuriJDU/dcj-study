@@ -45,3 +45,7 @@ Desenho da simulação:
 **Conclusão:** só a partir de z ≈ 6 o 2º sinal é detectado com folga (cerca de 80%). Com z entre 4 e 5, ele passa despercebido na metade das vezes ou mais. A taxa de falsos 2os sinais é baixa, mas o bootstrap das mesmas 503 pessoas subestima a diferença real entre o painel e a amostra do GWAS, então a taxa real tende a ser maior.
 
 Limites: o conjunto credível do líder conteve a variante líder em cerca de 85–93% das simulações (coluna `lead_encontrado`).
+
+---
+
+_Nota do repositório (dezembro de 2026): a tabela de poder acima usa uma regra de detecção que não exige o líder no ajuste. Com a regra estrita, o poder com o LD do painel é 18,5%, 33,5%, 55,5% e 74,5% para z = 3, 4, 5 e 6. Ver `verificacao/README.md` e `verificacao/CONCORDANCIA.md`. O texto acima foi mantido como devolvido._

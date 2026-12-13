@@ -16,7 +16,7 @@ python3 -I verificacao/scripts/concordancia.py > verificacao/CONCORDANCIA.md   #
 |---|---|---|---|---|
 | [`01-prnp/`](01-prnp/) | Is the PRNP locus signal fully explained by codon 129? Is there an independent PRNP eQTL effect? | `research/onda2_prnp/` (PR #27) | eQTL leads and z at codon 129 (prompt 2); prompts 1 and 3 by reading against the answer key | The GRCh38→GRCh37 offset changes inside the window (−19,353 / −19,354). The BrainSeq eQTL lead is rs159795. Leave-one-out imputation calibration is optimistic. In the deposited GWAS file, `effect_allele_frequency` looks flipped at 276 SNPs. All were folded into PR #27 |
 | [`02-stx6/`](02-stx6/) | Does the sCJD STX6 signal colocalize with STX6 eQTL in brain and in resting or stimulated myeloid cells? | `research/onda2_stx6/` (PR #29) | All 21 datasets: PP.H3, PP.H4 (two p12 values), eQTL z at the GWAS lead | Liftover with the UCSC chain gives the same constant offset (30,864). In the GWAS file, `beta` and `odds_ratio` disagree in sign at about 10% of variants (`beta` is consistent with the SE and p) |
-| [`03-stx6-coloc-susie/`](03-stx6-coloc-susie/) | How many signals per trait (SuSiE-RSS)? STX6 or KIAA1614? Would a weak second GWAS signal be detected? | PR #28 (open) | Number and size of credible sets, λ, coloc.susie H4 | The brain meta-eQTL standard errors imply n ≈ 4,000, not 2,156; PP.H4 does not change between n = 1,000 and 4,000. New result (no answer key): power to detect a second signal is about 19%, 38%, 60% and 84% for z = 3, 4, 5, 6 |
+| [`03-stx6-coloc-susie/`](03-stx6-coloc-susie/) | How many signals per trait (SuSiE-RSS)? STX6 or KIAA1614? Would a weak second GWAS signal be detected? | PR #28 (open) | Number and size of credible sets, λ, coloc.susie H4 | The brain meta-eQTL standard errors imply n ≈ 4,000, not 2,156; PP.H4 does not change between n = 1,000 and 4,000. New result (no answer key): power to detect a second signal while keeping the lead is about 19%, 34%, 56% and 75% for z = 3, 4, 5, 6 (strict recount; the notebook's own rule gave 19%, 38%, 60% and 84%, see below) |
 
 Each folder has `PROMPTS.md` (the blind questions), `GABARITO.md` (answer key, in Portuguese), and `resultados/` (the tables returned by the check). Folders 02 and 03 also have `codigo/` (the notebook as returned, with outputs) and `RESPOSTA.md` (the summary returned with it).
 
@@ -25,11 +25,28 @@ Each folder has `PROMPTS.md` (the blind questions), `GABARITO.md` (answer key, i
 The input files are not duplicated here. Except for those listed below, they are byte-identical to files already in the repository:
 
 - `01-prnp`: `research/onda2_prnp/dados/` (GWAS window and seven eQTL files). The 1000 Genomes haplotypes come from `research/onda2_prnp/scripts/obter_1000g_prnp.py` (SHA-256 of the uncompressed file: `7ebf118f…dba75f`).
-- `02-stx6`: `research/onda2_stx6/dados/`, `research/onda2_stx6/dados_estimulados/` and `pipeline/data/eqtl_*_stx6.tsv`. The GWAS window (`gwas_stx6.tsv`) is cut from GCST90001389 by `make dados-gwas`.
-- `03-stx6-coloc-susie`: produced by the scripts of PR #28. SHA-256 values are in its `GABARITO.md`.
+- `02-stx6`: `research/onda2_stx6/dados/`, `research/onda2_stx6/dados_estimulados/` and `pipeline/data/eqtl_*_stx6.tsv`. The GWAS window (`gwas_stx6.tsv`, 411 variants, SHA-256 `d5348015…960170`) is cut from the full GWAS file that `make dados-gwas` downloads:
+  ```sh
+  make dados-gwas
+  zcat pipeline/data/GCST90001389_buildGRCh37.tsv.gz \
+    | awk -F'\t' 'NR==1 || ($1==1 && $2>=180900000 && $2<=181100000)' > gwas_stx6.tsv
+  ```
+- `03-stx6-coloc-susie`: in [`03-stx6-coloc-susie/dados/`](03-stx6-coloc-susie/dados/) (about 100 KB; SHA-256 values in its `GABARITO.md`). They were derived from the files of PR #28 (`pipeline/data/eqtl_*_stx6.tsv`, `eqtl_*_kiaa1614.tsv`, `ld_1000g_eur_stx6.tsv.gz`).
 
 The sources are the GWAS Catalog (GCST90001389), the eQTL Catalogue release 8, and the 1000 Genomes phase 3 EUR panel.
 
 ## How to run a check yourself
 
 Open a new conversation in any capable analysis environment, give it the input files and paste one prompt at a time. Compare with `GABARITO.md` only afterwards. Disagreements are welcome as [issues](https://github.com/BlackYuriJDU/dcj-study/issues).
+
+## Notes from code review (December 2026)
+
+`PROMPTS.md`, `GABARITO.md`, the notebooks and `resultados/` are kept exactly as they were when the checks ran. Problems found later are recorded here instead of being edited into them.
+
+- **03, prompt 3 (power for a second signal).** The notebook counts a fit as a detection when a credible set holds the simulated variant and not the lead, even if the lead itself is not recovered. Requiring both (the endpoint used in PR #28) lowers power, most at z = 6: 149/200 (74.5%, 95% CI 0.68–0.80) instead of 168/200 (84%) with the panel LD. `scripts/concordancia.py` recounts all scenarios from `p3_simulacoes_individuais.csv`; the false-positive rate (z = 0) is unchanged. An independent Python reproduction in PR #28 gave 25, 63, 112 and 141 of 200 at z = 3–6 with the strict rule. The conclusion holds: one GWAS signal does not rule out a second one with z up to about 6.
+- **03, notebook diagnostic for the KIAA1614 L2 signal.** The "fitted vs observed z" printout compares `R %*% b` (standardized effects) with raw z, so the two columns are on different scales. It only feeds the wording "possible LD artefact", not any number in `GABARITO.md`.
+- **03, failed fits.** A failed SuSiE fit would be stored as `NA` and stop the confidence-interval step. The committed run had no failed fits (column `convergiu`; also reported by `concordancia.py`).
+- **03, `GABARITO.md` KIAA1614 H3.** "All with H3 ≥ 0.91" is rounded. The minimum is 0.908 at p12 = 5×10⁻⁶ and 0.899 at p12 = 10⁻⁵ (`p2_coloc_susie_e_abf_robustez.csv`). The conclusion (no KIAA1614 pair colocalizes) does not change.
+- **02, `coloc_stx6_sCJD.csv`, QTD000610 (OneK1K CD16).** No variant matched, so z is missing, but the direction column says `diminui`. It should read "not available". The row has no PP and is not compared.
+- **01, prompt 1.** The answer key's fit metrics (correlation 0.893, SSE 197) are for the 94 SNPs with r² ≥ 0.05 with codon 129 or |z| ≥ 3, a subset the prompt did not state. Over all 1,507 SNPs the returned file gives correlation 0.545 and SSE 2,622. Prompt 1 was judged by reading, not by script.
+- **01, prompt 2.** The answer key gives no lead for CommonMind, DLPFC and ROSMAP because none had a clear signal. The check returned CommonMind rs6052790 (z 3.75, r² 0.023 with codon 129). Only z at codon 129 is compared for those sets.

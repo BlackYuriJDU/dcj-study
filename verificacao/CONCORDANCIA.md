@@ -128,10 +128,26 @@ Tolerâncias do GABARITO.md: ±0,02 em H4 > 0,5; ±20% em λ; mesmo número de s
 | STX6 coloc.susie H4 (p12 5e-06) | 0.96 | 0.9598 | 0.0002 | 0.02 | sim |
 | STX6 coloc.susie H4 (p12 1e-05) | 0.98 | 0.9795 | 0.0005 | 0.02 | sim |
 | STX6 coloc.susie H4 (p12 1e-06) | 0.827 | 0.827 | 0 | 0.02 | sim |
-| KIAA1614 coloc.susie maior H4 (p12 5e-6) | 0.0101 | 0.01011 | 1e-05 | 0.02 | sim |
+| KIAA1614 coloc.susie maior H4 (p12 5e-06) | 0.0101 | 0.01011 | 0.00043 (log10) | 0,5 (log10) | sim |
+| KIAA1614 coloc.susie maior H4 (p12 1e-05) | 0.02 | 0.02002 | 0.00043 (log10) | 0,5 (log10) | sim |
+
+## 03 · prompt 3: poder para um segundo sinal, recontado
+
+Sem gabarito. Regra do notebook: um conjunto credível com a variante simulada e sem o líder. Regra estrita (PR #28): isso e, além disso, um conjunto credível com o líder. IC 95% de Wilson.
+
+| LD no ajuste | z do 2º sinal | n | regra do notebook | regra estrita | IC 95% (estrita) | ajustes falhos |
+|---|---|---|---|---|---|---|
+| R bootstrap | 3 | 200 | 30 (15.0%) | 29 (14.5%) | 0.10–0.20 | 0 |
+| R bootstrap | 4 | 200 | 79 (39.5%) | 74 (37.0%) | 0.31–0.44 | 0 |
+| R bootstrap | 5 | 200 | 129 (64.5%) | 114 (57.0%) | 0.50–0.64 | 0 |
+| R bootstrap | 6 | 200 | 163 (81.5%) | 153 (76.5%) | 0.70–0.82 | 0 |
+| R do painel | 3 | 200 | 38 (19.0%) | 37 (18.5%) | 0.14–0.24 | 0 |
+| R do painel | 4 | 200 | 75 (37.5%) | 67 (33.5%) | 0.27–0.40 | 0 |
+| R do painel | 5 | 200 | 120 (60.0%) | 111 (55.5%) | 0.49–0.62 | 0 |
+| R do painel | 6 | 200 | 168 (84.0%) | 149 (74.5%) | 0.68–0.80 | 0 |
 
 ## Resultado
 
 Todos os valores comparados estão dentro da tolerância declarada no gabarito.
 
-O prompt 3 do pacote 03 (poder para um segundo sinal) não tem gabarito: é um resultado novo, descrito em `03-stx6-coloc-susie/RESPOSTA.md`.
+O prompt 3 do pacote 03 (poder para um segundo sinal) não tem gabarito: é um resultado novo. Os números válidos são os da regra estrita acima; a tabela de `03-stx6-coloc-susie/RESPOSTA.md` usa a regra do notebook e superestima o poder.
