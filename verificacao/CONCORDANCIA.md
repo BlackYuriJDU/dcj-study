@@ -1,0 +1,137 @@
+# Concordância entre as conferências cegas e o repositório
+
+Gerado por `verificacao/scripts/concordancia.py`. Tolerâncias tiradas de cada `GABARITO.md`.
+
+## 02 · STX6 em células mieloides × cérebro (E4b)
+
+21 conjuntos em comum; 21 no repositório, 21 na conferência. O repositório arredonda a 3 casas (PP) e 2 casas (z), por isso a tolerância é 0,001 e 0,01.
+
+| Valor | Repositório | Claude Science | Diferença | Tolerância | Dentro |
+|---|---|---|---|---|---|
+| QTD000001 PP.H3 | 0.069 | 0.06877 | 0.00023 | 0.0011 | sim |
+| QTD000001 PP.H4 | 0.071 | 0.07066 | 0.00034 | 0.0011 | sim |
+| QTD000001 PP.H4 p12=5e-6 | 0.037 | 0.03662 | 0.00038 | 0.0011 | sim |
+| QTD000001 z no líder | -0.96 | -0.9593 | 0.00067 | 0.011 | sim |
+| QTD000006 PP.H3 | 0.106 | 0.1065 | 0.00047 | 0.0011 | sim |
+| QTD000006 PP.H4 | 0.204 | 0.2042 | 0.00023 | 0.0011 | sim |
+| QTD000006 PP.H4 p12=5e-6 | 0.114 | 0.1137 | 0.00027 | 0.0011 | sim |
+| QTD000006 z no líder | -2.41 | -2.409 | 0.0015 | 0.011 | sim |
+| QTD000011 PP.H3 | 0.034 | 0.03361 | 0.00039 | 0.0011 | sim |
+| QTD000011 PP.H4 | 0.198 | 0.1978 | 0.00021 | 0.0011 | sim |
+| QTD000011 PP.H4 p12=5e-6 | 0.11 | 0.1097 | 0.00025 | 0.0011 | sim |
+| QTD000011 z no líder | -2.11 | -2.106 | 0.0043 | 0.011 | sim |
+| QTD000021 PP.H3 | 0.05 | 0.04991 | 9.4e-05 | 0.0011 | sim |
+| QTD000021 PP.H4 | 0.056 | 0.05566 | 0.00034 | 0.0011 | sim |
+| QTD000021 PP.H4 p12=5e-6 | 0.029 | 0.02862 | 0.00038 | 0.0011 | sim |
+| QTD000021 z no líder | -0.5 | -0.503 | 0.003 | 0.011 | sim |
+| QTD000051 PP.H3 | 0.021 | 0.02084 | 0.00016 | 0.0011 | sim |
+| QTD000051 PP.H4 | 0.979 | 0.9792 | 0.00016 | 0.0011 | sim |
+| QTD000051 PP.H4 p12=5e-6 | 0.959 | 0.9592 | 0.00016 | 0.0011 | sim |
+| QTD000051 z no líder | 6.54 | 6.537 | 0.0031 | 0.011 | sim |
+| QTD000075 PP.H3 | 0.022 | 0.02182 | 0.00018 | 0.0011 | sim |
+| QTD000075 PP.H4 | 0.978 | 0.9782 | 0.00017 | 0.0011 | sim |
+| QTD000075 PP.H4 p12=5e-6 | 0.957 | 0.9573 | 0.00028 | 0.0011 | sim |
+| QTD000075 z no líder | 7.21 | 7.212 | 0.0017 | 0.011 | sim |
+| QTD000081 PP.H3 | 0.999 | 0.9995 | 0.00045 | 0.0011 | sim |
+| QTD000081 PP.H4 | 0 | 0.0002126 | 0.00021 | 0.0011 | sim |
+| QTD000081 PP.H4 p12=5e-6 | 0 | 0.0001063 | 0.00011 | 0.0011 | sim |
+| QTD000081 z no líder | -3.76 | -3.759 | 0.001 | 0.011 | sim |
+| QTD000082 PP.H3 | 0.029 | 0.02912 | 0.00012 | 0.0011 | sim |
+| QTD000082 PP.H4 | 0.971 | 0.9709 | 0.00013 | 0.0011 | sim |
+| QTD000082 PP.H4 p12=5e-6 | 0.943 | 0.9434 | 0.0004 | 0.0011 | sim |
+| QTD000082 z no líder | -6.57 | -6.572 | 0.0018 | 0.011 | sim |
+| QTD000083 PP.H3 | 0.021 | 0.0213 | 0.0003 | 0.0011 | sim |
+| QTD000083 PP.H4 | 0.979 | 0.9786 | 0.00036 | 0.0011 | sim |
+| QTD000083 PP.H4 p12=5e-6 | 0.958 | 0.9582 | 0.00017 | 0.0011 | sim |
+| QTD000083 z no líder | -5.58 | -5.584 | 0.0035 | 0.011 | sim |
+| QTD000084 PP.H3 | 0.028 | 0.02834 | 0.00034 | 0.0011 | sim |
+| QTD000084 PP.H4 | 0.109 | 0.1089 | 0.0001 | 0.0011 | sim |
+| QTD000084 PP.H4 p12=5e-6 | 0.058 | 0.05758 | 0.00042 | 0.0011 | sim |
+| QTD000084 z no líder | -1.71 | -1.71 | 3.4e-05 | 0.011 | sim |
+| QTD000166 PP.H3 | 0.051 | 0.05138 | 0.00038 | 0.0011 | sim |
+| QTD000166 PP.H4 | 0.567 | 0.5672 | 0.00018 | 0.0011 | sim |
+| QTD000166 PP.H4 p12=5e-6 | 0.396 | 0.3959 | 0.00015 | 0.0011 | sim |
+| QTD000166 z no líder | 3.08 | 3.08 | 0.00045 | 0.011 | sim |
+| QTD000176 PP.H3 | 0.046 | 0.04633 | 0.00033 | 0.0011 | sim |
+| QTD000176 PP.H4 | 0.702 | 0.7015 | 0.00048 | 0.0011 | sim |
+| QTD000176 PP.H4 p12=5e-6 | 0.54 | 0.5403 | 0.00026 | 0.0011 | sim |
+| QTD000176 z no líder | 3.19 | 3.19 | 0.00023 | 0.011 | sim |
+| QTD000379 PP.H3 | 0.115 | 0.1145 | 0.00046 | 0.0011 | sim |
+| QTD000379 PP.H4 | 0.873 | 0.8728 | 0.00021 | 0.0011 | sim |
+| QTD000379 PP.H4 p12=5e-6 | 0.774 | 0.7743 | 0.00029 | 0.0011 | sim |
+| QTD000379 z no líder | -4.39 | -4.39 | 9.8e-05 | 0.011 | sim |
+| QTD000384 PP.H3 | 0.028 | 0.02806 | 6e-05 | 0.0011 | sim |
+| QTD000384 PP.H4 | 0.141 | 0.1415 | 0.00047 | 0.0011 | sim |
+| QTD000384 PP.H4 p12=5e-6 | 0.076 | 0.07612 | 0.00012 | 0.0011 | sim |
+| QTD000384 z no líder | -1.89 | -1.886 | 0.0039 | 0.011 | sim |
+| QTD000389 PP.H3 | 0.357 | 0.3565 | 0.00049 | 0.0011 | sim |
+| QTD000389 PP.H4 | 0.643 | 0.6434 | 0.00037 | 0.0011 | sim |
+| QTD000389 PP.H4 p12=5e-6 | 0.474 | 0.4742 | 0.00024 | 0.0011 | sim |
+| QTD000389 z no líder | -5.87 | -5.875 | 0.0045 | 0.011 | sim |
+| QTD000409 PP.H3 | 0.028 | 0.02846 | 0.00046 | 0.0011 | sim |
+| QTD000409 PP.H4 | 0.101 | 0.1011 | 8.1e-05 | 0.0011 | sim |
+| QTD000409 PP.H4 p12=5e-6 | 0.053 | 0.05323 | 0.00023 | 0.0011 | sim |
+| QTD000409 z no líder | -1.76 | -1.76 | 0.00036 | 0.011 | sim |
+| QTD000414 PP.H3 | 0.039 | 0.03873 | 0.00027 | 0.0011 | sim |
+| QTD000414 PP.H4 | 0.152 | 0.152 | 4.3e-05 | 0.0011 | sim |
+| QTD000414 PP.H4 p12=5e-6 | 0.082 | 0.08223 | 0.00023 | 0.0011 | sim |
+| QTD000414 z no líder | -2.03 | -2.027 | 0.0026 | 0.011 | sim |
+| QTD000434 PP.H3 | 0.021 | 0.02103 | 2.9e-05 | 0.0011 | sim |
+| QTD000434 PP.H4 | 0.979 | 0.979 | 3.6e-05 | 0.0011 | sim |
+| QTD000434 PP.H4 p12=5e-6 | 0.959 | 0.9588 | 0.00021 | 0.0011 | sim |
+| QTD000434 z no líder | 10 | 9.997 | 0.0027 | 0.011 | sim |
+| QTD000559 PP.H3 | 0.033 | 0.03332 | 0.00032 | 0.0011 | sim |
+| QTD000559 PP.H4 | 0.072 | 0.07232 | 0.00032 | 0.0011 | sim |
+| QTD000559 PP.H4 p12=5e-6 | 0.038 | 0.03752 | 0.00048 | 0.0011 | sim |
+| QTD000559 z no líder | 0.76 | 0.7553 | 0.0047 | 0.011 | sim |
+| QTD000603 PP.H3 | 0.029 | 0.02919 | 0.00019 | 0.0011 | sim |
+| QTD000603 PP.H4 | 0.041 | 0.04143 | 0.00043 | 0.0011 | sim |
+| QTD000603 PP.H4 p12=5e-6 | 0.021 | 0.02115 | 0.00015 | 0.0011 | sim |
+| QTD000603 z no líder | -0.04 | -0.04049 | 0.00049 | 0.011 | sim |
+| QTD000609 PP.H3 | 0.039 | 0.03936 | 0.00036 | 0.0011 | sim |
+| QTD000609 PP.H4 | 0.027 | 0.02731 | 0.00031 | 0.0011 | sim |
+| QTD000609 PP.H4 p12=5e-6 | 0.014 | 0.01385 | 0.00015 | 0.0011 | sim |
+| QTD000609 z no líder | -0.08 | -0.08296 | 0.003 | 0.011 | sim |
+
+## 01 · PRNP: eQTL e códon 129 (prompt 2)
+
+Tolerância de ±0,3 nos z (GABARITO.md). Líderes conferidos onde o gabarito os fixa.
+
+| Valor | Repositório | Claude Science | Diferença | Tolerância | Dentro |
+|---|---|---|---|---|---|
+| QTD000051 z no 129 | 2.2 | 2.198 | 0.0015 | 0.3 | sim |
+| QTD000051 z do líder (rs159795; CS: rs159795) | -3.68 | -3.677 | 0.0031 | 0.3 | sim |
+| QTD000075 z no 129 | 0.86 | 0.8603 | 0.00031 | 0.3 | sim |
+| QTD000141 z no 129 | 4.59 | 4.591 | 0.0008 | 0.3 | sim |
+| QTD000141 z do líder (rs6052771; CS: rs6052771) | 4.89 | 4.887 | 0.0032 | 0.3 | sim |
+| QTD000166 z no 129 | -1.27 | -1.266 | 0.0039 | 0.3 | sim |
+| QTD000166 z do líder (rs17327121; CS: rs17327121) | -11.18 | -11.18 | 0.0034 | 0.3 | sim |
+| QTD000176 z no 129 | 0.11 | 0.1091 | 0.00091 | 0.3 | sim |
+| QTD000216 z no 129 | 6.73 | 6.732 | 0.002 | 0.3 | sim |
+| QTD000216 z do líder (rs35519959; CS: rs35519959) | 6.83 | 6.833 | 0.0032 | 0.3 | sim |
+| QTD000434 z no 129 | 1.12 | 1.124 | 0.0041 | 0.3 | sim |
+
+## 03 · SuSiE-RSS e coloc.susie, STX6 × KIAA1614 (prompts 1 e 2)
+
+Tolerâncias do GABARITO.md: ±0,02 em H4 > 0,5; ±20% em λ; mesmo número de sinais.
+
+| Valor | Repositório | Claude Science | Diferença | Tolerância | Dentro |
+|---|---|---|---|---|---|
+| GWAS: número de sinais | 1 | 1 | 0 | 0 | sim |
+| STX6: número de sinais | 1 | 1 | 0 | 0 | sim |
+| KIAA1614: número de sinais | 4 | 4 | 0 | 0 | sim |
+| GWAS: variantes no conjunto credível | 22 | 22 | 0 | 0 | sim |
+| STX6: variantes no conjunto credível | 18 | 18 | 0 | 0 | sim |
+| λ GWAS | 0.0037 | 0.003721 | 2.1e-05 | 0.00074 | sim |
+| λ STX6 | 0.095 | 0.09533 | 0.00033 | 0.019 | sim |
+| λ KIAA1614 | 0.061 | 0.06144 | 0.00044 | 0.0122 | sim |
+| STX6 coloc.susie H4 (p12 5e-06) | 0.96 | 0.9598 | 0.0002 | 0.02 | sim |
+| STX6 coloc.susie H4 (p12 1e-05) | 0.98 | 0.9795 | 0.0005 | 0.02 | sim |
+| STX6 coloc.susie H4 (p12 1e-06) | 0.827 | 0.827 | 0 | 0.02 | sim |
+| KIAA1614 coloc.susie maior H4 (p12 5e-6) | 0.0101 | 0.01011 | 1e-05 | 0.02 | sim |
+
+## Resultado
+
+Todos os valores comparados estão dentro da tolerância declarada no gabarito.
+
+O prompt 3 do pacote 03 (poder para um segundo sinal) não tem gabarito: é um resultado novo, descrito em `03-stx6-coloc-susie/RESPOSTA.md`.

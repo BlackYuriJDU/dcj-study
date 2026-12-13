@@ -1,0 +1,44 @@
+# Reviewer guide: two STX6 colocalization results
+
+Thank you for looking. This page is meant to take 30 to 60 minutes. Partial reviews are just as welcome: for example, only the priors, or only the harmonization.
+
+**Author.** Arthur Araújo da Silva, independent researcher, Brazil ([ORCID 0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)). No institutional affiliation and no funding.
+
+**Use of AI.** Most code and text were written with AI assistance (Claude, Anthropic). The author directed the work and reviewed the outputs. Numbers are checked against R `coloc` 5.2.3, susieR 0.14.2, SciPy and statsmodels in the test suite, and three analyses were re-implemented blind by a second AI system ([`verificacao/`](verificacao/)). No human with statistical-genetics training has reviewed this yet. That is why we are asking you.
+
+## The two results
+
+**1. Brain (reproduction).** The sCJD GWAS signal at STX6 (GCST90001389; 4,110 cases and 13,569 controls; lead chr1:180,961,245, p = 7.5×10⁻⁹) colocalizes with a fixed-effect meta-eQTL of STX6 in five brain datasets from the eQTL Catalogue r8 (CommonMind, ROSMAP and BrainSeq DLPFC; GTEx DLPFC and cerebellum; 2,156 samples). PP.H4 is 0.980 with default priors, 0.960 with p12 = 5×10⁻⁶ and 0.828 with p12 = 10⁻⁶. The risk allele raises STX6 expression. This reproduces Jones et al. 2020 (*Lancet Neurol*) and Küçükali et al. 2025 (*Brain*). Details: preprint §4.6 and [`relatorio_coloc_meta_stx6.md`](pipeline/reports/relatorio_coloc_meta_stx6.md).
+
+**2. Myeloid cells (extension, exploratory).** The same signal does not colocalize with STX6 eQTL in seven resting myeloid datasets (PP.H4 ≤ 0.14). It does colocalize in stimulated monocytes (Fairfax 2014: LPS 2 h, PP.H4 0.98; IFNγ 24 h, 0.97) and in infected macrophages (Nedelec 2016: Listeria 0.87; Salmonella 0.64). There, the risk allele **lowers** STX6 (eQTL z at the GWAS lead −4.4 to −6.6), whereas in brain it raises it (+3.1 to +10.0). The stimulated block was added after seeing Open Targets 26.12, so this is not confirmatory. Details: [`research/onda2_stx6/RELATORIO.md`](research/onda2_stx6/RELATORIO.md) (in Portuguese; the table in §3 is readable without it).
+
+## Reproduce in one command
+
+Requires Python 3.12+, about 1 GB of disk, and access to the GWAS Catalog FTP (188 MB download, MD5-checked).
+
+```bash
+git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
+make install
+make revisao   # reruns both analyses and fails if any number differs from the committed one
+```
+
+The eQTL extracts are committed under `pipeline/data/` and `research/onda2_stx6/dados*/`, with provenance and checksums. The colocalization code is [`pipeline/lib/coloc_abf.py`](pipeline/lib/coloc_abf.py) and [`pipeline/lib/harmoniza.py`](pipeline/lib/harmoniza.py), standard library only.
+
+## Questions we would most like answered
+
+1. **Priors.** Are p1 = p2 = 10⁻⁴ and p12 = 10⁻⁵, with effect-prior variance 0.04 (GWAS) and 0.0225 with sdY = 1 (eQTL), reasonable for this pair? Should the headline use p12 = 5×10⁻⁶ instead?
+2. **Meta-eQTL.** Is a fixed-effect meta-analysis acceptable input for single-variant colocalization, given that GTEx DLPFC and cerebellum share donors? The standard errors imply n ≈ 4,000 rather than the 2,156 in the metadata. I² is 48% at the lead, and random effects give PP.H4 0.975.
+3. **Harmonization and build.** eQTL positions were moved from GRCh38 to GRCh37 with a constant offset (−30,864 bp), checked against Ensembl and against a UCSC-chain liftover. Variants are matched on position, REF and ALT. Is anything missing, such as strand-ambiguous SNPs or multi-allelic sites?
+4. **Multiple signals.** SuSiE-RSS with 1000 Genomes EUR reference LD finds one signal per trait. coloc.susie gives PP.H4 0.96 at p12 = 5×10⁻⁶ ([PR #28](https://github.com/BlackYuriJDU/dcj-study/pull/28)). Is reference LD from 503 people adequate here, given λ = 0.095 for the meta-eQTL?
+5. **Myeloid result.** Would you read the stimulated-cell colocalization with opposite direction as a response eQTL worth reporting? What would you need to see first, for example an interaction test or coloc.susie in the stimulated sets? Is this already known to you?
+6. **Wording.** Is "colocalization is not mediation" stated clearly enough, and is the comparison with Jones 2020 and Küçükali 2025 fair?
+
+## How to send a review
+
+Any of these works:
+
+- open an issue with the [review template](https://github.com/BlackYuriJDU/dcj-study/issues/new?template=review.yml);
+- comment on [issue #5](https://github.com/BlackYuriJDU/dcj-study/issues/5);
+- reply by e-mail if you were contacted directly.
+
+Reviews are acknowledged by name in the preprint if you want that, or anonymously if you prefer. Critical reviews are the most useful kind: every error found so far is kept on record in [`CORRECOES.md`](CORRECOES.md).

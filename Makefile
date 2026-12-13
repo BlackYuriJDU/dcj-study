@@ -6,13 +6,15 @@
 #   make relatorios     regenera TODOS os relatórios e figuras das análises
 #                       (= relatorios-offline + relatorios-gwas + relatorios-rede)
 #   make pdf            regenera o PDF do preprint
+#   make revisao        para revisores: refaz a coloc do STX6 (cérebro e mieloides)
+#                       e falha se algum número divergir do que está versionado
 #   make clean          remove só derivados não versionados (nunca dados)
 
 PY := .venv/bin/python
 S  := pipeline/scripts
 
 .PHONY: install test dados-gwas conferir-dados relatorios relatorios-offline \
-        relatorios-gwas relatorios-rede pdf corpus aceite clean
+        relatorios-gwas relatorios-rede pdf corpus aceite revisao clean
 
 install:
 	python3 -m venv .venv
@@ -61,6 +63,20 @@ relatorios: relatorios-offline relatorios-gwas relatorios-rede
 
 pdf:
 	$(PY) $(S)/gera_preprint_pdf.py
+
+# --- Para revisores (REVIEW.md): precisa do GWAS (baixado aqui) e não de rede -
+# Refaz a meta-coloc cerebral do STX6 (§4.6), a do KIAA1614 e a tabela do STX6
+# em células mieloides (research/onda2_stx6), e confere contra os arquivos
+# versionados. Só a linha de data dos relatórios pode mudar.
+revisao: dados-gwas
+	$(PY) $(S)/coloc_meta_stx6.py
+	$(PY) $(S)/coloc_kiaa1614.py
+	git diff --exit-code -I '20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]' -- \
+		pipeline/reports/relatorio_coloc_meta_stx6.md pipeline/reports/relatorio_coloc_kiaa1614.md
+	cd research/onda2_stx6 && ../../$(PY) -I scripts/stx6_mieloide_vs_cerebro.py dados dados_estimulados > /tmp/dcj_resultado_stx6.tsv
+	cmp research/onda2_stx6/resultado.tsv /tmp/dcj_resultado_stx6.tsv
+	$(PY) -I verificacao/scripts/concordancia.py > /dev/null
+	@echo "revisao: todos os números conferem com os versionados."
 
 # Camada de evidência: valida o ledger e o manifesto de release.
 corpus:

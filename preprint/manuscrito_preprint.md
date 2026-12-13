@@ -1,9 +1,11 @@
 # Independent reanalysis of the largest sporadic Creutzfeldt–Jakob disease genome-wide association study confirms all published loci and reproduces the colocalization of the STX6 signal with brain STX6 expression
 
-**Arthur Araújo da Silva** — Independent Researcher, Brazil
+**Arthur Araújo da Silva** — Independent Researcher, Brazil — ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
 *Preprint draft v0.5 — 2026-12-09 — target: bioRxiv*
 
 > **Review pending.** The §4.6 correction (STX6 colocalization) was verified by three implementations, but human review by a statistical geneticist is still pending.
+
+> **Use of AI.** Most code and text were written with AI assistance (Claude, Anthropic) under the author's direction. How the results were checked is described in §9.
 
 *Independent data-organization initiative. This work uses only publicly deposited, anonymized
 datasets; it involves no patient-identifiable data and makes no clinical claim.*
@@ -385,7 +387,14 @@ separate targets.
 ## 9. Use of AI tools
 AI-assisted tools (Claude, Anthropic) were used for code development, documentation and
 editing. The author reviewed and verified all code, analyses and text and takes full
-responsibility for the content.
+responsibility for the content. Because AI assistance was extensive, the results were checked
+in three ways that do not depend on the same code: (i) the statistical core is tested against
+reference implementations (R `coloc` 5.2.3, SciPy, statsmodels) in a test suite that runs on
+every change; (ii) the per-variant colocalization posteriors were compared with R `coloc.abf`
+directly (§4.6); (iii) later analyses were re-implemented blind by a second AI system from the
+data and the questions alone, with answer keys written beforehand (repository folder
+`verificacao/`). These checks test reproducibility, not judgement: no human reviewer with
+statistical-genetics training has assessed this work yet.
 
 ## 10. References
 1. Jones E, Hummerich H, Viré E, et al. Identification of novel risk loci and causal insights for
