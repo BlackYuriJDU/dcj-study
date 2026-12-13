@@ -8,7 +8,7 @@
 |---|---|---|
 | O sinal de sCJD em STX6 colocaliza com eQTL de STX6 em células mieloides em repouso? | Não. PP.H4 de 0,03 a 0,14 em 7 conjuntos naive (monócitos, macrófagos, micróglia). No Fairfax naive, PP.H3 = 0,999: há eQTL de STX6, mas de outra variante | Extensão |
 | E em células estimuladas? | Pelo coloc ABF, sim, em dois estudos (ver a linha abaixo, que corrige isto): Fairfax monócitos LPS 2 h (PP.H4 0,98) e IFNγ 24 h (0,97); Nedelec macrófagos com Listeria (0,87) e Salmonella (0,64). Mais fraco em Alasoo IFNγ e Salmonella (0,20) e Quach LPS 6 h (0,15) | Extensão; o bloco foi definido depois de ver o Open Targets |
-| Com vários sinais por traço (§5b)? | Só o Fairfax LPS 2 h se mantém (coloc.susie PP.H4 0,96). IFNγ e Salmonella viram H3 (outra variante); Listeria não tem conjunto credível. **A replicação em dois estudos não se sustenta** | Extensão; corrige a linha acima |
+| Com vários sinais por traço (§5b)? | Só o Fairfax LPS 2 h se mantém (coloc.susie PP.H4 0,96). Salmonella vira H3 (outra variante); IFNγ tem dois sinais e depende do filtro de pureza (sem resposta); Listeria não tem conjunto credível. **A replicação em dois estudos não se sustenta** | Extensão; corrige a linha acima |
 | Em que sentido? | No cérebro, o alelo de risco aumenta STX6 (z de +3,1 a +10,0 no líder do GWAS). Nas células estimuladas, diminui (z de −4,4 a −6,6) | Extensão |
 
 ## 2. Dados e métodos
@@ -45,7 +45,7 @@ O Open Targets 26.12 dá o mesmo quadro por outro método (COLOC_PIP_ECAVIAR): H
 
 ## 4. Interpretação
 
-1. Pelo coloc ABF, parecia um eQTL de resposta: o efeito da variante de risco sobre STX6 em monócitos e macrófagos aparece com estímulo inflamatório e tem sentido oposto ao do cérebro, em dois estudos (Fairfax e Nedelec). A análise com vários sinais (§5b) não sustenta essa replicação: só Fairfax LPS 2 h continua colocalizando (PP.H4 0,96); Fairfax IFNγ e Nedelec Salmonella passam a H3 (outra variante) e Nedelec Listeria não tem conjunto credível. O que resta é um achado de um estudo e uma condição, exploratório.
+1. Pelo coloc ABF, parecia um eQTL de resposta: o efeito da variante de risco sobre STX6 em monócitos e macrófagos aparece com estímulo inflamatório e tem sentido oposto ao do cérebro, em dois estudos (Fairfax e Nedelec). A análise com vários sinais (§5b) não sustenta essa replicação: só Fairfax LPS 2 h continua colocalizando (PP.H4 0,96); Nedelec Salmonella passa a H3 (outra variante), Fairfax IFNγ fica sem resposta (dois sinais, depende do filtro de pureza) e Nedelec Listeria não tem conjunto credível. O que resta é um achado de um estudo e uma condição, exploratório.
 2. Colocalização não é mediação. O resultado diz que a mesma variante provavelmente move o risco e a expressão de STX6 nesses contextos. Não diz qual contexto importa para a doença.
 3. Sentido oposto entre tecidos é comum em eQTL e não indica, por si, dois mecanismos. Também não decide se mais ou menos STX6 aumenta o risco: no cérebro, mais STX6 acompanha o risco; nas células estimuladas, menos.
 4. Na busca no PubMed (13/12/2026; STX6 com monócito, macrófago ou micróglia, eQTL e doença priônica ou PSP), o único artigo encontrado foi Jones 2024 (camundongos Stx6 KO). Não encontrei artigo que descreva esse eQTL de resposta no contexto de sCJD, mas a busca não é exaustiva. Küçükali 2025 (Brain) e os GWAS de PSP precisam ser lidos com essa pergunta antes de qualquer alegação de novidade.
@@ -66,35 +66,38 @@ O Open Targets 26.12 dá o mesmo quadro por outro método (COLOC_PIP_ECAVIAR): H
 
 O coloc ABF supõe uma variante causal por traço. `scripts/coloc_susie_estimulados.py` refaz os conjuntos-chave com SuSiE-RSS (L = 10) e coloc.susie (p12 = 5×10⁻⁶), usando a implementação do PR #28 (`pipeline/lib/susie_rss.py`, conferida contra susieR 0.14.2 e coloc 5.2.3) e o LD de 503 europeus do 1000G (variantes com genótipo no painel: 359 a 387 por conjunto). Saída em `resultado_susie.tsv`.
 
-| Conjunto | Conjuntos credíveis do eQTL (líder b37, tamanho) | Contém o líder do GWAS? | coloc.susie PP.H3 / PP.H4 | ABF nas mesmas variantes | λ LD do eQTL |
+| Conjunto | Conjuntos credíveis do eQTL (líder b37, tamanho) | Contém o líder do GWAS? | coloc.susie PP.H3 / PP.H4 | ABF nas mesmas variantes (p12 = 5×10⁻⁶) | λ LD do eQTL |
 |---|---|---|---|---|---|
-| CommonMind DLPFC | 180.943.529 (21) | sim | 0,04 / **0,96** | 0,98 | 0,03 |
-| ROSMAP DLPFC | 180.950.869 (21) | sim | 0,04 / **0,96** | 0,98 | 0,01 |
-| BrainSeq DLPFC | 180.949.780 (19) | sim | 0,04 / **0,96** | 0,98 | 0,13 |
+| CommonMind DLPFC | 180.943.529 (21) | sim | 0,04 / **0,96** | 0,96 | 0,03 |
+| ROSMAP DLPFC | 180.950.869 (21) | sim | 0,04 / **0,96** | 0,96 | 0,01 |
+| BrainSeq DLPFC | 180.949.780 (19) | sim | 0,04 / **0,96** | 0,96 | 0,13 |
 | Fairfax monócito, repouso | 180.994.590 (7) | não | **1,00** / 0,00 | 0,00 | 0,01 |
-| Fairfax monócito, LPS 2 h | 180.949.628 (21) | sim | 0,04 / **0,96** | 0,98 | 0,00 |
-| Fairfax monócito, IFNγ 24 h | 181.012.797 (14) | não | **0,99** / 0,01 | 0,97 | 0,01 |
-| Nedelec macrófago, Listeria | nenhum | — | — | 0,87 | 0,12 |
-| Nedelec macrófago, Salmonella | 180.994.590 (2); 181.008.916 (4) | não | **0,95** / 0,00; 0,93 / 0,07 | 0,64 | 0,17 |
+| Fairfax monócito, LPS 2 h | 180.949.628 (21) | sim | 0,04 / **0,96** | 0,96 | 0,00 |
+| Fairfax monócito, IFNγ 24 h | 181.012.797 (14) | não | **0,99** / 0,01 | 0,94 | 0,01 |
+| Nedelec macrófago, Listeria | nenhum | — | — | 0,77 | 0,12 |
+| Nedelec macrófago, Salmonella | 180.994.590 (2); 181.008.916 (4) | não | **0,95** / 0,00; 0,93 / 0,07 | 0,47 | 0,17 |
 
-O GWAS tem um só conjunto credível (22 variantes, com o líder) em todas as linhas.
+O GWAS tem um só conjunto credível (22 variantes, com o líder) em todas as linhas. A coluna ABF usa o mesmo p12 do coloc.susie (5×10⁻⁶), por isso é menor que a do §3 (p12 = 10⁻⁵) e muda só pelo prior; até o commit 05067e0 ela usava 10⁻⁵ sem dizer (0,98, 0,97, 0,87 e 0,64). A conferência cega (§6) achou a diferença.
 
 Leitura:
 1. **Só o Fairfax LPS 2 h se mantém.** O conjunto do eQTL contém o líder do GWAS, e o coloc.susie dá 0,96, igual ao cérebro.
-2. **Fairfax IFNγ 24 h e Nedelec Salmonella caem.** Com vários sinais, o eQTL principal fica em outra variante (180.994.590, a mesma do Fairfax em repouso, ou 181.012.797/181.008.916), e o par vira H3. O ABF dava H4 alto porque forçava um sinal só.
-3. **Nedelec Listeria não tem conjunto credível** com n = 163; não dá para dizer nada.
+2. **Nedelec Salmonella cai e Fairfax IFNγ 24 h fica sem resposta.** No Salmonella, o eQTL principal fica em outra variante (180.994.590, a mesma do Fairfax em repouso, e 181.008.916), e os dois pares viram H3. No IFNγ há dois sinais: o conjunto puro (181.012.797, r = 0,40 com o líder) dá H3 0,99, mas a conferência cega mostrou que o segundo sinal, que envolve o líder, só é descartado pelo filtro de pureza (pureza 0,15); sem o filtro, esse par dá H4 0,77, e num ajuste conjunto as duas variantes têm z condicional de cerca de 4,6 a 4,9. Então o IFNγ não confirma nem refuta. O ABF dava H4 alto porque forçava um sinal só.
+3. **Nedelec Listeria não tem conjunto credível** com n = 163 (sem o filtro de pureza, H4 0,68); não dá para dizer nada.
 4. Portanto, a "replicação em dois estudos independentes" do §1 **não se sustenta** com vários sinais por traço. O que sobra é um contexto (monócitos com LPS por 2 h, n = 256, microarray) em que a variante de risco colocaliza com menos STX6. Os macrófagos do Nedelec têm λ de 0,12 a 0,17 (ancestralidade mista, LD diferente do painel), o que torna o SuSiE menos confiável ali.
 
 ## 6. Conferência independente
 
 O Arthur rodou o prompt cego no Claude Science (13/12/2026), com liftover pela cadeia hg38ToHg19 da UCSC (pyliftover) em vez do offset. As 1.168 posições mapearam com o mesmo deslocamento de 30.864. Os 21 conjuntos reproduziram PP.H3, PP.H4 (com os dois p12) e o z no líder até a terceira casa decimal. Os pontos novos da conferência estão no §5. A conferência também registrou que `beta` e `odds_ratio` do GWAS discordam de sinal em cerca de 10% das variantes; aqui só se usa `beta`, que é coerente com o EP e o p (ver `research/onda2_prnp`).
 
+O §5b também foi conferido às cegas (13/12/2026, `verificacao/04-stx6-susie-estimulados/`, com susieR e coloc em R). Os conjuntos credíveis, o coloc.susie e o λ bateram em todos os 8 conjuntos até a terceira casa. A conferência achou que a coluna ABF do §5b usava p12 = 10⁻⁵ sem declarar (corrigido para 5×10⁻⁶, agora idêntico), mostrou que o Fairfax IFNγ depende do filtro de pureza (§5b, leitura 2) e registrou que a coluna `effect_allele_frequency` do GWAS é a MAF, não a frequência do alelo de efeito (não é usada aqui).
+
 ## 7. Próximos testes
 
 1. coloc.susie nos conjuntos estimulados, para ver se a variante colocalizada é a mesma do cérebro.
 2. Testar a interação do eQTL com o estímulo nos dados do Fairfax (efeito no LPS menos no naive) e conferir se o sentido se mantém.
 3. Ler Küçükali 2025 e os GWAS de PSP (o alelo de risco de STX6 é compartilhado) procurando resultados em células imunes.
-4. Conferir no Claude Science, às cegas, a tabela do §3.
+4. Conferir no Claude Science, às cegas, a tabela do §3. Feito (§6).
+5. Fairfax IFNγ 24 h: separar os dois sinais com LD da própria amostra ou com análise condicional, já que o resultado depende do filtro de pureza.
 
 ## 8. Reprodução
 

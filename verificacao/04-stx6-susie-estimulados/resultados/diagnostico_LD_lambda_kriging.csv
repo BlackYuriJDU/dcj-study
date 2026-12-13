@@ -1,0 +1,10 @@
+traco,n,n_variantes,lambda,kriging_sinalizadas
+GWAS sCJD,17679,388,0.00372,0
+CommonMind DLPFC,586,387,0.0276,0
+ROSMAP DLPFC,560,364,0.007,0
+BrainSeq DLPFC,479,373,0.129,0
+Fairfax monócito repouso,420,371,0.00645,0
+Fairfax LPS 2 h,256,359,0.00422,0
+Fairfax IFNγ 24 h,370,373,0.0121,0
+Nedelec Listeria,163,360,0.123,0
+Nedelec Salmonella,167,370,0.17,0

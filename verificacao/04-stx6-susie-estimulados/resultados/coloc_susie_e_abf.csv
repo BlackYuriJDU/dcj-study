@@ -1,0 +1,10 @@
+dataset,contexto,n_var,z_eqtl_lider,abf_H3,abf_H4,n_cs_gwas,n_cs_eqtl,hit_gwas,hit_eqtl,r_hits,susie_H3,susie_H4
+CommonMind DLPFC,cérebro,387,-7.21,0.043,0.957,1,1,180961245_G_A,180943529_C_T,0.986,0.043,0.957
+ROSMAP DLPFC,cérebro,364,-10,0.041,0.959,1,1,180961245_G_A,180950869_C_T,1,0.042,0.958
+BrainSeq DLPFC,cérebro,373,-6.54,0.041,0.959,1,1,180961245_G_A,180949780_T_G,0.998,0.041,0.959
+Fairfax monócito repouso,mieloide repouso,371,3.76,1,0,1,1,180961245_G_A,180994590_G_A,-0.309,1,0
+Fairfax LPS 2 h,mieloide estimulado,359,5.58,0.042,0.958,1,1,180961245_G_A,180949628_C_A,0.998,0.042,0.958
+Fairfax IFNγ 24 h,mieloide estimulado,373,6.57,0.057,0.943,1,1,180961245_G_A,181012797_C_T,0.4,0.99,0.009
+Nedelec Listeria,mieloide estimulado,360,4.39,0.203,0.774,1,0,,,,,
+Nedelec Salmonella,mieloide estimulado,370,5.87,0.526,0.474,1,2,180961245_G_A,180994590_G_A,-0.309,0.949,0.001
+Nedelec Salmonella,mieloide estimulado,370,5.87,0.526,0.474,1,2,180961245_G_A,181008916_T_C,0.764,0.929,0.071
