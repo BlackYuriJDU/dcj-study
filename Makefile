@@ -6,13 +6,15 @@
 #   make relatorios     regenera TODOS os relatórios e figuras das análises
 #                       (= relatorios-offline + relatorios-gwas + relatorios-rede)
 #   make pdf            regenera o PDF do preprint
+#   make revisao        para revisores: refaz a coloc do STX6 (cérebro e mieloides)
+#                       e falha se algum número divergir do que está versionado
 #   make clean          remove só derivados não versionados (nunca dados)
 
 PY := .venv/bin/python
 S  := pipeline/scripts
 
-.PHONY: install test dados-gwas dados-ld relatorios-susie poder-susie conferir-dados relatorios relatorios-offline \
-        relatorios-gwas relatorios-rede pdf corpus aceite clean
+.PHONY: install test dados-gwas dados-ld relatorios-susie poder-susie relatorios-offline-base conferir-dados relatorios relatorios-offline \
+        relatorios-gwas relatorios-rede pdf corpus aceite revisao clean
 
 install:
 	python3 -m venv .venv
@@ -29,14 +31,18 @@ conferir-dados:
 	$(PY) $(S)/registra_proveniencia_qtl.py
 
 # --- Só dados versionados: não precisa de rede nem do GWAS -------------------
-relatorios-offline:
+# relatorios-offline = relatorios-offline-base + SuSiE; o alvo completo
+# (relatorios) roda a base e só UMA vez o SuSiE, depois das exportações.
+relatorios-offline: relatorios-offline-base
+	$(PY) $(S)/coloc_susie_stx6.py
+
+relatorios-offline-base:
 	$(PY) $(S)/analise_gse160208.py
 	$(PY) $(S)/analise_gse140069.py
 	$(PY) $(S)/analise_gse140069_idade.py
 	$(PY) $(S)/analise_integrada_cerebro_sangue.py
 	$(PY) $(S)/gera_figuras.py
 	$(PY) $(S)/ancestralidade_eas.py
-	$(PY) $(S)/coloc_susie_stx6.py
 
 # --- Precisa do arquivo do GWAS (make dados-gwas); sem rede ------------------
 relatorios-gwas:
@@ -63,12 +69,13 @@ relatorios-rede:
 dados-ld:
 	$(PY) $(S)/obter_ld_1000g.py
 
-# O relatório SuSiE lê kiaa1614_crosscheck_input.tsv, que relatorios-gwas
-# regrava: no alvo completo ele roda de novo depois das exportações.
-relatorios-susie: relatorios-gwas
+# O relatório SuSiE lê kiaa1614_crosscheck_input.tsv (regravado por
+# relatorios-gwas) e stx6_crosscheck_input.tsv (regravado por
+# relatorios-rede): no alvo completo ele roda uma vez, depois dos dois.
+relatorios-susie: relatorios-gwas relatorios-rede
 	$(PY) $(S)/coloc_susie_stx6.py
 
-relatorios: relatorios-offline relatorios-gwas relatorios-rede relatorios-susie
+relatorios: relatorios-offline-base relatorios-gwas relatorios-rede relatorios-susie
 
 # Simulação de poder para um 2º sinal no GWAS (2.000 ajustes SuSiE-RSS,
 # ~10 min com 4 processos). Fora de `relatorios` por ser lenta; o TSV e o
@@ -78,6 +85,14 @@ poder-susie:
 
 pdf:
 	$(PY) $(S)/gera_preprint_pdf.py
+
+# --- Para revisores (REVIEW.md): precisa do GWAS (baixado aqui) e não de rede -
+# Refaz a meta-coloc cerebral do STX6 (§4.6), a do KIAA1614 e a tabela do STX6
+# em células mieloides (research/onda2_stx6), e confere contra os
+# arquivos do commit atual (HEAD), numa worktree temporária. Só a data
+# AAAA-MM-DD pode mudar. Não escreve no checkout (verificacao/scripts/revisao.sh).
+revisao: dados-gwas
+	sh verificacao/scripts/revisao.sh $(PY)
 
 # Camada de evidência: valida o ledger e o manifesto de release.
 corpus:

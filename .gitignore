@@ -28,3 +28,6 @@ bioRxiv-*.pdf
 .claude/
 .remember/
 .openscience/
+
+# Execuções experimentais do poder (--nsim ≠ 200)
+pipeline/reports/poder_experimental/

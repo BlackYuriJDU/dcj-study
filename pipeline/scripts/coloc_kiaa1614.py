@@ -18,7 +18,9 @@ Saída: pipeline/reports/relatorio_coloc_kiaa1614.md
 """
 import datetime
 import math
+import os
 import sys
+import tempfile
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1]
@@ -128,15 +130,23 @@ def exportar_entrada_r(pares, caminho=None):
     """Mesmo formato de stx6_crosscheck_input.tsv, para o coloc.abf do R
     (coloc_crosscheck_R.R) conferir a análise de KIAA1614."""
     from crosscheck_coloc_R import COLUNAS
-    caminho = ENTRADA_R if caminho is None else caminho
-    with open(caminho, "w", encoding="utf-8") as fh:
-        fh.write("\t".join(COLUNAS) + "\n")
-        for p in pares:
-            q, f = p["qtl"], p["freq_alt_gwas"]
-            fh.write("\t".join(str(x) for x in (
-                p["pos"], p["ref"], p["alt"], p["beta_gwas"], p["se_gwas"],
-                p["p_gwas"], q["beta"], q["se"], H.p_de_z(q["beta"] / q["se"]),
-                q["k"], min(f, 1.0 - f))) + "\n")
+    caminho = Path(ENTRADA_R if caminho is None else caminho)
+    # Escrita atômica: quem lê (coloc_susie_stx6, oráculo R) nunca vê um
+    # arquivo pela metade, mesmo se a exportação for interrompida.
+    fd, tmp = tempfile.mkstemp(dir=caminho.parent, prefix=".kiaa1614.", suffix=".tsv")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as fh:
+            fh.write("\t".join(COLUNAS) + "\n")
+            for p in pares:
+                q, f = p["qtl"], p["freq_alt_gwas"]
+                fh.write("\t".join(str(x) for x in (
+                    p["pos"], p["ref"], p["alt"], p["beta_gwas"], p["se_gwas"],
+                    p["p_gwas"], q["beta"], q["se"], H.p_de_z(q["beta"] / q["se"]),
+                    q["k"], min(f, 1.0 - f))) + "\n")
+        os.replace(tmp, caminho)
+    except BaseException:
+        Path(tmp).unlink(missing_ok=True)
+        raise
 
 
 def parear_conjuntos(a, b):

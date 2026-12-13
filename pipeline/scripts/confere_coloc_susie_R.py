@@ -63,7 +63,25 @@ def _vet(tab, traco, q):
 
 
 def _md5(p):
-    return hashlib.md5(Path(p).read_bytes()).hexdigest()
+    # mesmo instantâneo que M.carregar analisa (lido uma vez por execução)
+    return M.md5(p)
+
+
+def _inteiros(vals, rot):
+    """Inteiros exatos: recusa NaN, ±inf e frações (int(0.5) daria 0)."""
+    out = []
+    for x in vals:
+        if not (math.isfinite(x) and float(x).is_integer()):
+            _falhar(f"{rot}: valor não inteiro {x!r}")
+        out.append(int(x))
+    return out
+
+
+def _escalar_inteiro(tab, traco, q):
+    v = _vet(tab, traco, q)
+    if len(v) != 1:
+        _falhar(f"{traco}/{q}: esperado 1 valor, há {len(v)}")
+    return _inteiros(v, f"{traco}/{q}")[0]
 
 
 def _falhar(msg):
@@ -102,7 +120,9 @@ def conferir(gene, kriging=True):
     d = {}
     for nome, f, z, nn in (("gwas", f1, v["z1"], M.N_GWAS),
                            ("eqtl", f2, v["z2"], M.N_EQTL)):
-        if int(_vet(tab, nome, "niter")[0]) != f["niter"]:
+        if _escalar_inteiro(tab, nome, "n_cs") != len(f["sets"]["cs"]):
+            _falhar(f"{gene}/{nome}: n_cs do R × {len(f['sets']['cs'])} conjuntos")
+        if _escalar_inteiro(tab, nome, "niter") != f["niter"]:
             _falhar(f"{gene}/{nome}: iterações R {_vet(tab, nome, 'niter')} × {f['niter']}")
         e_r = _vet(tab, nome, "elbo_final")[0]
         if not (math.isfinite(e_r) and math.isfinite(f["elbo"][-1])) or \
@@ -112,13 +132,13 @@ def conferir(gene, kriging=True):
         # A ordem dos conjuntos é por pureza decrescente; purezas iguais a
         # menos de arredondamento (ex.: 1 e 0,99999999999999978) podem trocar
         # de lugar. Confere-se por índice do efeito, não pela posição.
-        idx_r = [int(x) for x in _vet(tab, nome, "cs_index")]
+        idx_r = _inteiros(_vet(tab, nome, "cs_index"), f"{gene}/{nome} cs_index")
         if sorted(idx_r) != sorted(f["sets"]["cs_index"]):
             _falhar(f"{gene}/{nome}: cs_index R {idx_r} × {f['sets']['cs_index']}")
         py = {l: (len(c), p[0], cob) for l, c, p, cob in zip(
             f["sets"]["cs_index"], f["sets"]["cs"], f["sets"]["purity"],
             f["sets"]["coverage"])}
-        tam_r = [int(x) for x in _vet(tab, nome, "cs_tamanho")]
+        tam_r = _inteiros(_vet(tab, nome, "cs_tamanho"), f"{gene}/{nome} cs_tamanho")
         if tam_r != [py[l][0] for l in idx_r]:
             _falhar(f"{gene}/{nome}: tamanhos dos conjuntos diferem")
         d[f"{nome}.pureza"] = _perto(_vet(tab, nome, "cs_pureza_min"),
@@ -152,8 +172,8 @@ def conferir(gene, kriging=True):
             if sus_r != dg["suspeitas"]:
                 _falhar(f"{gene}/{nome}: suspeitas R {sus_r} × {dg['suspeitas']}")
     pares = {(r["idx1"], r["idx2"]): r["pp"] for r in M.coloc_pares(f1, f2)}
-    i1 = [int(x) for x in _vet(tab, "coloc", "idx1")]
-    i2 = [int(x) for x in _vet(tab, "coloc", "idx2")]
+    i1 = _inteiros(_vet(tab, "coloc", "idx1"), f"{gene} idx1")
+    i2 = _inteiros(_vet(tab, "coloc", "idx2"), f"{gene} idx2")
     if len(i1) != len(pares) or len(i2) != len(pares):
         _falhar(f"{gene}: coloc.susie tem {len(i1)}/{len(i2)} índices "
                 f"para {len(pares)} pares")

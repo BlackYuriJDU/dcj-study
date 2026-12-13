@@ -8,9 +8,13 @@
 
 > **La enfermedad de Creutzfeldt-Jakob esporádica (ECJ esporádica, sCJD)** es una enfermedad cerebral rara y mortal. Este repositorio revisa desde cero, de forma abierta, tres conjuntos de datos públicos sobre ella: el mayor estudio genético (GWAS GCST90001389), un estudio de expresión en el cerebro (GSE160208) y uno de microARN en sangre (GSE140069). Solo datos públicos y anonimizados; ningún paciente nuevo.
 
-**Autor:** Arthur Araújo da Silva · investigador independiente · Brasil · [GitHub](https://github.com/BlackYuriJDU)
+**Autor:** Arthur Araújo da Silva · investigador independiente · Brasil · [GitHub](https://github.com/BlackYuriJDU) · [ORCID](https://orcid.org/0009-0002-6850-5120)
 
 > **Estado.** Borrador de preprint v0.5, sin revisión por pares. La corrección de la colocalización de STX6 (§4.6) fue verificada por tres implementaciones; falta la revisión de un genetista estadístico ([issue #5](https://github.com/BlackYuriJDU/dcj-study/issues/5)).
+
+> **Uso de IA.** La mayor parte del código y del texto se escribió con ayuda de IA (Claude, de Anthropic), bajo la dirección del autor. Los resultados se comparan con R, SciPy y statsmodels en las pruebas, y tres análisis fueron rehechos a ciegas por un segundo sistema de IA ([`verificacao/`](verificacao/)). Eso comprueba la reproducibilidad; no sustituye la revisión humana.
+
+**Empiece aquí:** [Hallazgos en una página](FINDINGS.md) (en inglés) · [Guía para revisores](REVIEW.md) (en inglés) · [Cómo contribuir](CONTRIBUTING.md)
 
 ---
 
@@ -35,7 +39,7 @@ Las mismas tres guías existen en [English](docs/en/) y [Português](docs/pt-BR/
 | Colocalización STX6 × eQTL cerebral (5 cohortes; 2,156 muestras) | **PP.H4 = 0.98** con los priors por defecto de `coloc`; 0.83 con p12 = 1e-6 |
 | Expresión cerebral (GSE160208) | 441 de 742 genes estimables con FDR < 0.05 |
 | miARN en sangre (GSE140069) | 89 → 1 significativo tras ajustar por edad, sexo y RIN |
-| Pruebas | 350, ninguna omitida en CI |
+| Pruebas | 358, ninguna omitida en CI |
 
 **Colocalización no es mediación.** PP.H4 = 0.98 respalda una variante causal compartida entre el riesgo de ECJ y la expresión de STX6, bajo un modelo de una sola variante causal. No demuestra que la expresión de STX6 cause la enfermedad, y reproduce —no descubre— lo que Jones et al. (2020) y Küçükali et al. (2025) ya publicaron.
 
@@ -63,7 +67,7 @@ Python 3.12+ y cerca de 1 GB de disco.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + requirements.txt con versiones fijadas
-make test                    # 350 pruebas; el CI falla si alguna se omite
+make test                    # 358 pruebas; el CI falla si alguna se omite
 make dados-gwas              # descarga el GWAS (188 MB) y verifica el MD5
 make relatorios-offline      # análisis de cerebro y sangre, sin red
 make relatorios-gwas         # control de calidad del GWAS y colocalización

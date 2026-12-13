@@ -124,19 +124,29 @@ def main():
         linhas.append((pos, ref, alt, rec.id or ".",
                        sum(ds) / (2 * len(ds)), "".join(map(str, ds))))
 
-    # mtime=0 e nome vazio: o .gz é byte a byte reprodutível. Grava num
-    # temporário ao lado e só substitui o arquivo versionado no fim.
-    parcial = SAIDA.with_suffix(".gz.part")
-    with open(parcial, "wb") as bruto, gzip.GzipFile(
-            filename="", mode="wb", fileobj=bruto, compresslevel=9,
-            mtime=0) as gz, io.TextIOWrapper(gz, encoding="utf-8") as fh:
+    # mtime=0 e nome vazio: o .gz é byte a byte reprodutível. Monta o .gz em
+    # memória, grava num temporário ÚNICO ao lado (duas execuções não se
+    # atropelam) e só então substitui o arquivo versionado; o SHA-256
+    # impresso é o dos bytes gravados por esta execução.
+    buf = io.BytesIO()
+    with gzip.GzipFile(filename="", mode="wb", fileobj=buf, compresslevel=9,
+                       mtime=0) as gz, io.TextIOWrapper(gz, encoding="utf-8") as fh:
         fh.write(f"# fonte={VCF}\n# superpop={SUPERPOP} n={len(ordem)}\n")
         fh.write("# amostras=" + ",".join(ordem) + "\n")
         fh.write("pos_b37\tref\talt\tid_1000g\tfreq_alt_eur\tdosagens\n")
         for pos, ref, alt, rid, f, ds in linhas:
             fh.write(f"{pos}\t{ref}\t{alt}\t{rid}\t{f:.6f}\t{ds}\n")
-    os.replace(parcial, SAIDA)
-    sha = hashlib.sha256(SAIDA.read_bytes()).hexdigest()
+    dados = buf.getvalue()
+    fd, parcial = tempfile.mkstemp(prefix=SAIDA.name + ".", suffix=".part",
+                                   dir=SAIDA.parent)
+    try:
+        with os.fdopen(fd, "wb") as bruto:
+            bruto.write(dados)
+        os.replace(parcial, SAIDA)
+    except BaseException:
+        Path(parcial).unlink(missing_ok=True)
+        raise
+    sha = hashlib.sha256(dados).hexdigest()
     print(f"amostras EUR: {len(ordem)} · variantes casadas: {len(linhas)}/"
           f"{len(variantes)} (REF/ALT trocados no VCF: {trocadas})")
     for f in faltam:

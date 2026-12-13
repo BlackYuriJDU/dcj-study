@@ -1,0 +1,57 @@
+name: Scientific review
+description: Review one or more results (see REVIEW.md). Partial reviews are welcome.
+title: "[Review] "
+labels: ["review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reviewing. [REVIEW.md](https://github.com/BlackYuriJDU/dcj-study/blob/main/REVIEW.md) lists the results and the questions. Answer only what you want to; one question is already useful.
+  - type: dropdown
+    id: result
+    attributes:
+      label: Which result are you reviewing?
+      multiple: true
+      options:
+        - "STX6 × brain eQTL colocalization (preprint §4.6)"
+        - "STX6 in stimulated myeloid cells (research/onda2_stx6)"
+        - "Multiple signals: SuSiE-RSS / coloc.susie (PR #28)"
+        - "PRNP locus and codon 129 (research/onda2_prnp)"
+        - "Other (say which below)"
+    validations:
+      required: true
+  - type: textarea
+    id: assessment
+    attributes:
+      label: Assessment
+      description: What looks right, what looks wrong, and what you would need to see. Reference the REVIEW.md question numbers if helpful.
+    validations:
+      required: true
+  - type: dropdown
+    id: reproduced
+    attributes:
+      label: Did you rerun anything?
+      options:
+        - "No, I read the material"
+        - "Yes, `make revisao` or part of it"
+        - "Yes, with my own code or tools"
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Overall, the main conclusion is…
+      options:
+        - "Supported as stated"
+        - "Supported, but the wording or caveats need changes"
+        - "Not supported without further analysis"
+        - "Wrong"
+        - "I am not sure"
+  - type: input
+    id: credit
+    attributes:
+      label: How should we credit you?
+      description: Name and affiliation for the acknowledgements, or "anonymous".
+  - type: textarea
+    id: expertise
+    attributes:
+      label: Your relevant background (optional)
+      description: Helps readers weigh the review. One line is enough.

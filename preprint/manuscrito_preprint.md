@@ -1,9 +1,11 @@
 # Independent reanalysis of the largest sporadic Creutzfeldt–Jakob disease genome-wide association study confirms all published loci and reproduces the colocalization of the STX6 signal with brain STX6 expression
 
-**Arthur Araújo da Silva** — Independent Researcher, Brazil
+**Arthur Araújo da Silva** — Independent Researcher, Brazil — ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
 *Preprint draft v0.5 — 2026-12-09 — target: bioRxiv*
 
 > **Review pending.** The §4.6 correction (STX6 colocalization) was verified by three implementations, but human review by a statistical geneticist is still pending.
+
+> **Use of AI.** Most code and text were written with AI assistance (Claude, Anthropic) under the author's direction. How the results were checked is described in §9.
 
 *Independent data-organization initiative. This work uses only publicly deposited, anonymized
 datasets; it involves no patient-identifiable data and makes no clinical claim.*
@@ -279,10 +281,10 @@ these conclusions unchanged. The z-scores fit the reference LD closely for the G
 less closely for the meta-eQTL (λ = 0.095 for STX6), and no variant is flagged as a likely allele
 switch. Reference LD can create or hide signals: a weak secondary GWAS signal could go undetected.
 In 200 simulations per scenario with a second GWAS signal at a variant with r² < 0.2 to the lead
-(`relatorio_poder_segundo_sinal_stx6.md`), SuSiE-RSS detected it in 13%, 34%, 59% and 78% of runs
-for expected marginal z of 3, 4, 5 and 6 (one spurious second signal in 200 single-signal runs); a
-blind independent run in R gave 19%, 38%, 60% and 84%. The single GWAS signal therefore does not
-exclude a secondary signal of marginal z up to about 5. In addition, the meta-eQTL, which combines cohorts with different variant coverage, does not have a single
+(`relatorio_poder_segundo_sinal_stx6.md`), SuSiE-RSS found it as a second credible set next to the
+lead's in 25, 63, 112 and 141 of 200 runs for expected marginal z of 3, 4, 5 and 6 (one spurious
+second signal in 200 single-signal runs); a blind independent run in R (its per-simulation table is versioned) gave 37, 67, 111 and 149. The
+single GWAS signal therefore does not exclude a secondary signal of marginal z up to about 6. In addition, the meta-eQTL, which combines cohorts with different variant coverage, does not have a single
 sample size. Within these limits, the data point to STX6 rather than KIAA1614 as the gene whose
 brain expression shares the GWAS signal; this is colocalization, not mediation.
 
@@ -369,7 +371,7 @@ Methodologically, the statistical core of this project (Bayes factors, colocaliz
 Finally, our cluster-level credible analysis shows the STX6 signal is one cohesive LD block whose posterior mass concentrates on the lead haplotype rather than dispersing across independent false positives. Formal joint fine-mapping with individual genotypes remains the gold standard; we offer ours as the honest ceiling achievable from summary statistics alone.
 
 ## 6. Limitations
-- Summary statistics without in-sample LD: joint fine-mapping (SuSiE-RSS, `coloc.susie`) uses 1000 Genomes EUR reference LD, whose discordance with the z-scores can create or hide signals (λ = 0.004 for the GWAS, 0.095 for the STX6 meta-eQTL), and has limited power for a weak second GWAS signal (59% at marginal z = 5 in simulation); the single-variant fine-mapping is cluster-level only.
+- Summary statistics without in-sample LD: joint fine-mapping (SuSiE-RSS, `coloc.susie`) uses 1000 Genomes EUR reference LD, whose discordance with the z-scores can create or hide signals (λ = 0.004 for the GWAS, 0.095 for the STX6 meta-eQTL), and has limited power for a weak second GWAS signal (112 of 200 simulated signals of marginal z = 5 detected); the single-variant fine-mapping is cluster-level only.
 - Expression datasets lack individual-level covariates for GSE160208 (no age/PMI metadata).
 - Our OLS implementation cannot reproduce Partek's gene-specific variance correction; differences in Section 4.5 may partly reflect estimator choice.
 - The main colocalization (`coloc.abf`) assumes at most one causal variant per trait in the region and does not model LD; allowing several signals per trait (`coloc.susie`, reference LD) gives H₄ = 0.96 for STX6 and no colocalizing signal for KIAA1614. The H₄ posterior is sensitive to p₁₂ (0.98 with the default 10⁻⁵; 0.83 with 10⁻⁶), and within a block in near-perfect LD part of the H₃/H₄ separation comes from the prior. A high H₄ supports a shared causal variant; it is not evidence of mediation.
@@ -403,7 +405,14 @@ separate targets.
 ## 9. Use of AI tools
 AI-assisted tools (Claude, Anthropic) were used for code development, documentation and
 editing. The author reviewed and verified all code, analyses and text and takes full
-responsibility for the content.
+responsibility for the content. Because AI assistance was extensive, the results were checked
+in three ways that do not depend on the same code: (i) the statistical core is tested against
+reference implementations (R `coloc` 5.2.3, SciPy, statsmodels) in a test suite that runs on
+every change; (ii) the per-variant colocalization posteriors were compared with R `coloc.abf`
+directly (§4.6); (iii) later analyses were re-implemented blind by a second AI system from the
+data and the questions alone, with answer keys written beforehand (repository folder
+`verificacao/`). These checks test reproducibility, not judgement: no human reviewer with
+statistical-genetics training has assessed this work yet.
 
 ## 10. References
 1. Jones E, Hummerich H, Viré E, et al. Identification of novel risk loci and causal insights for
