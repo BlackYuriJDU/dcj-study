@@ -1,0 +1,46 @@
+## Parte A: eQTL condicionado
+conjunto	condicionado_em	n_var	r_com_lider	z_lider_antes	z_lider_depois	max|z|_depois(pos)	r(max,lider)	H3_5e-6	H4_5e-6	H3_1e-5	H4_1e-5
+Fairfax repouso	nada	371	1.000	+3.76	+3.76	7.15(180994590)	-0.31	1.000	0.000	0.999	0.000
+Fairfax repouso	180994590	369	-0.31	+3.76	+1.63	2.20(180937117)	-0.16	0.023	0.048	0.022	0.092
+Fairfax repouso	180961245	348	1.00	+3.76	—	6.29(180994590)	-0.31	0.889	0.096	0.811	0.176
+Fairfax repouso	180979240 (controle negativo)	369	0.04	+3.76	+3.70	7.16(180994590)	-0.31	1.000	0.000	0.999	0.000
+Fairfax LPS 2 h	nada	359	1.000	+5.58	+5.58	5.59(180949628)	+1.00	0.042	0.958	0.021	0.979
+Fairfax LPS 2 h	180961245	336	1.00	+5.58	—	3.37(180940588)	+0.77	0.037	0.067	0.035	0.125
+Fairfax LPS 2 h	181099586 (controle negativo)	358	-0.04	+5.58	+5.53	5.54(180949628)	+1.00	0.042	0.958	0.021	0.979
+Fairfax IFNγ 24 h	nada	373	1.000	+6.57	+6.57	6.75(181012229)	+0.40	0.057	0.943	0.029	0.971
+Fairfax IFNγ 24 h	181012797	359	0.40	+6.57	+4.23	5.30(180999351)	+0.12	0.184	0.794	0.102	0.885
+Fairfax IFNγ 24 h	181012797+180994590	357	0.40;-0.31	+6.57	+3.18	3.51(181008007)	+0.63	0.062	0.529	0.041	0.692
+Fairfax IFNγ 24 h	180961245	350	1.00	+6.57	—	4.55(181017211)	-0.15	0.429	0.298	0.330	0.459
+Fairfax IFNγ 24 h	181099586 (controle negativo)	372	-0.04	+6.57	+6.47	6.61(181012229)	+0.40	0.055	0.945	0.028	0.972
+Fairfax LPS 24 h	nada	373	1.000	+1.71	+1.71	2.47(180905263)	+0.13	0.029	0.058	0.028	0.109
+Fairfax LPS 24 h	180961245	350	1.00	+1.71	—	2.79(180920181)	+0.48	0.035	0.047	0.034	0.090
+Fairfax LPS 24 h	181020317 (controle negativo)	370	0.01	+1.71	+1.73	2.51(180905263)	+0.13	0.027	0.060	0.025	0.112
+Nedelec Salmonella	nada	370	1.000	+5.87	+5.87	7.13(180998570)	+0.76	0.526	0.474	0.357	0.643
+Nedelec Salmonella	180994590+181008916	359	-0.31;0.76	+5.87	-4.91	8.19(180957130)	+0.79	0.125	0.831	0.068	0.908
+Nedelec Salmonella	180961245	347	1.00	+5.87	—	4.09(180998570)	+0.76	0.117	0.135	0.103	0.237
+Nedelec Salmonella	180916130 (controle negativo)	369	-0.04	+5.87	+5.94	7.01(180998570)	+0.76	0.323	0.677	0.193	0.807
+Nedelec Listeria	nada	360	1.000	+4.39	+4.39	5.21(181006930)	+0.76	0.203	0.774	0.115	0.873
+Nedelec Listeria	180961245	337	1.00	+4.39	—	2.89(181006930)	+0.76	0.028	0.133	0.025	0.235
+Nedelec Listeria	181041664 (controle negativo)	359	0.01	+4.39	+4.37	5.29(181009466)	+0.77	0.229	0.747	0.131	0.855
+
+## Parte B: efeito do eQTL no líder do GWAS (alelo ALT, b37 180961245), por condição do Fairfax
+condição	beta	se	z
+Fairfax repouso	+0.1844	0.0490	+3.76
+Fairfax LPS 2 h	+0.3593	0.0644	+5.58
+Fairfax IFNγ 24 h	+0.4053	0.0617	+6.57
+Fairfax LPS 24 h	+0.1026	0.0600	+1.71
+comparação	dif_beta	se_dif(conservador)	z_dif	p_bilateral
+Fairfax LPS 2 h − repouso	+0.1750	0.0809	+2.16	0.031
+Fairfax IFNγ 24 h − repouso	+0.2209	0.0788	+2.80	0.005
+Fairfax LPS 24 h − repouso	-0.0818	0.0775	-1.06	0.29
+
+## Parte B2: o mesmo, com o eQTL condicionado no outro sinal (repouso e IFNγ; os demais sem outro sinal)
+condição	condicionado_em	beta	se	z
+Fairfax repouso	180994590	+0.0841	0.0516	+1.63
+Fairfax LPS 2 h	nada	+0.3593	0.0644	+5.58
+Fairfax IFNγ 24 h	181012797	+0.2849	0.0673	+4.23
+Fairfax LPS 24 h	nada	+0.1026	0.0600	+1.71
+comparação	dif_beta	se_dif(conservador)	z_dif	p_bilateral
+Fairfax LPS 2 h − repouso	+0.2753	0.0825	+3.34	0.00084
+Fairfax IFNγ 24 h − repouso	+0.2008	0.0848	+2.37	0.018
+Fairfax LPS 24 h − repouso	+0.0185	0.0791	+0.23	0.81

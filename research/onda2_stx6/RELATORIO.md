@@ -85,6 +85,39 @@ Leitura:
 3. **Nedelec Listeria não tem conjunto credível** com n = 163 (sem o filtro de pureza, H4 0,68); não dá para dizer nada.
 4. Portanto, a "replicação em dois estudos independentes" do §1 **não se sustenta** com vários sinais por traço. O que sobra é um contexto (monócitos com LPS por 2 h, n = 256, microarray) em que a variante de risco colocaliza com menos STX6. Os macrófagos do Nedelec têm λ de 0,12 a 0,17 (ancestralidade mista, LD diferente do painel), o que torna o SuSiE menos confiável ali.
 
+## 5c. Fairfax: análise condicional e efeito por estímulo
+
+`scripts/condicional_fairfax.py` (saída em `resultado_condicional.tsv`) condiciona o eQTL nos sinais que o SuSiE pôs fora do líder do GWAS, com estatísticas resumidas e o LD de 503 europeus do 1000G (fórmula do GCTA-COJO com conjunto fixo; variantes com R²múltiplo > 0,95 com o conjunto saem). Depois refaz o coloc ABF contra o GWAS. Análise pós-hoc, feita depois do §5b.
+
+Controle negativo: condicionar numa variante sem LD com o líder (|r| < 0,05, a de maior |z|) muda o z do líder em no máximo 0,1 e não muda o coloc nos quatro conjuntos do Fairfax. No Nedelec Salmonella o mesmo controle leva o H4 de 0,47 a 0,68, e condicionar nos dois outros sinais inverte o sinal do líder (+5,87 para −4,91) com um máximo de |z| 8,19: o LD do painel não serve para os macrófagos do Nedelec (ancestralidade mista), e esses números não se interpretam.
+
+| Fairfax | Condicionado em | z no líder antes → depois | maior \|z\| depois (r com o líder) | PP.H4 (p12 5×10⁻⁶ / 10⁻⁵) |
+|---|---|---|---|---|
+| repouso | 180.994.590 | 3,76 → 1,63 | 2,20 (−0,16) | 0,05 / 0,09 |
+| LPS 2 h | líder do GWAS | 5,58 → — | 3,37 (0,77) | 0,07 / 0,13 |
+| IFNγ 24 h | 181.012.797 | 6,57 → 4,23 | 5,30 em 180.999.351 (0,12) | 0,79 / 0,89 |
+| IFNγ 24 h | 181.012.797 + 180.994.590 | 6,57 → 3,18 | 3,51 (0,63) | 0,53 / 0,69 |
+| LPS 24 h | — | 1,71 | 2,47 (0,13) | 0,06 / 0,11 |
+
+Efeito do eQTL no líder do GWAS (alelo ALT, beta na escala de cada condição):
+
+| Fairfax | beta (EP), sem condicionar | beta (EP), condicionado no outro sinal |
+|---|---|---|
+| repouso | 0,184 (0,049) | 0,084 (0,052) |
+| LPS 2 h | 0,359 (0,064) | igual (um sinal só) |
+| IFNγ 24 h | 0,405 (0,062) | 0,285 (0,067) |
+| LPS 24 h | 0,103 (0,060) | igual |
+
+Diferença contra o repouso, z = (b1 − b2)/√(EP1² + EP2²): LPS 2 h +2,16 (p 0,03) sem condicionar e +3,34 (p 0,0008) condicionado; IFNγ +2,80 (p 0,005) e +2,37 (p 0,02); LPS 24 h −1,06 e +0,23. As condições vêm em boa parte dos mesmos doadores, o que torna esse EP conservador.
+
+Leitura:
+1. **LPS 2 h tem um sinal só, e é o do GWAS.** Condicionado no líder, não sobra nada (maior |z| 3,37, H4 0,07). Fica coerente com o coloc.susie (0,96).
+2. **No repouso, o líder quase não tem efeito próprio.** O eQTL do repouso é o de 180.994.590; tirado ele, o líder fica com z 1,63. O efeito no líder aparece com o LPS de 2 h e some com 24 h: um eQTL de resposta, transitório. A diferença LPS 2 h − repouso (p 0,0008 condicionada, 0,03 sem condicionar) passa por Bonferroni para 6 testes só na versão condicionada, que depende do LD de referência.
+3. **IFNγ 24 h continua sem resposta.** Tirado o sinal puro (181.012.797), o líder mantém z 4,2 e o H4 sobe para 0,79, mas o maior |z| restante fica numa variante sem LD com o líder (r 0,12), e tirando também o sinal do repouso o H4 cai para 0,53. É compatível com um terceiro componente que o LD de referência não separa. Não muda a conclusão do §5b.
+4. Não há afirmação de novidade: o Open Targets 26.12 já mostra a colocalização em monócitos estimulados, e não verificamos se o Fairfax et al. (2014) listam o STX6 entre os eQTL de resposta ao LPS.
+
+Limitações: o condicional usa LD de 1000G EUR, não o da amostra; os betas de cada condição vêm de normalizações separadas (microarray), então a diferença de beta é aproximada; tudo é pós-hoc.
+
 ## 6. Conferência independente
 
 O Arthur rodou o prompt cego no Claude Science (13/12/2026), com liftover pela cadeia hg38ToHg19 da UCSC (pyliftover) em vez do offset. As 1.168 posições mapearam com o mesmo deslocamento de 30.864. Os 21 conjuntos reproduziram PP.H3, PP.H4 (com os dois p12) e o z no líder até a terceira casa decimal. Os pontos novos da conferência estão no §5. A conferência também registrou que `beta` e `odds_ratio` do GWAS discordam de sinal em cerca de 10% das variantes; aqui só se usa `beta`, que é coerente com o EP e o p (ver `research/onda2_prnp`).
@@ -97,7 +130,8 @@ O §5b também foi conferido às cegas (13/12/2026, `verificacao/04-stx6-susie-e
 2. Testar a interação do eQTL com o estímulo nos dados do Fairfax (efeito no LPS menos no naive) e conferir se o sentido se mantém.
 3. Ler Küçükali 2025 e os GWAS de PSP (o alelo de risco de STX6 é compartilhado) procurando resultados em células imunes.
 4. Conferir no Claude Science, às cegas, a tabela do §3. Feito (§6).
-5. Fairfax IFNγ 24 h: separar os dois sinais com LD da própria amostra ou com análise condicional, já que o resultado depende do filtro de pureza.
+5. Fairfax IFNγ 24 h: separar os dois sinais com LD da própria amostra ou com análise condicional, já que o resultado depende do filtro de pureza. Condicional feito (§5c): continua sem resposta; falta LD da própria amostra.
+6. Interação genótipo × estímulo com dados individuais do Fairfax (expressão e genótipos; conferir o acesso), que dariam o teste pareado no lugar do EP conservador do §5c.
 
 ## 8. Reprodução
 
@@ -107,6 +141,7 @@ python3 -I scripts/obter_eqtl_mieloide.py dados naive
 python3 -I scripts/obter_eqtl_mieloide.py dados_estimulados estimulados
 python3 -I scripts/stx6_mieloide_vs_cerebro.py dados dados_estimulados > resultado.tsv
 python3 -I scripts/coloc_susie_estimulados.py dados dados_estimulados > resultado_susie.tsv   # usa pipeline/lib/susie_rss.py (PR #28)
+python3 -I scripts/condicional_fairfax.py dados_estimulados > resultado_condicional.tsv
 ```
 
 Precisa de `pipeline/data/GCST90001389_buildGRCh37.tsv.gz` (baixado por `pipeline/scripts/obter_gwas.py`), pysam e rede.
