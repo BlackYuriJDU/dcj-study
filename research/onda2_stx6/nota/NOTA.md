@@ -119,7 +119,11 @@ Bonferroni exato (2,73) o Fairfax IFNγ passa (p corrigido 0,040, coluna `p_bonf
 −3,33; com ρ̂ os dois do Fairfax passariam, mas ρ̂ mistura sobreposição de doadores com sinal genético
 compartilhado em LD (0,82 é provavelmente alto demais) e não foi fixado como critério. Leitura: **inconclusivo**.
 No Fairfax naive o z no líder (−3,76) é sombra de rs2331902 (B), então o contraste mistura dois sinais; um
-contraste condicionado a rs2331902 fica como próximo passo. LPS 24 h volta perto de zero, mas IFNγ também é de
+contraste condicionado a rs2331902 fica como próximo passo. **Atenção:** o PR #35 (outra frente, aberto em
+14/12/2026, ainda não integrado) fez justamente esse contraste condicionado (a 180.994.590 e 181.012.797), com β
+padronizado, e achou que só LPS 2 h − repouso passa (0,36 DP, p BH 0,011), com conferência cega concordante.
+É uma especificação diferente da deste plano, também pós-hoc; as duas precisam ser reconciliadas antes de a nota
+curta dizer qualquer coisa sobre "eQTL de resposta". LPS 24 h volta perto de zero, mas IFNγ também é de
 24 h, então não dá para dizer que o efeito é transitório.
 
 ## 3. Certeza por alegação (estilo GRADE)
