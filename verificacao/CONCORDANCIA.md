@@ -237,12 +237,12 @@ Compara o coloc ABF condicionado (H4, dois p12), o beta no líder sem condiciona
 | Fairfax IFNγ 24 h: beta no líder, condicionado | 0.2849 | 0.2849 | 0 | 0.002 | sim |
 | Fairfax LPS 24 h: beta no líder | 0.1026 | 0.1026 | 0 | 0.002 | sim |
 | Fairfax LPS 24 h: beta no líder, condicionado | 0.1026 | 0.1026 | 0 | 0.002 | sim |
-| LPS 2 h − repouso (sem condicionar): z padronizado | 1.9 | 1.899 | 0.0014 | 0.02 | sim |
-| IFNγ 24 h − repouso (sem condicionar): z padronizado | 2.15 | 2.154 | 0.0041 | 0.02 | sim |
-| LPS 24 h − repouso (sem condicionar): z padronizado | -1.19 | -1.191 | 0.0012 | 0.02 | sim |
-| LPS 2 h − repouso (comum): z padronizado | 2.9 | 2.903 | 0.0026 | 0.02 | sim |
 | IFNγ 24 h − repouso (comum): z padronizado | 1.61 | 1.612 | 0.0022 | 0.02 | sim |
+| LPS 2 h − repouso (comum): z padronizado | 2.9 | 2.903 | 0.0026 | 0.02 | sim |
 | LPS 24 h − repouso (comum): z padronizado | 0.28 | 0.2846 | 0.0046 | 0.02 | sim |
+| IFNγ 24 h − repouso (sem condicionar): z padronizado | 2.15 | 2.154 | 0.0041 | 0.02 | sim |
+| LPS 2 h − repouso (sem condicionar): z padronizado | 1.9 | 1.899 | 0.0014 | 0.02 | sim |
+| LPS 24 h − repouso (sem condicionar): z padronizado | -1.19 | -1.191 | 0.0012 | 0.02 | sim |
 
 ## Resultado
 

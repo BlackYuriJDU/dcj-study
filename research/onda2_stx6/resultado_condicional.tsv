@@ -5,6 +5,7 @@ Fairfax repouso	180994590	369	-0.31	+3.76	+1.63	2.20(180937117)	-0.16	0.023	0.04
 Fairfax repouso	180961245	348	1.00	+3.76	—	6.29(180994590)	-0.31	0.889	0.096	0.811	0.176
 Fairfax repouso	180979240 (controle negativo)	369	0.04	+3.76	+3.70	7.16(180994590)	-0.31	1.000	0.000	0.999	0.000
 Fairfax LPS 2 h	nada	359	1.000	+5.58	+5.58	5.59(180949628)	+1.00	0.042	0.958	0.021	0.979
+Fairfax LPS 2 h	180940588	355	0.77	+5.58	+6.14	6.19(180949628)	+1.00	0.041	0.959	0.021	0.979
 Fairfax LPS 2 h	180961245	336	1.00	+5.58	—	3.37(180940588)	+0.77	0.037	0.067	0.035	0.125
 Fairfax LPS 2 h	181099586 (controle negativo)	358	-0.04	+5.58	+5.53	5.54(180949628)	+1.00	0.042	0.958	0.021	0.979
 Fairfax IFNγ 24 h	nada	373	1.000	+6.57	+6.57	6.75(181012229)	+0.40	0.057	0.943	0.029	0.971
@@ -58,3 +59,29 @@ sem condicionar	Fairfax LPS 24 h − repouso	-0.1254	0.1053	-1.19	0.234	0.234
 comum	Fairfax LPS 2 h − repouso	+0.3571	0.1230	+2.90	0.0037	0.0111
 comum	Fairfax IFNγ 24 h − repouso	+0.1832	0.1137	+1.61	0.107	0.16
 comum	Fairfax LPS 24 h − repouso	+0.0339	0.1192	+0.28	0.776	0.776
+
+## Parte C2: IC 95% do efeito padronizado no líder (condicionamento comum)
+condição	beta_std	IC95_inf	IC95_sup
+Fairfax repouso	+0.078	-0.076	+0.232
+Fairfax LPS 2 h	+0.435	+0.249	+0.620
+Fairfax IFNγ 24 h	+0.261	+0.100	+0.422
+Fairfax LPS 24 h	+0.112	-0.064	+0.287
+
+## Parte C3: sensibilidade a ρ (condicionamento comum); EP = sqrt(se1² + se2² − 2ρ·se1·se2), BH nos três contrastes com o repouso
+ρ	comparação	z	p	p_BH
+-0.3	Fairfax LPS 2 h − repouso	+2.55	0.0107	0.0322
+-0.3	Fairfax IFNγ 24 h − repouso	+1.41	0.157	0.236
+-0.3	Fairfax LPS 24 h − repouso	+0.25	0.803	0.803
++0.0	Fairfax LPS 2 h − repouso	+2.90	0.0037	0.0111
++0.0	Fairfax IFNγ 24 h − repouso	+1.61	0.107	0.16
++0.0	Fairfax LPS 24 h − repouso	+0.28	0.776	0.776
++0.3	Fairfax LPS 2 h − repouso	+3.46	0.000547	0.00164
++0.3	Fairfax IFNγ 24 h − repouso	+1.93	0.054	0.0811
++0.3	Fairfax LPS 24 h − repouso	+0.34	0.734	0.734
++0.6	Fairfax LPS 2 h − repouso	+4.53	5.86e-06	1.76e-05
++0.6	Fairfax IFNγ 24 h − repouso	+2.55	0.0109	0.0163
++0.6	Fairfax LPS 24 h − repouso	+0.45	0.655	0.655
+
+## Parte C4: contraste direto LPS 2 h − LPS 24 h (condicionamento comum, ρ = 0)
+dif_std	se	z	p	IC95
++0.3232	0.1304	+2.48	0.0132	+0.068 a +0.579

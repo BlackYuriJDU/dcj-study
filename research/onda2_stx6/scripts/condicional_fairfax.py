@@ -20,7 +20,10 @@ torna esse EP conservador (o EP verdadeiro da diferença é menor). Cada condiç
 
 Parte C (teste principal, depois da conferência cega 05). Condiciona as quatro condições do Fairfax no mesmo
 conjunto (180994590 + 181012797), divide o beta por um SD_y estimado (mediana de se*sqrt(2n p(1-p)), p do painel)
-e compara com o repouso (EP com ρ = 0, conservador), com correção de Benjamini-Hochberg nos três contrastes.
+e compara com o repouso com EP calculado com ρ = 0 (covariância zero entre as estimativas das duas condições),
+com correção de Benjamini-Hochberg nos três contrastes. Com os mesmos doadores, o esperado é ρ > 0, e aí ρ = 0
+é conservador; mas o sinal de ρ não é observado aqui, então o script mostra a sensibilidade a ρ de −0,3 a 0,6.
+Também dá o contraste direto LPS 2 h − LPS 24 h e o IC 95% de cada efeito.
 
 Uso: python3 -I condicional_fairfax.py dados_estimulados/
 """
@@ -52,7 +55,7 @@ CONJ = {
 }
 FAIRFAX = ["QTD000081", "QTD000083", "QTD000082", "QTD000084"]
 # Sensibilidade: conjuntos de condicionamento a mais (IFNγ também no sinal do repouso).
-EXTRA = {"QTD000082": [[181_012_797, 180_994_590]]}
+EXTRA = {"QTD000082": [[181_012_797, 180_994_590]], "QTD000083": [[180_940_588]]}
 # Parte C: condicionamento comum às quatro condições e efeito padronizado (sugestão da conferência cega 05).
 COMUM = [180_994_590, 181_012_797]
 N_FAIRFAX = {"QTD000081": 420, "QTD000083": 256, "QTD000082": 370, "QTD000084": 325}
@@ -222,6 +225,39 @@ def main():
             bh[i] = ant
         for (rot, d, sd, zd, pv), padj in zip(linhas, bh):
             print(f"{versao}\t{rot} − repouso\t{d:+.4f}\t{sd:.4f}\t{zd:+.2f}\t{pv:.3g}\t{padj:.3g}")
+    print()
+    print("## Parte C2: IC 95% do efeito padronizado no líder (condicionamento comum)")
+    print("condição\tbeta_std\tIC95_inf\tIC95_sup")
+    for q in FAIRFAX:
+        rot, sdy, _, _, bc, sc = comum[q]
+        print(f"{rot}\t{bc / sdy:+.3f}\t{(bc - 1.959964 * sc) / sdy:+.3f}\t{(bc + 1.959964 * sc) / sdy:+.3f}")
+    print()
+    print("## Parte C3: sensibilidade a ρ (condicionamento comum); EP = sqrt(se1² + se2² − 2ρ·se1·se2), BH nos três contrastes com o repouso")
+    print("ρ\tcomparação\tz\tp\tp_BH")
+    base = comum["QTD000081"]
+    for rho in (-0.3, 0.0, 0.3, 0.6):
+        linhas = []
+        for q in FAIRFAX[1:]:
+            c = comum[q]
+            d = c[4] / c[1] - base[4] / base[1]
+            s1, s2 = c[5] / c[1], base[5] / base[1]
+            sd = math.sqrt(s1 ** 2 + s2 ** 2 - 2 * rho * s1 * s2)
+            linhas.append((c[0], d / sd, math.erfc(abs(d / sd) / math.sqrt(2))))
+        ordem = sorted(range(3), key=lambda i: linhas[i][2])
+        bh, ant = [0.0] * 3, 1.0
+        for r in reversed(range(3)):
+            ant = min(ant, linhas[ordem[r]][2] * 3 / (r + 1))
+            bh[ordem[r]] = ant
+        for (rot, zd, pv), padj in zip(linhas, bh):
+            print(f"{rho:+.1f}\t{rot} − repouso\t{zd:+.2f}\t{pv:.3g}\t{padj:.3g}")
+    print()
+    print("## Parte C4: contraste direto LPS 2 h − LPS 24 h (condicionamento comum, ρ = 0)")
+    a, b = comum["QTD000083"], comum["QTD000084"]
+    d = a[4] / a[1] - b[4] / b[1]
+    sd = math.sqrt((a[5] / a[1]) ** 2 + (b[5] / b[1]) ** 2)
+    print("dif_std\tse\tz\tp\tIC95")
+    print(f"{d:+.4f}\t{sd:.4f}\t{d / sd:+.2f}\t{math.erfc(abs(d / sd) / math.sqrt(2)):.3g}\t"
+          f"{d - 1.959964 * sd:+.3f} a {d + 1.959964 * sd:+.3f}")
 
 
 if __name__ == "__main__":

@@ -274,24 +274,39 @@ ROT05 = {"repouso": "Fairfax repouso", "LPS 2 h": "Fairfax LPS 2 h", "IFNγ 24 h
          "LPS 24 h": "Fairfax LPS 24 h"}
 nossoB = {r[0]: float(r[1]) for r in secoes["Parte B"][1:5]}
 nossoB2 = {r[0]: float(r[2]) for r in secoes["Parte B2"][1:5]}
+VERS_B = {"sem condicionar": (nossoB, "beta no líder"),
+          "condicionado (primário)": (nossoB2, "beta no líder, condicionado")}
+deles_b = {}
 with open(V / "05-stx6-fairfax-condicional/resultados/06_efeito_no_lider_por_condicao.csv", encoding="utf-8") as f:
     for d in csv.DictReader(f):
-        rot = ROT05[d["condicao"]]
-        if d["versao"] == "sem condicionar":
-            print(linha(f"{rot}: beta no líder", nossoB[rot], float(d["beta"]), 0.002))
-        elif d["versao"] == "condicionado (primário)":
-            print(linha(f"{rot}: beta no líder, condicionado", nossoB2[rot], float(d["beta"]), 0.002))
+        if d["versao"] in VERS_B and d["condicao"] in ROT05:
+            k = (d["condicao"], d["versao"])
+            if k in deles_b:
+                falhas.append(f"05: beta repetido {k}")
+            deles_b[k] = float(d["beta"])
+for cond, rot in ROT05.items():
+    for versao, (nosso, nome) in VERS_B.items():
+        if (cond, versao) not in deles_b:
+            falhas.append(f"05: beta ausente ({cond}, {versao})")
+            continue
+        print(linha(f"{rot}: {nome}", nosso[rot], deles_b[(cond, versao)], 0.002))
 # Parte C: teste padronizado
 nossoC = {(r[0], r[1].replace("Fairfax ", "").replace(" − repouso", "")): float(r[4]) for r in secoes["Parte C"][6:]}
 VERS = {"sem condicionar": "sem condicionar", "condicionado (comum: 180994590+181012797)": "comum"}
 with open(V / "05-stx6-fairfax-condicional/resultados/11_teste_padronizado_rho0.csv", encoding="utf-8") as f:
-    n = 0
+    deles_c = {}
     for d in csv.DictReader(f):
-        k = (VERS[d["versao"]], d["comparacao"].replace(" vs repouso", ""))
-        print(linha(f"{k[1]} − repouso ({k[0]}): z padronizado", nossoC[k], float(d["z"]), 0.02))
-        n += 1
-    if n != 6:
-        falhas.append("05: teste padronizado com linhas faltando")
+        k = (VERS.get(d["versao"]), d["comparacao"].replace(" vs repouso", ""))
+        if k in deles_c:
+            falhas.append(f"05: contraste repetido {k}")
+        deles_c[k] = float(d["z"])
+for k in sorted(nossoC):
+    if k not in deles_c:
+        falhas.append(f"05: contraste ausente {k}")
+        continue
+    print(linha(f"{k[1]} − repouso ({k[0]}): z padronizado", nossoC[k], deles_c[k], 0.02))
+if len(nossoC) != 6:
+    falhas.append("05: o repositório não tem os 6 contrastes padronizados")
 
 print("\n## Resultado\n")
 if falhas:
