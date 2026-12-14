@@ -2,8 +2,10 @@
 
 L ∈ {5, 10} muda o ajuste; cobertura ∈ {0,95; 0,99} e pureza mínima ∈ {0,5; 0} mudam só os conjuntos
 credíveis (recalculados do mesmo ajuste com susie_get_cs); p12 ∈ {1e-5, 5e-6, 1e-6} muda só a combinação.
-Regra: robusta se PP.H4 máx ≥ 0,8 nas 24; sem resposta se algum traço fica sem conjunto credível em alguma
-configuração em que nenhum par chega a 0,8; frágil nos demais casos.
+Regra do plano (classe_plano): sem resposta se algum traço fica sem conjunto credível em alguma configuração;
+senão robusta se PP.H4 máx ≥ 0,8 nas 24; senão frágil.
+Descrição pós-plano (descricao): separa "nula" (< 0,8 em todas) de "frágil" (cruza 0,8), porque a regra do plano
+chama de frágil também um conjunto que nunca colocaliza.
 Uso: python3 a_grade_sensibilidade.py [saida.tsv]"""
 import itertools
 import sys
@@ -23,6 +25,13 @@ def com_conjuntos(fit, R, cobertura, pureza):
     f = dict(fit)
     f["sets"] = S._conjuntos(fit["alpha"], fit["V"], R, cobertura, pureza)
     return f
+
+
+def classe_plano(linhas):
+    h4 = [x["h4"] for x in linhas]
+    if any(v is None for v in h4):
+        return "sem resposta"
+    return "robusta" if all(v >= 0.8 for v in h4) else "frágil"
 
 
 def classificar(linhas):
@@ -66,7 +75,7 @@ def main():
     cab = "conjunto\testado\tn_var\tL\tcobertura\tpureza_min\tp12\tn_CS_GWAS\tn_CS_eQTL\tlider_GWAS_em_CS_eQTL\tPP.H3\tPP.H4\thit_eQTL_b37"
     fmt = lambda v: "—" if v is None else f"{v:.3f}"  # noqa: E731
     linhas = [cab]
-    resumo = ["conjunto\testado\tPP.H4_min\tPP.H4_max\tconfig_sem_CS\tclasse"]
+    resumo = ["conjunto\testado\tPP.H4_min\tPP.H4_max\tconfig_sem_CS\tclasse_plano\tdescricao_pos_plano"]
     for q, rs in zip(K.CONJ, todos):
         est = K.CONJ[q][2]
         for r in rs:
@@ -75,7 +84,7 @@ def main():
                           f"{r['hit_eqtl'] or '—'}")
         h4 = [r["h4"] for r in rs if r["h4"] is not None]
         resumo.append(f"{q} {K.rotulo(q)}\t{est}\t{fmt(min(h4) if h4 else None)}\t{fmt(max(h4) if h4 else None)}\t"
-                      f"{sum(r['h4'] is None for r in rs)}/{len(rs)}\t{classificar(rs)}")
+                      f"{sum(r['h4'] is None for r in rs)}/{len(rs)}\t{classe_plano(rs)}\t{classificar(rs)}")
     saida.write_text("\n".join(linhas) + "\n")
     saida.with_name("a_resumo.tsv").write_text("\n".join(resumo) + "\n")
     print("\n".join(resumo))

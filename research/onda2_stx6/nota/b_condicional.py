@@ -4,6 +4,8 @@ Condicional de estatística resumida com LD do painel (estilo COJO): z_j|S = (z_
 Para cada conjunto: z do eQTL no líder do GWAS (alelo de risco) condicionado (i) ao líder do eQTL, (ii) a cada
 líder de conjunto credível do eQTL (SuSiE L = 10, cobertura 0,95, pureza 0,5) e (iii) a todos esses juntos;
 e o z do líder do eQTL condicionado ao líder do GWAS.
+PÓS-PLANO (pedido da revisão adversária): também condicionado ao líder do eQTL + rs2331902 (b37 180.994.590,
+líder do eQTL do Fairfax naive), para testar um terceiro sinal.
 Regra: |z_cond(líder GWAS)| ≥ 3 efeito próprio; < 2 explicado por outra variante; entre 2 e 3 indeterminado.
 Uso: python3 b_condicional.py"""
 import math
@@ -45,7 +47,8 @@ def main():
     saida.parent.mkdir(exist_ok=True)
     cab = ("conjunto\tz_eQTL_lider_GWAS(risco)\tlider_eQTL(b37,rsid,z_risco)\tr(lider_GWAS,lider_eQTL)\t"
            "z_lider_GWAS|lider_eQTL\tz_lider_eQTL|lider_GWAS\tlideres_CS_eQTL(b37,r_com_lider_GWAS)\t"
-           "z_lider_GWAS|cada_CS\tz_lider_GWAS|todos_CS\tveredito(|lider_eQTL)\tveredito(|todos_CS)")
+           "z_lider_GWAS|cada_CS\tz_lider_GWAS|todos_CS\tveredito(|lider_eQTL)\tveredito(|todos_CS)\t"
+           "z_lider_GWAS|lider_eQTL+rs2331902(pos-plano)")
     linhas = [cab]
     fmt = lambda v: "LD≈1" if v is None else f"{v:+.2f}"  # noqa: E731
     for q in ALVOS:
@@ -60,13 +63,15 @@ def main():
                   for l, c in zip(fit["sets"]["cs_index"], fit["sets"]["cs"])]
         cada = [condicional_conjunto(z, R, i, [c]) for c in cs_lid]
         todos = condicional_conjunto(z, R, i, cs_lid) if cs_lid else z[i]
+        r2331 = next((k for k, c in enumerate(d["chaves"]) if c[0] == 180_994_590), None)
+        extra = condicional_conjunto(z, R, i, sorted({e, r2331})) if r2331 is not None else None
         lid_txt = ";".join(f"{d['chaves'][c][0]},{R[i][c]:+.2f}" for c in cs_lid) or "nenhum"
         cada_txt = ";".join(fmt(None if v is None else s * v) for v in cada) or "—"
         linhas.append(
             f"{q} {K.rotulo(q)}\t{s * z[i]:+.2f}\t{d['chaves'][e][0]},{d['rsid'][e]},{s * z[e]:+.2f}\t{R[i][e]:+.3f}\t"
             f"{fmt(None if zc_g is None else s * zc_g)}\t{fmt(None if zc_e is None else s * zc_e)}\t{lid_txt}\t{cada_txt}\t"
             f"{fmt(None if todos is None else s * todos)}\t{veredito(zc_g) if e != i else 'líder é o mesmo'}\t"
-            f"{veredito(todos) if cs_lid else 'sem CS'}")
+            f"{veredito(todos) if cs_lid else 'sem CS'}\t{fmt(None if extra is None else s * extra)}")
         print(linhas[-1], flush=True)
     saida.write_text("\n".join(linhas) + "\n")
 
