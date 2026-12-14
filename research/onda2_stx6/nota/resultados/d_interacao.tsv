@@ -1,0 +1,9 @@
+contraste	b_naive(EP)	b_estim(EP)	z_naive	z_estim	z_int(rho=0)	z_int(0.3)	z_int(0.5)	rho_hat(n_var)	z_int(rho_hat)	z_int_escala_z(rho=0)	veredito
+Fairfax monócito LPS 2 h − naive	-0.184(0.049)	-0.359(0.064)	-3.76	-5.58	-2.16	-2.56	-3.00	+0.64(216)	-3.48	-1.29	sem evidência suficiente
+Fairfax monócito LPS 24 h − naive	-0.184(0.049)	-0.103(0.060)	-3.76	-1.71	+1.06	+1.26	+1.48	+0.29(261)	+1.25	+1.45	sem evidência suficiente
+Fairfax monócito IFNγ 24 h − naive	-0.184(0.049)	-0.405(0.062)	-3.76	-6.57	-2.80	-3.33	-3.92	+0.82(167)	-6.31	-1.99	sem evidência suficiente
+Nedelec macrófago Listeria − naive	-0.149(0.079)	-0.354(0.081)	-1.89	-4.39	-1.81	-2.17	-2.57	+0.31(262)	-2.18	-1.77	sem evidência suficiente
+Nedelec macrófago Salmonella − naive	-0.149(0.079)	-0.353(0.060)	-1.89	-5.87	-2.05	-2.43	-2.85	+0.04(209)	-2.09	-2.82	sem evidência suficiente
+Alasoo macrófago IFNγ − naive	-0.114(0.119)	-0.363(0.151)	-0.96	-2.41	-1.30	-1.54	-1.81	+0.69(168)	-2.25	-1.02	sem evidência suficiente
+Alasoo macrófago Salmonella − naive	-0.114(0.119)	-0.249(0.118)	-0.96	-2.11	-0.80	-0.96	-1.14	-0.11(184)	-0.76	-0.81	sem evidência suficiente
+Quach monócito LPS 6 h − naive	-0.080(0.046)	-0.136(0.067)	-1.76	-2.03	-0.68	-0.80	-0.93	+0.39(312)	-0.86	-0.19	sem evidência suficiente

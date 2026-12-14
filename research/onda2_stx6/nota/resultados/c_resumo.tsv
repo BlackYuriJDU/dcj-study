@@ -1,0 +1,9 @@
+conjunto	cenario	n	fracao_H4susie>=0.8	IC95_Wilson	fracao_H4abf>=0.8	mediana_H4susie	fracao_sem_CS_eQTL
+QTD000083 Fairfax monócito LPS 2 h	S1	200	0.835	0.777–0.880	0.970	0.955	0.160
+QTD000083 Fairfax monócito LPS 2 h	S2	200	0.870	0.816–0.910	0.975	0.955	0.125
+QTD000082 Fairfax monócito IFNγ 24 h	S1	200	0.990	0.964–0.997	1.000	0.957	0.010
+QTD000082 Fairfax monócito IFNγ 24 h	S2	200	0.000	0.000–0.019	0.000	0.000	0.005
+QTD000379 Nedelec macrófago Listeria	S1	200	0.425	0.359–0.494	0.695	0.000	0.565
+QTD000379 Nedelec macrófago Listeria	S2	200	0.095	0.062–0.144	0.200	0.188	0.285
+QTD000389 Nedelec macrófago Salmonella	S1	200	0.900	0.851–0.934	0.990	0.956	0.095
+QTD000389 Nedelec macrófago Salmonella	S2	200	0.040	0.020–0.077	0.060	0.122	0.015

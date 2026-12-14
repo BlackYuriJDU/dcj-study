@@ -1,0 +1,457 @@
+conjunto	estado	n_var	L	cobertura	pureza_min	p12	n_CS_GWAS	n_CS_eQTL	lider_GWAS_em_CS_eQTL	PP.H3	PP.H4	hit_eQTL_b37
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	5	0.95	0.5	1e-05	1	1	sim	0.022	0.978	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	5	0.95	0.5	5e-06	1	1	sim	0.043	0.957	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	5	0.95	0.5	1e-06	1	1	sim	0.183	0.817	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	5	0.95	0.0	1e-05	1	2	sim	0.022	0.978	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	5	0.95	0.0	5e-06	1	2	sim	0.043	0.957	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	5	0.95	0.0	1e-06	1	2	sim	0.183	0.817	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	5	0.99	0.5	1e-05	1	1	sim	0.022	0.978	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	5	0.99	0.5	5e-06	1	1	sim	0.043	0.957	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	5	0.99	0.5	1e-06	1	1	sim	0.183	0.817	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	5	0.99	0.0	1e-05	1	2	sim	0.022	0.978	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	5	0.99	0.0	5e-06	1	2	sim	0.043	0.957	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	5	0.99	0.0	1e-06	1	2	sim	0.183	0.817	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	10	0.95	0.5	1e-05	1	1	sim	0.022	0.978	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	10	0.95	0.5	5e-06	1	1	sim	0.043	0.957	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	10	0.95	0.5	1e-06	1	1	sim	0.183	0.817	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	10	0.95	0.0	1e-05	1	2	sim	0.022	0.978	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	10	0.95	0.0	5e-06	1	2	sim	0.043	0.957	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	10	0.95	0.0	1e-06	1	2	sim	0.183	0.817	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	10	0.99	0.5	1e-05	1	1	sim	0.022	0.978	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	10	0.99	0.5	5e-06	1	1	sim	0.043	0.957	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	10	0.99	0.5	1e-06	1	1	sim	0.183	0.817	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	10	0.99	0.0	1e-05	1	2	sim	0.022	0.978	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	10	0.99	0.0	5e-06	1	2	sim	0.043	0.957	180943529
+QTD000075 CommonMind cérebro DLPFC	cérebro	387	10	0.99	0.0	1e-06	1	2	sim	0.183	0.817	180943529
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	5	0.95	0.5	1e-05	1	1	sim	0.021	0.979	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	5	0.95	0.5	5e-06	1	1	sim	0.042	0.958	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	5	0.95	0.5	1e-06	1	1	sim	0.179	0.821	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	5	0.95	0.0	1e-05	1	1	sim	0.021	0.979	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	5	0.95	0.0	5e-06	1	1	sim	0.042	0.958	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	5	0.95	0.0	1e-06	1	1	sim	0.179	0.821	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	5	0.99	0.5	1e-05	1	1	sim	0.021	0.979	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	5	0.99	0.5	5e-06	1	1	sim	0.042	0.958	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	5	0.99	0.5	1e-06	1	1	sim	0.179	0.821	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	5	0.99	0.0	1e-05	1	1	sim	0.021	0.979	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	5	0.99	0.0	5e-06	1	1	sim	0.042	0.958	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	5	0.99	0.0	1e-06	1	1	sim	0.179	0.821	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	10	0.95	0.5	1e-05	1	1	sim	0.021	0.979	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	10	0.95	0.5	5e-06	1	1	sim	0.042	0.958	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	10	0.95	0.5	1e-06	1	1	sim	0.179	0.821	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	10	0.95	0.0	1e-05	1	1	sim	0.021	0.979	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	10	0.95	0.0	5e-06	1	1	sim	0.042	0.958	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	10	0.95	0.0	1e-06	1	1	sim	0.179	0.821	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	10	0.99	0.5	1e-05	1	1	sim	0.021	0.979	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	10	0.99	0.5	5e-06	1	1	sim	0.042	0.958	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	10	0.99	0.5	1e-06	1	1	sim	0.179	0.821	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	10	0.99	0.0	1e-05	1	1	sim	0.021	0.979	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	10	0.99	0.0	5e-06	1	1	sim	0.042	0.958	180950869
+QTD000434 ROSMAP cérebro DLPFC	cérebro	364	10	0.99	0.0	1e-06	1	1	sim	0.179	0.821	180950869
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	5	0.95	0.5	1e-05	1	1	sim	0.021	0.979	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	5	0.95	0.5	5e-06	1	1	sim	0.041	0.959	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	5	0.95	0.5	1e-06	1	1	sim	0.176	0.824	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	5	0.95	0.0	1e-05	1	1	sim	0.021	0.979	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	5	0.95	0.0	5e-06	1	1	sim	0.041	0.959	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	5	0.95	0.0	1e-06	1	1	sim	0.176	0.824	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	5	0.99	0.5	1e-05	1	1	sim	0.021	0.979	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	5	0.99	0.5	5e-06	1	1	sim	0.041	0.959	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	5	0.99	0.5	1e-06	1	1	sim	0.176	0.824	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	5	0.99	0.0	1e-05	1	1	sim	0.021	0.979	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	5	0.99	0.0	5e-06	1	1	sim	0.041	0.959	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	5	0.99	0.0	1e-06	1	1	sim	0.176	0.824	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	10	0.95	0.5	1e-05	1	1	sim	0.021	0.979	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	10	0.95	0.5	5e-06	1	1	sim	0.041	0.959	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	10	0.95	0.5	1e-06	1	1	sim	0.176	0.824	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	10	0.95	0.0	1e-05	1	1	sim	0.021	0.979	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	10	0.95	0.0	5e-06	1	1	sim	0.041	0.959	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	10	0.95	0.0	1e-06	1	1	sim	0.176	0.824	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	10	0.99	0.5	1e-05	1	1	sim	0.021	0.979	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	10	0.99	0.5	5e-06	1	1	sim	0.041	0.959	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	10	0.99	0.5	1e-06	1	1	sim	0.176	0.824	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	10	0.99	0.0	1e-05	1	1	sim	0.021	0.979	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	10	0.99	0.0	5e-06	1	1	sim	0.041	0.959	180949780
+QTD000051 BrainSeq cérebro DLPFC	cérebro	373	10	0.99	0.0	1e-06	1	1	sim	0.176	0.824	180949780
+QTD000021 BLUEPRINT monócito	naive	330	5	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000021 BLUEPRINT monócito	naive	330	5	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000021 BLUEPRINT monócito	naive	330	5	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000021 BLUEPRINT monócito	naive	330	5	0.95	0.0	1e-05	1	2	sim	0.029	0.085	181015333
+QTD000021 BLUEPRINT monócito	naive	330	5	0.95	0.0	5e-06	1	2	sim	0.030	0.044	181015333
+QTD000021 BLUEPRINT monócito	naive	330	5	0.95	0.0	1e-06	1	2	sim	0.032	0.009	181015333
+QTD000021 BLUEPRINT monócito	naive	330	5	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000021 BLUEPRINT monócito	naive	330	5	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000021 BLUEPRINT monócito	naive	330	5	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000021 BLUEPRINT monócito	naive	330	5	0.99	0.0	1e-05	1	2	sim	0.029	0.085	181015333
+QTD000021 BLUEPRINT monócito	naive	330	5	0.99	0.0	5e-06	1	2	sim	0.030	0.044	181015333
+QTD000021 BLUEPRINT monócito	naive	330	5	0.99	0.0	1e-06	1	2	sim	0.032	0.009	181015333
+QTD000021 BLUEPRINT monócito	naive	330	10	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000021 BLUEPRINT monócito	naive	330	10	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000021 BLUEPRINT monócito	naive	330	10	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000021 BLUEPRINT monócito	naive	330	10	0.95	0.0	1e-05	1	5	sim	0.029	0.087	181015333
+QTD000021 BLUEPRINT monócito	naive	330	10	0.95	0.0	5e-06	1	5	sim	0.030	0.045	181015333
+QTD000021 BLUEPRINT monócito	naive	330	10	0.95	0.0	1e-06	1	5	sim	0.032	0.009	181015333
+QTD000021 BLUEPRINT monócito	naive	330	10	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000021 BLUEPRINT monócito	naive	330	10	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000021 BLUEPRINT monócito	naive	330	10	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000021 BLUEPRINT monócito	naive	330	10	0.99	0.0	1e-05	1	2	sim	0.029	0.086	181015333
+QTD000021 BLUEPRINT monócito	naive	330	10	0.99	0.0	5e-06	1	2	sim	0.030	0.045	181015333
+QTD000021 BLUEPRINT monócito	naive	330	10	0.99	0.0	1e-06	1	2	sim	0.032	0.009	181015333
+QTD000409 Quach monócito	naive	372	5	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000409 Quach monócito	naive	372	5	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000409 Quach monócito	naive	372	5	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000409 Quach monócito	naive	372	5	0.95	0.0	1e-05	1	3	sim	0.032	0.099	180945052
+QTD000409 Quach monócito	naive	372	5	0.95	0.0	5e-06	1	3	sim	0.034	0.052	180945052
+QTD000409 Quach monócito	naive	372	5	0.95	0.0	1e-06	1	3	sim	0.036	0.011	180945052
+QTD000409 Quach monócito	naive	372	5	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000409 Quach monócito	naive	372	5	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000409 Quach monócito	naive	372	5	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000409 Quach monócito	naive	372	5	0.99	0.0	1e-05	1	1	sim	0.032	0.097	180945052
+QTD000409 Quach monócito	naive	372	5	0.99	0.0	5e-06	1	1	sim	0.034	0.051	180945052
+QTD000409 Quach monócito	naive	372	5	0.99	0.0	1e-06	1	1	sim	0.036	0.011	180945052
+QTD000409 Quach monócito	naive	372	10	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000409 Quach monócito	naive	372	10	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000409 Quach monócito	naive	372	10	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000409 Quach monócito	naive	372	10	0.95	0.0	1e-05	1	4	sim	0.032	0.095	180945052
+QTD000409 Quach monócito	naive	372	10	0.95	0.0	5e-06	1	4	sim	0.034	0.050	180945052
+QTD000409 Quach monócito	naive	372	10	0.95	0.0	1e-06	1	4	sim	0.036	0.010	180945052
+QTD000409 Quach monócito	naive	372	10	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000409 Quach monócito	naive	372	10	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000409 Quach monócito	naive	372	10	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000409 Quach monócito	naive	372	10	0.99	0.0	1e-05	1	3	sim	0.032	0.094	180945052
+QTD000409 Quach monócito	naive	372	10	0.99	0.0	5e-06	1	3	sim	0.034	0.050	180945052
+QTD000409 Quach monócito	naive	372	10	0.99	0.0	1e-06	1	3	sim	0.036	0.010	180945052
+QTD000609 OneK1K monócito CD14	naive	372	5	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000609 OneK1K monócito CD14	naive	372	5	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000609 OneK1K monócito CD14	naive	372	5	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000609 OneK1K monócito CD14	naive	372	5	0.95	0.0	1e-05	1	1	não	0.039	0.051	181018799
+QTD000609 OneK1K monócito CD14	naive	372	5	0.95	0.0	5e-06	1	1	não	0.040	0.026	181018799
+QTD000609 OneK1K monócito CD14	naive	372	5	0.95	0.0	1e-06	1	1	não	0.041	0.005	181018799
+QTD000609 OneK1K monócito CD14	naive	372	5	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000609 OneK1K monócito CD14	naive	372	5	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000609 OneK1K monócito CD14	naive	372	5	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000609 OneK1K monócito CD14	naive	372	5	0.99	0.0	1e-05	1	1	sim	0.039	0.051	181018799
+QTD000609 OneK1K monócito CD14	naive	372	5	0.99	0.0	5e-06	1	1	sim	0.040	0.026	181018799
+QTD000609 OneK1K monócito CD14	naive	372	5	0.99	0.0	1e-06	1	1	sim	0.041	0.005	181018799
+QTD000609 OneK1K monócito CD14	naive	372	10	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000609 OneK1K monócito CD14	naive	372	10	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000609 OneK1K monócito CD14	naive	372	10	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000609 OneK1K monócito CD14	naive	372	10	0.95	0.0	1e-05	1	1	não	0.039	0.051	181018799
+QTD000609 OneK1K monócito CD14	naive	372	10	0.95	0.0	5e-06	1	1	não	0.040	0.026	181018799
+QTD000609 OneK1K monócito CD14	naive	372	10	0.95	0.0	1e-06	1	1	não	0.041	0.005	181018799
+QTD000609 OneK1K monócito CD14	naive	372	10	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000609 OneK1K monócito CD14	naive	372	10	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000609 OneK1K monócito CD14	naive	372	10	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000609 OneK1K monócito CD14	naive	372	10	0.99	0.0	1e-05	1	1	sim	0.039	0.051	181018799
+QTD000609 OneK1K monócito CD14	naive	372	10	0.99	0.0	5e-06	1	1	sim	0.040	0.026	181018799
+QTD000609 OneK1K monócito CD14	naive	372	10	0.99	0.0	1e-06	1	1	sim	0.041	0.005	181018799
+QTD000603 Perez monócito clássico	naive	337	5	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000603 Perez monócito clássico	naive	337	5	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000603 Perez monócito clássico	naive	337	5	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000603 Perez monócito clássico	naive	337	5	0.95	0.0	1e-05	1	4	sim	0.030	0.088	180934163
+QTD000603 Perez monócito clássico	naive	337	5	0.95	0.0	5e-06	1	4	sim	0.031	0.046	180934163
+QTD000603 Perez monócito clássico	naive	337	5	0.95	0.0	1e-06	1	4	sim	0.032	0.010	180934163
+QTD000603 Perez monócito clássico	naive	337	5	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000603 Perez monócito clássico	naive	337	5	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000603 Perez monócito clássico	naive	337	5	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000603 Perez monócito clássico	naive	337	5	0.99	0.0	1e-05	1	3	sim	0.030	0.086	180934163
+QTD000603 Perez monócito clássico	naive	337	5	0.99	0.0	5e-06	1	3	sim	0.031	0.045	180934163
+QTD000603 Perez monócito clássico	naive	337	5	0.99	0.0	1e-06	1	3	sim	0.032	0.009	180934163
+QTD000603 Perez monócito clássico	naive	337	10	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000603 Perez monócito clássico	naive	337	10	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000603 Perez monócito clássico	naive	337	10	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000603 Perez monócito clássico	naive	337	10	0.95	0.0	1e-05	1	4	sim	0.030	0.088	180934163
+QTD000603 Perez monócito clássico	naive	337	10	0.95	0.0	5e-06	1	4	sim	0.031	0.046	180934163
+QTD000603 Perez monócito clássico	naive	337	10	0.95	0.0	1e-06	1	4	sim	0.032	0.010	180934163
+QTD000603 Perez monócito clássico	naive	337	10	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000603 Perez monócito clássico	naive	337	10	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000603 Perez monócito clássico	naive	337	10	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000603 Perez monócito clássico	naive	337	10	0.99	0.0	1e-05	1	3	sim	0.030	0.086	180934163
+QTD000603 Perez monócito clássico	naive	337	10	0.99	0.0	5e-06	1	3	sim	0.031	0.045	180934163
+QTD000603 Perez monócito clássico	naive	337	10	0.99	0.0	1e-06	1	3	sim	0.032	0.009	180934163
+QTD000001 Alasoo macrófago	naive	293	5	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000001 Alasoo macrófago	naive	293	5	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000001 Alasoo macrófago	naive	293	5	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000001 Alasoo macrófago	naive	293	5	0.95	0.0	1e-05	1	1	não	0.152	0.037	181039039
+QTD000001 Alasoo macrófago	naive	293	5	0.95	0.0	5e-06	1	1	não	0.155	0.019	181039039
+QTD000001 Alasoo macrófago	naive	293	5	0.95	0.0	1e-06	1	1	não	0.157	0.004	181039039
+QTD000001 Alasoo macrófago	naive	293	5	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000001 Alasoo macrófago	naive	293	5	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000001 Alasoo macrófago	naive	293	5	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000001 Alasoo macrófago	naive	293	5	0.99	0.0	1e-05	1	1	sim	0.152	0.037	181039039
+QTD000001 Alasoo macrófago	naive	293	5	0.99	0.0	5e-06	1	1	sim	0.155	0.019	181039039
+QTD000001 Alasoo macrófago	naive	293	5	0.99	0.0	1e-06	1	1	sim	0.157	0.004	181039039
+QTD000001 Alasoo macrófago	naive	293	10	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000001 Alasoo macrófago	naive	293	10	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000001 Alasoo macrófago	naive	293	10	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000001 Alasoo macrófago	naive	293	10	0.95	0.0	1e-05	1	1	não	0.152	0.037	181039039
+QTD000001 Alasoo macrófago	naive	293	10	0.95	0.0	5e-06	1	1	não	0.155	0.019	181039039
+QTD000001 Alasoo macrófago	naive	293	10	0.95	0.0	1e-06	1	1	não	0.157	0.004	181039039
+QTD000001 Alasoo macrófago	naive	293	10	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000001 Alasoo macrófago	naive	293	10	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000001 Alasoo macrófago	naive	293	10	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000001 Alasoo macrófago	naive	293	10	0.99	0.0	1e-05	1	1	sim	0.152	0.037	181039039
+QTD000001 Alasoo macrófago	naive	293	10	0.99	0.0	5e-06	1	1	sim	0.155	0.019	181039039
+QTD000001 Alasoo macrófago	naive	293	10	0.99	0.0	1e-06	1	1	sim	0.157	0.004	181039039
+QTD000384 Nedelec macrófago	naive	362	5	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	5	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	5	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	5	0.95	0.0	1e-05	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	5	0.95	0.0	5e-06	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	5	0.95	0.0	1e-06	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	5	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	5	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	5	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	5	0.99	0.0	1e-05	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	5	0.99	0.0	5e-06	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	5	0.99	0.0	1e-06	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	10	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	10	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	10	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	10	0.95	0.0	1e-05	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	10	0.95	0.0	5e-06	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	10	0.95	0.0	1e-06	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	10	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	10	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	10	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	10	0.99	0.0	1e-05	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	10	0.99	0.0	5e-06	1	0	não	—	—	—
+QTD000384 Nedelec macrófago	naive	362	10	0.99	0.0	1e-06	1	0	não	—	—	—
+QTD000559 Young micróglia	naive	330	5	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000559 Young micróglia	naive	330	5	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000559 Young micróglia	naive	330	5	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000559 Young micróglia	naive	330	5	0.95	0.0	1e-05	1	1	sim	0.031	0.074	180929200
+QTD000559 Young micróglia	naive	330	5	0.95	0.0	5e-06	1	1	sim	0.032	0.038	180929200
+QTD000559 Young micróglia	naive	330	5	0.95	0.0	1e-06	1	1	sim	0.033	0.008	180929200
+QTD000559 Young micróglia	naive	330	5	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000559 Young micróglia	naive	330	5	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000559 Young micróglia	naive	330	5	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000559 Young micróglia	naive	330	5	0.99	0.0	1e-05	1	1	sim	0.031	0.074	180929200
+QTD000559 Young micróglia	naive	330	5	0.99	0.0	5e-06	1	1	sim	0.032	0.038	180929200
+QTD000559 Young micróglia	naive	330	5	0.99	0.0	1e-06	1	1	sim	0.033	0.008	180929200
+QTD000559 Young micróglia	naive	330	10	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000559 Young micróglia	naive	330	10	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000559 Young micróglia	naive	330	10	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000559 Young micróglia	naive	330	10	0.95	0.0	1e-05	1	1	sim	0.031	0.074	180929200
+QTD000559 Young micróglia	naive	330	10	0.95	0.0	5e-06	1	1	sim	0.032	0.038	180929200
+QTD000559 Young micróglia	naive	330	10	0.95	0.0	1e-06	1	1	sim	0.033	0.008	180929200
+QTD000559 Young micróglia	naive	330	10	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000559 Young micróglia	naive	330	10	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000559 Young micróglia	naive	330	10	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000559 Young micróglia	naive	330	10	0.99	0.0	1e-05	1	1	sim	0.031	0.074	180929200
+QTD000559 Young micróglia	naive	330	10	0.99	0.0	5e-06	1	1	sim	0.032	0.038	180929200
+QTD000559 Young micróglia	naive	330	10	0.99	0.0	1e-06	1	1	sim	0.033	0.008	180929200
+QTD000081 Fairfax monócito	naive	371	5	0.95	0.5	1e-05	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	5	0.95	0.5	5e-06	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	5	0.95	0.5	1e-06	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	5	0.95	0.0	1e-05	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	5	0.95	0.0	5e-06	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	5	0.95	0.0	1e-06	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	5	0.99	0.5	1e-05	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	5	0.99	0.5	5e-06	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	5	0.99	0.5	1e-06	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	5	0.99	0.0	1e-05	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	5	0.99	0.0	5e-06	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	5	0.99	0.0	1e-06	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	10	0.95	0.5	1e-05	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	10	0.95	0.5	5e-06	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	10	0.95	0.5	1e-06	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	10	0.95	0.0	1e-05	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	10	0.95	0.0	5e-06	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	10	0.95	0.0	1e-06	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	10	0.99	0.5	1e-05	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	10	0.99	0.5	5e-06	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	10	0.99	0.5	1e-06	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	10	0.99	0.0	1e-05	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	10	0.99	0.0	5e-06	1	1	não	1.000	0.000	180994590
+QTD000081 Fairfax monócito	naive	371	10	0.99	0.0	1e-06	1	1	não	1.000	0.000	180994590
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	5	0.95	0.5	1e-05	1	1	não	0.979	0.020	181012797
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	5	0.95	0.5	5e-06	1	1	não	0.988	0.010	181012797
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	5	0.95	0.5	1e-06	1	1	não	0.996	0.002	181012797
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	5	0.95	0.0	1e-05	1	4	sim	0.048	0.908	180994590
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	5	0.95	0.0	5e-06	1	4	sim	0.088	0.832	180994590
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	5	0.95	0.0	1e-06	1	4	sim	0.262	0.498	180994590
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	5	0.99	0.5	1e-05	1	1	não	0.979	0.020	181012797
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	5	0.99	0.5	5e-06	1	1	não	0.988	0.010	181012797
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	5	0.99	0.5	1e-06	1	1	não	0.996	0.002	181012797
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	5	0.99	0.0	1e-05	1	5	sim	0.048	0.908	180994590
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	5	0.99	0.0	5e-06	1	5	sim	0.088	0.832	180994590
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	5	0.99	0.0	1e-06	1	5	sim	0.262	0.498	180994590
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	10	0.95	0.5	1e-05	1	1	não	0.981	0.018	181012797
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	10	0.95	0.5	5e-06	1	1	não	0.990	0.009	181012797
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	10	0.95	0.5	1e-06	1	1	não	0.997	0.002	181012797
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	10	0.95	0.0	1e-05	1	5	sim	0.056	0.871	180994590
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	10	0.95	0.0	5e-06	1	5	sim	0.099	0.772	180994590
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	10	0.95	0.0	1e-06	1	5	sim	0.258	0.404	180994590
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	10	0.99	0.5	1e-05	1	1	não	0.981	0.018	181012797
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	10	0.99	0.5	5e-06	1	1	não	0.990	0.009	181012797
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	10	0.99	0.5	1e-06	1	1	não	0.997	0.002	181012797
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	10	0.99	0.0	1e-05	1	7	sim	0.056	0.871	180994590
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	10	0.99	0.0	5e-06	1	7	sim	0.099	0.772	180994590
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	373	10	0.99	0.0	1e-06	1	7	sim	0.258	0.404	180994590
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	5	0.95	0.5	1e-05	1	1	sim	0.021	0.978	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	5	0.95	0.5	5e-06	1	1	sim	0.042	0.958	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	5	0.95	0.5	1e-06	1	1	sim	0.180	0.819	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	5	0.95	0.0	1e-05	1	1	sim	0.021	0.978	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	5	0.95	0.0	5e-06	1	1	sim	0.042	0.958	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	5	0.95	0.0	1e-06	1	1	sim	0.180	0.819	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	5	0.99	0.5	1e-05	1	1	sim	0.021	0.978	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	5	0.99	0.5	5e-06	1	1	sim	0.042	0.958	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	5	0.99	0.5	1e-06	1	1	sim	0.180	0.819	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	5	0.99	0.0	1e-05	1	1	sim	0.021	0.978	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	5	0.99	0.0	5e-06	1	1	sim	0.042	0.958	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	5	0.99	0.0	1e-06	1	1	sim	0.180	0.819	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	10	0.95	0.5	1e-05	1	1	sim	0.021	0.978	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	10	0.95	0.5	5e-06	1	1	sim	0.042	0.958	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	10	0.95	0.5	1e-06	1	1	sim	0.180	0.819	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	10	0.95	0.0	1e-05	1	1	sim	0.021	0.978	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	10	0.95	0.0	5e-06	1	1	sim	0.042	0.958	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	10	0.95	0.0	1e-06	1	1	sim	0.180	0.819	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	10	0.99	0.5	1e-05	1	1	sim	0.021	0.978	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	10	0.99	0.5	5e-06	1	1	sim	0.042	0.958	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	10	0.99	0.5	1e-06	1	1	sim	0.180	0.819	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	10	0.99	0.0	1e-05	1	1	sim	0.021	0.978	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	10	0.99	0.0	5e-06	1	1	sim	0.042	0.958	180949628
+QTD000083 Fairfax monócito LPS 2 h	estimulado	359	10	0.99	0.0	1e-06	1	1	sim	0.180	0.819	180949628
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	5	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	5	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	5	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	5	0.95	0.0	1e-05	1	4	sim	0.032	0.096	180905263
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	5	0.95	0.0	5e-06	1	4	sim	0.034	0.050	180905263
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	5	0.95	0.0	1e-06	1	4	sim	0.036	0.011	180905263
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	5	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	5	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	5	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	5	0.99	0.0	1e-05	1	2	sim	0.032	0.096	180905263
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	5	0.99	0.0	5e-06	1	2	sim	0.034	0.050	180905263
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	5	0.99	0.0	1e-06	1	2	sim	0.036	0.011	180905263
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	10	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	10	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	10	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	10	0.95	0.0	1e-05	1	4	sim	0.032	0.096	180905263
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	10	0.95	0.0	5e-06	1	4	sim	0.034	0.050	180905263
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	10	0.95	0.0	1e-06	1	4	sim	0.036	0.010	180905263
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	10	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	10	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	10	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	10	0.99	0.0	1e-05	1	2	sim	0.032	0.096	180905263
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	10	0.99	0.0	5e-06	1	2	sim	0.034	0.050	180905263
+QTD000084 Fairfax monócito LPS 24 h	estimulado	373	10	0.99	0.0	1e-06	1	2	sim	0.036	0.010	180905263
+QTD000414 Quach monócito LPS 6 h	estimulado	371	5	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000414 Quach monócito LPS 6 h	estimulado	371	5	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000414 Quach monócito LPS 6 h	estimulado	371	5	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000414 Quach monócito LPS 6 h	estimulado	371	5	0.95	0.0	1e-05	1	2	sim	0.033	0.117	181011487
+QTD000414 Quach monócito LPS 6 h	estimulado	371	5	0.95	0.0	5e-06	1	2	sim	0.035	0.062	181011487
+QTD000414 Quach monócito LPS 6 h	estimulado	371	5	0.95	0.0	1e-06	1	2	sim	0.037	0.013	181011487
+QTD000414 Quach monócito LPS 6 h	estimulado	371	5	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000414 Quach monócito LPS 6 h	estimulado	371	5	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000414 Quach monócito LPS 6 h	estimulado	371	5	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000414 Quach monócito LPS 6 h	estimulado	371	5	0.99	0.0	1e-05	1	1	sim	0.033	0.116	181011487
+QTD000414 Quach monócito LPS 6 h	estimulado	371	5	0.99	0.0	5e-06	1	1	sim	0.035	0.062	181011487
+QTD000414 Quach monócito LPS 6 h	estimulado	371	5	0.99	0.0	1e-06	1	1	sim	0.037	0.013	181011487
+QTD000414 Quach monócito LPS 6 h	estimulado	371	10	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000414 Quach monócito LPS 6 h	estimulado	371	10	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000414 Quach monócito LPS 6 h	estimulado	371	10	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000414 Quach monócito LPS 6 h	estimulado	371	10	0.95	0.0	1e-05	1	1	sim	0.033	0.107	181011487
+QTD000414 Quach monócito LPS 6 h	estimulado	371	10	0.95	0.0	5e-06	1	1	sim	0.035	0.056	181011487
+QTD000414 Quach monócito LPS 6 h	estimulado	371	10	0.95	0.0	1e-06	1	1	sim	0.036	0.012	181011487
+QTD000414 Quach monócito LPS 6 h	estimulado	371	10	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000414 Quach monócito LPS 6 h	estimulado	371	10	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000414 Quach monócito LPS 6 h	estimulado	371	10	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000414 Quach monócito LPS 6 h	estimulado	371	10	0.99	0.0	1e-05	1	1	sim	0.033	0.107	181011487
+QTD000414 Quach monócito LPS 6 h	estimulado	371	10	0.99	0.0	5e-06	1	1	sim	0.035	0.056	181011487
+QTD000414 Quach monócito LPS 6 h	estimulado	371	10	0.99	0.0	1e-06	1	1	sim	0.036	0.012	181011487
+QTD000379 Nedelec macrófago Listeria	estimulado	360	5	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000379 Nedelec macrófago Listeria	estimulado	360	5	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000379 Nedelec macrófago Listeria	estimulado	360	5	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000379 Nedelec macrófago Listeria	estimulado	360	5	0.95	0.0	1e-05	1	1	sim	0.181	0.808	181006930
+QTD000379 Nedelec macrófago Listeria	estimulado	360	5	0.95	0.0	5e-06	1	1	sim	0.303	0.678	181006930
+QTD000379 Nedelec macrófago Listeria	estimulado	360	5	0.95	0.0	1e-06	1	1	sim	0.662	0.296	181006930
+QTD000379 Nedelec macrófago Listeria	estimulado	360	5	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000379 Nedelec macrófago Listeria	estimulado	360	5	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000379 Nedelec macrófago Listeria	estimulado	360	5	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000379 Nedelec macrófago Listeria	estimulado	360	5	0.99	0.0	1e-05	1	1	sim	0.181	0.808	181006930
+QTD000379 Nedelec macrófago Listeria	estimulado	360	5	0.99	0.0	5e-06	1	1	sim	0.303	0.678	181006930
+QTD000379 Nedelec macrófago Listeria	estimulado	360	5	0.99	0.0	1e-06	1	1	sim	0.662	0.296	181006930
+QTD000379 Nedelec macrófago Listeria	estimulado	360	10	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000379 Nedelec macrófago Listeria	estimulado	360	10	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000379 Nedelec macrófago Listeria	estimulado	360	10	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000379 Nedelec macrófago Listeria	estimulado	360	10	0.95	0.0	1e-05	1	1	sim	0.181	0.808	181006930
+QTD000379 Nedelec macrófago Listeria	estimulado	360	10	0.95	0.0	5e-06	1	1	sim	0.303	0.678	181006930
+QTD000379 Nedelec macrófago Listeria	estimulado	360	10	0.95	0.0	1e-06	1	1	sim	0.662	0.296	181006930
+QTD000379 Nedelec macrófago Listeria	estimulado	360	10	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000379 Nedelec macrófago Listeria	estimulado	360	10	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000379 Nedelec macrófago Listeria	estimulado	360	10	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000379 Nedelec macrófago Listeria	estimulado	360	10	0.99	0.0	1e-05	1	1	sim	0.181	0.808	181006930
+QTD000379 Nedelec macrófago Listeria	estimulado	360	10	0.99	0.0	5e-06	1	1	sim	0.303	0.678	181006930
+QTD000379 Nedelec macrófago Listeria	estimulado	360	10	0.99	0.0	1e-06	1	1	sim	0.662	0.296	181006930
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	5	0.95	0.5	1e-05	1	2	não	0.867	0.132	181008916
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	5	0.95	0.5	5e-06	1	2	não	0.929	0.071	181008916
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	5	0.95	0.5	1e-06	1	2	não	0.985	0.015	181008916
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	5	0.95	0.0	1e-05	1	3	sim	0.181	0.422	180920181
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	5	0.95	0.0	5e-06	1	3	sim	0.229	0.268	180920181
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	5	0.95	0.0	1e-06	1	3	sim	0.292	0.068	180920181
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	5	0.99	0.5	1e-05	1	2	não	0.867	0.132	181008916
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	5	0.99	0.5	5e-06	1	2	não	0.929	0.071	181008916
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	5	0.99	0.5	1e-06	1	2	não	0.985	0.015	181008916
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	5	0.99	0.0	1e-05	1	3	sim	0.181	0.422	180920181
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	5	0.99	0.0	5e-06	1	3	sim	0.229	0.268	180920181
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	5	0.99	0.0	1e-06	1	3	sim	0.292	0.068	180920181
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	10	0.95	0.5	1e-05	1	2	não	0.867	0.132	181008916
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	10	0.95	0.5	5e-06	1	2	não	0.929	0.071	181008916
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	10	0.95	0.5	1e-06	1	2	não	0.985	0.015	181008916
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	10	0.95	0.0	1e-05	1	3	sim	0.180	0.416	180920181
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	10	0.95	0.0	5e-06	1	3	sim	0.227	0.263	180920181
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	10	0.95	0.0	1e-06	1	3	sim	0.288	0.067	180920181
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	10	0.99	0.5	1e-05	1	2	não	0.867	0.132	181008916
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	10	0.99	0.5	5e-06	1	2	não	0.929	0.071	181008916
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	10	0.99	0.5	1e-06	1	2	não	0.985	0.015	181008916
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	10	0.99	0.0	1e-05	1	3	sim	0.180	0.416	180920181
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	10	0.99	0.0	5e-06	1	3	sim	0.227	0.263	180920181
+QTD000389 Nedelec macrófago Salmonella	estimulado	370	10	0.99	0.0	1e-06	1	3	sim	0.288	0.067	180920181
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	5	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	5	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	5	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	5	0.95	0.0	1e-05	1	1	não	0.621	0.091	181005093
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	5	0.95	0.0	5e-06	1	1	não	0.650	0.048	181005093
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	5	0.95	0.0	1e-06	1	1	não	0.676	0.010	181005093
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	5	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	5	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	5	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	5	0.99	0.0	1e-05	1	1	não	0.621	0.091	181005093
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	5	0.99	0.0	5e-06	1	1	não	0.650	0.048	181005093
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	5	0.99	0.0	1e-06	1	1	não	0.676	0.010	181005093
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	10	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	10	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	10	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	10	0.95	0.0	1e-05	1	1	não	0.621	0.091	181005093
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	10	0.95	0.0	5e-06	1	1	não	0.650	0.048	181005093
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	10	0.95	0.0	1e-06	1	1	não	0.676	0.010	181005093
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	10	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	10	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	10	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	10	0.99	0.0	1e-05	1	1	não	0.621	0.091	181005093
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	10	0.99	0.0	5e-06	1	1	não	0.650	0.048	181005093
+QTD000006 Alasoo macrófago IFNγ	estimulado	293	10	0.99	0.0	1e-06	1	1	não	0.676	0.010	181005093
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	5	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	5	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	5	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	5	0.95	0.0	1e-05	1	1	sim	0.033	0.203	181005644
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	5	0.95	0.0	5e-06	1	1	sim	0.037	0.113	181005644
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	5	0.95	0.0	1e-06	1	1	sim	0.040	0.025	181005644
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	5	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	5	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	5	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	5	0.99	0.0	1e-05	1	1	sim	0.033	0.203	181005644
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	5	0.99	0.0	5e-06	1	1	sim	0.037	0.113	181005644
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	5	0.99	0.0	1e-06	1	1	sim	0.040	0.025	181005644
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	10	0.95	0.5	1e-05	1	0	não	—	—	—
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	10	0.95	0.5	5e-06	1	0	não	—	—	—
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	10	0.95	0.5	1e-06	1	0	não	—	—	—
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	10	0.95	0.0	1e-05	1	1	sim	0.033	0.203	181005644
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	10	0.95	0.0	5e-06	1	1	sim	0.037	0.113	181005644
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	10	0.95	0.0	1e-06	1	1	sim	0.040	0.025	181005644
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	10	0.99	0.5	1e-05	1	0	não	—	—	—
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	10	0.99	0.5	5e-06	1	0	não	—	—	—
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	10	0.99	0.5	1e-06	1	0	não	—	—	—
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	10	0.99	0.0	1e-05	1	1	sim	0.033	0.203	181005644
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	10	0.99	0.0	5e-06	1	1	sim	0.037	0.113	181005644
+QTD000011 Alasoo macrófago Salmonella	estimulado	293	10	0.99	0.0	1e-06	1	1	sim	0.040	0.025	181005644
