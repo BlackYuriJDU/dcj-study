@@ -119,6 +119,8 @@ Diferença contra o repouso, z = (b1 − b2)/√(EP1² + EP2²): LPS 2 h +2,16 (
 | IFNγ 24 h | 0,48 (0,07) | 0,26 (0,08) |
 | LPS 24 h | 0,14 (0,08) | 0,11 (0,09) |
 
+**Pós-hoc, não confirmatório.** A nota com plano fixado antes de rodar (PR #36, `research/onda2_stx6/nota/`) testa a interação sem condicionar, com Bonferroni sobre 8 contrastes de 4 estudos, e conclui "sem evidência suficiente" para todos (LPS 2 h − repouso: z −2,16, o mesmo valor daqui). O teste abaixo depende de escolhas feitas depois de ver os dados e não substitui aquele.
+
 Com o condicionamento comum, só LPS 2 h − repouso passa: 0,36 SD, z 2,90, p 0,004, p BH 0,011. IFNγ − repouso dá p 0,11 e LPS 24 h, 0,78. Sem condicionar, nenhum contraste passa (p BH ≥ 0,086). O conjunto comum foi escolhido depois de ver os dados. IC 95% dos efeitos padronizados com o condicionamento comum: repouso −0,08 a 0,23; LPS 2 h 0,25 a 0,62; IFNγ 0,10 a 0,42; LPS 24 h −0,06 a 0,29. O contraste direto LPS 2 h − LPS 24 h dá 0,32 SD (IC 95% 0,07 a 0,58; p 0,013, sem correção).
 
 O EP com ρ = 0 só é conservador se a covariância entre as estimativas das duas condições for positiva. Isso é o esperado com os mesmos doadores, mas o sinal de ρ não é observado aqui. Parte C3: com ρ = −0,3, LPS 2 h − repouso ainda dá p BH 0,032; com ρ = 0,3 e 0,6, 0,002 e < 10⁻⁴. A estimativa de ρ do notebook da conferência (variantes nulas de um só locus, tabela 08) não é usada como apoio.
