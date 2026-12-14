@@ -34,9 +34,9 @@ p 0,245 (`resultados/d_interacao.tsv`).
 4. **Nedelec Salmonella: indeterminado.** Condicionado ao líder do eQTL (r 0,76), o eQTL no líder do GWAS cai para
    −0,69; condicionado ao líder de CS rs2331902, fica em −5,27; o condicional conjunto dá +4,91, com o sinal
    invertido e variância residual 0,16 (o erro de LD é ampliado cerca de 2,5 vezes). A simulação diria que o nulo
-   do SuSiE é informativo (poder 0,90, falso positivo 0,04), mas com LD de painel europeu num estudo de
+   do SuSiE é informativo (poder 0,90; taxa de chamada sob variantes causais distintas, S2, 0,04), mas com LD de painel europeu num estudo de
    ancestralidade mista essas contas não se sustentam.
-5. **Nedelec Listeria: indeterminado.** Poder 0,43, e o falso positivo de S2 (0,095) passa o teto de 0,05 do plano,
+5. **Nedelec Listeria: indeterminado.** Poder 0,43, e a taxa de chamada de S2 (0,095, condicionada a variantes causais distintas) passa o teto de 0,05 do plano,
    então a regra de poder nem vale aqui. Pela classe do plano, "sem resposta" (sem CS em 12 de 24 configurações).
 6. **Literatura:** nenhum artigo encontrado descreve o eQTL de STX6 em monócitos estimulados ligado ao risco de
    sCJD. Küçükali 2025 olhou micróglia (Young, MiGA) e células cerebrais, e achou o efeito específico de
@@ -90,15 +90,15 @@ pelo sinal do líder do GWAS, não pelo alelo em fase com o risco.
 200 réplicas por célula, LD do painel, n real, ajuste do GWAS real, semente 20261214. "Poder" = fração com PP.H4
 do coloc.susie ≥ 0,8 (IC 95% de Wilson).
 
-| Conjunto | S1: variante compartilhada | S2: variante distinta (falso positivo) | S3 pós-plano: compartilhada + distinta | Leitura (regra) |
+| Conjunto | S1: variante compartilhada | S2: variantes causais distintas (taxa de chamada) | S3 pós-plano: compartilhada + distinta | Leitura (regra) |
 |---|---|---|---|---|
-| Fairfax LPS 2 h | 0,84 (0,78–0,88) | 0,87 (0,82–0,91), acima do teto de 0,05 do plano: o líder do eQTL (180.949.628) está em r 0,998 com o do GWAS: são variantes distintas, mas indistinguíveis com esse LD, e a causal do GWAS é desconhecida | não se aplica | pela regra do plano, o falso positivo impede a leitura de poder; a exceção (S2 sem sentido em LD quase perfeito) é **pós-plano**. A grade (A) não depende disso |
+| Fairfax LPS 2 h | 0,84 (0,78–0,88) | 0,87 (0,82–0,91), acima do teto de 0,05 do plano: o líder do eQTL (180.949.628) está em r 0,998 com o do GWAS: são variantes distintas, mas indistinguíveis com esse LD, e a causal do GWAS é desconhecida | não se aplica | a taxa de S2 vale só se as causais forem de fato distintas, o que esse LD não permite afirmar nem negar; pela letra do plano (teto de 0,05) a leitura de poder fica suspensa, e tratar S2 como sem sentido em LD quase perfeito é **pós-plano**. A grade (A) não depende disso |
 | Fairfax IFNγ 24 h | 0,99 (0,96–1,00) | 0,00 (0,00–0,02) | 0,64 (0,57–0,70) | regra do plano: o nulo pesa contra **um** sinal compartilhado. Leitura secundária (S3): com mais de um sinal, perder o compartilhado é plausível |
-| Nedelec Listeria | 0,43 (0,36–0,49) | 0,10 (0,06–0,14) | 0,21 | **não informativa**; falso positivo acima de 0,05, a regra não vale |
+| Nedelec Listeria | 0,43 (0,36–0,49) | 0,10 (0,06–0,14) | 0,21 | **não informativa**; taxa de S2 acima do teto de 0,05, a regra não vale |
 | Nedelec Salmonella | 0,90 (0,85–0,93) | 0,04 (0,02–0,08) | 0,13 | informativa pela regra; mas B mostra LD inadequado (§1 item 4) |
 
 O ABF chega a 0,8 com frequência igual ou maior que a do SuSiE em todas as células (por exemplo, Listeria S2: 0,20 × 0,10):
-é mais permissivo e dá mais falsos positivos quando há variantes em LD moderado. No S3 de Salmonella o λ conjunto
+é mais permissivo e chama mais colocalizações quando as causais são distintas mas em LD moderado. No S3 de Salmonella o λ conjunto
 do líder do GWAS é quase 0 (a condicional dá −0,69), então S3 ≈ S2 ali; S3 só é informativo no IFNγ.
 
 A simulação usa o mesmo LD na geração e no ajuste. Nos dados reais o LD da amostra difere do painel, o que reduz o
@@ -208,7 +208,7 @@ aceitos e corrigidos nesta versão:
 4. "Os 8 contrastes no mesmo sentido" estava errado: são 7 de 8.
 5. A classificação da grade usava classes fora do plano. Agora a classe do plano vem primeiro.
 6. O S3 (pós-plano) rebaixava um veredito do plano. Agora a regra do plano vem primeiro e o S3 é leitura secundária.
-7. O teto de falso positivo (0,05) não tinha sido aplicado ao Listeria. Aplicado.
+7. O teto de 0,05 para a taxa de chamada de S2 não tinha sido aplicado ao Listeria. Aplicado.
 8. Jones 2020, Fairfax 2014 e Nedelec 2016, listados no plano, não tinham sido conferidos. Conferidos (§6).
 
 Menores, também corrigidos: errata do alelo de risco; as configurações em que o IFNγ passa de 0,8; o máximo 0,203;
