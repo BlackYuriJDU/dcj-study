@@ -209,6 +209,41 @@ Repositório: `research/onda2_stx6/resultado_susie.tsv`. Tolerâncias do GABARIT
 | Nedelec Salmonella: coloc.susie H3 (eQTL 181008916) | 0.929 | 0.929 | 0 | 0.05 | sim |
 | Nedelec Salmonella: coloc.susie H4 (eQTL 181008916) | 0.071 | 0.071 | 0 | 0.05 | sim |
 
+## 05 · Fairfax condicional e efeito por estímulo (STX6)
+
+Compara o coloc ABF condicionado (H4, dois p12), o beta no líder sem condicionar e condicionado, e o teste padronizado com condicionamento comum (z da diferença). Tolerância: 0,02 em PP e z, 0,002 em beta.
+
+| Valor | Repositório | Claude Science | Diferença | Tolerância | Dentro |
+|---|---|---|---|---|---|
+| Fairfax repouso, cond. nada: H4 (p12 5e-6) | 0 | 0 | 0 | 0.02 | sim |
+| Fairfax repouso, cond. nada: H4 (p12 1e-5) | 0 | 0 | 0 | 0.02 | sim |
+| Fairfax repouso, cond. 180994590: H4 (p12 5e-6) | 0.048 | 0.048 | 0 | 0.02 | sim |
+| Fairfax repouso, cond. 180994590: H4 (p12 1e-5) | 0.092 | 0.092 | 0 | 0.02 | sim |
+| Fairfax LPS 2 h, cond. nada: H4 (p12 5e-6) | 0.958 | 0.958 | 0 | 0.02 | sim |
+| Fairfax LPS 2 h, cond. nada: H4 (p12 1e-5) | 0.979 | 0.979 | 0 | 0.02 | sim |
+| Fairfax IFNγ 24 h, cond. nada: H4 (p12 5e-6) | 0.943 | 0.943 | 0 | 0.02 | sim |
+| Fairfax IFNγ 24 h, cond. nada: H4 (p12 1e-5) | 0.971 | 0.971 | 0 | 0.02 | sim |
+| Fairfax IFNγ 24 h, cond. 181012797: H4 (p12 5e-6) | 0.794 | 0.794 | 0 | 0.02 | sim |
+| Fairfax IFNγ 24 h, cond. 181012797: H4 (p12 1e-5) | 0.885 | 0.885 | 0 | 0.02 | sim |
+| Fairfax IFNγ 24 h, cond. 181012797+180994590: H4 (p12 5e-6) | 0.529 | 0.529 | 0 | 0.02 | sim |
+| Fairfax IFNγ 24 h, cond. 181012797+180994590: H4 (p12 1e-5) | 0.692 | 0.692 | 0 | 0.02 | sim |
+| Fairfax LPS 24 h, cond. nada: H4 (p12 5e-6) | 0.058 | 0.058 | 0 | 0.02 | sim |
+| Fairfax LPS 24 h, cond. nada: H4 (p12 1e-5) | 0.109 | 0.109 | 0 | 0.02 | sim |
+| Fairfax repouso: beta no líder | 0.1844 | 0.1844 | 0 | 0.002 | sim |
+| Fairfax repouso: beta no líder, condicionado | 0.0841 | 0.0841 | 0 | 0.002 | sim |
+| Fairfax LPS 2 h: beta no líder | 0.3593 | 0.3593 | 0 | 0.002 | sim |
+| Fairfax LPS 2 h: beta no líder, condicionado | 0.3593 | 0.3593 | 0 | 0.002 | sim |
+| Fairfax IFNγ 24 h: beta no líder | 0.4053 | 0.4053 | 0 | 0.002 | sim |
+| Fairfax IFNγ 24 h: beta no líder, condicionado | 0.2849 | 0.2849 | 0 | 0.002 | sim |
+| Fairfax LPS 24 h: beta no líder | 0.1026 | 0.1026 | 0 | 0.002 | sim |
+| Fairfax LPS 24 h: beta no líder, condicionado | 0.1026 | 0.1026 | 0 | 0.002 | sim |
+| IFNγ 24 h − repouso (comum): z padronizado | 1.61 | 1.612 | 0.0022 | 0.02 | sim |
+| LPS 2 h − repouso (comum): z padronizado | 2.9 | 2.903 | 0.0026 | 0.02 | sim |
+| LPS 24 h − repouso (comum): z padronizado | 0.28 | 0.2846 | 0.0046 | 0.02 | sim |
+| IFNγ 24 h − repouso (sem condicionar): z padronizado | 2.15 | 2.154 | 0.0041 | 0.02 | sim |
+| LPS 2 h − repouso (sem condicionar): z padronizado | 1.9 | 1.899 | 0.0014 | 0.02 | sim |
+| LPS 24 h − repouso (sem condicionar): z padronizado | -1.19 | -1.191 | 0.0012 | 0.02 | sim |
+
 ## Resultado
 
 Todos os valores comparados estão dentro da tolerância declarada no gabarito.

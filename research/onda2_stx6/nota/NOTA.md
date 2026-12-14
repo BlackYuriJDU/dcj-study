@@ -8,7 +8,7 @@ depois do Open Targets 26.12), e o cenário S3 da simulação foi acrescentado d
 **Errata do plano:** PLANO.md §1 diz "alelo A" como alelo de risco; no GWAS o A tem β −0,149, então o alelo de
 risco é o **G**. O código orienta pelo sinal do z do GWAS e não foi afetado.
 **Não é pré-registro:** o plano foi fixado antes destas análises, mas três minutos depois de o PR #35 (commit
-3f3b657, 00:25 UTC) publicar os contrastes do Fairfax sem condicionar. Este autor não os tinha visto, mas não há
+3f3b657, 00:25 UTC; hoje §5c do [RELATORIO](../RELATORIO.md)) publicar os contrastes do Fairfax sem condicionar. Este autor não os tinha visto, mas não há
 como provar cegueira; por isso D é chamado aqui de "regra fixada antes de rodar", não de pré-registrado. A regra
 fixa (|z| ≥ 3) deixa os 8 contrastes nulos; o Bonferroni exato sobre 8 dá IFNγ − repouso p 0,040 e LPS 2 h − repouso
 p 0,245 (`resultados/d_interacao.tsv`).
@@ -124,11 +124,12 @@ Bonferroni exato (2,73) o Fairfax IFNγ passa (p corrigido 0,040, coluna `p_bonf
 −3,33; com ρ̂ os dois do Fairfax passariam, mas ρ̂ mistura sobreposição de doadores com sinal genético
 compartilhado em LD (0,82 é provavelmente alto demais) e não foi fixado como critério. Leitura: **inconclusivo**.
 No Fairfax naive o z no líder (−3,76) é sombra de rs2331902 (B), então o contraste mistura dois sinais; um
-contraste condicionado a rs2331902 fica como próximo passo. **Atenção:** o PR #35 (outra frente, aberto em
-14/12/2026, ainda não integrado) fez justamente esse contraste condicionado (a 180.994.590 e 181.012.797), com β
+contraste condicionado a rs2331902 fica como próximo passo. **Atenção:** o §5c do [RELATORIO](../RELATORIO.md) (PR #35,
+integrado em 14/12/2026) fez justamente esse contraste condicionado (a 180.994.590 e 181.012.797), com β
 padronizado, e achou que só LPS 2 h − repouso passa (0,36 DP, p BH 0,011), com conferência cega concordante.
-É uma especificação diferente da deste plano, também pós-hoc; as duas precisam ser reconciliadas antes de a nota
-curta dizer qualquer coisa sobre "eQTL de resposta". LPS 24 h volta perto de zero, mas IFNγ também é de
+É uma especificação diferente da deste plano, também pós-hoc; as duas leituras convivem: a regra fixa deste plano,
+sem condicionar, é inconclusiva; o teste pós-hoc condicionado sugere um eQTL de resposta ao LPS 2 h, sem
+demonstrá-lo, porque depende de tirar o sinal do repouso com LD de referência. LPS 24 h volta perto de zero, mas IFNγ também é de
 24 h, então não dá para dizer que o efeito é transitório.
 
 ## 3. Certeza por alegação (estilo GRADE)

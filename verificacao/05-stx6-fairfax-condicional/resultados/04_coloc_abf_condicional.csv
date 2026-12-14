@@ -1,0 +1,17 @@
+conjunto,condicionado_em,cenario,n_var,z_eqtl_lider,max_r2_S_lider,z_gwas_lider_dado_S,H3_p12_5e6,H4_p12_5e6,H3_p12_1e5,H4_p12_1e5
+Fairfax repouso,—,sem_condicionar,371,3.76,,-5.78,1,0,0.999,0
+Fairfax repouso,180994590_G_A,primario,369,1.63,0.095,-5.37,0.023,0.048,0.022,0.092
+Fairfax LPS 2 h,—,sem_condicionar,359,5.58,,-5.78,0.042,0.958,0.021,0.979
+Fairfax LPS 2 h,—,primario,359,5.58,,-5.78,0.042,0.958,0.021,0.979
+Fairfax LPS 2 h,180994590_G_A,sens_180994590,357,4.57,0.095,-5.37,0.043,0.948,0.022,0.973
+Fairfax IFNγ 24 h,—,sem_condicionar,373,6.57,,-5.78,0.057,0.943,0.029,0.971
+Fairfax IFNγ 24 h,181012797_C_T,primario,359,4.23,0.16,-5.73,0.183,0.794,0.102,0.885
+Fairfax IFNγ 24 h,181012229_A_G+180999351_T_C,sens_COJO_a,349,2.9,0.161,-5.22,0.073,0.366,0.053,0.536
+Fairfax IFNγ 24 h,181012229_A_G+181008007_C_T,sens_COJO_b,347,-0.84,0.397,0.23,0.089,0.044,0.085,0.084
+Fairfax IFNγ 24 h,181012797_C_T+180994590_G_A,sens_181012797_180994590,357,3.18,0.16,-5.4,0.062,0.529,0.041,0.692
+Fairfax LPS 24 h,—,sem_condicionar,373,1.71,,-5.78,0.029,0.058,0.028,0.109
+Fairfax LPS 24 h,—,primario,373,1.71,,-5.78,0.029,0.058,0.028,0.109
+Fairfax LPS 24 h,180994590_G_A,sens_180994590,371,1.61,0.095,-5.37,0.029,0.052,0.028,0.098
+Nedelec Salmonella,—,sem_condicionar,370,5.87,,-5.78,0.526,0.474,0.357,0.643
+Nedelec Salmonella,180994590_G_A+181008916_T_C,primario,359,-4.9,0.584,-1.41,0.125,0.831,0.068,0.908
+Nedelec Salmonella,180998570_A_G+180994590_G_A,sens_COJO,359,-4.82,0.58,-1.3,0.121,0.828,0.066,0.906

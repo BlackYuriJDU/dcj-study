@@ -1,0 +1,19 @@
+versao,comparacao,rho_usado,diferenca,se_dif,z_dif,p,p_BH
+sem condicionar,LPS 2 h vs repouso,0,0.1749,0.0809,2.16,0.0307,0.0553
+sem condicionar,LPS 2 h vs repouso,0.26,0.1749,0.0701,2.5,0.0125,0.0125
+sem condicionar,IFNγ 24 h vs repouso,0,0.2209,0.0788,2.8,0.00505,0.0152
+sem condicionar,IFNγ 24 h vs repouso,0.62,0.2209,0.0496,4.45,8.4e-06,2.52e-05
+sem condicionar,LPS 24 h vs repouso,0,-0.0818,0.0775,-1.06,0.291,0.374
+sem condicionar,LPS 24 h vs repouso,0.21,-0.0818,0.069,-1.18,0.236,0.708
+condicionado (primário),LPS 2 h vs repouso,0,0.2752,0.0825,3.33,0.000853,0.00768
+condicionado (primário),LPS 2 h vs repouso,0.26,0.2752,0.0713,3.86,0.000113,0.000339
+condicionado (primário),IFNγ 24 h vs repouso,0,0.2008,0.0848,2.37,0.0179,0.0403
+condicionado (primário),IFNγ 24 h vs repouso,0.62,0.2008,0.0537,3.74,0.000186,0.000279
+condicionado (primário),LPS 24 h vs repouso,0,0.0185,0.0791,0.23,0.815,0.815
+condicionado (primário),LPS 24 h vs repouso,0.21,0.0185,0.0704,0.26,0.793,0.793
+condicionado (comum: 180994590+181012797),LPS 2 h vs repouso,0,0.2795,0.0915,3.05,0.00226,0.0102
+condicionado (comum: 180994590+181012797),LPS 2 h vs repouso,0.26,0.2795,0.0792,3.53,0.00042,0.00063
+condicionado (comum: 180994590+181012797),IFNγ 24 h vs repouso,0,0.1667,0.0892,1.87,0.0616,0.0924
+condicionado (comum: 180994590+181012797),IFNγ 24 h vs repouso,0.62,0.1667,0.0561,2.97,0.00297,0.00297
+condicionado (comum: 180994590+181012797),LPS 24 h vs repouso,0,0.0296,0.0877,0.34,0.736,0.815
+condicionado (comum: 180994590+181012797),LPS 24 h vs repouso,0.21,0.0296,0.0782,0.38,0.705,0.793
