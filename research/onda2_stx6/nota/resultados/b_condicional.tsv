@@ -1,0 +1,10 @@
+conjunto	z_eQTL_lider_GWAS(risco)	lider_eQTL(b37,rsid,z_risco)	r(lider_GWAS,lider_eQTL)	z_lider_GWAS|lider_eQTL	z_lider_eQTL|lider_GWAS	lideres_CS_eQTL(b37,r_com_lider_GWAS)	z_lider_GWAS|cada_CS	z_lider_GWAS|todos_CS	veredito(|lider_eQTL)	veredito(|todos_CS)	z_lider_GWAS|lider_eQTL+rs2331902(pos-plano)
+QTD000082 Fairfax monócito IFNγ 24 h	-6.57	181012229,rs12134601,-6.75	+0.402	-4.21	-4.49	181012797,+0.40	-4.23	-4.23	efeito próprio	efeito próprio	-3.20
+QTD000379 Nedelec macrófago Listeria	-4.39	181006930,rs1411479,-5.21	+0.762	-0.65	-2.89	nenhum	—	-4.39	explicado por outra variante	sem CS	+3.51
+QTD000389 Nedelec macrófago Salmonella	-5.87	180998570,rs2225332,-7.13	+0.762	-0.69	-4.09	180994590,-0.31;181008916,+0.76	-5.27;-0.67	+4.91	explicado por outra variante	efeito próprio	+4.83
+QTD000083 Fairfax monócito LPS 2 h	-5.58	180949628,rs6665134,-5.59	+0.998	LD≈1	LD≈1	180949628,+1.00	LD≈1	LD≈1	LD quase perfeito	LD quase perfeito	LD≈1
+QTD000075 CommonMind cérebro DLPFC	+7.21	180943529,rs1044595,+7.34	+0.986	LD≈1	LD≈1	180943529,+0.99	LD≈1	LD≈1	LD quase perfeito	LD quase perfeito	LD≈1
+QTD000434 ROSMAP cérebro DLPFC	+10.00	180950869,rs2331903,+10.01	+1.000	LD≈1	LD≈1	180950869,+1.00	LD≈1	LD≈1	LD quase perfeito	LD quase perfeito	LD≈1
+QTD000051 BrainSeq cérebro DLPFC	+6.54	180949780,rs6680541,+6.74	+0.998	LD≈1	LD≈1	180949780,+1.00	LD≈1	LD≈1	LD quase perfeito	LD quase perfeito	LD≈1
+QTD000081 Fairfax monócito	-3.76	180994590,rs2331902,+7.15	-0.309	-1.63	+6.29	180994590,-0.31	-1.63	-1.63	explicado por outra variante	explicado por outra variante	-1.63
+QTD000084 Fairfax monócito LPS 24 h	-1.71	180905263,rs17302207,-2.47	+0.129	-1.40	-2.27	nenhum	—	-1.71	explicado por outra variante	sem CS	-1.39
