@@ -7,6 +7,7 @@ set -u
 B=https://ftp.ebi.ac.uk/biostudies/fire/E-MTAB-/631/E-MTAB-5631/Files
 AQUI=$(cd "$(dirname "$0")" && pwd)
 TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT  # limpa o temporário também nas saídas por falha
 declare -A SHA=([ctrl]=6034b4ca [lps90]=96eeaff5 [lps6h]=a993b608)  # prefixos do bloco obtido em 14/12/2026
 mkdir -p "$AQUI/bruto"
 for c in ctrl lps90 lps6h; do
@@ -34,4 +35,3 @@ for c in ctrl lps90 lps6h; do
   echo "$c: $(wc -l < "$AQUI/bruto/stx6_$c.txt") linhas, SHA-256 confere"
   rm -f $out
 done
-rmdir "$TMP"

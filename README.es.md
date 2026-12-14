@@ -49,7 +49,7 @@ La v0.4 afirmaba que la señal de STX6 **no** colocalizaba con la expresión de 
 
 ## Ola 2 (diciembre de 2026, exploratoria)
 
-Análisis nuevos posteriores a la v0.5, todavía fuera del preprint. Cada uno fue rehecho a ciegas por un segundo análisis independiente, que reprodujo los números, salvo la replicación en Kim-Hellmuth de la fila de STX6, cuya comprobación a ciegas sigue pendiente.
+Análisis nuevos posteriores a la v0.5, todavía fuera del preprint. Cada uno fue rehecho a ciegas por un segundo análisis independiente, que reprodujo los números, salvo dos elementos de la fila de STX6: la rejilla de 24 configuraciones de SuSiE y la replicación en Kim-Hellmuth, cuyas comprobaciones a ciegas siguen pendientes.
 
 | Pregunta | Respuesta | Informe |
 |---|---|---|
