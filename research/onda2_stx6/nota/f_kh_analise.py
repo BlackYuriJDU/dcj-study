@@ -78,7 +78,7 @@ def coloc(q):
     lider_cs = ["sim" if any(d["chaves"][j][0] == K.LIDER for j in c) else "não" for c in cs2]
     topo = [d["chaves"][max(c, key=lambda j: abs(d["z2"][j]))][0] for c in cs2]
     sdy = sd_y(d)
-    abf = C.coloc(list(zip(d["bg"], d["sg"])), list(zip(d["be"], d["se"])), "cc", "quant", sdY2=sdy * sdy,
+    abf = C.coloc(list(zip(d["bg"], d["sg"])), list(zip(d["be"], d["se"])), "cc", "quant", sdY2=sdy,
                   priors=(1e-4, 1e-4, P12))["pp"]
     imax = max(range(len(d["z2"])), key=lambda k: abs(d["z2"][k]))
     h4, h3 = (melhor["pp"][4], melhor["pp"][3]) if melhor else (None, None)

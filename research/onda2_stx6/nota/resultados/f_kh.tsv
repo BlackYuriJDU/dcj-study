@@ -1,4 +1,4 @@
 conjunto	n_var	z_eqtl_lider_GWAS_alelo_risco	lider_eQTL_b37	z_lider_eQTL	r_lideres	n_CS_GWAS	CS_eQTL_topo(tamanho,contem_lider_GWAS)	susie_PP.H3	susie_PP.H4	abf_PP.H3	abf_PP.H4	veredito_plano
-KH_ctrl Kim-Hellmuth monócito controle	267	-1.61	180994590	-1.67	-0.309	1	—	—	—	0.025	0.048	sem resposta
-KH_lps90 Kim-Hellmuth monócito LPS 90 min	267	-2.64	180956985	2.64	1.000	1	—	—	—	0.025	0.057	sem resposta
-KH_lps6h Kim-Hellmuth monócito LPS 6 h	267	-2.97	181026704	3.22	0.503	1	—	—	—	0.026	0.055	sem resposta (SuSiE do eQTL falhou: variância do prior estimada grande demais: provável discordância entre os z e a matriz de LD)
+KH_ctrl Kim-Hellmuth monócito controle	267	-1.61	180994590	-1.67	-0.309	1	—	—	—	0.022	0.061	sem resposta
+KH_lps90 Kim-Hellmuth monócito LPS 90 min	267	-2.64	180956985	2.64	1.000	1	—	—	—	0.026	0.195	sem resposta
+KH_lps6h Kim-Hellmuth monócito LPS 6 h	267	-2.97	181026704	3.22	0.503	1	—	—	—	0.049	0.295	sem resposta (SuSiE do eQTL falhou: variância do prior estimada grande demais: provável discordância entre os z e a matriz de LD)
