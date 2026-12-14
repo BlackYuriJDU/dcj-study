@@ -1,0 +1,149 @@
+"""Cada número do manuscrito curto de STX6 × mieloides (preprint/stx6_mieloide/manuscript.md) vem de um
+arquivo de resultado versionado. O teste lê o valor no arquivo, formata como no texto e exige o texto no
+manuscrito. Se uma análise mudar, o teste falha até o manuscrito ser atualizado."""
+import csv
+import math
+from decimal import ROUND_HALF_UP, Decimal
+from pathlib import Path
+
+import pytest
+
+BASE = Path(__file__).resolve().parents[1]
+MS = BASE / "preprint" / "stx6_mieloide" / "manuscript.md"
+R = BASE / "research" / "onda2_stx6"
+N = R / "nota" / "resultados"
+
+
+def tsv(p):
+    linhas = [l for l in Path(p).read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
+    return list(csv.DictReader(linhas, delimiter="\t"))
+
+
+def secao(p, titulo, cabecalho):
+    """Tabela da seção '## titulo' que começa na linha cujo 1º campo é `cabecalho`."""
+    out, dentro = [], False
+    for l in Path(p).read_text(encoding="utf-8").splitlines():
+        if l.startswith("## "):
+            dentro = l.startswith("## " + titulo)
+            continue
+        if dentro and l.strip():
+            out.append(l)
+    i = next(k for k, l in enumerate(out) if l.split("\t")[0] == cabecalho)
+    fim = next((k for k in range(i + 1, len(out)) if len(out[k].split("\t")) != len(out[i].split("\t"))),
+               len(out))
+    return list(csv.DictReader(out[i:fim], delimiter="\t"))
+
+
+def arred(x, nd=2):
+    """Arredonda meio para cima pelo valor decimal escrito (0,835 → 0,84), como no texto."""
+    return str(Decimal(str(x)).quantize(Decimal(1).scaleb(-nd), rounding=ROUND_HALF_UP))
+
+
+def menos(x, nd=2):
+    """Formata com o sinal de menos tipográfico do texto."""
+    return arred(x, nd).replace("-", "−")
+
+
+@pytest.fixture(scope="module")
+def texto():
+    return " ".join(MS.read_text(encoding="utf-8").split())  # quebras de linha viram espaço
+
+
+def linha(rows, campo, contem):
+    return next(r for r in rows if contem in r[campo])
+
+
+def test_grade_lps2h_e_cerebro(texto):
+    a = tsv(N / "a_resumo.tsv")
+    lps = linha(a, "conjunto", "LPS 2 h")
+    faixa = f"{float(lps['PP.H4_min']):.2f}–{float(lps['PP.H4_max']):.2f}"
+    assert faixa == "0.82–0.98" and faixa in texto
+    assert lps["config_sem_CS"] == "0/24" and lps["classe_plano"] == "robusta"
+    cer = [r for r in a if r["estado"] == "cérebro"]
+    fc = f"{min(float(r['PP.H4_min']) for r in cer):.2f}–{max(float(r['PP.H4_max']) for r in cer):.2f}"
+    assert f"three brain datasets ({fc})" in texto
+    naive = [r for r in a if r["estado"] == "naive" and r["PP.H4_max"] != "—"]
+    assert max(float(r["PP.H4_max"]) for r in naive) <= 0.10 and "PP.H4 was at most 0.10" in texto
+    assert len([r for r in a if r["estado"] == "naive"]) == 8 and "8 resting myeloid" in texto
+    ifn = linha(a, "conjunto", "IFNγ 24 h")
+    assert f"{float(ifn['PP.H4_min']):.3f}–{float(ifn['PP.H4_max']):.2f}" in texto
+    ala = [r for r in a if "Alasoo" in r["conjunto"] and r["estado"] == "estimulado"]
+    assert max(float(r["PP.H4_max"]) for r in ala) <= 0.21 and "≤ 0.21" in texto
+
+
+def test_poder_fairfax(texto):
+    c = linha(tsv(N / "c_resumo.tsv"), "conjunto", "LPS 2 h")
+    assert c["cenario"] == "S1"
+    p = float(c["fracao_H4susie>=0.8"])
+    lo, hi = c["IC95_Wilson"].split("–")
+    assert f"in {arred(p)} of replicates (95% CI {arred(lo)}–{arred(hi)})" in texto
+    assert f"simulated power of {arred(p)}" in texto
+
+
+def test_z_no_lider_e_interacao(texto):
+    d = tsv(N / "d_interacao.tsv")
+    lps = linha(d, "contraste", "LPS 2 h")
+    ifn = linha(d, "contraste", "IFNγ")
+    assert f"z = {menos(float(lps['z_estim']))}" in texto
+    assert f"Fairfax LPS 2 h (z = {menos(float(lps['z_int(rho=0)']))})" in texto
+    assert f"Fairfax IFNγ (z = {menos(float(ifn['z_int(rho=0)']))})" in texto
+    estim = [float(r["z_estim"]) for r in d]
+    assert max(estim) < 0
+    assert f"z {menos(max(estim))} to {menos(min(estim))}" in texto
+    # Bonferroni exato para 8 testes bilaterais
+    z8 = 2.7344
+    assert abs(math.erfc(z8 / math.sqrt(2)) * 8 - 0.05) < 1e-3 and "(2.73)" in texto
+
+
+def test_condicional_5c(texto):
+    c = secao(R / "resultado_condicional.tsv", "Parte C:", "versão")
+    comum = [r for r in c if r.get("versão") == "comum"]
+    lps = next(r for r in comum if "LPS 2 h" in r["comparação"])
+    ifn = next(r for r in comum if "IFNγ" in r["comparação"])
+    assert f"{float(lps['dif_std']):.2f} SD" in texto and "0.36 SD" in texto
+    assert f"p = {float(lps['p_BH']):.3f}" in texto
+    assert f"(p = {float(ifn['p']):.2f})" in texto
+
+
+def test_sonda(texto):
+    linhas = (N / "e_sonda.tsv").read_text().splitlines()
+    cab = linhas[0].split()
+    ini, fim = cab[-1].split(":")[1].split("-")
+    assert f"chr1:{int(ini):,}–{int(fim):,}" in texto
+    vs = tsv(N / "e_sonda.tsv")
+    assert f"contains {len(vs)} known variants" in texto
+    mafs = [float(x) for r in vs for x in (r["maf_1000g_eur"], r["maf_1000g_all"]) if x != ""]
+    assert max(mafs) < 0.01 and f"{max(mafs):.4f}" in texto
+
+
+def test_replicacao_kh(texto):
+    f = tsv(N / "f_kh.tsv")
+    l90 = linha(f, "conjunto", "KH_lps90")
+    l6 = linha(f, "conjunto", "KH_lps6h")
+    ct = linha(f, "conjunto", "KH_ctrl")
+    z90 = float(l90["z_eqtl_lider_GWAS_alelo_risco"])
+    p90 = math.erfc(abs(z90) / math.sqrt(2))
+    assert f"z = {menos(z90)}, p = {p90:.3f}" in texto
+    assert f"It was {menos(float(l6['z_eqtl_lider_GWAS_alelo_risco']))} at 6 h and " \
+           f"{menos(float(ct['z_eqtl_lider_GWAS_alelo_risco']))} at rest" in texto
+    assert f"chr1:{int(l90['lider_eQTL_b37']):,}" in texto and f"r = {float(l90['r_lideres']):.3f}" in texto
+    assert l90["CS_eQTL_topo(tamanho,contem_lider_GWAS)"] == "—" and l90["veredito_plano"] == "sem resposta"
+    assert "falhou" in l6["veredito_plano"]
+    i = linha(tsv(N / "f_kh_interacao.tsv"), "contraste", "KH_lps90")
+    assert f"(z = {menos(float(i['z_int_rho0']))})" in texto
+    pw = tsv(N / "f_poder_kh.tsv")[0]
+    assert f"power we estimated before reading the data was {float(pw['fracao_H4susie>=0.8']):.2f}" in texto
+    assert f"n = 134 was {menos(-float(pw['lambda_lider']))}" in texto
+    o = linha(tsv(N / "f_kh_orientacao.tsv"), "conjunto_KH", "KH_ctrl")
+    assert f"gave z = {menos(float(o['z_KH_em_180994590']))} against {menos(float(o['z_Fairfax_em_180994590']))}" \
+        in texto
+
+
+def test_diagnostico_alelos(texto):
+    linhas = (N / "f_kh_diag_alelos.tsv").read_text().splitlines()
+    blocos = [l.split("\t") for l in linhas[1:] if l.split("\t")[1] in ("ALT", "MENOR")]
+    alt = [float(b[2]) for b in blocos if b[1] == "ALT"]
+    men = [float(b[2]) for b in blocos if b[1] == "MENOR"]
+    assert f"from {min(alt):.2f}–{max(alt):.2f} to {min(men):.2f}–{max(men):.2f}" in texto
+    # λ citado do LPS 6 h
+    assert f"(λ = {men[-1]:.2f})" in texto
