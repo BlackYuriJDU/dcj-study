@@ -1,0 +1,14 @@
+conjunto	codificacao	lambda_LD	n_var	correlacao_z_com_Fairfax	variantes_invertidas
+KH_ctrl	ALT	0.3115	267	0.070	0
+KH_ctrl	MENOR	0.0255	267	0.612	99
+KH_ctrl	REF	0.3115	267	-0.070	267
+KH_lps90	ALT	0.5238	267	-0.303	0
+KH_lps90	MENOR	0.0355	267	0.806	99
+KH_lps90	REF	0.5238	267	0.303	267
+KH_lps6h	ALT	0.8751	267	-0.208	0
+KH_lps6h	MENOR	0.2431	267	0.768	99
+KH_lps6h	REF	0.8751	267	0.208	267
+conjunto	checagem_faixa_0.4-0.6	lambda_MENOR	lambda_faixa_invertida	n_faixa	z_lider_ALT_MENOR	z_lider_previsto_fora_da_faixa
+KH_ctrl	—	0.0255	0.2567	68	1.61	1.66
+KH_lps90	—	0.0355	0.1624	68	2.64	2.06
+KH_lps6h	—	0.2431	0.8491	68	2.97	2.92

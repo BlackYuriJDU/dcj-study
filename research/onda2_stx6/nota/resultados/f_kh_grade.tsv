@@ -1,0 +1,4 @@
+conjunto	PP.H4_min	PP.H4_max	config_sem_CS	classe_plano_A	(pós-plano)
+KH_ctrl	—	—	24/24	sem resposta	pós-plano
+KH_lps90	0.052	0.352	12/24	sem resposta	pós-plano
+KH_lps6h	—	—	—	SuSiE falhou (variância do prior estimada grande demais: provável discordância entre os z e a matriz de LD)	pós-plano

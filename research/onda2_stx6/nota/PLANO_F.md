@@ -42,3 +42,21 @@ como nas outras análises, não há como provar cegueira).
 O Fairfax LPS 2 h fica "replicado em um estudo independente" só se F1 der ≥ 0,8 e F2 der negativo. Qualquer outro
 resultado vai para a nota como está, sem nova especificação. Variações de parâmetros depois de ver o F1 são
 pós-plano e marcadas assim.
+
+## Execução e desvios (acrescentado em 14/12/2026, depois de rodar; o plano acima não foi alterado)
+
+1. **Mapeamento rsid → alelos.** O painel do 1000G no repositório não guarda rsid. Os rsids do KH foram levados a
+   (posição, REF, ALT) pelos caches do eQTL Catalogue já versionados (`f_kh_converte.py`). A primeira execução, com
+   a regra literal do plano, casou 0 variantes; a troca foi feita antes de qualquer resultado. 267 variantes entram.
+2. **Checagem de orientação falhou, como o plano previa que poderia.** Com "efeito por ALT", a correlação com o
+   Fairfax foi 0,07 (controle) e −0,30 (LPS 90 min). A investigação (`f_kh_diag_alelos.py`) usou um critério que
+   não depende do Fairfax nem do GWAS: o λ de discordância entre z e o LD do painel. Com a inclinação lida como
+   efeito por cópia do alelo **menor** do painel EUR, o λ cai de 0,31/0,52/0,88 para 0,03/0,04/0,24; inverter só as
+   68 variantes com frequência entre 0,4 e 0,6 (o líder tem 0,569) piora o λ (0,26/0,16/0,85), e o z do líder bate
+   com o previsto pelas variantes fora dessa faixa (1,61 × 1,66; 2,64 × 2,06; 2,97 × 2,92). A codificação MENOR foi
+   adotada; com ela a correlação com o Fairfax fica 0,61/0,81/0,77. A escolha usa os dados do KH, então o risco de
+   ter escolhido a codificação que favorece a replicação existe; o λ não olha o sentido do efeito no líder.
+3. **SuSiE no LPS 6 h** recusa o ajuste (variância do prior grande demais: z e LD discordam; λ 0,24). Pelo plano,
+   isso é "sem resposta".
+4. **Arquivo corrompido.** O `nominal_lps90.txt.gz` deu erro de CRC no gzip; o bloco da sonda veio íntegro (ver
+   `f_kh_obter.sh`).
