@@ -110,19 +110,32 @@ Efeito do eQTL no líder do GWAS (alelo ALT, beta na escala de cada condição):
 
 Diferença contra o repouso, z = (b1 − b2)/√(EP1² + EP2²): LPS 2 h +2,16 (p 0,03) sem condicionar e +3,34 (p 0,0008) condicionado; IFNγ +2,80 (p 0,005) e +2,37 (p 0,02); LPS 24 h −1,06 e +0,23. As condições vêm em boa parte dos mesmos doadores, o que torna esse EP conservador.
 
+**Teste principal (mudou depois da conferência cega 05).** O teste acima tem dois defeitos que a conferência cega e o revisor dela apontaram: condiciona cada condição num conjunto diferente (assimétrico) e compara betas em escalas diferentes. A Parte C do script corrige os dois: condiciona as quatro condições no mesmo conjunto (180.994.590 + 181.012.797) e divide cada beta por um SD_y estimado (mediana de EP·√(2n·p(1−p)), p do painel, 0,05 < p < 0,95; n 420, 256, 370 e 325). Correção de Benjamini-Hochberg sobre os três contrastes.
+
+| Fairfax | beta padronizado (EP), sem condicionar | condicionamento comum |
+|---|---|---|
+| repouso | 0,26 (0,07) | 0,08 (0,08) |
+| LPS 2 h | 0,47 (0,08) | **0,43 (0,09)** |
+| IFNγ 24 h | 0,48 (0,07) | 0,26 (0,08) |
+| LPS 24 h | 0,14 (0,08) | 0,11 (0,09) |
+
+Com o condicionamento comum, só LPS 2 h − repouso passa: 0,36 SD, z 2,90, p 0,004, p BH 0,011. IFNγ − repouso dá p 0,11 e LPS 24 h, 0,78. Sem condicionar, nenhum contraste passa (p BH ≥ 0,086). O conjunto comum foi escolhido depois de ver os dados.
+
 Leitura:
 1. **LPS 2 h tem um sinal só, e é o do GWAS.** Condicionado no líder, não sobra nada (maior |z| 3,37, H4 0,07). Fica coerente com o coloc.susie (0,96).
-2. **No repouso, o líder quase não tem efeito próprio.** O eQTL do repouso é o de 180.994.590; tirado ele, o líder fica com z 1,63. O efeito no líder aparece com o LPS de 2 h e some com 24 h: um eQTL de resposta, transitório. A diferença LPS 2 h − repouso (p 0,0008 condicionada, 0,03 sem condicionar) passa por Bonferroni para 6 testes só na versão condicionada, que depende do LD de referência.
+2. **No repouso, o líder quase não tem efeito próprio.** O eQTL do repouso é o de 180.994.590; tirado ele, o líder fica com z 1,63. O efeito no líder aparece com o LPS de 2 h e some com 24 h: um eQTL de resposta, transitório. No teste principal (condicionamento comum, beta padronizado) a diferença LPS 2 h − repouso é de 0,36 SD (p BH 0,011); sem condicionar ela não passa. O resultado depende, portanto, de tirar o sinal do repouso com LD de referência.
 3. **IFNγ 24 h continua sem resposta.** Tirado o sinal puro (181.012.797), o líder mantém z 4,2 e o H4 sobe para 0,79, mas o maior |z| restante fica numa variante sem LD com o líder (r 0,12), e tirando também o sinal do repouso o H4 cai para 0,53. É compatível com um terceiro componente que o LD de referência não separa. Não muda a conclusão do §5b.
 4. Não há afirmação de novidade: o Open Targets 26.12 já mostra a colocalização em monócitos estimulados, e não verificamos se o Fairfax et al. (2014) listam o STX6 entre os eQTL de resposta ao LPS.
 
-Limitações: o condicional usa LD de 1000G EUR, não o da amostra; os betas de cada condição vêm de normalizações separadas (microarray), então a diferença de beta é aproximada; tudo é pós-hoc.
+Limitações: o condicional usa LD de 1000G EUR, não o da amostra; a padronização por SD_y não corrige diferenças de normalização entre lotes do microarray; no LPS 2 h, a variante 180.940.588 tem z −3,37 condicionada no líder (r² 0,60), um possível 2º sinal fraco; não há como checar SNP na sonda HT-12; tudo é pós-hoc, e o conjunto de condicionamento foi escolhido depois de ver os dados.
 
 ## 6. Conferência independente
 
 O Arthur rodou o prompt cego no Claude Science (13/12/2026), com liftover pela cadeia hg38ToHg19 da UCSC (pyliftover) em vez do offset. As 1.168 posições mapearam com o mesmo deslocamento de 30.864. Os 21 conjuntos reproduziram PP.H3, PP.H4 (com os dois p12) e o z no líder até a terceira casa decimal. Os pontos novos da conferência estão no §5. A conferência também registrou que `beta` e `odds_ratio` do GWAS discordam de sinal em cerca de 10% das variantes; aqui só se usa `beta`, que é coerente com o EP e o p (ver `research/onda2_prnp`).
 
 O §5b também foi conferido às cegas (13/12/2026, `verificacao/04-stx6-susie-estimulados/`, com susieR e coloc em R). Os conjuntos credíveis, o coloc.susie e o λ bateram em todos os 8 conjuntos até a terceira casa. A conferência achou que a coluna ABF do §5b usava p12 = 10⁻⁵ sem declarar (corrigido para 5×10⁻⁶, agora idêntico), mostrou que o Fairfax IFNγ depende do filtro de pureza (§5b, leitura 2) e registrou que a coluna `effect_allele_frequency` do GWAS é a MAF, não a frequência do alelo de efeito (não é usada aqui).
+
+O §5c foi conferido às cegas (14/12/2026, `verificacao/05-stx6-fairfax-condicional/`, em R, com COJO passo a passo e SuSiE). O coloc condicionado e os betas no líder bateram exatamente. A conferência e o revisor independente dela trouxeram três mudanças: o teste principal passou a ser o de condicionamento comum com beta padronizado (o IFNγ deixa de passar); um controle negativo pareado em LD (r² 0,1 a 0,6 com o líder) e um positivo (condicionar no líder derruba o H4); e o aviso de que um dos conjuntos de condicionamento possíveis do IFNγ (181.012.229 + 181.008.007) apaga o próprio sinal do GWAS e por isso não serve. Ela também confirmou, no artigo do Fairfax (PMID 24604202), que as condições vêm dos mesmos 432 doadores.
 
 ## 7. Próximos testes
 

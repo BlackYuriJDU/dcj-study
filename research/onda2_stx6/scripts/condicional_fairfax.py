@@ -18,6 +18,10 @@ As condições do Fairfax vêm em boa parte dos mesmos doadores; a correlação 
 torna esse EP conservador (o EP verdadeiro da diferença é menor). Cada condição foi normalizada à parte
 (microarray), então só o sinal e a ordem de grandeza são comparáveis com segurança.
 
+Parte C (teste principal, depois da conferência cega 05). Condiciona as quatro condições do Fairfax no mesmo
+conjunto (180994590 + 181012797), divide o beta por um SD_y estimado (mediana de se*sqrt(2n p(1-p)), p do painel)
+e compara com o repouso (EP com ρ = 0, conservador), com correção de Benjamini-Hochberg nos três contrastes.
+
 Uso: python3 -I condicional_fairfax.py dados_estimulados/
 """
 import math
@@ -49,6 +53,9 @@ CONJ = {
 FAIRFAX = ["QTD000081", "QTD000083", "QTD000082", "QTD000084"]
 # Sensibilidade: conjuntos de condicionamento a mais (IFNγ também no sinal do repouso).
 EXTRA = {"QTD000082": [[181_012_797, 180_994_590]]}
+# Parte C: condicionamento comum às quatro condições e efeito padronizado (sugestão da conferência cega 05).
+COMUM = [180_994_590, 181_012_797]
+N_FAIRFAX = {"QTD000081": 420, "QTD000083": 256, "QTD000082": 370, "QTD000084": 325}
 # Controle negativo: condicionar numa variante sem LD com o líder (|r| < R_NEG) não deve mexer no líder.
 R_NEG = 0.05
 
@@ -112,6 +119,7 @@ def main():
           "max|z|_depois(pos)\tr(max,lider)\tH3_5e-6\tH4_5e-6\tH3_1e-5\tH4_1e-5")
     no_lider = {}
     no_lider_cond = {}
+    comum = {}
     for q, (rot, outros) in CONJ.items():
         var, _ = H.deduplicar(ler_arquivo(arqs[q]))
         pares, _ = H.casar_com_gwas(var, gw, OFFSET_B38_B37)
@@ -126,6 +134,15 @@ def main():
         z = [x / y for x, y in zip(b, s)]
         il = pos.index(LIDER)
         no_lider[q] = (rot, b[il], s[il])
+        if q in FAIRFAX:
+            # SD_y estimado = mediana de se*sqrt(2 n p(1-p)), p do painel, 0,05 < p < 0,95
+            fr = [sum(ld[k]) / (2 * len(ld[k])) for k in chaves]
+            sdy = sorted(s[j] * math.sqrt(2 * N_FAIRFAX[q] * fr[j] * (1 - fr[j]))
+                         for j in range(len(pos)) if 0.05 < fr[j] < 0.95)
+            m = len(sdy)
+            sdy = sdy[m // 2] if m % 2 else (sdy[m // 2 - 1] + sdy[m // 2]) / 2
+            cc = condicionar(z, s, R, [pos.index(a) for a in COMUM])
+            comum[q] = (rot, sdy, b[il], s[il], cc[il][0] * cc[il][1], cc[il][1])
         todos = list(range(len(pos)))
         pp = coloc_em(todos, gb, gs, b, s)
         print(f"{rot}\tnada\t{len(pos)}\t1.000\t{z[il]:+.2f}\t{z[il]:+.2f}\t"
@@ -181,6 +198,30 @@ def main():
         sd = math.sqrt(ss ** 2 + base[2] ** 2)
         zd = d / sd
         print(f"{rot} − repouso\t{d:+.4f}\t{sd:.4f}\t{zd:+.2f}\t{math.erfc(abs(zd) / math.sqrt(2)):.2g}")
+    print()
+    print("## Parte C: condicionamento comum (180994590 + 181012797) nas quatro condições, efeito padronizado por SD_y")
+    print("condição\tSD_y\tbeta_std_sem\tse_std_sem\tbeta_std_comum\tse_std_comum")
+    for q in FAIRFAX:
+        rot, sdy, b0, s0, bc, sc = comum[q]
+        print(f"{rot}\t{sdy:.4f}\t{b0 / sdy:+.4f}\t{s0 / sdy:.4f}\t{bc / sdy:+.4f}\t{sc / sdy:.4f}")
+    print("versão\tcomparação\tdif_std\tse\tz\tp\tp_BH")
+    for versao, ib, isd in (("sem condicionar", 2, 3), ("comum", 4, 5)):
+        base = comum["QTD000081"]
+        linhas = []
+        for q in FAIRFAX[1:]:
+            c = comum[q]
+            d = c[ib] / c[1] - base[ib] / base[1]
+            sd = math.sqrt((c[isd] / c[1]) ** 2 + (base[isd] / base[1]) ** 2)
+            linhas.append((c[0], d, sd, d / sd, math.erfc(abs(d / sd) / math.sqrt(2))))
+        ps = sorted(range(3), key=lambda i: linhas[i][4])
+        bh = [0.0] * 3
+        ant = 1.0
+        for r in reversed(range(3)):  # Benjamini-Hochberg
+            i = ps[r]
+            ant = min(ant, linhas[i][4] * 3 / (r + 1))
+            bh[i] = ant
+        for (rot, d, sd, zd, pv), padj in zip(linhas, bh):
+            print(f"{versao}\t{rot} − repouso\t{d:+.4f}\t{sd:.4f}\t{zd:+.2f}\t{pv:.3g}\t{padj:.3g}")
 
 
 if __name__ == "__main__":

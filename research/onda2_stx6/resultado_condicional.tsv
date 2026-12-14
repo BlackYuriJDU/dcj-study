@@ -44,3 +44,17 @@ comparação	dif_beta	se_dif(conservador)	z_dif	p_bilateral
 Fairfax LPS 2 h − repouso	+0.2753	0.0825	+3.34	0.00084
 Fairfax IFNγ 24 h − repouso	+0.2008	0.0848	+2.37	0.018
 Fairfax LPS 24 h − repouso	+0.0185	0.0791	+0.23	0.81
+
+## Parte C: condicionamento comum (180994590 + 181012797) nas quatro condições, efeito padronizado por SD_y
+condição	SD_y	beta_std_sem	se_std_sem	beta_std_comum	se_std_comum
+Fairfax repouso	0.7070	+0.2608	0.0694	+0.0778	0.0785
+Fairfax LPS 2 h	0.7693	+0.4671	0.0837	+0.4349	0.0947
+Fairfax IFNγ 24 h	0.8495	+0.4771	0.0726	+0.2610	0.0822
+Fairfax LPS 24 h	0.7578	+0.1354	0.0792	+0.1117	0.0896
+versão	comparação	dif_std	se	z	p	p_BH
+sem condicionar	Fairfax LPS 2 h − repouso	+0.2063	0.1087	+1.90	0.0576	0.0864
+sem condicionar	Fairfax IFNγ 24 h − repouso	+0.2163	0.1004	+2.15	0.0312	0.0864
+sem condicionar	Fairfax LPS 24 h − repouso	-0.1254	0.1053	-1.19	0.234	0.234
+comum	Fairfax LPS 2 h − repouso	+0.3571	0.1230	+2.90	0.0037	0.0111
+comum	Fairfax IFNγ 24 h − repouso	+0.1832	0.1137	+1.61	0.107	0.16
+comum	Fairfax LPS 24 h − repouso	+0.0339	0.1192	+0.28	0.776	0.776
