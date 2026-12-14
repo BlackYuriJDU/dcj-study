@@ -18,6 +18,22 @@ sys.path.insert(0, str(K.RAIZ / "pipeline" / "lib"))
 import coloc_abf as C  # noqa: E402
 
 P12 = 5e-6
+
+
+def sd_y(d):
+    """SD da expressão estimado dos EP (como sdY.est do coloc): mediana de EP·√(2n·p(1−p)), 0,05 < p < 0,95,
+    p = frequência do ALT no painel EUR. Os efeitos do KH estão na escala não padronizada da expressão."""
+    fa = freq_alt(d)
+    v = sorted(s * math.sqrt(2 * d["n"] * f * (1 - f)) for s, f in zip(d["se"], fa) if 0.05 < f < 0.95)
+    return v[len(v) // 2]
+
+
+def freq_alt(d):
+    m = {}
+    for l in (K.AQUI.parent / "dados_kh" / f"eqtl_{d['q']}_stx6.tsv").read_text().splitlines():
+        f = l.split("\t")
+        m[(int(f[0]) + K.OFFSET_B38_B37, f[1], f[2])] = float(f[7])
+    return [m[k] for k in d["chaves"]]
 KH = {"KH_ctrl": ("Kim-Hellmuth", "monócito controle", "naive", 134),
       "KH_lps90": ("Kim-Hellmuth", "monócito LPS 90 min", "estimulado", 134),
       "KH_lps6h": ("Kim-Hellmuth", "monócito LPS 6 h", "estimulado", 134)}
@@ -61,7 +77,8 @@ def coloc(q):
     cs2 = f2["sets"]["cs"]
     lider_cs = ["sim" if any(d["chaves"][j][0] == K.LIDER for j in c) else "não" for c in cs2]
     topo = [d["chaves"][max(c, key=lambda j: abs(d["z2"][j]))][0] for c in cs2]
-    abf = C.coloc(list(zip(d["bg"], d["sg"])), list(zip(d["be"], d["se"])), "cc", "quant", sdY2=1.0,
+    sdy = sd_y(d)
+    abf = C.coloc(list(zip(d["bg"], d["sg"])), list(zip(d["be"], d["se"])), "cc", "quant", sdY2=sdy * sdy,
                   priors=(1e-4, 1e-4, P12))["pp"]
     imax = max(range(len(d["z2"])), key=lambda k: abs(d["z2"][k]))
     h4, h3 = (melhor["pp"][4], melhor["pp"][3]) if melhor else (None, None)
@@ -72,7 +89,7 @@ def coloc(q):
     else:
         veredito = "sem resposta" + (f" ({falha})" if falha else "")
     return {"q": q, "n_var": len(d["chaves"]), "z_lider_risco": risco * d["z2"][i],
-            "b_lider_risco": risco * d["be"][i], "se_lider": d["se"][i],
+            "b_lider_risco": risco * d["be"][i], "se_lider": d["se"][i], "sdy": sdy,
             "lider_eqtl": d["chaves"][imax][0], "z_lider_eqtl": d["z2"][imax],
             "r_lideres": d["R"][i][imax], "n_cs_gwas": len(f1["sets"]["cs"]), "n_cs_eqtl": len(cs2),
             "cs_eqtl": ";".join(f"{t}({len(c)},{s})" for t, c, s in zip(topo, cs2, lider_cs)) or "—",
@@ -97,16 +114,30 @@ def main():
     (out / "f_kh.tsv").write_text("\n".join(linhas) + "\n")
     print("\n".join(linhas))
     por = {r["q"]: r for r in rs}
-    li = ["contraste\tb_estim\tse_estim\tb_ctrl\tse_ctrl\tz_int_rho0\tz_int_rho0.5\tp_rho0\tregra_|z|>=3"]
+    li = ["contraste\tb_estim\tse_estim\tb_ctrl\tse_ctrl\tz_int_rho0\tz_int_rho0.5\tp_rho0\tregra_|z|>=3\t"
+          "sdY_estim\tsdY_ctrl\tz_int_padronizado_rho0(pós-plano)"]
     for q in ("KH_lps90", "KH_lps6h"):
         a, b = por[q], por["KH_ctrl"]
         z0 = K.z_interacao(a["b_lider_risco"], a["se_lider"], b["b_lider_risco"], b["se_lider"], 0.0)
         z5 = K.z_interacao(a["b_lider_risco"], a["se_lider"], b["b_lider_risco"], b["se_lider"], 0.5)
         p0 = math.erfc(abs(z0) / math.sqrt(2))
         li.append(f"{q} − ctrl\t{a['b_lider_risco']:.4f}\t{a['se_lider']:.4f}\t{b['b_lider_risco']:.4f}\t"
-                  f"{b['se_lider']:.4f}\t{z0:.2f}\t{z5:.2f}\t{p0:.3g}\t{'passa' if abs(z0) >= 3 else 'não passa'}")
+                  f"{b['se_lider']:.4f}\t{z0:.2f}\t{z5:.2f}\t{p0:.3g}\t{'passa' if abs(z0) >= 3 else 'não passa'}\t"
+                  f"{a['sdy']:.4f}\t{b['sdy']:.4f}\t"
+                  f"{K.z_interacao(a['b_lider_risco'] / a['sdy'], a['se_lider'] / a['sdy'], b['b_lider_risco'] / b['sdy'], b['se_lider'] / b['sdy'], 0.0):.2f}")
     (out / "f_kh_interacao.tsv").write_text("\n".join(li) + "\n")
     print("\n".join(li))
+    # pós-plano (revisão adversária): o z no líder do GWAS sobra depois de tirar o líder do eQTL de repouso?
+    lc = ["conjunto\tz_lider_GWAS_alelo_risco\tcondicionado_em\tr\tz_condicional_alelo_risco\t(pós-plano)"]
+    for q in KH:
+        d = K.carregar(q)
+        i = d["i_lider"]
+        j = next(k for k, c in enumerate(d["chaves"]) if c[0] == REPOUSO_FX)
+        risco = 1.0 if d["z1"][i] > 0 else -1.0
+        zc, rr = K.condicional(d["z2"], d["R"], i, j)
+        lc.append(f"{q}\t{risco * d['z2'][i]:.2f}\t{REPOUSO_FX}\t{rr:.3f}\t{risco * zc:.2f}\tpós-plano")
+    (out / "f_kh_condicional.tsv").write_text("\n".join(lc) + "\n")
+    print("\n".join(lc))
     # pós-plano: grade da análise A
     g = ["conjunto\tPP.H4_min\tPP.H4_max\tconfig_sem_CS\tclasse_plano_A\t(pós-plano)"]
     for q in KH:

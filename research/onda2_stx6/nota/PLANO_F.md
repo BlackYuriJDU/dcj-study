@@ -60,3 +60,9 @@ pós-plano e marcadas assim.
    isso é "sem resposta".
 4. **Arquivo corrompido.** O `nominal_lps90.txt.gz` deu erro de CRC no gzip; o bloco da sonda veio íntegro (ver
    `f_kh_obter.sh`).
+5. **Sinal global da codificação (acrescentado após a revisão adversária).** O λ escolhe entre codificações que
+   diferem por variante, mas não fixa o sinal global (inverter todos os z não muda o λ). O sinal "por alelo menor"
+   vem da convenção do PLINK/FastQTL, que o artigo não declara; dois apoios externos: correlação com Quach
+   (QTD000409, controle) 0,57 em 267 variantes (BLUEPRINT 0,14) e, invertendo só o bloco do líder (21 variantes,
+   |r| ≥ 0,99), o λ piora (0,03 → 0,11; 0,04 → 0,29; 0,24 → 0,59). O sentido do KH depende dessa inferência e o
+   manuscrito diz isso.

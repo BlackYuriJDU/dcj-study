@@ -1,47 +1,52 @@
-# The sporadic Creutzfeldt–Jakob disease risk signal at *STX6* colocalizes with *STX6* expression in LPS-stimulated monocytes, in the opposite direction to brain: a stress-tested summary-statistic reanalysis
+# The sporadic Creutzfeldt–Jakob disease risk signal at *STX6* colocalizes with an *STX6* eQTL in one LPS-stimulated monocyte dataset, with the opposite direction to brain: a stress-tested summary-statistic reanalysis
 
 **Arthur Araújo da Silva**: Independent Researcher, Brazil. ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
 
-*Draft for medRxiv (Genetic and Genomic Medicine). Version 0.1, 14 December 2026. Not submitted.*
+*Draft for medRxiv (Genetic and Genomic Medicine). Version 0.2, 14 December 2026. Not submitted.*
 
 > **Before submission (author's checklist, delete from the posted version).** (1) openRxiv asks for an
 > organizational affiliation that it can contact; "Independent Researcher" may not be accepted. (2) The
 > discussion and conclusions must be the author's own reading: openRxiv may decline preprints with
 > "entirely AI-generated discussion/conclusions". (3) Human review by a statistical geneticist is still
-> pending (repository issue #5). (4) Every number below is checked against the result files by
-> `tests/test_manuscrito_stx6.py`.
+> pending (repository issue #5). (4) A pure summary-statistic reanalysis may be redirected to bioRxiv
+> (Genetics); the cover letter should state the clinical motivation. (5) Most numbers below are checked
+> against the result files by `tests/test_manuscrito_stx6.py`.
 
 ## Abstract
 
 **Background.** The *STX6* locus is one of three replicated genetic risk loci for sporadic Creutzfeldt–Jakob
-disease (sCJD). The risk haplotype raises *STX6* expression in brain. Public resources also report colocalization
+disease (sCJD). The risk haplotype is associated with higher *STX6* expression in brain. Public resources also report colocalization
 of the risk signal with *STX6* expression quantitative trait loci (eQTL) in stimulated monocytes and macrophages,
-but this has not been described or tested.
+but we found no paper that describes or tests it.
 
 **Methods.** We reanalysed the sCJD genome-wide association study (GWAS) summary statistics (GCST90001389;
 4,110 cases, 13,569 controls) against *STX6* eQTL summary statistics from 19 datasets in the eQTL Catalogue
 (3 brain, 8 resting myeloid, 8 stimulated myeloid). We used multi-signal colocalization (SuSiE-RSS with
 coloc.susie) with a 1000 Genomes European linkage disequilibrium (LD) reference, a 24-setting sensitivity grid,
 summary-statistic conditional analysis, a power simulation and stimulus × genotype contrasts. The analysis plan
-was committed before these analyses were run. We checked the microarray probe for common variants and tested
+was committed before these analyses were run, but the stimulated datasets were chosen after seeing a public
+colocalization resource, so the stimulated arm is exploratory. We checked the microarray probe for common variants and tested
 replication in an independent monocyte study (Kim-Hellmuth et al., 2017) under a second plan committed
 before the data were read.
 
 **Results.** The sCJD signal did not colocalize with *STX6* expression in any resting myeloid dataset. In
 monocytes stimulated with lipopolysaccharide (LPS) for 2 h (Fairfax et al., 2014; n = 256), it colocalized in all
 24 settings (posterior probability of a shared variant, PP.H4, 0.82–0.98), with simulated power of 0.84. In
-these cells the risk allele lowered *STX6* expression (z = −5.58), whereas it raised expression in brain
-(z = +6.54 to +10.00). Colocalization in other stimulated datasets was not supported or could not be
+these cells the risk allele was associated with lower *STX6* expression (z = −5.58), whereas in brain it was
+associated with higher expression (z = +6.54 to +10.00). Colocalization in other stimulated datasets was not supported or could not be
 resolved. The probe has no common variant in its 50-nucleotide target. In the independent study (n = 134),
-the risk allele lowered *STX6* after 90 min of LPS (z = −2.64, p = 0.008). However, no credible set was
-found, and colocalization was therefore unresolved; the power we estimated before reading the data was 0.43.
+the risk allele was associated with lower *STX6* after 90 min of LPS (z = −2.64), as predicted, and also at rest
+(z = −1.61). This direction depends on an allele coding we inferred after the pre-specified orientation check
+failed. No credible set was found, so colocalization was unresolved; the power we estimated before reading the
+data was 0.43, and the study reproduced known eQTL more weakly than expected.
 Whether the effect depends on the stimulus was inconclusive under the pre-specified test. A post hoc
 conditional test suggested a larger effect after 2 h of LPS than at rest (0.36 SD; Benjamini–Hochberg
 p = 0.011).
 
-**Conclusions.** The sCJD risk variant at *STX6* is probably the variant that lowers *STX6* expression in
-LPS-stimulated monocytes. This rests on one study, with the direction reproduced in a second. Colocalization
-does not show that monocyte *STX6* expression is involved in disease.
+**Conclusions.** The sCJD signal at *STX6* and an *STX6* eQTL in LPS-stimulated monocytes probably share a
+causal variant. Certainty is low: the colocalization rests on one dataset selected after seeing a public
+resource, and the second study supports only the direction of the myeloid association. Colocalization does not
+show that monocyte *STX6* expression is involved in disease.
 
 ## 1. Introduction
 
@@ -93,22 +98,34 @@ standardized, and stimulus − rest contrasts were corrected with Benjamini–Ho
 chosen after seeing the data.
 
 **Probe check.** We took the probe sequence from GEO GPL10558 and located it by exact match in the GRCh37
-sequence. We then listed the known variants in its footprint with their 1000 Genomes phase 3 frequencies
-(Ensembl GRCh37 REST).
+sequence of the *STX6* locus (a 90-kb window; this is not a genome-wide cross-hybridization check). We then
+listed the known variants in its footprint with their 1000 Genomes phase 3 frequencies (Ensembl GRCh37 REST).
 
 **Independent replication.** Kim-Hellmuth et al. (2017) report eQTL in CD14⁺ monocytes from 134 German men,
-assayed on Illumina HT-12 v4 (the same probe) at rest and after 90 min and 6 h of LPS. We used the FastQTL
-nominal results from ArrayExpress E-MTAB-5631. A second plan (`PLANO_F.md`) fixed the following before the
+assayed on Illumina HT-12 v4 (the same probe) at rest and after stimulation with LPS, MDP and 5′-ppp-dsRNA for
+90 min and 6 h. We used the FastQTL nominal results for rest and the two LPS time points from ArrayExpress
+E-MTAB-5631; each of the three phenotype files has 134 samples. Standard errors were derived from the slope and
+the p-value. The full `nominal_lps90` file failed the gzip integrity check, but the *STX6* probe block was
+complete and consistent with the other two files (same 4,377 variants in the same order). Variants were mapped
+from rsID to position and alleles through the eQTL Catalogue files, because the reference panel stores no rsIDs;
+the plan's literal rule matched no variants, and this change was made before any result was seen. A second plan (`PLANO_F.md`) fixed the following before the
 data were read:
 - the primary test: coloc.susie with the defaults above, where PP.H4 ≥ 0.8 counts as replication;
 - the predicted direction: negative for the risk allele after LPS;
 - an allele-orientation check against the Fairfax data;
 - the prior power: 0.43, from the Fairfax LPS 2 h set rescaled to n = 134.
 
-The orientation check failed, as the plan allowed. We then determined allele coding by the LD-consistency
-statistic λ (estimate_s_rss), which does not use the GWAS or the direction of the effect. Reading the
-slopes as effects of the minor allele in the reference panel lowered λ from 0.31–0.88 to 0.03–0.24 (rest,
-LPS 90 min, LPS 6 h). Flipping only the variants with allele frequency 0.4–0.6 made λ worse again.
+The orientation check failed under the assumption that slopes refer to the alternative allele, as the plan
+allowed. We then inferred the allele coding after the fact, in two steps.
+- **Relative coding.** The LD-consistency statistic λ (estimate_s_rss) does not use the GWAS. Reading the
+  slopes as effects of the minor allele in the reference panel lowered λ from 0.31–0.88 to 0.03–0.24 (rest,
+  LPS 90 min, LPS 6 h). Flipping only the variants with allele frequency 0.4–0.6, or only the 21 variants in
+  near-perfect LD with the GWAS lead (allele frequency 0.57), made λ worse again.
+- **Global sign.** λ cannot tell "per minor allele" from "per major allele", because it does not change when
+  every z changes sign. Under the per-major reading, the replication result below would reverse. We chose
+  per-minor because it is the usual PLINK convention, and because the resting data then correlate positively
+  with an independent resting monocyte dataset that shares neither donors nor the GWAS lead signal (Quach,
+  r = 0.57 over 267 variants). This choice is an inference, not documented coding.
 
 ## 3. Results
 
@@ -122,17 +139,21 @@ set contained the GWAS lead, and the eQTL lead (chr1:180,949,628) was in near-pe
 In simulation, SuSiE recovered a shared variant in 0.84 of replicates (95% CI 0.78–0.88).
 
 **Table 1.** Colocalization of the sCJD *STX6* signal with *STX6* eQTL across the 24-setting grid
-(coloc.susie). z is the eQTL z-score at the GWAS lead, oriented to the risk allele.
+(coloc.susie). z is the eQTL z-score at the GWAS lead, oriented to the risk allele. Class follows the
+pre-specified rule: "no answer" if any setting lacks a credible set; otherwise "robust" if PP.H4 ≥ 0.8 in all
+24 settings and "fragile" if not. The plan's "fragile" also covers datasets that never colocalize; those are
+marked "(null)".
 
 | Dataset | n | z at GWAS lead | PP.H4 range | Settings without a credible set | Class (plan) |
 |---|---|---|---|---|---|
 | Brain, CommonMind / ROSMAP / BrainSeq | 586 / 560 / 479 | +7.21 / +10.00 / +6.54 | 0.82–0.98 | 0/24 | robust |
-| 8 resting myeloid datasets | 84–560 | −3.76 to +0.76 | ≤ 0.10 | 0–24/24 | no answer or null |
+| 7 resting myeloid datasets | 84–560 | −1.89 to +0.76 | ≤ 0.10 | 12/24 or 24/24 | no answer |
+| Fairfax monocytes, rest | 420 | −3.76 | 0.000 (PP.H3 1.00: another variant) | 0/24 | fragile (null) |
 | Fairfax monocytes, LPS 2 h | 256 | −5.58 | 0.82–0.98 | 0/24 | **robust** |
 | Fairfax monocytes, IFNγ 24 h | 370 | −6.57 | 0.002–0.91 | 0/24 | fragile |
 | Fairfax monocytes, LPS 24 h | 325 | −1.71 | 0.01–0.10 | 12/24 | no answer |
 | Nedelec macrophages, *Listeria* | 163 | −4.39 | 0.30–0.81 | 12/24 | no answer |
-| Nedelec macrophages, *Salmonella* | 167 | −5.87 | 0.02–0.42 | 0/24 | fragile |
+| Nedelec macrophages, *Salmonella* | 167 | −5.87 | 0.02–0.42 | 0/24 | fragile (null) |
 | Quach monocytes, LPS 6 h | 184 | −2.03 | 0.01–0.12 | 12/24 | no answer |
 | Alasoo macrophages, IFNγ / *Salmonella* | 84 | −2.41 / −2.11 | ≤ 0.21 | 12/24 | no answer |
 
@@ -155,24 +176,32 @@ In every stimulated dataset, the risk allele G was associated with lower *STX6* 
 In brain it was associated with higher expression (Table 1). Opposite eQTL directions between tissues are
 common and do not by themselves indicate distinct mechanisms.
 
-### 3.4 Probe artefact excluded
+### 3.4 No common variant in the probe
 
-ILMN_2157951 maps uniquely to chr1:180,942,365–180,942,414 (GRCh37, minus strand, *STX6* 3′ UTR). Its
-footprint contains 16 known variants. None has a minor allele frequency of 0.01 or more in 1000 Genomes;
-the only one genotyped there has a frequency of 0.0002. A variant affecting probe hybridization therefore
-cannot explain the Fairfax result.
+ILMN_2157951 maps to a single position in the *STX6* locus, chr1:180,942,365–180,942,414 (GRCh37, minus
+strand, *STX6* 3′ UTR). Its footprint contains 16 known variants. Only one is genotyped in 1000 Genomes, with a
+frequency of 0.0002; the other 15 are absent from it. None can tag the GWAS lead, whose allele frequency is
+about 0.57, so a variant that disturbs probe hybridization is an unlikely explanation for the Fairfax result.
+Because the probe sits in the 3′ UTR, an effect of the risk haplotype on 3′-UTR use or polyadenylation would
+also appear as an eQTL on this probe; the check does not exclude that.
 
 ### 3.5 Independent study: same direction, colocalization unresolved
 
-In Kim-Hellmuth monocytes after 90 min of LPS, the risk allele was associated with lower *STX6* expression
-(z = −2.64, p = 0.008), as predicted. It was −2.97 at 6 h and −1.61 at rest. The strongest eQTL variant
-after 90 min of LPS (chr1:180,956,985) was in perfect LD with the GWAS lead in the reference panel (r = 1.000).
+With the inferred allele coding, Kim-Hellmuth monocytes after 90 min of LPS showed lower *STX6* expression for
+the risk allele (z = −2.64, p = 0.008), as predicted. The plan predicted only the sign, so this two-sided
+p-value is descriptive. It was −2.97 at 6 h and −1.61 at rest, so the direction is shared with resting cells
+and does not show stimulus specificity. Conditioned on the resting eQTL lead, the 90-min z at the GWAS lead
+stays at −2.44. Among the variants matched to the reference panel, the top variant after 90 min of LPS
+(chr1:180,956,985) is a perfect proxy of the GWAS lead (r = 1.000).
 However, SuSiE found no eQTL credible set, so coloc.susie could not be evaluated and the pre-specified
 verdict is "no answer". At 6 h, SuSiE rejected the fit because of z-score and LD inconsistency (λ = 0.24).
 Effects were weaker than the Fairfax-based expectation. At the GWAS lead after LPS, the z expected for
 n = 134 was −4.04 and the observed z was −2.64. The resting eQTL lead (chr1:180,994,590) gave z = −1.68
-against −7.15 in Fairfax rest, which is z ≈ −4.0 when rescaled to n = 134. The contrast between 90 min of
-LPS and rest did not pass the fixed rule (z = −1.27).
+against −7.15 in Fairfax rest, which is z ≈ −4.0 when rescaled to n = 134. This study therefore reproduces even
+the strongest Fairfax eQTL weakly, for reasons we cannot tell apart (processing, covariates, population or
+chance). Real power was probably well below the 0.43 we estimated: in that simulation, no eQTL credible set
+was found in 0.56 of replicates. The null colocalization result in this study therefore carries almost no
+information. The contrast between 90 min of LPS and rest did not pass the fixed rule (z = −1.27).
 
 ### 3.6 Stimulus dependence: inconclusive by the fixed rule, suggestive post hoc
 
@@ -185,39 +214,47 @@ chosen after seeing the data.
 
 ## 4. Discussion
 
-*[Author to write or substantially revise this section. The points below are the analysis's own reading,
-for the author to accept, change or reject.]*
+*[Draft reading for the author to rewrite in his own words before posting.]*
 
-1. The best-supported statement is narrow. In one study, the sCJD risk variant at *STX6* probably shares a
-   causal variant with an *STX6* eQTL in LPS-stimulated monocytes. The allele that raises risk lowers
-   expression in those cells. The result holds across 24 colocalization settings, power is adequate, and a
-   probe artefact is excluded.
-2. The independent study reproduces the direction but not the fine-mapping. With n = 134 and a power of 0.43
-   decided before the data were read, an unresolved credible set neither confirms nor refutes the
-   colocalization.
-3. Claims about a "response eQTL" are weaker. They rest on a post hoc conditional test in one study, and the
-   test that was fixed in advance is inconclusive.
-4. Colocalization is not mediation, and nothing here shows that peripheral monocytes matter for sCJD.
-   Raised brain *STX6* (Jones et al., 2020; Küçükali et al., 2025) and lowered stimulated-monocyte *STX6* could
-   reflect one regulatory variant acting differently across cell states.
+1. The best-supported statement is narrow. In one dataset, selected after seeing a public resource, the sCJD
+   signal at *STX6* and an *STX6* eQTL in LPS-stimulated monocytes probably share a causal variant (low
+   certainty). There, the risk allele is associated with lower expression. The result holds across 24
+   colocalization settings, simulated power is adequate, and no common variant lies in the probe.
+2. The independent study supports only the direction of the myeloid association, and only under an allele
+   coding we inferred. Its null colocalization result carries almost no information, because it reproduced even
+   strong known eQTL weakly.
+3. Claims about a "response eQTL" are weaker still. They rest on a post hoc conditional test in one study, and
+   the test fixed in advance is inconclusive. In the second study the direction was the same at rest.
+4. Colocalization is not mediation, and nothing here shows that peripheral monocytes matter for sCJD. Higher
+   brain *STX6* (Jones et al., 2020; Küçükali et al., 2025) and lower stimulated-monocyte *STX6* could reflect
+   one regulatory variant acting differently across cell states.
 
 **Limitations.**
 - All analyses use summary statistics and a 1000 Genomes European LD reference, not in-sample LD. The
   simulation assumes that sample LD equals reference LD.
-- Fairfax and Kim-Hellmuth are microarray studies with one probe.
-- The stimulated datasets were chosen after seeing Open Targets.
-- Conditions within a study share donors.
+- Fairfax and Kim-Hellmuth are microarray studies with one probe in the 3′ UTR.
+- The stimulated datasets were chosen after seeing Open Targets, and the grid covers 19 datasets with 24
+  settings each, so the one robust result was in effect pre-selected.
+- Conditions within a study share donors. Contrasts with ρ = 0 are conservative only if the correlation between
+  the estimates is positive, which is expected but not observed.
+- In Kim-Hellmuth, effects are on an unstandardized expression scale whose spread differs between conditions,
+  so the raw stimulus − rest contrast mixes scales; standardized by an estimated expression SD it is z = −0.72.
 - Allele coding in the replication data was inferred, not documented.
 - The literature search (PubMed, OpenAlex; 14 December 2026) was not systematic, and supplements of
   Fairfax et al. (2014) and Nedelec et al. (2016) were not read.
 
-**Next test.** A larger LPS-stimulated monocyte eQTL study with full summary statistics, or in-sample LD for
-the existing ones, would decide the colocalization in a second cohort.
+**Next test.** A larger LPS-stimulated monocyte eQTL study with documented allele coding and full summary
+statistics, or in-sample LD for the existing ones, would decide the colocalization in a second cohort.
 
 ## Declarations
 
 **Ethics.** This study used only publicly available summary statistics and no individual-level data. No
 ethical approval was required.
+
+**Reporting guideline.** Items of STREGA (an extension of STROBE for genetic association studies) that apply to
+a summary-statistic reanalysis are addressed: data sources and genome builds (Methods), allele harmonization,
+LD reference and sample sizes (Methods, Table 1), and handling of multiple testing (fixed rules, Bonferroni and
+Benjamini–Hochberg where stated).
 
 **Funding.** None.
 
@@ -225,14 +262,15 @@ ethical approval was required.
 
 **Data and code availability.** All inputs are public: GWAS Catalog GCST90001389, eQTL Catalogue release 8,
 ArrayExpress E-MTAB-5631, 1000 Genomes phase 3 and GEO GPL10558. Code, intermediate files and results are in
-https://github.com/BlackYuriJDU/dcj-study (`research/onda2_stx6/`); every number in this manuscript is checked
-against those files by an automated test. *[Add the Zenodo DOI of the release used.]*
+https://github.com/BlackYuriJDU/dcj-study (`research/onda2_stx6/`). An automated test checks the main numbers in
+this manuscript against those files. *[Add the Zenodo DOI of the release used.]*
 
 **Use of AI.** Code, analyses and text were developed with AI assistance (Claude, Anthropic) under the
 author's direction. The author is responsible for the content. Analyses were checked as follows:
 - a pure-Python SuSiE-RSS and coloc implementation was compared with the R packages;
-- the main analyses were re-run blind by a second AI system from prompts without the answer key, and matched
-  to three decimals;
+- the multi-signal colocalization of the stimulated datasets and the Fairfax conditional analysis were re-run
+  blind by a second AI system from prompts without the answer key, and matched; the sensitivity grid, power
+  simulation, probe check and replication have not been re-run blind;
 - a separate adversarial review agent checked the code and results, and its findings are listed in the
   repository;
 - independent human review by a statistical geneticist is pending.

@@ -147,3 +147,21 @@ def test_diagnostico_alelos(texto):
     assert f"from {min(alt):.2f}–{max(alt):.2f} to {min(men):.2f}–{max(men):.2f}" in texto
     # λ citado do LPS 6 h
     assert f"(λ = {men[-1]:.2f})" in texto
+
+
+def test_achados_da_revisao(texto):
+    pw = tsv(N / "f_poder_kh.tsv")[0]
+    assert f"in {arred(pw['fracao_sem_CS_eQTL'])} of replicates" in texto
+    c = linha(tsv(N / "f_kh_condicional.tsv"), "conjunto", "KH_lps90")
+    assert f"stays at {menos(float(c['z_condicional_alelo_risco']))}" in texto
+    d = (N / "f_kh_diag_alelos.tsv").read_text()
+    quach = next(l for l in d.splitlines() if "QTD000409" in l).split("\t")
+    assert f"(Quach, r = {arred(quach[2])} over 267 variants)" in texto
+    i = linha(tsv(N / "f_kh_interacao.tsv"), "contraste", "KH_lps90")
+    assert f"it is z = {menos(float(i['z_int_padronizado_rho0(pós-plano)']))}" in texto
+    bloco = [l for l in d.splitlines() if "bloco_do_lider" in l]
+    assert all(float(l.split("\t")[2].split(" vs ")[1]) > float(l.split("\t")[2].split(" vs ")[0]) for l in bloco)
+    assert "only the 21 variants" in texto and all("n_bloco=21" in l for l in bloco)
+    pan = [l for l in (BASE / "research/onda2_stx6/dados_kh/eqtl_KH_lps90_stx6.tsv").read_text().splitlines()
+           if l.split("\t")[3] == "rs11586493"]
+    assert arred(pan[0].split("\t")[7]) == "0.57" and "about 0.57" in texto

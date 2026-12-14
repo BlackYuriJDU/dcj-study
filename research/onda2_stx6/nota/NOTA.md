@@ -166,6 +166,14 @@ dados de Kim-Hellmuth 2017, monócitos com LPS, se disponíveis no eQTL Catalogu
 Nedelec, LD da própria amostra ou de um painel de ancestralidade compatível. Sem isso, a nota deve dizer
 "colocalização em um conjunto estimulado", não "eQTL de resposta".
 
+**Atualização (14/12/2026, plano `PLANO_F.md` registrado antes dos dados):** a replicação no Kim-Hellmuth 2017
+(E-MTAB-5631, n = 134 por condição) foi feita. O sentido replica (z no líder do GWAS, alelo de risco: controle
+−1,61; LPS 90 min −2,64; LPS 6 h −2,97), condicional à codificação por alelo menor inferida (`PLANO_F.md`, itens 2
+e 5). A colocalização fica **sem resposta**: nenhum conjunto de credibilidade do eQTL no controle e no LPS 90 min, e
+o SuSiE recusa o LPS 6 h; o poder estimado antes dos dados era 0,43 (`f_poder_kh.py`). A interação LPS 90 min −
+controle não passa (z −1,27). Também foi checado que a sonda ILMN_2157951 não contém variante comum em 1000G
+(`e_sonda.py`, `resultados/e_sonda.tsv`). O texto para o medRxiv está em `preprint/stx6_mieloide/manuscript.md`.
+
 ## 6. Literatura conferida (14/12/2026)
 
 PubMed: `STX6 AND (monocyte OR macrophage OR microglia OR eQTL OR colocalization)` (16 resultados) e

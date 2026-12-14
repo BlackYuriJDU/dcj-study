@@ -63,6 +63,28 @@ def main():
         prev = float(R[i, U] @ np.linalg.solve(R[np.ix_(U, U)] + 0.1 * np.eye(len(U)), z[U]))
         linhas.append(f"{kh}\t—\t{S.estimar_s_rss(list(z), autos, d['n']):.4f}\t"
                       f"{S.estimar_s_rss(list(zb), autos, d['n']):.4f}\t{int(faixa.sum())}\t{z[i]:.2f}\t{prev:.2f}")
+    # Achado 1 da revisão adversária: o λ não muda se todos os z trocam de sinal, então ele fixa só a codificação
+    # RELATIVA. O sinal global (alelo menor × alelo maior) vem da convenção do PLINK (A1 = menor) e da concordância
+    # com conjuntos de repouso INDEPENDENTES do Fairfax e do líder do GWAS (Quach, BLUEPRINT). Aqui também:
+    # inverter só o bloco do líder (|r| ≥ 0,99 com ele) piora o λ?
+    linhas.append("conjunto_KH\tchecagem\tvalor")
+    for kh in ("KH_ctrl",):
+        d = K.carregar(kh)
+        ia = {k: i for i, k in enumerate(d["chaves"])}
+        for q in ("QTD000409", "QTD000021"):
+            b = K.carregar(q)
+            comuns = [(ia[k], j) for j, k in enumerate(b["chaves"]) if k in ia]
+            r = float(np.corrcoef([d["z2"][i] for i, _ in comuns], [b["z2"][j] for _, j in comuns])[0, 1])
+            linhas.append(f"{kh}\tcorrelacao_z_com_{q}_{K.rotulo(q).replace(' ', '_')}_n{len(comuns)}\t{r:.3f}")
+    for kh, _ in F.PARES_ORIENT:
+        d = K.carregar(kh)
+        i = d["i_lider"]
+        bloco = [j for j in range(len(d["z2"])) if abs(d["R"][i][j]) >= 0.99]
+        z = list(d["z2"])
+        zb = [(-x if j in bloco else x) for j, x in enumerate(z)]
+        autos = S.autodecomposicao(d["R"])
+        linhas.append(f"{kh}\tlambda_MENOR_vs_bloco_do_lider_invertido(n_bloco={len(bloco)})\t"
+                      f"{S.estimar_s_rss(z, autos, d['n']):.4f} vs {S.estimar_s_rss(zb, autos, d['n']):.4f}")
     (K.AQUI / "resultados" / "f_kh_diag_alelos.tsv").write_text("\n".join(linhas) + "\n")
     print("\n".join(linhas))
 

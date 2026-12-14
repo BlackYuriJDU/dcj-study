@@ -12,3 +12,9 @@ conjunto	checagem_faixa_0.4-0.6	lambda_MENOR	lambda_faixa_invertida	n_faixa	z_li
 KH_ctrl	—	0.0255	0.2567	68	1.61	1.66
 KH_lps90	—	0.0355	0.1624	68	2.64	2.06
 KH_lps6h	—	0.2431	0.8491	68	2.97	2.92
+conjunto_KH	checagem	valor
+KH_ctrl	correlacao_z_com_QTD000409_Quach_monócito_n267	0.565
+KH_ctrl	correlacao_z_com_QTD000021_BLUEPRINT_monócito_n263	0.142
+KH_ctrl	lambda_MENOR_vs_bloco_do_lider_invertido(n_bloco=21)	0.0255 vs 0.1093
+KH_lps90	lambda_MENOR_vs_bloco_do_lider_invertido(n_bloco=21)	0.0355 vs 0.2944
+KH_lps6h	lambda_MENOR_vs_bloco_do_lider_invertido(n_bloco=21)	0.2431 vs 0.5920
