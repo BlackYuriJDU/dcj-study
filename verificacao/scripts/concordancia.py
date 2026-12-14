@@ -265,8 +265,11 @@ with open(V / "05-stx6-fairfax-condicional/resultados/04_coloc_abf_condicional.c
         h5, h1 = nossoA[k]
         print(linha(f"{k[0]}, cond. {em}: H4 (p12 5e-6)", h5, float(d["H4_p12_5e6"]), 0.02))
         print(linha(f"{k[0]}, cond. {em}: H4 (p12 1e-5)", h1, float(d["H4_p12_1e5"]), 0.02))
-    for k in [("Fairfax repouso", "180994590"), ("Fairfax IFNγ 24 h", "181012797"),
-              ("Fairfax IFNγ 24 h", "181012797+180994590"), ("Fairfax LPS 2 h", "nada")]:
+    for k in [("Fairfax repouso", "nada"), ("Fairfax repouso", "180994590"),
+              ("Fairfax LPS 2 h", "nada"),
+              ("Fairfax IFNγ 24 h", "nada"), ("Fairfax IFNγ 24 h", "181012797"),
+              ("Fairfax IFNγ 24 h", "181012797+180994590"),
+              ("Fairfax LPS 24 h", "nada")]:
         if k not in vistos:
             falhas.append(f"05: {k} ausente")
 # Parte B: beta no líder
