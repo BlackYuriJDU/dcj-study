@@ -7,6 +7,11 @@ depois do Open Targets 26.12), e o cenário S3 da simulação foi acrescentado d
 **Revisão adversária independente:** feita em 14/12/2026 por um agente separado; achados e correções no §8.
 **Errata do plano:** PLANO.md §1 diz "alelo A" como alelo de risco; no GWAS o A tem β −0,149, então o alelo de
 risco é o **G**. O código orienta pelo sinal do z do GWAS e não foi afetado.
+**Não é pré-registro:** o plano foi fixado antes destas análises, mas três minutos depois de o PR #35 (commit
+3f3b657, 00:25 UTC) publicar os contrastes do Fairfax sem condicionar. Este autor não os tinha visto, mas não há
+como provar cegueira; por isso D é chamado aqui de "regra fixada antes de rodar", não de pré-registrado. A regra
+fixa (|z| ≥ 3) deixa os 8 contrastes nulos; o Bonferroni exato sobre 8 dá IFNγ − repouso p 0,040 e LPS 2 h − repouso
+p 0,245 (`resultados/d_interacao.tsv`).
 
 ## 1. Resposta curta
 
