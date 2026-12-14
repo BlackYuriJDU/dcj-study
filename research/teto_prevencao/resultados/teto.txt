@@ -1,0 +1,42 @@
+
+## principal (129 + STX6 + GAL3ST1): RR max 2.34 (em 0.20% da pop.), AUC 0.632
+  topo  1%: RR médio 2.07; 2.1% dos casos; risco de vida 1 em 3,387; ensaio 5a HR0,5: 1.7 mi pessoas
+  topo  5%: RR médio 1.85; 9.3% dos casos; risco de vida 1 em 3,778; ensaio 5a HR0,5: 1.9 mi pessoas
+  topo 10%: RR médio 1.77; 17.7% dos casos; risco de vida 1 em 3,959; ensaio 5a HR0,5: 2.0 mi pessoas
+  topo 25%: RR médio 1.59; 39.7% dos casos; risco de vida 1 em 4,406; ensaio 5a HR0,5: 2.2 mi pessoas
+  pop. geral 65+: 3.5 mi pessoas
+
+## betas encolhidos 25% (maldição do vencedor): RR max 2.13 (em 0.20% da pop.), AUC 0.627
+  topo  1%: RR médio 1.94; 1.9% dos casos; risco de vida 1 em 3,614; ensaio 5a HR0,5: 1.8 mi pessoas
+  topo  5%: RR médio 1.77; 8.9% dos casos; risco de vida 1 em 3,953; ensaio 5a HR0,5: 2.0 mi pessoas
+  topo 10%: RR médio 1.69; 16.9% dos casos; risco de vida 1 em 4,147; ensaio 5a HR0,5: 2.1 mi pessoas
+  topo 25%: RR médio 1.55; 38.7% dos casos; risco de vida 1 em 4,523; ensaio 5a HR0,5: 2.2 mi pessoas
+  pop. geral 65+: 3.5 mi pessoas
+
+## otimista (+ chr16 sugestivo): RR max 3.54 (em 0.00% da pop.), AUC 0.637
+  topo  1%: RR médio 2.35; 2.3% dos casos; risco de vida 1 em 2,985; ensaio 5a HR0,5: 1.5 mi pessoas
+  topo  5%: RR médio 2.01; 10.1% dos casos; risco de vida 1 em 3,482; ensaio 5a HR0,5: 1.7 mi pessoas
+  topo 10%: RR médio 1.85; 18.5% dos casos; risco de vida 1 em 3,793; ensaio 5a HR0,5: 1.9 mi pessoas
+  topo 25%: RR médio 1.62; 40.6% dos casos; risco de vida 1 em 4,308; ensaio 5a HR0,5: 2.1 mi pessoas
+  pop. geral 65+: 3.5 mi pessoas
+
+## alelo de risco invertido (frequência 1 - EAF em STX6 e GAL3ST1): RR max 1.98 (em 1.62% da pop.), AUC 0.632
+  topo  1%: RR médio 1.98; 2.0% dos casos; risco de vida 1 em 3,536; ensaio 5a HR0,5: 1.8 mi pessoas
+  topo  5%: RR médio 1.79; 8.9% dos casos; risco de vida 1 em 3,917; ensaio 5a HR0,5: 1.9 mi pessoas
+  topo 10%: RR médio 1.73; 17.3% dos casos; risco de vida 1 em 4,046; ensaio 5a HR0,5: 2.0 mi pessoas
+  topo 25%: RR médio 1.58; 39.5% dos casos; risco de vida 1 em 4,429; ensaio 5a HR0,5: 2.2 mi pessoas
+  pop. geral 65+: 3.5 mi pessoas
+
+## só códon 129: RR max 1.58 (em 10.54% da pop.), AUC 0.614
+  topo  1%: RR médio 1.58; 1.6% dos casos; risco de vida 1 em 4,422; ensaio 5a HR0,5: 2.2 mi pessoas
+  topo  5%: RR médio 1.58; 7.9% dos casos; risco de vida 1 em 4,422; ensaio 5a HR0,5: 2.2 mi pessoas
+  topo 10%: RR médio 1.58; 15.8% dos casos; risco de vida 1 em 4,422; ensaio 5a HR0,5: 2.2 mi pessoas
+  topo 25%: RR médio 1.44; 36.0% dos casos; risco de vida 1 em 4,857; ensaio 5a HR0,5: 2.4 mi pessoas
+  pop. geral 65+: 3.5 mi pessoas
+
+## teto generoso (129 com o dobro do log RR + chr16): RR max 4.70 (em 0.00% da pop.), AUC 0.707
+  topo  1%: RR médio 2.97; 3.0% dos casos; risco de vida 1 em 2,355; ensaio 5a HR0,5: 1.2 mi pessoas
+  topo  5%: RR médio 2.49; 12.5% dos casos; risco de vida 1 em 2,808; ensaio 5a HR0,5: 1.4 mi pessoas
+  topo 10%: RR médio 2.27; 22.7% dos casos; risco de vida 1 em 3,081; ensaio 5a HR0,5: 1.5 mi pessoas
+  topo 25%: RR médio 1.95; 48.7% dos casos; risco de vida 1 em 3,594; ensaio 5a HR0,5: 1.8 mi pessoas
+  pop. geral 65+: 3.5 mi pessoas

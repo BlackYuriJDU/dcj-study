@@ -2,7 +2,7 @@
 
 One row per result, with what kind of result it is. **Reproduction** means a published result recovered from public data. **Extension** means a new analysis of public data that goes beyond the source papers. **Hypothesis** means an exploratory signal that needs an independent test. Nothing here has had human peer review yet ([issue #5](https://github.com/BlackYuriJDU/dcj-study/issues/5)).
 
-Last updated 13 December 2026. The full numbers and caveats are in the linked reports, most of which are in Portuguese.
+Last updated 14 December 2026. The full numbers and caveats are in the linked reports, most of which are in Portuguese.
 
 ## sCJD genetics (GWAS GCST90001389)
 
@@ -17,6 +17,7 @@ Last updated 13 December 2026. The full numbers and caveats are in the linked re
 | The PRNP locus signal is compatible with codon 129 alone | Extension | Second free SNP: empirical p = 0.78 | Limited power from a 503-person panel | [`research/onda2_prnp/RELATORIO.md`](research/onda2_prnp/RELATORIO.md) |
 | A cerebellar PRNP eQTL independent of codon 129 shows no risk increase | Hypothesis (exploratory, null-compatible) | OR 0.93–0.94 per SD of expression, p 0.07–0.11, conditional on codon 129 | Imputed variant; nominal only | [`research/onda2_prnp/RELATORIO.md`](research/onda2_prnp/RELATORIO.md) |
 | STX6 and GAL3ST1 credible sets colocalize with brain-imaging GWAS more often than matched disease loci | Extension (pre-registered control of an earlier observation) | 2 of 3 observed vs 0.26 expected; P = 0.017 | The hypothesis came from the same data | [`research/taxa_base_imagem/`](research/taxa_base_imagem/) |
+| With the known common loci, genetics concentrates little sCJD risk, so a genotype-recruited prevention trial is not feasible | Extension (feasibility calculation; not blind-checked yet) | Top 1% genetic risk: about 2× average (3× in the most generous scenario), AUC 0.63; a 5-year trial with a 50% effect would need over 1 million participants | Codon-129 genotype risks come from a model fitted to the same GWAS; European ancestry only; lifetime risk is an approximation | [`research/teto_prevencao/RELATORIO.md`](research/teto_prevencao/RELATORIO.md) |
 
 ## Expression and blood signatures
 
