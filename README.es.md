@@ -63,7 +63,7 @@ El análisis de células estimuladas se eligió después de ver Open Targets, as
 
 ## ¿Puede la genética elegir a quién proteger? (diciembre de 2026, aún sin verificación ciega)
 
-Un cálculo de viabilidad, no un hallazgo biológico. Con los loci comunes conocidos (codón 129 de PRNP, STX6, GAL3ST1), el 1% con mayor riesgo genético tiene solo unas 2 veces el riesgo medio de sCJD (3 veces en el escenario más generoso; AUC 0,63). Un ensayo de prevención de 5 años reclutado por genotipo necesitaría más de un millón de participantes, aunque la intervención redujera el riesgo a la mitad. La prevención en la sCJD depende, por tanto, de un biomarcador preclínico o de una intervención muy segura, no de más SNP comunes. Informe: [`research/teto_prevencao`](research/teto_prevencao/RELATORIO.md) (en portugués).
+Un cálculo de viabilidad, no un hallazgo biológico. Con los loci comunes conocidos (codón 129 de PRNP, STX6, GAL3ST1), el 1% con mayor riesgo genético tiene solo unas 2 veces el riesgo medio de sCJD (3 veces en el escenario más generoso; AUC 0,63). Un ensayo de prevención de 5 años reclutado por genotipo necesitaría más de un millón de participantes, aunque la intervención redujera el riesgo a la mitad. Dentro de los loci modelados, la prevención en la sCJD depende, por tanto, de un biomarcador preclínico o de una intervención muy segura. Estos loci no acotan el efecto de SNP comunes aún no descubiertos. Informe: [`research/teto_prevencao`](research/teto_prevencao/RELATORIO.md) (en portugués).
 ## Cómo reproducirlo
 
 Python 3.12+ y cerca de 1 GB de disco.

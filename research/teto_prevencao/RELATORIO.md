@@ -32,13 +32,14 @@ Nos 10% de maior risco o RR médio é 1,8 (17,7% dos casos); nos 25%, 1,6 (39,7%
 1. A genética comum conhecida concentra pouco o risco da sCJD: o 1% de maior risco tem cerca de 2 vezes o risco médio, e mesmo no cenário mais generoso fica em 3 vezes. A ordem de grandeza não muda em nenhuma sensibilidade.
 2. Um ensaio de prevenção recrutado só por genótipo precisaria de **mais de um milhão de participantes** acompanhados por 5 anos, mesmo com eficácia de 50%. Isso não é viável hoje.
 3. Para comparação, na doença genética há marcador de conversão iminente: em 94 portadores de E200K, todos os 11 que adoeceram tiveram RT-QuIC positivo no líquor antes do início, com mediana de 2 anos (Mok 2026, medRxiv, PMID 43060742, sem revisão por pares). Não encontramos marcador equivalente para a sCJD.
-4. **Consequência estratégica:** na sCJD a prevenção (inclusive qualquer "vacina") não depende de achar mais SNPs comuns. Depende de (a) um biomarcador pré-clínico de semeadura em tecido acessível, que defina quem está em conversão, ou (b) uma intervenção tão segura e barata que justifique uso amplo. Enquanto isso não existir, o caminho realista para a sCJD é tratar cedo quem já tem sintomas, o que torna o **atraso diagnóstico** um alvo de primeira ordem.
+4. **Consequência estratégica.** Dentro do escopo modelado (códon 129, *STX6*, *GAL3ST1* e o sinal sugestivo do chr16), a prevenção na sCJD (inclusive qualquer "vacina") não se viabiliza por genótipo. Estes loci **não limitam** o efeito de SNPs comuns ainda não descobertos: se o GWAS crescer e achar novos loci, estes números mudam, e a variância explicada hoje é a que temos. Dado o escopo modelado, a prevenção depende de (a) um biomarcador pré-clínico de semeadura em tecido acessível, que defina quem está em conversão, ou (b) uma intervenção tão segura e barata que justifique uso amplo. Enquanto isso não existir, o caminho realista para a sCJD é tratar cedo quem já tem sintomas, o que torna o **atraso diagnóstico** um alvo de primeira ordem.
 
 ## Limitações
 
 - Os riscos do códon 129 vêm de um modelo ajustado aos z do mesmo GWAS, não de contagens de genótipos publicadas; o cenário "teto generoso" cobre um efeito bem maior.
 - Só ancestralidade europeia. Variantes raras do *PRNP* não entram (definem a doença genética, outra população).
 - Risco de vida e incidência são aproximações dos EUA; ignoramos mortalidade competitiva e a curva etária fina.
+- O cálculo cobre só os loci modelados. Loci comuns ainda não descobertos poderiam concentrar mais o risco; nada aqui exclui isso, e o GWAS atual (4.110 casos) tem poder limitado para efeitos pequenos.
 - O modelo multiplicativo sem interação é premissa; interação forte entre loci mudaria os números, mas não há evidência dela no GWAS publicado.
 
 ## Reproduzir
@@ -47,6 +48,6 @@ Nos 10% de maior risco o RR médio é 1,8 (17,7% dos casos); nos 25%, 1,6 (39,7%
 make dados-gwas
 .venv/bin/python -I research/teto_prevencao/scripts/teto_genetico.py \
   pipeline/data/GCST90001389_buildGRCh37.tsv.gz research/onda2_prnp/dados/sombra_resumo.json \
-  research/teto_prevencao/resultados/teto
+  research/teto_prevencao/resultados/teto      # escreve teto.json e teto.txt
 .venv/bin/python -m pytest tests/test_teto_prevencao.py -q
 ```

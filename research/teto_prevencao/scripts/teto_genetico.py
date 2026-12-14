@@ -117,6 +117,10 @@ if __name__ == '__main__':
         c['ensaio_populacao_geral_65mais'] = ensaio(1.0, inc65)
         res['cenarios'][nome] = c
     json.dump(res, open(out + '.json', 'w'), indent=1, ensure_ascii=False)
+    txt = open(out + '.txt', 'w')                    # mesmo texto do stdout, versionado
+    def print(*a, **k):                              # noqa: A001
+        import builtins
+        builtins.print(*a, **k); builtins.print(*a, **{**k, 'file': txt})
     for nome, c in res['cenarios'].items():
         print(f"\n## {nome}: RR max {c['rr_max']:.2f} (em {100*c['fracao_pop_rr_max']:.2f}% da pop.), AUC {c['auc']:.3f}")
         for k, t in c['topos'].items():
@@ -124,3 +128,4 @@ if __name__ == '__main__':
             print(f"  topo {k:>3}: RR médio {t['rr_medio']:.2f}; {100*t['fracao_casos']:.1f}% dos casos; "
                   f"risco de vida 1 em {1/t['risco_vida_central']:,.0f}; ensaio 5a HR0,5: {e['n_participantes']/1e6:.1f} mi pessoas")
         print(f"  pop. geral 65+: {c['ensaio_populacao_geral_65mais']['n_participantes']/1e6:.1f} mi pessoas")
+    txt.close()
