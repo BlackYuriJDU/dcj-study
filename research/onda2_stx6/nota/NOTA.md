@@ -101,8 +101,9 @@ O ABF chega a 0,8 com frequência igual ou maior que a do SuSiE em todas as cél
 é mais permissivo e chama mais colocalizações quando as causais são distintas mas em LD moderado. No S3 de Salmonella o λ conjunto
 do líder do GWAS é quase 0 (a condicional dá −0,69), então S3 ≈ S2 ali; S3 só é informativo no IFNγ.
 
-A simulação usa o mesmo LD na geração e no ajuste. Nos dados reais o LD da amostra difere do painel, o que reduz o
-poder real: os números são um teto.
+A simulação usa o mesmo LD na geração e no ajuste. Os números valem, portanto, sob LD
+da amostra igual ao do painel. Nos dados reais o LD da amostra difere do painel; esse descasamento não foi
+simulado, então não se sabe quanto (nem em que direção) ele muda o poder e as taxas de S2.
 
 ### Q4 (D): interação com o estímulo — `resultados/d_interacao.tsv`
 
