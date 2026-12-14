@@ -12,6 +12,7 @@ Só biblioteca padrão. Lê:
   - verificacao/01-prnp/resultados/p2_eqtl_by_dataset.csv  x  valores do GABARITO.md (PR #27)
   - verificacao/03-stx6-coloc-susie/resultados/*.csv  x  valores do GABARITO.md (PR #28)
   - verificacao/04-stx6-susie-estimulados/resultados/*.csv  x  research/onda2_stx6/resultado_susie.tsv (PR #31)
+  - verificacao/05-stx6-fairfax-condicional/resultados/*.csv  x  research/onda2_stx6/resultado_condicional.tsv (PR #35)
 Sai com código 1 se algum valor passar da tolerância declarada no gabarito.
 """
 import csv
@@ -229,6 +230,86 @@ for q, nome in NOMES4.items():
             continue
         print(linha(f"{nome}: coloc.susie H3 (eQTL {hit})", float(h3), float(d["susie_H3"]), 0.05))
         print(linha(f"{nome}: coloc.susie H4 (eQTL {hit})", float(h4), float(d["susie_H4"]), 0.05))
+
+# ---------------------------------------------------------------- pacote 05
+print("\n## 05 · Fairfax condicional e efeito por estímulo (STX6)\n")
+print("Compara o coloc ABF condicionado (H4, dois p12), o beta no líder sem condicionar e condicionado, "
+      "e o teste padronizado com condicionamento comum (z da diferença). Tolerância: 0,02 em PP e z, 0,002 em beta.\n")
+print(CAB)
+secoes = {}
+atual = None
+with open(RAIZ / "research/onda2_stx6/resultado_condicional.tsv", encoding="utf-8") as f:
+    for ln in f:
+        ln = ln.rstrip("\n")
+        if ln.startswith("## "):
+            atual = ln.split(":")[0][3:]
+            secoes[atual] = []
+        elif ln and atual:
+            secoes[atual].append(ln.split("\t"))
+# Parte A: (conjunto, condicionado_em) -> (H4 5e-6, H4 1e-5)
+nossoA = {}
+for r in secoes["Parte A"][1:]:
+    nossoA[(r[0], r[1])] = (float(r[9]), float(r[11]))
+CHAVE05 = {"Fairfax repouso": "Fairfax repouso", "Fairfax LPS 2 h": "Fairfax LPS 2 h",
+           "Fairfax IFNγ 24 h": "Fairfax IFNγ 24 h", "Fairfax LPS 24 h": "Fairfax LPS 24 h"}
+with open(V / "05-stx6-fairfax-condicional/resultados/04_coloc_abf_condicional.csv", encoding="utf-8") as f:
+    vistos = set()
+    for d in csv.DictReader(f):
+        if d["conjunto"] not in CHAVE05:
+            continue  # Nedelec: LD não serve, os dois lados concordam que não se interpreta
+        em = "nada" if d["condicionado_em"] == "—" else "+".join(x.split("_")[0] for x in d["condicionado_em"].split("+"))
+        k = (d["conjunto"], em)
+        if k not in nossoA or k in vistos:
+            continue
+        vistos.add(k)
+        h5, h1 = nossoA[k]
+        print(linha(f"{k[0]}, cond. {em}: H4 (p12 5e-6)", h5, float(d["H4_p12_5e6"]), 0.02))
+        print(linha(f"{k[0]}, cond. {em}: H4 (p12 1e-5)", h1, float(d["H4_p12_1e5"]), 0.02))
+    for k in [("Fairfax repouso", "nada"), ("Fairfax repouso", "180994590"),
+              ("Fairfax LPS 2 h", "nada"),
+              ("Fairfax IFNγ 24 h", "nada"), ("Fairfax IFNγ 24 h", "181012797"),
+              ("Fairfax IFNγ 24 h", "181012797+180994590"),
+              ("Fairfax LPS 24 h", "nada")]:
+        if k not in vistos:
+            falhas.append(f"05: {k} ausente")
+# Parte B: beta no líder
+ROT05 = {"repouso": "Fairfax repouso", "LPS 2 h": "Fairfax LPS 2 h", "IFNγ 24 h": "Fairfax IFNγ 24 h",
+         "LPS 24 h": "Fairfax LPS 24 h"}
+nossoB = {r[0]: float(r[1]) for r in secoes["Parte B"][1:5]}
+nossoB2 = {r[0]: float(r[2]) for r in secoes["Parte B2"][1:5]}
+VERS_B = {"sem condicionar": (nossoB, "beta no líder"),
+          "condicionado (primário)": (nossoB2, "beta no líder, condicionado")}
+deles_b = {}
+with open(V / "05-stx6-fairfax-condicional/resultados/06_efeito_no_lider_por_condicao.csv", encoding="utf-8") as f:
+    for d in csv.DictReader(f):
+        if d["versao"] in VERS_B and d["condicao"] in ROT05:
+            k = (d["condicao"], d["versao"])
+            if k in deles_b:
+                falhas.append(f"05: beta repetido {k}")
+            deles_b[k] = float(d["beta"])
+for cond, rot in ROT05.items():
+    for versao, (nosso, nome) in VERS_B.items():
+        if (cond, versao) not in deles_b:
+            falhas.append(f"05: beta ausente ({cond}, {versao})")
+            continue
+        print(linha(f"{rot}: {nome}", nosso[rot], deles_b[(cond, versao)], 0.002))
+# Parte C: teste padronizado
+nossoC = {(r[0], r[1].replace("Fairfax ", "").replace(" − repouso", "")): float(r[4]) for r in secoes["Parte C"][6:]}
+VERS = {"sem condicionar": "sem condicionar", "condicionado (comum: 180994590+181012797)": "comum"}
+with open(V / "05-stx6-fairfax-condicional/resultados/11_teste_padronizado_rho0.csv", encoding="utf-8") as f:
+    deles_c = {}
+    for d in csv.DictReader(f):
+        k = (VERS.get(d["versao"]), d["comparacao"].replace(" vs repouso", ""))
+        if k in deles_c:
+            falhas.append(f"05: contraste repetido {k}")
+        deles_c[k] = float(d["z"])
+for k in sorted(nossoC):
+    if k not in deles_c:
+        falhas.append(f"05: contraste ausente {k}")
+        continue
+    print(linha(f"{k[1]} − repouso ({k[0]}): z padronizado", nossoC[k], deles_c[k], 0.02))
+if len(nossoC) != 6:
+    falhas.append("05: o repositório não tem os 6 contrastes padronizados")
 
 print("\n## Resultado\n")
 if falhas:

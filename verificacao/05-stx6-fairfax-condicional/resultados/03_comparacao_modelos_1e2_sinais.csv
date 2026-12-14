@@ -1,0 +1,29 @@
+conjunto,modelo,variantes,chi2,contem_proxy_lider
+Fairfax IFNγ 24 h,melhor 1 sinal,181012229_A_G,45.6,FALSE
+Fairfax IFNγ 24 h,top1 par,181012229_A_G+180999351_T_C,73.4,FALSE
+Fairfax IFNγ 24 h,top2 par,181012797_C_T+180999351_T_C,73.3,FALSE
+Fairfax IFNγ 24 h,top3 par,181002479_C_T+180999351_T_C,73.2,FALSE
+Fairfax IFNγ 24 h,top4 par,181005093_T_C+180999351_T_C,73,FALSE
+Fairfax IFNγ 24 h,top5 par,181002748_G_C+180999351_T_C,72.9,FALSE
+Fairfax IFNγ 24 h,"melhor par com proxy do líder (r2>=0,8)",180957962_T_G+181017211_A_G,64.5,TRUE
+Fairfax repouso,melhor 1 sinal,180994590_G_A,51.1,FALSE
+Fairfax repouso,top1 par,180994590_G_A+180937117_T_C,55.9,FALSE
+Fairfax repouso,top2 par,180994590_G_A+180903173_C_T,55.6,FALSE
+Fairfax repouso,top3 par,180994590_G_A+180904063_T_A,55.6,FALSE
+Fairfax repouso,top4 par,181005024_A_C+180988391_C_T,54.9,FALSE
+Fairfax repouso,top5 par,180981696_G_C+180937117_T_C,54.9,FALSE
+Fairfax repouso,"melhor par com proxy do líder (r2>=0,8)",180958946_A_G+180994590_G_A,54.1,TRUE
+Fairfax LPS 2 h,melhor 1 sinal,180949628_C_A,31.3,FALSE
+Fairfax LPS 2 h,top1 par,180949628_C_A+180940588_T_C,43.1,TRUE
+Fairfax LPS 2 h,top2 par,180958946_A_G+180940588_T_C,43.1,TRUE
+Fairfax LPS 2 h,top3 par,180948574_A_G+180940588_T_C,42.9,TRUE
+Fairfax LPS 2 h,top4 par,180949131_T_C+180940588_T_C,42.9,TRUE
+Fairfax LPS 2 h,top5 par,180949780_T_G+180940588_T_C,42.6,TRUE
+Fairfax LPS 2 h,"melhor par com proxy do líder (r2>=0,8)",180949628_C_A+180940588_T_C,43.1,TRUE
+Nedelec Salmonella,melhor 1 sinal,180998570_A_G,50.8,FALSE
+Nedelec Salmonella,top1 par,180998570_A_G+180940588_T_C,86.3,FALSE
+Nedelec Salmonella,top2 par,180998570_A_G+180994590_G_A,72.4,FALSE
+Nedelec Salmonella,top3 par,181008916_T_C+180994590_G_A,72.3,FALSE
+Nedelec Salmonella,top4 par,180998570_A_G+181011166_G_A,71.1,FALSE
+Nedelec Salmonella,top5 par,181008916_T_C+181011166_G_A,71,FALSE
+Nedelec Salmonella,"melhor par com proxy do líder (r2>=0,8)",180943529_C_T+180998570_A_G,51.7,TRUE

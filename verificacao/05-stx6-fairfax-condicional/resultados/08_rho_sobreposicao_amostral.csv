@@ -1,0 +1,5 @@
+condicao,repouso,LPS 2 h,IFNγ 24 h,LPS 24 h
+repouso,1,0.26,0.62,0.21
+LPS 2 h,0.26,1,-0.1,0.2
+IFNγ 24 h,0.62,-0.1,1,0.51
+LPS 24 h,0.21,0.2,0.51,1

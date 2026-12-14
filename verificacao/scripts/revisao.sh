@@ -55,6 +55,8 @@ done
 cmp research/onda2_stx6/resultado.tsv "$TMP/resultado_novo.tsv"
 (cd research/onda2_stx6 && "$PY" -I scripts/coloc_susie_estimulados.py dados dados_estimulados) > "$TMP/resultado_susie_novo.tsv"
 cmp research/onda2_stx6/resultado_susie.tsv "$TMP/resultado_susie_novo.tsv"
+(cd research/onda2_stx6 && "$PY" -I scripts/condicional_fairfax.py dados_estimulados) > "$TMP/resultado_condicional_novo.tsv"
+cmp research/onda2_stx6/resultado_condicional.tsv "$TMP/resultado_condicional_novo.tsv"
 
 "$PY" -I verificacao/scripts/concordancia.py > "$TMP/concordancia.md"
 echo "revisao: todos os números conferem com o commit $REV."

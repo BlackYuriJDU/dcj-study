@@ -1,0 +1,13 @@
+condicao,n,versao,beta,se,z
+repouso,420,sem condicionar,0.1844,0.049,3.76
+repouso,420,condicionado (primário),0.0841,0.0516,1.63
+repouso,420,condicionado (comum: 180994590+181012797),0.055,0.0555,0.99
+LPS 2 h,256,sem condicionar,0.3593,0.0644,5.58
+LPS 2 h,256,condicionado (primário),0.3593,0.0644,5.58
+LPS 2 h,256,condicionado (comum: 180994590+181012797),0.3345,0.0728,4.59
+IFNγ 24 h,370,sem condicionar,0.4053,0.0617,6.57
+IFNγ 24 h,370,condicionado (primário),0.2849,0.0673,4.23
+IFNγ 24 h,370,condicionado (comum: 180994590+181012797),0.2217,0.0698,3.18
+LPS 24 h,325,sem condicionar,0.1026,0.06,1.71
+LPS 24 h,325,condicionado (primário),0.1026,0.06,1.71
+LPS 24 h,325,condicionado (comum: 180994590+181012797),0.0846,0.0679,1.25
