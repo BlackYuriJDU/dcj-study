@@ -87,7 +87,7 @@ do coloc.susie ≥ 0,8 (IC 95% de Wilson).
 
 | Conjunto | S1: variante compartilhada | S2: variante distinta (falso positivo) | S3 pós-plano: compartilhada + distinta | Leitura (regra) |
 |---|---|---|---|---|
-| Fairfax LPS 2 h | 0,84 (0,78–0,88) | 0,87 (0,82–0,91), acima do teto de 0,05 do plano: o líder do eQTL está em r 0,998 com o do GWAS, então S2 não é uma variante distinta | não se aplica | pela regra do plano, o falso positivo impede a leitura de poder; a exceção (S2 sem sentido em LD quase perfeito) é **pós-plano**. A grade (A) não depende disso |
+| Fairfax LPS 2 h | 0,84 (0,78–0,88) | 0,87 (0,82–0,91), acima do teto de 0,05 do plano: o líder do eQTL (180.949.628) está em r 0,998 com o do GWAS: são variantes distintas, mas indistinguíveis com esse LD, e a causal do GWAS é desconhecida | não se aplica | pela regra do plano, o falso positivo impede a leitura de poder; a exceção (S2 sem sentido em LD quase perfeito) é **pós-plano**. A grade (A) não depende disso |
 | Fairfax IFNγ 24 h | 0,99 (0,96–1,00) | 0,00 (0,00–0,02) | 0,64 (0,57–0,70) | regra do plano: o nulo pesa contra **um** sinal compartilhado. Leitura secundária (S3): com mais de um sinal, perder o compartilhado é plausível |
 | Nedelec Listeria | 0,43 (0,36–0,49) | 0,10 (0,06–0,14) | 0,21 | **não informativa**; falso positivo acima de 0,05, a regra não vale |
 | Nedelec Salmonella | 0,90 (0,85–0,93) | 0,04 (0,02–0,08) | 0,13 | informativa pela regra; mas B mostra LD inadequado (§1 item 4) |
@@ -175,7 +175,8 @@ exaustiva; suplementos não foram lidos.
 ## 7. Reprodução
 
 ```
-source .venv/bin/activate              # depois de `make install`; os scripts usam numpy
+make install && make dados-gwas        # dependências e o arquivo do GWAS (fora do git)
+source .venv/bin/activate              # os scripts usam numpy
 cd research/onda2_stx6/nota
 python3 a_grade_sensibilidade.py     # ~20 s com 4 núcleos
 python3 b_condicional.py             # ~20 s
