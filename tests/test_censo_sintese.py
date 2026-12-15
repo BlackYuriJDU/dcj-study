@@ -246,3 +246,56 @@ def test_gate_perfil_sintese():
     for fora in ("research/censo/planos/GSE214374.md", "research/censo/GSE214374/RELATORIO.md",
                  "pipeline/x.py", "corpus/numbers.json", "requirements.txt", "tests/test_docs_i18n.py"):
         assert gc.fora_da_allowlist([fora], pad) == [fora], fora
+
+
+VERIF = BASE / "verificacao" / "06-censo-scjd"
+
+
+def test_pacote_cego_arquivos_e_sha256():
+    """PROMPTS.md do pacote 06: cada arquivo listado existe no repositório com o sha256 citado."""
+    prompts = (VERIF / "PROMPTS.md").read_text(encoding="utf-8")
+    linhas = re.findall(r"^\| `([\w.\-]+)` \| (.+?) \| `([0-9a-f]{64})` \|$", prompts, flags=re.M)
+    assert len(linhas) == 10
+    manifesto = (CENSO / "GSE214374" / "dados" / "MANIFESTO.tsv").read_text(encoding="utf-8")
+    for nome, origem, h in linhas:
+        m = re.match(r"`(research/censo/[\w/]+/)`", origem)
+        if m:
+            assert hashlib.sha256((BASE / m.group(1) / nome).read_bytes()).hexdigest() == h, nome
+        else:
+            assert nome == "GSE214374_processed_data_files.tar.gz" and f"{nome}\t" in manifesto and h in manifesto
+    pb = CENSO / "GSE214374" / "dados" / "GSE214374_pseudobulk_contagens.tsv.gz"
+    assert hashlib.sha256(pb.read_bytes()).hexdigest() in prompts
+    # os prompts não trazem a resposta
+    gab = (VERIF / "GABARITO.md").read_text(encoding="utf-8")
+    for numero in re.findall(r"-?\d+\.\d{3}", gab):
+        assert numero not in prompts, numero
+
+
+def test_gabarito_bate_com_os_resultados():
+    gab = (VERIF / "GABARITO.md").read_text(encoding="utf-8")
+    g = lambda v, n=3: f"{v:.{n}f}"
+    a, b, c = res("GSE124571"), res("GSE214373"), res("GSE214374")
+    pa, pb, pc = a["primario"], b["primario"], c["primario"]
+    assert (f"Δ = {g(pa['diff'])} log2, IC 95% [{g(pa['ic_inf'])}; {g(pa['ic_sup'])}], p = {g(pa['p'], 4)}; "
+            f"d = {g(pa['d_observado'])}; MDE = {g(pa['mde_d'])} DP = {g(pa['mde_log2'])} log2") in gab
+    assert f"`{a['replica_excluida']}`, réplica de `{a['replica_de']}`" in gab
+    for gene, v in a["familia"].items():
+        assert (f"{gene}: Δ = {g(v['diff'])}, IC 95% [{g(v['ic_inf'])}; {g(v['ic_sup'])}], p = {g(v['p'], 4)}, "
+                f"q (BH, 2 testes) = {g(v['q_bh'], 4)}") in gab
+    for p, r in ((pb, b), (pc, c)):
+        mde = p.get("mde_dp", r["mde_dp"])
+        assert (f"Δ = {g(p['diff'])}, IC 95% [{g(p['ic_inf'])}; {g(p['ic_sup'])}], p (Welch) = {g(p['p'], 4)}; "
+                f"permutação exata p = {g(p['p_perm'], 4)} ({p['n_perm']} divisões); d = {g(p['d'])}; "
+                f"MDE = {g(mde)} DP") in gab
+        assert f"{r['n_up_usados']} up e {r['n_down_usados']} down" in gab and r["ausentes"] == ["FLJ20489"]
+    assert f"Via sinônimo único: {len(b['via_sinonimo'])} ({', '.join(b['via_sinonimo'])})" in gab
+    for t, r in c["familia"].items():
+        assert (f"{t} ({r['n_up']} up / {r['n_down']} down): Δ = {g(r['diff'])}, IC 95% [{g(r['ic_inf'])}; "
+                f"{g(r['ic_sup'])}], p = {g(r['p'], 4)}, q = {g(r['q'], 4)}") in gab
+    s2 = c["sensibilidades"]["s2_ajuste_sexo_idade"]
+    assert (f"coeficiente do grupo {g(s2['coef'])}, IC 95% [{g(s2['ic_inf'])}; {g(s2['ic_sup'])}], "
+            f"p = {g(s2['p'], 4)}, gl = {s2['gl']}") in gab
+    with open(CENSO / "GSE214374" / "resultados" / "nucleos_por_doador.tsv", newline="", encoding="utf-8") as fh:
+        nuc = [int(r["n_nucleos"]) for r in csv.DictReader(fh, delimiter="\t")]
+    assert f"{sum(nuc)} núcleos nos 26 doadores (de {min(nuc)} a {max(nuc)} por doador)" in gab
+    assert c["qc"]["sexo_discordantes"] == ["56943"] and "o doador 56943 (declarado M)" in gab

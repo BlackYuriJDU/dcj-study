@@ -56,6 +56,7 @@ ALLOW_SINTESE = ALLOW_CONSOLIDACAO + [
     "CORRECOES.md", "FINDINGS.md", "README.md", "README.pt-BR.md", "README.es.md",
     "docs/en/developers.md", "docs/pt-BR/desenvolvedores.md", "docs/es/desarrolladores.md",
     "docs/en/scientists.md", "docs/pt-BR/cientistas.md", "docs/es/cientificos.md",
+    "verificacao/README.md", "verificacao/06-censo-scjd/*",   # pacote da verificação cega (PR 5)
 ]
 PROIBIDO = ["pipeline/*", "preprint/*", "corpus/*", "requirements.txt"]
 
