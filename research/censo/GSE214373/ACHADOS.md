@@ -29,13 +29,13 @@ Registro local por zero-conflito (PROTOCOLO §5, §8). A consolidação em `ACHA
 - **Alcance:** a análise trata as linhas como genes (`MAPEAMENTO.md`). Não muda nenhum número.
 - **Teste:** `test_d1_ids_sao_genes`.
 
-## CI-1 — Correção interna: "idade e PMI não existem no GEO"
+## CI-1 — Correção interna: idade e PMI dados como ausentes do GEO
 
 - **Tipo:** `correcao_interna`. **Estado:** `candidato` (para `IMPACTO.md` e `CORRECOES.md` na consolidação).
 - **Antes** (commit `00b9955`, `RELATORIO.md`, "Desenho e unidade"): "Idade, intervalo post-mortem, RIN e lote **não** existem por amostra no GEO".
-- **Depois:** idade e PMI não existem nesta série, mas o GEO os publica por doador no manifesto da subsérie irmã GSE214374. O texto foi corrigido. O uso desses dados fica para o PR do GSE214374 (Emenda 1, revertida).
+- **Depois:** idade e PMI não existem nesta série, mas o GEO os publica por doador no manifesto da subsérie irmã GSE214374 (`GSE214374_sample_manifest.csv.gz`, sha256 `b7be35a9d0b0528ee193516f38e419bdbf636b6f72668efdc932c6344e0dfb3c`, versionado no commit `9b20b26` e retirado no `a398c73`). O texto foi corrigido. O uso desses dados fica para o PR do GSE214374 (Emenda 1, revertida).
 - **Alcance:** nenhum número deste PR muda. A sensibilidade 3 segue com grupo + sexo.
-- **Teste:** `test_emenda1_revertida`.
+- **Teste:** `test_emenda1_revertida` (confere a frase corrigida no `RELATORIO.md`).
 
 ## TE-1 — Teto de evidência (para `IMPACTO.md` na consolidação)
 

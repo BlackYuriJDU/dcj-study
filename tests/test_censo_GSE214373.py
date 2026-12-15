@@ -196,6 +196,10 @@ def test_emenda1_revertida(recalculo, relatorio):
     assert "covariaveis_manifesto" not in out
     assert "## Emenda 1 (2026-12-15) — revertida por decisão do mantenedor" in relatorio
     assert "**O mantenedor decidiu reverter (2026-12-15).**" in relatorio
+    # CI-1: a frase errada da primeira versão está corrigida e registrada
+    assert 'A primeira versão deste relatório dizia "não existem por amostra no GEO", o que estava errado' in relatorio
+    assert "- Idade, intervalo post-mortem (PMI), RIN e lote **não** existem por amostra nesta série." in relatorio
+    assert "Idade e PMI não ajustados" in relatorio and "70,4 anos nos sCJD e de 83,7 nos controles" in relatorio
     textos = {"RELATORIO.md": relatorio,
               "ACHADOS.md": (BASE / "ACHADOS.md").read_text(encoding="utf-8"),
               "ATLAS.tsv": (BASE / "ATLAS.tsv").read_text(encoding="utf-8")}
@@ -288,6 +292,9 @@ def test_d1_complexidade_biblioteca(recalculo, relatorio):
                    f"({fmt(corr['53846'], 3)}; nos outros, {fmt(min(outros_corr), 2)}–{fmt(max(outros_corr), 2)})",
                    f"cerca de {round(min(outros_fator) / r56)} a {round(max(outros_fator) / r56)} vezes"):
         assert trecho in achados, trecho
+    esc = out["escores"]
+    assert max(esc, key=esc.get) == "53846"
+    assert f"É também o maior escore da assinatura ({fmt(esc['53846'], 3)})" in achados
     md = out["qc"]["genes_detectados_mediana"]
     for trecho in (f"mediana de {br(int(md['sCJD']))} contra {br(int(md['controle']))}",
                    f"56093 tem {round(100 * c['56093']['frac_top3'])}% das contagens em 3 loci",
