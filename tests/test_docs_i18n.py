@@ -149,9 +149,14 @@ def test_guias_nao_apresentam_colocalizacao_como_causa(lang):
 # ------------------------------------------------------------------ contagem
 def test_contagem_de_testes_anunciada_e_real():
     """'195 tests' escrito à mão já divergiu da suíte (CHANGELOG dizia 196).
-    A contagem anunciada em cada texto tem de ser a coletada pelo pytest."""
+    A contagem anunciada em cada texto tem de ser a coletada pelo pytest.
+    Os testes do censo (tests/test_censo_*.py) ficam fora da contagem
+    anunciada: cada PR de dataset do censo acrescenta o seu e só pode tocar
+    research/censo/<ACC>/ e tests/test_censo_<ACC>.py (research/censo/PROTOCOLO.md
+    §8). Eles rodam no CI do mesmo jeito, sem skip."""
     saida = subprocess.run(
-        [sys.executable, "-m", "pytest", "--collect-only", "-q", "tests/"],
+        [sys.executable, "-m", "pytest", "--collect-only", "-q", "tests/",
+         "--ignore-glob=tests/test_censo_*.py"],
         capture_output=True, text=True, cwd=BASE).stdout
     m = re.search(r"(\d+) tests? collected", saida)
     assert m, f"não consegui ler a coleta do pytest:\n{saida[-500:]}"

@@ -25,7 +25,10 @@ MEDRXIV-*.pdf_Zone.Identifier
 bioRxiv-*.pdf
 .venv/
 .opencode/
-.claude/
+.claude/*
+!.claude/skills/
+.claude/skills/*
+!.claude/skills/censo-scdj/
 .remember/
 .openscience/
 
