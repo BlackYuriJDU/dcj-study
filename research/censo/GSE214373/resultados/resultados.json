@@ -1,0 +1,408 @@
+{
+ "n_sCJD": 5,
+ "n_controle": 9,
+ "doadores": [
+  "53846",
+  "54466",
+  "54580",
+  "56093",
+  "56720",
+  "67094",
+  "67096",
+  "67097",
+  "67098",
+  "67099",
+  "67104",
+  "67105",
+  "67106",
+  "67109"
+ ],
+ "n_assinatura": 111,
+ "n_up_assinatura": 94,
+ "n_down_assinatura": 17,
+ "n_usados": 110,
+ "n_up_usados": 93,
+ "n_down_usados": 17,
+ "ausentes": [
+  "FLJ20489"
+ ],
+ "variancia_zero": [],
+ "via_sinonimo": [
+  "C5orf32",
+  "D4S234E",
+  "GPR56",
+  "HIST1H2BD",
+  "M6PRBP1",
+  "PGCP",
+  "PHB",
+  "RAB7L1",
+  "SLC9A3R1",
+  "VIL2"
+ ],
+ "mde_dp": 1.7026909811923143,
+ "primario": {
+  "diff": 0.8574653695468178,
+  "t": 2.3109037149826546,
+  "gl": 6.185252000609648,
+  "p": 0.058912589972385916,
+  "ic_inf": -0.043914971673231995,
+  "ic_sup": 1.7588457107668676,
+  "d": 1.4401217805341398,
+  "sd_combinado": 0.5954117083270449,
+  "mde_dp": 1.7026909811923143,
+  "mde_escala": 1.0138021458647681,
+  "p_perm": 0.01948051948051948,
+  "n_perm": 2002,
+  "tost_delta_escala": 0.47632936666163594,
+  "tost_p": 0.8285901000487231,
+  "validado": false,
+  "tost_atingivel": false
+ },
+ "escores": {
+  "53846": 1.7160734777402469,
+  "54466": 0.16648894746563198,
+  "54580": 0.33819497492396255,
+  "56093": -0.21469001244238806,
+  "56720": 0.7500713001416048,
+  "67094": -0.17389680119850082,
+  "67096": -1.1272131049608085,
+  "67097": -0.7208117909831624,
+  "67098": -0.3281619924227068,
+  "67099": 0.4673211200326576,
+  "67104": -0.10346796717419043,
+  "67105": 0.2763837876219408,
+  "67106": -0.7884928067268944,
+  "67109": -0.2577991320173917
+ },
+ "familia": {
+  "endossomo": {
+   "diff": 1.0486552124535693,
+   "t": 2.5422381031913273,
+   "gl": 7.094427690302377,
+   "p": 0.03811270525407996,
+   "ic_inf": 0.07589009564232074,
+   "ic_sup": 2.021420329264818,
+   "d": 1.504068845115793,
+   "sd_combinado": 0.6972122425505309,
+   "mde_dp": 1.7026909811923143,
+   "mde_escala": 1.1871369973676573,
+   "n_genes": 14,
+   "n_up": 9,
+   "n_down": 5,
+   "q": 0.07481755146557592
+  },
+  "lisossomo": {
+   "diff": 0.8352486105239785,
+   "t": 2.1097124383435406,
+   "gl": 6.662525969076378,
+   "p": 0.07481755146557592,
+   "ic_inf": -0.11062030272835266,
+   "ic_sup": 1.7811175237763095,
+   "d": 1.2775149204202532,
+   "sd_combinado": 0.6538073232437973,
+   "mde_dp": 1.7026909811923143,
+   "mde_escala": 1.113231832724702,
+   "n_genes": 20,
+   "n_up": 17,
+   "n_down": 3,
+   "q": 0.07481755146557592
+  },
+  "exossomo_extracelular": {
+   "diff": 0.8135681435210849,
+   "t": 2.3074040621666123,
+   "gl": 6.09458023841542,
+   "p": 0.05981806697845242,
+   "ic_inf": -0.045953947392787464,
+   "ic_sup": 1.6730902344349572,
+   "d": 1.4464412395683022,
+   "sd_combinado": 0.5624619384911194,
+   "mde_dp": 1.7026909811923143,
+   "mde_escala": 0.9576988699327752,
+   "n_genes": 90,
+   "n_up": 79,
+   "n_down": 11,
+   "q": 0.07481755146557592
+  }
+ },
+ "sensibilidades": {
+  "s1_so_up": {
+   "diff": -0.6084288202831185,
+   "t": -0.9480240402327385,
+   "gl": 4.184586897912289,
+   "p": 0.39458634943939414,
+   "ic_inf": -2.3597385095994428,
+   "ic_sup": 1.1428808690332057,
+   "d": -0.7138143658656895,
+   "sd_combinado": 0.8523628122071163,
+   "mde_dp": 1.7026909811923143,
+   "mde_escala": 1.4513104730487751
+  },
+  "s2_ponderado": {
+   "diff": 0.6013724156268379,
+   "t": 2.0966516949605793,
+   "gl": 7.058816185576765,
+   "p": 0.07390738531192059,
+   "ic_inf": -0.07571733626435417,
+   "ic_sup": 1.2784621675180299,
+   "d": 1.2427205101121994,
+   "sd_combinado": 0.4839160621663376,
+   "mde_dp": 1.7026909811923143,
+   "mde_escala": 0.8239595147047223
+  },
+  "s3_ajuste_sexo": {
+   "coef": 0.7910409963386603,
+   "se": 0.3648471426719143,
+   "gl": 11,
+   "t": 2.168143597194064,
+   "p": 0.05294806764216848,
+   "ic_inf": -0.01198215038406003,
+   "ic_sup": 1.5940641430613807,
+   "covariaveis": [
+    "sexo (GEO)"
+   ],
+   "ausentes": [
+    "idade",
+    "intervalo post-mortem",
+    "RIN",
+    "lote de sequenciamento"
+   ],
+   "regiao": "constante (córtex frontal nos 14)"
+  }
+ },
+ "qc": {
+  "tamanho_biblioteca": {
+   "53846": 29077879.0,
+   "54466": 22704906.0,
+   "54580": 23610847.0,
+   "56093": 30391375.0,
+   "56720": 18989141.0,
+   "67094": 19658071.0,
+   "67096": 31066715.0,
+   "67097": 45283580.0,
+   "67098": 43641270.0,
+   "67099": 32183402.0,
+   "67104": 28820612.0,
+   "67105": 29649999.0,
+   "67106": 34633319.0,
+   "67109": 24307336.0
+  },
+  "n_genes_correlacao": 4303,
+  "corr_mediana": 0.9107390654208645,
+  "corr_max": 0.9871747294722794,
+  "corr_max_par": [
+   "67097",
+   "67106"
+  ],
+  "corr_min": 0.5298365063019626,
+  "sexo": {
+   "53846": {
+    "declarado": "F",
+    "xist_log2cpm": 6.655857573250808,
+    "y_log2cpm": 0.0,
+    "inferido": "F"
+   },
+   "54466": {
+    "declarado": "F",
+    "xist_log2cpm": 8.264431506008604,
+    "y_log2cpm": 0.008883086895499081,
+    "inferido": "F"
+   },
+   "54580": {
+    "declarado": "M",
+    "xist_log2cpm": 0.17256463402492908,
+    "y_log2cpm": 3.912051154854637,
+    "inferido": "M"
+   },
+   "56093": {
+    "declarado": "F",
+    "xist_log2cpm": 2.5693965076420864,
+    "y_log2cpm": 0.0,
+    "inferido": "F"
+   },
+   "56720": {
+    "declarado": "F",
+    "xist_log2cpm": 8.510701670701657,
+    "y_log2cpm": 0.021154808953963287,
+    "inferido": "F"
+   },
+   "67094": {
+    "declarado": "M",
+    "xist_log2cpm": 0.6411451653818665,
+    "y_log2cpm": 4.3370248193489145,
+    "inferido": "M"
+   },
+   "67096": {
+    "declarado": "M",
+    "xist_log2cpm": 0.17473258860764387,
+    "y_log2cpm": 4.551476482896481,
+    "inferido": "M"
+   },
+   "67097": {
+    "declarado": "M",
+    "xist_log2cpm": 0.09254463076910557,
+    "y_log2cpm": 4.695568944890381,
+    "inferido": "M"
+   },
+   "67098": {
+    "declarado": "M",
+    "xist_log2cpm": 0.15648781135320497,
+    "y_log2cpm": 4.599047502817377,
+    "inferido": "M"
+   },
+   "67099": {
+    "declarado": "M",
+    "xist_log2cpm": 0.04414496400818221,
+    "y_log2cpm": 4.208720622296711,
+    "inferido": "M"
+   },
+   "67104": {
+    "declarado": "F",
+    "xist_log2cpm": 9.314292020745361,
+    "y_log2cpm": 0.0,
+    "inferido": "F"
+   },
+   "67105": {
+    "declarado": "F",
+    "xist_log2cpm": 9.314278554267492,
+    "y_log2cpm": 0.01367284878065671,
+    "inferido": "F"
+   },
+   "67106": {
+    "declarado": "F",
+    "xist_log2cpm": 9.08877225879956,
+    "y_log2cpm": 0.0,
+    "inferido": "F"
+   },
+   "67109": {
+    "declarado": "F",
+    "xist_log2cpm": 9.683260066264994,
+    "y_log2cpm": 0.008309123025689086,
+    "inferido": "F"
+   }
+  },
+  "sexo_discordantes": [],
+  "escore_deseq2_corr_pearson": 0.9488267552522538,
+  "escore_deseq2_d": 1.999092785614822,
+  "complexidade": {
+   "53846": {
+    "genes_detectados": 29071,
+    "frac_top3": 0.23227106763873664,
+    "bruto_sobre_deseq2": 0.5395019923645336
+   },
+   "54466": {
+    "genes_detectados": 34201,
+    "frac_top3": 0.2802729507006107,
+    "bruto_sobre_deseq2": 0.706455084364865
+   },
+   "54580": {
+    "genes_detectados": 37725,
+    "frac_top3": 0.167444649486738,
+    "bruto_sobre_deseq2": 0.810147521199831
+   },
+   "56093": {
+    "genes_detectados": 21771,
+    "frac_top3": 0.6225764382164347,
+    "bruto_sobre_deseq2": 0.05151935479791998
+   },
+   "56720": {
+    "genes_detectados": 35975,
+    "frac_top3": 0.15349841259275498,
+    "bruto_sobre_deseq2": 0.8311256030361347
+   },
+   "67094": {
+    "genes_detectados": 33169,
+    "frac_top3": 0.10444447982714072,
+    "bruto_sobre_deseq2": 1.142480081224398
+   },
+   "67096": {
+    "genes_detectados": 41387,
+    "frac_top3": 0.08750223510918358,
+    "bruto_sobre_deseq2": 1.5363692371717703
+   },
+   "67097": {
+    "genes_detectados": 44177,
+    "frac_top3": 0.07208710088734151,
+    "bruto_sobre_deseq2": 2.2280623145837355
+   },
+   "67098": {
+    "genes_detectados": 44707,
+    "frac_top3": 0.08816033538895637,
+    "bruto_sobre_deseq2": 2.353245905074199
+   },
+   "67099": {
+    "genes_detectados": 41843,
+    "frac_top3": 0.12195730581869499,
+    "bruto_sobre_deseq2": 1.4134391885689122
+   },
+   "67104": {
+    "genes_detectados": 40036,
+    "frac_top3": 0.1148492266576435,
+    "bruto_sobre_deseq2": 1.7018107229282238
+   },
+   "67105": {
+    "genes_detectados": 42534,
+    "frac_top3": 0.14048408568243123,
+    "bruto_sobre_deseq2": 1.4945083728949542
+   },
+   "67106": {
+    "genes_detectados": 42489,
+    "frac_top3": 0.08842522427607935,
+    "bruto_sobre_deseq2": 1.768622554883443
+   },
+   "67109": {
+    "genes_detectados": 42900,
+    "frac_top3": 0.07495375058788836,
+    "bruto_sobre_deseq2": 1.5830055500127354
+   }
+  },
+  "genes_detectados_mediana": {
+   "sCJD": 34201.0,
+   "controle": 42489.0
+  },
+  "corr_mediana_por_doador": {
+   "53846": 0.6470768837727043,
+   "54466": 0.9152677903632122,
+   "54580": 0.9034151750315054,
+   "56093": 0.7373690484507183,
+   "56720": 0.8980015282937666,
+   "67094": 0.9260889680682327,
+   "67096": 0.8891320681532359,
+   "67097": 0.9047264787312309,
+   "67098": 0.9154876427182043,
+   "67099": 0.9154876427182043,
+   "67104": 0.910784127357981,
+   "67105": 0.9189770795777433,
+   "67106": 0.9134052388803104,
+   "67109": 0.9354386965243737
+  },
+  "colunas_ordem_csv": [
+   "53846",
+   "54466",
+   "54580",
+   "56093",
+   "56720",
+   "67094",
+   "67096",
+   "67097",
+   "67098",
+   "67099",
+   "67104",
+   "67105",
+   "67106",
+   "67109"
+  ],
+  "mesma_ordem_csv_e_gsm": false
+ },
+ "miniml": {
+  "n_sample": 14,
+  "tags": [
+   "Sex",
+   "condition",
+   "tissue"
+  ]
+ },
+ "desenho_serie": [
+  "We selected 10 individuals from archived tissue collected by the National Prion Clinic. For our control group, we included frontal cortex samples from individuals with low-level AD pathology or pathological ageing provided by the Queen Square Brain Bank. These samples (N = 10) were matched for sex (male = 4 sCJD and 5 controls; female = 6 sCJD and 5 controls) but not age (mean age for sCJD = 70.4 years, SD = 8.6; mean age for controls = 83.7 years, SD = 8.6).",
+  "We were also able to source 3 non-dominant frontal lobe biopsy samples from sCJD patients. The control samples for this group included frontal lobe biopsies from non-neurodegenerative disease controls with mixed clinical diagnoses and only non-specific minor histological changes (pathological non-diagnostic samples), provided by BRAIN UK. These samples (N = 3) were sampled similarly to the biopsies and individuals were matched for sex (male = 2 sCJD and 2 controls; female = 1 sCJD and 1 control) while the age was matched only partially (mean age for sCJD = 56.6, SD = 13.3; mean age for controls = 60.6, SD = 3.3)."
+ ]
+}
