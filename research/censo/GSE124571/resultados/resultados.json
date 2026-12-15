@@ -1,0 +1,179 @@
+{
+  "assinatura": {
+    "n_down": 17,
+    "n_genes": 111,
+    "n_up": 94,
+    "por_termo": {
+      "endossomo": 14,
+      "exossomo_extracelular": 90,
+      "lisossomo": 21
+    },
+    "sha256": "bb76a1918c78a80ecf5d9c7b7c19ffdec6cbc0841a426aae3e6d718fb5105104"
+  },
+  "descritivo": {
+    "genes_conflito_direcao": [
+      "SYNGR1"
+    ],
+    "n_genes_conflito_direcao": 1,
+    "n_genes_passam": 447,
+    "n_genes_passam_down": 130,
+    "n_genes_passam_up": 317,
+    "n_genes_sub_universo_go": 2470,
+    "n_genes_universo": 18415,
+    "n_sondas_passam": 468,
+    "n_sondas_testadas": 24525
+  },
+  "familia": {
+    "VPS26A": {
+      "df": 16.910305010625166,
+      "diff": 0.056739333054805385,
+      "ic_inf": -0.1167331882368659,
+      "ic_sup": 0.23021185434647667,
+      "p": 0.49933642743104933,
+      "q_bh": 0.49933642743104933,
+      "se": 0.0821884306968561,
+      "sondas": [
+        "ILMN_2344850"
+      ],
+      "t": 0.6903566910053656
+    },
+    "VPS29": {
+      "df": 12.660574313374726,
+      "diff": -0.31279222643401994,
+      "ic_inf": -0.7305320239796469,
+      "ic_sup": 0.10494757111160702,
+      "p": 0.1294185699577858,
+      "q_bh": 0.2588371399155716,
+      "se": 0.19283819263034221,
+      "sondas": [
+        "ILMN_1704619"
+      ],
+      "t": -1.6220450013946226
+    }
+  },
+  "n_controle": 10,
+  "n_sCJD": 10,
+  "n_sondas_matriz": 24525,
+  "primario": {
+    "d_observado": -1.1465120686047996,
+    "df": 17.990827609513698,
+    "diff": -0.6849879558815086,
+    "fold_change": 0.6220110193912465,
+    "gene": "VPS35",
+    "ic_inf": -1.246352670849129,
+    "ic_sup": -0.12362324091388821,
+    "mde_d": 1.3249473925792281,
+    "mde_log2": 0.7915948126022029,
+    "p": 0.019537821711204342,
+    "reproduz": true,
+    "sd_combinado": 0.5974537683803681,
+    "se": 0.2671894479023835,
+    "sondas": [
+      "ILMN_1761721"
+    ],
+    "t": -2.5636789224242342,
+    "tost_delta_sd": 0.5,
+    "tost_p": 0.9172639065010502
+  },
+  "qc": {
+    "deteccao_p_menor_0_01_em_21_amostras": {
+      "VPS26A": 21,
+      "VPS29": 21,
+      "VPS35": 21
+    },
+    "mapeamento_SAMPLE_n_para_GSM_confere": true,
+    "n_sondas_em_comum_bruto": 24525,
+    "r_entre_doadores_max": 0.9958186039283276,
+    "r_entre_doadores_mediana": 0.958838751677214,
+    "r_replica_vs_outros_max": 0.986440879377368,
+    "r_replica_vs_outros_mediana": 0.9431091228053967,
+    "r_replica_vs_sCJD_2": 0.9954990983578006,
+    "sCJD_2_e_o_mais_correlacionado": true,
+    "spearman_normalizado_vs_bruto_min_diagonal": 0.9999999999674601,
+    "vps35_replica_menos_original_log2": -0.018517565417022652
+  },
+  "replica_de": "GSM3536981",
+  "replica_excluida": "GSM3536990",
+  "sensibilidades": {
+    "s1_replica_media_com_sCJD_2": {
+      "df": 17.99233147613152,
+      "diff": -0.685913834152359,
+      "ic_inf": -1.2478069812301138,
+      "ic_sup": -0.12402068707460412,
+      "p": 0.01949465124435876,
+      "se": 0.2674425657850202,
+      "t": -2.564714529039184
+    },
+    "s2_ajuste_sexo_idade": "nao_realizado: sexo e idade ausentes nos metadados do GEO (só 'condition')",
+    "s3_permutacao_exata": {
+      "n_rearranjos": 184756,
+      "p": 0.021476975037346555
+    }
+  },
+  "sexo_inferido": {
+    "contagem_doadores": {
+      "controle_F": 5,
+      "controle_M": 5,
+      "sCJD_F": 6,
+      "sCJD_M": 4
+    },
+    "corte_log2": 6.3825252167950755,
+    "escore_Y_log2": {
+      "GSM3536970": 6.644813113224568,
+      "GSM3536971": 6.05179520865774,
+      "GSM3536972": 6.090044756594407,
+      "GSM3536973": 6.06074058900596,
+      "GSM3536974": 6.800653794446959,
+      "GSM3536975": 6.717254160918379,
+      "GSM3536976": 6.05982616378207,
+      "GSM3536977": 6.039598886342022,
+      "GSM3536978": 6.774813457090401,
+      "GSM3536979": 6.764903027544579,
+      "GSM3536980": 6.116541632525793,
+      "GSM3536981": 6.073567701920801,
+      "GSM3536982": 6.792716663773252,
+      "GSM3536983": 6.756111653281483,
+      "GSM3536984": 6.120237320365584,
+      "GSM3536985": 6.04580485224146,
+      "GSM3536986": 6.8201824129860285,
+      "GSM3536987": 6.098926875197807,
+      "GSM3536988": 6.054279132364454,
+      "GSM3536989": 6.757834840237276,
+      "GSM3536990": 6.10023412119808
+    },
+    "genes_Y": [
+      "RPS4Y1",
+      "DDX3Y",
+      "UTY",
+      "EIF1AY",
+      "USP9Y",
+      "ZFY"
+    ],
+    "maior_intervalo_log2": 0.5245757928589834,
+    "n_sondas": 8,
+    "por_amostra": {
+      "GSM3536970": "M",
+      "GSM3536971": "F",
+      "GSM3536972": "F",
+      "GSM3536973": "F",
+      "GSM3536974": "M",
+      "GSM3536975": "M",
+      "GSM3536976": "F",
+      "GSM3536977": "F",
+      "GSM3536978": "M",
+      "GSM3536979": "M",
+      "GSM3536980": "F",
+      "GSM3536981": "F",
+      "GSM3536982": "M",
+      "GSM3536983": "M",
+      "GSM3536984": "F",
+      "GSM3536985": "F",
+      "GSM3536986": "M",
+      "GSM3536987": "F",
+      "GSM3536988": "F",
+      "GSM3536989": "M",
+      "GSM3536990": "F"
+    },
+    "replica_igual_original": true
+  }
+}
