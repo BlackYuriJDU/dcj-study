@@ -98,7 +98,7 @@ def main(out):
         p('\nPior caso: multiplicar pela razão acima (supõe que todo A81.0 é esporádico):')
         for j in ('2', '5'):
             p(f"  janela {j} anos: {res['recalibrado_pior_caso'][j]:5.2f} casos;"
-              f" P(>=20 | Poisson) = {res['p_ao_menos_20'][j]:.2g}")
+              f" P(>=20 | Poisson) <= {res['p_ao_menos_20'][j]:.2g} (limite superior)")
         p('\nPessoas a amostrar (mesma idade) para esperar 20 casos na janela:')
         for idade, d in res['escala'].items():
             p(f"  idade {idade}: 2 anos {d['2']/1e6:5.2f} mi | 5 anos {d['5']/1e6:5.2f} mi")
