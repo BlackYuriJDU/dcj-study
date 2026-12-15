@@ -105,3 +105,9 @@ def test_numeros_do_texto_batem_com_o_calculo():
     for v, d in ((g['conferencia_ukb']['esperado_scjd'], 1), (g['conferencia_ukb']['razao_obs_esp'], 2)):
         assert br(v, d) in rel, br(v, d)
     assert f"~{round(g['amostras_65_para_dobrar']['2'] / 1e3)} mil" in rel
+
+
+def test_limite_superior_arredonda_para_cima():
+    assert pp.teto2(0.00012734) == pytest.approx(0.00013)
+    assert pp.teto2(0.62204168) == pytest.approx(0.63)
+    assert pp.teto2(0.5) == pytest.approx(0.5)

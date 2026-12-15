@@ -26,7 +26,8 @@ amostrado ~1,4 milhão de pessoas de 65 anos (4,1 milhões aos 55).
 
 Os totais são limite superior de casos distintos (ver Limitações, ressurvey).
 P(≥20 casos distintos) sob Poisson no pior caso, como limite superior (a média
-usada já é limite superior): 0,0001 na janela de 2 anos; 0,62 na de 5.
+usada já é limite superior): 0,00013 na janela de 2 anos; 0,63 na de 5
+(arredondados para cima).
 A conclusão forte vale para a janela de 2 anos, a da regra fixada. Na de 5 anos
 o pior caso (21,1) passa do limite: ali o resultado está **no limite e
 provavelmente insuficiente**, não claramente abaixo, e depende de o sinal no

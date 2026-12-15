@@ -65,6 +65,14 @@ def p_pelo_menos(k, mu):
     return 1 - sum(math.exp(-mu) * mu ** i / math.factorial(i) for i in range(k))
 
 
+def teto2(x):
+    """Arredonda para cima com 2 algarismos significativos (limite superior não pode baixar)."""
+    if x <= 0:
+        return 0.0
+    e = math.floor(math.log10(x)) - 1
+    return math.ceil(x / 10 ** e) * 10 ** e
+
+
 def main(out):
     res = {'janelas': {}, 'conferencia_ukb': {}, 'escala': {}}
     for j in (2, 5):
@@ -98,7 +106,7 @@ def main(out):
         p('\nPior caso: multiplicar pela razão acima (supõe que todo A81.0 é esporádico):')
         for j in ('2', '5'):
             p(f"  janela {j} anos: {res['recalibrado_pior_caso'][j]:5.2f} casos;"
-              f" P(>=20 | Poisson) <= {res['p_ao_menos_20'][j]:.2g} (limite superior)")
+              f" P(>=20 | Poisson) <= {teto2(res['p_ao_menos_20'][j]):.2g} (limite superior)")
         p('\nPessoas a amostrar (mesma idade) para esperar 20 casos na janela:')
         for idade, d in res['escala'].items():
             p(f"  idade {idade}: 2 anos {d['2']/1e6:5.2f} mi | 5 anos {d['5']/1e6:5.2f} mi")
