@@ -32,9 +32,11 @@ for c in ctrl lps90 lps6h; do
   got=$(sha256sum $TMP/stx6_$c.txt | cut -c1-8)
   [ "$got" = "${SHA[$c]}" ] || { echo "$c: SHA-256 do bloco $got difere de ${SHA[$c]}; nada foi alterado" >&2; exit 1; }
   # cópia para o mesmo diretório e rename atômico: quem lê bruto/ nunca vê um bloco pela metade
-  # cópia temporária única por execução, no mesmo diretório (mv atômico); 644 porque mktemp cria 600
+  # cópia temporária única por execução, no mesmo diretório (mv atômico); mktemp cria 600, então
+  # devolvemos o modo que um arquivo novo teria sob o umask de quem roda (666 & ~umask)
   novo=$(mktemp "$AQUI/bruto/.stx6_$c.txt.XXXXXX") || { echo "$c: falha ao criar temporário em bruto/" >&2; exit 1; }
-  { cp "$TMP/stx6_$c.txt" "$novo" && chmod 644 "$novo" && mv -f "$novo" "$AQUI/bruto/stx6_$c.txt"; } \
+  modo=$(printf '%o' $(( 0666 & ~0$(umask) )))
+  { cp "$TMP/stx6_$c.txt" "$novo" && chmod "$modo" "$novo" && mv -f "$novo" "$AQUI/bruto/stx6_$c.txt"; } \
     || { rm -f "$novo"; echo "$c: falha ao gravar em bruto/" >&2; exit 1; }
   echo "$c: $(wc -l < "$AQUI/bruto/stx6_$c.txt") linhas, SHA-256 confere"
   rm -f $out
