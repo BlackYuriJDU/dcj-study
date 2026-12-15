@@ -17,6 +17,8 @@ Todos trazem o campo **exposicao_previa**. Triagem dos condicionais (PR 3a): [`T
 1. **PR 0** — `censo/00-fundacao`: este PR. Nenhum dado de análise.
 2. **PR 1** — `censo/01-GSE124571`: piloto. Toca só `research/censo/GSE124571/` e `tests/test_censo_GSE124571.py`. Grava a assinatura congelada com sha256.
 3. **PR 2** — `censo/02-GSE214373`: só depois do merge do PR 1. Lê a assinatura sem alterá-la.
-4. PRs seguintes do Trilho A: demais entradas `classe == "A"` com `status == "elegivel_trilho_a"`, um por PR, cada um com seu plano escrito antes (plano novo entra em PR de consolidação, não no PR do dataset).
-5. Trilho B: no máximo 3 PRs `censo/expl-<slug>`, cada um com plano próprio.
-6. Consolidação: atualiza `CATALOGO.json`, `ATLAS_METADADOS.tsv`, `IMPACTO.md` e `ACHADOS_NAO_PRE_ESPECIFICADOS.md` a partir dos arquivos locais dos PRs já mergeados.
+4. **PR 3a** — `censo/03a-planos-condicionais`: triagem final dos condicionais e plano do GSE214374, sem dado de análise; gate `--perfil fundacao`. Mergeado antes de qualquer download do GSE214374 (prova de pré-registro). O plano lê três artefatos versionados no PR 2 (`GSE214373/MAPEAMENTO.md`, o `gene_info` de `GSE214373/dados/` e `GSE214373/resultados/escores_por_doador.tsv`), então o PR 2 entra antes.
+5. **PR 3b** — `censo/03b-GSE214374`: só depois do merge do PR 2 e do PR 3a. Baixa o dado processado e o manifesto de amostras, com sha256. Emendas ao plano entram datadas no relatório, antes do download.
+6. PRs seguintes do Trilho A: demais entradas `classe == "A"` com `status == "elegivel_trilho_a"`, um por PR, cada um com seu plano escrito antes (plano novo entra em PR de consolidação, não no PR do dataset).
+7. Trilho B: no máximo 3 PRs `censo/expl-<slug>`, cada um com plano próprio.
+8. **PR 4**, consolidação: atualiza `CATALOGO.json`, `ATLAS_METADADOS.tsv`, `IMPACTO.md` e `ACHADOS_NAO_PRE_ESPECIFICADOS.md` a partir dos arquivos locais dos PRs já mergeados.
