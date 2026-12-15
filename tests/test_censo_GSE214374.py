@@ -705,20 +705,55 @@ def test_achados_todo_numero_recalculado(recalculo):
         npocos = {r["doador"]: int(r["n_pocos_bc1_nucleos"]) for r in csv.DictReader(fh, delimiter="\t")}
     assert {npocos[d] for d in pm[:10]} == {2} and {npocos[d] for d in pm[10:]} == {1}
     assert f"poços da 1ª rodada: {npocos[pm[0]]} contra {npocos[pm[-1]]} por doador;" in ach
-    # 2ª revisão do CodeRabbit: cada valor preso ao seu rótulo (trocar sCJD e controle, ou idade e PMI, falha)
+    # Revisões do CodeRabbit e independente: os blocos "O que diz" inteiros, montados com os valores
+    # recalculados e com o referente de cada um (grupo, material, doador). Trocar sCJD e controle,
+    # post-mortem e biópsia, idade e PMI, o doador ou "menos" por "mais" faz o teste falhar.
     m = lambda v: milhar(v, 0 if v == int(v) else 1)
-    for rotulo, chave in (("núcleos", "n_nucleos"), ("contagens totais", "contagens_totais"),
-                          ("genes detectados", "genes_detectados")):
-        assert (f"  - {rotulo}: mediana de {m(q[chave]['mediana_sCJD'])} contra "
-                f"{m(q[chave]['mediana_controle'])};" in ach or
-                f"  - {rotulo}: mediana de {m(q[chave]['mediana_sCJD'])} contra "
-                f"{m(q[chave]['mediana_controle'])}." in ach), rotulo
-    assert (f"idade (AUC {fmt(auc([int(r['Age']) for r in k], [int(r['Age']) for r in s]), 2)}) e PMI (AUC "
-            f"{fmt(auc([pmi_horas(r['PMI']) for r in s], [pmi_horas(r['PMI']) for r in k]), 2)})") in ach
-    assert (f"XIST = {fmt(sx['56943']['xist_log2cpm'], 2)} e a média de 7 genes do Y = "
-            f"{fmt(sx['56943']['y_log2cpm'], 2)}") in ach
-    assert f"Nos outros {len(hom)} homens, Y − XIST" in ach and len(hom) == 12
-    assert f"Nas {len(mul)} mulheres, vai de {fmt(max(dif[d] for d in mul), 2)} a {fmt(min(dif[d] for d in mul), 2)}." in ach
+    sg = lambda v: ("+" if v >= 0 else "") + fmt(v, 3)
+    with open(BASE / "resultados" / "nucleos_por_doador.tsv", newline="", encoding="utf-8") as fh:
+        linhas = {r["doador"]: r for r in csv.DictReader(fh, delimiter="\t")}
+    for chave in ("n_nucleos", "contagens_totais", "genes_detectados"):  # medianas dos post-mortem, 2ª rota
+        assert q[chave]["mediana_sCJD"] == np.median([int(linhas[d][chave]) for d in pm[:10]])
+        assert q[chave]["mediana_controle"] == np.median([int(linhas[d][chave]) for d in pm[10:]])
+    assert {linhas[d]["grupo"] for d in pm[:10]} == {"pm_sCJD"} and {linhas[d]["grupo"] for d in pm[10:]} == {"pm_controle"}
+    bloco_d13 = (
+        "- **O que diz** (post-mortem, sCJD contra controles):\n"
+        f"  - poços da 1ª rodada: {npocos[pm[0]]} contra {npocos[pm[-1]]} por doador;\n"
+        f"  - núcleos: mediana de {m(q['n_nucleos']['mediana_sCJD'])} contra {m(q['n_nucleos']['mediana_controle'])};\n"
+        f"  - contagens totais: mediana de {m(q['contagens_totais']['mediana_sCJD'])} contra "
+        f"{m(q['contagens_totais']['mediana_controle'])};\n"
+        f"  - genes detectados: mediana de {m(q['genes_detectados']['mediana_sCJD'])} contra "
+        f"{m(q['genes_detectados']['mediana_controle'])}.\n")
+    assert bloco_d13 in ach
+    assert (f"Junto com idade (AUC {fmt(auc([int(r['Age']) for r in k], [int(r['Age']) for r in s]), 2)}) e PMI (AUC "
+            f"{fmt(auc([pmi_horas(r['PMI']) for r in s], [pmi_horas(r['PMI']) for r in k]), 2)}), isso impede") in ach
+    d = out["qc"]["sexo_discordantes"][0]
+    assert out["qc"]["sexo_discordantes"] == [d] and d in pm[:10]
+    xh, ym = max(sx[h]["xist_log2cpm"] for h in hom), max(sx[w]["y_log2cpm"] for w in mul)
+    xm, yh = min(sx[w]["xist_log2cpm"] for w in mul), min(sx[h]["y_log2cpm"] for h in hom)
+    dmin = min(tot, key=tot.get)
+    assert dmin == d
+    bloco_d12 = (
+        f"  - {d} (sCJD post-mortem) é declarado {sx[d]['declarado']} no manifesto.\n"
+        f"  - No pseudobulk, XIST = {fmt(sx[d]['xist_log2cpm'], 2)} e a média de {len(analise.GENES_SEXO_Y)} genes "
+        f"do Y = {fmt(sx[d]['y_log2cpm'], 2)}, em log2(CPM + 1). É o único doador com os dois sinais: XIST acima do "
+        f"maior valor dos outros homens ({fmt(xh, 2)}) e Y acima do maior valor das mulheres ({fmt(ym, 2)}). Os dois "
+        f"valores são intermediários: o XIST fica abaixo do menor das mulheres ({fmt(xm, 2)}), e o Y abaixo do menor "
+        f"dos outros homens ({fmt(yh, 2)}).\n"
+        f"  - Nos outros {len(hom)} homens, Y − XIST vai de +{fmt(min(dif[h] for h in hom), 2)} a "
+        f"+{fmt(max(dif[h] for h in hom), 2)}. Nas {len(mul)} mulheres, vai de {fmt(max(dif[w] for w in mul), 2)} a "
+        f"{fmt(min(dif[w] for w in mul), 2)}.\n"
+        f"  - {dmin} é também o doador com menos contagens ({milhar(tot[dmin])}).\n")
+    assert bloco_d12 in ach
+    assert p["p"] < 0.05 and r2["ic_inf"] < 0 < r2["ic_sup"]
+    bloco_te1 = (
+        f"  - O primário foi detectado: Δ = {sg(p['diff'])}, IC [{fmt(p['ic_inf'], 3)}; {fmt(p['ic_sup'], 3)}].\n"
+        f"  - Com ajuste por sexo e idade (sensibilidade 2), o coeficiente do grupo é {sg(r2['coef'])}, com IC "
+        f"[{fmt(r2['ic_inf'], 3)}; {fmt(r2['ic_sup'], 3)}].\n"
+        f"  - O MDE do coeficiente é {fmt(r2['mde_dp_residual'], 3)} DP residual, contra {fmt(out['mde_dp'], 3)} DP "
+        "no primário.\n"
+        "  - Com este desenho, o grupo não se separa da idade.\n")
+    assert bloco_te1 in ach
     achados = re.findall(r"[−+]?\d{1,3}(?:\.\d{3})+(?:,\d+)?|[−+]?\d+,\d+", ach)
     assert len(achados) >= 35
     sobra = [n for n in achados if n not in esperado]
