@@ -19,7 +19,7 @@ amostrado ~1,4 milhão de pessoas de 65 anos (4,1 milhões aos 55).
 | Coorte | n | Casos com amostra ≤2 anos antes | ≤5 anos antes |
 |---|---|---|---|
 | UK Biobank (2006–2010, 40–69 anos) | 503.317 | 3,5 | 9,9 |
-| China Kadoorie Biobank (2004–2008, 30–79) | 512.891 | 2,6 | 7,2 |
+| China Kadoorie Biobank (2004–2008, 30–79) | 512.891 | 2,6 | 7,1 |
 | CKB, ressurvey de 2008 | 19.802 | 0,1 | 0,3 |
 | **Total** | | **6,2** | **17,3** |
 | Total no pior caso (×1,22, abaixo) | | 7,6 | 21,1 |

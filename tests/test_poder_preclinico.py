@@ -72,3 +72,25 @@ def test_ancora_dos_numeros_publicados(tmp_path):
             else:
                 yield pre + k, v
     assert dict(plano(novo)) == pytest.approx(dict(plano(gravado)), rel=1e-9)
+
+
+def test_numeros_do_texto_batem_com_o_calculo():
+    import json, re
+    g = json.load(open(R / 'research/poder_preclinico/resultados/poder.json'))
+    j, pc = g['janelas'], g['recalibrado_pior_caso']
+    inteiros = {round(j['2']['total']), round(j['5']['total']), round(pc['5']),
+                round(g['conferencia_ukb']['esperado_scjd']), g['conferencia_ukb']['observado_cid_A81_0']}
+    assert inteiros == {6, 17, 21, 43, 52}
+    for nome in ('README.md', 'README.pt-BR.md', 'README.es.md'):
+        par = [l for l in open(R / nome, encoding='utf-8') if 'poder_preclinico/RELATORIO.md' in l]
+        assert len(par) == 1, nome
+        nums = set(int(x) for x in re.findall(r'(?<![\d.,])(\d+)(?![\d.,])', par[0]))
+        assert inteiros <= nums, (nome, inteiros - nums)
+    rel = open(R / 'research/poder_preclinico/RELATORIO.md', encoding='utf-8').read()
+    br = lambda x, d=1: f'{x:.{d}f}'.replace('.', ',')
+    for v in (j['2']['total'], j['5']['total'], pc['2'], pc['5'], j['2']['UK Biobank'],
+              j['5']['UK Biobank'], j['2']['China Kadoorie Biobank'], j['5']['China Kadoorie Biobank'],
+              g['conferencia_ukb']['esperado_scjd'], g['conferencia_ukb']['razao_obs_esp']):
+        d = 2 if v == g['conferencia_ukb']['razao_obs_esp'] else 1
+        assert br(v, d) in rel, br(v, d)
+    assert f"~{round(g['amostras_65_para_dobrar']['2'] / 1e3)} mil" in rel
