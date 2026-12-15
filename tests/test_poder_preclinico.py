@@ -72,6 +72,8 @@ def test_ancora_dos_numeros_publicados(tmp_path):
             else:
                 yield pre + k, v
     assert dict(plano(novo)) == pytest.approx(dict(plano(gravado)), rel=1e-9)
+    txt = (R / 'research/poder_preclinico/resultados/poder.txt').read_text(encoding='utf-8')
+    assert (tmp_path / 'poder.txt').read_text(encoding='utf-8') == txt
 
 
 def test_numeros_do_texto_batem_com_o_calculo():
