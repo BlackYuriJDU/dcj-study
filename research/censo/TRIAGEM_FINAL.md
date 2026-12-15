@@ -50,6 +50,7 @@ As emendas do PR 3b ficam restritas a esta lista. O revisor do PR 3b confere dua
    - Regra 4: a média por doador substitui a soma, e o vetor é reescalado para CPM.
    - O z das biópsias usa a média e o DP dos 20 doadores post-mortem.
    - Se a matriz trouxer símbolo em vez de ENSG, o caminho é: símbolo da assinatura → GeneID, pelas regras de símbolo exato ou sinônimo único do `GSE214373/MAPEAMENTO.md` → símbolo oficial do NCBI desse GeneID → igualdade exata com o nome da linha da matriz. Gene sem correspondência fica ausente, sem substituto.
+   - Componente vazio: se, depois do mapeamento e da exclusão por variância zero, o componente up ou o down ficar vazio no escore primário ou em qualquer sub-assinatura da família, parar e perguntar, como na regra dos 20%. As três sub-assinaturas têm os dois componentes na assinatura congelada. O caso escapa da regra dos 20%: perder os 17 genes down é perder 15,3% dos 111. A sensibilidade 1 (só genes up) exige só o componente up. (Revisão do CodeRabbit no PR 3a.)
 7. **sha256 fixados dos artefatos do PR 2 que o plano lê:**
    - `GSE214373/MAPEAMENTO.md`: `4e116c3f19cec07c03c291c7003ba2d584e8105655ca0cd0f6a3787366dfa2c0`. As regras não mudaram desde o congelamento; só entrou uma nota datada.
    - `GSE214373/resultados/escores_por_doador.tsv`: `d78658debf25a62f7215a30ef5e3b97ae3a93ca50907f3c1b21d3fb6add2dded`.
