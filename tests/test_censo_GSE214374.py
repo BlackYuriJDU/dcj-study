@@ -1,17 +1,24 @@
-"""Censo PR 3b — GSE214374: confere o pré-registro e as emendas datadas.
+"""Censo PR 3b — GSE214374: pré-registro, emendas datadas e recálculo do primário.
 
-Este arquivo nasce no commit das emendas, antes do download dos dados de
-expressão. Ele confere os sha256 do plano, da assinatura, dos metadados
-versionados e dos artefatos do PR 2 que o plano lê. Também recalcula a partir
-do manifesto versionado os números que as emendas citam. Os testes do primário
-entram nos commits seguintes.
+A primeira parte nasceu no commit das emendas (99e2dbc), antes do download: confere
+os sha256 do plano, da assinatura, dos metadados versionados e dos artefatos do PR 2
+que o plano lê, e recalcula do manifesto os números que as emendas citam. A segunda
+parte recalcula o primário a partir do pseudobulk versionado e confere o relatório.
+Segundas rotas: o escore é recalculado aqui sem as funções do PR 2, e Welch, MDE,
+permutação, BH e TOST pelo estat.py do PR 1 (numpy + biblioteca padrão).
 """
 import csv
 import gzip
 import hashlib
+import importlib.util
 import io
+import itertools
+import json
 from pathlib import Path
 
+import numpy as np
+import pytest
+from scipy import stats
 from scipy.stats import mannwhitneyu
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -30,6 +37,11 @@ SHA_PR2 = {
 }
 SHA_MANIFESTO = "b7be35a9d0b0528ee193516f38e419bdbf636b6f72668efdc932c6344e0dfb3c"
 SHA_SERIES = "f48286ed99afc00c9ea23c972edbc0f2b3ca37615f049aff010278043f48299f"
+SHA_TAR = "2bba34dd82676b2ddcbb6936aa287447942af77e64160563f2c0b5d48dd025d2"
+SHA_PSEUDOBULK = "b9818457a10ca83c73012e43435849a9ce599520ce40537f92aad299d355abb2"
+SHA_SCRIPT_PR2 = "0f463af03047a001d93f89a2d8862f40cae32db4ce1fdb034c48ec5f877dcbd7"
+# bloco "## Emendas ao plano" do RELATORIO.md como commitado em 99e2dbc, antes do download
+SHA_BLOCO_EMENDAS = "5b00279d438cfae70ad42daceb8263f4585d05842a38e6b60a7de28bf96917d9"
 
 
 def sha(p):
@@ -222,8 +234,393 @@ def test_emenda_f5_componentes_da_assinatura():
 
 
 def test_relatorio_linguagem():
-    baixo = relatorio().lower()
-    for termo in ("causa ", "medeia", "mediado por", "biomarcador", "replica a assinatura"):
+    rel = relatorio()
+    baixo = rel.lower()
+    for termo in ("causa ", "medeia", "mediado por", "biomarcador", "replica a assinatura",
+                  "assinatura foi validada", "valida a assinatura", "confirma a assinatura",
+                  "é replicação independente da assinatura."):
         assert termo not in baixo, termo
-    # "replicação independente" só aparece negada
-    assert baixo.count("replicação independente") == baixo.count("não é replicação independente") >= 1
+    assert "Não é replicação independente" in rel
+    assert "Isso **não** é replicação independente da assinatura" in rel
+    assert "**Replicação independente:** não há." in rel
+    assert "**Nada aqui é causal, mecanístico ou clínico.**" in rel
+
+
+# ---------------- depois do download: primário, família, sensibilidades, relatório ----------------
+def _carrega(caminho, nome):
+    spec = importlib.util.spec_from_file_location(nome, caminho)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+analise = _carrega(BASE / "scripts" / "analise.py", "censo_gse214374_analise")
+estat1 = _carrega(CENSO / "GSE124571" / "scripts" / "estat.py", "censo_gse124571_estat_rota2_pr3b")
+
+
+def milhar(v, nd=0):
+    """Número com ponto de milhar e vírgula decimal (1.704,5)."""
+    inteiro, _, dec = f"{v:.{nd}f}".partition(".")
+    sinal = "−" if inteiro.startswith("-") else ""
+    inteiro = inteiro.lstrip("-")
+    grupos = []
+    while inteiro:
+        grupos.insert(0, inteiro[-3:])
+        inteiro = inteiro[:-3]
+    return sinal + ".".join(grupos) + ("," + dec if dec else "")
+
+
+@pytest.fixture(scope="module")
+def recalculo():
+    return analise.analisa()
+
+
+@pytest.fixture(scope="module")
+def rel():
+    return relatorio()
+
+
+def test_emendas_inalteradas_desde_o_commit_anterior_ao_download(rel):
+    i = rel.index("## Emendas ao plano")
+    j = rel.index("\n## ", i + 5)
+    assert hashlib.sha256(rel[i:j].strip().encode("utf-8")).hexdigest() == SHA_BLOCO_EMENDAS
+    assert rel.index("## Emendas ao plano") < rel.index("## Desvios e notas depois do download (2026-12-15)")
+    assert "`99e2dbc`" in rel and "`9e58ad4`" in rel
+
+
+def test_tar_e_pseudobulk_versionado():
+    with open(BASE / "dados" / "MANIFESTO.tsv", newline="", encoding="utf-8") as fh:
+        linhas = {r["arquivo"]: r for r in csv.DictReader(fh, delimiter="\t")}
+    tar = linhas["GSE214374_processed_data_files.tar.gz"]
+    assert tar["sha256"] == SHA_TAR and tar["versionado"] == "nao" and int(tar["bytes"]) == 69133912
+    assert int(tar["bytes"]) <= 100 * 1024 * 1024                 # plano: parar se > 100 MB
+    pb = BASE / "dados" / "GSE214374_pseudobulk_contagens.tsv.gz"
+    assert sha(pb) == SHA_PSEUDOBULK and pb.stat().st_size <= 10 * 1024 * 1024
+    estrutura = json.loads((BASE / "resultados" / "estrutura_tar.json").read_text(encoding="utf-8"))
+    assert estrutura["tar_sha256"] == SHA_TAR and estrutura["n_arquivos"] == 78
+    assert estrutura["rotulo_tipo_celular_por_nucleo"] is False
+    assert "sample" in estrutura["colunas_metadados_por_nucleo"]
+    assert not any("type" in c or "cluster" in c or "celltype" in c
+                   for c in estrutura["colunas_metadados_por_nucleo"])
+    ids, nomes, doadores, cont = analise.le_pseudobulk()
+    assert cont.shape == (61552, 26) == (estrutura["n_genes"], 26)
+    assert len(set(ids)) == len(ids) and all(i.startswith("ENSG") and "." not in i for i in ids)
+    assert cont.min() >= 0
+    with open(BASE / "resultados" / "nucleos_por_doador.tsv", newline="", encoding="utf-8") as fh:
+        nuc = {r["doador"]: r for r in csv.DictReader(fh, delimiter="\t")}
+    assert sum(int(r["n_nucleos"]) for r in nuc.values()) == estrutura["n_nucleos"] == 44717
+    for k, d in enumerate(doadores):
+        r = nuc[d]
+        assert int(cont[:, k].sum()) == int(r["contagens_totais"])
+        assert int((cont[:, k] > 0).sum()) == int(r["genes_detectados"])
+        assert int(r["n_nucleos"]) == int(r["nucleos_soma_igual_tscp"]) == int(r["nucleos_genes_igual_gene_count"])
+        assert int(r["n_nucleos"]) == sum(int(r[f"nucleos_s{i}"]) for i in range(1, 7))
+        assert r["zeros_explicitos"] == "1"
+
+
+def test_resultados_versionados_iguais_ao_recalculo(recalculo):
+    out, _, _, _ = recalculo
+    salvo = (BASE / "resultados" / "resultados.json").read_text(encoding="utf-8")
+    assert salvo == json.dumps(out, indent=1, ensure_ascii=False) + "\n"      # o JSON inteiro
+    with open(BASE / "resultados" / "escores_por_doador.tsv", newline="", encoding="utf-8") as fh:
+        linhas = list(csv.DictReader(fh, delimiter="\t"))
+    assert len(linhas) == 26
+    for r in linhas:
+        v = out["escores"][r["doador"]] if r["uso"] == "primario" else out["biopsias"][r["doador"]]["escore"]
+        assert float(r["escore"]) == pytest.approx(v, abs=5e-7)
+
+
+def test_script_pr2_fixado():
+    assert sha(CENSO / "GSE214373" / "scripts" / "analise.py") == SHA_SCRIPT_PR2
+    assert analise.SHA[analise.SCRIPT_PR2] == SHA_SCRIPT_PR2
+
+
+def test_desenho_unidade_e_paradas(recalculo):
+    out, mapa, man, usados = recalculo
+    assert (out["n_sCJD"], out["n_controle"]) == (10, 10)
+    assert len(out["doadores_biopsia"]) == 6
+    assert len(set(out["doadores_post_mortem"]) | set(out["doadores_biopsia"])) == 26
+    # paradas não acionadas: ausentes <= 20% e nenhum componente vazio
+    assert out["ausentes"] == ["FLJ20489"] and out["frac_ausente"] < analise.LIMITE_AUSENTES
+    assert out["variancia_zero"] == []
+    assert (out["n_usados"], out["n_up_usados"], out["n_down_usados"]) == (110, 93, 17) and len(usados) == 110
+    for t, r in out["familia"].items():
+        assert r["n_up"] > 0 and r["n_down"] > 0, t
+    assert len(out["via_sinonimo"]) == 10 and out["simbolo_com_mais_de_um_geneid"] == []
+    assert out["qc"]["pseudobulk_igual_nucleos"] is True
+
+
+def test_paradas_disparam():
+    """As duas paradas existem de fato no código (emenda F5 e regra dos 20%)."""
+    assert issubclass(analise.Parada, SystemExit)
+    fonte = (BASE / "scripts" / "analise.py").read_text(encoding="utf-8")
+    assert "if frac_ausente > LIMITE_AUSENTES:" in fonte
+    assert "if not up.any() or not down.any():" in fonte
+    assert "if not (m & up).any() or not (m & down).any():" in fonte
+
+
+def test_primario_recalculado(recalculo):
+    out, _, _, _ = recalculo
+    p = out["primario"]
+    assert p["diff"] == pytest.approx(0.720, abs=5e-4)
+    assert 0 < p["ic_inf"] < p["ic_sup"]
+    assert p["concorda"] is True                              # regra de decisão do plano
+    assert p["n_perm"] == 184756
+    assert out["mde_dp"] == pytest.approx(1.32, abs=0.01)     # plano: ~1,32 DP
+    assert p["tost_passou"] is False and p["mde_menor_que_delta"] is False
+    assert p["d"] < out["mde_dp"]
+
+
+def test_segunda_rota_estatistica(recalculo):
+    out, _, _, _ = recalculo
+    pm = out["doadores_post_mortem"]
+    s = np.array([out["escores"][d] for d in pm])
+    x, y = s[:10], s[10:]
+    w = estat1.welch(x, y)
+    p = out["primario"]
+    for k in ("diff", "ic_inf", "ic_sup", "p"):
+        assert w[k] == pytest.approx(p[k], abs=1e-6), k
+    assert estat1.permutacao_exata(x, y)[0] == pytest.approx(p["p_perm"], abs=1e-12)
+    assert estat1.mde_t_ind(10, 10) == pytest.approx(out["mde_dp"], abs=1e-3)
+    assert estat1.tost_welch(x, y, p["tost_delta_escala"]) == pytest.approx(p["tost_p"], abs=1e-6)
+    assert estat1.sd_combinado(x, y) == pytest.approx(p["sd_combinado"], abs=1e-12)
+    assert list(estat1.bh([out["familia"][t]["p"] for t in analise.TERMOS])) == pytest.approx(
+        [out["familia"][t]["q"] for t in analise.TERMOS], abs=1e-12)
+
+
+def test_permutacao_t_welch_vetorizada(recalculo):
+    out, _, _, _ = recalculo
+    pm = out["doadores_post_mortem"]
+    s = np.array([out["escores"][d] for d in pm])
+    pv, idx, t = analise.permutacao_exata_t_welch_vet(s[:10], s[10:])
+    assert pv == out["primario"]["p_perm_t_welch_descritivo"] and len(idx) == 184756
+    rng = np.random.default_rng(20261215)
+    for k in rng.choice(len(idx), 300, replace=False):
+        m = np.zeros(20, bool)
+        m[idx[k]] = True
+        assert t[k] == pytest.approx(abs(stats.ttest_ind(s[m], s[~m], equal_var=False).statistic), rel=1e-9)
+
+
+def test_segunda_rota_do_escore(recalculo):
+    """Escore recalculado sem as funções do PR 2: genes_mapeados.tsv → soma de ENSG → CPM → z → escore."""
+    out, _, man, _ = recalculo
+    with gzip.open(BASE / "dados" / "GSE214374_pseudobulk_contagens.tsv.gz", "rt", encoding="utf-8") as fh:
+        r = csv.reader(fh, delimiter="\t")
+        cab = next(r)[2:]
+        linhas = {row[0]: np.array(row[2:], dtype=float) for row in r}
+    lib = np.sum(list(linhas.values()), axis=0)
+    with open(BASE / "resultados" / "genes_mapeados.tsv", newline="", encoding="utf-8") as fh:
+        mp = [g for g in csv.DictReader(fh, delimiter="\t") if g["status"] == "presente"]
+    with open(CENSO / "GSE124571" / "resultados" / "assinatura_congelada.tsv", newline="", encoding="utf-8") as fh:
+        direcao = {g["gene"]: g["direcao"] for g in csv.DictReader(fh, delimiter="\t")}
+    pm = out["doadores_post_mortem"]
+    cols = [cab.index(d) for d in pm]
+    expr = np.array([np.log2(sum(linhas[e] for e in g["ensg"].split(";")) / lib * 1e6 + 1)[cols] for g in mp])
+    z = (expr - expr.mean(axis=1, keepdims=True)) / expr.std(axis=1, ddof=1, keepdims=True)
+    up = np.array([direcao[g["gene"]] == "up" for g in mp])
+    esc = z[up].mean(axis=0) - z[~up].mean(axis=0)
+    assert len(mp) == 110
+    for d, v in zip(pm, esc):
+        assert v == pytest.approx(out["escores"][d], abs=1e-10), d
+    c = out["componentes_por_doador"]
+    for k, d in enumerate(pm):
+        assert c[d]["media_z_up"] == pytest.approx(z[up, k].mean(), abs=1e-10)
+        assert out["escores"][d] == pytest.approx(c[d]["media_z_up"] - c[d]["media_z_down"], abs=1e-12)
+
+
+def test_relatorio_traz_os_numeros_recalculados(recalculo, rel):
+    out, _, _, _ = recalculo
+    p = out["primario"]
+    esperados = [
+        f"+{fmt(p['diff'], 3)} (d = {fmt(p['d'], 2)})",
+        f"[{fmt(p['ic_inf'], 3)}; {fmt(p['ic_sup'], 3)}]",
+        f"p = {fmt(p['p'], 4)} (Welch); p = {fmt(p['p_perm'], 4)} (permutação exata)",
+        f"t = {fmt(p['t'], 3)}; gl = {fmt(p['gl'], 2)}; p = {fmt(p['p'], 4)} (Welch bilateral)",
+        f"diferença de médias, estatística fixada no plano): p = {fmt(p['p_perm'], 4)}",
+        f"também dá p = {fmt(p['p_perm_t_welch_descritivo'], 4)}",
+        f"d = {fmt(p['d'], 2)} (DP combinado = {fmt(p['sd_combinado'], 3)})",
+        f"= **{fmt(out['mde_dp'], 3)} DP** ({fmt(p['mde_escala'], 3)} em unidades de escore)",
+        f"MDE = {fmt(out['mde_dp'], 3)} DP |",
+        f"±0,8 × DP combinado = ±{fmt(p['tost_delta_escala'], 3)}): p = {fmt(p['tost_p'], 3)}, **não passou**",
+        f"IC de {fmt(p['ic_inf'], 2)} a {fmt(p['ic_sup'], 2)}",
+    ]
+    for e in esperados:
+        assert e in rel, e
+    pm = out["doadores_post_mortem"]
+    sc = sorted(pm[:10], key=lambda d: -out["escores"][d])
+    assert "; ".join(f"{d} {fmt(out['escores'][d], 3)}" for d in sc) in rel
+    ct = [out["escores"][d] for d in pm[10:]]
+    assert f"Controles de {fmt(min(ct), 3)} a {fmt(max(ct), 3)}." in rel
+    assert f"sCJD de {fmt(min(out['escores'][d] for d in pm[:10]), 3)} a {fmt(max(out['escores'][d] for d in pm[:10]), 3)}" in rel
+
+
+def test_relatorio_familia_e_sensibilidades(recalculo, rel):
+    out, _, _, _ = recalculo
+    nomes = {"endossomo": "endossomo", "lisossomo": "lisossomo", "exossomo_extracelular": "exossomo extracelular"}
+    for t, r in out["familia"].items():
+        linha = (f"| {nomes[t]} | {r['n_genes']} ({r['n_up']}/{r['n_down']}) | +{fmt(r['diff'], 3)} | "
+                 f"[{fmt(r['ic_inf'], 3)}; {fmt(r['ic_sup'], 3)}] | {fmt(r['p'], 4)} | {fmt(r['q'], 4)} | {fmt(r['d'], 2)} |")
+        assert linha in rel, linha
+        assert f"q = {fmt(r['q'], 4)}" in rel
+    q = {t: r["q"] for t, r in out["familia"].items()}
+    assert q["lisossomo"] < 0.05 and q["exossomo_extracelular"] < 0.05 and q["endossomo"] > 0.05
+    s1 = out["sensibilidades"]["s1_so_up"]
+    assert (f"Δ = +{fmt(s1['diff'], 3)}; IC 95% [{fmt(s1['ic_inf'], 3)}; {fmt(s1['ic_sup'], 3)}]; "
+            f"p = {fmt(s1['p'], 4)}; d = {fmt(s1['d'], 2)}") in rel
+    assert s1["ic_inf"] < 0 < s1["ic_sup"]
+    c = out["componentes_por_doador"]
+    pm = out["doadores_post_mortem"]
+    dn = np.mean([c[d]["media_z_down"] for d in pm[:10]]) - np.mean([c[d]["media_z_down"] for d in pm[10:]])
+    assert dn == pytest.approx(s1["diff"] - out["primario"]["diff"], abs=1e-12)
+    assert f"fica {fmt(-dn, 3)} menor em sCJD" in rel
+    assert f"{fmt(dn, 3)} dos +{fmt(out['primario']['diff'], 3)}" in rel
+    assert out["sensibilidades"]["s3_composicao"]["realizada"] is False
+    assert "3. **Composição: não realizada.**" in rel
+
+
+def test_sensibilidade2_e_mde(recalculo, rel):
+    """MQO grupo + sexo + idade; MDE do coeficiente por outra rota (TTestPower com nobs = gl + 1)."""
+    from statsmodels.stats.power import TTestPower
+    out, _, man, _ = recalculo
+    r = out["sensibilidades"]["s2_ajuste_sexo_idade"]
+    pm = out["doadores_post_mortem"]
+    X = np.column_stack([np.ones(20), [man[d]["sCJD"] for d in pm], [man[d]["sexo"] == "M" for d in pm],
+                         [man[d]["idade"] for d in pm]]).astype(float)
+    gl = X.shape[0] - X.shape[1]
+    assert gl == r["gl"] == 16
+    y = np.array([out["escores"][d] for d in pm])
+    beta, *_ = np.linalg.lstsq(X, y, rcond=None)
+    assert beta[1] == pytest.approx(r["coef"], abs=1e-10)
+    c = np.linalg.inv(X.T @ X)[1, 1]
+    e = TTestPower().solve_power(effect_size=None, nobs=gl + 1, alpha=0.05, power=0.80, alternative="two-sided")
+    assert r["mde_dp_residual"] == pytest.approx(e * np.sqrt(gl + 1) * np.sqrt(c), rel=1e-5)
+    assert r["mde_dp_residual"] > out["mde_dp"]
+    assert r["ic_inf"] < 0 < r["ic_sup"]
+    assert (f"coeficiente do grupo +{fmt(r['coef'], 3)}; IC 95% [{fmt(r['ic_inf'], 3)}; {fmt(r['ic_sup'], 3)}]; "
+            f"p = {fmt(r['p'], 4)}; gl = {r['gl']}") in rel
+    assert (f"O MDE do coeficiente com este desenho é {fmt(r['mde_dp_residual'], 3)} DP residual") in rel
+    assert f"Com o DP residual estimado ({fmt(r['dp_residual'], 3)}), dá {fmt(r['mde_escala'], 3)}" in rel
+    ach = (BASE / "ACHADOS.md").read_text(encoding="utf-8")
+    assert f"O MDE do coeficiente é {fmt(r['mde_dp_residual'], 3)} DP residual, contra {fmt(out['mde_dp'], 3)} DP no primário." in ach
+
+
+def test_descritivo_biopsias_e_concordancia(recalculo, rel):
+    out, _, _, _ = recalculo
+    b = out["biopsias"]
+    s = "; ".join(f"{d} {fmt(b[d]['escore'], 3)}" for d in sorted(b) if b[d]["grupo"] == "sCJD")
+    c = "; ".join(f"{d} {fmt(b[d]['escore'], 3)}" for d in sorted(b) if b[d]["grupo"] == "controle")
+    assert f"  - sCJD: {s};" in rel and f"  - controles: {c}." in rel
+    with open(CENSO / "GSE214373" / "resultados" / "escores_por_doador.tsv", newline="", encoding="utf-8") as fh:
+        e2 = {r["doador"]: float(r["escore"]) for r in csv.DictReader(fh, delimiter="\t")}
+    comum = [d for d in out["doadores_post_mortem"] if d in e2]
+    assert len(comum) == 14
+    r = stats.pearsonr([out["escores"][d] for d in comum], [e2[d] for d in comum])[0]
+    assert r == pytest.approx(out["concordancia_pr2"]["pearson_r"], abs=1e-12)
+    assert f"Pearson r = {fmt(r, 3)}" in rel and f"r = {fmt(r, 3)}" in rel
+
+
+def test_d1_pocos_manifesto_vs_nucleos(recalculo, rel):
+    out, _, man, _ = recalculo
+    with open(BASE / "resultados" / "nucleos_por_doador.tsv", newline="", encoding="utf-8") as fh:
+        nuc = {r["doador"]: r for r in csv.DictReader(fh, delimiter="\t")}
+    discord = [d for d in nuc if sorted(pocos(nuc[d]["well_location_manifesto"]))
+               != sorted(nuc[d]["pocos_bc1_nucleos"].split(";"))]
+    assert sorted(discord) == sorted(out["qc"]["pocos_manifesto_discordantes"])
+    assert len(discord) == 23 and set(nuc) - set(discord) == {"12499", "16602", "21843"}
+    pm = out["doadores_post_mortem"]
+    w = {d: int(nuc[d]["n_pocos_bc1_nucleos"]) for d in nuc}
+    assert {w[d] for d in pm[:10]} == {2} and {w[d] for d in pm[10:]} == {1}
+    assert {w[d] for d in out["doadores_biopsia"]} == {3}
+    assert out["qc"]["pocos_por_grupo_nucleos"] == {"sCJD": 20, "controle": 10}
+    todos = [p for d in nuc for p in nuc[d]["pocos_bc1_nucleos"].split(";")]
+    assert len(todos) == len(set(todos)) == 48
+    assert "diverge do `bc1_well` dos metadados por núcleo em 23 dos 26 doadores" in rel
+    ach = (BASE / "ACHADOS.md").read_text(encoding="utf-8")
+    assert "Os poços divergem em 23 dos 26 doadores. Só as 3 biópsias sCJD (A1–A9) batem." in ach
+    assert "São 20 contra 10." in ach
+
+
+def test_d1_sexo_56943(recalculo, rel):
+    out, _, man, _ = recalculo
+    sx = out["qc"]["sexo"]
+    assert out["qc"]["sexo_discordantes"] == ["56943"]
+    assert sx["56943"]["declarado"] == "M" and sx["56943"]["inferido"] == "F"
+    dif = {d: v["y_log2cpm"] - v["xist_log2cpm"] for d, v in sx.items()}
+    h = [dif[d] for d in sx if sx[d]["declarado"] == "M" and d != "56943"]
+    m = [dif[d] for d in sx if sx[d]["declarado"] == "F"]
+    assert (len(h), len(m)) == (12, 13)
+    trecho = (f"XIST {fmt(sx['56943']['xist_log2cpm'], 2)} e genes do Y {fmt(sx['56943']['y_log2cpm'], 2)} log2(CPM + 1)")
+    assert trecho in rel
+    assert f"Y − XIST vai de +{fmt(min(h), 2)} a +{fmt(max(h), 2)}; nas mulheres, de {fmt(max(m), 2)} a {fmt(min(m), 2)}" in rel
+    ach = (BASE / "ACHADOS.md").read_text(encoding="utf-8")
+    assert f"Nos outros 12 homens, Y − XIST vai de +{fmt(min(h), 2)} a +{fmt(max(h), 2)}. Nas 13 mulheres" in ach
+    with open(BASE / "resultados" / "nucleos_por_doador.tsv", newline="", encoding="utf-8") as fh:
+        tot = {r["doador"]: int(r["contagens_totais"]) for r in csv.DictReader(fh, delimiter="\t")}
+    assert min(tot, key=tot.get) == "56943" and f"({milhar(tot['56943'])})" in ach
+
+
+def test_d1_material_e_complexidade(recalculo, rel):
+    out, _, _, _ = recalculo
+    q = out["qc"]
+    for chave in ("n_nucleos", "contagens_totais", "genes_detectados"):
+        a, b = q[chave]["mediana_sCJD"], q[chave]["mediana_controle"]
+        fa = milhar(a, 0 if a == int(a) else 1)
+        fb = milhar(b, 0 if b == int(b) else 1)
+        assert f"mediana de {fa} contra {fb}" in rel, chave
+    assert q["n_nucleos"]["mediana_sCJD"] > q["n_nucleos"]["mediana_controle"]
+    assert q["contagens_totais"]["mediana_sCJD"] < q["contagens_totais"]["mediana_controle"]
+    assert q["genes_detectados"]["mediana_sCJD"] < q["genes_detectados"]["mediana_controle"]
+    c = out["componentes_por_doador"]
+    pm = out["doadores_post_mortem"]
+    outros_s = [c[d]["media_z_down"] for d in pm[:10] if d != "53846"]
+    outros_c = [c[d]["media_z_down"] for d in pm[10:]]
+    assert min(c, key=lambda d: c[d]["media_z_down"]) == "53846"
+    assert (f"O componente down de 53846 vale {fmt(c['53846']['media_z_down'], 3)}. Nos outros sCJD ele vai de "
+            f"{fmt(min(outros_s), 3)} a {fmt(max(outros_s), 3)}, e nos controles de {fmt(min(outros_c), 3)} a "
+            f"{fmt(max(outros_c), 3)}.") in rel
+    assert f"tem aqui +{fmt(c['56093']['media_z_up'], 3)}" in rel
+
+
+def test_atlas_por_doador(recalculo):
+    out, _, man, _ = recalculo
+    with open(BASE / "ATLAS.tsv", newline="", encoding="utf-8") as fh:
+        linhas = list(csv.DictReader(fh, delimiter="\t"))
+    with open(CENSO / "ATLAS_METADADOS.tsv", newline="", encoding="utf-8") as fh:
+        assert list(linhas[0].keys()) == next(csv.reader(fh, delimiter="\t"))
+    assert len(linhas) == 26 and len({r["donor_id"] for r in linhas}) == 26
+    assert all(r["donor_id"] == r["independence_group"] == r["sample_id"] for r in linhas)
+    assert sum(r["condition"] == "sCJD" for r in linhas) == 13
+    assert sum(int(r["n_cells"]) for r in linhas) == 44717
+    assert all(r["sha256"] == SHA_TAR for r in linhas)
+    assert all(r["age"] == str(man[r["donor_id"]]["idade"]) for r in linhas)
+
+
+def test_relatorio_numeros_de_desenho_e_qc(recalculo, rel):
+    out, _, man, _ = recalculo
+    with open(BASE / "resultados" / "nucleos_por_doador.tsv", newline="", encoding="utf-8") as fh:
+        nuc = list(csv.DictReader(fh, delimiter="\t"))
+    s6 = [int(r["nucleos_s6"]) for r in nuc]
+    resto = [int(r[f"nucleos_s{i}"]) for r in nuc for i in range(1, 6)]
+    assert f"A sub-biblioteca s6 tem de {min(s6)} a {max(s6)} núcleos por doador; as demais, de {min(resto)} a {max(resto)}." in rel
+    assert f"São {milhar(sum(int(r['n_nucleos']) for r in nuc))} núcleos." in rel
+    assert f"Em todos os {milhar(sum(int(r['n_nucleos']) for r in nuc))} núcleos, `sample` é igual ao doador" in rel
+    tam = (BASE / "dados" / "GSE214374_pseudobulk_contagens.tsv.gz").stat().st_size
+    assert f"versionado ({fmt(tam / 1e6, 2)} MB)" in rel
+    assert f"Falta {fmt(100 * out['frac_ausente'], 1)}% da assinatura" in rel
+    pm = out["doadores_post_mortem"]
+    cont = {(g, x): sum(man[d]["sCJD"] == g and man[d]["sexo"] == x for d in pm) for g in (True, False) for x in "MF"}
+    assert (f"sCJD {cont[(True, 'M')]} M / {cont[(True, 'F')]} F e controles "
+            f"{cont[(False, 'M')]} M / {cont[(False, 'F')]} F") in rel
+    assert f"concorda com o declarado em {26 - len(out['qc']['sexo_discordantes'])} dos 26 doadores" in rel
+    estrutura = json.loads((BASE / "resultados" / "estrutura_tar.json").read_text(encoding="utf-8"))
+    assert f"As {len(estrutura['colunas_metadados_por_nucleo'])} colunas dos metadados por núcleo" in rel
+    tot = {r["doador"]: int(r["contagens_totais"]) for r in nuc if r["grupo"] == "pm_sCJD"}
+    dois = sorted(tot, key=tot.get)[:2]
+    assert (f"Os dois doadores sCJD com menos contagens são {dois[0]} ({milhar(tot[dois[0]])}) e "
+            f"{dois[1]} ({milhar(tot[dois[1]])})") in rel
+    fam = out["familia"]
+    assert (f"endossomo {fam['endossomo']['n_genes']} ({fam['endossomo']['n_up']} up, {fam['endossomo']['n_down']} down); "
+            f"lisossomo {fam['lisossomo']['n_genes']} ({fam['lisossomo']['n_up']} up, {fam['lisossomo']['n_down']} down); "
+            f"exossomo extracelular {fam['exossomo_extracelular']['n_genes']} ({fam['exossomo_extracelular']['n_up']} up, "
+            f"{fam['exossomo_extracelular']['n_down']} down)") in rel
+    assert f"C(20,10) = {milhar(out['primario']['n_perm'])} rearranjos" in rel

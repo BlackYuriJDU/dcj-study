@@ -4,7 +4,124 @@ Plano: [`planos/GSE214374.md`](../planos/GSE214374.md), sha256 `a22484c13260e74d
 
 **Rótulo: `extensao`.** Não é replicação independente: 14 dos 20 doadores post-mortem são os mesmos do PR 2 (GSE214373).
 
-**Estado deste relatório:** só as emendas ao plano. Elas foram escritas e commitadas antes de baixar `GSE214374_processed_data_files.tar.gz`. Até aqui, a única leitura da série foi a dos metadados versionados em `dados/` (manifesto de amostras e series matrix, com sha256 em `dados/MANIFESTO.tsv`). Nenhum valor de expressão foi aberto. Os resultados entram nos commits seguintes deste PR.
+**Ordem dos commits (pré-registro).** Os commits deste PR foram feitos nesta ordem:
+1. `99e2dbc`: só as emendas A–G, antes do download.
+2. `9e58ad4`: o download do tar (sha256 `2bba34dd…`), o pseudobulk por doador e o script de análise, com as paradas, **antes de calcular qualquer escore**.
+3. Os resultados abaixo, calculados por esse script sem alteração.
+
+Reprodução:
+1. `.venv/bin/python -I research/censo/GSE214374/scripts/pseudobulk.py <tar>`. Precisa do tar de 69 MB, que não é versionado.
+2. `.venv/bin/python -I research/censo/GSE214374/scripts/analise.py`. Só lê arquivos versionados.
+3. `.venv/bin/python -I research/censo/GSE214374/scripts/atlas.py`.
+
+Teste: `tests/test_censo_GSE214374.py`. Números em `resultados/resultados.json`; escore por doador em `resultados/escores_por_doador.tsv`; mapeamento gene a gene em `resultados/genes_mapeados.tsv`.
+
+## Resumo
+
+| Resultado | Rótulo | Estimativa (sCJD − controle, escore em z) | IC 95% | p / q | Leitura |
+|---|---|---|---|---|---|
+| **Primário: escore da assinatura (110 genes), 10 × 10 post-mortem** | `extensao` | +0,720 (d = 1,19) | [0,137; 1,303] | p = 0,0190 (Welch); p = 0,0148 (permutação exata) | **Concorda com a assinatura** pela regra do plano (escore maior em sCJD e IC excluindo 0); MDE = 1,325 DP |
+| Sub-escore endossomo (família BH) | `extensao` | +0,406 | [−0,257; 1,069] | q = 0,2140 | Não detectado |
+| Sub-escore lisossomo (família BH) | `extensao` | +1,420 | [0,674; 2,166] | q = 0,0029 | Detectado após BH |
+| Sub-escore exossomo extracelular (família BH) | `extensao` | +0,702 | [0,104; 1,301] | q = 0,0371 | Detectado após BH |
+| Sensibilidade 1: só genes up | `descritivo` | +0,165 | [−0,197; 0,527] | p = 0,3495 | Não detectado |
+| Sensibilidade 2: MQO grupo + sexo + idade | `descritivo` | +0,501 | [−0,316; 1,318] | p = 0,2119 | Não detectado; MDE = 1,839 DP residual |
+
+**Como ler o primário.** A regra de decisão do plano foi atendida. Isso **não** é replicação independente da assinatura:
+- 14 dos 20 doadores post-mortem são os mesmos do PR 2. Nos 14, o escore daqui correlaciona r = 0,937 com o do PR 2.
+- Com ajuste por sexo e idade (sensibilidade 2), o coeficiente do grupo cai para +0,501, com IC que inclui 0. Idade e grupo quase se separam (AUC 0,91, Emenda D), e o modelo não consegue separar um efeito do outro. Isso foi escrito antes do download.
+- A maior parte da diferença vem do componente down (17 genes): −0,555 dos +0,720 (sensibilidade 1 e "Componentes" abaixo).
+- A quantidade de material e a complexidade das bibliotecas acompanham o grupo (QC).
+
+Nada disso é causal, mecanístico ou clínico.
+
+## Desenho e unidade
+
+- **Ligação núcleo → doador:** pela coluna `sample` dos metadados por núcleo, a 1ª opção da regra 2 do plano. Para os 26 doadores, o tar traz três arquivos por doador: metadados por núcleo, `DGE.mtx` (núcleos × genes, contagens inteiras) e `genes.csv`. Em todos os 44.717 núcleos, `sample` é igual ao doador do nome do arquivo. O poço da 1ª rodada não foi usado para ligar (ver "Desvios e notas", item 1). A estrutura está em `resultados/estrutura_tar.json`.
+- **Unidade = doador.** O pseudobulk soma as contagens de todos os núcleos do doador, nas 6 sub-bibliotecas, sem filtro novo (regra 3). A soma foi feita por duas rotas independentes, que dão o mesmo resultado: leitura própria do Matrix Market com numpy e `scipy.io.mmread`. Em todos os núcleos, a soma por núcleo é igual ao `tscp_count` do depositante. Os 61.552 genes e os 26 doadores estão em `dados/GSE214374_pseudobulk_contagens.tsv.gz`, versionado (1,06 MB).
+- **Contagens inteiras:** a regra 4 (média no lugar da soma) não foi acionada.
+- **Primário:** 10 sCJD × 10 controles post-mortem. Biópsias (3 × 3) só no descritivo.
+- **Sexo:** o manifesto dá sCJD 4 M / 6 F e controles 5 M / 5 F. O sexo inferido por expressão (XIST × média de 7 genes do Y) concorda com o declarado em 25 dos 26 doadores. A exceção é 56943 (sCJD, declarado M); ver QC e o achado D1-2.
+- Atlas: [`ATLAS.tsv`](ATLAS.tsv), no schema de `ATLAS_METADADOS.tsv`, uma linha por doador. Dados e sha256: [`dados/MANIFESTO.tsv`](dados/MANIFESTO.tsv).
+
+## Mapeamento da assinatura
+
+A matriz usa ENSG sem versão, então vale a rota ENSG do `GSE214373/MAPEAMENTO.md`, com as funções do PR 2.
+- A assinatura tem 111 genes (94 up, 17 down). **Usados: 110 (93 up, 17 down).**
+- **1 ausente**, excluído sem substituto: `FLJ20489`. É o mesmo do PR 2. Falta 0,9% da assinatura, abaixo da parada de 20%.
+- 10 genes foram localizados por sinônimo único, como no PR 2.
+- Nenhum gene tem variância zero nos 20 doadores post-mortem. Nenhum componente ficou vazio, então a parada da emenda F5 não foi acionada.
+- Por termo, entre os usados: endossomo 14 (9 up, 5 down); lisossomo 20 (17 up, 3 down); exossomo extracelular 90 (79 up, 11 down).
+
+## Desfecho primário
+
+Escore = média dos z dos genes up − média dos z dos genes down. O z vem do log2(CPM + 1) do pseudobulk, por gene, sobre os 20 doadores post-mortem. A direção é a congelada no PR 1.
+
+- Δ = +0,720; IC 95% [0,137; 1,303]; t = 2,653; gl = 13,89; p = 0,0190 (Welch bilateral).
+- Permutação exata (C(20,10) = 184.756 rearranjos, diferença de médias, estatística fixada no plano): p = 0,0148. Com \|t de Welch\| como estatística (descritivo, Emenda A), também dá p = 0,0148.
+- d = 1,19 (DP combinado = 0,607).
+- **MDE** (poder 80%, α = 0,05, 10 × 10, `TTestIndPower`) = **1,325 DP** (0,804 em unidades de escore), como previsto no plano (≈ 1,32). O d observado fica abaixo do MDE. A detecção não diz que o efeito verdadeiro é grande, e a estimativa é imprecisa (IC de 0,14 a 1,30).
+- **Regra de decisão do plano: atendida.** O escore é maior em sCJD e o IC 95% de Welch exclui 0.
+- TOST (Emenda E: Welch, margens ±0,8 × DP combinado = ±0,486): p = 0,799, **não passou**. Não muda nada aqui, porque o primário foi detectado.
+- Escores por doador: sCJD de −0,570 a 1,568 (53846 1,568; 52935 1,542; 56943 0,806; 51446 0,621; 56720 0,248; 56093 0,067; 54580 −0,178; 54466 −0,241; 52695 −0,261; 52470 −0,570). Controles de −1,023 a 0,294.
+
+## Família pré-declarada (BH em 3 testes)
+
+| Sub-assinatura | Genes (up/down) | Δ | IC 95% | p | q (BH) | d |
+|---|---|---|---|---|---|---|
+| endossomo | 14 (9/5) | +0,406 | [−0,257; 1,069] | 0,2140 | 0,2140 | 0,58 |
+| lisossomo | 20 (17/3) | +1,420 | [0,674; 2,166] | 0,0010 | 0,0029 | 1,81 |
+| exossomo extracelular | 90 (79/11) | +0,702 | [0,104; 1,301] | 0,0248 | 0,0371 | 1,13 |
+
+Lisossomo e exossomo extracelular passam de q < 0,05; endossomo não. Os genes se sobrepõem entre os termos, então os três testes não são independentes. O exossomo extracelular tem 90 dos 110 genes usados e repete quase todo o primário. As mesmas ressalvas do primário valem aqui: idade, PMI e material não ajustados.
+
+## Sensibilidades (as do plano)
+
+1. **Só genes up** (`descritivo`): Δ = +0,165; IC 95% [−0,197; 0,527]; p = 0,3495; d = 0,43; MDE = 1,325 DP. Não detectado. O primário é a diferença dos dois componentes. Assim, a média dos z dos 17 genes down fica 0,555 menor em sCJD, e a maior parte da diferença do primário vem desse componente.
+2. **MQO escore ~ grupo + sexo + idade** (`descritivo`; idade e sexo do manifesto; PMI fora do modelo, como manda o plano): coeficiente do grupo +0,501; IC 95% [−0,316; 1,318]; p = 0,2119; gl = 16. O MDE do coeficiente com este desenho é 1,839 DP residual (t não central; depende só do desenho). Com o DP residual estimado (0,626), dá 1,151 em unidades de escore. Não detectado. O MDE é maior que o do primário porque idade e grupo são quase colineares (Emenda D).
+3. **Composição: não realizada.** O depositante não fornece rótulo de tipo celular por núcleo. As 13 colunas dos metadados por núcleo estão em `resultados/estrutura_tar.json`. O plano proíbe anotar aqui.
+
+**Componentes por doador** (descritivo, `resultados.json` → `componentes_por_doador`). O componente down de 53846 vale −2,004. Nos outros sCJD ele vai de −0,645 a 0,279, e nos controles de −0,264 a 0,693. Isso é aritmética do próprio escore, não um teste novo, e nenhum doador foi excluído. O doador 56093, cujo componente up era −2,870 no bulk do PR 2, tem aqui +0,328.
+
+## Descritivo (sem teste, sem FDR)
+
+- **Biópsias** (z com a média e o DP dos 20 post-mortem, Emenda F4):
+  - sCJD: 12499 0,465; 16602 1,167; 21843 −0,722;
+  - controles: 67459 −0,068; 67460 −0,134; 67461 1,781.
+
+  Com 3 × 3 e escores que se sobrepõem, nada se lê daqui.
+- **Concordância entre ensaios** (núcleo × tecido total, nos 14 doadores em comum com o PR 2): Pearson r = 0,937. O escore por doador quase se repete entre os dois ensaios nos mesmos cérebros. Por isso este PR não é evidência independente do PR 2.
+- **Núcleos por doador e por sub-biblioteca:** estão em `resultados/nucleos_por_doador.tsv`. São 44.717 núcleos. A sub-biblioteca s6 tem de 7 a 172 núcleos por doador; as demais, de 99 a 846.
+
+## QC (descritivo)
+
+- **Material e complexidade alinhados com o grupo** (achado D1-3). Os post-mortem sCJD ocupam 2 poços da 1ª rodada cada um, e os controles, 1. Os sCJD têm:
+  - **mais núcleos:** mediana de 1.704,5 contra 1.252,5;
+  - **menos contagens:** mediana de 683.642 contra 955.926,5;
+  - **menos genes detectados:** mediana de 21.352,5 contra 23.241,5.
+
+  Os dois doadores sCJD com menos contagens são 56943 (178.597) e 53846 (320.844). No PR 2, a amostra 53846 também era a de menor correlação com as demais.
+- **Sexo de 56943** (achado D1-2): o doador é declarado M, mas tem XIST 5,33 e genes do Y 3,51 log2(CPM + 1). É o único doador com os dois sinais. Nos outros homens, Y − XIST vai de +1,46 a +3,23; nas mulheres, de −3,43 a −9,18. Nenhuma exclusão foi pré-especificada, e o doador fica no primário.
+- **Poços:** o `Well location` do manifesto diverge do `bc1_well` dos metadados por núcleo em 23 dos 26 doadores (achado D1-1). A ligação usa `sample`, então nada muda na análise.
+
+## O que concorda
+
+- **O primário pela regra do plano:** escore maior em sCJD post-mortem, com IC 95% de Welch excluindo 0.
+- Duas das três sub-assinaturas, lisossomo e exossomo extracelular, também passam após BH.
+- O sexo declarado concorda com a expressão em 25 dos 26 doadores.
+
+## O que não se conclui
+
+- **Replicação independente:** não há. Os doadores se repetem com o PR 2, e o escore se repete entre os ensaios (r = 0,937).
+- **Efeito do grupo separado da idade, do PMI ou da quantidade de material:** o ajuste por idade não detecta. O PMI quase separa os grupos e não foi ajustado. O número de poços (2 contra 1) e a complexidade acompanham o grupo.
+- **Direção do componente up:** não detectada (sensibilidade 1).
+- **Mecanismo, causalidade ou uso clínico:** nada disso.
+
+## O que não dá para avaliar
+
+- **Composição celular:** não há rótulo do depositante (sensibilidade 3 não realizada).
+- **O papel de 56943:** se a mistura de sinais de sexo vem de mistura de amostras, contaminação ambiente ou erro de metadado. Responder exige uma análise por núcleo, fora do plano (D2-2).
+- **A parte do primário que vem de um único doador:** o componente down de 53846 sozinho não foi isolado por teste (D2-1).
 
 ## Emendas ao plano, datadas e commitadas antes do download (2026-12-15)
 
@@ -71,6 +188,26 @@ A proibição de "nulo forte" do plano continua valendo, mesmo que o TOST passe.
 O teste deste PR confere os três.
 
 
-## Resultados
+## Desvios e notas depois do download (2026-12-15)
 
-Pendentes: o download vem depois do commit destas emendas.
+As emendas A–G acima ficaram como foram commitadas. O que segue foi escrito depois do download e não muda o primário, a família, as sensibilidades nem a regra de decisão.
+
+1. **Poços: a Emenda D usou o manifesto, e os metadados por núcleo dizem outra coisa.**
+   - A Emenda D contou os poços pelo `Well location` do manifesto: 23 nos sCJD e 13 nos controles.
+   - Os metadados por núcleo (`bc1_well`) divergem do manifesto em 23 dos 26 doadores; só as 3 biópsias sCJD batem.
+   - Pelos núcleos, cada post-mortem sCJD ocupa 2 poços e cada controle, 1: são 20 contra 10. Cada biópsia ocupa 3.
+   - O alinhamento entre material e grupo é, portanto, mais nítido do que a Emenda D dizia.
+   - A ligação usa a coluna `sample` (regra 2, 1ª opção), e o poço não entra em nenhum cálculo do primário. É o achado D1-1.
+2. **Funções do PR 2.** O mapeamento, o escore, Welch, a permutação por diferença de médias, o MDE e o MQO vêm do `GSE214373/scripts/analise.py`, importado sem alteração. O sha256 dele, `0f463af0…`, é conferido pelo script e pelo teste. O único código estatístico novo é a permutação com \|t de Welch\|, só descritiva (Emenda A). Ela é vetorizada e conferida contra o `scipy` no teste.
+3. **Zeros explícitos.** Cada `DGE.mtx` grava uma entrada com valor 0 no último núcleo. Isso não muda nenhuma soma. A contagem de genes por núcleo foi conferida sem esses zeros (`resultados/nucleos_por_doador.tsv`).
+4. **Sensibilidade 3 não realizada.** Não há rótulo de tipo celular. Isso segue o plano e está registrado acima.
+5. **Software.** scipy, statsmodels e numpy vêm do `.venv`, com as versões de `requirements.txt`; nenhum pacote novo. O teste confere Welch, MDE, permutação e BH por uma segunda implementação, `GSE124571/scripts/estat.py`, só lida.
+
+## Limites
+
+- **Assinatura derivada de uma única série** (GSE124571, 10 × 10, critério recomputado no PR 1, não o do artigo). **90 dos 111 genes vêm do termo GO "exossomo extracelular"**, uma anotação muito ampla. O escore não mede "tráfego vesicular" em sentido estrito.
+- **Mesmos cérebros do PR 2** em 14 dos 20 doadores post-mortem. O resultado daqui e o do PR 2 não se somam.
+- **Ensaio diferente:** snRNA-seq de núcleos (Parse Evercode WT) em vez de RNA-seq de tecido total. O pseudobulk de núcleos perde o RNA citoplasmático e pesa cada tipo celular pela quantidade de núcleos capturados.
+- n = 10 × 10: MDE de 1,3 DP; a estimativa é imprecisa.
+- **Idade e PMI quase separam os grupos** (AUC 0,91 e 0,81). O PMI está em unidades diferentes por grupo e não foi ajustado. A quantidade de material (poços, núcleos) e a complexidade acompanham o grupo.
+- **Nada aqui é causal, mecanístico ou clínico.** O escore não é marcador, não indica mediação e não orienta diagnóstico nem tratamento.
