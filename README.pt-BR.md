@@ -39,7 +39,7 @@ Os mesmos três guias existem em [English](docs/en/) e [Español](docs/es/).
 | Colocalização STX6 × eQTL cerebral (5 coortes; 2.009 amostras) | **PP.H4 = 0,98** com os priors padrão do `coloc`; 0,83 com p12 = 1e-6 |
 | Expressão cerebral (GSE160208) | 441 de 742 genes estimáveis com FDR < 0,05 |
 | miRNA no sangue (GSE140069) | 89 → 1 significativo após ajuste por idade, sexo e RIN |
-| Testes | 371, nenhum pulado no CI |
+| Testes | 376, nenhum pulado no CI |
 
 **Colocalização não é mediação.** PP.H4 = 0,98 sustenta uma variante causal compartilhada entre o risco de DCJ e a expressão de STX6, sob um modelo de uma variante causal. Não mostra que a expressão de STX6 causa a doença, e reproduz — não descobre — o que Jones et al. (2020) e Küçükali et al. (2025) já publicaram.
 
@@ -60,6 +60,10 @@ Análises novas depois da v0.5, ainda fora do preprint. Cada uma foi refeita às
 
 A análise das células estimuladas foi escolhida depois de ver o Open Targets, então é exploratória; colocalização não é mediação.
 
+
+## A genética consegue escolher quem proteger? (dezembro de 2026, ainda sem conferência cega)
+
+Um cálculo de viabilidade, não um achado biológico. Com os loci comuns conhecidos (códon 129 do PRNP, STX6, GAL3ST1), o 1% de maior risco genético tem só cerca de 2 vezes o risco médio de sCJD (3 vezes no cenário mais generoso; AUC 0,63). Um ensaio de prevenção de 5 anos recrutado por genótipo precisaria de mais de um milhão de participantes, mesmo que a intervenção cortasse o risco pela metade. Dentro dos loci modelados, a prevenção na sCJD depende, portanto, de um biomarcador pré-clínico ou de uma intervenção muito segura. Estes loci não limitam o efeito de SNPs comuns ainda não descobertos. Relatório: [`research/teto_prevencao`](research/teto_prevencao/RELATORIO.md).
 ## Como reproduzir
 
 Python 3.12+ e cerca de 1 GB de disco.
@@ -67,7 +71,7 @@ Python 3.12+ e cerca de 1 GB de disco.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + requirements.txt com versões fixadas
-make test                    # 371 testes; o CI falha se algum for pulado
+make test                    # 376 testes; o CI falha se algum for pulado
 make dados-gwas              # baixa o GWAS (188 MB) e confere o MD5
 make relatorios-offline      # análises de cérebro e sangue, sem rede
 make relatorios-gwas         # controle de qualidade do GWAS e colocalização

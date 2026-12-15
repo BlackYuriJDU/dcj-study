@@ -1,0 +1,477 @@
+{
+ "loci_gwas": {
+  "GAL3ST1": {
+   "beta": -0.168934,
+   "se": 0.0273101,
+   "p": 6.17919e-10,
+   "eaf": 0.324641
+  },
+  "STX6": {
+   "beta": -0.14936,
+   "se": 0.025845,
+   "p": 7.51208e-09,
+   "eaf": 0.419624
+  },
+  "chr16_sugestivo": {
+   "beta": -0.235308,
+   "se": 0.0433584,
+   "p": 5.72919e-08,
+   "eaf": 0.105734
+  }
+ },
+ "codon129": {
+  "rMM_vs_MV": 2.6229762858702266,
+  "rVV_vs_MV": 3.103499671464361,
+  "freq_129_MM_MV_VV": [
+   0.4552683896620278,
+   0.4393638170974155,
+   0.10536779324055666
+  ]
+ },
+ "L_central": 0.00014285714285714287,
+ "L_faixa": [
+  0.0002,
+  0.0001
+ ],
+ "incidencia_65_esporadica": 5.015e-06,
+ "cenarios": {
+  "principal (129 + STX6 + GAL3ST1)": {
+   "rr_max": 2.3373546529907365,
+   "fracao_pop_rr_max": 0.0019553984115642984,
+   "rr_min": 0.3984797485249127,
+   "auc": 0.6320713825391746,
+   "var_log_rr": 0.27012157786401325,
+   "topos": {
+    "1%": {
+     "fracao_pop": 0.01,
+     "rr_medio": 2.066565572302558,
+     "fracao_casos": 0.020665655723025582,
+     "risco_vida_central": 0.0002952236531860797,
+     "risco_vida_faixa": [
+      0.0004133131144605116,
+      0.0002066565572302558
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 1681377.9539969
+     },
+     "genotipados_por_participante": 100.0
+    },
+    "5%": {
+     "fracao_pop": 0.05,
+     "rr_medio": 1.8530718050463035,
+     "fracao_casos": 0.09265359025231518,
+     "risco_vida_central": 0.0002647245435780434,
+     "risco_vida_faixa": [
+      0.00037061436100926075,
+      0.00018530718050463037
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 1875090.7462388831
+     },
+     "genotipados_por_participante": 20.0
+    },
+    "10%": {
+     "fracao_pop": 0.1,
+     "rr_medio": 1.7682343983922526,
+     "fracao_casos": 0.17682343983922527,
+     "risco_vida_central": 0.0002526049140560361,
+     "risco_vida_faixa": [
+      0.0003536468796784505,
+      0.00017682343983922526
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 1965054.9706067364
+     },
+     "genotipados_por_participante": 10.0
+    },
+    "25%": {
+     "fracao_pop": 0.24999999999999997,
+     "rr_medio": 1.5888387828879809,
+     "fracao_casos": 0.39720969572199516,
+     "risco_vida_central": 0.00022697696898399728,
+     "risco_vida_faixa": [
+      0.0003177677565775962,
+      0.0001588838782887981
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 2186929.1152641037
+     },
+     "genotipados_por_participante": 4.0
+    }
+   },
+   "ensaio_populacao_geral_65mais": {
+    "eventos": 65.34565925887094,
+    "n_participantes": 3474677.793758508
+   }
+  },
+  "betas encolhidos 25% (maldição do vencedor)": {
+   "rr_max": 2.1251365936671536,
+   "fracao_pop_rr_max": 0.0019553984115642984,
+   "rr_min": 0.4248006319864284,
+   "auc": 0.6269904813294024,
+   "var_log_rr": 0.25989276635276504,
+   "topos": {
+    "1%": {
+     "fracao_pop": 0.01,
+     "rr_medio": 1.9366678029794935,
+     "fracao_casos": 0.019366678029794936,
+     "risco_vida_central": 0.00027666682899707054,
+     "risco_vida_faixa": [
+      0.0003873335605958987,
+      0.00019366678029794935
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 1794152.7134456623
+     },
+     "genotipados_por_participante": 100.0
+    },
+    "5%": {
+     "fracao_pop": 0.05,
+     "rr_medio": 1.7707359094132946,
+     "fracao_casos": 0.08853679547066473,
+     "risco_vida_central": 0.0002529622727733278,
+     "risco_vida_faixa": [
+      0.0003541471818826589,
+      0.00017707359094132946
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 1962278.9458817644
+     },
+     "genotipados_por_participante": 20.0
+    },
+    "10%": {
+     "fracao_pop": 0.1,
+     "rr_medio": 1.6878695305862348,
+     "fracao_casos": 0.16878695305862348,
+     "risco_vida_central": 0.0002411242186551764,
+     "risco_vida_faixa": [
+      0.00033757390611724696,
+      0.00016878695305862348
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 2058617.5239218131
+     },
+     "genotipados_por_participante": 10.0
+    },
+    "25%": {
+     "fracao_pop": 0.24999999999999997,
+     "rr_medio": 1.547531390176416,
+     "fracao_casos": 0.38688284754410396,
+     "risco_vida_central": 0.00022107591288234518,
+     "risco_vida_faixa": [
+      0.00030950627803528325,
+      0.00015475313901764162
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 2245303.595012958
+     },
+     "genotipados_por_participante": 4.0
+    }
+   },
+   "ensaio_populacao_geral_65mais": {
+    "eventos": 65.34565925887094,
+    "n_participantes": 3474677.793758508
+   }
+  },
+  "otimista (+ chr16 sugestivo)": {
+   "rr_max": 3.540635119523812,
+   "fracao_pop_rr_max": 2.186072608128153e-05,
+   "rr_min": 0.3770308450908886,
+   "auc": 0.636925719107272,
+   "var_log_rr": 0.2805924959521019,
+   "topos": {
+    "1%": {
+     "fracao_pop": 0.009999999999999998,
+     "rr_medio": 2.345439122249059,
+     "fracao_casos": 0.02345439122249059,
+     "risco_vida_central": 0.00033506273174986563,
+     "risco_vida_faixa": [
+      0.00046908782444981184,
+      0.00023454391222490592
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 1481461.5143055231
+     },
+     "genotipados_por_participante": 100.0
+    },
+    "5%": {
+     "fracao_pop": 0.05,
+     "rr_medio": 2.010350457404185,
+     "fracao_casos": 0.10051752287020925,
+     "risco_vida_central": 0.0002871929224863122,
+     "risco_vida_faixa": [
+      0.00040207009148083704,
+      0.00020103504574041852
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 1728394.0623194121
+     },
+     "genotipados_por_participante": 20.0
+    },
+    "10%": {
+     "fracao_pop": 0.1,
+     "rr_medio": 1.8454820359609152,
+     "fracao_casos": 0.18454820359609153,
+     "risco_vida_central": 0.00026364029085155935,
+     "risco_vida_faixa": [
+      0.00036909640719218304,
+      0.00018454820359609152
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 1882802.2847425302
+     },
+     "genotipados_por_participante": 10.0
+    },
+    "25%": {
+     "fracao_pop": 0.25,
+     "rr_medio": 1.624813455774075,
+     "fracao_casos": 0.40620336394351875,
+     "risco_vida_central": 0.000232116207967725,
+     "risco_vida_faixa": [
+      0.000324962691154815,
+      0.0001624813455774075
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 2138508.750903433
+     },
+     "genotipados_por_participante": 4.0
+    }
+   },
+   "ensaio_populacao_geral_65mais": {
+    "eventos": 65.34565925887094,
+    "n_participantes": 3474677.793758508
+   }
+  },
+  "alelo de risco invertido (frequência 1 - EAF em STX6 e GAL3ST1)": {
+   "rr_max": 1.9794854240061002,
+   "fracao_pop_rr_max": 0.0161881104171057,
+   "rr_min": 0.33746904987542226,
+   "auc": 0.6315644511890104,
+   "var_log_rr": 0.2701215778640133,
+   "topos": {
+    "1%": {
+     "fracao_pop": 0.01,
+     "rr_medio": 1.9794854240061002,
+     "fracao_casos": 0.019794854240061003,
+     "risco_vida_central": 0.0002827836320008715,
+     "risco_vida_faixa": [
+      0.00039589708480122006,
+      0.00019794854240061003
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 1755343.9654667545
+     },
+     "genotipados_por_participante": 100.0
+    },
+    "5%": {
+     "fracao_pop": 0.05,
+     "rr_medio": 1.7871387864144983,
+     "fracao_casos": 0.08935693932072492,
+     "risco_vida_central": 0.0002553055409163569,
+     "risco_vida_faixa": [
+      0.0003574277572828997,
+      0.00017871387864144985
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 1944268.5818092986
+     },
+     "genotipados_por_participante": 20.0
+    },
+    "10%": {
+     "fracao_pop": 0.1,
+     "rr_medio": 1.73006752032706,
+     "fracao_casos": 0.173006752032706,
+     "risco_vida_central": 0.00024715250290386574,
+     "risco_vida_faixa": [
+      0.000346013504065412,
+      0.000173006752032706
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 2008405.8875931262
+     },
+     "genotipados_por_participante": 10.0
+    },
+    "25%": {
+     "fracao_pop": 0.24999999999999997,
+     "rr_medio": 1.5806569427983097,
+     "fracao_casos": 0.39516423569957737,
+     "risco_vida_central": 0.00022580813468547282,
+     "risco_vida_faixa": [
+      0.00031613138855966197,
+      0.00015806569427983099
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 2198249.1581045575
+     },
+     "genotipados_por_participante": 4.0
+    }
+   },
+   "ensaio_populacao_geral_65mais": {
+    "eventos": 65.34565925887094,
+    "n_participantes": 3474677.793758508
+   }
+  },
+  "só códon 129": {
+   "rr_max": 1.5829894045704933,
+   "fracao_pop_rr_max": 0.10536779324055666,
+   "rr_min": 0.5100659165926617,
+   "auc": 0.6135246389201655,
+   "var_log_rr": 0.24674143726687447,
+   "topos": {
+    "1%": {
+     "fracao_pop": 0.01,
+     "rr_medio": 1.5829894045704933,
+     "fracao_casos": 0.015829894045704933,
+     "risco_vida_central": 0.0002261413435100705,
+     "risco_vida_faixa": [
+      0.00031659788091409867,
+      0.00015829894045704933
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 2195010.13950329
+     },
+     "genotipados_por_participante": 100.0
+    },
+    "5%": {
+     "fracao_pop": 0.05,
+     "rr_medio": 1.5829894045704933,
+     "fracao_casos": 0.07914947022852467,
+     "risco_vida_central": 0.0002261413435100705,
+     "risco_vida_faixa": [
+      0.00031659788091409867,
+      0.00015829894045704933
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 2195010.13950329
+     },
+     "genotipados_por_participante": 20.0
+    },
+    "10%": {
+     "fracao_pop": 0.1,
+     "rr_medio": 1.5829894045704933,
+     "fracao_casos": 0.15829894045704934,
+     "risco_vida_central": 0.0002261413435100705,
+     "risco_vida_faixa": [
+      0.00031659788091409867,
+      0.00015829894045704933
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 2195010.13950329
+     },
+     "genotipados_por_participante": 10.0
+    },
+    "25%": {
+     "fracao_pop": 0.25000000000000006,
+     "rr_medio": 1.4411927983575137,
+     "fracao_casos": 0.3602981995893785,
+     "risco_vida_central": 0.00020588468547964482,
+     "risco_vida_faixa": [
+      0.00028823855967150273,
+      0.00014411927983575137
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 2410973.6030588686
+     },
+     "genotipados_por_participante": 4.0
+    }
+   },
+   "ensaio_populacao_geral_65mais": {
+    "eventos": 65.34565925887094,
+    "n_participantes": 3474677.793758508
+   }
+  },
+  "teto generoso (129 com o dobro do log RR + chr16)": {
+   "rr_max": 4.697065798267448,
+   "fracao_pop_rr_max": 2.186072608128153e-05,
+   "rr_min": 0.16116496898671026,
+   "auc": 0.7069110354955255,
+   "var_log_rr": 1.0208168077527253,
+   "topos": {
+    "1%": {
+     "fracao_pop": 0.01,
+     "rr_medio": 2.972635011244958,
+     "fracao_casos": 0.029726350112449583,
+     "risco_vida_central": 0.0004246621444635655,
+     "risco_vida_faixa": [
+      0.0005945270022489917,
+      0.0002972635011244958
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 1168888.1348078083
+     },
+     "genotipados_por_participante": 100.0
+    },
+    "5%": {
+     "fracao_pop": 0.05,
+     "rr_medio": 2.4924575294633615,
+     "fracao_casos": 0.12462287647316808,
+     "risco_vida_central": 0.0003560653613519088,
+     "risco_vida_faixa": [
+      0.0004984915058926724,
+      0.0002492457529463362
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 1394077.031477693
+     },
+     "genotipados_por_participante": 20.0
+    },
+    "10%": {
+     "fracao_pop": 0.1,
+     "rr_medio": 2.271943633667611,
+     "fracao_casos": 0.2271943633667611,
+     "risco_vida_central": 0.0003245633762382302,
+     "risco_vida_faixa": [
+      0.0004543887267335222,
+      0.0002271943633667611
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 1529385.5632101737
+     },
+     "genotipados_por_participante": 10.0
+    },
+    "25%": {
+     "fracao_pop": 0.25,
+     "rr_medio": 1.9477224526238917,
+     "fracao_casos": 0.4869306131559729,
+     "risco_vida_central": 0.000278246064660556,
+     "risco_vida_faixa": [
+      0.00038954449052477837,
+      0.00019477224526238919
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 1783969.6765201658
+     },
+     "genotipados_por_participante": 4.0
+    }
+   },
+   "ensaio_populacao_geral_65mais": {
+    "eventos": 65.34565925887094,
+    "n_participantes": 3474677.793758508
+   }
+  }
+ }
+}
