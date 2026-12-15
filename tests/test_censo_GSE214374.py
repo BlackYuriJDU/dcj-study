@@ -546,6 +546,27 @@ def test_d1_pocos_manifesto_vs_nucleos(recalculo, rel):
     ach = (BASE / "ACHADOS.md").read_text(encoding="utf-8")
     assert "Os poços divergem em 23 dos 26 doadores. Só as 3 biópsias sCJD (A1–A9) batem." in ach
     assert "São 20 contra 10." in ach
+    # 2ª revisão independente: os inteiros do D1-1 também vêm dos arquivos
+    assert (f"Cada post-mortem sCJD ocupa {w[pm[0]]} poços e cada controle, {w[pm[-1]]}. "
+            f"São {2 * 10} contra {1 * 10}.") in ach
+    chave = lambda p: (p[0], int(p[1:]))
+    faixa = {}
+    for g in ("biopsia_sCJD", "biopsia_controle", "pm_sCJD", "pm_controle"):
+        ws = sorted((p for d in nuc if nuc[d]["grupo"] == g for p in nuc[d]["pocos_bc1_nucleos"].split(";")), key=chave)
+        faixa[g] = f"{ws[0]}–{ws[-1]}"
+    ordem = sorted(todos, key=chave)
+    assert [ordem[0], ordem[-1]] == ["A1", "D12"]
+    assert (f"biópsias sCJD ({faixa['biopsia_sCJD']}), biópsias controle ({faixa['biopsia_controle']}), "
+            f"post-mortem sCJD ({faixa['pm_sCJD']}) e post-mortem controles ({faixa['pm_controle']})") in ach
+    nm = {d: len(pocos(nuc[d]["well_location_manifesto"])) for d in nuc}
+    tres = [d for d in pm[:10] if nm[d] == 3]
+    dois = [d for d in pm[10:] if nm[d] == 2]
+    # no manifesto, os outros sCJD têm 2 poços e os outros controles, 1: os listados são as exceções
+    assert len(tres) == len(dois) == 3
+    assert all(nm[d] == 2 for d in pm[:10] if d not in tres) and all(nm[d] == 1 for d in pm[10:] if d not in dois)
+    assert (f"com 3 poços para {tres[0]}, {tres[1]} e {tres[2]}, e 2 para {dois[0]}, {dois[1]} e {dois[2]}.") in ach
+    m_s, m_c = sum(nm[d] for d in pm[:10]), sum(nm[d] for d in pm[10:])
+    assert f"A Emenda D contou os poços pelo manifesto ({m_s} contra {m_c}). A contagem pelos núcleos é 20 contra 10." in ach
 
 
 def test_d1_sexo_56943(recalculo, rel):
@@ -574,6 +595,7 @@ def test_d1_sexo_56943(recalculo, rel):
     assert criterio in rel
     ach = (BASE / "ACHADOS.md").read_text(encoding="utf-8")
     assert criterio in ach
+    assert f"a média de {len(analise.GENES_SEXO_Y)} genes do Y" in ach
     assert f"Nos outros 12 homens, Y − XIST vai de +{fmt(min(h), 2)} a +{fmt(max(h), 2)}. Nas 13 mulheres" in ach
     with open(BASE / "resultados" / "nucleos_por_doador.tsv", newline="", encoding="utf-8") as fh:
         tot = {r["doador"]: int(r["contagens_totais"]) for r in csv.DictReader(fh, delimiter="\t")}
@@ -646,7 +668,6 @@ def test_achados_todo_numero_recalculado(recalculo):
     assert f"o coeficiente do grupo é +{fmt(r2['coef'], 3)}, com IC [{fmt(r2['ic_inf'], 3)}; {fmt(r2['ic_sup'], 3)}]" in ach
     assert f"Δ = +{fmt(p['diff'], 3)}, IC [{fmt(p['ic_inf'], 3)}; {fmt(p['ic_sup'], 3)}]" in ach
     # componentes (D2-1, D2-3)
-    d_up = np.mean([c[d]["media_z_up"] for d in pm[:10]]) - np.mean([c[d]["media_z_up"] for d in pm[10:]])
     d_dn = np.mean([c[d]["media_z_down"] for d in pm[:10]]) - np.mean([c[d]["media_z_down"] for d in pm[10:]])
     add(-d_dn, 3, True); add(p["diff"], 3, True)
     outros = [c[d]["media_z_down"] for d in pm if d != "53846"]
@@ -680,10 +701,29 @@ def test_achados_todo_numero_recalculado(recalculo):
     s, k = post_mortem()
     esperado.add(fmt(auc([int(r["Age"]) for r in k], [int(r["Age"]) for r in s]), 2))
     esperado.add(fmt(auc([pmi_horas(r["PMI"]) for r in s], [pmi_horas(r["PMI"]) for r in k]), 2))
+    with open(BASE / "resultados" / "nucleos_por_doador.tsv", newline="", encoding="utf-8") as fh:
+        npocos = {r["doador"]: int(r["n_pocos_bc1_nucleos"]) for r in csv.DictReader(fh, delimiter="\t")}
+    assert {npocos[d] for d in pm[:10]} == {2} and {npocos[d] for d in pm[10:]} == {1}
+    assert f"poços da 1ª rodada: {npocos[pm[0]]} contra {npocos[pm[-1]]} por doador;" in ach
+    # 2ª revisão do CodeRabbit: cada valor preso ao seu rótulo (trocar sCJD e controle, ou idade e PMI, falha)
+    m = lambda v: milhar(v, 0 if v == int(v) else 1)
+    for rotulo, chave in (("núcleos", "n_nucleos"), ("contagens totais", "contagens_totais"),
+                          ("genes detectados", "genes_detectados")):
+        assert (f"  - {rotulo}: mediana de {m(q[chave]['mediana_sCJD'])} contra "
+                f"{m(q[chave]['mediana_controle'])};" in ach or
+                f"  - {rotulo}: mediana de {m(q[chave]['mediana_sCJD'])} contra "
+                f"{m(q[chave]['mediana_controle'])}." in ach), rotulo
+    assert (f"idade (AUC {fmt(auc([int(r['Age']) for r in k], [int(r['Age']) for r in s]), 2)}) e PMI (AUC "
+            f"{fmt(auc([pmi_horas(r['PMI']) for r in s], [pmi_horas(r['PMI']) for r in k]), 2)})") in ach
+    assert (f"XIST = {fmt(sx['56943']['xist_log2cpm'], 2)} e a média de 7 genes do Y = "
+            f"{fmt(sx['56943']['y_log2cpm'], 2)}") in ach
+    assert f"Nos outros {len(hom)} homens, Y − XIST" in ach and len(hom) == 12
+    assert f"Nas {len(mul)} mulheres, vai de {fmt(max(dif[d] for d in mul), 2)} a {fmt(min(dif[d] for d in mul), 2)}." in ach
     achados = re.findall(r"[−+]?\d{1,3}(?:\.\d{3})+(?:,\d+)?|[−+]?\d+,\d+", ach)
     assert len(achados) >= 35
     sobra = [n for n in achados if n not in esperado]
     assert not sobra, f"números do ACHADOS.md sem valor recalculado: {sobra}"
+
 
 def test_atlas_por_doador(recalculo):
     out, _, man, _ = recalculo
