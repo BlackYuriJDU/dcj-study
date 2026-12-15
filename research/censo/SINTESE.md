@@ -67,3 +67,4 @@ Registro completo: [`IMPACTO.md`](IMPACTO.md) (14 itens) e [`ACHADOS_NAO_PRE_ESP
 - **IMP-002 (PXD050656):** consultar o PRIDE ou o ProteomeCentral para ter a segunda rota fora do artigo.
 - **Verificação cega (PR 5):** um pacote em `verificacao/` para outro sistema refazer os números principais sem acesso ao repositório.
 - **Revisão humana:** nenhuma até aqui (issue #5).
+- **Entradas herdadas do PR 3b:** a análise do GSE214374 confere por sha256 quatro arquivos vivos do GSE214373 (Emenda G): o script, os escores por doador, o `MAPEAMENTO.md` e o `gene_info`. Qualquer mudança neles, mesmo só de notação, interrompe a análise e os testes do PR 3b. A revisão automática do PR 3b propôs guardar cópias históricas dessas entradas, para desacoplar os dois datasets. A proposta ainda não foi feita.

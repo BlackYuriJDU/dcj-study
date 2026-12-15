@@ -299,3 +299,14 @@ def test_gabarito_bate_com_os_resultados():
         nuc = [int(r["n_nucleos"]) for r in csv.DictReader(fh, delimiter="\t")]
     assert f"{sum(nuc)} núcleos nos 26 doadores (de {min(nuc)} a {max(nuc)} por doador)" in gab
     assert c["qc"]["sexo_discordantes"] == ["56943"] and "o doador 56943 (declarado M)" in gab
+
+
+def test_sintese_entradas_herdadas_do_pr3b():
+    """O SINTESE.md cita os arquivos vivos do GSE214373 que a análise do PR 3b fixa por sha256."""
+    src = (CENSO / "GSE214374" / "scripts" / "analise.py").read_text(encoding="utf-8")
+    fixados = re.findall(r'^\w+ = PR2 / (.+)$', src, flags=re.M)
+    nomes = [re.findall(r'"([^"]+)"', f)[-1] for f in fixados]
+    assert nomes == ["analise.py", "escores_por_doador.tsv", "MAPEAMENTO.md", "Homo_sapiens.gene_info.gz"]
+    sin = (CENSO / "SINTESE.md").read_text(encoding="utf-8")
+    assert ("confere por sha256 quatro arquivos vivos do GSE214373 (Emenda G): o script, os escores por doador, "
+            "o `MAPEAMENTO.md` e o `gene_info`") in sin and len(nomes) == 4
