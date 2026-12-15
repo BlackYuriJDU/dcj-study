@@ -277,6 +277,17 @@ def recalculo():
 
 
 @pytest.fixture(scope="module")
+def up_56093_pr2():
+    """Componente up de 56093 no PR 2, recalculado pelo script do PR 2 fixado por sha256 (Emenda G),
+    não lido do JSON salvo. Confere também que o JSON salvo do PR 2 bate com o recálculo."""
+    v = analise.pr2.analisa()[0]["componentes_por_doador"]["56093"]["media_z_up"]
+    with open(CENSO / "GSE214373" / "resultados" / "resultados.json", encoding="utf-8") as fh:
+        salvo = json.load(fh)["componentes_por_doador"]["56093"]["media_z_up"]
+    assert v == pytest.approx(salvo, abs=1e-12)
+    return v
+
+
+@pytest.fixture(scope="module")
 def rel():
     return relatorio()
 
@@ -556,7 +567,10 @@ def test_d1_pocos_manifesto_vs_nucleos(recalculo, rel):
         faixa[g] = f"{ws[0]}–{ws[-1]}"
     ordem = sorted(todos, key=chave)
     assert [ordem[0], ordem[-1]] == ["A1", "D12"]
-    assert (f"biópsias sCJD ({faixa['biopsia_sCJD']}), biópsias controle ({faixa['biopsia_controle']}), "
+    # a fonte de cada lista também é conferida: a ordem da placa vem dos núcleos (bc1_well), a dos poços
+    # 3/2 vem do manifesto (Well location); trocar "Pelos núcleos" por "Pelo manifesto" falha
+    assert (f"  - Pelos núcleos, a placa segue esta ordem: "
+            f"biópsias sCJD ({faixa['biopsia_sCJD']}), biópsias controle ({faixa['biopsia_controle']}), "
             f"post-mortem sCJD ({faixa['pm_sCJD']}) e post-mortem controles ({faixa['pm_controle']})") in ach
     nm = {d: len(pocos(nuc[d]["well_location_manifesto"])) for d in nuc}
     tres = [d for d in pm[:10] if nm[d] == 3]
@@ -564,7 +578,7 @@ def test_d1_pocos_manifesto_vs_nucleos(recalculo, rel):
     # no manifesto, os outros sCJD têm 2 poços e os outros controles, 1: os listados são as exceções
     assert len(tres) == len(dois) == 3
     assert all(nm[d] == 2 for d in pm[:10] if d not in tres) and all(nm[d] == 1 for d in pm[10:] if d not in dois)
-    assert (f"com 3 poços para {tres[0]}, {tres[1]} e {tres[2]}, e 2 para {dois[0]}, {dois[1]} e {dois[2]}.") in ach
+    assert (f"  - O manifesto lista os doadores em outra ordem, com 3 poços para {tres[0]}, {tres[1]} e {tres[2]}, e 2 para {dois[0]}, {dois[1]} e {dois[2]}.") in ach
     m_s, m_c = sum(nm[d] for d in pm[:10]), sum(nm[d] for d in pm[10:])
     assert f"A Emenda D contou os poços pelo manifesto ({m_s} contra {m_c}). A contagem pelos núcleos é 20 contra 10." in ach
 
@@ -602,7 +616,7 @@ def test_d1_sexo_56943(recalculo, rel):
     assert min(tot, key=tot.get) == "56943" and f"({milhar(tot['56943'])})" in ach
 
 
-def test_d1_material_e_complexidade(recalculo, rel):
+def test_d1_material_e_complexidade(recalculo, rel, up_56093_pr2):
     out, _, _, _ = recalculo
     q = out["qc"]
     for chave in ("n_nucleos", "contagens_totais", "genes_detectados"):
@@ -621,7 +635,8 @@ def test_d1_material_e_complexidade(recalculo, rel):
     assert (f"O componente down de 53846 vale {fmt(c['53846']['media_z_down'], 3)}. Nos outros sCJD ele vai de "
             f"{fmt(min(outros_s), 3)} a {fmt(max(outros_s), 3)}, e nos controles de {fmt(min(outros_c), 3)} a "
             f"{fmt(max(outros_c), 3)}.") in rel
-    assert f"tem aqui +{fmt(c['56093']['media_z_up'], 3)}" in rel
+    assert (f"O doador 56093, cujo componente up era {fmt(up_56093_pr2, 3)} no bulk do PR 2, tem aqui "
+            f"+{fmt(c['56093']['media_z_up'], 3)}.") in rel
 
 
 def test_decomposicao_up_down_do_primario(recalculo, rel):
@@ -650,7 +665,7 @@ def test_limite_controles_e_revisao_por_ia(rel):
     assert "foi feita por um subagente de IA em contexto limpo, não por uma pessoa" in rel
 
 
-def test_achados_todo_numero_recalculado(recalculo):
+def test_achados_todo_numero_recalculado(recalculo, up_56093_pr2):
     """Revisão do CodeRabbit no PR 3b: cada número decimal ou com separador de milhar do
     ACHADOS.md tem de ser um valor recalculado aqui. Trocar +0,501 por +9,501 falha."""
     out, _, _, _ = recalculo
@@ -675,8 +690,7 @@ def test_achados_todo_numero_recalculado(recalculo):
         add(v, 3, True)
     assert (f"O componente down de 53846 vale {fmt(c['53846']['media_z_down'], 3)}, e nos outros doadores fica entre "
             f"{fmt(min(outros), 3)} e {fmt(max(outros), 3)}") in ach
-    with open(CENSO / "GSE214373" / "resultados" / "resultados.json", encoding="utf-8") as fh:
-        up_pr2 = json.load(fh)["componentes_por_doador"]["56093"]["media_z_up"]
+    up_pr2 = up_56093_pr2
     add(up_pr2, 3, True)
     assert (f"o componente up de 56093 era {fmt(up_pr2, 3)} no bulk do PR 2 e aqui é "
             f"+{fmt(c['56093']['media_z_up'], 3)}") in ach
@@ -772,6 +786,21 @@ def test_atlas_por_doador(recalculo):
     assert sum(int(r["n_cells"]) for r in linhas) == 44717
     assert all(r["sha256"] == SHA_TAR for r in linhas)
     assert all(r["age"] == str(man[r["donor_id"]]["idade"]) for r in linhas)
+    # Revisão do CodeRabbit: cada linha confere com o registro do próprio doador, não só os totais
+    # (trocar condição, sexo, núcleos ou tipo entre dois doadores falha).
+    with open(BASE / "resultados" / "nucleos_por_doador.tsv", newline="", encoding="utf-8") as fh:
+        nuc = {r["doador"]: r for r in csv.DictReader(fh, delimiter="\t")}
+    pm, bio = set(out["doadores_post_mortem"]), set(out["doadores_biopsia"])
+    for r in linhas:
+        d = r["donor_id"]
+        assert r["condition"] == ("sCJD" if man[d]["sCJD"] else "control_nao_sCJD"), d
+        assert r["sex"] == man[d]["sexo"], d
+        assert int(r["n_cells"]) == int(nuc[d]["n_nucleos"]), d
+        cov = dict(kv.split("=", 1) for kv in r["covariates"].split(";") if "=" in kv)
+        assert cov["tipo"] == ("post_mortem" if d in pm else "biopsia") and (d in pm) != (d in bio), d
+        assert cov["primario"] == ("sim" if d in pm else "nao_descritivo"), d
+        assert cov["grupo_manifesto"] == man[d]["grupo_manifesto"].replace(" ", "_"), d
+        assert cov["pocos_bc1_nucleos"] == nuc[d]["pocos_bc1_nucleos"].replace(";", ","), d
 
 
 def test_relatorio_numeros_de_desenho_e_qc(recalculo, rel):
