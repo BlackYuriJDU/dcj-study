@@ -1,0 +1,3 @@
+arquivo	url	bytes	sha256	versionado	obtido	nota
+GSE214374_sample_manifest.csv.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE214nnn/GSE214374/suppl/GSE214374_sample_manifest.csv.gz	563	b7be35a9d0b0528ee193516f38e419bdbf636b6f72668efdc932c6344e0dfb3c	sim	2026-12-15	manifesto de amostras do depositante (26 doadores: grupo, PMI, cepa, códon 129, sexo, idade, poço); lido na triagem do PR 3a, mesmo sha256
+GSE214374_series_matrix.txt.gz	https://ftp.ncbi.nlm.nih.gov/geo/series/GSE214nnn/GSE214374/matrix/GSE214374_series_matrix.txt.gz	3868	f48286ed99afc00c9ea23c972edbc0f2b3ca37615f049aff010278043f48299f	sim	2026-12-15	metadados da série (6 GSM = 6 bibliotecas Parse Evercode WT; tabela de valores vazia); lida na triagem do PR 3a, mesmo sha256
