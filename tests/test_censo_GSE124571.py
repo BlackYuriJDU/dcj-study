@@ -195,3 +195,36 @@ def test_achado_a2_correlacao_ctrl3_ctrl4():
     ir, io_ = gsm.index("GSM3536990"), gsm.index("GSM3536981")
     assert r[i3, i4] > r[ir, io_]
     assert round(r[i3, i4], 5) == 0.99582 and round(r[ir, io_], 5) == 0.9955
+
+
+# ---------- segunda rota: scipy / statsmodels (versões de requirements.txt) ----------
+def test_estat_confere_com_scipy_e_statsmodels(recalculo):
+    from scipy import stats
+    from statsmodels.stats.multitest import multipletests
+    from statsmodels.stats.power import TTestIndPower
+    from statsmodels.stats.weightstats import ttost_ind
+
+    out, _, _ = recalculo
+    pr = out["primario"]
+    meta, gsm, ids, val = analise.le_matriz()
+    sym, _ = analise.le_anotacao()
+    info = analise.amostras(meta, gsm)
+    v, _ = analise.valores_gene("VPS35", ids, sym, np.log2(val))
+    doad = [g for g in gsm if g != analise.REPLICA]
+    c = v[[gsm.index(g) for g in doad if info[g]["condicao"] == "sCJD"]]
+    k = v[[gsm.index(g) for g in doad if info[g]["condicao"] == "controle"]]
+    r = stats.ttest_ind(c, k, equal_var=False)
+    ci = r.confidence_interval()
+    assert pr["p"] == pytest.approx(r.pvalue, abs=1e-12)
+    assert (pr["ic_inf"], pr["ic_sup"]) == pytest.approx((ci.low, ci.high), abs=1e-12)
+    assert pr["mde_d"] == pytest.approx(
+        TTestIndPower().solve_power(effect_size=None, nobs1=10, ratio=1, alpha=0.05, power=0.8), abs=1e-6)
+    sd = estat.sd_combinado(c, k)
+    assert pr["tost_p"] == pytest.approx(ttost_ind(c, k, -0.5 * sd, 0.5 * sd, usevar="unequal")[0], abs=1e-12)
+    fam = out["familia"]
+    q = multipletests([fam["VPS26A"]["p"], fam["VPS29"]["p"]], method="fdr_bh")[1]
+    assert [fam["VPS26A"]["q_bh"], fam["VPS29"]["q_bh"]] == pytest.approx(list(q), abs=1e-12)
+    perm = stats.permutation_test((c, k), lambda a, b: np.mean(a) - np.mean(b),
+                                  permutation_type="independent", n_resamples=10**6,
+                                  alternative="two-sided").pvalue
+    assert out["sensibilidades"]["s3_permutacao_exata"]["p"] == pytest.approx(perm, abs=1e-12)
