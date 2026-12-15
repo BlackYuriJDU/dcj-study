@@ -1,0 +1,31 @@
+{
+ "tar_sha256": "2bba34dd82676b2ddcbb6936aa287447942af77e64160563f2c0b5d48dd025d2",
+ "n_arquivos": 78,
+ "arquivos_por_doador": [
+  "cell_metadata.csv",
+  "DGE.mtx",
+  "genes.csv"
+ ],
+ "colunas_metadados_por_nucleo": [
+  "bc_wells",
+  "sample",
+  "species",
+  "gene_count",
+  "tscp_count",
+  "tscp_count_50dup",
+  "read_count",
+  "bc1_well",
+  "bc2_well",
+  "bc3_well",
+  "bc1_wind",
+  "bc2_wind",
+  "bc3_wind"
+ ],
+ "rotulo_tipo_celular_por_nucleo": false,
+ "genes_csv_sha256": "8744c135c4f0f56b56202c8d3c3c8f9e76163f6ac69f2e261e482e8db95c442c",
+ "genes_csv_identico_nos_26": true,
+ "n_genes": 61552,
+ "mtx_formato": "MatrixMarket coordinate integer general; linhas = núcleos, colunas = genes",
+ "ligacao_nucleo_doador": "coluna sample dos metadados por núcleo (regra 2 do plano, 1ª opção)",
+ "n_nucleos": 44717
+}

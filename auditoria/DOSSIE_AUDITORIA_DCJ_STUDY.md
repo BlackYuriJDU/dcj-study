@@ -387,11 +387,15 @@ Os seis citados por A existem (conferido em 2026-11-10). Servem de referência d
 
 ## Apêndice A — Verificação rápida das âncoras de colocalização
 
-Só biblioteca padrão. Rodar na raiz do repositório:
+Só biblioteca padrão. O script não está versionado como arquivo: salve o bloco Python abaixo como `verifica_ancoras_coloc.py` (fora do repositório, por exemplo em `/tmp`) e rode, na raiz do repositório:
 
 ```bash
-python3 verifica_ancoras_coloc.py pipeline/data/stx6_crosscheck_input.tsv pipeline/data/stx6_crosscheck_colocR_output.tsv
+python3 /tmp/verifica_ancoras_coloc.py pipeline/data/stx6_crosscheck_input.tsv pipeline/data/stx6_crosscheck_colocR_output.tsv
 ```
+
+`tests/test_dossie_apendice_a.py` extrai o bloco deste arquivo, roda-o sobre os dois TSV e exige a saída esperada abaixo, linha a linha.
+
+**Nota de 2026-12-15.** A versão de 2026-11-10 deste apêndice falhava no passo do oráculo: a saída do `coloc.abf` real passou a ter uma linha de cabeçalho `#` (versões do R e do `coloc`, commit `52c0637`), que o script lia como nome de coluna (`KeyError: 'PP4_colocR'`). O script agora ignora linhas `#`, casa as variantes por `pos_b37` em vez de pela ordem e imprime a diferença com dois algarismos. As seis linhas de PP.H2–H4 não mudaram. Registro em `CORRECOES.md`.
 
 ```python
 #!/usr/bin/env python3
@@ -425,7 +429,11 @@ def combina_repo(l1, l2, p1, p2, p12):
          p1 * p2 * (1 - p12) * (sg * se - dg), p1 * p2 * p12 * dg]
     return [x / sum(h) for x in h]
 
-rows = list(csv.DictReader(open(sys.argv[1]), delimiter="\t"))
+def le_tsv(caminho):  # linhas '#' (versoes do R e do coloc) nao sao dados
+    with open(caminho) as f:
+        return list(csv.DictReader((l for l in f if not l.startswith("#")), delimiter="\t"))
+
+rows = le_tsv(sys.argv[1])
 g = [(float(r["beta_gwas"]), float(r["se_gwas"])) for r in rows]
 e = [(float(r["beta_eqtl_meta"]), float(r["se_eqtl_meta"])) for r in rows]
 PAD = (1e-4, 1e-4, 1e-5)
@@ -447,10 +455,12 @@ for p12 in (5e-6, 1e-6):
     mostra(f"[D] p12={p12:g}", combina_oficial(og, oe, 1e-4, 1e-4, p12))
 
 if len(sys.argv) > 2:  # oraculo: SNP.PP.H4 do coloc.abf real, ja versionado
-    ref = [float(r["PP4_colocR"]) for r in csv.DictReader(open(sys.argv[2]), delimiter="\t")]
+    ref = {r["pos_b37"]: float(r["PP4_colocR"]) for r in le_tsv(sys.argv[2])}
+    assert set(ref) == {r["pos_b37"] for r in rows}, "variantes diferentes nos dois arquivos"
     ls = [a + b for a, b in zip(og, oe)]
     d = logsum(ls)
-    print("max |SNP.PP.H4 - coloc.abf R| =", max(abs(math.exp(x - d) - y) for x, y in zip(ls, ref)))
+    dif = max(abs(math.exp(x - d) - ref[r["pos_b37"]]) for x, r in zip(ls, rows))
+    print(f"max |SNP.PP.H4 - coloc.abf R| = {dif:.1e}")
 ```
 
 Saída esperada:
@@ -462,7 +472,7 @@ Saída esperada:
 [D] oficial (W 0.04 / 0.0225)                H2=7.04298e-06 H3=0.020388 H4=0.979605
 [D] p12=5e-06                                H2=1.38044e-05 H3=0.039962 H4=0.960025
 [D] p12=1e-06                                H2=5.95068e-05 H3=0.172263 H4=0.827677
-max |SNP.PP.H4 - coloc.abf R| = 1.1102230246251565e-16
+max |SNP.PP.H4 - coloc.abf R| = 1.1e-16
 ```
 
 ## Apêndice B — Fontes externas
