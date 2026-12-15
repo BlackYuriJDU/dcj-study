@@ -473,7 +473,7 @@ def test_relatorio_familia_e_sensibilidades(recalculo, rel):
     dn = np.mean([c[d]["media_z_down"] for d in pm[:10]]) - np.mean([c[d]["media_z_down"] for d in pm[10:]])
     assert dn == pytest.approx(s1["diff"] - out["primario"]["diff"], abs=1e-12)
     assert f"fica {fmt(-dn, 3)} menor em sCJD" in rel
-    assert f"{fmt(dn, 3)} dos +{fmt(out['primario']['diff'], 3)}" in rel
+    assert f"responde por +{fmt(-dn, 3)} dos +{fmt(out['primario']['diff'], 3)}" in rel
     assert out["sensibilidades"]["s3_composicao"]["realizada"] is False
     assert "3. **Composição: não realizada.**" in rel
 
@@ -579,6 +579,23 @@ def test_d1_material_e_complexidade(recalculo, rel):
             f"{fmt(min(outros_s), 3)} a {fmt(max(outros_s), 3)}, e nos controles de {fmt(min(outros_c), 3)} a "
             f"{fmt(max(outros_c), 3)}.") in rel
     assert f"tem aqui +{fmt(c['56093']['media_z_up'], 3)}" in rel
+
+
+def test_decomposicao_up_down_do_primario(recalculo, rel):
+    out, _, _, _ = recalculo
+    c = out["componentes_por_doador"]
+    pm = out["doadores_post_mortem"]
+    s, k = pm[:10], pm[10:]
+    d_up = np.mean([c[d]["media_z_up"] for d in s]) - np.mean([c[d]["media_z_up"] for d in k])
+    d_down = np.mean([c[d]["media_z_down"] for d in s]) - np.mean([c[d]["media_z_down"] for d in k])
+    delta = out["primario"]["diff"]
+    assert abs((d_up - d_down) - delta) < 1e-12
+    assert abs(d_up - out["sensibilidades"]["s1_so_up"]["diff"]) < 1e-12
+    assert d_down < 0 and -d_down > d_up > 0
+    assert (f"A média dos z down é {fmt(-d_down, 3)} menor em sCJD, e isso responde por +{fmt(-d_down, 3)} "
+            f"dos +{fmt(delta, 3)}. O componente up responde pelos +{fmt(d_up, 3)} restantes") in rel
+    ach = (BASE / "ACHADOS.md").read_text(encoding="utf-8")
+    assert f"a média dos z down é {fmt(-d_down, 3)} menor em sCJD, o que responde por +{fmt(-d_down, 3)} dos +{fmt(delta, 3)}" in ach
 
 
 def test_atlas_por_doador(recalculo):

@@ -30,7 +30,7 @@ Teste: `tests/test_censo_GSE214374.py`. Números em `resultados/resultados.json`
 **Como ler o primário.** A regra de decisão do plano foi atendida. Isso **não** é replicação independente da assinatura:
 - 14 dos 20 doadores post-mortem são os mesmos do PR 2. Nos 14, o escore daqui correlaciona r = 0,937 com o do PR 2.
 - Com ajuste por sexo e idade (sensibilidade 2), o coeficiente do grupo cai para +0,501, com IC que inclui 0. Idade e grupo quase se separam (AUC 0,91, Emenda D), e o modelo não consegue separar um efeito do outro. Isso foi escrito antes do download.
-- A maior parte da diferença vem do componente down (17 genes): −0,555 dos +0,720 (sensibilidade 1 e "Componentes" abaixo).
+- A maior parte da diferença vem do componente down (17 genes). A média dos z down é 0,555 menor em sCJD, e isso responde por +0,555 dos +0,720. O componente up responde pelos +0,165 restantes (sensibilidade 1 e "Componentes" abaixo).
 - A quantidade de material e a complexidade das bibliotecas acompanham o grupo (QC).
 
 Nada disso é causal, mecanístico ou clínico.

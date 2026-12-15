@@ -57,6 +57,6 @@ Registro local, por zero-conflito (PROTOCOLO §5 e §8). A consolidação em `AC
 
 ## D2 (só registradas, não testadas)
 
-- **D2-1:** a maior parte da diferença do primário vem do componente down (−0,555 de +0,720). O componente down de 53846 vale −2,004, e nos outros doadores fica entre −0,645 e 0,693. Hipótese para um PR de exploração próprio, com plano escrito antes: se o componente down acompanha um único doador, a complexidade de biblioteca (D1-3) ou a composição celular. Nada foi testado aqui. É a mesma pergunta do D2-1 do PR 2.
+- **D2-1:** a maior parte da diferença do primário vem do componente down: a média dos z down é 0,555 menor em sCJD, o que responde por +0,555 dos +0,720. O componente down de 53846 vale −2,004, e nos outros doadores fica entre −0,645 e 0,693. Hipótese para um PR de exploração próprio, com plano escrito antes: se o componente down acompanha um único doador, a complexidade de biblioteca (D1-3) ou a composição celular. Nada foi testado aqui. É a mesma pergunta do D2-1 do PR 2.
 - **D2-2:** checar, por núcleo, a mistura de sinais de sexo de 56943 (D1-2). Precisa do tar, que não é versionado.
 - **D2-3:** o componente up de 56093 era −2,870 no bulk do PR 2 e aqui é +0,328. O valor extremo do PR 2 pode ser próprio daquela biblioteca (D1-2 do PR 2). Não foi testado.
