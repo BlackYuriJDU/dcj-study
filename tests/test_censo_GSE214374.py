@@ -783,6 +783,21 @@ def test_atlas_por_doador(recalculo):
     assert sum(int(r["n_cells"]) for r in linhas) == 44717
     assert all(r["sha256"] == SHA_TAR for r in linhas)
     assert all(r["age"] == str(man[r["donor_id"]]["idade"]) for r in linhas)
+    # Revisão do CodeRabbit: cada linha confere com o registro do próprio doador, não só os totais
+    # (trocar condição, sexo, núcleos ou tipo entre dois doadores falha).
+    with open(BASE / "resultados" / "nucleos_por_doador.tsv", newline="", encoding="utf-8") as fh:
+        nuc = {r["doador"]: r for r in csv.DictReader(fh, delimiter="\t")}
+    pm, bio = set(out["doadores_post_mortem"]), set(out["doadores_biopsia"])
+    for r in linhas:
+        d = r["donor_id"]
+        assert r["condition"] == ("sCJD" if man[d]["sCJD"] else "control_nao_sCJD"), d
+        assert r["sex"] == man[d]["sexo"], d
+        assert int(r["n_cells"]) == int(nuc[d]["n_nucleos"]), d
+        cov = dict(kv.split("=", 1) for kv in r["covariates"].split(";") if "=" in kv)
+        assert cov["tipo"] == ("post_mortem" if d in pm else "biopsia") and (d in pm) != (d in bio), d
+        assert cov["primario"] == ("sim" if d in pm else "nao_descritivo"), d
+        assert cov["grupo_manifesto"] == man[d]["grupo_manifesto"].replace(" ", "_"), d
+        assert cov["pocos_bc1_nucleos"] == nuc[d]["pocos_bc1_nucleos"].replace(";", ","), d
 
 
 def test_relatorio_numeros_de_desenho_e_qc(recalculo, rel):
