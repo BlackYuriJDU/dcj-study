@@ -101,7 +101,9 @@ def test_primario_recalculado(recalculo):
     assert p["validado"] is False                     # regra de decisão do plano
     assert p["n_perm"] == 2002
     assert out["mde_dp"] == pytest.approx(1.70, abs=0.01)   # plano: ~1,7 DP
-    assert p["tost_atingivel"] is False and p["tost_p"] > 0.05
+    assert p["tost_passou"] is False and p["tost_p"] > 0.05          # o TOST não passou nos dados
+    assert p["mde_menor_que_delta"] is False                         # e tem pouco poder (MDE > Δ)
+    assert "tost_atingivel" not in p
 
 
 def test_segunda_rota_estatistica(recalculo):
@@ -222,6 +224,28 @@ def test_componentes_por_doador(recalculo, relatorio):
     assert f"(componente up = {fmt(c['56093']['media_z_up'], 3)})" in relatorio
     assert (f"vai de {fmt(min(up_s), 3)} a {fmt(max(up_s), 3)}, e nos controles de "
             f"{fmt(min(up_c), 3)} a {fmt(max(up_c), 3)}") in relatorio
+
+
+def test_mde_sensibilidade3_segunda_rota(recalculo, relatorio):
+    """MDE do coeficiente do grupo no MQO (revisão do CodeRabbit, PR 44), por outra rota:
+    TTestPower do statsmodels com nobs = gl + 1 tem o mesmo gl e ncp = e·sqrt(nobs)."""
+    from statsmodels.stats.power import TTestPower
+    out, _, amostras, _ = recalculo
+    r = out["sensibilidades"]["s3_ajuste_sexo"]
+    X = np.column_stack([np.ones(len(amostras)),
+                         [a["condition"] == "sCJD" for a in amostras],
+                         [a["sex"] == "M" for a in amostras]]).astype(float)
+    gl = X.shape[0] - X.shape[1]
+    assert gl == r["gl"] == 11
+    c = np.linalg.inv(X.T @ X)[1, 1]
+    e = TTestPower().solve_power(effect_size=None, nobs=gl + 1, alpha=0.05, power=0.80, alternative="two-sided")
+    assert r["mde_dp_residual"] == pytest.approx(e * np.sqrt(gl + 1) * np.sqrt(c), rel=1e-5)
+    assert r["mde_dp_residual"] > out["mde_dp"]        # o ajuste por sexo custa poder neste desenho
+    assert r["mde_escala"] == pytest.approx(r["mde_dp_residual"] * r["dp_residual"], rel=1e-12)
+    assert (f"é {fmt(r['mde_dp_residual'], 3)} DP residual ({fmt(r['mde_escala'], 3)} em unidades de escore"
+            in relatorio)
+    assert "**não passou**: o TOST dá p = " in relatorio
+    assert "não é atingível" not in relatorio and "inalcançável" not in relatorio
 
 
 def test_relatorio_limites_e_linguagem(relatorio):

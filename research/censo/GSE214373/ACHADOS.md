@@ -41,7 +41,7 @@ Registro local por zero-conflito (PROTOCOLO §5, §8). A consolidação em `ACHA
 
 - **Tipo:** `teto_de_evidencia`. **Estado:** `candidato`.
 - **O que diz:** com 5 × 9 doadores, o MDE é 1,703 DP, maior que a margem de equivalência do plano (Δ = 0,8 DP). Não detectar o primário não permite dizer "nulo forte" nem "não replica". O plano manda registrar isto em `IMPACTO.md`; pelo protocolo §8, o registro fica aqui até o PR de consolidação (desvio 5 do `RELATORIO.md`).
-- **Teste:** `test_primario_recalculado` (`tost_atingivel` falso).
+- **Teste:** `test_primario_recalculado` (`tost_passou` e `mde_menor_que_delta` falsos).
 
 ## D2 (só registrada, não testada)
 

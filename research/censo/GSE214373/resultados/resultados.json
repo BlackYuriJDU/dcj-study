@@ -58,7 +58,8 @@
   "tost_delta_escala": 0.47632936666163594,
   "tost_p": 0.8285901000487231,
   "validado": false,
-  "tost_atingivel": false
+  "tost_passou": false,
+  "mde_menor_que_delta": false
  },
  "escores": {
   "53846": 1.7160734777402469,
@@ -217,6 +218,9 @@
    "p": 0.05294806764216848,
    "ic_inf": -0.01198215038406003,
    "ic_sup": 1.5940641430613807,
+   "dp_residual": 0.6141292531937154,
+   "mde_dp_residual": 1.8288353901442647,
+   "mde_escala": 1.1231413123635343,
    "covariaveis": [
     "sexo (GEO)"
    ],

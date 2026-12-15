@@ -18,7 +18,7 @@ import tarfile
 from pathlib import Path
 
 import numpy as np
-from scipy import stats
+from scipy import optimize, stats
 from statsmodels.stats.multitest import multipletests
 from statsmodels.stats.power import TTestIndPower
 from statsmodels.stats.weightstats import ttost_ind
@@ -224,8 +224,25 @@ def resumo(x, y, mde_dp):
     return w
 
 
+def mde_coef_ols(X, col=1):
+    """MDE (poder 80%, α bilateral) do coeficiente `col` do MQO, em DP residual.
+
+    t não central com gl = n − p e ncp = δ / sqrt([(X'X)⁻¹]_cc). Depende só do desenho
+    (n real de doadores e covariáveis), não da resposta (revisão do CodeRabbit, PR 44).
+    """
+    gl = X.shape[0] - X.shape[1]
+    c = float(np.linalg.inv(X.T @ X)[col, col])
+    tc = stats.t.ppf(1 - ALPHA / 2, gl)
+
+    def falta(d):
+        ncp = d / math.sqrt(c)
+        return stats.nct.sf(tc, gl, ncp) + stats.nct.cdf(-tc, gl, ncp) - PODER
+
+    return float(optimize.brentq(falta, 1e-6, 6.0))   # 6 DP: muito acima do MDE deste desenho; acima disso, falha
+
+
 def ols_grupo(y, grupo, covs):
-    """MQO y ~ 1 + grupo + covs; coeficiente do grupo com IC 95%."""
+    """MQO y ~ 1 + grupo + covs; coeficiente do grupo com IC 95% e MDE."""
     X = np.column_stack([np.ones(len(y)), grupo] + covs)
     beta, *_ = np.linalg.lstsq(X, y, rcond=None)
     res = y - X @ beta
@@ -235,9 +252,12 @@ def ols_grupo(y, grupo, covs):
     se = math.sqrt(cov[1, 1])
     tc = stats.t.ppf(1 - ALPHA / 2, gl)
     t = beta[1] / se
+    mde_res = mde_coef_ols(X)
     return {"coef": float(beta[1]), "se": se, "gl": gl, "t": float(t),
             "p": float(2 * stats.t.sf(abs(t), gl)),
-            "ic_inf": float(beta[1] - tc * se), "ic_sup": float(beta[1] + tc * se)}
+            "ic_inf": float(beta[1] - tc * se), "ic_sup": float(beta[1] + tc * se),
+            "dp_residual": math.sqrt(s2), "mde_dp_residual": mde_res,
+            "mde_escala": mde_res * math.sqrt(s2)}
 
 
 # ---------------- análise ----------------
@@ -290,7 +310,10 @@ def analisa():
     p["tost_delta_escala"] = delta
     p["tost_p"] = float(ttost_ind(s[grupo], s[~grupo], -delta, delta, usevar="unequal")[0])
     p["validado"] = bool(p["diff"] > 0 and p["ic_inf"] > 0)
-    p["tost_atingivel"] = bool(mde_dp <= DELTA_EQ_DP)
+    # TOST: "passou" é o resultado nos dados; "mde_menor_que_delta" é só um indicador de poder
+    # (com MDE > Δ o TOST tem pouco poder, mas pode passar; revisão do CodeRabbit, PR 44)
+    p["tost_passou"] = bool(p["tost_p"] < ALPHA)
+    p["mde_menor_que_delta"] = bool(mde_dp <= DELTA_EQ_DP)
     out["primario"] = p
     out["escores"] = {a["coluna"]: float(v) for a, v in zip(amostras, s)}
 

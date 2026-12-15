@@ -15,7 +15,7 @@ Reprodução: `.venv/bin/python -I research/censo/GSE214373/scripts/analise.py`,
 | Sub-escore lisossomo (família BH) | `extensao` | +0,835 | [−0,111; 1,781] | q = 0,0748 | Não detectado |
 | Sub-escore exossomo extracelular (família BH) | `extensao` | +0,814 | [−0,046; 1,673] | q = 0,0748 | Não detectado |
 
-**Teto de evidência:** com 5 × 9 doadores, o MDE é 1,703 DP (1,014 em unidades de escore). O d observado (1,44) fica abaixo dele. O teste de equivalência do plano (Δ = 0,8 DP) **não é atingível** com este n: o MDE (1,703 DP) é maior que Δ, e o TOST dá p = 0,829 (TOST de Welch, margens ±0,8 × DP combinado; o plano não fixa a variante). A leitura é **"não detectado; MDE ≈ 1,7 DP"**, nunca "nulo forte" nem "não replica".
+**Teto de evidência:** com 5 × 9 doadores, o MDE é 1,703 DP (1,014 em unidades de escore). O d observado (1,44) fica abaixo dele. O teste de equivalência do plano (Δ = 0,8 DP) **não passou**: o TOST dá p = 0,829 (TOST de Welch, margens ±0,8 × DP combinado; o plano não fixa a variante). Com este n, ele também tem pouco poder, porque o MDE (1,703 DP) é maior que Δ; o plano já dizia que "com 5 × 9 o TOST praticamente não passa". A leitura é **"não detectado; MDE ≈ 1,7 DP"**, nunca "nulo forte" nem "não replica".
 
 ## Desenho e unidade
 
@@ -62,7 +62,7 @@ Nenhuma sub-assinatura passa de q < 0,05. O IC não corrigido do endossomo exclu
 
 1. **Só genes up** (a direção dominante publicada; rótulo `descritivo`, sensibilidade): Δ = **−0,608**; IC 95% [−2,360; 1,143]; p = 0,3946; MDE = 1,703 DP. A estimativa pontual tem sinal oposto ao previsto, mas o IC inclui 0: o componente up não é detectado em nenhum sentido. Como o escore primário é a diferença dos dois componentes, a média dos z dos 17 genes down fica 1,466 menor em sCJD. O sinal positivo do primário vem, portanto, do componente down. Essa média é puxada pelo doador 56093 (componente up = −2,870), a amostra de baixa complexidade do D1-2; nos demais sCJD o componente up vai de −0,118 a 0,685, e nos controles de −0,352 a 0,461 (`resultados.json` → `componentes_por_doador`, descritivo). Isso é aritmética do próprio escore, não um teste novo.
 2. **Média ponderada pelo inverso da variância nos controles** (`descritivo`, sensibilidade): Δ = +0,601; IC 95% [−0,076; 1,278]; p = 0,0739; d = 1,24; MDE = 1,703 DP.
-3. **Ajuste por covariáveis** (`descritivo`, sensibilidade): a série traz sexo; idade e PMI não existem nesta série (existem no manifesto de GSE214374, fora do escopo deste PR; Emenda 1 revertida); a região é constante. Pelo MQO escore ~ grupo + sexo, o coeficiente do grupo é +0,791, com IC 95% [−0,012; 1,594] e p = 0,0529. Idade, PMI, RIN e lote ficam sem ajuste.
+3. **Ajuste por covariáveis** (`descritivo`, sensibilidade): a série traz sexo; idade e PMI não existem nesta série (existem no manifesto de GSE214374, fora do escopo deste PR; Emenda 1 revertida); a região é constante. Pelo MQO escore ~ grupo + sexo, o coeficiente do grupo é +0,791, com IC 95% [−0,012; 1,594] e p = 0,0529. O MDE do coeficiente, com os 14 doadores e gl = 11, é 1,829 DP residual (1,123 em unidades de escore; t não central, só do desenho). Idade, PMI, RIN e lote ficam sem ajuste.
 
 Nenhuma sensibilidade muda a leitura do primário.
 
@@ -87,7 +87,7 @@ Nenhuma sensibilidade muda a leitura do primário.
 - Se o escore reflete expressão por célula, composição celular (perda neuronal, gliose) ou qualidade do RNA. A complexidade de biblioteca difere entre os grupos (D1-2), e não há RIN.
 - A direção do componente up (93 dos 110 genes): estimativa pontual negativa, IC de −2,36 a 1,14, puxada por um único doador (sensibilidade 1).
 - A separação entre o efeito do grupo e o da idade ou do PMI: não ajustados neste PR (metadados fora do escopo; Emenda 1 revertida). Lote: só "dois pools de 7", sem atribuição.
-- Equivalência: Δ = 0,8 DP está abaixo do MDE (1,703 DP), então "nulo forte" é inalcançável com este n.
+- Equivalência: o TOST não passou (p = 0,829). Com Δ = 0,8 DP abaixo do MDE (1,703 DP), o teste tem pouco poder com este n, e "nulo forte" não pode ser escrito.
 - A comparação com o paper que já usou GSE214373 (PMID 42589231, `exposicao_previa`): o critério e os IDs não estão nos arquivos deste PR, e não houve nova consulta.
 
 ## Emenda 1 (2026-12-15) — revertida por decisão do mantenedor
