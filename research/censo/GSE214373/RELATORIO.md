@@ -15,7 +15,7 @@ Reprodução: `.venv/bin/python -I research/censo/GSE214373/scripts/analise.py`,
 | Sub-escore lisossomo (família BH) | `extensao` | +0,835 | [−0,111; 1,781] | q = 0,0748 | Não detectado |
 | Sub-escore exossomo extracelular (família BH) | `extensao` | +0,814 | [−0,046; 1,673] | q = 0,0748 | Não detectado |
 
-**Teto de evidência:** com 5 × 9 doadores, o MDE é 1,703 DP (1,014 em unidades de escore). O d observado (1,44) fica abaixo dele. O teste de equivalência do plano (Δ = 0,8 DP) **não é atingível** com este n: o MDE (1,703 DP) é maior que Δ, e o TOST dá p = 0,829. A leitura é **"não detectado; MDE ≈ 1,7 DP"**, nunca "nulo forte" nem "não replica".
+**Teto de evidência:** com 5 × 9 doadores, o MDE é 1,703 DP (1,014 em unidades de escore). O d observado (1,44) fica abaixo dele. O teste de equivalência do plano (Δ = 0,8 DP) **não é atingível** com este n: o MDE (1,703 DP) é maior que Δ, e o TOST dá p = 0,829 (TOST de Welch, margens ±0,8 × DP combinado; o plano não fixa a variante). A leitura é **"não detectado; MDE ≈ 1,7 DP"**, nunca "nulo forte" nem "não replica".
 
 ## Desenho e unidade
 
@@ -60,9 +60,9 @@ Nenhuma sub-assinatura passa de q < 0,05. O IC não corrigido do endossomo exclu
 
 ## Sensibilidades (as 3 do plano)
 
-1. **Só genes up** (a direção dominante publicada; rótulo `extensao`, sensibilidade): Δ = **−0,608**; IC 95% [−2,360; 1,143]; p = 0,3946; MDE = 1,703 DP. A estimativa pontual tem sinal oposto ao previsto, mas o IC inclui 0: o componente up não é detectado em nenhum sentido. Como o escore primário é a diferença dos dois componentes, a média dos z dos 17 genes down fica 1,466 menor em sCJD. O sinal positivo do primário vem, portanto, do componente down. Essa média é puxada pelo doador 56093 (componente up = −2,870), a amostra de baixa complexidade do D1-2; nos demais sCJD o componente up vai de −0,118 a 0,685, e nos controles de −0,352 a 0,461 (`resultados.json` → `componentes_por_doador`, descritivo). Isso é aritmética do próprio escore, não um teste novo.
-2. **Média ponderada pelo inverso da variância nos controles** (`extensao`, sensibilidade): Δ = +0,601; IC 95% [−0,076; 1,278]; p = 0,0739; d = 1,24; MDE = 1,703 DP.
-3. **Ajuste por covariáveis** (`extensao`, sensibilidade): a série traz sexo; idade e PMI não existem nesta série (existem no manifesto de GSE214374, fora do escopo deste PR; Emenda 1 revertida); a região é constante. Pelo MQO escore ~ grupo + sexo, o coeficiente do grupo é +0,791, com IC 95% [−0,012; 1,594] e p = 0,0529. Idade, PMI, RIN e lote ficam sem ajuste.
+1. **Só genes up** (a direção dominante publicada; rótulo `descritivo`, sensibilidade): Δ = **−0,608**; IC 95% [−2,360; 1,143]; p = 0,3946; MDE = 1,703 DP. A estimativa pontual tem sinal oposto ao previsto, mas o IC inclui 0: o componente up não é detectado em nenhum sentido. Como o escore primário é a diferença dos dois componentes, a média dos z dos 17 genes down fica 1,466 menor em sCJD. O sinal positivo do primário vem, portanto, do componente down. Essa média é puxada pelo doador 56093 (componente up = −2,870), a amostra de baixa complexidade do D1-2; nos demais sCJD o componente up vai de −0,118 a 0,685, e nos controles de −0,352 a 0,461 (`resultados.json` → `componentes_por_doador`, descritivo). Isso é aritmética do próprio escore, não um teste novo.
+2. **Média ponderada pelo inverso da variância nos controles** (`descritivo`, sensibilidade): Δ = +0,601; IC 95% [−0,076; 1,278]; p = 0,0739; d = 1,24; MDE = 1,703 DP.
+3. **Ajuste por covariáveis** (`descritivo`, sensibilidade): a série traz sexo; idade e PMI não existem nesta série (existem no manifesto de GSE214374, fora do escopo deste PR; Emenda 1 revertida); a região é constante. Pelo MQO escore ~ grupo + sexo, o coeficiente do grupo é +0,791, com IC 95% [−0,012; 1,594] e p = 0,0529. Idade, PMI, RIN e lote ficam sem ajuste.
 
 Nenhuma sensibilidade muda a leitura do primário.
 
@@ -94,26 +94,26 @@ Nenhuma sensibilidade muda a leitura do primário.
 
 **O que foi.** A emenda (commit `9b20b26`, feito antes do cálculo) trazia para `dados/` o manifesto de amostras da subsérie irmã GSE214374, só com metadados, e trocava a sensibilidade 3 por escore ~ grupo + sexo + idade. O motivo era o erro de fato descrito em "Desenho e unidade": idade e PMI existem no GEO, só que em outra subsérie. O resultado foi calculado no commit `1d56992`.
 
-**Por que foi revertida.** A sessão que construiu o PR objetou no próprio PR (#44, comentário de 2026-12-15 03:09 UTC) por dois motivos. Primeiro, as instruções do PR deixavam os arquivos de GSE214374/GSE214376 para outros PRs; a skill do censo diz o mesmo: "Download de dados só no PR do dataset". Segundo, o ajuste só por sexo já era conhecido quando a covariável foi trocada. A revisão independente confirmou que os números conferiam e que a ordem dos commits estava correta, mas deixou a decisão para o mantenedor. **O mantenedor decidiu reverter (2026-12-15).**
+**Por que foi revertida.** A sessão que construiu o PR objetou no próprio PR (#44, comentário de 2026-12-15 03:09 UTC) por dois motivos. Primeiro, as instruções do PR deixavam os arquivos de GSE214374/GSE214376 para outros PRs; a skill do censo diz o mesmo: "Download de dados só no PR do dataset". Segundo, o ajuste só por sexo já era conhecido quando a covariável foi trocada. A revisão independente (feita por IA, não humana) confirmou que os números conferiam e que a ordem dos commits estava correta, mas deixou a decisão para o mantenedor. **O mantenedor decidiu reverter (2026-12-15).**
 
 **Estado atual.**
 
 - O manifesto saiu de `dados/`.
 - A sensibilidade 3 voltou a ser grupo + sexo, como na primeira versão.
-- Nenhum número de idade ou PMI fica neste relatório.
+- Nenhum número de idade ou PMI do manifesto de GSE214374 fica neste relatório. As idades médias citadas em "Limites" (70,4 e 83,7) vêm do texto do desenho da própria GSE214373.
 - O ajuste por idade fica só no histórico do git e **não** é resultado deste PR.
 - Idade e PMI entram no PR do GSE214374, onde o manifesto pertence.
 
 ## Desvios do plano (declarados)
 
-1. **Mapeamento símbolo → Ensembl.** O plano não fixa como ligar o símbolo da assinatura (GPL14951) ao ID Ensembl da matriz. A regra foi escrita em `MAPEAMENTO.md` e commitada antes de qualquer escore: NCBI Gene `Homo_sapiens.gene_info.gz`; símbolo exato, ou sinônimo único; contagens somadas por gene. O NCBI atualiza o arquivo todo dia; a versão usada está fixada pelo sha256 no manifesto.
-2. **Software.** scipy e statsmodels (versões fixadas em `requirements.txt`) vieram do `.venv`, criado com `make install` após aprovação explícita do usuário em 2026-12-15. Na sessão de verificação, o `.venv` foi recriado com `make install` sob autorização escrita do usuário, dada na própria sessão (2026-12-15). Nenhum outro pacote foi instalado. O teste confere Welch, MDE e permutação por uma segunda implementação (numpy e biblioteca padrão, `GSE124571/scripts/estat.py`, só lida).
-3. **Sensibilidade 3.** O plano previa ajuste por "idade, sexo, região" se houvesse metadado. Nesta série, só o sexo existe por amostra, então o ajuste é só por sexo. Idade e PMI existem no manifesto de GSE214374, fora do escopo deste PR por decisão do mantenedor (Emenda 1, revertida).
-4. **Caminho da assinatura.** O plano cita `GSE124571/assinatura_trafego_vesicular.tsv`. O script lê a cópia `resultados/assinatura_congelada.tsv` e confere os dois caminhos: mesmo sha256 `bb76a19…`.
-5. **`teto_de_evidencia` em `IMPACTO.md`.** O plano manda registrar `teto_de_evidencia` em `IMPACTO.md`, mas o protocolo (§8) proíbe o PR de dataset de tocar esse arquivo, e o protocolo prevalece. O registro fica em `ACHADOS.md` (TE-1, candidato) e vai para `IMPACTO.md` no PR de consolidação.
-6. **Estatística da permutação.** O plano pede o p de permutação exata sem fixar a estatística; a implementação usou a diferença de médias. Ver Desfecho primário.
-7. **Código × `MAPEAMENTO.md` (revisão independente).** A primeira versão aceitava qualquer `Ensembl:` de `dbXrefs`; agora aceita só `Ensembl:ENSG`, como diz o `MAPEAMENTO.md`. O resultado não muda. Nenhum símbolo exato da assinatura tem mais de um GeneID (`simbolo_com_mais_de_um_geneid` vazio em `resultados.json`), então a soma de GeneIDs nunca foi usada.
-8. **Rótulos da família e das sensibilidades.** A família BH e as sensibilidades levam o rótulo `extensao`, o mesmo do primário; o protocolo (§3.4) reserva `descritivo` para testes fora da família. O relatório do PR 1 usa `descritivo` para a família; a harmonização fica para o PR de consolidação.
+1. **Mapeamento símbolo → Ensembl (2026-12-15).** O plano não fixa como ligar o símbolo da assinatura (GPL14951) ao ID Ensembl da matriz. A regra foi escrita em `MAPEAMENTO.md` e commitada antes de qualquer escore: NCBI Gene `Homo_sapiens.gene_info.gz`; símbolo exato, ou sinônimo único; contagens somadas por gene. O NCBI atualiza o arquivo todo dia; a versão usada está fixada pelo sha256 no manifesto.
+2. **Software (2026-12-15).** scipy e statsmodels (versões fixadas em `requirements.txt`) vieram do `.venv`, criado com `make install` após aprovação explícita do usuário em 2026-12-15. Na sessão de verificação, o `.venv` foi recriado com `make install` sob autorização escrita do usuário, dada na própria sessão (2026-12-15). Nenhum outro pacote foi instalado. O teste confere Welch, MDE e permutação por uma segunda implementação (numpy e biblioteca padrão, `GSE124571/scripts/estat.py`, só lida).
+3. **Sensibilidade 3 (2026-12-15).** O plano previa ajuste por "idade, sexo, região" se houvesse metadado. Nesta série, só o sexo existe por amostra, então o ajuste é só por sexo. Idade e PMI existem no manifesto de GSE214374, fora do escopo deste PR por decisão do mantenedor (Emenda 1, revertida).
+4. **Caminho da assinatura (2026-12-15).** O plano cita `GSE124571/assinatura_trafego_vesicular.tsv`. O script lê a cópia `resultados/assinatura_congelada.tsv` e confere os dois caminhos: mesmo sha256 `bb76a19…`.
+5. **`teto_de_evidencia` em `IMPACTO.md` (2026-12-15).** O plano manda registrar `teto_de_evidencia` em `IMPACTO.md`, mas o protocolo (§8) proíbe o PR de dataset de tocar esse arquivo, e o protocolo prevalece. O registro fica em `ACHADOS.md` (TE-1, candidato) e vai para `IMPACTO.md` no PR de consolidação.
+6. **Estatística da permutação (2026-12-15).** O plano pede o p de permutação exata sem fixar a estatística; a implementação usou a diferença de médias. Ver Desfecho primário.
+7. **Código × `MAPEAMENTO.md` (2026-12-15, revisão independente por IA).** A primeira versão aceitava qualquer `Ensembl:` de `dbXrefs`; agora aceita só `Ensembl:ENSG`, como diz o `MAPEAMENTO.md`. O resultado não muda. Nenhum símbolo exato da assinatura tem mais de um GeneID (`simbolo_com_mais_de_um_geneid` vazio em `resultados.json`), então a soma de GeneIDs nunca foi usada.
+8. **Rótulos da família e das sensibilidades (2026-12-15).** A família BH leva o rótulo `extensao`, o mesmo do primário. As sensibilidades ficam fora da família e, pelo protocolo (§3, regra 4), são descritivas e sem FDR: levam `descritivo`. A primeira versão deste relatório usava `descritivo` também na família, e a segunda usava `extensao` nas sensibilidades. O relatório do PR 1 usa `descritivo` para a família. A harmonização entre os PRs fica para o PR de consolidação.
 
 ## Limites
 

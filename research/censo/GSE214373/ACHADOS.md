@@ -29,6 +29,14 @@ Registro local por zero-conflito (PROTOCOLO §5, §8). A consolidação em `ACHA
 - **Alcance:** a análise trata as linhas como genes (`MAPEAMENTO.md`). Não muda nenhum número.
 - **Teste:** `test_d1_ids_sao_genes`.
 
+## CI-1 — Correção interna: "idade e PMI não existem no GEO"
+
+- **Tipo:** `correcao_interna`. **Estado:** `candidato` (para `IMPACTO.md` e `CORRECOES.md` na consolidação).
+- **Antes** (commit `00b9955`, `RELATORIO.md`, "Desenho e unidade"): "Idade, intervalo post-mortem, RIN e lote **não** existem por amostra no GEO".
+- **Depois:** idade e PMI não existem nesta série, mas o GEO os publica por doador no manifesto da subsérie irmã GSE214374. O texto foi corrigido. O uso desses dados fica para o PR do GSE214374 (Emenda 1, revertida).
+- **Alcance:** nenhum número deste PR muda. A sensibilidade 3 segue com grupo + sexo.
+- **Teste:** `test_emenda1_revertida`.
+
 ## TE-1 — Teto de evidência (para `IMPACTO.md` na consolidação)
 
 - **Tipo:** `teto_de_evidencia`. **Estado:** `candidato`.

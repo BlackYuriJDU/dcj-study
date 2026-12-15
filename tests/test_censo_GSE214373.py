@@ -169,6 +169,15 @@ def test_relatorio_numeros_secundarios(recalculo, relatorio):
     for t in analise.TERMOS:
         r = out["familia"][t]
         esperados.append(f"| +{fmt(r['diff'], 3)} | [{fmt(r['ic_inf'], 3)}")
+        esperados.append(f"| {r['n_genes']} ({r['n_up']}/{r['n_down']}) |")
+    f = out["familia"]
+    esperados.append(f"endossomo {f['endossomo']['n_genes']} ({f['endossomo']['n_up']} up, {f['endossomo']['n_down']} down); "
+                     f"lisossomo {f['lisossomo']['n_genes']} ({f['lisossomo']['n_up']} up, {f['lisossomo']['n_down']} down); "
+                     f"exossomo extracelular {f['exossomo_extracelular']['n_genes']} "
+                     f"({f['exossomo_extracelular']['n_up']} up, {f['exossomo_extracelular']['n_down']} down)")
+    esperados.append(f"IC de {fmt(s1['ic_inf'], 2)} a {fmt(s1['ic_sup'], 2)}")
+    esperados.append(f"IC de {fmt(p['ic_inf'], 2)} a {fmt(p['ic_sup'], 2)}")
+    esperados.append(f"o TOST dá p = {fmt(p['tost_p'], 3)}")
     sc = out["escores"]
     sCJD = sorted((k for k in sc if k.startswith("5")), key=lambda k: -sc[k])
     esperados.append("sCJD " + "; ".join(f"{k} {fmt(sc[k], 3)}" for k in sCJD) + ".")
@@ -187,8 +196,13 @@ def test_emenda1_revertida(recalculo, relatorio):
     assert "covariaveis_manifesto" not in out
     assert "## Emenda 1 (2026-12-15) — revertida por decisão do mantenedor" in relatorio
     assert "**O mantenedor decidiu reverter (2026-12-15).**" in relatorio
-    for proibido in ("+0,964", "67–77", "69–103", "96–240"):
-        assert proibido not in relatorio, proibido
+    textos = {"RELATORIO.md": relatorio,
+              "ACHADOS.md": (BASE / "ACHADOS.md").read_text(encoding="utf-8"),
+              "ATLAS.tsv": (BASE / "ATLAS.tsv").read_text(encoding="utf-8")}
+    for nome, texto in textos.items():
+        for proibido in ("+0,964", "2,099", "0,0876", "67–77", "69–103", "96–240", "26–168",
+                         "71,6", "83,3", "120 h", "57 h", "codon129", "códon 129"):
+            assert proibido not in texto, (nome, proibido)
 
 
 def test_componentes_por_doador(recalculo, relatorio):
@@ -231,7 +245,7 @@ def test_atlas_por_amostra(recalculo):
     assert all(r["age"] == "NA" for r in linhas)                  # idade fora do escopo (Emenda 1 revertida)
 
 
-def test_d1_desenho_texto_vs_amostras(recalculo):
+def test_d1_desenho_texto_vs_amostras(recalculo, relatorio):
     out, _, amostras, _ = recalculo
     texto = " ".join(out["desenho_serie"])
     assert "We selected 10 individuals" in texto and "(N = 10)" in texto
@@ -239,9 +253,15 @@ def test_d1_desenho_texto_vs_amostras(recalculo):
     sexo = {(a["condition"], a["sex"]) for a in amostras}
     cont = {k: sum((a["condition"], a["sex"]) == k for a in amostras) for k in sexo}
     assert cont == {("sCJD", "M"): 1, ("sCJD", "F"): 4, ("control", "M"): 5, ("control", "F"): 4}
+    assert "Sexo (GEO): sCJD 1 M / 4 F; controles 5 M / 4 F." in relatorio
+    assert "(male = 4 sCJD and 5 controls; female = 6 sCJD and 5 controls)" in texto
+    assert "biopsy samples from sCJD patients" in texto and "(N = 3)" in texto
+    achados = (BASE / "ACHADOS.md").read_text(encoding="utf-8")
+    assert "(M 4 sCJD / 5 controles; F 6 / 5), com idades médias de 70,4 e 83,7 anos, mais 3 + 3 biópsias" in achados
+    assert "**5 sCJD (1 M / 4 F) + 9 controles (5 M / 4 F)**" in achados
 
 
-def test_d1_complexidade_biblioteca(recalculo):
+def test_d1_complexidade_biblioteca(recalculo, relatorio):
     out, _, _, _ = recalculo
     c = out["qc"]["complexidade"]
     assert out["qc"]["genes_detectados_mediana"] == {"sCJD": 34201.0, "controle": 42489.0}
@@ -268,6 +288,12 @@ def test_d1_complexidade_biblioteca(recalculo):
                    f"({fmt(corr['53846'], 3)}; nos outros, {fmt(min(outros_corr), 2)}–{fmt(max(outros_corr), 2)})",
                    f"cerca de {round(min(outros_fator) / r56)} a {round(max(outros_fator) / r56)} vezes"):
         assert trecho in achados, trecho
+    md = out["qc"]["genes_detectados_mediana"]
+    for trecho in (f"mediana de {br(int(md['sCJD']))} contra {br(int(md['controle']))}",
+                   f"56093 tem {round(100 * c['56093']['frac_top3'])}% das contagens em 3 loci",
+                   f"DESeq2 de {fmt(r56, 3)}, contra {fmt(min(outros_fator), 2)}–{fmt(max(outros_fator), 2)}",
+                   f"correlação mediana com os demais doadores ({fmt(corr['53846'], 3)})"):
+        assert trecho in relatorio, trecho
 
 
 def test_d1_ids_sao_genes():
@@ -275,4 +301,5 @@ def test_d1_ids_sao_genes():
         next(fh)
         ids = [l.split(",", 1)[0].strip('"') for l in fh]
     assert len(ids) == 61906
+    assert f"As {len(ids):,} linhas".replace(",", ".") in (BASE / "ACHADOS.md").read_text(encoding="utf-8")
     assert all(i.startswith("ENSG") for i in ids)
