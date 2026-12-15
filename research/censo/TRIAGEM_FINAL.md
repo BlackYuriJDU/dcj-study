@@ -19,12 +19,52 @@ O plano `planos/GSE214374.md` foi congelado antes das últimas mudanças do PR 2
 - O item 1 diz que "os genes up vão no sentido oposto". O PR 2 final diz menos: o componente up não é detectado em nenhum sentido (IC inclui 0), e a estimativa negativa é puxada por um doador (56093).
 - O item 2 cita "PR 2, Emenda 1". Essa emenda foi revertida por decisão do mantenedor (2026-12-15), e o manifesto de GSE214374 não ficou no PR 2.
 
-Pela regra do protocolo, o plano não muda. As duas correções entram como emendas datadas no `RELATORIO.md` do PR 3b, commitadas antes do download, junto com os outros pontos da revisão independente deste PR. Nenhuma delas muda o primário, a família, as sensibilidades ou a regra de decisão.
+Pela regra do protocolo, o plano não muda. As correções entram como emendas datadas no `RELATORIO.md` do PR 3b, commitadas antes do download.
+
+## Emendas previstas para o PR 3b (lista fechada)
+
+As emendas do PR 3b ficam restritas a esta lista. O revisor do PR 3b confere duas coisas: que nenhuma emenda sai dela e que o commit das emendas vem antes do commit do download. Nenhuma muda o primário, a família, as sensibilidades ou a regra de decisão.
+
+1. **Exposição prévia completa.** Além do item 1 do plano, o auditor viu no PR 2:
+   - permutação exata: p = 0,0195 (diferença de médias) e p = 0,0370 (|t| de Welch);
+   - família BH: Δ de +0,81 a +1,05, com q = 0,0748;
+   - sensibilidade ponderada: +0,601; ajuste grupo + sexo: +0,791;
+   - componente up do doador 56093: −2,870;
+   - o ajuste grupo + sexo + idade nos 14 doadores em comum. É o mesmo modelo da sensibilidade 2 deste plano, com coeficiente +0,964, IC 95% [−0,171; 2,099], p = 0,0876 e gl = 10. Está no commit `1d56992`, que só existe no branch `censo/02-GSE214373` e no PR #44, porque o PR 2 entrou por squash e depois reverteu essa emenda.
+
+   A estatística da permutação foi fixada no plano depois de ver o PR 2.
+2. **Divergência 1** (componente up), acima.
+3. **Divergência 2** (Emenda 1 do PR 2 revertida). O manifesto de GSE214374 entra versionado no PR 3b, com o sha256 `b7be35a9…0dfb3c`, e um teste recalcula os números que o plano e esta triagem tiram dele:
+   - 26 doadores (10 + 10 + 3 + 3);
+   - 14 em comum com o PR 2 (5 sCJD e 9 controles);
+   - idades médias de 70,4 e 83,7.
+4. **O que não se conclui (confundimento conhecido antes do download).**
+   - Idade: sCJD de 57 a 77 anos, controles de 69 a 103.
+   - PMI: em dias nos sCJD e em horas nos controles. Convertidos para horas, os dois grupos se sobrepõem, mas não por inteiro.
+   - Poços por doador: 23 nos sCJD, 13 nos controles.
+   - Por que o PMI não entra no modelo.
+5. **TOST.** O texto segue o do PR 2: o TOST não passou ou passou, e tem pouco poder; nunca "não atingível". A variante fica fixada: Welch, com margens de ±0,8 × DP combinado.
+6. **Regras de leitura.**
+   - A "1ª rodada" é uma inferência a partir de `Well location`.
+   - Regra 4: a média por doador substitui a soma, e o vetor é reescalado para CPM.
+   - O z das biópsias usa a média e o DP dos 20 doadores post-mortem.
+   - Se a matriz trouxer símbolo em vez de ENSG, vale a regra de símbolo do `GSE214373/MAPEAMENTO.md` (símbolo exato ou sinônimo único).
+7. **sha256 fixados dos artefatos do PR 2 que o plano lê:**
+   - `GSE214373/MAPEAMENTO.md`: `4e116c3f19cec07c03c291c7003ba2d584e8105655ca0cd0f6a3787366dfa2c0`. As regras não mudaram desde o congelamento; só entrou uma nota datada.
+   - `GSE214373/resultados/escores_por_doador.tsv`: `d78658debf25a62f7215a30ef5e3b97ae3a93ca50907f3c1b21d3fb6add2dded`.
 
 ## Para o PR 4 (consolidação)
 
-- `CATALOGO.json`: PXD050656 → espécie *Ovis aries*, classe C, status `fora_de_escopo_especie`; GSE214374 → status `plano_pre_registrado`.
+- `CATALOGO.json`: PXD050656 → espécie *Ovis aries*, classe C, status `fora_de_escopo_especie`. GSE214374 → status conforme o resultado do PR 3b, que vem antes do PR 4: analisado, ou "não avaliável (unidade)".
 - `IMPACTO.md`: candidato `incoerencia_dado` + `correcao_interna` para o PXD050656 (mesmo tipo do IMP-001, GSE90977).
 - `CATALOGO.json`, GSE214374: classe e `n_verificado` revistos conforme o PR 3b (26 doadores em 6 bibliotecas, se a ligação núcleo → doador funcionar; senão, "não avaliável (unidade)"). A regra de `scripts/verifica_catalogo.py` (linha 64, "6 bibliotecas") muda junto.
 - `ATLAS_METADADOS.tsv`, linha 7 (GSE214374, `grupo:a_confirmar`): grupos e doadores conforme o manifesto, com o sha256 acima.
 - `TRIAGEM.md`, linhas 9 (GSE214374, "doadores e condição a confirmar") e 11 (PXD050656, "composição não confirmada"): trocar pelas decisões desta triagem.
+- `README.md` do censo, linha 44: a contagem de classes ("A 6 / B 11 / C 9") muda com o PXD050656 em C.
+- `scripts/verifica_catalogo.py` (`CORRECOES`, linhas 50–66): regra para o PXD050656, com um teste análogo a `test_gse90977_fora_do_escopo_humano` (`tests/test_censo_catalogo.py`). O perfil `consolidacao` do gate exclui `scripts/`, então o PR 4 precisa declarar o perfil que usa para mudar esse arquivo.
+
+## Para um PR de fundação futuro (fora do caminho do censo)
+
+- Criar um perfil de gate só para planos (`planos/`, `PLANO.md`, `TRIAGEM_FINAL.md` e o teste do catálogo). Hoje o `--perfil fundacao` aceita qualquer arquivo em `research/censo/`.
+- Harmonizar a frase de `PLANO.md` "plano novo entra em PR de consolidação" com a prática deste PR, um PR só de planos.
+- Fazer o teste exigir que o conjunto `planos/*.md` seja igual ao conjunto registrado em `PLANO.md`. Hoje só os planos já registrados são conferidos.
