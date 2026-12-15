@@ -365,9 +365,22 @@ print(linha("Poder coloc.abf (H4 ≥ 0,8; n 134)", float(pod[6]), float(d07["pod
 d02 = csv07("02_variantes_dbSNP_na_sonda.csv")
 comuns = [d for d in d02 if (d["MAF_global"] and float(d["MAF_global"]) >= 0.01)
           or (d["max_MAF_europeu"] and float(d["max_MAF_europeu"]) >= 0.01)]
-nossa = [r for r in tsv07("e_sonda.tsv") if not r[0].startswith("#")][1:]  # sem o comentário e o cabeçalho
+tab_sonda = [r for r in tsv07("e_sonda.tsv") if not r[0].startswith("#")]  # sem a linha de comentário
+cab_sonda, nossa = tab_sonda[0], tab_sonda[1:]
+
+
+def _maf(v):
+    try:
+        return float(v)
+    except ValueError:  # campo vazio ou "NA": sem frequência relatada
+        return None
+
+
+i_eur, i_all = cab_sonda.index("maf_1000g_eur"), cab_sonda.index("maf_1000g_all")
+nossas_comuns = [r for r in nossa
+                 if any(m is not None and m >= 0.01 for m in (_maf(r[i_eur]), _maf(r[i_all])))]
 print(linha("Sonda: variantes catalogadas nos 50 pb", len(nossa), len(d02), 0))
-print(linha("Sonda: variantes com MAF ≥ 0,01", 0, len(comuns), 0))
+print(linha("Sonda: variantes com MAF ≥ 0,01", len(nossas_comuns), len(comuns), 0))
 
 print("\n## Resultado\n")
 if falhas:
