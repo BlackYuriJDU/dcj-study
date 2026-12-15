@@ -131,7 +131,7 @@ Leitura:
 3. **IFNγ 24 h continua sem resposta.** Tirado o sinal puro (181.012.797), o líder mantém z 4,2 e o H4 do ABF fica em 0,79 (era 0,94 sem condicionar; o coloc.susie dava 0,01), mas o maior |z| restante fica numa variante sem LD com o líder (r 0,12), e tirando também o sinal do repouso o H4 cai para 0,53. É compatível com um terceiro componente que o LD de referência não separa. Não muda a conclusão do §5b.
 4. Não há afirmação de novidade: o Open Targets 26.12 já mostra a colocalização em monócitos estimulados, e não verificamos se o Fairfax et al. (2014) listam o STX6 entre os eQTL de resposta ao LPS.
 
-Limitações: o condicional usa LD de 1000G EUR, não o da amostra; a padronização por SD_y não corrige diferenças de normalização entre lotes do microarray; no LPS 2 h, a variante 180.940.588 tem z −3,37 condicionada no líder (r² 0,60), um possível 2º sinal fraco; não há como checar SNP na sonda HT-12; tudo é pós-hoc, e o conjunto de condicionamento foi escolhido depois de ver os dados.
+Limitações: o condicional usa LD de 1000G EUR, não o da amostra; a padronização por SD_y não corrige diferenças de normalização entre lotes do microarray; no LPS 2 h, a variante 180.940.588 tem z −3,37 condicionada no líder (r² 0,60), um possível 2º sinal fraco; a sonda HT-12 (ILMN_2157951) não contém variante comum em 1000G (checado em nota/e_sonda.py; nota/NOTA.md, seção E), mas variantes raras ou não catalogadas não são excluídas; tudo é pós-hoc, e o conjunto de condicionamento foi escolhido depois de ver os dados.
 
 ## 6. Conferência independente
 

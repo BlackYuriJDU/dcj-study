@@ -31,3 +31,4 @@ bioRxiv-*.pdf
 
 # Execuções experimentais do poder (--nsim ≠ 200)
 pipeline/reports/poder_experimental/
+research/onda2_stx6/nota/dados_sonda/
