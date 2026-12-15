@@ -34,3 +34,7 @@ Como no plano: z por gene sobre os 14 doadores (média e DP amostral, ddof = 1, 
 Sensibilidade 2 do plano ("média ponderada pelo inverso da variância do gene nos controles"): peso do gene = 1 / variância amostral (ddof = 1) do seu log2(CPM + 1) nos 9 controles; escore = média ponderada dos z `up` − média ponderada dos z `down`.
 
 Sensibilidade 3: o GEO traz sexo, não traz idade; a região é a mesma para os 14. Ajuste = regressão linear (MQO) escore ~ grupo + sexo; reporta o coeficiente do grupo com IC 95%.
+
+## Nota datada (2026-12-15, revisão independente; não altera nenhuma regra acima)
+
+A frase "o GEO traz sexo, não traz idade" vale para esta série (GSE214373). O GEO publica idade e PMI por doador no manifesto da subsérie irmã GSE214374. Por decisão do mantenedor, esse arquivo fica fora deste PR (`RELATORIO.md`, Emenda 1, revertida). A sensibilidade 3 continua sendo escore ~ grupo + sexo.

@@ -126,33 +126,62 @@
    "q": 0.07481755146557592
   }
  },
- "covariaveis_manifesto": {
-  "doadores_no_manifesto": 14,
-  "grupo_concorda": true,
-  "sexo_concorda": true,
-  "sCJD": {
-   "idade_media": 71.6,
-   "idade_dp": 4.159326868617084,
-   "idade_min": 67.0,
-   "idade_max": 77.0,
-   "pmi_h_min": 96.0,
-   "pmi_h_max": 240.0,
-   "pmi_h_mediana": 120.0,
-   "codon129": [
-    "MM"
-   ]
+ "componentes_por_doador": {
+  "53846": {
+   "media_z_up": 0.3131148488653107,
+   "media_z_down": -1.4029586288749365
   },
-  "controle": {
-   "idade_media": 83.33333333333333,
-   "idade_dp": 9.578622030334008,
-   "idade_min": 69.0,
-   "idade_max": 103.0,
-   "pmi_h_min": 26.0,
-   "pmi_h_max": 168.0,
-   "pmi_h_mediana": 57.0,
-   "codon129": [
-    "NA"
-   ]
+  "54466": {
+   "media_z_up": -0.1182437665341711,
+   "media_z_down": -0.28473271399980304
+  },
+  "54580": {
+   "media_z_up": 0.03451779557423768,
+   "media_z_down": -0.3036771793497249
+  },
+  "56093": {
+   "media_z_up": -2.8698104060708047,
+   "media_z_down": -2.655120393628416
+  },
+  "56720": {
+   "media_z_up": 0.6847574629696889,
+   "media_z_down": -0.065313837171916
+  },
+  "67094": {
+   "media_z_up": 0.394555059974375,
+   "media_z_down": 0.5684518611728758
+  },
+  "67096": {
+   "media_z_up": -0.35225845417114404,
+   "media_z_down": 0.7749546507896646
+  },
+  "67097": {
+   "media_z_up": -0.02978383241839229,
+   "media_z_down": 0.6910279585647701
+  },
+  "67098": {
+   "media_z_up": 0.30190210875193146,
+   "media_z_down": 0.6300641011746382
+  },
+  "67099": {
+   "media_z_up": 0.43852878115452737,
+   "media_z_down": -0.028792338878130375
+  },
+  "67104": {
+   "media_z_up": 0.4120249398865162,
+   "media_z_down": 0.5154929070607069
+  },
+  "67105": {
+   "media_z_up": 0.37579256668581523,
+   "media_z_down": 0.09940877906387438
+  },
+  "67106": {
+   "media_z_up": -0.046592094259581884,
+   "media_z_down": 0.7419007124673125
+  },
+  "67109": {
+   "media_z_up": 0.46149498959169155,
+   "media_z_down": 0.7192941216090835
   }
  },
  "sensibilidades": {
@@ -191,24 +220,13 @@
    "covariaveis": [
     "sexo (GEO)"
    ],
-   "nota": "calculado antes da Emenda 1; fica como registro, não é sensibilidade adicional"
-  },
-  "s3_ajuste_sexo_idade": {
-   "coef": 0.9639893116088315,
-   "se": 0.5091987753211739,
-   "gl": 10,
-   "t": 1.893149312860781,
-   "p": 0.0876062424361701,
-   "ic_inf": -0.17057626306810547,
-   "ic_sup": 2.0985548862857684,
-   "covariaveis": [
-    "sexo (GEO)",
-    "idade em anos (GSE214374_sample_manifest)"
-   ],
    "ausentes": [
+    "idade",
+    "intervalo post-mortem",
     "RIN",
     "lote de sequenciamento"
    ],
+   "nota_idade": "idade e PMI por doador existem no GEO, no manifesto da subsérie GSE214374; fora do escopo deste PR por decisão do mantenedor (2026-12-15; Emenda 1 revertida)",
    "regiao": "constante (córtex frontal nos 14)"
   }
  },
@@ -342,72 +360,142 @@
    "53846": {
     "genes_detectados": 29071,
     "frac_top3": 0.23227106763873664,
-    "bruto_sobre_deseq2": 0.5395019923645336
+    "bruto_sobre_deseq2": 0.5395019923645336,
+    "top3_ids": [
+     "ENSG00000198804",
+     "ENSG00000276168",
+     "ENSG00000198886"
+    ]
    },
    "54466": {
     "genes_detectados": 34201,
     "frac_top3": 0.2802729507006107,
-    "bruto_sobre_deseq2": 0.706455084364865
+    "bruto_sobre_deseq2": 0.706455084364865,
+    "top3_ids": [
+     "ENSG00000276168",
+     "ENSG00000281181",
+     "ENSG00000280614"
+    ]
    },
    "54580": {
     "genes_detectados": 37725,
     "frac_top3": 0.167444649486738,
-    "bruto_sobre_deseq2": 0.810147521199831
+    "bruto_sobre_deseq2": 0.810147521199831,
+    "top3_ids": [
+     "ENSG00000198804",
+     "ENSG00000276168",
+     "ENSG00000198886"
+    ]
    },
    "56093": {
     "genes_detectados": 21771,
     "frac_top3": 0.6225764382164347,
-    "bruto_sobre_deseq2": 0.05151935479791998
+    "bruto_sobre_deseq2": 0.05151935479791998,
+    "top3_ids": [
+     "ENSG00000281181",
+     "ENSG00000280614",
+     "ENSG00000280800"
+    ]
    },
    "56720": {
     "genes_detectados": 35975,
     "frac_top3": 0.15349841259275498,
-    "bruto_sobre_deseq2": 0.8311256030361347
+    "bruto_sobre_deseq2": 0.8311256030361347,
+    "top3_ids": [
+     "ENSG00000276168",
+     "ENSG00000198804",
+     "ENSG00000263740"
+    ]
    },
    "67094": {
     "genes_detectados": 33169,
     "frac_top3": 0.10444447982714072,
-    "bruto_sobre_deseq2": 1.142480081224398
+    "bruto_sobre_deseq2": 1.142480081224398,
+    "top3_ids": [
+     "ENSG00000198804",
+     "ENSG00000276168",
+     "ENSG00000198886"
+    ]
    },
    "67096": {
     "genes_detectados": 41387,
     "frac_top3": 0.08750223510918358,
-    "bruto_sobre_deseq2": 1.5363692371717703
+    "bruto_sobre_deseq2": 1.5363692371717703,
+    "top3_ids": [
+     "ENSG00000198804",
+     "ENSG00000276168",
+     "ENSG00000263740"
+    ]
    },
    "67097": {
     "genes_detectados": 44177,
     "frac_top3": 0.07208710088734151,
-    "bruto_sobre_deseq2": 2.2280623145837355
+    "bruto_sobre_deseq2": 2.2280623145837355,
+    "top3_ids": [
+     "ENSG00000198804",
+     "ENSG00000276168",
+     "ENSG00000263740"
+    ]
    },
    "67098": {
     "genes_detectados": 44707,
     "frac_top3": 0.08816033538895637,
-    "bruto_sobre_deseq2": 2.353245905074199
+    "bruto_sobre_deseq2": 2.353245905074199,
+    "top3_ids": [
+     "ENSG00000198804",
+     "ENSG00000276168",
+     "ENSG00000198886"
+    ]
    },
    "67099": {
     "genes_detectados": 41843,
     "frac_top3": 0.12195730581869499,
-    "bruto_sobre_deseq2": 1.4134391885689122
+    "bruto_sobre_deseq2": 1.4134391885689122,
+    "top3_ids": [
+     "ENSG00000198804",
+     "ENSG00000276168",
+     "ENSG00000198886"
+    ]
    },
    "67104": {
     "genes_detectados": 40036,
     "frac_top3": 0.1148492266576435,
-    "bruto_sobre_deseq2": 1.7018107229282238
+    "bruto_sobre_deseq2": 1.7018107229282238,
+    "top3_ids": [
+     "ENSG00000276168",
+     "ENSG00000198804",
+     "ENSG00000198886"
+    ]
    },
    "67105": {
     "genes_detectados": 42534,
     "frac_top3": 0.14048408568243123,
-    "bruto_sobre_deseq2": 1.4945083728949542
+    "bruto_sobre_deseq2": 1.4945083728949542,
+    "top3_ids": [
+     "ENSG00000198804",
+     "ENSG00000198886",
+     "ENSG00000276168"
+    ]
    },
    "67106": {
     "genes_detectados": 42489,
     "frac_top3": 0.08842522427607935,
-    "bruto_sobre_deseq2": 1.768622554883443
+    "bruto_sobre_deseq2": 1.768622554883443,
+    "top3_ids": [
+     "ENSG00000198804",
+     "ENSG00000276168",
+     "ENSG00000198886"
+    ]
    },
    "67109": {
     "genes_detectados": 42900,
     "frac_top3": 0.07495375058788836,
-    "bruto_sobre_deseq2": 1.5830055500127354
+    "bruto_sobre_deseq2": 1.5830055500127354,
+    "top3_ids": [
+     "ENSG00000198804",
+     "ENSG00000276168",
+     "ENSG00000198886"
+    ]
    }
   },
   "genes_detectados_mediana": {

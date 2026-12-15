@@ -31,10 +31,6 @@ ARQUIVOS = [
      "MINiML; 14 Sample, características condition/Sex/tissue (segunda rota dos metadados)"),
     ("Homo_sapiens.gene_info.gz", "https://ftp.ncbi.nlm.nih.gov/gene/DATA/GENE_INFO/Mammalia/Homo_sapiens.gene_info.gz",
      "NCBI Gene (atualização diária; versão desta data); símbolo -> Ensembl (MAPEAMENTO.md)"),
-    ("GSE214374_sample_manifest.csv.gz",
-     "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE214nnn/GSE214374/suppl/GSE214374_sample_manifest.csv.gz",
-     "só metadados por doador (grupo, PMI, cepa, códon 129, sexo, idade, poço) da subsérie irmã GSE214374; "
-     "usado só na sensibilidade 3 e na descrição (Emenda 1 do RELATORIO.md); nenhum dado de expressão de GSE214374"),
 ]
 
 
@@ -48,7 +44,6 @@ def condicao(a):
 
 def main():
     amostras = sorted(analise.le_metadados(), key=lambda a: a["gsm"])
-    man = analise.le_manifesto_214374()
     sha_csv = sha(analise.CONTAGENS)
     with open(BASE / "ATLAS.tsv", "w", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
@@ -59,15 +54,13 @@ def main():
                 "tipo=doador", "primario=sim", f"biosample={a['biosample'].rsplit('/', 1)[-1]}",
                 f"sra={a['sra'].rsplit('=', 1)[-1]}", f"instrumento={a['instrumento']}",
                 "biblioteca=Universal_Plus_Total_RNA-Seq_AnyDeplete;PE75",
-                "idade=GSE214374_sample_manifest", f"pmi={man[a['coluna']]['PMI'].replace(' ', '')}",
-                f"codon129={man[a['coluna']]['Codon 129'] or 'NA'}",
-                f"cepa_prp={man[a['coluna']]['PrP strain type'].replace(' ', '_')}",
+                "idade=ausente_na_serie(existe_no_manifesto_de_GSE214374;fora_do_escopo_deste_PR)",
                 "lote=dois_pools_de_7_sem_atribuicao_no_GEO",
                 "valores=contagens_brutas;analise_em_log2(CPM+1)",
             ])
             w.writerow([ESTUDO, "GSE214373", "GSE214373", a["gsm"], a["coluna"], a["gsm"], "NA",
                         a["coluna"], "Homo sapiens", condicao(a), "brain", "frontal cortex",
-                        a["sex"], man[a["coluna"]]["Age"], a["plataforma"], cov, "NA",
+                        a["sex"], "NA", a["plataforma"], cov, "NA",
                         f"https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc={a['gsm']}", OBTIDO, sha_csv])
     with open(DADOS / "MANIFESTO.tsv", "w", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")

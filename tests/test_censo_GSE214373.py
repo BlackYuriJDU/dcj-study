@@ -63,7 +63,8 @@ def test_plano_e_assinatura_sha256():
 def test_dados_versionados_conferem_com_manifesto():
     with open(BASE / "dados" / "MANIFESTO.tsv", newline="") as fh:
         linhas = list(csv.DictReader(fh, delimiter="\t"))
-    assert len(linhas) == 6
+    assert len(linhas) == 5
+    assert not any("214374" in r["arquivo"] for r in linhas)   # Emenda 1 revertida
     for r in linhas:
         p = BASE / "dados" / r["arquivo"]
         assert r["versionado"] == "sim"
@@ -177,46 +178,32 @@ def test_relatorio_numeros_secundarios(recalculo, relatorio):
     assert not faltam, faltam
 
 
-def test_emenda1_covariaveis_do_manifesto(recalculo, relatorio):
+def test_emenda1_revertida(recalculo, relatorio):
+    """Decisão do mantenedor (2026-12-15): nenhum arquivo de GSE214374 neste PR; sensibilidade 3 = grupo + sexo."""
     out, _, _, _ = recalculo
-    cv = out["covariaveis_manifesto"]
-    assert cv["doadores_no_manifesto"] == 14 and cv["grupo_concorda"] and cv["sexo_concorda"]
-    assert (cv["sCJD"]["idade_min"], cv["sCJD"]["idade_max"]) == (67, 77)
-    assert (cv["controle"]["idade_min"], cv["controle"]["idade_max"]) == (69, 103)
-    assert (cv["sCJD"]["pmi_h_min"], cv["sCJD"]["pmi_h_max"]) == (96, 240)
-    assert (cv["controle"]["pmi_h_min"], cv["controle"]["pmi_h_max"]) == (26, 168)
-    assert cv["sCJD"]["codon129"] == ["MM"]
-    r = out["sensibilidades"]["s3_ajuste_sexo_idade"]
-    assert r["gl"] == 10
-    assert f"+{fmt(r['coef'], 3)}, com IC 95% [{fmt(r['ic_inf'], 3)}; {fmt(r['ic_sup'], 3)}] e p = {fmt(r['p'], 4)}" in relatorio
-    # a emenda foi commitada antes do cálculo: o texto declara a ordem
-    assert "## Emenda 1 (2026-12-15), commitada antes de calcular o resultado afetado" in relatorio
-    assert "**Declarado antes do cálculo.**" in relatorio
-    # segunda rota da regressão: statsmodels OLS
-    import statsmodels.api as sm
-    sc = out["escores"]
-    man = analise.le_manifesto_214374()
-    _, _, amostras, _ = recalculo
-    y = np.array([sc[a["coluna"]] for a in amostras])
-    X = sm.add_constant(np.column_stack([[a["condition"] == "sCJD" for a in amostras],
-                                         [a["sex"] == "M" for a in amostras],
-                                         [float(man[a["coluna"]]["Age"]) for a in amostras]]).astype(float))
-    f = sm.OLS(y, X).fit()
-    assert f.params[1] == pytest.approx(r["coef"], abs=1e-10)
-    assert f.pvalues[1] == pytest.approx(r["p"], abs=1e-10)
-    assert f.conf_int()[1] == pytest.approx([r["ic_inf"], r["ic_sup"]], abs=1e-10)
+    assert not (BASE / "dados" / "GSE214374_sample_manifest.csv.gz").exists()
+    assert sorted(out["sensibilidades"]) == ["s1_so_up", "s2_ponderado", "s3_ajuste_sexo"]
+    assert out["sensibilidades"]["s3_ajuste_sexo"]["covariaveis"] == ["sexo (GEO)"]
+    assert "covariaveis_manifesto" not in out
+    assert "## Emenda 1 (2026-12-15) — revertida por decisão do mantenedor" in relatorio
+    assert "**O mantenedor decidiu reverter (2026-12-15).**" in relatorio
+    for proibido in ("+0,964", "67–77", "69–103", "96–240"):
+        assert proibido not in relatorio, proibido
 
 
-def test_d1_manifesto_214374_explica_o_desenho():
-    with gzip.open(BASE / "dados" / "GSE214374_sample_manifest.csv.gz", "rt", encoding="utf-8-sig") as fh:
-        linhas = list(csv.DictReader(fh))
-    cont = {}
-    for r in linhas:
-        cont[(r["Experimental group"], r["Sex"])] = cont.get((r["Experimental group"], r["Sex"]), 0) + 1
-    assert len(linhas) == 26
-    assert cont[("Post-mortem sCJD", "M")] == 4 and cont[("Post-mortem sCJD", "F")] == 6
-    assert cont[("Post-mortem control", "M")] == 5 and cont[("Post-mortem control", "F")] == 5
-    assert sum(v for (g, _), v in cont.items() if g.startswith("Biopsy")) == 6
+def test_componentes_por_doador(recalculo, relatorio):
+    out, _, amostras, _ = recalculo
+    c = out["componentes_por_doador"]
+    s = out["escores"]
+    for a in amostras:
+        k = a["coluna"]
+        assert s[k] == pytest.approx(c[k]["media_z_up"] - c[k]["media_z_down"], abs=1e-12)
+    up_s = [v["media_z_up"] for k, v in c.items() if k.startswith("5") and k != "56093"]
+    up_c = [v["media_z_up"] for k, v in c.items() if not k.startswith("5")]
+    assert min(c, key=lambda k: c[k]["media_z_up"]) == "56093"
+    assert f"(componente up = {fmt(c['56093']['media_z_up'], 3)})" in relatorio
+    assert (f"vai de {fmt(min(up_s), 3)} a {fmt(max(up_s), 3)}, e nos controles de "
+            f"{fmt(min(up_c), 3)} a {fmt(max(up_c), 3)}") in relatorio
 
 
 def test_relatorio_limites_e_linguagem(relatorio):
@@ -241,13 +228,14 @@ def test_atlas_por_amostra(recalculo):
     assert sum(r["condition"] == "sCJD" for r in linhas) == 5
     assert all(r["donor_id"] == r["independence_group"] for r in linhas)
     assert {r["sex"] for r in linhas} == {"M", "F"}
-    assert all(r["age"].isdigit() for r in linhas)                # idade do manifesto (Emenda 1)
+    assert all(r["age"] == "NA" for r in linhas)                  # idade fora do escopo (Emenda 1 revertida)
 
 
 def test_d1_desenho_texto_vs_amostras(recalculo):
     out, _, amostras, _ = recalculo
     texto = " ".join(out["desenho_serie"])
     assert "We selected 10 individuals" in texto and "(N = 10)" in texto
+    assert "mean age for sCJD = 70.4 years" in texto and "mean age for controls = 83.7 years" in texto
     sexo = {(a["condition"], a["sex"]) for a in amostras}
     cont = {k: sum((a["condition"], a["sex"]) == k for a in amostras) for k in sexo}
     assert cont == {("sCJD", "M"): 1, ("sCJD", "F"): 4, ("control", "M"): 5, ("control", "F"): 4}
@@ -262,6 +250,24 @@ def test_d1_complexidade_biblioteca(recalculo):
     assert min(v["bruto_sobre_deseq2"] for k, v in c.items() if k != "56093") > 0.5
     corr = out["qc"]["corr_mediana_por_doador"]
     assert min(corr, key=corr.get) == "53846"
+    # números impressos no ACHADOS.md (segunda revisão independente, achado N9)
+    achados = (BASE / "ACHADOS.md").read_text(encoding="utf-8")
+    det = {k: v["genes_detectados"] for k, v in c.items()}
+    sc = [v for k, v in det.items() if k.startswith("5")]
+    ct = [v for k, v in det.items() if not k.startswith("5")]
+    br = lambda n: f"{n:,}".replace(",", ".")
+    r56 = c["56093"]["bruto_sobre_deseq2"]
+    outros_top3 = [v["frac_top3"] for k, v in c.items() if k != "56093"]
+    outros_fator = [v["bruto_sobre_deseq2"] for k, v in c.items() if k != "56093"]
+    outros_corr = [v for k, v in corr.items() if k != "53846"]
+    for trecho in (f"sCJD {br(min(sc))}–{br(max(sc))}", f"controles {br(min(ct))}–{br(max(ct))}",
+                   f"tem {fmt(100 * c['56093']['frac_top3'], 1)}% das contagens em 3 loci",
+                   "(" + ", ".join(c["56093"]["top3_ids"]) + ";",
+                   f"nos demais, {round(100 * min(outros_top3))}–{round(100 * max(outros_top3))}%",
+                   f"é {fmt(r56, 3)}, contra {fmt(min(outros_fator), 2)}–{fmt(max(outros_fator), 2)}",
+                   f"({fmt(corr['53846'], 3)}; nos outros, {fmt(min(outros_corr), 2)}–{fmt(max(outros_corr), 2)})",
+                   f"cerca de {round(min(outros_fator) / r56)} a {round(max(outros_fator) / r56)} vezes"):
+        assert trecho in achados, trecho
 
 
 def test_d1_ids_sao_genes():
