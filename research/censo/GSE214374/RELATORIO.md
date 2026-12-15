@@ -21,9 +21,9 @@ Teste: `tests/test_censo_GSE214374.py`. Números em `resultados/resultados.json`
 | Resultado | Rótulo | Estimativa (sCJD − controle, escore em z) | IC 95% | p / q | Leitura |
 |---|---|---|---|---|---|
 | **Primário: escore da assinatura (110 genes), 10 × 10 post-mortem** | `extensao` | +0,720 (d = 1,19) | [0,137; 1,303] | p = 0,0190 (Welch); p = 0,0148 (permutação exata) | **Concorda com a assinatura** pela regra do plano (escore maior em sCJD e IC excluindo 0); MDE = 1,325 DP |
-| Sub-escore endossomo (família BH) | `extensao` | +0,406 | [−0,257; 1,069] | q = 0,2140 | Não detectado |
-| Sub-escore lisossomo (família BH) | `extensao` | +1,420 | [0,674; 2,166] | q = 0,0029 | Detectado após BH |
-| Sub-escore exossomo extracelular (família BH) | `extensao` | +0,702 | [0,104; 1,301] | q = 0,0371 | Detectado após BH |
+| Sub-escore endossomo (família BH) | `extensao` | +0,406 | [−0,257; 1,069] | q = 0,2140 | Não detectado; MDE = 1,325 DP |
+| Sub-escore lisossomo (família BH) | `extensao` | +1,420 | [0,674; 2,166] | q = 0,0029 | Detectado após BH; MDE = 1,325 DP |
+| Sub-escore exossomo extracelular (família BH) | `extensao` | +0,702 | [0,104; 1,301] | q = 0,0371 | Detectado após BH; MDE = 1,325 DP |
 | Sensibilidade 1: só genes up | `descritivo` | +0,165 | [−0,197; 0,527] | p = 0,3495 | Não detectado |
 | Sensibilidade 2: MQO grupo + sexo + idade | `descritivo` | +0,501 | [−0,316; 1,318] | p = 0,2119 | Não detectado; MDE = 1,839 DP residual |
 
@@ -67,13 +67,13 @@ Escore = média dos z dos genes up − média dos z dos genes down. O z vem do l
 
 ## Família pré-declarada (BH em 3 testes)
 
-| Sub-assinatura | Genes (up/down) | Δ | IC 95% | p | q (BH) | d |
-|---|---|---|---|---|---|---|
-| endossomo | 14 (9/5) | +0,406 | [−0,257; 1,069] | 0,2140 | 0,2140 | 0,58 |
-| lisossomo | 20 (17/3) | +1,420 | [0,674; 2,166] | 0,0010 | 0,0029 | 1,81 |
-| exossomo extracelular | 90 (79/11) | +0,702 | [0,104; 1,301] | 0,0248 | 0,0371 | 1,13 |
+| Sub-assinatura | Genes (up/down) | Δ | IC 95% | p | q (BH) | d | MDE |
+|---|---|---|---|---|---|---|---|
+| endossomo | 14 (9/5) | +0,406 | [−0,257; 1,069] | 0,2140 | 0,2140 | 0,58 | 1,325 DP |
+| lisossomo | 20 (17/3) | +1,420 | [0,674; 2,166] | 0,0010 | 0,0029 | 1,81 | 1,325 DP |
+| exossomo extracelular | 90 (79/11) | +0,702 | [0,104; 1,301] | 0,0248 | 0,0371 | 1,13 | 1,325 DP |
 
-Lisossomo e exossomo extracelular passam de q < 0,05; endossomo não. Os genes se sobrepõem entre os termos, então os três testes não são independentes. O exossomo extracelular tem 90 dos 110 genes usados e repete quase todo o primário. As mesmas ressalvas do primário valem aqui: idade, PMI e material não ajustados.
+Lisossomo e exossomo extracelular passam de q < 0,05; endossomo não (não detectado; MDE = 1,325 DP). O MDE é o mesmo nos três termos porque o n é o mesmo (10 × 10). Os genes se sobrepõem entre os termos, então os três testes não são independentes. O exossomo extracelular tem 90 dos 110 genes usados e repete quase todo o primário. As mesmas ressalvas do primário valem aqui: idade, PMI e material não ajustados.
 
 ## Sensibilidades (as do plano)
 
@@ -101,7 +101,7 @@ Lisossomo e exossomo extracelular passam de q < 0,05; endossomo não. Os genes s
   - **menos genes detectados:** mediana de 21.352,5 contra 23.241,5.
 
   Os dois doadores sCJD com menos contagens são 56943 (178.597) e 53846 (320.844). No PR 2, a amostra 53846 também era a de menor correlação com as demais.
-- **Sexo de 56943** (achado D1-2): o doador é declarado M, mas tem XIST 5,33 e genes do Y 3,51 log2(CPM + 1). É o único doador com os dois sinais. Nos outros homens, Y − XIST vai de +1,46 a +3,23; nas mulheres, de −3,43 a −9,18. Nenhuma exclusão foi pré-especificada, e o doador fica no primário.
+- **Sexo de 56943** (achado D1-2): o doador é declarado M, mas tem XIST 5,33 e genes do Y 3,51 log2(CPM + 1). É o único doador com os dois sinais: XIST acima do maior valor dos outros homens (3,51) e Y acima do maior valor das mulheres (2,70). Os dois valores são intermediários: o XIST fica abaixo do menor das mulheres (5,48), e o Y abaixo do menor dos outros homens (4,05). Nos outros homens, Y − XIST vai de +1,46 a +3,23; nas mulheres, de −3,43 a −9,18. Nenhuma exclusão foi pré-especificada, e o doador fica no primário.
 - **Poços:** o `Well location` do manifesto diverge do `bc1_well` dos metadados por núcleo em 23 dos 26 doadores (achado D1-1). A ligação usa `sample`, então nada muda na análise.
 
 ## O que concorda
@@ -203,10 +203,12 @@ As emendas A–G acima ficaram como foram commitadas. O que segue foi escrito de
 4. **Sensibilidade 3 não realizada.** Não há rótulo de tipo celular. Isso segue o plano e está registrado acima.
 5. **Software.** scipy, statsmodels e numpy vêm do `.venv`, com as versões de `requirements.txt`; nenhum pacote novo. O teste confere Welch, MDE, permutação e BH por uma segunda implementação, `GSE124571/scripts/estat.py`, só lida.
 
+6. **Revisões citadas nas emendas.** A "revisão independente do PR 3a" citada no bloco das emendas foi feita por um subagente de IA em contexto limpo, não por uma pessoa. O mesmo vale para a revisão deste PR. IA conferindo IA não é revisão humana (issue #5).
 ## Limites
 
 - **Assinatura derivada de uma única série** (GSE124571, 10 × 10, critério recomputado no PR 1, não o do artigo). **90 dos 111 genes vêm do termo GO "exossomo extracelular"**, uma anotação muito ampla. O escore não mede "tráfego vesicular" em sentido estrito.
 - **Mesmos cérebros do PR 2** em 14 dos 20 doadores post-mortem. O resultado daqui e o do PR 2 não se somam.
+- **Controles com patologia:** segundo o texto da série, os controles post-mortem têm "low-level AD pathology or pathological ageing" (Queen Square Brain Bank). O contraste é sCJD contra esses controles, não contra cérebro sem patologia. O PR 2 declarava o mesmo.
 - **Ensaio diferente:** snRNA-seq de núcleos (Parse Evercode WT) em vez de RNA-seq de tecido total. O pseudobulk de núcleos perde o RNA citoplasmático e pesa cada tipo celular pela quantidade de núcleos capturados.
 - n = 10 × 10: MDE de 1,3 DP; a estimativa é imprecisa.
 - **Idade e PMI quase separam os grupos** (AUC 0,91 e 0,81). O PMI está em unidades diferentes por grupo e não foi ajustado. A quantidade de material (poços, núcleos) e a complexidade acompanham o grupo.

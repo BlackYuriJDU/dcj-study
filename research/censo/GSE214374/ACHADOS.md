@@ -25,7 +25,7 @@ Registro local, por zero-conflito (PROTOCOLO §5 e §8). A consolidação em `AC
 - **Fonte:** o pseudobulk versionado (`dados/GSE214374_pseudobulk_contagens.tsv.gz`) e `resultados.json` → `qc.sexo`.
 - **O que diz:**
   - 56943 (sCJD post-mortem) é declarado M no manifesto.
-  - No pseudobulk, XIST = 5,33 e a média de 7 genes do Y = 3,51, em log2(CPM + 1). É o único doador com os dois sinais.
+  - No pseudobulk, XIST = 5,33 e a média de 7 genes do Y = 3,51, em log2(CPM + 1). É o único doador com os dois sinais: XIST acima do maior valor dos outros homens (3,51) e Y acima do maior valor das mulheres (2,70). Os dois valores são intermediários: o XIST fica abaixo do menor das mulheres (5,48), e o Y abaixo do menor dos outros homens (4,05).
   - Nos outros 12 homens, Y − XIST vai de +1,46 a +3,23. Nas 13 mulheres, vai de −3,43 a −9,18.
   - 56943 é também o doador com menos contagens (178.597).
 - **Alcance:** pode haver núcleos de mais de um doador, contaminação ambiente ou erro de metadado. Não foi avaliado. O doador fica no primário, porque nenhuma exclusão foi pré-especificada.

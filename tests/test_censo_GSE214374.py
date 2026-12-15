@@ -459,9 +459,16 @@ def test_relatorio_familia_e_sensibilidades(recalculo, rel):
     nomes = {"endossomo": "endossomo", "lisossomo": "lisossomo", "exossomo_extracelular": "exossomo extracelular"}
     for t, r in out["familia"].items():
         linha = (f"| {nomes[t]} | {r['n_genes']} ({r['n_up']}/{r['n_down']}) | +{fmt(r['diff'], 3)} | "
-                 f"[{fmt(r['ic_inf'], 3)}; {fmt(r['ic_sup'], 3)}] | {fmt(r['p'], 4)} | {fmt(r['q'], 4)} | {fmt(r['d'], 2)} |")
+                 f"[{fmt(r['ic_inf'], 3)}; {fmt(r['ic_sup'], 3)}] | {fmt(r['p'], 4)} | {fmt(r['q'], 4)} | {fmt(r['d'], 2)} | "
+                 f"{fmt(r['mde_dp'], 3)} DP |")
         assert linha in rel, linha
         assert f"q = {fmt(r['q'], 4)}" in rel
+    mdes = {round(r["mde_dp"], 12) for r in out["familia"].values()}
+    assert mdes == {round(out["mde_dp"], 12)}
+    leitura = {"endossomo": "Não detectado", "lisossomo": "Detectado após BH", "exossomo_extracelular": "Detectado após BH"}
+    for t_, r in out["familia"].items():
+        assert f"| q = {fmt(r['q'], 4)} | {leitura[t_]}; MDE = {fmt(r['mde_dp'], 3)} DP |" in rel, t_
+    assert f"endossomo não (não detectado; MDE = {fmt(out['mde_dp'], 3)} DP)" in rel
     q = {t: r["q"] for t, r in out["familia"].items()}
     assert q["lisossomo"] < 0.05 and q["exossomo_extracelular"] < 0.05 and q["endossomo"] > 0.05
     s1 = out["sensibilidades"]["s1_so_up"]
@@ -552,7 +559,20 @@ def test_d1_sexo_56943(recalculo, rel):
     trecho = (f"XIST {fmt(sx['56943']['xist_log2cpm'], 2)} e genes do Y {fmt(sx['56943']['y_log2cpm'], 2)} log2(CPM + 1)")
     assert trecho in rel
     assert f"Y − XIST vai de +{fmt(min(h), 2)} a +{fmt(max(h), 2)}; nas mulheres, de {fmt(max(m), 2)} a {fmt(min(m), 2)}" in rel
+    xh = max(sx[d]["xist_log2cpm"] for d in sx if sx[d]["declarado"] == "M" and d != "56943")
+    ym = max(sx[d]["y_log2cpm"] for d in sx if sx[d]["declarado"] == "F")
+    xm = min(sx[d]["xist_log2cpm"] for d in sx if sx[d]["declarado"] == "F")
+    yh = min(sx[d]["y_log2cpm"] for d in sx if sx[d]["declarado"] == "M" and d != "56943")
+    a = sx["56943"]
+    assert xh < a["xist_log2cpm"] < xm and ym < a["y_log2cpm"] < yh
+    outros = [d for d in sx if d != "56943" and sx[d]["xist_log2cpm"] > xh and sx[d]["y_log2cpm"] > ym]
+    assert outros == []
+    criterio = (f"É o único doador com os dois sinais: XIST acima do maior valor dos outros homens ({fmt(xh, 2)}) e Y "
+                f"acima do maior valor das mulheres ({fmt(ym, 2)}). Os dois valores são intermediários: o XIST fica "
+                f"abaixo do menor das mulheres ({fmt(xm, 2)}), e o Y abaixo do menor dos outros homens ({fmt(yh, 2)}).")
+    assert criterio in rel
     ach = (BASE / "ACHADOS.md").read_text(encoding="utf-8")
+    assert criterio in ach
     assert f"Nos outros 12 homens, Y − XIST vai de +{fmt(min(h), 2)} a +{fmt(max(h), 2)}. Nas 13 mulheres" in ach
     with open(BASE / "resultados" / "nucleos_por_doador.tsv", newline="", encoding="utf-8") as fh:
         tot = {r["doador"]: int(r["contagens_totais"]) for r in csv.DictReader(fh, delimiter="\t")}
@@ -597,6 +617,14 @@ def test_decomposicao_up_down_do_primario(recalculo, rel):
     ach = (BASE / "ACHADOS.md").read_text(encoding="utf-8")
     assert f"a média dos z down é {fmt(-d_down, 3)} menor em sCJD, o que responde por +{fmt(-d_down, 3)} dos +{fmt(delta, 3)}" in ach
 
+
+def test_limite_controles_e_revisao_por_ia(rel):
+    with gzip.open(BASE / "dados" / "GSE214374_series_matrix.txt.gz", "rt", encoding="utf-8") as fh:
+        serie = fh.read()
+    assert "low-level AD pathology or pathological ageing" in serie
+    assert '"low-level AD pathology or pathological ageing" (Queen Square Brain Bank)' in rel
+    assert "Queen Square Brain Bank" in serie
+    assert "foi feita por um subagente de IA em contexto limpo, não por uma pessoa" in rel
 
 def test_atlas_por_doador(recalculo):
     out, _, man, _ = recalculo
