@@ -1,14 +1,15 @@
 """Censo PR 1 — GSE124571: recalcula o primário a partir dos arquivos versionados,
 confere o texto do relatório, o sha256 do plano e o da assinatura congelada.
 
-Usa só numpy e a biblioteca padrão (ver RELATORIO.md, Desvios, item 3).
+A análise usa só numpy e a biblioteca padrão (RELATORIO.md, Desvios, item 3); o último
+teste confere esses números contra scipy/statsmodels (versões de requirements.txt).
 """
 import gzip
 import hashlib
+import importlib.util
 import io
 import json
 import re
-import sys
 import tarfile
 from pathlib import Path
 
@@ -18,10 +19,18 @@ import pytest
 RAIZ = Path(__file__).resolve().parents[1]
 CENSO = RAIZ / "research" / "censo"
 BASE = CENSO / "GSE124571"
-sys.path.insert(0, str(BASE / "scripts"))
 
-import analise  # noqa: E402
-import estat  # noqa: E402
+
+def _carrega(nome):
+    """Carrega um script do dataset pelo caminho (não é pacote instalado)."""
+    spec = importlib.util.spec_from_file_location(f"censo_gse124571_{nome}", BASE / "scripts" / f"{nome}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+analise = _carrega("analise")   # analise.py põe scripts/ no sys.path e importa estat
+estat = analise.estat
 
 SHA_PLANO = "321f8b5676da5ebfd3e48f73e447a222041d89d512b2366ac68d5502cb195263"
 SHA_ASSINATURA = "bb76a1918c78a80ecf5d9c7b7c19ffdec6cbc0841a426aae3e6d718fb5105104"
