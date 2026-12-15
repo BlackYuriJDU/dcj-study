@@ -46,14 +46,14 @@
       "formato": [
         "raw"
       ],
-      "classe": "A",
-      "status": "elegivel_trilho_a",
+      "classe": "C",
+      "status": "inviavel_recursos",
       "especie": "Homo sapiens",
       "n_catalogo": "16 runs",
       "escopo": "sCJD_humana",
       "url": "https://www.ebi.ac.uk/ena/browser/view/PRJEB57720",
       "pmid": "36517866",
-      "nota": "~150–250 GB FASTQ; plano exige estimativa de custo antes (regra de parada: sem gasto)."
+      "nota": "excede 30 GB de disco e 16 GB de RAM da VM de nuvem e exige ferramentas fora de requirements.txt; sem gasto autorizado"
     },
     {
       "id": "GSE156994",

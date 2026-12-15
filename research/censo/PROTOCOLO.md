@@ -10,7 +10,7 @@ O censo é **auditável com cobertura declarada**. Cada entrada sai de uma query
 
 - **Formato**: `raw` (FASTQ, CEL, IDAT, RAW de MS), `processado` (matriz normalizada, sumstats), `agregado` (tabelas de vigilância), `portal` (consulta sem arquivo estável), `sob_pedido`, `sem_dataset`. Um acesso pode ter os dois primeiros.
 - **Classe**: `A` = sCJD humana, dados por amostra/doador, acesso aberto, desfecho primário pré-especificável; `B` = relevante, mas só descritivo, comparador, agregado ou de acesso restrito; `C` = fora do escopo de sCJD humana (outra espécie, príon genético, sem dataset).
-- **Status**: `ja_analisado_no_repo`, `plano_pre_registrado`, `elegivel_trilho_a`, `pendente_verificacao`, `comparador_genetico`, `fora_de_escopo_especie`, `superserie`, `sob_pedido`, `agregado_descritivo`, `referencia_controle`, `sem_dataset`.
+- **Status**: `ja_analisado_no_repo`, `plano_pre_registrado`, `elegivel_trilho_a`, `pendente_verificacao`, `comparador_genetico`, `fora_de_escopo_especie`, `superserie`, `sob_pedido`, `agregado_descritivo`, `referencia_controle`, `sem_dataset`, `inviavel_recursos` (dado aberto, mas o processamento excede os recursos da VM ou exige ferramentas fora de `requirements.txt`, sem gasto autorizado).
 
 ## 3. Regras estatísticas (Trilho A)
 

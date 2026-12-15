@@ -41,7 +41,8 @@ O gate de um PR de dataset usa `--acc <ACC>`: a allowlist passa a ser só `resea
 
 - 25 linhas no catálogo local (20 na tabela principal + 5 no adendo); `A1` duplica `GCST90001389` (linha 5) e é deduplicada.
 - A linha 6 junta três acessos (GSE214373, GSE214374 e a supersérie GSE214376), que entram separados: **26 entradas** em `CATALOGO.json`.
-- Classe A (elegível ao Trilho A): ver `CATALOGO.json` (`classe == "A"`). Classe B/C e fora de escopo: [`TRIAGEM.md`](TRIAGEM.md).
+- Classes: **A 6 / B 11 / C 9** (`CATALOGO.json`, campo `classe`). Classe B/C e fora de escopo: [`TRIAGEM.md`](TRIAGEM.md).
+- PRJEB57720 (WGS, 150–250 GB FASTQ) saiu da classe A: classe C, status `inviavel_recursos` (excede 30 GB de disco e 16 GB de RAM da VM de nuvem, exige ferramentas fora de `requirements.txt`; sem gasto autorizado).
 - Correção do catálogo local: **GSE90977 é *Mus musculus*** (16 amostras, modelo animal) e não entra como sCJD humana. Registrado como candidato em [`IMPACTO.md`](IMPACTO.md).
 
 ## Limites

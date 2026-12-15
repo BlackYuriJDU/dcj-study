@@ -18,11 +18,12 @@ Classe A está em `CATALOGO.json`. Este arquivo lista tudo o que **não** é Tri
 | UK-NCJDRSU-biobank | sob_pedido | Material Access Agreement |
 | PRN100 | sob_pedido | Dados individuais sob pedido; ensaio clínico |
 
-## Classe C — fora do escopo de sCJD humana
+## Classe C — fora do escopo de sCJD humana ou inviável com os recursos
 
 | ID | Status | Motivo |
 |---|---|---|
 | GSE90977 | fora_de_escopo_especie | ***Mus musculus***, 16 amostras (modelo animal). O catálogo local o listava como sCJD humana: ver `IMPACTO.md` IMP-001 |
+| PRJEB57720 | inviavel_recursos | WGS de cérebro sCJD (150–250 GB FASTQ): excede 30 GB de disco e 16 GB de RAM da VM de nuvem e exige ferramentas fora de `requirements.txt`; sem gasto autorizado. Escopo é sCJD humana; a exclusão é por recursos, não por escopo |
 | GSE198063 | fora_de_escopo_especie | Camundongo |
 | GSE184767 | fora_de_escopo_especie | Camundongo |
 | GSE40562 | comparador_genetico | Insônia familiar fatal (PRNP D178N) |

@@ -34,7 +34,7 @@ STATUS = {
     "ja_analisado_no_repo", "plano_pre_registrado", "elegivel_trilho_a",
     "pendente_verificacao", "comparador_genetico", "fora_de_escopo_especie",
     "superserie", "sob_pedido", "agregado_descritivo", "referencia_controle",
-    "sem_dataset",
+    "sem_dataset", "inviavel_recursos",
 }
 CAMPOS = ["id", "linhas_catalogo", "nome", "tipo_dado", "formato", "classe",
           "status", "especie", "n_catalogo", "escopo", "url"]
