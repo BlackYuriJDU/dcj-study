@@ -2,6 +2,17 @@
 
 Plano: [`PLANO.md`](PLANO.md) (sha256 `5d0fb1c85f21bbabe621baff24b51954d7e3c0774cc66d34a7d721d08c6c6c8c`, commit `4cfeb1a`, antes de qualquer cálculo). Rótulo de tudo: `hipotese`.
 
+## Desvio declarado
+
+### Desvio 1 (2026-12-15) — plano commitado e publicado, mas não mesclado antes da análise
+
+O prompt mestre do censo pede, no Trilho B, um plano "pré-registrado e mesclado antes de qualquer análise". Aqui o plano foi commitado e enviado ao GitHub sozinho (`4cfeb1a`, primeiro commit do ramo `censo/expl-componentes`), e o script só veio depois (`9a0054f`), mas o plano **não** foi mesclado na `main` antes da análise.
+
+- A ordem fica provada pelo histórico do ramo publicado. A `main` não guarda essa prova.
+- O plano não mudou depois do commit: o sha256 é conferido pelo script e pelo teste.
+- Refazer a análise depois de mesclar o plano não desfaria a exposição aos resultados, por isso não foi refeita.
+- A decisão de aceitar este desvio fica com o mantenedor, junto com o merge (exceção E4).
+
 ## Emendas
 
 ### Emenda A (2026-12-15) — MQO sem o MDE
