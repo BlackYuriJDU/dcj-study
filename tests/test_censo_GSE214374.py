@@ -680,6 +680,19 @@ def test_achados_todo_numero_recalculado(recalculo):
     s, k = post_mortem()
     esperado.add(fmt(auc([int(r["Age"]) for r in k], [int(r["Age"]) for r in s]), 2))
     esperado.add(fmt(auc([pmi_horas(r["PMI"]) for r in s], [pmi_horas(r["PMI"]) for r in k]), 2))
+    # 2ª revisão do CodeRabbit: cada valor preso ao seu rótulo (trocar sCJD e controle, ou idade e PMI, falha)
+    m = lambda v: milhar(v, 0 if v == int(v) else 1)
+    for rotulo, chave in (("núcleos", "n_nucleos"), ("contagens totais", "contagens_totais"),
+                          ("genes detectados", "genes_detectados")):
+        assert (f"  - {rotulo}: mediana de {m(q[chave]['mediana_sCJD'])} contra "
+                f"{m(q[chave]['mediana_controle'])};" in ach or
+                f"  - {rotulo}: mediana de {m(q[chave]['mediana_sCJD'])} contra "
+                f"{m(q[chave]['mediana_controle'])}." in ach), rotulo
+    assert (f"idade (AUC {fmt(auc([int(r['Age']) for r in k], [int(r['Age']) for r in s]), 2)}) e PMI (AUC "
+            f"{fmt(auc([pmi_horas(r['PMI']) for r in s], [pmi_horas(r['PMI']) for r in k]), 2)})") in ach
+    assert (f"XIST = {fmt(sx['56943']['xist_log2cpm'], 2)} e a média de 7 genes do Y = "
+            f"{fmt(sx['56943']['y_log2cpm'], 2)}") in ach
+    assert f"Nas 13 mulheres, vai de {fmt(max(dif[d] for d in mul), 2)} a {fmt(min(dif[d] for d in mul), 2)}." in ach
     achados = re.findall(r"[−+]?\d{1,3}(?:\.\d{3})+(?:,\d+)?|[−+]?\d+,\d+", ach)
     assert len(achados) >= 35
     sobra = [n for n in achados if n not in esperado]
