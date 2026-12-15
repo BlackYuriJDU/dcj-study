@@ -49,7 +49,7 @@ A v0.4 afirmava que o sinal de STX6 **não** colocalizava com a expressão de ST
 
 ## Onda 2 (dezembro de 2026, exploratória)
 
-Análises novas depois da v0.5, ainda fora do preprint. Cada uma foi refeita às cegas por uma segunda análise independente, que reproduziu os números, menos dois itens da linha de STX6: a grade de 24 configurações do SuSiE e a replicação no Kim-Hellmuth, cujas conferências cegas ainda estão pendentes.
+Análises novas depois da v0.5, ainda fora do preprint. Cada uma foi refeita às cegas por uma segunda análise independente, que reproduziu os números, menos estas partes da linha de STX6, cujas conferências cegas ainda estão pendentes: a grade de 24 configurações do SuSiE, as simulações de poder, a checagem da sonda e a replicação no Kim-Hellmuth.
 
 | Pergunta | Resposta | Relatório |
 |---|---|---|

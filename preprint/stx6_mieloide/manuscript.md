@@ -1,11 +1,12 @@
 # The sporadic Creutzfeldt–Jakob disease risk signal at *STX6* colocalizes with an *STX6* eQTL in one LPS-stimulated monocyte dataset, with the opposite direction to brain: a stress-tested summary-statistic reanalysis
 
-**Arthur Araújo da Silva**: Independent Researcher, Brazil. ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
+**Arthur Araújo da Silva**: Litho Foundation, Brazil. ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
 
 *Draft for medRxiv (Genetic and Genomic Medicine). Version 0.2, 14 December 2026. Not submitted.*
 
-> **Before submission (author's checklist, delete from the posted version).** (1) openRxiv asks for an
-> organizational affiliation that it can contact; "Independent Researcher" may not be accepted. (2) The
+> **Before submission (author's checklist, delete from the posted version).** (1) Affiliation chosen by the
+> author on 14 Dec 2026: Litho Foundation. It is not a registered legal entity yet; say so if the screeners ask,
+> and do not describe it as registered or non-profit. (2) The
 > discussion and conclusions must be the author's own reading: openRxiv may decline preprints with
 > "entirely AI-generated discussion/conclusions". (3) Human review by a statistical geneticist is still
 > pending (repository issue #5). (4) A pure summary-statistic reanalysis may be redirected to bioRxiv

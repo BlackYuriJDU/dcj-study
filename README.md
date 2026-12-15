@@ -49,7 +49,7 @@ v0.4 said the STX6 signal did **not** colocalize with brain STX6 expression (H3 
 
 ## Wave 2 (December 2026, exploratory)
 
-New analyses after v0.5, not yet in the preprint. Each one was re-run blind by an independent second analysis, which reproduced the numbers, except two items in the STX6 row: the 24-setting SuSiE grid and the Kim-Hellmuth replication, whose blind re-runs are still pending.
+New analyses after v0.5, not yet in the preprint. Each one was re-run blind by an independent second analysis, which reproduced the numbers, except these parts of the STX6 row, whose blind re-runs are still pending: the 24-setting SuSiE grid, the power simulations, the probe check and the Kim-Hellmuth replication.
 
 | Question | Answer | Report |
 |---|---|---|

@@ -31,7 +31,9 @@ for c in ctrl lps90 lps6h; do
   zcat $out 2>/dev/null | grep -F ILMN_2157951 > $TMP/stx6_$c.txt
   got=$(sha256sum $TMP/stx6_$c.txt | cut -c1-8)
   [ "$got" = "${SHA[$c]}" ] || { echo "$c: SHA-256 do bloco $got difere de ${SHA[$c]}; nada foi alterado" >&2; exit 1; }
-  mv $TMP/stx6_$c.txt "$AQUI/bruto/stx6_$c.txt"
+  # cópia para o mesmo diretório e rename atômico: quem lê bruto/ nunca vê um bloco pela metade
+  cp $TMP/stx6_$c.txt "$AQUI/bruto/.stx6_$c.txt.novo" && mv -f "$AQUI/bruto/.stx6_$c.txt.novo" "$AQUI/bruto/stx6_$c.txt" \
+    || { rm -f "$AQUI/bruto/.stx6_$c.txt.novo"; echo "$c: falha ao gravar em bruto/" >&2; exit 1; }
   echo "$c: $(wc -l < "$AQUI/bruto/stx6_$c.txt") linhas, SHA-256 confere"
   rm -f $out
 done
