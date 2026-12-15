@@ -306,6 +306,8 @@ def analisa():
     sens["s3_ajuste_sexo"] = r3
     out["sensibilidades"] = sens
 
+    out["miniml"] = miniml_resumo()
+    out["desenho_serie"] = le_desenho_serie()
     out["qc"] = qc(amostras, ids, cab, cont, ordem, grupo, gi, usados, up, down, s, lib)
     return out, mapa, amostras, usados
 
@@ -370,9 +372,6 @@ def miniml_resumo():
 
 def grava(out, mapa, amostras):
     RES.mkdir(exist_ok=True)
-    out = dict(out)
-    out["miniml"] = miniml_resumo()
-    out["desenho_serie"] = le_desenho_serie()
     (RES / "resultados.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     with open(RES / "genes_mapeados.tsv", "w", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")

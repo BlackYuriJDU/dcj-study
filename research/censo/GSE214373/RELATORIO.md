@@ -1,0 +1,105 @@
+# Relatório — GSE214373 (Censo PR 2, validação cruzada da assinatura congelada)
+
+Plano: [`planos/GSE214373.md`](../planos/GSE214373.md), sha256 `c843ceeecba4d6f2a71663d57cb1509a9f026add6700185d22ae577eb5d5fd16` (confere com `PLANO.md`; conferido por teste e pelo script antes de ler qualquer dado). Assinatura: [`GSE124571/resultados/assinatura_congelada.tsv`](../GSE124571/resultados/assinatura_congelada.tsv), sha256 `bb76a1918c78a80ecf5d9c7b7c19ffdec6cbc0841a426aae3e6d718fb5105104` (conferido antes de qualquer download; também confere o caminho do plano, `assinatura_trafego_vesicular.tsv`). A assinatura não foi reselecionada, filtrada nem ajustada. Data da análise: 2026-12-15.
+
+**Rótulo: `extensao`, replicação em dado independente** (outra coorte, outro tecido de origem do banco, outra plataforma) de uma assinatura derivada em GSE124571.
+
+Reprodução: `.venv/bin/python -I research/censo/GSE214373/scripts/analise.py`, depois `.venv/bin/python -I research/censo/GSE214373/scripts/atlas.py`. Teste: `tests/test_censo_GSE214373.py`. Números em `resultados/resultados.json`; escore por doador em `resultados/escores_por_doador.tsv`; mapeamento gene a gene em `resultados/genes_mapeados.tsv`.
+
+## Resumo
+
+| Resultado | Rótulo | Estimativa (sCJD − controle, escore em z) | IC 95% | p / q | Leitura |
+|---|---|---|---|---|---|
+| **Primário: escore da assinatura (110 genes)** | `extensao` | +0,857 (d = 1,44) | [−0,044; 1,759] | p = 0,0589 (Welch); p = 0,0195 (permutação exata) | **Não detectado** pelo critério do plano (IC inclui 0); MDE = 1,703 DP |
+| Sub-escore endossomo (família BH) | `descritivo` | +1,049 | [0,076; 2,021] | q = 0,0748 | Não detectado após BH |
+| Sub-escore lisossomo (família BH) | `descritivo` | +0,835 | [−0,111; 1,781] | q = 0,0748 | Não detectado |
+| Sub-escore exossomo extracelular (família BH) | `descritivo` | +0,814 | [−0,046; 1,673] | q = 0,0748 | Não detectado |
+
+**Teto de evidência:** com 5 × 9 doadores, o MDE é 1,703 DP (1,014 em unidades de escore). O d observado (1,44) fica abaixo dele. O teste de equivalência do plano (Δ = 0,8 DP) **não é atingível** com este n: o MDE (1,703 DP) é maior que Δ, e o TOST dá p = 0,829. A leitura é **"não detectado; MDE ≈ 1,7 DP"**, nunca "nulo forte" nem "não replica".
+
+## Desenho e unidade
+
+- 14 amostras no GEO (GPL18573, Illumina NextSeq 500; RNA-seq total com depleção de rRNA, PE75): `condition: sCJD` 5 (GSM6604800–04), `condition: control` 9 (GSM6604805–13). Confere com o desenho declarado no plano (5 / 9). Segunda rota: o MINiML traz as mesmas 14 amostras e as mesmas três características (`condition`, `Sex`, `tissue`).
+- **Unidade = doador, n = 14 (5 sCJD, 9 controles).** Uma biblioteca por doador; nenhuma réplica técnica declarada. Os 14 títulos têm IDs de doador distintos. A maior correlação entre dois doadores (log2 CPM, 4.303 genes com CPM ≥ 1 em todos) é 0,987 (67097 × 67106), com mediana de 0,911. Nada indica uma amostra duplicada.
+- Tecido: `Brain, Frontal Cortex` nos 14 (giro frontal superior, segundo o protocolo). A região é constante.
+- Sexo (GEO): sCJD 1 M / 4 F; controles 5 M / 4 F. O sexo inferido por expressão (XIST × média de 7 genes do Y) **concorda** com o declarado nas 14 amostras.
+- Idade, intervalo post-mortem, RIN e lote **não** existem por amostra no GEO. O texto da série diz que as bibliotecas foram sequenciadas "em dois pools de 7", sem dizer quais amostras foram em cada pool.
+- Atlas: [`ATLAS.tsv`](ATLAS.tsv) (schema de `ATLAS_METADADOS.tsv`). Dados e sha256: [`dados/MANIFESTO.tsv`](dados/MANIFESTO.tsv). Todos os arquivos têm ≤ 10 MB e estão versionados.
+
+## Mapeamento da assinatura
+
+A regra foi fixada em [`MAPEAMENTO.md`](MAPEAMENTO.md) e commitada (`eb47d34`) antes de qualquer escore.
+
+- A assinatura tem 111 genes (94 up, 17 down). **Usados: 110 (93 up, 17 down).**
+- **1 ausente**, excluído sem substituto: `FLJ20489` (up, lisossomo). O símbolo não existe no NCBI Gene atual, nem como sinônimo único.
+- 10 genes localizados por sinônimo único, por terem símbolo antigo na plataforma de GSE124571. É o mesmo gene, não um substituto: C5orf32, D4S234E, GPR56, HIST1H2BD, M6PRBP1, PGCP, PHB, RAB7L1, SLC9A3R1, VIL2.
+- Nenhum gene com variância zero.
+- Por termo, entre os usados: endossomo 14 (9 up, 5 down); lisossomo 20 (17 up, 3 down); exossomo extracelular 90 (79 up, 11 down).
+
+## Desfecho primário
+
+Escore = média dos z dos genes up − média dos z dos genes down. O z vem do log2(CPM + 1) das contagens brutas, por gene, sobre os 14 doadores. A direção é a congelada no PR 1.
+
+- Δ = +0,857; IC 95% [−0,044; 1,759]; t = 2,311; gl = 6,19; p = 0,0589 (Welch bilateral).
+- p de permutação exata (C(14,5) = 2.002 rearranjos, diferença de médias) = 0,0195.
+- d = 1,44 (DP combinado = 0,595).
+- **MDE** (poder 80%, α = 0,05, 5 × 9, `TTestIndPower`) = **1,703 DP**, como previsto no plano (≈ 1,70).
+- Regra de decisão do plano: validação exige escore maior em sCJD **e** IC 95% de Welch excluindo 0. **Não atendida.** O sinal é o previsto, mas o IC inclui 0.
+- A permutação é reportada ao lado, como o plano manda, mas não é a regra de decisão. A diferença entre os dois p vem da heterogeneidade de variância: o gl de Welch cai para 6,19, e o escore varia mais entre os sCJD (de −0,215 a 1,716) do que entre os controles. Os dois p não são combinados, e nenhum deles é escolhido depois de visto.
+- Escores por doador: sCJD 53846 1,716; 56720 0,750; 54580 0,338; 54466 0,166; 56093 −0,215. Controles: de −1,127 a 0,467.
+
+## Família pré-declarada (BH em 3 testes)
+
+| Sub-assinatura | Genes (up/down) | Δ | IC 95% | p | q (BH) |
+|---|---|---|---|---|---|
+| endossomo | 14 (9/5) | +1,049 | [0,076; 2,021] | 0,0381 | 0,0748 |
+| lisossomo | 20 (17/3) | +0,835 | [−0,111; 1,781] | 0,0748 | 0,0748 |
+| exossomo extracelular | 90 (79/11) | +0,814 | [−0,046; 1,673] | 0,0598 | 0,0748 |
+
+Nenhuma sub-assinatura passa de q < 0,05. O IC não corrigido do endossomo exclui 0, mas sem correção isso não é lido como detecção. Os genes se sobrepõem entre os termos, então os três testes não são independentes. As três ficam em "não detectado; MDE = 1,703 DP".
+
+## Sensibilidades (as 3 do plano)
+
+1. **Só genes up** (a direção dominante publicada): Δ = **−0,608**; IC 95% [−2,360; 1,143]; p = 0,3946. Sinal **oposto** ao previsto. Como o escore primário é a diferença dos dois componentes, a média dos z dos 17 genes down fica 1,466 menor em sCJD. Portanto, o sinal do primário vem do componente down, e os 93 genes up não acompanham a direção congelada. Isso é só aritmética do próprio escore, não um teste novo.
+2. **Média ponderada pelo inverso da variância nos controles:** Δ = +0,601; IC 95% [−0,076; 1,278]; p = 0,0739; d = 1,24.
+3. **Ajuste por covariáveis:** o GEO traz sexo; idade não existe por amostra; a região é constante. Pelo MQO escore ~ grupo + sexo, o coeficiente do grupo é +0,791, com IC 95% [−0,012; 1,594] e p = 0,0529. Idade, intervalo post-mortem, RIN e lote ficam sem ajuste (ausentes).
+
+Nenhuma sensibilidade muda a leitura do primário.
+
+## QC (descritivo)
+
+- **Vínculo das amostras:** a ordem das colunas do CSV (numérica) **não** é a ordem dos GSM. O vínculo é feito pelo prefixo do `Sample_title`, nunca pela posição (`MAPEAMENTO.md`).
+- **Matriz normalizada do depositante (DESeq2):** o mesmo escore calculado em log2(normalizada + 1) correlaciona r = 0,949 com o primário, mas dá d = 2,00, contra 1,44. O tamanho do efeito depende da normalização. O primário segue a normalização fixada no plano. Este número não é um teste e não substitui o primário.
+- **Complexidade das bibliotecas (achado D1-2 em [`ACHADOS.md`](ACHADOS.md)):** as bibliotecas sCJD detectam menos genes, com mediana de 34.201 contra 42.489 nos controles. A amostra 56093 tem 62% das contagens em 3 loci e uma razão contagem bruta / DESeq2 de 0,052, contra 0,54–2,35 nas demais. A 53846 tem a menor correlação mediana com os demais doadores (0,647). A qualidade e a composição da biblioteca estão em parte alinhadas com o grupo.
+
+## O que reproduz
+
+- O desenho declarado no plano (5 sCJD / 9 controles, doadores distintos) e o sexo declarado no GEO, que confere com a expressão de XIST e dos genes do Y.
+- O **sinal** do escore primário (sCJD > controle) e o das três sub-assinaturas.
+
+## O que não reproduz
+
+- O critério de validação do plano: o IC 95% de Welch do primário inclui 0. A assinatura **não foi validada** nesta série. Pelo MDE, isso é **"não detectado"**, não evidência de ausência.
+- A direção do componente up, que tem 93 dos 110 genes usados: a média vai no sentido oposto ao congelado (sensibilidade 1, IC largo, sem detecção).
+
+## O que não dá para avaliar
+
+- Se o escore reflete expressão por célula, composição celular (perda neuronal, gliose) ou qualidade do RNA. A complexidade de biblioteca difere entre os grupos (D1-2), e não há RIN.
+- Idade: só existe a média por grupo no texto da série, e para um desenho de 10 + 10 que não é o desta subsérie (D1-1). Lote: só "dois pools de 7", sem atribuição.
+- Equivalência: Δ = 0,8 DP está abaixo do MDE (1,703 DP), então "nulo forte" é inalcançável com este n.
+- A comparação com o paper que já usou GSE214373 (PMID 42589231, `exposicao_previa`): o critério e os IDs não estão nos arquivos deste PR, e não houve nova consulta.
+
+## Desvios do plano (declarados)
+
+1. **Mapeamento símbolo → Ensembl.** O plano não fixa como ligar o símbolo da assinatura (GPL14951) ao ID Ensembl da matriz. A regra foi escrita em `MAPEAMENTO.md` e commitada antes de qualquer escore: NCBI Gene `Homo_sapiens.gene_info.gz`; símbolo exato, ou sinônimo único; contagens somadas por gene. O NCBI atualiza o arquivo todo dia; a versão usada está fixada pelo sha256 no manifesto.
+2. **Software.** scipy e statsmodels (versões fixadas em `requirements.txt`) vieram do `.venv`, criado com `make install` após aprovação explícita do usuário em 2026-12-15. Nenhum outro pacote foi instalado. O teste confere Welch, MDE e permutação por uma segunda implementação (numpy e biblioteca padrão, `GSE124571/scripts/estat.py`, só lida).
+3. **Sensibilidade 3.** O plano previa ajuste por "idade, sexo, região" se houvesse metadado. Só o sexo existe por amostra, então o ajuste foi só por sexo. A ausência das outras covariáveis fica registrada.
+4. **Caminho da assinatura.** O plano cita `GSE124571/assinatura_trafego_vesicular.tsv`. O script lê a cópia `resultados/assinatura_congelada.tsv` e confere os dois caminhos: mesmo sha256 `bb76a19…`.
+
+## Limites
+
+- **Assinatura derivada de uma única série** (GSE124571, 10 × 10, critério recomputado no PR 1, não o do artigo). **90 dos 111 genes vêm do termo GO "exossomo extracelular"**, uma anotação muito ampla. O escore mede sobretudo um conjunto heterogêneo de genes e não "tráfego vesicular" em sentido estrito.
+- **Tecido e plataforma diferentes:** GSE124571 usa microarray WG-DASL em RNA de córtex frontal; GSE214373 usa RNA-seq total no giro frontal superior (National Prion Clinic e Queen Square Brain Bank, segundo a série). Controles diferentes: aqui são indivíduos com patologia de Alzheimer de baixo grau ou envelhecimento patológico, segundo o texto da série.
+- n = 5 × 9: MDE de 1,7 DP; só efeitos muito grandes seriam detectáveis. A estimativa pontual é imprecisa (IC de −0,04 a 1,76).
+- O texto da série descreve idade média de 70,4 anos nos sCJD e de 83,7 nos controles. Se valer para esta subsérie, a idade estaria confundida com o grupo; não há como ajustar.
+- **Nada aqui é causal, mecanístico ou clínico.** O escore não é marcador, não indica mediação e não orienta diagnóstico nem tratamento.
