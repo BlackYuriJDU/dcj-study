@@ -242,8 +242,9 @@ def test_mde_sensibilidade3_segunda_rota(recalculo, relatorio):
     assert r["mde_dp_residual"] == pytest.approx(e * np.sqrt(gl + 1) * np.sqrt(c), rel=1e-5)
     assert r["mde_dp_residual"] > out["mde_dp"]        # o ajuste por sexo custa poder neste desenho
     assert r["mde_escala"] == pytest.approx(r["mde_dp_residual"] * r["dp_residual"], rel=1e-12)
-    assert (f"é {fmt(r['mde_dp_residual'], 3)} DP residual ({fmt(r['mde_escala'], 3)} em unidades de escore"
-            in relatorio)
+    assert (f"é {fmt(r['mde_dp_residual'], 3)} DP residual (t não central; esse valor depende só do desenho). "
+            f"Em unidades de escore, com o DP residual estimado do modelo ({fmt(r['dp_residual'], 3)}), "
+            f"dá {fmt(r['mde_escala'], 3)}.") in relatorio
     assert "**não passou**: o TOST dá p = " in relatorio
     assert "não é atingível" not in relatorio and "inalcançável" not in relatorio
 
