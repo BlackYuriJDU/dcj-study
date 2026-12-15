@@ -44,3 +44,31 @@ def test_janela_maior_tem_mais_casos_e_escala_inversa():
 def test_poisson_cauda():
     assert pp.p_pelo_menos(0, 3.0) == pytest.approx(1.0)
     assert pp.p_pelo_menos(1, 3.0) == pytest.approx(1 - 2.718281828 ** -3, rel=1e-6)
+
+
+def test_ancora_dos_numeros_publicados(tmp_path):
+    import json
+    out = tmp_path / 'poder.json'
+    pp.main(str(out))
+    novo = json.load(open(out))
+    gravado = json.load(open(R / 'research/poder_preclinico/resultados/poder.json'))
+    j = novo['janelas']
+    assert j['2']['total'] == pytest.approx(6.22, abs=0.005)
+    assert j['5']['total'] == pytest.approx(17.30, abs=0.005)
+    assert j['2']['UK Biobank'] == pytest.approx(3.53, abs=0.005)
+    assert j['2']['China Kadoorie Biobank'] == pytest.approx(2.59, abs=0.005)
+    assert novo['conferencia_ukb']['esperado_scjd'] == pytest.approx(42.7, abs=0.05)
+    assert novo['recalibrado_pior_caso']['2'] == pytest.approx(7.58, abs=0.005)
+    assert novo['recalibrado_pior_caso']['5'] == pytest.approx(21.08, abs=0.005)
+    assert novo['p_ao_menos_20']['2'] == pytest.approx(0.00013, abs=0.000005)
+    assert novo['p_ao_menos_20']['5'] == pytest.approx(0.62, abs=0.005)
+    assert novo['escala']['65']['2'] == pytest.approx(1.37e6, rel=0.005)
+    assert novo['amostras_65_para_dobrar']['2'] == pytest.approx(426e3, rel=0.003)
+
+    def plano(d, pre=''):
+        for k, v in d.items():
+            if isinstance(v, dict):
+                yield from plano(v, pre + k + '/')
+            else:
+                yield pre + k, v
+    assert dict(plano(novo)) == pytest.approx(dict(plano(gravado)), rel=1e-9)

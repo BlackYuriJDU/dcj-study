@@ -24,6 +24,7 @@ amostrado ~1,4 milhão de pessoas de 65 anos (4,1 milhões aos 55).
 | **Total** | | **6,2** | **17,3** |
 | Total no pior caso (×1,22, abaixo) | | 7,6 | 21,1 |
 
+Os totais são limite superior de casos distintos (ver Limitações, ressurvey).
 P(≥20 casos) sob Poisson no pior caso: 0,0001 na janela de 2 anos; 0,62 na de 5.
 A conclusão forte vale para a janela de 2 anos, a da regra fixada. Na de 5 anos
 o pior caso (21,1) passa do limite: ali o resultado está **no limite e
@@ -49,10 +50,14 @@ pior caso acima multiplica tudo por 1,22 como se todo A81.0 fosse esporádico.
    sensibilidade com precisão útil (com 4 casos, um IC 95% de Clopper-Pearson
    para 4/4 positivos vai de 40% a 100%). Este cálculo serve para dimensionar
    uma colaboração, não para repetir o trabalho deles.
-2. **A frente vira consórcio.** Só um consórcio de vários biobancos (UK
-   Biobank, CKB, FinnGen, All of Us, Estônia, HUNT, etc.) pode chegar a 20
-   casos, e só se a janela útil do biomarcador no sangue for de 5 anos ou mais.
-   Esse é o item 8 do plano mestre (consórcio federado), agora com número.
+2. **A frente vira consórcio.** Pela regra fixada, a análise sai do UKB e da
+   CKB e passa a ser colaboração. Um consórcio de vários biobancos (UK Biobank,
+   CKB, FinnGen, All of Us, Estônia, HUNT, etc.) precisa somar participantes
+   suficientes nas idades certas: ~1,4 milhão de pessoas amostradas aos 65 anos
+   para 20 casos na janela de 2 anos, ou ~0,5 milhão na de 5 anos. Esse é o
+   item 8 do plano mestre (consórcio federado), agora com número. Isto é uma
+   contagem de casos, não um cálculo de poder de descoberta ou validação de um
+   biomarcador específico.
 3. **A janela biológica no sangue é desconhecida.** O dado de 2 anos vem de
    RT-QuIC no líquor de portadores de E200K; biobancos guardam plasma/soro.
    Se o sinal no sangue aparecer só meses antes, os casos úteis caem ainda mais.
@@ -67,9 +72,12 @@ pior caso acima multiplica tudo por 1,22 como se todo A81.0 fosse esporádico.
 - Idade uniforme dentro de cada década.
 - Só a amostra da linha de base (e o ressurvey de 2008 da CKB). Visitas
   repetidas do UK Biobank não entraram por falta de número verificado; elas
-  somam pessoas mais velhas e podem acrescentar alguns casos, sem mudar a ordem
-  de grandeza (seriam precisas ~1 milhão de amostras repetidas aos 65 para
-  dobrar o total).
+  somam pessoas mais velhas e podem acrescentar alguns casos (para dobrar o
+  total da janela de 2 anos seriam precisas ~426 mil amostras adicionais aos 65
+  anos, em pessoas cuja janela não se sobreponha à da linha de base).
+- O ressurvey da CKB reamostra participantes da linha de base; uma pessoa pode
+  contar nas duas janelas. Por isso os totais são **limite superior** de casos
+  distintos (o ressurvey soma só 0,10 e 0,28 caso, sem efeito na decisão).
 - Duração de 4,1 meses é mediana; a variação muda o resultado em décimos.
 
 ## Reproduzir

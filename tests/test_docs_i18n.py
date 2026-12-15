@@ -149,7 +149,7 @@ def test_guias_nao_apresentam_colocalizacao_como_causa(lang):
 # ------------------------------------------------------------------ contagem
 # Testes do núcleo (fora de tests/test_censo_*.py). Sobe junto com a contagem
 # anunciada nos READMEs e guias.
-NUCLEO_ESPERADO = 393
+NUCLEO_ESPERADO = 394
 
 
 def test_contagem_de_testes_anunciada_e_real():

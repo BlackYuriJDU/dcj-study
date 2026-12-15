@@ -39,7 +39,7 @@ The same three guides exist in [Português](docs/pt-BR/) and [Español](docs/es/
 | STX6 × brain eQTL colocalization (5 cohorts; 2,009 samples) | **PP.H4 = 0.98** with default `coloc` priors; 0.83 with p12 = 1e-6 |
 | Brain expression (GSE160208) | 441 of 742 estimable genes at FDR < 0.05 |
 | Blood miRNA (GSE140069) | 89 → 1 significant after adjustment for age, sex and RIN |
-| Tests | 393 core (census tests in `research/censo/` counted apart), none skipped in CI |
+| Tests | 394 core (census tests in `research/censo/` counted apart), none skipped in CI |
 
 **Colocalization is not mediation.** PP.H4 = 0.98 supports one causal variant shared by sCJD risk and STX6 expression, under a single-causal-variant model. It does not show that STX6 expression causes the disease, and it reproduces — it does not discover — what Jones et al. (2020) and Küçükali et al. (2025) published.
 
@@ -66,7 +66,7 @@ A feasibility calculation, not a biological finding. With the known common loci 
 
 ## Do biobanks already hold blood from sCJD cases shortly before onset? (December 2026, not yet blind-checked)
 
-A feasibility calculation fixed in advance ([plan](research/poder_preclinico/PLANO.md)). UK Biobank and China Kadoorie Biobank together (about 1 million people with stored blood) are expected to hold only about 6 sCJD cases sampled within 2 years before onset (about 17 within 5 years), using generous assumptions. The model's prediction for UK Biobank (43 sCJD deaths by August 2024) matches the 52 deaths from any form of CJD that the biobank lists. The 2-year window is well below the pre-set threshold of 20 cases (the 5-year window is borderline: 21 in the worst case), so a preclinical blood biomarker cannot be found or validated in one or two biobanks: it needs a multi-biobank consortium, and a group at UCL already studies the UK Biobank sCJD deaths. Report: [`research/poder_preclinico`](research/poder_preclinico/RELATORIO.md) (in Portuguese).
+A feasibility calculation fixed in advance ([plan](research/poder_preclinico/PLANO.md)). UK Biobank and China Kadoorie Biobank together (about 1 million people with stored blood) are expected to hold only about 6 sCJD cases sampled within 2 years before onset (about 17 within 5 years), using generous assumptions. The model's prediction for UK Biobank (43 sCJD deaths by August 2024) matches the 52 deaths from any form of CJD that the biobank lists. The 2-year window is well below the pre-set threshold of 20 cases (the 5-year window is borderline: 21 in the worst case), so under that rule this analysis moves from these two biobanks to collaboration in a multi-biobank consortium. This counts cases; it is not a power calculation for any specific biomarker, and the useful window in blood is unknown. A group at UCL already studies the UK Biobank sCJD deaths. Report: [`research/poder_preclinico`](research/poder_preclinico/RELATORIO.md) (in Portuguese).
 
 ## Reproduce it
 
@@ -75,7 +75,7 @@ Python 3.12+ and about 1 GB of disk.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + pinned requirements.txt
-make test                    # 393 tests + census tests; CI fails if any is skipped
+make test                    # 394 tests + census tests; CI fails if any is skipped
 make dados-gwas              # downloads the GWAS (188 MB) and checks its MD5
 make relatorios-offline      # brain + blood analyses, no network needed
 make relatorios-gwas         # GWAS QC and colocalization

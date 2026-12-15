@@ -39,7 +39,7 @@ Las mismas tres guías existen en [English](docs/en/) y [Português](docs/pt-BR/
 | Colocalización STX6 × eQTL cerebral (5 cohortes; 2,009 muestras) | **PP.H4 = 0.98** con los priors por defecto de `coloc`; 0.83 con p12 = 1e-6 |
 | Expresión cerebral (GSE160208) | 441 de 742 genes estimables con FDR < 0.05 |
 | miARN en sangre (GSE140069) | 89 → 1 significativo tras ajustar por edad, sexo y RIN |
-| Pruebas | 393 del núcleo (pruebas del censo en `research/censo/` contadas aparte), ninguna omitida en CI |
+| Pruebas | 394 del núcleo (pruebas del censo en `research/censo/` contadas aparte), ninguna omitida en CI |
 
 **Colocalización no es mediación.** PP.H4 = 0.98 respalda una variante causal compartida entre el riesgo de ECJ y la expresión de STX6, bajo un modelo de una sola variante causal. No demuestra que la expresión de STX6 cause la enfermedad, y reproduce —no descubre— lo que Jones et al. (2020) y Küçükali et al. (2025) ya publicaron.
 
@@ -67,7 +67,7 @@ Un cálculo de viabilidad, no un hallazgo biológico. Con los loci comunes conoc
 
 ## ¿Los biobancos ya guardan sangre de casos de sCJD poco antes del inicio? (diciembre de 2026, aún sin verificación ciega)
 
-Un cálculo de viabilidad con regla fijada de antemano ([plan](research/poder_preclinico/PLANO.md)). UK Biobank y China Kadoorie Biobank juntos (cerca de 1 millón de personas con sangre guardada) deberían tener solo unos 6 casos de sCJD con muestra tomada hasta 2 años antes del inicio (unos 17 hasta 5 años), aun con supuestos generosos. La predicción del modelo para UK Biobank (43 muertes por sCJD hasta agosto de 2024) concuerda con las 52 muertes por cualquier forma de CJD que lista el biobanco. La ventana de 2 años queda muy por debajo del umbral fijado de 20 casos (la de 5 años queda en el límite: 21 en el peor caso): un biomarcador preclínico en sangre no puede descubrirse ni validarse en uno o dos biobancos; requiere un consorcio de varios, y un grupo de UCL ya estudia las muertes por sCJD de UK Biobank. Informe: [`research/poder_preclinico`](research/poder_preclinico/RELATORIO.md) (en portugués).
+Un cálculo de viabilidad con regla fijada de antemano ([plan](research/poder_preclinico/PLANO.md)). UK Biobank y China Kadoorie Biobank juntos (cerca de 1 millón de personas con sangre guardada) deberían tener solo unos 6 casos de sCJD con muestra tomada hasta 2 años antes del inicio (unos 17 hasta 5 años), aun con supuestos generosos. La predicción del modelo para UK Biobank (43 muertes por sCJD hasta agosto de 2024) concuerda con las 52 muertes por cualquier forma de CJD que lista el biobanco. La ventana de 2 años queda muy por debajo del umbral fijado de 20 casos (la de 5 años queda en el límite: 21 en el peor caso): según la regla, este análisis sale de estos dos biobancos y pasa a ser colaboración en un consorcio de varios. Es un recuento de casos, no un cálculo de potencia para un biomarcador específico, y la ventana útil en sangre es desconocida. Un grupo de UCL ya estudia las muertes por sCJD de UK Biobank. Informe: [`research/poder_preclinico`](research/poder_preclinico/RELATORIO.md) (en portugués).
 ## Cómo reproducirlo
 
 Python 3.12+ y cerca de 1 GB de disco.
@@ -75,7 +75,7 @@ Python 3.12+ y cerca de 1 GB de disco.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + requirements.txt con versiones fijadas
-make test                    # 393 pruebas + pruebas del censo; el CI falla si alguna se omite
+make test                    # 394 pruebas + pruebas del censo; el CI falla si alguna se omite
 make dados-gwas              # descarga el GWAS (188 MB) y verifica el MD5
 make relatorios-offline      # análisis de cerebro y sangre, sin red
 make relatorios-gwas         # control de calidad del GWAS y colocalización
