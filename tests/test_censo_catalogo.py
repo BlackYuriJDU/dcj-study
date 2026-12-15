@@ -92,7 +92,7 @@ def test_replica_tecnica_gse124571_fora_do_primario():
 def test_planos_tem_exposicao_previa_e_sha_confere():
     vc = _modulo("verifica_catalogo")
     assert vc.valida_planos(BASE) == []
-    for acc in ("GSE124571", "GSE214373"):
+    for acc in ("GSE124571", "GSE214373", "GSE214374"):
         txt = (CENSO / "planos" / f"{acc}.md").read_text(encoding="utf-8")
         assert "## exposicao_previa" in txt
         assert "## Desfecho primário (um)" in txt
