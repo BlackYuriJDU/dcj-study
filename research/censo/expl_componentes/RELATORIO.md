@@ -8,6 +8,87 @@ Plano: [`PLANO.md`](PLANO.md) (sha256 `5d0fb1c85f21bbabe621baff24b51954d7e3c0774
 
 Feita antes de ver qualquer resultado da Q2 ou da Q3. A primeira execução parou dentro de `ols_grupo` (script do PR 2): a função sempre calcula o MDE do coeficiente, e esse cálculo falha (`brentq` recebe NaN em 6 DP). A falha depende só do desenho. Com X = [1, grupo], ela ocorre nos dois conjuntos (5 × 9 e 10 × 10), conferido sem a resposta. O MDE do coeficiente não é saída deste plano.
 
-Mudança: a Q2 e a Q3 usam `mqo_grupo`, uma função local com as mesmas fórmulas de `ols_grupo` (coeficiente, IC 95% por t com gl = n − p, p bilateral), sem o MDE. O teste confere que `mqo_grupo` e `ols_grupo` dão o mesmo coeficiente, IC e p num desenho em que `ols_grupo` funciona. O script do PR 2 não foi alterado.
+Mudança: a Q2 e a Q3 usam `mqo_grupo`, uma função local com as mesmas fórmulas de `ols_grupo` (coeficiente, IC 95% por t com gl = n − p, p bilateral), sem o MDE. O teste confere que `mqo_grupo` e `ols_grupo` dão o mesmo coeficiente, IC e p no desenho da S2 do PR 3b (escore ~ grupo + sexo + idade), em que `ols_grupo` funciona. O script do PR 2 não foi alterado.
 
 Até esta emenda já tinham rodado sem erro, mas sem nenhum valor impresso ou gravado: a conferência de reprodução (componentes e escores dos PRs 2 e 3b) e a Q1 do conjunto B.
+
+## Execução
+
+`.venv/bin/python -I research/censo/expl_componentes/scripts/analise.py`. O script lê só arquivos versionados e grava `resultados/resultados.json`. Ele foi rodado depois do commit `9a0054f` (script e emenda A), sem alteração.
+
+O teste `tests/test_censo_expl_componentes.py` recalcula tudo e confere os números deste relatório.
+
+**Reprodução, condição de parada do plano.** Os componentes up e down e o escore de cada doador reproduzem os gravados nos `resultados.json` dos PRs 2 e 3b (tolerância 1e-9). Não houve parada.
+
+B = GSE214373 (bulk; 5 sCJD × 9 controles). S = GSE214374 (pseudobulk de snRNA-seq; 10 × 10 post-mortem). Diferenças em z, sCJD − controle. IC 95% de Welch na Q1; IC 95% do MQO na Q2 e na Q3. Os p-valores são descritivos.
+
+## Q1 — um doador só
+
+| Conjunto | Medida | Todos | Sem 53846 | Deixando 1 de fora: diferença | Deixando 1 de fora: limite inferior do IC |
+|---|---|---|---|---|---|
+| B | escore | +0,857 [−0,044; 1,759] | +0,566 [−0,047; 1,180] | 0,566 a 1,049 | −0,451 a 0,054 |
+| B | up | −0,608 [−2,360; 1,143] | −0,784 [−3,267; 1,698] | −0,877 a 0,011 | −3,267 a −0,509 |
+| B | down | −1,466 [−2,807; −0,125] | −1,351 [−3,269; 0,568] | −1,685 a −1,038 | −3,490 a −1,952 |
+| S | escore | +0,720 [0,137; 1,303] | +0,586 [0,034; 1,138] | 0,586 a 0,824 | 0,032 a 0,231 |
+| S | up | +0,165 [−0,197; 0,527] | +0,223 [−0,145; 0,590] | 0,075 a 0,240 | −0,255 a −0,098 |
+| S | down | −0,555 [−1,062; −0,049] | −0,363 [−0,660; −0,067] | −0,617 a −0,363 | −1,162 a −0,660 |
+
+**Leitura pela regra do plano (só S):** a concordância do PR 3b não depende só de 53846. Sem ele, o IC do escore vai de 0,034 a 1,138 e não inclui 0. O mesmo vale ao retirar qualquer outro doador: o menor limite inferior do IC é 0,032. A margem é estreita. 53846 é o doador que mais move a diferença do escore nos dois conjuntos.
+
+## Q2 — complexidade de biblioteca
+
+Complexidade = número de genes com contagem > 0 na coluna do doador.
+
+| Conjunto | Spearman (down × complexidade) | Coeficiente de grupo no down, sem ajuste | Com ajuste pela complexidade | Depois / antes |
+|---|---|---|---|---|
+| B | ρ = 0,701 (p = 0,005; n = 14) | −1,466 [−2,283; −0,648] | −0,427 [−1,284; 0,430] | 0,29 |
+| S | ρ = 0,677 (p = 0,001; n = 20) | −0,555 [−1,045; −0,065] | −0,366 [−0,913; 0,181] | 0,66 |
+
+**Leitura pela regra do plano:**
+- **B:** o componente down não se separa da complexidade nestes dados. O coeficiente cai a menos da metade.
+- **S:** a complexidade não explica sozinha o componente down. O coeficiente fica em 0,66 do original, mas o IC passa a incluir 0.
+
+Nenhuma das duas leituras é causal. Com 14 e 20 doadores, o poder é baixo.
+
+## Q3 — composição (proxies por marcadores)
+
+Os 5 marcadores de neurônio, micróglia e oligodendrócito foram mapeados nos dois conjuntos. Em astrócito, ALDH1L1 está na assinatura congelada e saiu, pela regra do plano; ficaram 4 marcadores. Nenhum tipo ficou com menos de 3.
+
+| Conjunto | Spearman down × neurônio | × astrócito | × micróglia | × oligodendrócito |
+|---|---|---|---|---|
+| B | ρ = 0,974 (p < 0,001) | −0,103 (p = 0,725) | 0,345 (p = 0,227) | 0,446 (p = 0,110) |
+| S | ρ = 0,472 (p = 0,036) | −0,495 (p = 0,027) | 0,023 (p = 0,925) | 0,212 (p = 0,369) |
+
+| Conjunto | Coeficiente de grupo no down, sem ajuste | Com ajuste pelo proxy de neurônio | Depois / antes |
+|---|---|---|---|
+| B | −1,466 [−2,283; −0,648] | −0,201 [−0,499; 0,097] | 0,14 |
+| S | −0,555 [−1,045; −0,065] | −0,348 [−0,608; −0,089] | 0,63 |
+
+**Leitura pela regra do plano:**
+- **B:** o componente down não se separa do proxy de neurônio nestes dados. No bulk, o down e o proxy de neurônio quase coincidem na ordenação dos doadores (ρ = 0,974).
+- **S:** o proxy de neurônio não explica sozinho o componente down. O coeficiente fica em 0,63 do original e o IC continua excluindo 0.
+
+**Ressalva do plano:** perda neuronal faz parte da doença. Ajustar pelo proxy de neurônio pode remover o próprio efeito da doença, e por isso este resultado não diz se o componente down "é" composição.
+
+## Q4 — os dois ensaios nos 14 doadores em comum (D2-3)
+
+| Medida | Pearson, todos | Pearson, sem 56093 | Spearman, todos | Spearman, sem 56093 |
+|---|---|---|---|---|
+| up | −0,148 | 0,544 | 0,262 | 0,462 |
+| down | 0,473 | 0,868 | 0,631 | 0,698 |
+| escore | 0,937 | 0,952 | 0,886 | 0,918 |
+
+Descrição: com os 14 doadores, a concordância entre ensaios é bem maior no escore do que em cada componente. Sem 56093, a correlação de Pearson do up sobe de −0,148 para 0,544, e a do down sobe de 0,473 para 0,868. A amostra bulk de 56093 é a que tem 62,3% das contagens em 3 loci (D1-2 do PR 2).
+
+## O que isto sugere (hipótese, não confirmação)
+
+1. **No bulk (GSE214373),** o sinal do componente down não se distingue do proxy de conteúdo neuronal nem da complexidade de biblioteca. O sinal do PR 2 pode refletir, ao menos em parte, quanto tecido neuronal e quanta complexidade cada amostra tem.
+2. **Nos núcleos (GSE214374),** o componente down está menos ligado a essas duas grandezas. A diferença entre grupos persiste depois do ajuste pelo proxy de neurônio e não depende de um doador só.
+3. **Entre ensaios,** o doador 56093 é a principal fonte da discordância dos componentes. Os escores concordam com ou sem ele.
+
+**O que isto não diz:**
+- Não diz que a assinatura mede perda neuronal, nem que a doença atua pelos genes down.
+- Não reclassifica os primários dos PRs 2 e 3b.
+- Não mostra que algum doador deva ser excluído.
+
+Os proxies de composição são médias de cinco marcadores canônicos, não deconvolução, e o n é pequeno.
