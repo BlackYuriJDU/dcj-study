@@ -39,6 +39,7 @@
   "SLC9A3R1",
   "VIL2"
  ],
+ "simbolo_com_mais_de_um_geneid": [],
  "mde_dp": 1.7026909811923143,
  "primario": {
   "diff": 0.8574653695468178,
@@ -53,6 +54,7 @@
   "mde_escala": 1.0138021458647681,
   "p_perm": 0.01948051948051948,
   "n_perm": 2002,
+  "p_perm_t_welch_descritivo": 0.03696303696303696,
   "tost_delta_escala": 0.47632936666163594,
   "tost_p": 0.8285901000487231,
   "validado": false,
@@ -124,6 +126,35 @@
    "q": 0.07481755146557592
   }
  },
+ "covariaveis_manifesto": {
+  "doadores_no_manifesto": 14,
+  "grupo_concorda": true,
+  "sexo_concorda": true,
+  "sCJD": {
+   "idade_media": 71.6,
+   "idade_dp": 4.159326868617084,
+   "idade_min": 67.0,
+   "idade_max": 77.0,
+   "pmi_h_min": 96.0,
+   "pmi_h_max": 240.0,
+   "pmi_h_mediana": 120.0,
+   "codon129": [
+    "MM"
+   ]
+  },
+  "controle": {
+   "idade_media": 83.33333333333333,
+   "idade_dp": 9.578622030334008,
+   "idade_min": 69.0,
+   "idade_max": 103.0,
+   "pmi_h_min": 26.0,
+   "pmi_h_max": 168.0,
+   "pmi_h_mediana": 57.0,
+   "codon129": [
+    "NA"
+   ]
+  }
+ },
  "sensibilidades": {
   "s1_so_up": {
    "diff": -0.6084288202831185,
@@ -160,9 +191,21 @@
    "covariaveis": [
     "sexo (GEO)"
    ],
+   "nota": "calculado antes da Emenda 1; fica como registro, não é sensibilidade adicional"
+  },
+  "s3_ajuste_sexo_idade": {
+   "coef": 0.9639893116088315,
+   "se": 0.5091987753211739,
+   "gl": 10,
+   "t": 1.893149312860781,
+   "p": 0.0876062424361701,
+   "ic_inf": -0.17057626306810547,
+   "ic_sup": 2.0985548862857684,
+   "covariaveis": [
+    "sexo (GEO)",
+    "idade em anos (GSE214374_sample_manifest)"
+   ],
    "ausentes": [
-    "idade",
-    "intervalo post-mortem",
     "RIN",
     "lote de sequenciamento"
    ],

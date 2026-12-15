@@ -63,7 +63,7 @@ def test_plano_e_assinatura_sha256():
 def test_dados_versionados_conferem_com_manifesto():
     with open(BASE / "dados" / "MANIFESTO.tsv", newline="") as fh:
         linhas = list(csv.DictReader(fh, delimiter="\t"))
-    assert len(linhas) == 5
+    assert len(linhas) == 6
     for r in linhas:
         p = BASE / "dados" / r["arquivo"]
         assert r["versionado"] == "sim"
@@ -142,8 +142,81 @@ def test_relatorio_traz_os_numeros_recalculados(recalculo, relatorio):
     ]
     faltam = [e for e in esperados if e not in relatorio]
     assert not faltam, faltam
-    assert "**Rótulo: `extensao`, replicação em dado independente**" in relatorio
+    assert "**Rótulo: `extensao`, validação externa conforme o plano**" in relatorio
+    assert "Este relatório não afirma que a assinatura se replica." in relatorio
     assert "**Não atendida.**" in relatorio
+
+
+def test_relatorio_numeros_secundarios(recalculo, relatorio):
+    """Números impressos que a primeira versão do teste não conferia (revisão independente, achado 6)."""
+    out, _, _, _ = recalculo
+    p, sens, qc = out["primario"], out["sensibilidades"], out["qc"]
+    s1, s2, s3 = sens["s1_so_up"], sens["s2_ponderado"], sens["s3_ajuste_sexo"]
+    esperados = [
+        f"t = {fmt(p['t'], 3)}; gl = {fmt(p['gl'], 2)}",
+        f"DP combinado = {fmt(p['sd_combinado'], 3)}",
+        f"({fmt(p['mde_escala'], 3)} em unidades de escore)",
+        f"IC 95% [{fmt(s1['ic_inf'], 3)}; {fmt(s1['ic_sup'], 3)}]; p = {fmt(s1['p'], 4)}",
+        f"p = {fmt(s2['p'], 4)}; d = {fmt(s2['d'], 2)}",
+        f"e p = {fmt(s3['p'], 4)}",
+        f"{qc['n_genes_correlacao']:,} genes com CPM ≥ 1".replace(",", "."),
+        f"é {fmt(qc['corr_max'], 3)} ({qc['corr_max_par'][0]} × {qc['corr_max_par'][1]})",
+        f"mediana de {fmt(qc['corr_mediana'], 3)}",
+        f"dá d = {fmt(qc['escore_deseq2_d'], 2)}",
+        f"p = {fmt(p['p_perm_t_welch_descritivo'], 4)} (calculado na revisão; só descritivo)",
+    ]
+    for t in analise.TERMOS:
+        r = out["familia"][t]
+        esperados.append(f"| +{fmt(r['diff'], 3)} | [{fmt(r['ic_inf'], 3)}")
+    sc = out["escores"]
+    sCJD = sorted((k for k in sc if k.startswith("5")), key=lambda k: -sc[k])
+    esperados.append("sCJD " + "; ".join(f"{k} {fmt(sc[k], 3)}" for k in sCJD) + ".")
+    ctl = [v for k, v in sc.items() if not k.startswith("5")]
+    esperados.append(f"Controles: de {fmt(min(ctl), 3)} a {fmt(max(ctl), 3)}.")
+    faltam = [e for e in esperados if e not in relatorio]
+    assert not faltam, faltam
+
+
+def test_emenda1_covariaveis_do_manifesto(recalculo, relatorio):
+    out, _, _, _ = recalculo
+    cv = out["covariaveis_manifesto"]
+    assert cv["doadores_no_manifesto"] == 14 and cv["grupo_concorda"] and cv["sexo_concorda"]
+    assert (cv["sCJD"]["idade_min"], cv["sCJD"]["idade_max"]) == (67, 77)
+    assert (cv["controle"]["idade_min"], cv["controle"]["idade_max"]) == (69, 103)
+    assert (cv["sCJD"]["pmi_h_min"], cv["sCJD"]["pmi_h_max"]) == (96, 240)
+    assert (cv["controle"]["pmi_h_min"], cv["controle"]["pmi_h_max"]) == (26, 168)
+    assert cv["sCJD"]["codon129"] == ["MM"]
+    r = out["sensibilidades"]["s3_ajuste_sexo_idade"]
+    assert r["gl"] == 10
+    assert f"+{fmt(r['coef'], 3)}, com IC 95% [{fmt(r['ic_inf'], 3)}; {fmt(r['ic_sup'], 3)}] e p = {fmt(r['p'], 4)}" in relatorio
+    # a emenda foi commitada antes do cálculo: o texto declara a ordem
+    assert "## Emenda 1 (2026-12-15), commitada antes de calcular o resultado afetado" in relatorio
+    assert "**Declarado antes do cálculo.**" in relatorio
+    # segunda rota da regressão: statsmodels OLS
+    import statsmodels.api as sm
+    sc = out["escores"]
+    man = analise.le_manifesto_214374()
+    _, _, amostras, _ = recalculo
+    y = np.array([sc[a["coluna"]] for a in amostras])
+    X = sm.add_constant(np.column_stack([[a["condition"] == "sCJD" for a in amostras],
+                                         [a["sex"] == "M" for a in amostras],
+                                         [float(man[a["coluna"]]["Age"]) for a in amostras]]).astype(float))
+    f = sm.OLS(y, X).fit()
+    assert f.params[1] == pytest.approx(r["coef"], abs=1e-10)
+    assert f.pvalues[1] == pytest.approx(r["p"], abs=1e-10)
+    assert f.conf_int()[1] == pytest.approx([r["ic_inf"], r["ic_sup"]], abs=1e-10)
+
+
+def test_d1_manifesto_214374_explica_o_desenho():
+    with gzip.open(BASE / "dados" / "GSE214374_sample_manifest.csv.gz", "rt", encoding="utf-8-sig") as fh:
+        linhas = list(csv.DictReader(fh))
+    cont = {}
+    for r in linhas:
+        cont[(r["Experimental group"], r["Sex"])] = cont.get((r["Experimental group"], r["Sex"]), 0) + 1
+    assert len(linhas) == 26
+    assert cont[("Post-mortem sCJD", "M")] == 4 and cont[("Post-mortem sCJD", "F")] == 6
+    assert cont[("Post-mortem control", "M")] == 5 and cont[("Post-mortem control", "F")] == 5
+    assert sum(v for (g, _), v in cont.items() if g.startswith("Biopsy")) == 6
 
 
 def test_relatorio_limites_e_linguagem(relatorio):
@@ -155,7 +228,7 @@ def test_relatorio_limites_e_linguagem(relatorio):
         assert trecho in relatorio, trecho
     baixo = relatorio.lower()
     for termo in ("causa ", "medeia", "mediado por", "assinatura foi validada", "replica a assinatura",
-                  "biomarcador"):
+                  "biomarcador", "replicação em dado independente"):
         assert termo not in baixo, termo
 
 
@@ -168,6 +241,7 @@ def test_atlas_por_amostra(recalculo):
     assert sum(r["condition"] == "sCJD" for r in linhas) == 5
     assert all(r["donor_id"] == r["independence_group"] for r in linhas)
     assert {r["sex"] for r in linhas} == {"M", "F"}
+    assert all(r["age"].isdigit() for r in linhas)                # idade do manifesto (Emenda 1)
 
 
 def test_d1_desenho_texto_vs_amostras(recalculo):

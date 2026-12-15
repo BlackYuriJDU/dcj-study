@@ -39,6 +39,7 @@ NORMALIZADA = DADOS / "GSE214373_normalized_counts.csv.gz"
 MATRIZ = DADOS / "GSE214373_series_matrix.txt.gz"
 MINIML = DADOS / "GSE214373_family.xml.tgz"
 GENE_INFO = DADOS / "Homo_sapiens.gene_info.gz"
+MANIFESTO_214374 = DADOS / "GSE214374_sample_manifest.csv.gz"   # Emenda 1: só metadados
 
 ALPHA = 0.05
 PODER = 0.80
@@ -123,8 +124,22 @@ def le_gene_info():
             if c[4] != "-":
                 for s in c[4].split("|"):
                     sinonimo.setdefault(s, set()).add(gid)
-            ensg[gid] = [x.split(":", 1)[1] for x in c[5].split("|") if x.startswith("Ensembl:")]
+            ensg[gid] = [x.split(":", 1)[1] for x in c[5].split("|") if x.startswith("Ensembl:ENSG")]
     return simbolo, sinonimo, ensg
+
+
+def le_manifesto_214374():
+    """Emenda 1: metadados por doador da subsérie irmã GSE214374 (idade, PMI, códon 129, cepa)."""
+    with gzip.open(MANIFESTO_214374, "rt", encoding="utf-8-sig") as fh:
+        return {r["Sample ID"]: r for r in csv.DictReader(fh)}
+
+
+def pmi_horas(txt):
+    """'10 d' -> 240; '50 h' -> 50; '<0.5 h' -> None (biópsia; não ocorre nesta série)."""
+    v, u = txt.split()
+    if v.startswith("<"):
+        return None
+    return float(v) * (24.0 if u == "d" else 1.0)
 
 
 def le_assinatura():
@@ -145,7 +160,7 @@ def mapeia(genes, ids_matriz, gene_info):
             via, gids = ("sinonimo_unico", cand) if len(cand) == 1 else ("nenhuma", set())
         ensgs = sorted({e for gid in gids for e in ensg.get(gid, [])})
         linhas = [pos[e] for e in ensgs if e in pos]
-        out[g] = {"via": via, "geneid": ";".join(sorted(gids)) or "NA",
+        out[g] = {"via": via, "geneid": ";".join(sorted(gids)) or "NA", "n_geneid": len(gids),
                   "ensg": ";".join(e for e in ensgs if e in pos) or "NA",
                   "linhas": linhas, "status": "presente" if linhas else "ausente"}
     return out
@@ -195,6 +210,20 @@ def permutacao_exata(x, y):
     d = np.abs(s1 / n1 - (z.sum() - s1) / (n - n1))
     obs = abs(np.mean(x) - np.mean(y))
     return float(np.mean(d >= obs - 1e-12)), len(idx)
+
+
+def permutacao_exata_t_welch(x, y):
+    """Só descritivo (revisão independente): mesma permutação com |t de Welch| como estatística."""
+    z = np.concatenate([x, y])
+    n, n1 = len(z), len(x)
+    idx = list(itertools.combinations(range(n), n1))
+    obs = abs(stats.ttest_ind(x, y, equal_var=False).statistic)
+    cnt = 0
+    for c in idx:
+        m = np.zeros(n, bool)
+        m[list(c)] = True
+        cnt += abs(stats.ttest_ind(z[m], z[~m], equal_var=False).statistic) >= obs - 1e-12
+    return cnt / len(idx)
 
 
 def mde(n1, n2):
@@ -264,12 +293,14 @@ def analisa():
            "ausentes": [g for g in genes if mapa[g]["status"] == "ausente"],
            "variancia_zero": [g for g in genes if mapa[g]["status"] == "variancia_zero"],
            "via_sinonimo": [g for g in genes if mapa[g]["via"] == "sinonimo_unico"],
+           "simbolo_com_mais_de_um_geneid": [g for g in genes if mapa[g]["n_geneid"] > 1],
            "mde_dp": mde_dp}
 
     # primário
     s = escore(z, up, down)
     p = resumo(s[grupo], s[~grupo], mde_dp)
     p["p_perm"], p["n_perm"] = permutacao_exata(s[grupo], s[~grupo])
+    p["p_perm_t_welch_descritivo"] = permutacao_exata_t_welch(s[grupo], s[~grupo])
     delta = DELTA_EQ_DP * p["sd_combinado"]
     p["tost_delta_escala"] = delta
     p["tost_p"] = float(ttost_ind(s[grupo], s[~grupo], -delta, delta, usevar="unequal")[0])
@@ -299,17 +330,44 @@ def analisa():
     s2 = escore(z, up, down, wgt)
     sens["s2_ponderado"] = resumo(s2[grupo], s2[~grupo], mde_dp)
     sexo_m = np.array([a["sex"] == "M" for a in amostras], float)
+    # registro (antes da Emenda 1): só sexo
     r3 = ols_grupo(s, grupo.astype(float), [sexo_m])
     r3["covariaveis"] = ["sexo (GEO)"]
-    r3["ausentes"] = ["idade", "intervalo post-mortem", "RIN", "lote de sequenciamento"]
-    r3["regiao"] = "constante (córtex frontal nos 14)"
+    r3["nota"] = "calculado antes da Emenda 1; fica como registro, não é sensibilidade adicional"
     sens["s3_ajuste_sexo"] = r3
+    # sensibilidade 3 do plano (Emenda 1): sexo + idade do manifesto de GSE214374
+    man = le_manifesto_214374()
+    idade = np.array([float(man[a["coluna"]]["Age"]) for a in amostras])
+    r3b = ols_grupo(s, grupo.astype(float), [sexo_m, idade])
+    r3b["covariaveis"] = ["sexo (GEO)", "idade em anos (GSE214374_sample_manifest)"]
+    r3b["ausentes"] = ["RIN", "lote de sequenciamento"]
+    r3b["regiao"] = "constante (córtex frontal nos 14)"
+    sens["s3_ajuste_sexo_idade"] = r3b
+    out["covariaveis_manifesto"] = covariaveis(amostras, man, grupo)
     out["sensibilidades"] = sens
 
     out["miniml"] = miniml_resumo()
     out["desenho_serie"] = le_desenho_serie()
     out["qc"] = qc(amostras, ids, cab, cont, ordem, grupo, gi, usados, up, down, s, lib)
     return out, mapa, amostras, usados
+
+
+def covariaveis(amostras, man, grupo):
+    """Descritivo: concordância com o GEO e idade/PMI/códon por grupo (Emenda 1)."""
+    d = {"doadores_no_manifesto": sum(a["coluna"] in man for a in amostras),
+         "grupo_concorda": all(man[a["coluna"]]["Experimental group"] ==
+                               ("Post-mortem sCJD" if a["condition"] == "sCJD" else "Post-mortem control")
+                               for a in amostras),
+         "sexo_concorda": all(man[a["coluna"]]["Sex"] == a["sex"] for a in amostras)}
+    for nome, g in (("sCJD", grupo), ("controle", ~grupo)):
+        sel = [a for a, k in zip(amostras, g) if k]
+        idade = [float(man[a["coluna"]]["Age"]) for a in sel]
+        pmi = [pmi_horas(man[a["coluna"]]["PMI"]) for a in sel]
+        d[nome] = {"idade_media": float(np.mean(idade)), "idade_dp": float(np.std(idade, ddof=1)),
+                   "idade_min": min(idade), "idade_max": max(idade),
+                   "pmi_h_min": min(pmi), "pmi_h_max": max(pmi), "pmi_h_mediana": float(np.median(pmi)),
+                   "codon129": sorted({man[a["coluna"]]["Codon 129"] or "NA" for a in sel})}
+    return d
 
 
 def qc(amostras, ids, cab, cont, ordem, grupo, gi, usados, up, down, s, lib):
