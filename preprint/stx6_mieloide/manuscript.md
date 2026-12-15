@@ -1,11 +1,12 @@
 # The sporadic Creutzfeldt–Jakob disease risk signal at *STX6* colocalizes with an *STX6* eQTL in one LPS-stimulated monocyte dataset, with the opposite direction to brain: a stress-tested summary-statistic reanalysis
 
-**Arthur Araújo da Silva**: Independent Researcher, Brazil. ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
+**Arthur Araújo da Silva**: Litho Foundation, Brazil. ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
 
 *Draft for medRxiv (Genetic and Genomic Medicine). Version 0.2, 14 December 2026. Not submitted.*
 
-> **Before submission (author's checklist, delete from the posted version).** (1) openRxiv asks for an
-> organizational affiliation that it can contact; "Independent Researcher" may not be accepted. (2) The
+> **Before submission (author's checklist, delete from the posted version).** (1) Affiliation chosen by the
+> author on 14 Dec 2026: Litho Foundation. It is not a registered legal entity yet; say so if the screeners ask,
+> and do not describe it as registered or non-profit. (2) The
 > discussion and conclusions must be the author's own reading: openRxiv may decline preprints with
 > "entirely AI-generated discussion/conclusions". (3) Human review by a statistical geneticist is still
 > pending (repository issue #5). (4) A pure summary-statistic reanalysis may be redirected to bioRxiv
@@ -183,7 +184,8 @@ strand, *STX6* 3′ UTR). Its footprint contains 16 known variants. Only one is 
 frequency of 0.0002; the other 15 are absent from it. None can tag the GWAS lead, whose allele frequency is
 about 0.57, so a variant that disturbs probe hybridization is an unlikely explanation for the Fairfax result.
 Because the probe sits in the 3′ UTR, an effect of the risk haplotype on 3′-UTR use or polyadenylation would
-also appear as an eQTL on this probe; the check does not exclude that.
+also appear as an eQTL on this probe; the check does not exclude that. Nor does it exclude a probe artefact
+that is not a SNP, such as cross-hybridization.
 
 ### 3.5 Independent study: same direction, colocalization unresolved
 
@@ -232,7 +234,10 @@ chosen after seeing the data.
 **Limitations.**
 - All analyses use summary statistics and a 1000 Genomes European LD reference, not in-sample LD. The
   simulation assumes that sample LD equals reference LD.
-- Fairfax and Kim-Hellmuth are microarray studies with one probe in the 3′ UTR.
+- Fairfax and Kim-Hellmuth are microarray studies that measure *STX6* with the same probe, in the 3′ UTR. The
+  replication therefore cannot detect a probe artefact that is not a SNP, such as cross-hybridization. Only the
+  RNA-seq datasets are free of it, and the one stimulated with LPS (Quach, LPS 6 h, n 184) gave no answer
+  (Table 1).
 - The stimulated datasets were chosen after seeing Open Targets, and the grid covers 19 datasets with 24
   settings each, so the one robust result was in effect pre-selected.
 - Conditions within a study share donors. Contrasts with ρ = 0 are conservative only if the correlation between
@@ -269,8 +274,12 @@ this manuscript against those files. *[Add the Zenodo DOI of the release used.]*
 author's direction. The author is responsible for the content. Analyses were checked as follows:
 - a pure-Python SuSiE-RSS and coloc implementation was compared with the R packages;
 - the multi-signal colocalization of the stimulated datasets and the Fairfax conditional analysis were re-run
-  blind by a second AI system from prompts without the answer key, and matched; the sensitivity grid, power
-  simulation, probe check and replication have not been re-run blind;
+  blind by a second AI system from prompts without the answer key, and matched; so were the probe check and the
+  Kim-Hellmuth replication, including allele coding (z, λ and coloc.abf within 0.005). The Kim-Hellmuth power was
+  estimated again under a different simulation design (causal variant fixed at the lead rather than drawn from
+  the GWAS credible set), so the two are separate scenarios, not a match: power 0.38 vs 0.43 for coloc.susie and
+  0.59 vs 0.65 for coloc.abf, both well short of 0.8. The 24-setting sensitivity grid and the power simulations
+  for the Fairfax and Nedelec datasets have not been re-run blind;
 - a separate adversarial review agent checked the code and results, and its findings are listed in the
   repository;
 - independent human review by a statistical geneticist is pending.

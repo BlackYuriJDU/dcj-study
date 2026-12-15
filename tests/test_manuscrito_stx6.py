@@ -165,3 +165,20 @@ def test_achados_da_revisao(texto):
     pan = [l for l in (BASE / "research/onda2_stx6/dados_kh/eqtl_KH_lps90_stx6.tsv").read_text().splitlines()
            if l.split("\t")[3] == "rs11586493"]
     assert arred(pan[0].split("\t")[7]) == "0.57" and "about 0.57" in texto
+
+
+def test_conferencia_cega_07(texto):
+    """Poder da conferência cega do Kim-Hellmuth (verificacao/07) contra o do repositório, como citado na
+    declaração de uso de IA."""
+    v = BASE / "verificacao" / "07-stx6-kim-hellmuth" / "resultados" / "07_poder_simulacao_n134.csv"
+    deles = next(csv.DictReader(v.open(encoding="utf-8")))
+    nosso = tsv(N / "f_poder_kh.tsv")[0]
+    s_deles, a_deles = arred(deles["poder_susie_H4_0_8"]), arred(deles["poder_abf_H4_0_8"])
+    s_nosso = arred(nosso["fracao_H4susie>=0.8"])
+    a_nosso = arred(nosso["fracao_H4abf>=0.8"])
+    assert "different simulation design" in texto and "separate scenarios, not a match" in texto
+    assert f"power {s_deles} vs {s_nosso} for coloc.susie and {a_deles} vs {a_nosso} for coloc.abf" in texto
+    # a limitação liga a sonda comum à hibridização cruzada, no próprio item das Limitações
+    lim = texto.split("Limitations", 1)[1]
+    item = next(i for i in lim.split(" - ") if "same probe" in i)
+    assert "cross-hybridization" in item and "Quach, LPS 6 h" in item
