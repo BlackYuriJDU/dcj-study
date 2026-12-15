@@ -89,6 +89,14 @@ Nenhuma sensibilidade muda a leitura do primário.
 - Equivalência: Δ = 0,8 DP está abaixo do MDE (1,703 DP), então "nulo forte" é inalcançável com este n.
 - A comparação com o paper que já usou GSE214373 (PMID 42589231, `exposicao_previa`): o critério e os IDs não estão nos arquivos deste PR, e não houve nova consulta.
 
+## Emenda 1 (2026-12-15), commitada antes de calcular o resultado afetado
+
+**Motivo.** Na verificação do PR, ao ler os metadados do PR 3a, apareceu `GSE214374_sample_manifest.csv.gz`, publicado no GEO na subsérie irmã GSE214374, da mesma supersérie GSE214376. O arquivo tem 563 bytes e só traz metadados, com sha256 em `dados/MANIFESTO.tsv`. Ele lista, por ID de doador, grupo experimental, PMI, tipo de cepa, códon 129, sexo, idade e poço. Os 14 IDs desta série estão no manifesto, com o mesmo grupo e o mesmo sexo. A frase deste relatório "idade e intervalo post-mortem não existem por amostra no GEO" estava **errada**. Eles não existem na série GSE214373, mas existem no GEO.
+
+**Mudança.** A sensibilidade 3 do plano é um ajuste linear "se houver covariáveis (idade, sexo, região) nos metadados". Ela passa a ser **MQO escore ~ grupo + sexo + idade**, com a idade em anos (contínua) tirada do manifesto. A região continua constante. O PMI não está na lista do plano, então entra só como descrição, sem ajuste. O ajuste só por sexo, calculado antes desta emenda, fica no relatório como registro e não conta como sensibilidade adicional.
+
+**Declarado antes do cálculo.** A idade quase separa os grupos (sCJD de 67 a 77 anos; controles de 69 a 103). O coeficiente do grupo ajustado por idade deve ter IC largo e informar pouco. Pelo plano, nenhuma sensibilidade substitui o primário, então esta não muda a leitura dele. O manifesto não entra no primário nem na família. Nenhum outro arquivo de GSE214374 foi baixado.
+
 ## Desvios do plano (declarados)
 
 1. **Mapeamento símbolo → Ensembl.** O plano não fixa como ligar o símbolo da assinatura (GPL14951) ao ID Ensembl da matriz. A regra foi escrita em `MAPEAMENTO.md` e commitada antes de qualquer escore: NCBI Gene `Homo_sapiens.gene_info.gz`; símbolo exato, ou sinônimo único; contagens somadas por gene. O NCBI atualiza o arquivo todo dia; a versão usada está fixada pelo sha256 no manifesto.
