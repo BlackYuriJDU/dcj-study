@@ -8,8 +8,9 @@ Os planos estão congelados pelo sha256 abaixo. `scripts/verifica_catalogo.py` (
 |---|---|---|
 | `planos/GSE124571.md` | `321f8b5676da5ebfd3e48f73e447a222041d89d512b2366ac68d5502cb195263` | Piloto do Trilho A; congela a assinatura de tráfego vesicular |
 | `planos/GSE214373.md` | `c843ceeecba4d6f2a71663d57cb1509a9f026add6700185d22ae577eb5d5fd16` | Validação cruzada da assinatura congelada, sem reselecionar genes |
+| `planos/GSE214374.md` | `a22484c13260e74d7d8689a09ac95645519b23c21c6d16f5030202b69bf71359` | PR 3a: assinatura congelada no pseudobulk de snRNA-seq por doador (14 dos 20 doadores post-mortem em comum com GSE214373) |
 
-Os dois trazem o campo **exposicao_previa**.
+Todos trazem o campo **exposicao_previa**. Triagem dos condicionais (PR 3a): [`TRIAGEM_FINAL.md`](TRIAGEM_FINAL.md); o PXD050656 ficou não avaliável (fora de escopo: ovelha).
 
 ## Ordem
 
