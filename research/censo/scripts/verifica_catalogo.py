@@ -61,7 +61,12 @@ CORRECOES = [
      and "replicate sCJD_2" in v, "21 amostras com 1 réplica técnica"),
     ("GSE214373", "n_verificado", lambda v: "14" in v and "5 sCJD / 9 controle" in v,
      "14 humanas, 5 sCJD / 9 controle"),
-    ("GSE214374", "n_verificado", lambda v: "6 bibliotecas" in v, "6 bibliotecas"),
+    ("GSE214374", "n_verificado", lambda v: "6 bibliotecas" in v and "26 doadores" in v
+     and "10 sCJD / 10 controle" in v, "6 bibliotecas, 26 doadores (PR 3b)"),
+    ("GSE214374", "classe", "A", "doadores ligados aos núcleos; plano pré-registrado (PR 3a/3b)"),
+    ("PXD050656", "especie", "Ovis aries", "ovelha com scrapie (PMID 39520708; TRIAGEM_FINAL.md)"),
+    ("PXD050656", "classe", "C", "fora do escopo de sCJD humana"),
+    ("PXD050656", "status", "fora_de_escopo_especie", "ovelha"),
     ("GSE214376", "status", "superserie", "supersérie"),
 ]
 

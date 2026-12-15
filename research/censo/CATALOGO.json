@@ -136,8 +136,9 @@
       "escopo": "sCJD_humana",
       "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE214373",
       "n_verificado": "14 amostras humanas: 5 sCJD / 9 controle",
-      "fonte_verificacao": "auditor (prompt do PR 0, 2026-12-15); GEO não rebaixado nesta sessão",
-      "nota": "Catálogo atribui 35 amostras humanas à linha 6 inteira; o número não vale para esta subsérie. Plano: planos/GSE214373.md."
+      "fonte_verificacao": "GEO rebaixado no PR 2 (research/censo/GSE214373/dados/MANIFESTO.tsv: contagens, series matrix e MINiML com sha256)",
+      "nota": "Catálogo atribui 35 amostras humanas à linha 6 inteira; o número não vale para esta subsérie. Plano: planos/GSE214373.md. Analisado no PR 2.",
+      "relatorio": "research/censo/GSE214373/RELATORIO.md"
     },
     {
       "id": "GSE214374",
@@ -150,15 +151,16 @@
         "processado",
         "raw"
       ],
-      "classe": "B",
-      "status": "pendente_verificacao",
+      "classe": "A",
+      "status": "plano_pre_registrado",
       "especie": "Homo sapiens",
       "n_catalogo": "35 amostras humanas (linha 6 inteira)",
       "escopo": "sCJD_humana",
       "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE214374",
-      "n_verificado": "6 bibliotecas humanas",
-      "fonte_verificacao": "auditor (prompt do PR 0, 2026-12-15); GEO não rebaixado nesta sessão",
-      "nota": "Classe B: 6 bibliotecas não sustentam desfecho primário por doador com MDE útil até que doadores e condição sejam confirmados."
+      "n_verificado": "6 bibliotecas humanas = 26 doadores: 20 post-mortem (10 sCJD / 10 controle) e 6 biópsias (3 sCJD / 3 controle); 44.717 núcleos",
+      "fonte_verificacao": "GEO rebaixado no PR 3b (research/censo/GSE214374/dados/MANIFESTO.tsv: manifesto de amostras sha256 b7be35a9d0b0528ee193516f38e419bdbf636b6f72668efdc932c6344e0dfb3c, series matrix f48286ed99afc00c9ea23c972edbc0f2b3ca37615f049aff010278043f48299f, matriz processada 2bba34dd82676b2ddcbb6936aa287447942af77e64160563f2c0b5d48dd025d2)",
+      "nota": "Era classe B (doadores a confirmar). O manifesto e os metadados por núcleo ligam cada núcleo a um doador; plano: planos/GSE214374.md (PR 3a). Analisado no PR 3b, com rótulo extensao: 14 dos 20 doadores post-mortem são os mesmos de GSE214373.",
+      "relatorio": "research/censo/GSE214374/RELATORIO.md"
     },
     {
       "id": "GSE214376",
@@ -193,14 +195,16 @@
         "raw",
         "processado"
       ],
-      "classe": "B",
-      "status": "pendente_verificacao",
-      "especie": "Homo sapiens",
+      "classe": "C",
+      "status": "fora_de_escopo_especie",
+      "especie": "Ovis aries",
       "n_catalogo": "não declarado",
-      "escopo": "a_confirmar",
+      "escopo": "doenca_prionica_animal",
       "url": "https://www.ebi.ac.uk/pride/archive/projects/PXD050656",
       "pmc": "PMC11552261",
-      "nota": "Composição (sCJD vs genético vs pré-sintomático) não confirmada; classe A só após verificar desenho no PRIDE."
+      "nota": "Proteômica de líquor de ovelha com scrapie, não de sCJD humana (PR 3a, TRIAGEM_FINAL.md). Fora do escopo.",
+      "n_verificado": "30 ovelhas Rasa Aragonesa: 12 sadias, 18 com scrapie natural (5 pré-clínicas)",
+      "fonte_verificacao": "artigo que declara o depósito: PMID 39520708 (MeSH Sheep, Scrapie) e PMC11552261 (texto do PMC, sha256 9885bc16a0fbb571a19cfdbe097d6c2aa02e3c11a6aefbfe18451550e73f6c69); PRIDE não consultado (host fora da rede); ver TRIAGEM_FINAL.md"
     },
     {
       "id": "GSE90977",
@@ -243,8 +247,9 @@
       "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE124571",
       "pmid": "30446946",
       "n_verificado": "21 amostras = 20 doadores + 1 réplica técnica ('replicate sCJD_2')",
-      "fonte_verificacao": "auditor (prompt do PR 0, 2026-12-15); segunda rota: resumo do PMID 30446946 declara 10 sCJD e 10 controles (córtex frontal)",
-      "nota": "Plano: planos/GSE124571.md."
+      "fonte_verificacao": "GEO rebaixado no PR 1 (research/censo/GSE124571/dados/MANIFESTO.tsv: series matrix, SOFT e MINiML com sha256); segunda rota: resumo do PMID 30446946 declara 10 sCJD e 10 controles (córtex frontal)",
+      "nota": "Plano: planos/GSE124571.md. Analisado no PR 1 (reprodução do primário VPS35; assinatura congelada).",
+      "relatorio": "research/censo/GSE124571/RELATORIO.md"
     },
     {
       "id": "HPA-PRNP",

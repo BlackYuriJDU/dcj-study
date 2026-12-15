@@ -6,9 +6,7 @@ Classe A está em `CATALOGO.json`. Este arquivo lista tudo o que **não** é Tri
 
 | ID | Status | Motivo |
 |---|---|---|
-| GSE214374 | pendente_verificacao | 6 bibliotecas humanas; doadores e condição a confirmar no GEO antes de qualquer primário |
 | GSE214376 | superserie | Supersérie de GSE214373 + GSE214374; não é unidade de análise |
-| PXD050656 | pendente_verificacao | Composição (sCJD × genético × pré-sintomático) não confirmada |
 | HPA-PRNP | referencia_controle | Tecido normal, sem sCJD |
 | GTEx-PRNP | referencia_controle | Tecido normal; genótipos via dbGaP (DUA) |
 | CDC-WONDER-MCD | agregado_descritivo | Vigilância agregada |
@@ -24,6 +22,7 @@ Classe A está em `CATALOGO.json`. Este arquivo lista tudo o que **não** é Tri
 |---|---|---|
 | GSE90977 | fora_de_escopo_especie | ***Mus musculus***, 16 amostras (modelo animal). O catálogo local o listava como sCJD humana: ver `IMPACTO.md` IMP-001 |
 | PRJEB57720 | inviavel_recursos | WGS de cérebro sCJD (150–250 GB FASTQ): excede 30 GB de disco e 16 GB de RAM da VM de nuvem e exige ferramentas fora de `requirements.txt`; sem gasto autorizado. Escopo é sCJD humana; a exclusão é por recursos, não por escopo |
+| PXD050656 | fora_de_escopo_especie | ***Ovis aries***: proteômica de líquor de ovelha com scrapie natural (PMID 39520708). O catálogo local o listava como humano: ver `TRIAGEM_FINAL.md` (PR 3a) e `IMPACTO.md` IMP-002 |
 | GSE198063 | fora_de_escopo_especie | Camundongo |
 | GSE184767 | fora_de_escopo_especie | Camundongo |
 | GSE40562 | comparador_genetico | Insônia familiar fatal (PRNP D178N) |
@@ -36,4 +35,5 @@ Classe A está em `CATALOGO.json`. Este arquivo lista tudo o que **não** é Tri
 
 - GSE124571: 21 amostras = 20 doadores (10 sCJD, 10 controles) + 1 réplica técnica (`replicate sCJD_2`). Classe A; a réplica fica fora do primário.
 - GSE214373: 14 amostras humanas (5 sCJD / 9 controle). Classe A.
+- GSE214374: 6 bibliotecas humanas = 26 doadores (20 post-mortem, 10 sCJD / 10 controle; 6 biópsias, 3 / 3). Era classe B; passou a A no PR 4, depois que o PR 3b ligou cada núcleo a um doador (`GSE214374/RELATORIO.md`).
 - O "35 amostras humanas" do catálogo local vale para a linha 6 inteira e não é atribuído a nenhuma subsérie.

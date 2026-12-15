@@ -75,6 +75,23 @@ def test_gse90977_fora_do_escopo_humano():
     assert any("GSE90977.especie" in m for m in erros)
 
 
+
+def test_pxd050656_fora_do_escopo_humano():
+    """IMPACTO IMP-002: confere a correção registrada (PR 3a, TRIAGEM_FINAL.md); não reconsulta o PRIDE."""
+    e = {x["id"]: x for x in _catalogo()["entradas"]}["PXD050656"]
+    assert e["especie"] == "Ovis aries" and e["classe"] == "C"
+    assert e["status"] == "fora_de_escopo_especie"
+    triagem = (CENSO / "TRIAGEM_FINAL.md").read_text(encoding="utf-8")
+    assert "PMID 39520708" in triagem and "Ovis aries" in triagem
+    vc = _modulo("verifica_catalogo")
+    ent = copy.deepcopy(_catalogo()["entradas"])
+    for x in ent:
+        if x["id"] == "PXD050656":
+            x.update(especie="Homo sapiens", classe="B")
+    erros = vc.valida_correcoes(ent)
+    assert any("PXD050656.especie" in m for m in erros)
+    assert any("PXD050656.classe" in m for m in erros)
+
 def test_replica_tecnica_gse124571_fora_do_primario():
     with open(CENSO / "ATLAS_METADADOS.tsv", encoding="utf-8", newline="") as f:
         linhas = [r for r in csv.DictReader(f, delimiter="\t")

@@ -347,3 +347,11 @@ nas análises do repositório, que usam só β e EP:
   testadas). O teste é relativo ao líder e não prova
   a orientação absoluta nem a causa da troca. A MAF não muda com a troca, então λ por faixa de MAF não é afetado; a
   colocalização usa só β e EP.
+
+## Censo Público da sCJD: correção interna do PR 2 (registrada no PR 4, 2026-12-15)
+
+| Onde | Antes | Depois |
+|---|---|---|
+| `research/censo/GSE214373/RELATORIO.md`, "Desenho e unidade" (commit `00b9955`, antes do merge do PR 2) | "Idade, intervalo post-mortem, RIN e lote **não** existem por amostra no GEO" | Idade e PMI não existem nesta subsérie, mas o GEO os publica por doador no manifesto da subsérie irmã GSE214374 (sha256 `b7be35a9…0dfb3c`). O PR 3b usou esse manifesto |
+
+Nenhum número do PR 2 mudou. Teste: `tests/test_censo_GSE214373.py::test_emenda1_revertida`. Registro de impacto: `research/censo/IMPACTO.md`, IMP-007.
