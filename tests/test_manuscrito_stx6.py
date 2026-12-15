@@ -176,8 +176,8 @@ def test_conferencia_cega_07(texto):
     s_deles, a_deles = arred(deles["poder_susie_H4_0_8"]), arred(deles["poder_abf_H4_0_8"])
     s_nosso = arred(nosso["fracao_H4susie>=0.8"])
     a_nosso = arred(nosso["fracao_H4abf>=0.8"])
-    assert (f"power {s_deles} vs {s_nosso} for coloc.susie and {a_deles} vs {a_nosso} for coloc.abf, "
-            "from two simulation designs") in texto
+    assert "different simulation design" in texto and "separate scenarios, not a match" in texto
+    assert f"power {s_deles} vs {s_nosso} for coloc.susie and {a_deles} vs {a_nosso} for coloc.abf" in texto
     # a limitação liga a sonda comum à hibridização cruzada, no próprio item das Limitações
     lim = texto.split("Limitations", 1)[1]
     item = next(i for i in lim.split(" - ") if "same probe" in i)

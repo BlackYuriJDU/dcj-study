@@ -275,10 +275,11 @@ author's direction. The author is responsible for the content. Analyses were che
 - a pure-Python SuSiE-RSS and coloc implementation was compared with the R packages;
 - the multi-signal colocalization of the stimulated datasets and the Fairfax conditional analysis were re-run
   blind by a second AI system from prompts without the answer key, and matched; so were the probe check and the
-  Kim-Hellmuth replication, including allele coding and power (z, λ and coloc.abf within 0.005, power 0.38 vs
-  0.43 for coloc.susie and 0.59 vs 0.65 for coloc.abf, from two simulation designs: causal variant fixed at the
-  lead vs drawn from the GWAS credible set); the 24-setting sensitivity grid
-  and the power simulations for the Fairfax and Nedelec datasets have not been re-run blind;
+  Kim-Hellmuth replication, including allele coding (z, λ and coloc.abf within 0.005). The Kim-Hellmuth power was
+  estimated again under a different simulation design (causal variant fixed at the lead rather than drawn from
+  the GWAS credible set), so the two are separate scenarios, not a match: power 0.38 vs 0.43 for coloc.susie and
+  0.59 vs 0.65 for coloc.abf, both well short of 0.8. The 24-setting sensitivity grid and the power simulations
+  for the Fairfax and Nedelec datasets have not been re-run blind;
 - a separate adversarial review agent checked the code and results, and its findings are listed in the
   repository;
 - independent human review by a statistical geneticist is pending.
