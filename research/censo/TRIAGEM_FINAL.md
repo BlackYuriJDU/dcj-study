@@ -30,6 +30,7 @@ As emendas do PR 3b ficam restritas a esta lista. O revisor do PR 3b confere dua
    - família BH: Δ de +0,81 a +1,05, com q = 0,0748;
    - sensibilidade ponderada: +0,601; ajuste grupo + sexo: +0,791;
    - componente up do doador 56093: −2,870;
+   - QC na matriz normalizada do depositante (DESeq2): o mesmo escore dá d = 2,00, contra 1,44 nos dados brutos (`GSE214373/RELATORIO.md`, QC). Isso pesa aqui porque a regra 4 deste plano usa os valores do depositante como alternativa;
    - o ajuste grupo + sexo + idade nos 14 doadores em comum. É o mesmo modelo da sensibilidade 2 deste plano, com coeficiente +0,964, IC 95% [−0,171; 2,099], p = 0,0876 e gl = 10. Está no commit `1d56992`, que só existe no branch `censo/02-GSE214373` e no PR #44, porque o PR 2 entrou por squash e depois reverteu essa emenda.
 
    A estatística da permutação foi fixada no plano depois de ver o PR 2.
@@ -38,17 +39,17 @@ As emendas do PR 3b ficam restritas a esta lista. O revisor do PR 3b confere dua
    - 26 doadores (10 + 10 + 3 + 3);
    - 14 em comum com o PR 2 (5 sCJD e 9 controles);
    - idades médias de 70,4 e 83,7.
-4. **O que não se conclui (confundimento conhecido antes do download).**
+4. **O que não se conclui (confundimento conhecido antes do download).** Os números abaixo valem para os 10 × 10 doadores post-mortem, sem as biópsias.
    - Idade: sCJD de 57 a 77 anos, controles de 69 a 103.
-   - PMI: em dias nos sCJD e em horas nos controles. Convertidos para horas, os dois grupos se sobrepõem, mas não por inteiro.
-   - Poços por doador: 23 nos sCJD, 13 nos controles.
+   - PMI: em dias nos sCJD (48 a 288 h) e em horas nos controles (26 a 168 h). Em horas, os dois grupos se sobrepõem em parte.
+   - Poços da 1ª rodada: 23 nos sCJD, 13 nos controles.
    - Por que o PMI não entra no modelo.
-5. **TOST.** O texto segue o do PR 2: o TOST não passou ou passou, e tem pouco poder; nunca "não atingível". A variante fica fixada: Welch, com margens de ±0,8 × DP combinado.
+5. **TOST.** O texto segue o do PR 2: o TOST não passou ou passou, e tem pouco poder; nunca "não atingível". A variante fica fixada: Welch, com margens de ±0,8 × DP combinado. A proibição de "nulo forte" do plano continua valendo, mesmo que o TOST passe.
 6. **Regras de leitura.**
    - A "1ª rodada" é uma inferência a partir de `Well location`.
    - Regra 4: a média por doador substitui a soma, e o vetor é reescalado para CPM.
    - O z das biópsias usa a média e o DP dos 20 doadores post-mortem.
-   - Se a matriz trouxer símbolo em vez de ENSG, vale a regra de símbolo do `GSE214373/MAPEAMENTO.md` (símbolo exato ou sinônimo único).
+   - Se a matriz trouxer símbolo em vez de ENSG, o caminho é: símbolo da assinatura → GeneID, pelas regras de símbolo exato ou sinônimo único do `GSE214373/MAPEAMENTO.md` → símbolo oficial do NCBI desse GeneID → igualdade exata com o nome da linha da matriz. Gene sem correspondência fica ausente, sem substituto.
 7. **sha256 fixados dos artefatos do PR 2 que o plano lê:**
    - `GSE214373/MAPEAMENTO.md`: `4e116c3f19cec07c03c291c7003ba2d584e8105655ca0cd0f6a3787366dfa2c0`. As regras não mudaram desde o congelamento; só entrou uma nota datada.
    - `GSE214373/resultados/escores_por_doador.tsv`: `d78658debf25a62f7215a30ef5e3b97ae3a93ca50907f3c1b21d3fb6add2dded`.
