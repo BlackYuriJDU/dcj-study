@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy import stats
+from scipy import optimize, stats
 
 BASE = Path(__file__).resolve().parents[1]
 CENSO = BASE.parent
@@ -159,11 +159,17 @@ def q1(pr2, c, comp):
             loo[d] = welch_dict(pr2, x[m], g[m])
         sem = loo.get(DOADOR_Q1)
         out[k] = {"todos": todos, "sem_" + DOADOR_Q1: sem,
+                  "loo_ic_sup_min": min(v["ic_sup"] for v in loo.values()),
+                  "loo_ic_sup_max": max(v["ic_sup"] for v in loo.values()),
                   "loo_diff_min": min(v["diff"] for v in loo.values()),
                   "loo_diff_max": max(v["diff"] for v in loo.values()),
                   "loo_ic_inf_min": min(v["ic_inf"] for v in loo.values()),
                   "loo_ic_inf_max": max(v["ic_inf"] for v in loo.values()),
                   "loo": loo}
+    # Emenda C: MDE (poder 80%, α 0,05 bilateral) em d de Cohen, com o n real de doadores
+    n1, n0 = int(g.sum()), int((~g).sum())
+    out["mde_dp"] = {"todos": pr2.mde(n1, n0),
+                     "sem_um_scjd": pr2.mde(n1 - 1, n0), "sem_um_controle": pr2.mde(n1, n0 - 1)}
     return out
 
 
@@ -185,12 +191,38 @@ def mqo_grupo(y, grupo, covs):
             "ic_sup": float(beta[1] + tc * se), "p": float(2 * stats.t.sf(abs(t), gl)), "gl": gl}
 
 
+def mde_coef(X, col=1, alpha=0.05, poder=0.80):
+    """Emenda C: MDE do coeficiente `col` do MQO, em DP residual (poder 80%, α bilateral).
+
+    Mesma fórmula de `mde_coef_ols` do PR 2 (t não central, gl = n − p,
+    ncp = δ / sqrt([(X'X)⁻¹]_cc)). O limite superior da busca começa em 1 DP e dobra até
+    o poder passar de 80%, em vez do limite fixo de 6 DP, em que o `nct` devolve NaN.
+    Depende só do desenho, não da resposta.
+    """
+    gl = X.shape[0] - X.shape[1]
+    c = float(np.linalg.inv(X.T @ X)[col, col])
+    tc = stats.t.ppf(1 - alpha / 2, gl)
+
+    def falta(d):
+        ncp = d / np.sqrt(c)
+        return stats.nct.sf(tc, gl, ncp) + stats.nct.cdf(-tc, gl, ncp) - poder
+
+    sup = 1.0
+    while falta(sup) < 0:
+        sup *= 2
+    return float(optimize.brentq(falta, 1e-6, sup))
+
+
 def ajuste(y, grupo, cov):
     """Coeficiente de grupo antes e depois do ajuste por uma covariável padronizada."""
     covp = (cov - cov.mean()) / cov.std(ddof=1)
     a = mqo_grupo(y, grupo.astype(float), [])
     d = mqo_grupo(y, grupo.astype(float), [covp])
     razao = d["coef"] / a["coef"]
+    um = np.ones(len(y))
+    g = grupo.astype(float)
+    a["mde_dp_residual"] = mde_coef(np.column_stack([um, g]))            # emenda C
+    d["mde_dp_residual"] = mde_coef(np.column_stack([um, g, covp]))
     return {"antes": a, "depois": d, "razao_depois_antes": razao,
             "nao_se_separa": bool(razao <= 0.5)}     # regra de leitura do plano
 
@@ -231,6 +263,16 @@ def q4(cb, compb, cs, comps):
                   "sem_" + DOADOR_Q4: {"pearson": float(np.corrcoef(a[m], b[m])[0, 1]),
                                        "spearman": float(stats.spearmanr(a[m], b[m]).statistic)},
                   "bulk": dict(zip(comum, map(float, a))), "snrna": dict(zip(comum, map(float, b)))}
+    # Emenda C (extensão não pré-especificada, depois dos resultados): mudança do Pearson
+    # bulk × núcleos ao retirar cada doador, nos dois componentes
+    for k in ("up", "down"):
+        a, b = compb[k][ib], comps[k][is_]
+        base = float(np.corrcoef(a, b)[0, 1])
+        delta = {}
+        for i, d in enumerate(comum):
+            m = np.arange(len(comum)) != i
+            delta[d] = float(np.corrcoef(a[m], b[m])[0, 1]) - base
+        out[k]["retira_um_delta_pearson"] = delta
     return out
 
 

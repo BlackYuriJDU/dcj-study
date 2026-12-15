@@ -30,9 +30,19 @@ Nota: a frase sobre o teste foi editada depois dos resultados, só para nomear o
 
 O plano diz que os sha256 das entradas são os "que os scripts dos PRs 2 e 3b já conferem". A revisão independente mostrou que esses scripts não conferem o sha256 das matrizes de contagem (`GSE214373_raw_counts.csv.gz` e `GSE214374_pseudobulk_contagens.tsv.gz`). O script passa a conferir as duas: a primeira pelo valor do `GSE214373/dados/MANIFESTO.tsv`, a segunda pelo arquivo versionado na `main` em `f81c3d4`. É só uma verificação de entrada; nenhum número muda.
 
+### Emenda C (2026-12-15, depois dos resultados e da segunda revisão independente) — MDE, limites superiores e Q4 por doador
+
+A segunda revisão §4 apontou três lacunas, corrigidas aqui sem mudar nenhum número já escrito:
+
+1. **MDE.** O protocolo (§3.6) pede o MDE de todo resultado, e o relatório não o trazia. O script passa a gravar:
+   - na Q1, o MDE da diferença de Welch em d de Cohen (poder 80%, α 0,05 bilateral), pela função `mde` do PR 2, com o n real e com um doador a menos;
+   - na Q2 e na Q3, o MDE do coeficiente de grupo do MQO em DP residual, antes e depois do ajuste, por `mde_coef`. Esta função usa a mesma fórmula de `mde_coef_ols` do PR 2, mas a busca começa com limite superior de 1 DP e dobra até o poder passar de 80%. O limite fixo de 6 DP era o ponto em que a função do PR 2 recebia NaN (emenda A). Portanto a frase "O MDE do coeficiente não é saída deste plano", na emenda A, deixa de valer.
+2. **Limites superiores na Q1.** O script passa a gravar também a faixa dos limites superiores do IC ao deixar um doador de fora, que é o lado informativo para um efeito negativo.
+3. **Q4 retirando cada doador.** Esta análise **não está no plano**, que pede só "com todos os 14 e sem 56093". Ela foi feita depois dos resultados e da primeira revisão e, até esta emenda, existia só no teste. Agora é declarada como extensão não pré-especificada, e o script grava a mudança do Pearson ao retirar cada doador (`q4.<componente>.retira_um_delta_pearson`).
+
 ## Execução
 
-`.venv/bin/python -I research/censo/expl_componentes/scripts/analise.py`. O script lê só arquivos versionados e grava `resultados/resultados.json`. Ele foi rodado depois do commit `9a0054f` (script e emenda A), sem alteração.
+`.venv/bin/python -I research/censo/expl_componentes/scripts/analise.py`. O script lê só arquivos versionados e grava `resultados/resultados.json`. Ele foi rodado pela primeira vez depois do commit `9a0054f` (script e emenda A). A emenda B acrescentou só conferências de sha256, e o `resultados.json` ficou byte-idêntico. A emenda C acrescentou campos novos (MDE, limites superiores, Q4 por doador), e todos os valores que já existiam ficaram iguais.
 
 O teste `tests/test_censo_expl_componentes.py` recalcula tudo e confere os números deste relatório.
 
@@ -42,18 +52,20 @@ B = GSE214373 (bulk; 5 sCJD × 9 controles). S = GSE214374 (pseudobulk de snRNA-
 
 ## Q1 — um doador só
 
-| Conjunto | Medida | Todos | Sem 53846 | Deixando 1 de fora: diferença | Deixando 1 de fora: limite inferior do IC |
-|---|---|---|---|---|---|
-| B | escore | +0,857 [−0,044; 1,759] | +0,566 [−0,047; 1,180] | 0,566 a 1,049 | −0,451 a 0,054 |
-| B | up | −0,608 [−2,360; 1,143] | −0,784 [−3,267; 1,698] | −0,877 a 0,011 | −3,267 a −0,509 |
-| B | down | −1,466 [−2,807; −0,125] | −1,351 [−3,269; 0,568] | −1,685 a −1,038 | −3,490 a −1,952 |
-| S | escore | +0,720 [0,137; 1,303] | +0,586 [0,034; 1,138] | 0,586 a 0,824 | 0,032 a 0,231 |
-| S | up | +0,165 [−0,197; 0,527] | +0,223 [−0,145; 0,590] | 0,075 a 0,240 | −0,255 a −0,098 |
-| S | down | −0,555 [−1,062; −0,049] | −0,363 [−0,660; −0,067] | −0,617 a −0,363 | −1,162 a −0,660 |
+| Conjunto | Medida | Todos | Sem 53846 | Deixando 1 de fora: diferença | Deixando 1 de fora: limite inferior do IC | Deixando 1 de fora: limite superior do IC |
+|---|---|---|---|---|---|---|
+| B | escore | +0,857 [−0,044; 1,759] | +0,566 [−0,047; 1,180] | 0,566 a 1,049 | −0,451 a 0,054 | 1,180 a 2,169 |
+| B | up | −0,608 [−2,360; 1,143] | −0,784 [−3,267; 1,698] | −0,877 a 0,011 | −3,267 a −0,509 | 0,531 a 1,894 |
+| B | down | −1,466 [−2,807; −0,125] | −1,351 [−3,269; 0,568] | −1,685 a −1,038 | −3,490 a −1,952 | −0,190 a 0,568 |
+| S | escore | +0,720 [0,137; 1,303] | +0,586 [0,034; 1,138] | 0,586 a 0,824 | 0,032 a 0,231 | 1,138 a 1,417 |
+| S | up | +0,165 [−0,197; 0,527] | +0,223 [−0,145; 0,590] | 0,075 a 0,240 | −0,255 a −0,098 | 0,400 a 0,590 |
+| S | down | −0,555 [−1,062; −0,049] | −0,363 [−0,660; −0,067] | −0,617 a −0,363 | −1,162 a −0,660 | −0,116 a 0,044 |
 
-**Leitura pela regra do plano (só S):** a concordância do PR 3b não depende só de 53846. Sem ele, o IC do escore vai de 0,034 a 1,138 e não inclui 0. O mesmo vale ao retirar qualquer outro doador: o menor limite inferior do IC é 0,032. A margem é estreita. 53846 é o doador que mais move a diferença do escore nos dois conjuntos.
+**Leitura pela regra do plano (só S):** a concordância do PR 3b não depende só de 53846. Sem ele, o IC do escore vai de 0,034 a 1,138 e não inclui 0. O mesmo vale ao retirar qualquer outro doador: o menor limite inferior do IC é 0,032. A margem é estreita. 53846 é o doador que mais move a diferença do escore nos dois conjuntos; em S, retirar 52935 move quase o mesmo.
 
-O componente down sozinho é menos estável em S. Seu IC exclui 0 com todos os doadores e sem 53846, mas passa a incluir 0 ao retirar 51446, 52935 ou 56943 (limites superiores 0,018; 0,044; 0,024). O plano pedia só o limite inferior; para um efeito negativo, o lado que informa é o superior.
+O componente down sozinho é menos estável em S. Seu IC exclui 0 com todos os doadores e sem 53846, mas passa a incluir 0 ao retirar 51446, 52935 ou 56943 (limites superiores 0,018; 0,044; 0,024). O plano pedia só o limite inferior; para um efeito negativo, o lado que informa é o superior (coluna acrescentada pela emenda C). Em B, só descritivo, o IC do down passa a incluir 0 ao retirar 53846, 54466, 54580 ou 56720.
+
+**MDE (emenda C).** Com poder de 80% e α 0,05 bilateral, o MDE da diferença é de 1,703 DP em B (5 × 9) e 1,325 DP em S (10 × 10). Com um doador a menos, sobe para 1,850 DP em B (sem um sCJD) e 1,366 DP em S.
 
 ## Q2 — complexidade de biblioteca
 
@@ -68,7 +80,7 @@ Complexidade = número de genes com contagem > 0 na coluna do doador.
 - **B:** o componente down não se separa da complexidade nestes dados. O coeficiente cai a menos da metade.
 - **S:** a complexidade não explica sozinha o componente down. O coeficiente fica em 0,66 do original, mas o IC passa a incluir 0.
 
-Nenhuma das duas leituras é causal. Com 14 e 20 doadores, o poder é baixo.
+Nenhuma das duas leituras é causal. Com 14 e 20 doadores, o poder é baixo. O MDE do coeficiente de grupo (emenda C), em DP residual, é de 1,703 sem ajuste e 2,530 com a complexidade em B; em S, 1,325 e 1,527.
 
 ## Q3 — composição (proxies por marcadores)
 
@@ -88,7 +100,7 @@ Os 5 marcadores de neurônio, micróglia e oligodendrócito foram mapeados nos d
 - **B:** o componente down não se separa do proxy de neurônio nestes dados. No bulk, o down e o proxy de neurônio quase coincidem na ordenação dos doadores (ρ = 0,974).
 - **S:** o proxy de neurônio não explica sozinho o componente down. O coeficiente fica em 0,63 do original e o IC continua excluindo 0.
 
-Com 14 e 20 doadores, o poder para detectar mudança no coeficiente é baixo, como na Q2.
+Com 14 e 20 doadores, o poder para detectar mudança no coeficiente é baixo, como na Q2. O MDE do coeficiente de grupo com o proxy de neurônio (emenda C), em DP residual, é de 2,433 em B e 1,368 em S.
 
 **Ressalva do plano:** perda neuronal faz parte da doença. Ajustar pelo proxy de neurônio pode remover o próprio efeito da doença, e por isso este resultado não diz se o componente down "é" composição.
 
@@ -100,16 +112,16 @@ Com 14 e 20 doadores, o poder para detectar mudança no coeficiente é baixo, co
 | down | 0,473 | 0,868 | 0,631 | 0,698 |
 | escore | 0,937 | 0,952 | 0,886 | 0,918 |
 
-Descrição: 56093 é o doador cuja retirada mais muda a correlação de Pearson, +0,691 no up e +0,395 no down. Nenhum outro doador aumenta qualquer das duas em mais de 0,027. Alguns a reduzem: retirar 53846 baixa a do down em 0,217, e retirar 67104 baixa a do up em 0,126.
+Extensão não pré-especificada (emenda C), só descritiva: 56093 é o doador cuja retirada mais muda a correlação de Pearson, +0,691 no up e +0,395 no down. Nenhum outro doador aumenta qualquer das duas em mais de 0,027. Alguns a reduzem: retirar 53846 baixa a do down em 0,217, e retirar 67104 baixa a do up em 0,126.
 
 Com os 14 doadores, a concordância entre ensaios é bem maior no escore do que em cada componente. Sem 56093, a correlação de Pearson do up sobe de −0,148 para 0,544, e a do down sobe de 0,473 para 0,868. A amostra bulk de 56093 é a que tem 62,3% das contagens em 3 loci (D1-2 do PR 2).
 
 ## O que isto sugere (hipótese, não confirmação)
 
 1. **No bulk (GSE214373),** o componente down não se distingue do proxy de marcadores neuronais nem do número de genes detectados. O sinal do PR 2 pode refletir, ao menos em parte, essas duas grandezas.
-2. **Nos núcleos (GSE214374),** o componente down está menos ligado a elas.
-   - A diferença entre grupos persiste depois do ajuste pelo proxy de neurônio, com o IC excluindo 0.
-   - Não persiste depois do ajuste pela complexidade: o IC inclui 0.
+2. **Nos núcleos (GSE214374),** o componente down está menos ligado ao proxy de neurônio do que no bulk (ρ = 0,472 contra 0,974). Com a complexidade, a ligação é parecida nos dois conjuntos (ρ = 0,677 contra 0,701).
+   - A diferença entre grupos continua com o IC excluindo 0 depois do ajuste pelo proxy de neurônio.
+   - Depois do ajuste pela complexidade, a diferença não é detectada: o IC inclui 0 (MDE do coeficiente = 1,527 DP residual).
    - O IC também passa a incluir 0 ao retirar 51446, 52935 ou 56943.
    - O escore inteiro (up − down) mantém o IC acima de 0 com qualquer doador retirado.
 3. **Entre ensaios,** o doador 56093 é o que mais muda a concordância dos componentes. Os escores concordam com ou sem ele.
@@ -124,5 +136,5 @@ Com os 14 doadores, a concordância entre ensaios é bem maior no escore do que 
 - n pequeno: 5 × 9 em B e 10 × 10 em S.
 - Os proxies de composição são médias de cinco marcadores canônicos (quatro em astrócito), não deconvolução. A complexidade é só o número de genes detectados.
 - **Covariáveis ausentes dos modelos:** idade, PMI e sexo. Em S, idade e grupo quase se separam (AUC 0,91, PR 3b), e nenhum modelo daqui ajusta por idade.
-- **Plataforma e tecido:** B é RNA-seq de tecido (córtex frontal); S é snRNA-seq Parse Evercode do mesmo córtex, em pseudobulk por doador. A assinatura vem de outra série (GSE124571), com outro tecido e outra plataforma.
+- **Plataforma e tecido:** B é RNA-seq de tecido (córtex frontal); S é snRNA-seq Parse Evercode do mesmo córtex, em pseudobulk por doador. A assinatura vem de outra série (GSE124571): o mesmo tipo de tecido (córtex frontal), outros doadores e outra plataforma (microarranjo WG-DASL, GPL14951).
 - Os dois conjuntos compartilham 14 doadores e não são independentes.

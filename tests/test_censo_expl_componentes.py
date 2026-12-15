@@ -129,6 +129,10 @@ def test_q1_regra_de_leitura(r, rel, ach):
         base = q["escore"]["todos"]["diff"]
         mov = {d: abs(v["diff"] - base) for d, v in q["escore"]["loo"].items()}
         assert max(mov, key=mov.get) == "53846"
+        if q is s:                                   # 52935 quase empata em S
+            seg = sorted(mov, key=mov.get)[-2]
+            assert seg == "52935" and mov["53846"] - mov[seg] < 0.01
+    assert "em S, retirar 52935 move quase o mesmo" in rel
     for nome, q in (("B", b), ("S", s)):
         for k in ("escore", "up", "down"):
             t, x = q[k]["todos"], q[k]["sem_53846"]
@@ -136,7 +140,11 @@ def test_q1_regra_de_leitura(r, rel, ach):
             assert f"{fmt(t['diff'], 3, True)} {ic(t)}" in l
             assert f"{fmt(x['diff'], 3, True)} {ic(x)}" in l
             assert f"{fmt(q[k]['loo_diff_min'], 3)} a {fmt(q[k]['loo_diff_max'], 3)}" in l
-            assert f"{fmt(q[k]['loo_ic_inf_min'], 3)} a {fmt(q[k]['loo_ic_inf_max'], 3)}" in l
+            assert l.endswith(f"| {fmt(q[k]['loo_ic_inf_min'], 3)} a {fmt(q[k]['loo_ic_inf_max'], 3)} | "
+                              f"{fmt(q[k]['loo_ic_sup_min'], 3)} a {fmt(q[k]['loo_ic_sup_max'], 3)} |")
+    cruzam_b = sorted(d for d, v in b["down"]["loo"].items() if v["ic_inf"] < 0 < v["ic_sup"])
+    assert cruzam_b == ["53846", "54466", "54580", "56720"]
+    assert "Em B, só descritivo, o IC do down passa a incluir 0 ao retirar 53846, 54466, 54580 ou 56720." in rel
     a2 = linha(ach, "  - Sem 53846, o escore fica em")
     assert f"{fmt(sem['diff'], 3, True)} {ic(sem)}" in a2
     assert f"entre {fmt(s['escore']['loo_ic_inf_min'], 3)} e {fmt(s['escore']['loo_ic_inf_max'], 3)}" in a2
@@ -189,6 +197,11 @@ def _q4_loo(q):
 
 def test_q4_56093_o_que_mais_muda(r, rel, ach):
     loo = _q4_loo(r["q4"])
+    for k in ("up", "down"):                     # emenda C: o script grava o mesmo cálculo
+        grav = r["q4"][k]["retira_um_delta_pearson"]
+        assert set(grav) == set(loo[k])
+        for d in grav:
+            assert math.isclose(grav[d], loo[k][d], rel_tol=1e-9, abs_tol=1e-12), (k, d)
     for k in ("up", "down"):
         assert max(loo[k], key=lambda d: abs(loo[k][d])) == "56093"
     outros = max(v for k in loo for d, v in loo[k].items() if d != "56093")
@@ -198,7 +211,9 @@ def test_q4_56093_o_que_mais_muda(r, rel, ach):
             f"Nenhum outro doador aumenta qualquer das duas em mais de {fmt(outros, 3)}. Alguns a reduzem: "
             f"retirar 53846 baixa a do down em {fmt(-loo['down']['53846'], 3)}, e retirar 67104 baixa a do up "
             f"em {fmt(-loo['up']['67104'], 3)}.") in rel
-    assert (f"Nenhum outro doador aumenta as correlações dos componentes em mais de {fmt(outros, 3)}; "
+    assert "Extensão não pré-especificada (emenda C), só descritiva: 56093" in rel
+    assert (f"Retirando cada doador (extensão não pré-especificada, emenda C), nenhum outro doador "
+            f"aumenta as correlações dos componentes em mais de {fmt(outros, 3)}; "
             f"retirar 53846 baixa a do down em {fmt(-loo['down']['53846'], 3)}.") in ach
 
 
@@ -211,6 +226,81 @@ def test_emenda_b_e_limites(mod, rel):
     assert "AUC = 0,91" in pr3b and "(AUC 0,91, PR 3b)" in rel
     for termo in ("idade, PMI e sexo", "Plataforma e tecido", "GSE124571"):
         assert termo in rel
+    # 2ª revisão §4: GSE124571 é córtex frontal, como B e S; muda a plataforma
+    r124 = (RAIZ / "research/censo/GSE124571/RELATORIO.md").read_text(encoding="utf-8")
+    assert "um tecido (córtex frontal)" in r124 and "GPL14951" in r124 and "WG-DASL" in r124
+    assert ("A assinatura vem de outra série (GSE124571): o mesmo tipo de tecido (córtex frontal), "
+            "outros doadores e outra plataforma (microarranjo WG-DASL, GPL14951).") in rel
+    assert "outro tecido" not in rel
+
+
+def test_inteiros_e_leitura(r, rel, ach):
+    """2ª revisão §4: n de doadores e frases qualitativas também são conferidos."""
+    b, s = r["B"], r["S"]
+    assert (b["n_sCJD"], b["n_controle"], s["n_sCJD"], s["n_controle"]) == (5, 9, 10, 10)
+    assert "B = GSE214373 (bulk; 5 sCJD × 9 controles). S = GSE214374 (pseudobulk de snRNA-seq; 10 × 10 post-mortem)." in rel
+    assert "- n pequeno: 5 × 9 em B e 10 × 10 em S." in rel
+    assert r["q4"]["n"] == 14 and "Os dois conjuntos compartilham 14 doadores" in rel
+    assert "Com 14 e 20 doadores" in rel
+    assert b["q2"]["spearman_down_complexidade"]["n"] == 14 and s["q2"]["spearman_down_complexidade"]["n"] == 20
+    # nos núcleos, a ligação com o proxy neuronal é menor; com a complexidade, parecida
+    nb = b["q3"]["spearman_down_proxy"]["neuronio"]["rho"]
+    ns = s["q3"]["spearman_down_proxy"]["neuronio"]["rho"]
+    cb = b["q2"]["spearman_down_complexidade"]["rho"]
+    cs = s["q2"]["spearman_down_complexidade"]["rho"]
+    assert ns < nb - 0.3 and abs(cs - cb) < 0.05
+    assert (f"o componente down está menos ligado ao proxy de neurônio do que no bulk (ρ = {fmt(ns, 3)} contra "
+            f"{fmt(nb, 3)}). Com a complexidade, a ligação é parecida nos dois conjuntos (ρ = {fmt(cs, 3)} "
+            f"contra {fmt(cb, 3)}).") in rel
+    m2 = s["q2"]["mqo_down"]["depois"]
+    assert m2["ic_inf"] < 0 < m2["ic_sup"]
+    assert (f"Depois do ajuste pela complexidade, a diferença não é detectada: o IC inclui 0 "
+            f"(MDE do coeficiente = {fmt(m2['mde_dp_residual'], 3)} DP residual).") in rel
+    for proibido in ("menos ligado a elas", "Não persiste", "resiste ao ajuste"):
+        assert proibido not in rel + ach, proibido
+    assert "mas a diferença do down não é detectada após o ajuste pela complexidade" in ach
+
+
+def test_emenda_c_mde(mod, r, rel, ach):
+    """MDE da Q1 pela função do PR 2; MDE do MQO pela mesma fórmula de mde_coef_ols do PR 2."""
+    pr3b = mod._carrega("censo_expl1_teste_pr3b_3", mod.SCRIPT_S)
+    pr2 = pr3b.pr2
+    for nome in ("B", "S"):
+        q = r[nome]
+        n1, n0 = q["n_sCJD"], q["n_controle"]
+        m = q["q1"]["mde_dp"]
+        assert math.isclose(m["todos"], pr2.mde(n1, n0), rel_tol=1e-9)
+        assert math.isclose(m["sem_um_scjd"], pr2.mde(n1 - 1, n0), rel_tol=1e-9)
+        assert math.isclose(m["sem_um_controle"], pr2.mde(n1, n0 - 1), rel_tol=1e-9)
+        # sem covariável, o MDE do coeficiente (DP residual) é o mesmo d de Welch/t de Student
+        for qq, k in (("q2", "mqo_down"), ("q3", "mqo_down_neuronio")):
+            a = q[qq][k]["antes"]["mde_dp_residual"]
+            assert math.isclose(a, m["todos"], rel_tol=1e-6), (nome, qq)
+            assert q[qq][k]["depois"]["mde_dp_residual"] > a
+    # mde_coef = mde_coef_ols do PR 2 num desenho em que este funciona (S2 do PR 3b)
+    man = pr3b.le_manifesto()
+    res = json.loads(mod.RES_S.read_text(encoding="utf-8"))
+    pm = res["doadores_post_mortem"]
+    X = np.column_stack([np.ones(len(pm)), [man[d]["sCJD"] for d in pm],
+                         [man[d]["sexo"] == "M" for d in pm], [man[d]["idade"] for d in pm]]).astype(float)
+    assert math.isclose(mod.mde_coef(X), pr2.mde_coef_ols(X), rel_tol=1e-9)
+    b, s = r["B"], r["S"]
+    assert (f"o MDE da diferença é de {fmt(b['q1']['mde_dp']['todos'], 3)} DP em B (5 × 9) e "
+            f"{fmt(s['q1']['mde_dp']['todos'], 3)} DP em S (10 × 10). Com um doador a menos, sobe para "
+            f"{fmt(b['q1']['mde_dp']['sem_um_scjd'], 3)} DP em B (sem um sCJD) e "
+            f"{fmt(s['q1']['mde_dp']['sem_um_scjd'], 3)} DP em S.") in rel
+    m2b, m2s = b["q2"]["mqo_down"], s["q2"]["mqo_down"]
+    assert (f"é de {fmt(m2b['antes']['mde_dp_residual'], 3)} sem ajuste e "
+            f"{fmt(m2b['depois']['mde_dp_residual'], 3)} com a complexidade em B; em S, "
+            f"{fmt(m2s['antes']['mde_dp_residual'], 3)} e {fmt(m2s['depois']['mde_dp_residual'], 3)}.") in rel
+    assert (f"com o proxy de neurônio (emenda C), em DP residual, é de "
+            f"{fmt(b['q3']['mqo_down_neuronio']['depois']['mde_dp_residual'], 3)} em B e "
+            f"{fmt(s['q3']['mqo_down_neuronio']['depois']['mde_dp_residual'], 3)} em S.") in rel
+    l = linha(ach, "  - MDE (emenda C):")
+    assert (f"{fmt(s['q1']['mde_dp']['todos'], 3)} DP na diferença do escore; "
+            f"{fmt(m2s['depois']['mde_dp_residual'], 3)} DP residual") in l
+    assert "### Emenda C (2026-12-15, depois dos resultados e da segunda revisão independente)" in rel
+    assert "Esta análise **não está no plano**" in rel
 
 
 def test_q2_q3_bulk(r, rel, ach):
@@ -297,7 +387,7 @@ def test_relatorio_todo_decimal_recalculado(r, rel, ach):
     junta(pr3b["primario"])
     junta({k: {d: float(v) for d, v in x.items()} for k, x in _q4_loo(r["q4"]).items()})
     fixos = {"62,3", "0,001", "0,91"}   # 0,91: AUC do PR 3b, conferida em test_emenda_b_e_limites   # D1-2 do PR 2 (conferido em test_q4_ensaios); limiar de "p < 0,001"
-    texto = rel.split("## Execução", 1)[1] + ach
+    texto = rel + ach
     for n in re.findall(r"\d+,\d+", texto):
         assert n in vals or n in fixos, n
 
