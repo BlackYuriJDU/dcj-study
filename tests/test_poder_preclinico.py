@@ -105,6 +105,8 @@ def test_numeros_do_texto_batem_com_o_calculo():
     for v, d in ((g['conferencia_ukb']['esperado_scjd'], 1), (g['conferencia_ukb']['razao_obs_esp'], 2)):
         assert br(v, d) in rel, br(v, d)
     assert f"~{round(g['amostras_65_para_dobrar']['2'] / 1e3)} mil" in rel
+    p2, p5 = (f"{pp.teto2(g['p_ao_menos_20'][j]):.2g}".replace('.', ',') for j in ('2', '5'))
+    assert re.search(rf'(?<![\d,]){re.escape(p2)}(?![\d,]) na janela de 2 anos; (?<![\d,]){re.escape(p5)}(?![\d,]) na de 5', rel), (p2, p5)
 
 
 def test_limite_superior_arredonda_para_cima():
