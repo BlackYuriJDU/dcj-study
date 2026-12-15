@@ -12,6 +12,7 @@ O prompt mestre do censo pede, no Trilho B, um plano "pré-registrado e mesclado
 - O plano não mudou depois do commit: o sha256 é conferido pelo script e pelo teste.
 - Refazer a análise depois de mesclar o plano não desfaria a exposição aos resultados, por isso não foi refeita.
 - A decisão de aceitar este desvio fica com o mantenedor, junto com o merge (exceção E4).
+- O desvio foi percebido e declarado **depois** dos resultados, ao reler a regra do Trilho B.
 
 ## Emendas
 
@@ -22,6 +23,12 @@ Feita antes de ver qualquer resultado da Q2 ou da Q3. A primeira execução paro
 Mudança: a Q2 e a Q3 usam `mqo_grupo`, uma função local com as mesmas fórmulas de `ols_grupo` (coeficiente, IC 95% por t com gl = n − p, p bilateral), sem o MDE. O teste confere que `mqo_grupo` e `ols_grupo` dão o mesmo coeficiente, IC e p no desenho da S2 do PR 3b (escore ~ grupo + sexo + idade), em que `ols_grupo` funciona. O script do PR 2 não foi alterado.
 
 Até esta emenda já tinham rodado sem erro, mas sem nenhum valor impresso ou gravado: a conferência de reprodução (componentes e escores dos PRs 2 e 3b) e a Q1 do conjunto B.
+
+Nota: a frase sobre o teste foi editada depois dos resultados, só para nomear o desenho usado (S2 do PR 3b). Nenhuma decisão mudou.
+
+### Emenda B (2026-12-15, depois dos resultados) — sha256 das matrizes de contagem
+
+O plano diz que os sha256 das entradas são os "que os scripts dos PRs 2 e 3b já conferem". A revisão independente mostrou que esses scripts não conferem o sha256 das matrizes de contagem (`GSE214373_raw_counts.csv.gz` e `GSE214374_pseudobulk_contagens.tsv.gz`). O script passa a conferir as duas: a primeira pelo valor do `GSE214373/dados/MANIFESTO.tsv`, a segunda pelo arquivo versionado na `main` em `f81c3d4`. É só uma verificação de entrada; nenhum número muda.
 
 ## Execução
 
@@ -45,6 +52,8 @@ B = GSE214373 (bulk; 5 sCJD × 9 controles). S = GSE214374 (pseudobulk de snRNA-
 | S | down | −0,555 [−1,062; −0,049] | −0,363 [−0,660; −0,067] | −0,617 a −0,363 | −1,162 a −0,660 |
 
 **Leitura pela regra do plano (só S):** a concordância do PR 3b não depende só de 53846. Sem ele, o IC do escore vai de 0,034 a 1,138 e não inclui 0. O mesmo vale ao retirar qualquer outro doador: o menor limite inferior do IC é 0,032. A margem é estreita. 53846 é o doador que mais move a diferença do escore nos dois conjuntos.
+
+O componente down sozinho é menos estável em S. Seu IC exclui 0 com todos os doadores e sem 53846, mas passa a incluir 0 ao retirar 51446, 52935 ou 56943 (limites superiores 0,018; 0,044; 0,024). O plano pedia só o limite inferior; para um efeito negativo, o lado que informa é o superior.
 
 ## Q2 — complexidade de biblioteca
 
@@ -79,6 +88,8 @@ Os 5 marcadores de neurônio, micróglia e oligodendrócito foram mapeados nos d
 - **B:** o componente down não se separa do proxy de neurônio nestes dados. No bulk, o down e o proxy de neurônio quase coincidem na ordenação dos doadores (ρ = 0,974).
 - **S:** o proxy de neurônio não explica sozinho o componente down. O coeficiente fica em 0,63 do original e o IC continua excluindo 0.
 
+Com 14 e 20 doadores, o poder para detectar mudança no coeficiente é baixo, como na Q2.
+
 **Ressalva do plano:** perda neuronal faz parte da doença. Ajustar pelo proxy de neurônio pode remover o próprio efeito da doença, e por isso este resultado não diz se o componente down "é" composição.
 
 ## Q4 — os dois ensaios nos 14 doadores em comum (D2-3)
@@ -89,17 +100,29 @@ Os 5 marcadores de neurônio, micróglia e oligodendrócito foram mapeados nos d
 | down | 0,473 | 0,868 | 0,631 | 0,698 |
 | escore | 0,937 | 0,952 | 0,886 | 0,918 |
 
-Descrição: com os 14 doadores, a concordância entre ensaios é bem maior no escore do que em cada componente. Sem 56093, a correlação de Pearson do up sobe de −0,148 para 0,544, e a do down sobe de 0,473 para 0,868. A amostra bulk de 56093 é a que tem 62,3% das contagens em 3 loci (D1-2 do PR 2).
+Descrição: 56093 é o doador cuja retirada mais muda a correlação de Pearson, +0,691 no up e +0,395 no down. Nenhum outro doador aumenta qualquer das duas em mais de 0,027. Alguns a reduzem: retirar 53846 baixa a do down em 0,217, e retirar 67104 baixa a do up em 0,126.
+
+Com os 14 doadores, a concordância entre ensaios é bem maior no escore do que em cada componente. Sem 56093, a correlação de Pearson do up sobe de −0,148 para 0,544, e a do down sobe de 0,473 para 0,868. A amostra bulk de 56093 é a que tem 62,3% das contagens em 3 loci (D1-2 do PR 2).
 
 ## O que isto sugere (hipótese, não confirmação)
 
-1. **No bulk (GSE214373),** o sinal do componente down não se distingue do proxy de conteúdo neuronal nem da complexidade de biblioteca. O sinal do PR 2 pode refletir, ao menos em parte, quanto tecido neuronal e quanta complexidade cada amostra tem.
-2. **Nos núcleos (GSE214374),** o componente down está menos ligado a essas duas grandezas. A diferença entre grupos persiste depois do ajuste pelo proxy de neurônio e não depende de um doador só.
-3. **Entre ensaios,** o doador 56093 é a principal fonte da discordância dos componentes. Os escores concordam com ou sem ele.
+1. **No bulk (GSE214373),** o componente down não se distingue do proxy de marcadores neuronais nem do número de genes detectados. O sinal do PR 2 pode refletir, ao menos em parte, essas duas grandezas.
+2. **Nos núcleos (GSE214374),** o componente down está menos ligado a elas.
+   - A diferença entre grupos persiste depois do ajuste pelo proxy de neurônio, com o IC excluindo 0.
+   - Não persiste depois do ajuste pela complexidade: o IC inclui 0.
+   - O IC também passa a incluir 0 ao retirar 51446, 52935 ou 56943.
+   - O escore inteiro (up − down) mantém o IC acima de 0 com qualquer doador retirado.
+3. **Entre ensaios,** o doador 56093 é o que mais muda a concordância dos componentes. Os escores concordam com ou sem ele.
 
 **O que isto não diz:**
 - Não diz que a assinatura mede perda neuronal, nem que a doença atua pelos genes down.
 - Não reclassifica os primários dos PRs 2 e 3b.
 - Não mostra que algum doador deva ser excluído.
 
-Os proxies de composição são médias de cinco marcadores canônicos, não deconvolução, e o n é pequeno.
+## Limites
+
+- n pequeno: 5 × 9 em B e 10 × 10 em S.
+- Os proxies de composição são médias de cinco marcadores canônicos (quatro em astrócito), não deconvolução. A complexidade é só o número de genes detectados.
+- **Covariáveis ausentes dos modelos:** idade, PMI e sexo. Em S, idade e grupo quase se separam (AUC 0,91, PR 3b), e nenhum modelo daqui ajusta por idade.
+- **Plataforma e tecido:** B é RNA-seq de tecido (córtex frontal); S é snRNA-seq Parse Evercode do mesmo córtex, em pseudobulk por doador. A assinatura vem de outra série (GSE124571), com outro tecido e outra plataforma.
+- Os dois conjuntos compartilham 14 doadores e não são independentes.

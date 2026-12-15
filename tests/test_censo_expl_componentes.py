@@ -162,6 +162,57 @@ def _q2q3(r, nome, rel):
     return q2, q3, m2, m3
 
 
+def test_q1_down_s_instavel(r, rel, ach):
+    """Revisão §4: o componente down em S perde o IC ao retirar três doadores."""
+    loo = r["S"]["q1"]["down"]["loo"]
+    cruzam = sorted(d for d, v in loo.items() if v["ic_inf"] < 0 < v["ic_sup"])
+    assert cruzam == ["51446", "52935", "56943"]
+    assert all(v["ic_sup"] < 0 for d, v in loo.items() if d not in cruzam)
+    sups = "; ".join(fmt(loo[d]["ic_sup"], 3) for d in cruzam)
+    assert (f"passa a incluir 0 ao retirar {cruzam[0]}, {cruzam[1]} ou {cruzam[2]} "
+            f"(limites superiores {sups})") in rel
+    assert f"O IC também passa a incluir 0 ao retirar {cruzam[0]}, {cruzam[1]} ou {cruzam[2]}." in rel
+    assert f"o IC passa a incluir 0 ao retirar {cruzam[0]}, {cruzam[1]} ou {cruzam[2]}." in ach
+
+
+def _q4_loo(q):
+    """Mudança do Pearson bulk × núcleos ao retirar cada doador, por componente."""
+    out = {}
+    for k in ("up", "down"):
+        b, s = q[k]["bulk"], q[k]["snrna"]
+        ds = list(b)
+        base = np.corrcoef([b[d] for d in ds], [s[d] for d in ds])[0, 1]
+        out[k] = {x: np.corrcoef([b[d] for d in ds if d != x], [s[d] for d in ds if d != x])[0, 1] - base
+                  for x in ds}
+    return out
+
+
+def test_q4_56093_o_que_mais_muda(r, rel, ach):
+    loo = _q4_loo(r["q4"])
+    for k in ("up", "down"):
+        assert max(loo[k], key=lambda d: abs(loo[k][d])) == "56093"
+    outros = max(v for k in loo for d, v in loo[k].items() if d != "56093")
+    baixa = {k: min(loo[k], key=loo[k].get) for k in loo}
+    assert baixa == {"up": "67104", "down": "53846"}
+    assert (f"+{fmt(loo['up']['56093'], 3)} no up e +{fmt(loo['down']['56093'], 3)} no down. "
+            f"Nenhum outro doador aumenta qualquer das duas em mais de {fmt(outros, 3)}. Alguns a reduzem: "
+            f"retirar 53846 baixa a do down em {fmt(-loo['down']['53846'], 3)}, e retirar 67104 baixa a do up "
+            f"em {fmt(-loo['up']['67104'], 3)}.") in rel
+    assert (f"Nenhum outro doador aumenta as correlações dos componentes em mais de {fmt(outros, 3)}; "
+            f"retirar 53846 baixa a do down em {fmt(-loo['down']['53846'], 3)}.") in ach
+
+
+def test_emenda_b_e_limites(mod, rel):
+    man = (RAIZ / "research/censo/GSE214373/dados/MANIFESTO.tsv").read_text(encoding="utf-8")
+    assert mod.SHA[mod.CONTAGENS_B] in man
+    for p, h in mod.SHA.items():
+        assert hashlib.sha256(Path(p).read_bytes()).hexdigest() == h, p
+    pr3b = (RAIZ / "research/censo/GSE214374/RELATORIO.md").read_text(encoding="utf-8")
+    assert "AUC = 0,91" in pr3b and "(AUC 0,91, PR 3b)" in rel
+    for termo in ("idade, PMI e sexo", "Plataforma e tecido", "GSE124571"):
+        assert termo in rel
+
+
 def test_q2_q3_bulk(r, rel, ach):
     q2, q3, m2, m3 = _q2q3(r, "B", rel)
     assert m2["nao_se_separa"] and m3["nao_se_separa"]          # regra de leitura do plano
@@ -244,7 +295,8 @@ def test_relatorio_todo_decimal_recalculado(r, rel, ach):
     junta(r)
     pr3b = json.loads((RAIZ / "research/censo/GSE214374/resultados/resultados.json").read_text())
     junta(pr3b["primario"])
-    fixos = {"62,3", "0,001"}   # D1-2 do PR 2 (conferido em test_q4_ensaios); limiar de "p < 0,001"
+    junta({k: {d: float(v) for d, v in x.items()} for k, x in _q4_loo(r["q4"]).items()})
+    fixos = {"62,3", "0,001", "0,91"}   # 0,91: AUC do PR 3b, conferida em test_emenda_b_e_limites   # D1-2 do PR 2 (conferido em test_q4_ensaios); limiar de "p < 0,001"
     texto = rel.split("## Execução", 1)[1] + ach
     for n in re.findall(r"\d+,\d+", texto):
         assert n in vals or n in fixos, n

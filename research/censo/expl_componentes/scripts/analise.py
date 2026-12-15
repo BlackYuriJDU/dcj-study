@@ -23,11 +23,16 @@ SCRIPT_B = CENSO / "GSE214373" / "scripts" / "analise.py"
 SCRIPT_S = CENSO / "GSE214374" / "scripts" / "analise.py"
 RES_B = CENSO / "GSE214373" / "resultados" / "resultados.json"
 RES_S = CENSO / "GSE214374" / "resultados" / "resultados.json"
+CONTAGENS_B = CENSO / "GSE214373" / "dados" / "GSE214373_raw_counts.csv.gz"
+PSEUDOBULK_S = CENSO / "GSE214374" / "dados" / "GSE214374_pseudobulk_contagens.tsv.gz"
 
 SHA = {
     PLANO: "5d0fb1c85f21bbabe621baff24b51954d7e3c0774cc66d34a7d721d08c6c6c8c",
     SCRIPT_B: "0f463af03047a001d93f89a2d8862f40cae32db4ce1fdb034c48ec5f877dcbd7",
     SCRIPT_S: "9679f3b8ecf37526b19cf68f6aa26085b31189bc89e5de234f970d9a49fd0f5e",
+    # Emenda B: as duas matrizes de contagem (os scripts dos PRs 2 e 3b não as conferem)
+    CONTAGENS_B: "b9ad74df2099d27701fdb3cfdc9f6615fa6010c0c48805901fe3d8cae04a1b76",
+    PSEUDOBULK_S: "b9818457a10ca83c73012e43435849a9ce599520ce40537f92aad299d355abb2",
 }
 
 DOADOR_Q1 = "53846"        # plano, Q1(b)
