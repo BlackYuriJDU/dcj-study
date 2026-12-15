@@ -567,7 +567,10 @@ def test_d1_pocos_manifesto_vs_nucleos(recalculo, rel):
         faixa[g] = f"{ws[0]}–{ws[-1]}"
     ordem = sorted(todos, key=chave)
     assert [ordem[0], ordem[-1]] == ["A1", "D12"]
-    assert (f"biópsias sCJD ({faixa['biopsia_sCJD']}), biópsias controle ({faixa['biopsia_controle']}), "
+    # a fonte de cada lista também é conferida: a ordem da placa vem dos núcleos (bc1_well), a dos poços
+    # 3/2 vem do manifesto (Well location); trocar "Pelos núcleos" por "Pelo manifesto" falha
+    assert (f"  - Pelos núcleos, a placa segue esta ordem: "
+            f"biópsias sCJD ({faixa['biopsia_sCJD']}), biópsias controle ({faixa['biopsia_controle']}), "
             f"post-mortem sCJD ({faixa['pm_sCJD']}) e post-mortem controles ({faixa['pm_controle']})") in ach
     nm = {d: len(pocos(nuc[d]["well_location_manifesto"])) for d in nuc}
     tres = [d for d in pm[:10] if nm[d] == 3]
@@ -575,7 +578,7 @@ def test_d1_pocos_manifesto_vs_nucleos(recalculo, rel):
     # no manifesto, os outros sCJD têm 2 poços e os outros controles, 1: os listados são as exceções
     assert len(tres) == len(dois) == 3
     assert all(nm[d] == 2 for d in pm[:10] if d not in tres) and all(nm[d] == 1 for d in pm[10:] if d not in dois)
-    assert (f"com 3 poços para {tres[0]}, {tres[1]} e {tres[2]}, e 2 para {dois[0]}, {dois[1]} e {dois[2]}.") in ach
+    assert (f"  - O manifesto lista os doadores em outra ordem, com 3 poços para {tres[0]}, {tres[1]} e {tres[2]}, e 2 para {dois[0]}, {dois[1]} e {dois[2]}.") in ach
     m_s, m_c = sum(nm[d] for d in pm[:10]), sum(nm[d] for d in pm[10:])
     assert f"A Emenda D contou os poços pelo manifesto ({m_s} contra {m_c}). A contagem pelos núcleos é 20 contra 10." in ach
 
