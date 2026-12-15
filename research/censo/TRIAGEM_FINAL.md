@@ -12,6 +12,15 @@ Decisão, só com metadados públicos, sobre os dois acessos condicionais do cen
 - A página do PRIDE (`www.ebi.ac.uk`) não foi consultada: o host não está liberado na rede da sessão. A espécie do PXD050656 vem do artigo que declara o depósito (duas rotas acima), não do registro do repositório. Para `verificado` no `IMPACTO.md`, falta consultar o PRIDE ou o ProteomeCentral.
 - O artigo do GSE214374 (Dimitriadis et al.) não está no PubMed; nenhuma alegação publicada da série foi lida. O plano testa a assinatura do próprio censo.
 
+## Divergências entre o plano congelado e o PR 2 final (o plano não é editado)
+
+O plano `planos/GSE214374.md` foi congelado antes das últimas mudanças do PR 2. Duas passagens da `exposicao_previa` ficaram desatualizadas:
+
+- O item 1 diz que "os genes up vão no sentido oposto". O PR 2 final diz menos: o componente up não é detectado em nenhum sentido (IC inclui 0), e a estimativa negativa é puxada por um doador (56093).
+- O item 2 cita "PR 2, Emenda 1". Essa emenda foi revertida por decisão do mantenedor (2026-12-15), e o manifesto de GSE214374 não ficou no PR 2.
+
+Pela regra do protocolo, o plano não muda. As duas correções entram como emendas datadas no `RELATORIO.md` do PR 3b, commitadas antes do download, junto com os outros pontos da revisão independente deste PR. Nenhuma delas muda o primário, a família, as sensibilidades ou a regra de decisão.
+
 ## Para o PR 4 (consolidação)
 
 - `CATALOGO.json`: PXD050656 → espécie *Ovis aries*, classe C, status `fora_de_escopo_especie`; GSE214374 → status `plano_pre_registrado`.
