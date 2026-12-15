@@ -91,6 +91,7 @@ Dependências fixadas (`requirements.txt`): openpyxl, matplotlib, reportlab, pys
 3. **Testes de texto** (`tests/test_textos.py`, `tests/test_consistencia_docs.py`) leem o manuscrito, os READMEs e o `CITATION.cff` e falham se um número central, um DOI ou uma ressalva obrigatória sumir — ou se uma afirmação retirada voltar.
 4. **Livro-razão de evidências** (`corpus/`): cada afirmação aponta para registros de evidência (`corpus/evidence/evidence.jsonl`) com arquivo, linha e SHA-256. `node corpus/validation/validate.mjs` falha fechado em qualquer divergência; `make_release.mjs --check` falha se houver desvio do manifesto de release.
 5. **CI** (`.github/workflows/ci.yml`, Python 3.13): instala as dependências fixadas, roda o pytest, roda os dois gates em Node e falha se algum teste for pulado.
+6. **Censo Público da sCJD** (`research/censo/`): cada pull request de dataset só pode tocar `research/censo/<ACC>/` e `tests/test_censo_<ACC>.py`; `python3 -I research/censo/scripts/gate_censo.py --acc <ACC>` roda a suíte inteira sem pulos, os validadores do corpus, a conferência do catálogo e a allowlist. Os planos ficam congelados por SHA-256 em `research/censo/PLANO.md`. Os testes do censo contam à parte dos 384 testes do núcleo. Ver [`research/censo/README.md`](../../research/censo/README.md).
 
 ## 5. Estrutura do repositório
 

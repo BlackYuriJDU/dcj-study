@@ -202,3 +202,47 @@ def test_sintese_linguagem():
     for exigido in ("Não é replicação independente", "Nada aqui é causal, mecanístico ou clínico",
                     "Isso não é \"todos os dados públicos de sCJD\"", "issue #5"):
         assert exigido in SINTESE, exigido
+
+
+def _fmt_lang(v, nd, sep):
+    s = f"{abs(v):.{nd}f}".replace(".", sep)
+    return ("−" if v < 0 else "") + s
+
+
+def test_docs_publicos_trazem_os_numeros_do_censo():
+    """FINDINGS.md e os três READMEs: cada número do censo recalculado dos resultados versionados."""
+    p1 = res("GSE124571")["primario"]
+    r2, r3 = res("GSE214373"), res("GSE214374")
+    p2, p3 = r2["primario"], r3["primario"]
+    s2 = r3["sensibilidades"]["s2_ajuste_sexo_idade"]
+    textos = {"README.md": ".", "README.pt-BR.md": ",", "README.es.md": ",", "FINDINGS.md": "."}
+    for arq, sep in textos.items():
+        t = (BASE / arq).read_text(encoding="utf-8")
+        f = lambda v, nd: _fmt_lang(v, nd, sep)
+        for v in (p1["diff"], p1["ic_inf"], p1["ic_sup"], p2["ic_inf"], p2["ic_sup"], p3["ic_inf"], p3["ic_sup"]):
+            assert f(v, 3) in t, (arq, v)
+        assert "+" + f(p3["diff"], 3) in t, arq
+        assert f"MDE {f(p2['mde_dp'], 2)}" in t, arq
+        assert "26" in t and "research/censo/SINTESE.md" in t, arq
+        assert "GSE90977" in t and "PXD050656" in t, arq
+    fd = (BASE / "FINDINGS.md").read_text(encoding="utf-8")
+    assert f"p {_fmt_lang(p1['p'], 4, '.')}" in fd
+    assert f"MDE {_fmt_lang(p1['mde_d'], 2, '.')} SD" in fd
+    assert f"+{_fmt_lang(p2['diff'], 3, '.')}, 95% CI" in fd
+    assert (f"+{_fmt_lang(s2['coef'], 3, '.')}, 95% CI {_fmt_lang(s2['ic_inf'], 3, '.')} to "
+            f"{_fmt_lang(s2['ic_sup'], 3, '.')}") in fd
+    assert r3["concordancia_pr2"]["n"] == 14 and "14 of the 20 brains" in fd
+    assert "not an independent replication" in fd
+
+
+def test_gate_perfil_sintese():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("gate_censo", CENSO / "scripts" / "gate_censo.py")
+    gc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(gc)
+    pad = gc.allowlist("sintese", None)
+    assert not gc.fora_da_allowlist(["research/censo/SINTESE.md", "FINDINGS.md", "README.es.md",
+                                     "tests/test_censo_sintese.py", "CORRECOES.md"], pad)
+    for fora in ("research/censo/planos/GSE214374.md", "research/censo/GSE214374/RELATORIO.md",
+                 "pipeline/x.py", "corpus/numbers.json", "requirements.txt", "tests/test_docs_i18n.py"):
+        assert gc.fora_da_allowlist([fora], pad) == [fora], fora

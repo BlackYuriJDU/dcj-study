@@ -15,6 +15,8 @@ Perfis:
   --acc GSE124571     PR de dataset: só research/censo/<ACC>/ e
                       tests/test_censo_<ACC>.py
   --perfil consolidacao  arquivos da raiz do censo (sem scripts nem planos)
+  --perfil sintese    PR 4: consolidação + SINTESE.md, docs públicos (FINDINGS, READMEs,
+                      guias), CORRECOES.md e os scripts do catálogo e do gate
 
 Uso: python3 -I research/censo/scripts/gate_censo.py --perfil fundacao
 """
@@ -46,6 +48,15 @@ ALLOW_CONSOLIDACAO = [
     "research/censo/TRIAGEM.md", "research/censo/BUSCA.md",
     "research/censo/README.md", "tests/test_censo_catalogo.py",
 ]
+# PR 4 (síntese): o único PR do censo que toca docs fora de research/censo/<ACC>/
+# (prompt mestre §5). Planos e diretórios de dataset continuam fora.
+ALLOW_SINTESE = ALLOW_CONSOLIDACAO + [
+    "research/censo/SINTESE.md", "research/censo/scripts/verifica_catalogo.py",
+    "research/censo/scripts/gate_censo.py", "tests/test_censo_sintese.py",
+    "CORRECOES.md", "FINDINGS.md", "README.md", "README.pt-BR.md", "README.es.md",
+    "docs/en/developers.md", "docs/pt-BR/desenvolvedores.md", "docs/es/desarrolladores.md",
+    "docs/en/scientists.md", "docs/pt-BR/cientistas.md", "docs/es/cientificos.md",
+]
 PROIBIDO = ["pipeline/*", "preprint/*", "corpus/*", "requirements.txt"]
 
 
@@ -54,7 +65,8 @@ def allowlist(perfil, acc):
         if not re.fullmatch(r"[A-Za-z0-9_.-]+", acc):
             raise SystemExit(f"acesso inválido: {acc!r}")
         return [f"research/censo/{acc}/*", f"tests/test_censo_{acc}.py"]
-    return {"fundacao": ALLOW_FUNDACAO, "consolidacao": ALLOW_CONSOLIDACAO}[perfil]
+    return {"fundacao": ALLOW_FUNDACAO, "consolidacao": ALLOW_CONSOLIDACAO,
+            "sintese": ALLOW_SINTESE}[perfil]
 
 
 def fora_da_allowlist(arquivos, padroes):
@@ -131,7 +143,7 @@ def passo_diff(base, padroes):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--perfil", choices=["fundacao", "consolidacao"])
+    g.add_argument("--perfil", choices=["fundacao", "consolidacao", "sintese"])
     g.add_argument("--acc")
     ap.add_argument("--base", default="origin/main")
     a = ap.parse_args(argv)

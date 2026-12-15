@@ -64,6 +64,18 @@ A análise das células estimuladas foi escolhida depois de ver o Open Targets, 
 ## A genética consegue escolher quem proteger? (dezembro de 2026, ainda sem conferência cega)
 
 Um cálculo de viabilidade, não um achado biológico. Com os loci comuns conhecidos (códon 129 do PRNP, STX6, GAL3ST1), o 1% de maior risco genético tem só cerca de 2 vezes o risco médio de sCJD (3 vezes no cenário mais generoso; AUC 0,63). Um ensaio de prevenção de 5 anos recrutado por genótipo precisaria de mais de um milhão de participantes, mesmo que a intervenção cortasse o risco pela metade. Dentro dos loci modelados, a prevenção na sCJD depende, portanto, de um biomarcador pré-clínico ou de uma intervenção muito segura. Estes loci não limitam o efeito de SNPs comuns ainda não descobertos. Relatório: [`research/teto_prevencao`](research/teto_prevencao/RELATORIO.md).
+## Censo Público da sCJD (dezembro de 2026)
+
+Uma reavaliação pré-registrada de dados públicos de expressão em sCJD, um dataset por pull request, cada um com o plano congelado por SHA-256 antes do download dos dados. A cobertura é declarada, não "todos os dados públicos": 26 entradas no catálogo, 3 analisadas no censo. Síntese e limites: [`research/censo/SINTESE.md`](research/censo/SINTESE.md).
+
+| Dataset | Resultado | Tipo |
+|---|---|---|
+| GSE124571 (array, 10 × 10) | VPS35 menor em sCJD, como publicado: −0,685 log2, IC 95% −1,246 a −0,124 | Reprodução (mesmos dados do artigo) |
+| GSE214373 (RNA-seq, 5 × 9) | Escore da assinatura congelada de tráfego vesicular: não detectado (IC 95% −0,044 a 1,759; MDE 1,70 DP) | Extensão |
+| GSE214374 (núcleo único, 10 × 10) | O mesmo escore, maior em sCJD (+0,720, IC 95% 0,137 a 1,303), mas não depois do ajuste por idade, e 14 dos 20 cérebros são os de GSE214373 | Extensão, **não** replicação independente |
+
+Duas entradas do catálogo listadas como sCJD humana são de animais (GSE90977, camundongo; PXD050656, ovelha). Todo achado está registrado em [`research/censo/IMPACTO.md`](research/censo/IMPACTO.md). As revisões independentes foram feitas por IA, não por pessoas.
+
 ## Como reproduzir
 
 Python 3.12+ e cerca de 1 GB de disco.

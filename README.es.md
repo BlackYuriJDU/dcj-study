@@ -64,6 +64,18 @@ El análisis de células estimuladas se eligió después de ver Open Targets, as
 ## ¿Puede la genética elegir a quién proteger? (diciembre de 2026, aún sin verificación ciega)
 
 Un cálculo de viabilidad, no un hallazgo biológico. Con los loci comunes conocidos (codón 129 de PRNP, STX6, GAL3ST1), el 1% con mayor riesgo genético tiene solo unas 2 veces el riesgo medio de sCJD (3 veces en el escenario más generoso; AUC 0,63). Un ensayo de prevención de 5 años reclutado por genotipo necesitaría más de un millón de participantes, aunque la intervención redujera el riesgo a la mitad. Dentro de los loci modelados, la prevención en la sCJD depende, por tanto, de un biomarcador preclínico o de una intervención muy segura. Estos loci no acotan el efecto de SNP comunes aún no descubiertos. Informe: [`research/teto_prevencao`](research/teto_prevencao/RELATORIO.md) (en portugués).
+## Censo Público de la sCJD (diciembre de 2026)
+
+Una reevaluación prerregistrada de datos públicos de expresión en sCJD, un dataset por pull request, cada uno con el plan congelado por SHA-256 antes de descargar los datos. La cobertura es declarada, no "todos los datos públicos": 26 entradas en el catálogo, 3 analizadas en el censo. Síntesis y límites: [`research/censo/SINTESE.md`](research/censo/SINTESE.md) (en portugués).
+
+| Dataset | Resultado | Tipo |
+|---|---|---|
+| GSE124571 (array, 10 × 10) | VPS35 menor en sCJD, como se publicó: −0,685 log2, IC 95% −1,246 a −0,124 | Reproducción (mismos datos del artículo) |
+| GSE214373 (RNA-seq, 5 × 9) | Puntuación de la firma congelada de tráfico vesicular: no detectada (IC 95% −0,044 a 1,759; MDE 1,70 DE) | Extensión |
+| GSE214374 (núcleo único, 10 × 10) | La misma puntuación, mayor en sCJD (+0,720, IC 95% 0,137 a 1,303), pero no tras ajustar por edad, y 14 de los 20 cerebros son los de GSE214373 | Extensión, **no** replicación independiente |
+
+Dos entradas del catálogo listadas como sCJD humana son datos animales (GSE90977, ratón; PXD050656, oveja). Cada hallazgo está registrado en [`research/censo/IMPACTO.md`](research/censo/IMPACTO.md). Las revisiones independientes las hizo IA, no personas.
+
 ## Cómo reproducirlo
 
 Python 3.12+ y cerca de 1 GB de disco.

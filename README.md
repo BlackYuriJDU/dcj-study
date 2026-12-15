@@ -64,6 +64,18 @@ The stimulated-cell analysis was chosen after seeing Open Targets, so it is expl
 
 A feasibility calculation, not a biological finding. With the known common loci (PRNP codon 129, STX6, GAL3ST1), the 1% of people at highest genetic risk have only about 2 times the average risk of sCJD (3 times in the most generous scenario; AUC 0.63). A 5-year prevention trial recruited by genotype would need more than a million participants even if the intervention halved risk. Within the modeled loci, prevention in sCJD therefore depends on a preclinical biomarker or a very safe intervention. These loci do not bound the effect of common SNPs not yet discovered. Report: [`research/teto_prevencao`](research/teto_prevencao/RELATORIO.md) (in Portuguese).
 
+## Public sCJD census (December 2026)
+
+A pre-registered re-check of public sCJD expression data, one dataset per pull request, each with its plan frozen by SHA-256 before the data were downloaded. Coverage is declared, not "all public data": 26 catalogue entries, 3 analysed in the census. Summary and limits: [`research/censo/SINTESE.md`](research/censo/SINTESE.md) (in Portuguese).
+
+| Dataset | Result | Kind |
+|---|---|---|
+| GSE124571 (array, 10 × 10) | VPS35 lower in sCJD, as published: −0.685 log2, 95% CI −1.246 to −0.124 | Reproduction (same data as the paper) |
+| GSE214373 (RNA-seq, 5 × 9) | Frozen vesicle-trafficking signature score: not detected (95% CI −0.044 to 1.759; MDE 1.70 SD) | Extension |
+| GSE214374 (single-nucleus, 10 × 10) | Same score higher in sCJD (+0.720, 95% CI 0.137 to 1.303), but not after adjusting for age, and 14 of the 20 brains are the GSE214373 ones | Extension, **not** an independent replication |
+
+Two catalogue entries listed as human sCJD are animal data (GSE90977, mouse; PXD050656, sheep). Every finding is logged in [`research/censo/IMPACTO.md`](research/censo/IMPACTO.md). The independent reviews were done by AI, not by people.
+
 ## Reproduce it
 
 Python 3.12+ and about 1 GB of disk.

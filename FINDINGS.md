@@ -2,7 +2,7 @@
 
 One row per result, with what kind of result it is. **Reproduction** means a published result recovered from public data. **Extension** means a new analysis of public data that goes beyond the source papers. **Hypothesis** means an exploratory signal that needs an independent test. Nothing here has had human peer review yet ([issue #5](https://github.com/BlackYuriJDU/dcj-study/issues/5)).
 
-Last updated 14 December 2026. The full numbers and caveats are in the linked reports, most of which are in Portuguese.
+Last updated 15 December 2026. The full numbers and caveats are in the linked reports, most of which are in Portuguese.
 
 ## sCJD genetics (GWAS GCST90001389)
 
@@ -27,6 +27,17 @@ Last updated 14 December 2026. The full numbers and caveats are in the linked re
 | The blood microRNA signature (GSE140069) collapses after adjustment for age, sex and RNA integrity | Reanalysis | 89 → 1 FDR-significant miRNAs | Small cohort | [`relatorio_gse140069.md`](pipeline/reports/relatorio_gse140069.md) |
 | The blood DNA-methylation signature of sCJD is reproduced from raw IDATs | Reproduction | 35 of 38 CpGs at p < 0.05/38, all in the published direction | Same samples as the original paper | [`research/execucao_onda1_v2.1/RELATORIO.md`](research/execucao_onda1_v2.1/RELATORIO.md) |
 | That methylation signature behaves like systemic inflammation, not a prion-specific marker | Extension (pre-registered) | The lead CpG (AIM2) also falls in COVID-19 (Δβ −0.037) and adult-onset Still's disease | Cross-file contrasts for sepsis, lymphoma and drug reaction are indeterminate | [`research/teste_covid_aim2/`](research/teste_covid_aim2/), [`research/mapa_especificidade/`](research/mapa_especificidade/) |
+
+## Public sCJD census (pre-registered, December 2026)
+
+One dataset per pull request, each plan frozen by SHA-256 before download, a single primary outcome, and an AI reviewer (not a person) re-computing it independently. Coverage is declared: 26 catalogue entries, 3 analysed. Full summary, in Portuguese: [`research/censo/SINTESE.md`](research/censo/SINTESE.md).
+
+| Result | Kind | Key number | Main caveat | Report |
+|---|---|---|---|---|
+| VPS35 is lower in sCJD frontal cortex (GSE124571) | Reproduction | −0.685 log2, 95% CI −1.246 to −0.124, p 0.0195 | Same data as the paper; the effect is below the detectable size (MDE 1.32 SD), so the magnitude is not supported | [`research/censo/GSE124571/RELATORIO.md`](research/censo/GSE124571/RELATORIO.md) |
+| A frozen 111-gene vesicle-trafficking signature score is not detected in GSE214373 | Extension | +0.857, 95% CI −0.044 to 1.759; MDE 1.70 SD | 5 × 9 donors: a ceiling of evidence, not evidence of no effect | [`research/censo/GSE214373/RELATORIO.md`](research/censo/GSE214373/RELATORIO.md) |
+| The same score is higher in sCJD in single-nucleus data (GSE214374) | Extension, not an independent replication | +0.720, 95% CI 0.137 to 1.303; with age and sex in the model +0.501, 95% CI −0.316 to 1.318 | 14 of the 20 brains are the GSE214373 ones; age, post-mortem interval and library size almost separate the groups; most of the difference comes from 17 down-regulated genes | [`research/censo/GSE214374/RELATORIO.md`](research/censo/GSE214374/RELATORIO.md) |
+| Two catalogue entries listed as human sCJD are animal data | Data inconsistency | GSE90977 is mouse (verified in two GEO formats); PXD050656 is sheep with scrapie (from the paper; the repository record was not reachable) | Says nothing about the quality of those studies | [`research/censo/IMPACTO.md`](research/censo/IMPACTO.md) |
 
 ## Checks of the work itself
 

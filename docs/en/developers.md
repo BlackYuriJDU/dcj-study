@@ -91,6 +91,7 @@ Pinned dependencies (`requirements.txt`): openpyxl, matplotlib, reportlab, pysam
 3. **Text tests** (`tests/test_textos.py`, `tests/test_consistencia_docs.py`) read the manuscript, the READMEs and `CITATION.cff` and fail if a headline number, a DOI or a required caveat disappears — or if a withdrawn claim comes back.
 4. **Evidence ledger** (`corpus/`): each claim points to evidence records (`corpus/evidence/evidence.jsonl`) with file, line and SHA-256. `node corpus/validation/validate.mjs` fails closed on any mismatch; `make_release.mjs --check` fails on drift from the release manifest.
 5. **CI** (`.github/workflows/ci.yml`, Python 3.13): installs pinned requirements, runs pytest, runs both Node gates, and fails if any test is skipped.
+6. **Public sCJD census** (`research/censo/`): each dataset pull request may touch only `research/censo/<ACC>/` and `tests/test_censo_<ACC>.py`; `python3 -I research/censo/scripts/gate_censo.py --acc <ACC>` runs the whole suite with no skips, the corpus validators, the catalogue check and the allowlist. Plans are frozen by SHA-256 in `research/censo/PLANO.md`. The census tests are counted apart from the 384 core tests. See [`research/censo/README.md`](../../research/censo/README.md).
 
 ## 5. Repository layout
 
