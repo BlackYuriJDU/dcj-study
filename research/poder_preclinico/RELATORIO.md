@@ -25,6 +25,10 @@ amostrado ~1,4 milhão de pessoas de 65 anos (4,1 milhões aos 55).
 | Total no pior caso (×1,22, abaixo) | | 7,6 | 21,1 |
 
 P(≥20 casos) sob Poisson no pior caso: 0,0001 na janela de 2 anos; 0,62 na de 5.
+A conclusão forte vale para a janela de 2 anos, a da regra fixada. Na de 5 anos
+o pior caso (21,1) passa do limite: ali o resultado está **no limite e
+provavelmente insuficiente**, não claramente abaixo, e depende de o sinal no
+sangue existir 5 anos antes, o que ninguém mostrou.
 
 O subconjunto com proteômica plasmática já medida (UKB-PPP, 54.219 pessoas,
 Sun et al. 2023, 10.1038/s41586-023-06592-6) teria, pela mesma proporção,
