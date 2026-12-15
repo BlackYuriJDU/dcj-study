@@ -1,0 +1,87 @@
+# Poder pré-clínico: quantos casos de sCJD os biobancos já guardam perto do início?
+
+Cálculo de viabilidade, não achado biológico. Plano e regra fixados antes do
+cálculo em [`PLANO.md`](PLANO.md) (commit separado).
+
+## Resposta curta
+
+Nos dois maiores biobancos com sangue guardado (UK Biobank e China Kadoorie
+Biobank, ~1 milhão de pessoas), esperam-se cerca de **6 casos de sCJD com uma
+amostra colhida até 2 anos antes do início** (7,6 no pior caso recalibrado) e
+cerca de 17 até 5 anos antes (21 no pior caso). A regra fixada (<20 na janela
+de 2 anos) manda **parar a frente como análise própria**: nenhum biobanco
+sozinho, nem os dois somados, tem casos suficientes para descobrir ou validar
+um biomarcador pré-clínico. Para 20 casos na janela de 2 anos é preciso ter
+amostrado ~1,4 milhão de pessoas de 65 anos (4,1 milhões aos 55).
+
+## Resultados
+
+| Coorte | n | Casos com amostra ≤2 anos antes | ≤5 anos antes |
+|---|---|---|---|
+| UK Biobank (2006–2010, 40–69 anos) | 503.317 | 3,5 | 9,9 |
+| China Kadoorie Biobank (2004–2008, 30–79) | 512.891 | 2,6 | 7,2 |
+| CKB, ressurvey de 2008 | 19.802 | 0,1 | 0,3 |
+| **Total** | | **6,2** | **17,3** |
+| Total no pior caso (×1,22, abaixo) | | 7,6 | 21,1 |
+
+P(≥20 casos) sob Poisson no pior caso: 0,0001 na janela de 2 anos; 0,62 na de 5.
+
+O subconjunto com proteômica plasmática já medida (UKB-PPP, 54.219 pessoas,
+Sun et al. 2023, 10.1038/s41586-023-06592-6) teria, pela mesma proporção,
+~0,4 caso na janela de 2 anos.
+
+**Conferência externa.** O modelo prevê 42,7 óbitos por sCJD no UK Biobank até
+31/08/2024; o Showcase (versão ago/2025, campo 40001) lista 52 óbitos com causa
+básica CID-10 A81.0, que inclui todas as formas de CJD (genética, iatrogênica,
+variante). Razão observado/esperado ≤1,22: dentro da faixa fixada (30–100), e o
+pior caso acima multiplica tudo por 1,22 como se todo A81.0 fosse esporádico.
+
+## Leitura
+
+1. **Já existe quem olha esses casos.** O projeto 823929 do UK Biobank
+   (Simon Mead, UCL, desde 02/10/2025) analisa retrospectivamente os
+   participantes que morreram de sCJD, inclusive biomarcadores. Com ~3–4 casos
+   na janela de 2 anos, esse projeto pode descrever casos, mas não estimar
+   sensibilidade com precisão útil (com 4 casos, um IC 95% de Clopper-Pearson
+   para 4/4 positivos vai de 40% a 100%). Este cálculo serve para dimensionar
+   uma colaboração, não para repetir o trabalho deles.
+2. **A frente vira consórcio.** Só um consórcio de vários biobancos (UK
+   Biobank, CKB, FinnGen, All of Us, Estônia, HUNT, etc.) pode chegar a 20
+   casos, e só se a janela útil do biomarcador no sangue for de 5 anos ou mais.
+   Esse é o item 8 do plano mestre (consórcio federado), agora com número.
+3. **A janela biológica no sangue é desconhecida.** O dado de 2 anos vem de
+   RT-QuIC no líquor de portadores de E200K; biobancos guardam plasma/soro.
+   Se o sinal no sangue aparecer só meses antes, os casos úteis caem ainda mais.
+   Nada aqui prova que exista sinal pré-clínico no sangue na sCJD.
+
+## Limitações
+
+- Taxas da França aplicadas ao Reino Unido e à China; a incidência relatada na
+  China é menor, então os 2,6 casos da CKB são provavelmente superestimados.
+- Sem mortalidade competitiva e com taxa de 45–49 abaixo de 45: ambos inflam
+  o esperado (escolha deliberada, ver PLANO.md).
+- Idade uniforme dentro de cada década.
+- Só a amostra da linha de base (e o ressurvey de 2008 da CKB). Visitas
+  repetidas do UK Biobank não entraram por falta de número verificado; elas
+  somam pessoas mais velhas e podem acrescentar alguns casos, sem mudar a ordem
+  de grandeza (seriam precisas ~1 milhão de amostras repetidas aos 65 para
+  dobrar o total).
+- Duração de 4,1 meses é mediana; a variação muda o resultado em décimos.
+
+## Reproduzir
+
+```bash
+.venv/bin/python research/poder_preclinico/scripts/poder_preclinico.py research/poder_preclinico/resultados/poder.json
+.venv/bin/python -m pytest -q tests/test_poder_preclinico.py
+```
+
+Saídas: `resultados/poder.json` e `resultados/poder.txt`.
+
+## Fontes
+
+- Denouel et al. 2023, Eur J Epidemiol, 10.1007/s10654-023-01004-5, Tabela S1.
+- UK Biobank, "Our participants" e "Data providers and dates"; Showcase campos 40001, 40000 (consultados em 15/12/2026).
+- Chen et al. 2011, Int J Epidemiol, 10.1093/ije/dyr120, Tabela 1.
+- Série do Reino Unido 2011–2021, Age Ageing 2024, PMC11070723.
+- Mok et al. 2026, medRxiv, 10.64898/2026.11.03.26367164.
+- Projeto UK Biobank 823929 (página pública do projeto).

@@ -1,0 +1,26 @@
+Casos de sCJD esperados com amostra guardada antes do início (taxas da França)
+
+Janela de 2 anos:
+  UK Biobank                 3.53
+  China Kadoorie Biobank     2.59
+  CKB ressurvey 2008         0.10
+  total                      6.22
+
+Janela de 5 anos:
+  UK Biobank                 9.88
+  China Kadoorie Biobank     7.15
+  CKB ressurvey 2008         0.28
+  total                     17.30
+
+Conferência UK Biobank (seguimento até 31/08/2024): esperado 42.7 sCJD vs observado 52 óbitos A81.0 (todas as CJD); razão 1.22
+
+Pior caso: multiplicar pela razão acima (supõe que todo A81.0 é esporádico):
+  janela 2 anos:  7.58 casos; P(>=20 | Poisson) = 0.00013
+  janela 5 anos: 21.08 casos; P(>=20 | Poisson) = 0.62
+
+Pessoas a amostrar (mesma idade) para esperar 20 casos na janela:
+  idade 55: 2 anos  4.09 mi | 5 anos  1.55 mi
+  idade 65: 2 anos  1.37 mi | 5 anos  0.54 mi
+  idade 75: 2 anos  1.11 mi | 5 anos  0.45 mi
+
+Regra fixada (<20 na janela de 2 anos): PARAR -> colaboração
