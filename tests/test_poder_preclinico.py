@@ -64,6 +64,9 @@ def test_ancora_dos_numeros_publicados(tmp_path):
     assert novo['p_ao_menos_20']['5'] == pytest.approx(0.62, abs=0.005)
     assert novo['escala']['65']['2'] == pytest.approx(1.37e6, rel=0.005)
     assert novo['amostras_65_para_dobrar']['2'] == pytest.approx(426e3, rel=0.003)
+    assert novo['sensibilidade_janela_10']['total'] == pytest.approx(40.7, abs=0.05)
+    rel = (R / 'research/poder_preclinico/RELATORIO.md').read_text(encoding='utf-8')
+    assert f"{novo['sensibilidade_janela_10']['total']:.1f}".replace('.', ',') + ' casos' in rel
 
     def plano(d, pre=''):
         for k, v in d.items():
@@ -92,6 +95,10 @@ def test_numeros_do_texto_batem_com_o_calculo():
                  round(pc['5'])]
         it = iter(seq)
         assert all(n in it for n in ordem), (nome, ordem, seq)  # na ordem: 2 anos, 5 anos, esperado, observado, pior caso 5 anos
+        w10 = f"{g['sensibilidade_janela_10']['total']:.1f}"
+        assert (w10 if nome == 'README.md' else w10.replace('.', ',')) + ' ' in par[0], nome
+    achados = (R / 'FINDINGS.md').read_text(encoding='utf-8')
+    assert f"about {g['sensibilidade_janela_10']['total']:.1f} cases" in achados
     rel = open(R / 'research/poder_preclinico/RELATORIO.md', encoding='utf-8').read()
     br = lambda x, d=1: f'{x:.{d}f}'.replace('.', ',')
     linhas = {l.split('|')[1].strip(): [c.strip().strip('*') for c in l.split('|')[2:-1]]

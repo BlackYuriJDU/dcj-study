@@ -43,5 +43,11 @@
   "amostras_65_para_dobrar": {
     "2": 425916.87820904143,
     "5": 471131.2645923426
+  },
+  "sensibilidade_janela_10": {
+    "UK Biobank": 23.302655023255998,
+    "China Kadoorie Biobank": 16.72396522387512,
+    "CKB ressurvey 2008": 0.64568877083664,
+    "total": 40.672309017967756
   }
 }

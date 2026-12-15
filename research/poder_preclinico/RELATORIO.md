@@ -64,6 +64,11 @@ pior caso acima multiplica tudo por 1,22 como se todo A81.0 fosse esporádico.
    RT-QuIC no líquor de portadores de E200K; biobancos guardam plasma/soro.
    Se o sinal no sangue aparecer só meses antes, os casos úteis caem ainda mais.
    Nada aqui prova que exista sinal pré-clínico no sangue na sCJD.
+   No sentido oposto (ressalva levantada pela conferência cega 08): se o sinal
+   fosse detectável 10 anos antes do início, os dois biobancos somariam
+   40,7 casos esperados (limite superior, sem pior caso), e a conclusão
+   "não bastam" deixaria de valer. Ela depende, portanto, de o biomarcador não
+   ser detectável tão cedo, o que hoje também ninguém mostrou.
 
 ## Limitações
 
@@ -81,6 +86,15 @@ pior caso acima multiplica tudo por 1,22 como se todo A81.0 fosse esporádico.
   contar nas duas janelas. Por isso os totais são **limite superior** de casos
   distintos (o ressurvey soma só 0,10 e 0,28 caso, sem efeito na decisão).
 - Duração de 4,1 meses é mediana; a variação muda o resultado em décimos.
+
+## Conferência cega
+
+O pacote 08 (só os prompts, sem gabarito) foi rodado de forma independente no
+Claude Science em 15/12/2026. Os números bateram dentro da tolerância de 2%
+(ver `verificacao/08-poder-preclinico/` e `verificacao/CONCORDANCIA.md`). A
+conferência acrescentou a sensibilidade de 10 anos acima e lembrou que, se
+80–90% dos 52 óbitos A81.0 forem sCJD, a razão observado/esperado fica entre
+0,97 e 1,10.
 
 ## Reproduzir
 

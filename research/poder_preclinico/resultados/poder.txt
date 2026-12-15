@@ -24,6 +24,8 @@ Pessoas a amostrar (mesma idade) para esperar 20 casos na janela:
   idade 75: 2 anos  1.11 mi | 5 anos  0.45 mi
 
 Amostras extras aos 65 para dobrar o total: 2 anos 426 mil | 5 anos 471 mil
+
+Sensibilidade (janela de 10 anos, se o sinal existisse tão cedo): total 40.7 casos
 (Totais = limite superior de casos distintos: o ressurvey reamostra a linha de base.)
 
 Regra fixada (<20 na janela de 2 anos): PARAR -> colaboração

@@ -88,6 +88,10 @@ def main(out):
     res['p_ao_menos_20'] = {j: p_pelo_menos(20, res['recalibrado_pior_caso'][j]) for j in ('2', '5')}
     res['amostras_65_para_dobrar'] = {j: pessoas_para(res['janelas'][j]['total'], 65, int(j))
                                       for j in ('2', '5')}
+    # Sensibilidade sugerida pela conferência cega 08: sinal detectável 10 anos antes.
+    s10 = {k: esperado_janela(c, 10) for k, c in COORTES.items()}
+    s10['total'] = sum(s10.values())
+    res['sensibilidade_janela_10'] = s10
     for idade in (55, 65, 75):
         res['escala'][str(idade)] = {str(j): pessoas_para(20, idade, j) for j in (2, 5)}
     json.dump(res, open(out, 'w'), indent=2, ensure_ascii=False)
@@ -112,6 +116,8 @@ def main(out):
             p(f"  idade {idade}: 2 anos {d['2']/1e6:5.2f} mi | 5 anos {d['5']/1e6:5.2f} mi")
         a = res['amostras_65_para_dobrar']
         p(f"\nAmostras extras aos 65 para dobrar o total: 2 anos {a['2']/1e3:.0f} mil | 5 anos {a['5']/1e3:.0f} mil")
+        p(f"\nSensibilidade (janela de 10 anos, se o sinal existisse tão cedo): total"
+          f" {res['sensibilidade_janela_10']['total']:.1f} casos")
         p('(Totais = limite superior de casos distintos: o ressurvey reamostra a linha de base.)')
         f = res['janelas']['2']['total']
         p(f"\nRegra fixada (<20 na janela de 2 anos): {'PARAR -> colaboração' if f < 20 else 'SEGUIR'}")
