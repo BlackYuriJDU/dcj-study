@@ -1,0 +1,524 @@
+{
+  "versao": "1.0",
+  "gerado_em": "2026-12-15",
+  "fonte_catalogo": "research/catalogo_datasets_prionicas_CJD.md",
+  "regras": {
+    "deduplicacao": {
+      "A1": "5"
+    },
+    "linhas_divididas": {
+      "6": [
+        "GSE214373",
+        "GSE214374",
+        "GSE214376"
+      ]
+    },
+    "contagem": "25 linhas no catálogo; 24 após deduplicar A1; linha 6 vira 3 entradas → 26 entradas"
+  },
+  "entradas": [
+    {
+      "id": "GSE160208",
+      "linhas_catalogo": [
+        "1"
+      ],
+      "nome": "Expressão gênica em cérebro sCJD (NanoString)",
+      "tipo_dado": "transcriptomico_painel",
+      "formato": [
+        "processado",
+        "raw"
+      ],
+      "classe": "A",
+      "status": "ja_analisado_no_repo",
+      "especie": "Homo sapiens",
+      "n_catalogo": "47 amostras",
+      "escopo": "sCJD_humana",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE160208",
+      "pmid": "33375642",
+      "nota": "Analisado em pipeline/reports/relatorio_gse160208.md."
+    },
+    {
+      "id": "PRJEB57720",
+      "linhas_catalogo": [
+        "2"
+      ],
+      "nome": "WGS cérebro sCJD MM1/VV2 + controles",
+      "tipo_dado": "genomico_wgs",
+      "formato": [
+        "raw"
+      ],
+      "classe": "C",
+      "status": "inviavel_recursos",
+      "especie": "Homo sapiens",
+      "n_catalogo": "16 runs",
+      "escopo": "sCJD_humana",
+      "url": "https://www.ebi.ac.uk/ena/browser/view/PRJEB57720",
+      "pmid": "36517866",
+      "nota": "excede 30 GB de disco e 16 GB de RAM da VM de nuvem e exige ferramentas fora de requirements.txt; sem gasto autorizado"
+    },
+    {
+      "id": "GSE156994",
+      "linhas_catalogo": [
+        "3"
+      ],
+      "nome": "Metilação de DNA em sangue sCJD (EPIC)",
+      "tipo_dado": "epigenomico",
+      "formato": [
+        "raw",
+        "processado"
+      ],
+      "classe": "A",
+      "status": "ja_analisado_no_repo",
+      "especie": "Homo sapiens",
+      "n_catalogo": "219 amostras",
+      "escopo": "sCJD_humana",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE156994",
+      "pmid": "32918118",
+      "nota": "Reproduzido em research/execucao_onda1_v2.1/."
+    },
+    {
+      "id": "GSE140069",
+      "linhas_catalogo": [
+        "4"
+      ],
+      "nome": "miRNA sanguíneo sCJD",
+      "tipo_dado": "transcriptomico_smallrna",
+      "formato": [
+        "processado",
+        "raw"
+      ],
+      "classe": "A",
+      "status": "ja_analisado_no_repo",
+      "especie": "Homo sapiens",
+      "n_catalogo": "105 amostras",
+      "escopo": "sCJD_humana",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE140069",
+      "aliases": [
+        "SRP229077"
+      ],
+      "pmid": "32769986",
+      "nota": "Analisado em pipeline/reports/relatorio_gse140069.md."
+    },
+    {
+      "id": "GCST90001389",
+      "linhas_catalogo": [
+        "5",
+        "A1"
+      ],
+      "nome": "GWAS sCJD (estatísticas-resumo)",
+      "tipo_dado": "genomico_sumstats",
+      "formato": [
+        "processado"
+      ],
+      "classe": "A",
+      "status": "ja_analisado_no_repo",
+      "especie": "Homo sapiens",
+      "n_catalogo": "4.110 casos / 13.569 controles",
+      "escopo": "sCJD_humana",
+      "url": "https://www.ebi.ac.uk/gwas/studies/GCST90001389",
+      "pmid": "32949544",
+      "nota": "Linha A1 do catálogo é o link FTP do mesmo estudo: deduplicada."
+    },
+    {
+      "id": "GSE214373",
+      "linhas_catalogo": [
+        "6"
+      ],
+      "nome": "Cérebro humano priônico — subsérie humana",
+      "tipo_dado": "transcriptomico",
+      "formato": [
+        "processado",
+        "raw"
+      ],
+      "classe": "A",
+      "status": "plano_pre_registrado",
+      "especie": "Homo sapiens",
+      "n_catalogo": "35 amostras humanas (linha 6 inteira)",
+      "escopo": "sCJD_humana",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE214373",
+      "n_verificado": "14 amostras humanas: 5 sCJD / 9 controle",
+      "fonte_verificacao": "auditor (prompt do PR 0, 2026-12-15); GEO não rebaixado nesta sessão",
+      "nota": "Catálogo atribui 35 amostras humanas à linha 6 inteira; o número não vale para esta subsérie. Plano: planos/GSE214373.md."
+    },
+    {
+      "id": "GSE214374",
+      "linhas_catalogo": [
+        "6"
+      ],
+      "nome": "Cérebro humano priônico — subsérie de bibliotecas",
+      "tipo_dado": "transcriptomico",
+      "formato": [
+        "processado",
+        "raw"
+      ],
+      "classe": "B",
+      "status": "pendente_verificacao",
+      "especie": "Homo sapiens",
+      "n_catalogo": "35 amostras humanas (linha 6 inteira)",
+      "escopo": "sCJD_humana",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE214374",
+      "n_verificado": "6 bibliotecas humanas",
+      "fonte_verificacao": "auditor (prompt do PR 0, 2026-12-15); GEO não rebaixado nesta sessão",
+      "nota": "Classe B: 6 bibliotecas não sustentam desfecho primário por doador com MDE útil até que doadores e condição sejam confirmados."
+    },
+    {
+      "id": "GSE214376",
+      "linhas_catalogo": [
+        "6"
+      ],
+      "nome": "Supersérie de GSE214373 + GSE214374",
+      "tipo_dado": "supersérie",
+      "formato": [
+        "processado"
+      ],
+      "classe": "B",
+      "status": "superserie",
+      "especie": "Homo sapiens",
+      "n_catalogo": "35 amostras humanas (linha 6 inteira)",
+      "escopo": "sCJD_humana",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE214376",
+      "subseries": [
+        "GSE214373",
+        "GSE214374"
+      ],
+      "nota": "Supersérie: não é unidade de análise; cada subsérie entra separada. Contagem de amostras da supersérie não é somada para evitar dupla contagem."
+    },
+    {
+      "id": "PXD050656",
+      "linhas_catalogo": [
+        "7"
+      ],
+      "nome": "Proteômica MS de líquor priônico",
+      "tipo_dado": "proteomico",
+      "formato": [
+        "raw",
+        "processado"
+      ],
+      "classe": "B",
+      "status": "pendente_verificacao",
+      "especie": "Homo sapiens",
+      "n_catalogo": "não declarado",
+      "escopo": "a_confirmar",
+      "url": "https://www.ebi.ac.uk/pride/archive/projects/PXD050656",
+      "pmc": "PMC11552261",
+      "nota": "Composição (sCJD vs genético vs pré-sintomático) não confirmada; classe A só após verificar desenho no PRIDE."
+    },
+    {
+      "id": "GSE90977",
+      "linhas_catalogo": [
+        "8"
+      ],
+      "nome": "RNA-seq eixo calpaína-catepsina",
+      "tipo_dado": "transcriptomico",
+      "formato": [
+        "processado",
+        "raw"
+      ],
+      "classe": "C",
+      "status": "fora_de_escopo_especie",
+      "especie": "Mus musculus",
+      "n_catalogo": "16 amostras",
+      "escopo": "modelo_animal",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE90977",
+      "pmid": "28449707",
+      "n_verificado": "16 amostras, Mus musculus",
+      "fonte_verificacao": "auditor (prompt do PR 0, 2026-12-15) a partir do GEO oficial; segunda rota parcial: o resumo do PMID 28449707 cita um modelo de camundongo humanizado de sCJD",
+      "correcao": "Catálogo local lista como 'RNA-seq cérebro sCJD' humano; GEO oficial registra Mus musculus. Ver IMPACTO.md IMP-001."
+    },
+    {
+      "id": "GSE124571",
+      "linhas_catalogo": [
+        "9"
+      ],
+      "nome": "Tráfego vesicular desregulado em sCJD (array)",
+      "tipo_dado": "transcriptomico_array",
+      "formato": [
+        "processado",
+        "raw"
+      ],
+      "classe": "A",
+      "status": "plano_pre_registrado",
+      "especie": "Homo sapiens",
+      "n_catalogo": "21 amostras",
+      "escopo": "sCJD_humana",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE124571",
+      "pmid": "30446946",
+      "n_verificado": "21 amostras = 20 doadores + 1 réplica técnica ('replicate sCJD_2')",
+      "fonte_verificacao": "auditor (prompt do PR 0, 2026-12-15); segunda rota: resumo do PMID 30446946 declara 10 sCJD e 10 controles (córtex frontal)",
+      "nota": "Plano: planos/GSE124571.md."
+    },
+    {
+      "id": "HPA-PRNP",
+      "linhas_catalogo": [
+        "10"
+      ],
+      "nome": "Human Protein Atlas — PRNP",
+      "tipo_dado": "referencia_expressao",
+      "formato": [
+        "portal"
+      ],
+      "classe": "B",
+      "status": "referencia_controle",
+      "especie": "Homo sapiens",
+      "n_catalogo": "13 regiões cerebrais",
+      "escopo": "referencia_tecido_normal",
+      "url": "https://www.proteinatlas.org/ENSG00000171867-PRNP/brain",
+      "nota": "Sem sCJD; referência de tecido normal."
+    },
+    {
+      "id": "GTEx-PRNP",
+      "linhas_catalogo": [
+        "11"
+      ],
+      "nome": "GTEx Portal — PRNP em tecido normal",
+      "tipo_dado": "referencia_expressao",
+      "formato": [
+        "portal",
+        "processado"
+      ],
+      "classe": "B",
+      "status": "referencia_controle",
+      "especie": "Homo sapiens",
+      "n_catalogo": "~960 doadores",
+      "escopo": "referencia_tecido_normal",
+      "url": "https://gtexportal.org/home/",
+      "nota": "Genótipos individuais só via dbGaP (DUA): fora do censo aberto."
+    },
+    {
+      "id": "PRJNA309000",
+      "linhas_catalogo": [
+        "12"
+      ],
+      "nome": "WGS gCJD V180I (Coreia)",
+      "tipo_dado": "genomico_wgs",
+      "formato": [
+        "raw"
+      ],
+      "classe": "C",
+      "status": "comparador_genetico",
+      "especie": "Homo sapiens",
+      "n_catalogo": "5 runs",
+      "escopo": "prion_genetico",
+      "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA309000",
+      "nota": "Príon genético; controles sob permissão KCDC."
+    },
+    {
+      "id": "GSE40562",
+      "linhas_catalogo": [
+        "13"
+      ],
+      "nome": "Insônia familiar fatal (D178N)",
+      "tipo_dado": "transcriptomico_array",
+      "formato": [
+        "processado",
+        "raw"
+      ],
+      "classe": "C",
+      "status": "comparador_genetico",
+      "especie": "Homo sapiens",
+      "n_catalogo": "8 amostras",
+      "escopo": "prion_genetico",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE40562",
+      "pmid": "23430483",
+      "nota": "FFI: comparador genético fora do escopo de sCJD."
+    },
+    {
+      "id": "GSE30643",
+      "linhas_catalogo": [
+        "14"
+      ],
+      "nome": "gCJD G114V (córtex parietal)",
+      "tipo_dado": "transcriptomico_array",
+      "formato": [
+        "processado",
+        "raw"
+      ],
+      "classe": "C",
+      "status": "comparador_genetico",
+      "especie": "Homo sapiens",
+      "n_catalogo": "2 amostras",
+      "escopo": "prion_genetico",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE30643",
+      "nota": "gCJD, caso único + controle: comparador genético fora do escopo."
+    },
+    {
+      "id": "CDC-WONDER-MCD",
+      "linhas_catalogo": [
+        "15"
+      ],
+      "nome": "CDC WONDER — mortalidade por CJD",
+      "tipo_dado": "epidemiologico",
+      "formato": [
+        "agregado"
+      ],
+      "classe": "B",
+      "status": "agregado_descritivo",
+      "especie": "Homo sapiens",
+      "n_catalogo": "agregado EUA desde 1999",
+      "escopo": "vigilancia",
+      "url": "https://wonder.cdc.gov/mcd.html",
+      "nota": "403 para clientes automatizados (catálogo local)."
+    },
+    {
+      "id": "NPDPSC-tabelas",
+      "linhas_catalogo": [
+        "16"
+      ],
+      "nome": "NPDPSC — casos examinados por ano",
+      "tipo_dado": "epidemiologico",
+      "formato": [
+        "agregado"
+      ],
+      "classe": "B",
+      "status": "agregado_descritivo",
+      "especie": "Homo sapiens",
+      "n_catalogo": "tabelas anuais",
+      "escopo": "vigilancia",
+      "url": "https://case.edu/medicine/pathology/research/national-prion-disease-pathology-surveillance-center/cjd-surveillance/tables-cases-examined"
+    },
+    {
+      "id": "HealthInfobase-CJD",
+      "linhas_catalogo": [
+        "17"
+      ],
+      "nome": "Dashboard CJD — Health Infobase Canadá",
+      "tipo_dado": "epidemiologico",
+      "formato": [
+        "agregado"
+      ],
+      "classe": "B",
+      "status": "agregado_descritivo",
+      "especie": "Homo sapiens",
+      "n_catalogo": "séries nacionais",
+      "escopo": "vigilancia",
+      "url": "https://health-infobase.canada.ca/diseases/cjd/dashboard.html"
+    },
+    {
+      "id": "EuroCJD",
+      "linhas_catalogo": [
+        "18"
+      ],
+      "nome": "EuroCJD / Euronet-CJD",
+      "tipo_dado": "epidemiologico",
+      "formato": [
+        "sob_pedido"
+      ],
+      "classe": "B",
+      "status": "sob_pedido",
+      "especie": "Homo sapiens",
+      "n_catalogo": "coortes nacionais",
+      "escopo": "vigilancia",
+      "url": "https://www.ecdc.europa.eu/en/about-ecdc/partners-and-networks/disease-and-laboratory-networks/european-creutzfeldt-jakob-disease",
+      "nota": "Exige proposta formal: contato externo, fora do censo aberto."
+    },
+    {
+      "id": "UK-NCJDRSU-biobank",
+      "linhas_catalogo": [
+        "19"
+      ],
+      "nome": "National CJD Research Biobank (UK)",
+      "tipo_dado": "clinico_biobanco",
+      "formato": [
+        "sob_pedido"
+      ],
+      "classe": "B",
+      "status": "sob_pedido",
+      "especie": "Homo sapiens",
+      "n_catalogo": "coorte nacional",
+      "escopo": "sCJD_humana",
+      "url": "https://ojrd.biomedcentral.com/articles/10.1186/s13023-025-03703-6",
+      "nota": "Material Access Agreement: fora do censo aberto."
+    },
+    {
+      "id": "PRN100",
+      "linhas_catalogo": [
+        "20"
+      ],
+      "nome": "Ensaio PRN100 (anti-PrP)",
+      "tipo_dado": "clinico_ensaio",
+      "formato": [
+        "sob_pedido"
+      ],
+      "classe": "B",
+      "status": "sob_pedido",
+      "especie": "Homo sapiens",
+      "n_catalogo": "n=6",
+      "escopo": "sCJD_humana",
+      "url": "https://www.thelancet.com/article/S1474-4422(22)00082-5/fulltext",
+      "pmid": "35305340",
+      "nota": "Dados individuais só sob pedido; e é clínico: fora do escopo de inferência do censo."
+    },
+    {
+      "id": "mgh_prnp_freeze2",
+      "linhas_catalogo": [
+        "A2"
+      ],
+      "nome": "Biomarcadores pré-sintomáticos em portadores PRNP",
+      "tipo_dado": "biomarcadores_tabular",
+      "formato": [
+        "processado"
+      ],
+      "classe": "C",
+      "status": "comparador_genetico",
+      "especie": "Homo sapiens",
+      "n_catalogo": "~6 MB tabular",
+      "escopo": "prion_genetico",
+      "url": "https://github.com/ericminikel/mgh_prnp_freeze2",
+      "pmc": "PMC10775317",
+      "nota": "Príon genético: comparador fora do escopo de sCJD."
+    },
+    {
+      "id": "NCT05124392",
+      "linhas_catalogo": [
+        "A3"
+      ],
+      "nome": "OBSERVE — registro longitudinal",
+      "tipo_dado": "registro_ensaio",
+      "formato": [
+        "sem_dataset"
+      ],
+      "classe": "C",
+      "status": "sem_dataset",
+      "especie": "Homo sapiens",
+      "n_catalogo": "em recrutamento",
+      "escopo": "prion_genetico",
+      "url": "https://clinicaltrials.gov/study/NCT05124392",
+      "nota": "Sem dataset público; risco genético."
+    },
+    {
+      "id": "GSE198063",
+      "linhas_catalogo": [
+        "A4"
+      ],
+      "nome": "Vulnerabilidade neuronal em prion (TRAP/RiboTag)",
+      "tipo_dado": "transcriptomico",
+      "formato": [
+        "processado",
+        "raw"
+      ],
+      "classe": "C",
+      "status": "fora_de_escopo_especie",
+      "especie": "Mus musculus",
+      "n_catalogo": "159 amostras",
+      "escopo": "modelo_animal",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE198063"
+    },
+    {
+      "id": "GSE184767",
+      "linhas_catalogo": [
+        "A5"
+      ],
+      "nome": "Metilação global em SNC infectado por prion",
+      "tipo_dado": "epigenomico",
+      "formato": [
+        "processado",
+        "raw"
+      ],
+      "classe": "C",
+      "status": "fora_de_escopo_especie",
+      "especie": "Mus musculus",
+      "n_catalogo": "8 amostras",
+      "escopo": "modelo_animal",
+      "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184767"
+    }
+  ]
+}
