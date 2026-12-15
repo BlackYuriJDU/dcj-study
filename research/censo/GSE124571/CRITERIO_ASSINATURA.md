@@ -25,3 +25,11 @@ Logo, o critério do artigo **não é recuperável**. A assinatura é recomputad
 10. **Se a assinatura tiver menos de 5 genes**, ela é congelada assim mesmo e o relatório registra `teto_de_evidencia` para o PR 2.
 
 A contagem de genes que passam o item 5 é **descritiva** e não é comparável aos 333 do artigo (critério diferente).
+
+## Emenda 1 (2026-12-15, ainda antes de qualquer teste por sonda)
+
+**Motivo, verificado só na anotação, sem dados de expressão:** a tabela de plataforma GPL14951 dentro da família SOFT (`Platform_last_update_date` = Dec 22 2017) traz `goid 5768` em 234 sondas e `goid 5764` em 177, mas `goid 70062` (exossomo extracelular) em **0**. Com isso o item 7 excluiria um dos três termos do plano. O GEO não gera arquivo `annot` para GPL14951 (o diretório da plataforma só tem `miniml/` e `soft/`).
+
+**Mudança no item 7:** a anotação GO CC dos três termos vem do `gene2go.gz` do NCBI Gene (`https://ftp.ncbi.nlm.nih.gov/gene/DATA/gene2go.gz`, Last-Modified Mon, 14 Dec 2026 07:41:48 GMT, 1.409.822.033 bytes, sha256 `acbceb02f899782036e8445ae1feb58a9ca5d7f8436951d7746ddde0de242674`), filtrado para `tax_id` 9606 e `GO:0005768`, `GO:0005764`, `GO:0070062`. O extrato está versionado em `dados/gene2go_9606_GOCC_alvo.tsv`. A ligação sonda → gene usa `Entrez_Gene_ID` da tabela GPL14951. A anotação é direta (sem propagação pela hierarquia), como antes. A mesma fonte vale para os três termos; a coluna `Ontology_Component` do fabricante não é usada.
+
+Os demais itens ficam iguais.
