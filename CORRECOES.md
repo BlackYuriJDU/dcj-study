@@ -348,6 +348,23 @@ nas análises do repositório, que usam só β e EP:
   a orientação absoluta nem a causa da troca. A MAF não muda com a troca, então λ por faixa de MAF não é afetado; a
   colocalização usa só β e EP.
 
+## Apêndice A do dossiê e primeira passada do fine-mapping (2026-12-15)
+
+Dois itens remanescentes da triagem da issue #6, sem mudança de número publicado:
+
+- **Apêndice A do dossiê.** O script de verificação rápida das âncoras de colocalização
+  (`auditoria/DOSSIE_AUDITORIA_DCJ_STUDY.md`) mandava rodar `verifica_ancoras_coloc.py`, que não
+  existe como arquivo, e, salvo à mão, quebrava no passo do oráculo (`KeyError: 'PP4_colocR'`):
+  a saída do `coloc.abf` real ganhou uma linha `#` de versões no commit `52c0637`. O apêndice agora
+  diz para salvar o bloco antes de rodar; o script ignora linhas `#`, casa variantes por `pos_b37`
+  e imprime a diferença com dois algarismos (1.1e-16, antes 1.1102230246251565e-16). As seis
+  linhas de PP.H2–H4 não mudaram. `tests/test_dossie_apendice_a.py` extrai o bloco do dossiê, roda-o
+  e exige a saída esperada.
+- **`make relatorios-rede`.** A primeira passada de `finemap_ld.py` herdava `LD_POP` do shell; com
+  `LD_POP` exportado em EUR, as duas passadas rodavam em EUR e os relatórios de ALL não eram
+  regenerados. A primeira passada agora fixa `LD_POP=1000GENOMES:phase_3:ALL`, que já era o padrão
+  do script.
+
 ## Censo Público da sCJD: correção interna do PR 2 (registrada no PR 4, 2026-12-15)
 
 | Onde | Antes | Depois |

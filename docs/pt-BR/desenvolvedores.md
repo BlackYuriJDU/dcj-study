@@ -67,7 +67,7 @@ Existe exatamente uma implementação; um teste falha se algum script definir a 
 
 ```bash
 make install            # python3 -m venv .venv && pip install -r requirements.txt
-make test               # pytest tests/ -q -rs  (384 testes + testes do censo)
+make test               # pytest tests/ -q -rs  (387 testes + testes do censo)
 make dados-gwas         # obter_gwas.py: download de 188 MB, conferência de MD5
 make relatorios-offline # só dados versionados, sem rede
 make relatorios-gwas    # precisa do arquivo do GWAS, sem rede
@@ -91,7 +91,7 @@ Dependências fixadas (`requirements.txt`): openpyxl, matplotlib, reportlab, pys
 3. **Testes de texto** (`tests/test_textos.py`, `tests/test_consistencia_docs.py`) leem o manuscrito, os READMEs e o `CITATION.cff` e falham se um número central, um DOI ou uma ressalva obrigatória sumir — ou se uma afirmação retirada voltar.
 4. **Livro-razão de evidências** (`corpus/`): cada afirmação aponta para registros de evidência (`corpus/evidence/evidence.jsonl`) com arquivo, linha e SHA-256. `node corpus/validation/validate.mjs` falha fechado em qualquer divergência; `make_release.mjs --check` falha se houver desvio do manifesto de release.
 5. **CI** (`.github/workflows/ci.yml`, Python 3.13): instala as dependências fixadas, roda o pytest, roda os dois gates em Node e falha se algum teste for pulado.
-6. **Censo Público da sCJD** (`research/censo/`): cada pull request de dataset só pode tocar `research/censo/<ACC>/` e `tests/test_censo_<ACC>.py`; `python3 -I research/censo/scripts/gate_censo.py --acc <ACC>` roda a suíte inteira sem pulos, os validadores do corpus, a conferência do catálogo e a allowlist. Os planos ficam congelados por SHA-256 em `research/censo/PLANO.md`. Os testes do censo contam à parte dos 384 testes do núcleo. Ver [`research/censo/README.md`](../../research/censo/README.md).
+6. **Censo Público da sCJD** (`research/censo/`): cada pull request de dataset só pode tocar `research/censo/<ACC>/` e `tests/test_censo_<ACC>.py`; `python3 -I research/censo/scripts/gate_censo.py --acc <ACC>` roda a suíte inteira sem pulos, os validadores do corpus, a conferência do catálogo e a allowlist. Os planos ficam congelados por SHA-256 em `research/censo/PLANO.md`. Os testes do censo contam à parte dos 387 testes do núcleo. Ver [`research/censo/README.md`](../../research/censo/README.md).
 
 ## 5. Estrutura do repositório
 
