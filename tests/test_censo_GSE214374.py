@@ -14,6 +14,7 @@ import importlib.util
 import io
 import itertools
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -625,6 +626,64 @@ def test_limite_controles_e_revisao_por_ia(rel):
     assert '"low-level AD pathology or pathological ageing" (Queen Square Brain Bank)' in rel
     assert "Queen Square Brain Bank" in serie
     assert "foi feita por um subagente de IA em contexto limpo, não por uma pessoa" in rel
+
+
+def test_achados_todo_numero_recalculado(recalculo):
+    """Revisão do CodeRabbit no PR 3b: cada número decimal ou com separador de milhar do
+    ACHADOS.md tem de ser um valor recalculado aqui. Trocar +0,501 por +9,501 falha."""
+    out, _, _, _ = recalculo
+    ach = (BASE / "ACHADOS.md").read_text(encoding="utf-8")
+    p, r2 = out["primario"], out["sensibilidades"]["s2_ajuste_sexo_idade"]
+    c, pm = out["componentes_por_doador"], out["doadores_post_mortem"]
+    sx, q = out["qc"]["sexo"], out["qc"]
+    esperado = set()
+    add = lambda v, nd, sinal=False: esperado.update({fmt(v, nd), ("+" if v >= 0 else "") + fmt(v, nd)} if sinal
+                                                      else {fmt(v, nd)})
+    # primário, sensibilidade 2 e MDE (TE-1)
+    for v in (p["diff"], p["ic_inf"], p["ic_sup"], r2["coef"], r2["ic_inf"], r2["ic_sup"]):
+        add(v, 3, True)
+    add(r2["mde_dp_residual"], 3); add(out["mde_dp"], 3)
+    assert f"o coeficiente do grupo é +{fmt(r2['coef'], 3)}, com IC [{fmt(r2['ic_inf'], 3)}; {fmt(r2['ic_sup'], 3)}]" in ach
+    assert f"Δ = +{fmt(p['diff'], 3)}, IC [{fmt(p['ic_inf'], 3)}; {fmt(p['ic_sup'], 3)}]" in ach
+    # componentes (D2-1, D2-3)
+    d_up = np.mean([c[d]["media_z_up"] for d in pm[:10]]) - np.mean([c[d]["media_z_up"] for d in pm[10:]])
+    d_dn = np.mean([c[d]["media_z_down"] for d in pm[:10]]) - np.mean([c[d]["media_z_down"] for d in pm[10:]])
+    add(-d_dn, 3, True); add(p["diff"], 3, True)
+    outros = [c[d]["media_z_down"] for d in pm if d != "53846"]
+    for v in (c["53846"]["media_z_down"], min(outros), max(outros), c["56093"]["media_z_up"]):
+        add(v, 3, True)
+    assert (f"O componente down de 53846 vale {fmt(c['53846']['media_z_down'], 3)}, e nos outros doadores fica entre "
+            f"{fmt(min(outros), 3)} e {fmt(max(outros), 3)}") in ach
+    with open(CENSO / "GSE214373" / "resultados" / "resultados.json", encoding="utf-8") as fh:
+        up_pr2 = json.load(fh)["componentes_por_doador"]["56093"]["media_z_up"]
+    add(up_pr2, 3, True)
+    assert (f"o componente up de 56093 era {fmt(up_pr2, 3)} no bulk do PR 2 e aqui é "
+            f"+{fmt(c['56093']['media_z_up'], 3)}") in ach
+    # sexo de 56943 (D1-2)
+    hom = [d for d in sx if sx[d]["declarado"] == "M" and d != "56943"]
+    mul = [d for d in sx if sx[d]["declarado"] == "F"]
+    dif = {d: sx[d]["y_log2cpm"] - sx[d]["xist_log2cpm"] for d in sx}
+    for v in (sx["56943"]["xist_log2cpm"], sx["56943"]["y_log2cpm"],
+              max(sx[d]["xist_log2cpm"] for d in hom), max(sx[d]["y_log2cpm"] for d in mul),
+              min(sx[d]["xist_log2cpm"] for d in mul), min(sx[d]["y_log2cpm"] for d in hom),
+              min(dif[d] for d in hom), max(dif[d] for d in hom), max(dif[d] for d in mul), min(dif[d] for d in mul)):
+        add(v, 2, True)
+    # material e complexidade (D1-3) e contagens de 56943
+    for chave in ("n_nucleos", "contagens_totais", "genes_detectados"):
+        for lado in ("mediana_sCJD", "mediana_controle"):
+            v = q[chave][lado]
+            esperado.add(milhar(v, 0 if v == int(v) else 1))
+    with open(BASE / "resultados" / "nucleos_por_doador.tsv", newline="", encoding="utf-8") as fh:
+        tot = {r["doador"]: int(r["contagens_totais"]) for r in csv.DictReader(fh, delimiter="\t")}
+    esperado.add(milhar(tot["56943"]))
+    # AUC de idade e PMI (Emenda D, citadas no D1-3)
+    s, k = post_mortem()
+    esperado.add(fmt(auc([int(r["Age"]) for r in k], [int(r["Age"]) for r in s]), 2))
+    esperado.add(fmt(auc([pmi_horas(r["PMI"]) for r in s], [pmi_horas(r["PMI"]) for r in k]), 2))
+    achados = re.findall(r"[−+]?\d{1,3}(?:\.\d{3})+(?:,\d+)?|[−+]?\d+,\d+", ach)
+    assert len(achados) >= 35
+    sobra = [n for n in achados if n not in esperado]
+    assert not sobra, f"números do ACHADOS.md sem valor recalculado: {sobra}"
 
 def test_atlas_por_doador(recalculo):
     out, _, man, _ = recalculo
