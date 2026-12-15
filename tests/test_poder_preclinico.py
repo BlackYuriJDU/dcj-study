@@ -86,13 +86,22 @@ def test_numeros_do_texto_batem_com_o_calculo():
     for nome in ('README.md', 'README.pt-BR.md', 'README.es.md'):
         par = [l for l in open(R / nome, encoding='utf-8') if 'poder_preclinico/RELATORIO.md' in l]
         assert len(par) == 1, nome
-        nums = set(int(x) for x in re.findall(r'(?<![\d.,])(\d+)(?![\d.,])', par[0]))
-        assert inteiros <= nums, (nome, inteiros - nums)
+        seq = [int(x) for x in re.findall(r'(?<![\d.,])(\d+)(?![\d.,])', par[0])]
+        ordem = [round(j['2']['total']), round(j['5']['total']),
+                 round(g['conferencia_ukb']['esperado_scjd']), g['conferencia_ukb']['observado_cid_A81_0'],
+                 round(pc['5'])]
+        it = iter(seq)
+        assert all(n in it for n in ordem), (nome, ordem, seq)  # na ordem: 2 anos, 5 anos, esperado, observado, pior caso 5 anos
     rel = open(R / 'research/poder_preclinico/RELATORIO.md', encoding='utf-8').read()
     br = lambda x, d=1: f'{x:.{d}f}'.replace('.', ',')
-    for v in (j['2']['total'], j['5']['total'], pc['2'], pc['5'], j['2']['UK Biobank'],
-              j['5']['UK Biobank'], j['2']['China Kadoorie Biobank'], j['5']['China Kadoorie Biobank'],
-              g['conferencia_ukb']['esperado_scjd'], g['conferencia_ukb']['razao_obs_esp']):
-        d = 2 if v == g['conferencia_ukb']['razao_obs_esp'] else 1
+    linhas = {l.split('|')[1].strip(): [c.strip().strip('*') for c in l.split('|')[2:-1]]
+              for l in rel.splitlines() if l.startswith('| ') and '---' not in l}
+    cel = lambda chave: next(v for k, v in linhas.items() if k.startswith(chave))
+    assert cel('UK Biobank')[1:] == [br(j['2']['UK Biobank']), br(j['5']['UK Biobank'])]
+    assert cel('China Kadoorie')[1:] == [br(j['2']['China Kadoorie Biobank']), br(j['5']['China Kadoorie Biobank'])]
+    assert cel('CKB, ressurvey')[1:] == [br(j['2']['CKB ressurvey 2008']), br(j['5']['CKB ressurvey 2008'])]
+    assert cel('**Total**')[1:] == [br(j['2']['total']), br(j['5']['total'])]
+    assert cel('Total no pior caso')[1:] == [br(pc['2']), br(pc['5'])]
+    for v, d in ((g['conferencia_ukb']['esperado_scjd'], 1), (g['conferencia_ukb']['razao_obs_esp'], 2)):
         assert br(v, d) in rel, br(v, d)
     assert f"~{round(g['amostras_65_para_dobrar']['2'] / 1e3)} mil" in rel
