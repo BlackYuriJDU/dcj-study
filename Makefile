@@ -59,8 +59,9 @@ relatorios-gwas:
 # --- Precisa do GWAS E de rede (Ensembl REST, NCBI E-utilities) --------------
 # finemap_ld.py reescreve relatorio_finemap_loci.md e relatorio_lambda_gc.md;
 # crosscheck_coloc_R.py vem por último porque cita a massa do fine-mapping.
+# A primeira passada fixa ALL: um LD_POP exportado no shell faria as duas rodarem em EUR.
 relatorios-rede:
-	$(PY) $(S)/finemap_ld.py
+	LD_POP=1000GENOMES:phase_3:ALL $(PY) $(S)/finemap_ld.py
 	LD_POP=1000GENOMES:phase_3:EUR $(PY) $(S)/finemap_ld.py
 	$(PY) $(S)/valida_offset_grch38_grch37.py
 	$(PY) $(S)/crosscheck_coloc_R.py
