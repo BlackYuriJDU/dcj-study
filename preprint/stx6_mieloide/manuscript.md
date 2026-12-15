@@ -184,7 +184,8 @@ strand, *STX6* 3′ UTR). Its footprint contains 16 known variants. Only one is 
 frequency of 0.0002; the other 15 are absent from it. None can tag the GWAS lead, whose allele frequency is
 about 0.57, so a variant that disturbs probe hybridization is an unlikely explanation for the Fairfax result.
 Because the probe sits in the 3′ UTR, an effect of the risk haplotype on 3′-UTR use or polyadenylation would
-also appear as an eQTL on this probe; the check does not exclude that.
+also appear as an eQTL on this probe; the check does not exclude that. Nor does it exclude a probe artefact
+that is not a SNP, such as cross-hybridization.
 
 ### 3.5 Independent study: same direction, colocalization unresolved
 
@@ -233,7 +234,9 @@ chosen after seeing the data.
 **Limitations.**
 - All analyses use summary statistics and a 1000 Genomes European LD reference, not in-sample LD. The
   simulation assumes that sample LD equals reference LD.
-- Fairfax and Kim-Hellmuth are microarray studies with one probe in the 3′ UTR.
+- Fairfax and Kim-Hellmuth are microarray studies that measure *STX6* with the same probe, in the 3′ UTR. The
+  replication therefore cannot detect a probe artefact that is not a SNP, such as cross-hybridization; only the
+  RNA-seq datasets are free of it, and none of them is stimulated with LPS.
 - The stimulated datasets were chosen after seeing Open Targets, and the grid covers 19 datasets with 24
   settings each, so the one robust result was in effect pre-selected.
 - Conditions within a study share donors. Contrasts with ρ = 0 are conservative only if the correlation between
@@ -270,8 +273,10 @@ this manuscript against those files. *[Add the Zenodo DOI of the release used.]*
 author's direction. The author is responsible for the content. Analyses were checked as follows:
 - a pure-Python SuSiE-RSS and coloc implementation was compared with the R packages;
 - the multi-signal colocalization of the stimulated datasets and the Fairfax conditional analysis were re-run
-  blind by a second AI system from prompts without the answer key, and matched; the sensitivity grid, power
-  simulation, probe check and replication have not been re-run blind;
+  blind by a second AI system from prompts without the answer key, and matched; so were the probe check and the
+  Kim-Hellmuth replication, including allele coding and power (z, λ and coloc.abf within 0.005, power 0.38 vs
+  0.43 for coloc.susie and 0.59 vs 0.65 for coloc.abf, within Monte Carlo error); the 24-setting sensitivity grid
+  and the power simulations for the Fairfax and Nedelec datasets have not been re-run blind;
 - a separate adversarial review agent checked the code and results, and its findings are listed in the
   repository;
 - independent human review by a statistical geneticist is pending.

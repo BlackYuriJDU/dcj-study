@@ -13,6 +13,8 @@ Só biblioteca padrão. Lê:
   - verificacao/03-stx6-coloc-susie/resultados/*.csv  x  valores do GABARITO.md (PR #28)
   - verificacao/04-stx6-susie-estimulados/resultados/*.csv  x  research/onda2_stx6/resultado_susie.tsv (PR #31)
   - verificacao/05-stx6-fairfax-condicional/resultados/*.csv  x  research/onda2_stx6/resultado_condicional.tsv (PR #35)
+  - verificacao/07-stx6-kim-hellmuth/resultados/*.csv  x  research/onda2_stx6/nota/resultados/f_*.tsv (PR #39)
+O pacote 07 lê f_kh.tsv, f_kh_diag_alelos.tsv, f_kh_interacao.tsv, f_poder_kh.tsv e e_sonda.tsv.
 Sai com código 1 se algum valor passar da tolerância declarada no gabarito.
 """
 import csv
@@ -310,6 +312,62 @@ for k in sorted(nossoC):
     print(linha(f"{k[1]} − repouso ({k[0]}): z padronizado", nossoC[k], deles_c[k], 0.02))
 if len(nossoC) != 6:
     falhas.append("05: o repositório não tem os 6 contrastes padronizados")
+
+# ---------------------------------------------------------------- pacote 07
+print("\n## 07 · Replicação no Kim-Hellmuth 2017 (STX6, monócitos com LPS)\n")
+print("Compara o z no líder do GWAS (alelo de risco), o λ do SuSiE com a codificação por alelo menor, o coloc.abf "
+      "com sdY estimado, a correlação com estudos em repouso, o z da interação LPS − repouso e o poder. "
+      "Tolerâncias do GABARITO.md: ±0,05 em z, λ e PP; ±0,07 no poder (Monte Carlo).\n")
+print(CAB)
+NOTA07 = RAIZ / "research/onda2_stx6/nota/resultados"
+
+
+def tsv07(nome):
+    with open(NOTA07 / nome, encoding="utf-8") as f:
+        return [ln.rstrip("\n").split("\t") for ln in f if ln.strip()]
+
+
+def csv07(nome):
+    with open(V / "07-stx6-kim-hellmuth/resultados" / nome, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+COND07 = {"KH_ctrl": "ctrl", "KH_lps90": "lps90", "KH_lps6h": "lps6h"}
+kh = {r[0].split()[0]: r for r in tsv07("f_kh.tsv")[1:]}
+d06 = {d["condicao"]: d for d in csv07("06_susie_coloc_por_condicao.csv") if d["sem_ambiguas"] == "FALSE"}
+d06b = {d["condicao"]: d for d in csv07("06b_coloc_abf_sensibilidade_sdY.csv") if d["sdY_usado"] != "1"}
+lam = {r[0]: float(r[2]) for r in tsv07("f_kh_diag_alelos.tsv")[1:10] if r[1] == "MENOR"}
+for q, c in COND07.items():
+    if c not in d06 or c not in d06b or q not in kh:
+        falhas.append(f"07: {q} ausente")
+        continue
+    print(linha(f"{q}: z no líder (alelo de risco)", float(kh[q][2]), float(d06[c]["z_lider_alelo_risco"]), 0.05))
+    print(linha(f"{q}: λ (codificação alelo menor)", lam[q], float(d06[c]["lambda"]), 0.05))
+    print(linha(f"{q}: coloc.abf H4 (sdY estimado)", float(kh[q][11]), float(d06b[c]["H4"]), 0.05))
+# correlação com estudos em repouso, depois de recodificar
+diag = tsv07("f_kh_diag_alelos.tsv")
+quach = next(float(r[2]) for r in diag if len(r) > 2 and r[1].startswith("correlacao_z_com_QTD000409"))
+fx = next(float(r[4]) for r in diag[1:10] if r[0] == "KH_ctrl" and r[1] == "MENOR")
+d05b = {(d["condicao_KH"], d["estudo"]): float(d["r_z_apos_recodificar"]) for d in csv07("05b_sinal_global_apos_recodificar.csv")}
+print(linha("KH_ctrl: r com Quach repouso (QTD000409)", quach, d05b[("ctrl", "QTD000409")], 0.05))
+print(linha("KH_ctrl: r com Fairfax repouso (QTD000081)", fx, d05b[("ctrl", "QTD000081")], 0.05))
+# interação
+inter = {r[0].split()[0]: float(r[5]) for r in tsv07("f_kh_interacao.tsv")[1:]}
+d08 = {d["comparacao"].split()[0]: float(d["z"]) for d in csv07("08_teste_LPS_vs_repouso_no_lider.csv")}
+for q, c in (("KH_lps90", "lps90"), ("KH_lps6h", "lps6h")):
+    print(linha(f"{q} − repouso: z da interação (ρ = 0)", inter[q], d08[c], 0.05))
+# poder
+pod = tsv07("f_poder_kh.tsv")[1]
+d07 = csv07("07_poder_simulacao_n134.csv")[0]
+print(linha("Poder coloc.susie (H4 ≥ 0,8; n 134)", float(pod[4]), float(d07["poder_susie_H4_0_8"]), 0.07))
+print(linha("Poder coloc.abf (H4 ≥ 0,8; n 134)", float(pod[6]), float(d07["poder_abf_H4_0_8"]), 0.07))
+# sonda: nenhuma variante comum
+d02 = csv07("02_variantes_dbSNP_na_sonda.csv")
+comuns = [d for d in d02 if (d["MAF_global"] and float(d["MAF_global"]) >= 0.01)
+          or (d["max_MAF_europeu"] and float(d["max_MAF_europeu"]) >= 0.01)]
+nossa = [r for r in tsv07("e_sonda.tsv") if not r[0].startswith("#")][1:]  # sem o comentário e o cabeçalho
+print(linha("Sonda: variantes catalogadas nos 50 pb", len(nossa), len(d02), 0))
+print(linha("Sonda: variantes com MAF ≥ 0,01", 0, len(comuns), 0))
 
 print("\n## Resultado\n")
 if falhas:
