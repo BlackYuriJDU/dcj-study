@@ -91,12 +91,19 @@ def figura(legenda: str, caminho: str):
 def inline(t: str) -> str:
     t = sanear(t)
     t = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    # links primeiro, guardados à parte: ênfase e código não mexem no destino.
+    # Destino com um nível de parênteses equilibrados: https://x.org/a_(b)
+    links = []
+
+    def guarda(m):
+        links.append(m.group(2))
+        return f"\x00{len(links) - 1}\x01{m.group(1)}\x02"
+    t = re.sub(r"\[([^\]]+)\]\((https?://(?:[^()\s]|\([^()\s]*\))+)\)", guarda, t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
     t = re.sub(r"\*(.+?)\*", r"<i>\1</i>", t)
     t = re.sub(r"`(.+?)`", r"<font face='Courier'>\1</font>", t)
-    # destino com um nível de parênteses equilibrados: https://x.org/a_(b)
-    t = re.sub(r"\[([^\]]+)\]\((https?://(?:[^()\s]|\([^()\s]*\))+)\)",
-               r"<link href='\2' color='blue'>\1</link>", t)
+    t = re.sub(r"\x00(\d+)\x01(.*?)\x02",
+               lambda m: f"<link href='{links[int(m.group(1))]}' color='blue'>{m.group(2)}</link>", t)
     return t
 
 
@@ -203,4 +210,6 @@ if __name__ == "__main__":
         DST = Path(sys.argv[2]).resolve()
     elif len(sys.argv) != 1:
         sys.exit("uso: gera_preprint_pdf.py [ENTRADA.md SAIDA.pdf]")
+    if SRC == DST or DST.suffix.lower() != ".pdf":
+        sys.exit("a saída tem de ser um .pdf diferente da entrada")
     main()
