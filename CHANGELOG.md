@@ -11,6 +11,17 @@
 
 ---
 
+## 2026-12-16 — nota STX6 × mieloides: DOI do Zenodo da release v0.5.2
+
+- `preprint/stx6_mieloide/manuscript.md`: disponibilidade de dados cita a release usada,
+  v0.5.2, com o DOI de versão 10.5281/zenodo.25290687 (lido na página do registro no
+  Zenodo, snapshot do commit 74047c4). PDF regerado (7 páginas).
+- `CITATION.cff`: DOI de versão passa de v0.5.1 para v0.5.2 (o DOI-conceito não muda).
+- `pipeline/scripts/gera_preprint_pdf.py`: o destino do link é guardado antes de
+  `sanear()`, então ênfase e troca de caracteres não alteram a URL; `'` escapado no href.
+- Aceite: `python -m pytest tests/test_manuscrito_stx6.py tests/test_metadados_citacao.py -q`
+  e `make pdf-stx6`.
+
 ## 2026-12-15 — nota STX6 × mieloides: Discussão do autor e PDF para o medRxiv
 
 - `preprint/stx6_mieloide/manuscript.md`: Discussão, "Next test" e Conclusão do resumo

@@ -278,7 +278,8 @@ Benjamini–Hochberg where stated).
 **Data and code availability.** All inputs are public: GWAS Catalog GCST90001389, eQTL Catalogue release 8,
 ArrayExpress E-MTAB-5631, 1000 Genomes phase 3 and GEO GPL10558. Code, intermediate files and results are in
 https://github.com/BlackYuriJDU/dcj-study (`research/onda2_stx6/`). An automated test checks the main numbers in
-this manuscript against those files. *[Add the Zenodo DOI of the release used.]*
+this manuscript against those files. The release used for this manuscript (v0.5.2) is archived at Zenodo,
+https://doi.org/10.5281/zenodo.25290687.
 
 **Use of AI.** Code, analyses and text were developed with AI assistance (Claude, Anthropic) under the
 author's direction. The author is responsible for the content. The Discussion and Conclusions state the author's own
