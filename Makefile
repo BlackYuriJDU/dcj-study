@@ -6,6 +6,7 @@
 #   make relatorios     regenera TODOS os relatórios e figuras das análises
 #                       (= relatorios-offline + relatorios-gwas + relatorios-rede)
 #   make pdf            regenera o PDF do preprint
+#   make pdf-stx6       gera o PDF da nota STX6 × mieloides (medRxiv)
 #   make revisao        para revisores: refaz a coloc do STX6 (cérebro e mieloides)
 #                       e falha se algum número divergir do que está versionado
 #   make clean          remove só derivados não versionados (nunca dados)
@@ -14,7 +15,7 @@ PY := .venv/bin/python
 S  := pipeline/scripts
 
 .PHONY: install test dados-gwas dados-ld relatorios-susie poder-susie relatorios-offline-base conferir-dados relatorios relatorios-offline \
-        relatorios-gwas relatorios-rede pdf corpus aceite revisao clean
+        relatorios-gwas relatorios-rede pdf pdf-stx6 corpus aceite revisao clean
 
 install:
 	python3 -m venv .venv
@@ -87,6 +88,9 @@ poder-susie:
 
 pdf:
 	$(PY) $(S)/gera_preprint_pdf.py
+
+pdf-stx6:
+	$(PY) $(S)/gera_preprint_pdf.py preprint/stx6_mieloide/manuscript.md preprint/stx6_mieloide/manuscript.pdf
 
 # --- Para revisores (REVIEW.md): precisa do GWAS (baixado aqui) e não de rede -
 # Refaz a meta-coloc cerebral do STX6 (§4.6), a do KIAA1614 e a tabela do STX6
