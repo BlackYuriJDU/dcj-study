@@ -11,6 +11,17 @@
 
 ---
 
+## 2026-12-16 — comparação com a análise pública ssri-m do GSE124571 (descritivo)
+
+- `research/comparacao_ssri_m/`: compara a expressão diferencial do repositório
+  `ssri-m/Systems-Biology-of-Creutzfeldt-Jakob-Disease` (MIT, commit 303a2d8) com o censo.
+  Lá o limma roda sem log2 e a réplica técnica GSM3536990 conta como 11º caso; no critério
+  do censo, 858 dos 2560 genes dele passam e a direção concorda em 857. Reaproveita as
+  tabelas de pLDDT e DSSP do AlphaFold de PRNP (códon 129: pLDDT 85.12, fita β).
+  Tabelas copiadas com sha256 em `dados/MANIFESTO.tsv` e a licença do autor.
+- Contagem anunciada de testes do núcleo: 388 → 394 (READMEs, guias de desenvolvedor e `tests/test_docs_i18n.py`).
+- Aceite: `python -m pytest tests/test_comparacao_ssri_m.py tests/test_docs_i18n.py -q`.
+
 ## 2026-12-16 — nota STX6 × mieloides: DOI do Zenodo da release v0.5.2
 
 - `preprint/stx6_mieloide/manuscript.md`: disponibilidade de dados cita a release usada,
