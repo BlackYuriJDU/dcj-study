@@ -35,7 +35,7 @@ p = 0.011).
 
 **Conclusions.** The sCJD signal at *STX6* and an *STX6* eQTL in LPS-stimulated monocytes probably come from
 the same variant. This is not certain: the result comes from one dataset chosen after seeing a public resource, and
-the second study confirms only the direction. These data do not show that monocyte *STX6* is involved in the
+the second study supports only the direction, under an allele coding we inferred. These data do not show that monocyte *STX6* is involved in the
 disease, nor do they rule it out.
 
 ## 1. Introduction
@@ -256,7 +256,7 @@ cannot.
   Fairfax et al. (2014) and Nedelec et al. (2016) were not read.
 
 **Next test.** We would start by checking the measurement: quantifying *STX6* by RNA-seq in LPS-stimulated
-monocytes would rule out a probe artefact. LD from the study's own samples, instead of the 1000 Genomes
+monocytes would test whether the microarray result is a probe artefact. LD from the study's own samples, instead of the 1000 Genomes
 reference, would make the colocalization more reliable. Ideally, one new and larger study, with RNA-seq,
 genotypes of the same donors, documented allele coding and full summary statistics, would address all three at
 once.

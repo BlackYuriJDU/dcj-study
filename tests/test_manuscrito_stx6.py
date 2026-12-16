@@ -86,6 +86,8 @@ def test_z_no_lider_e_interacao(texto):
     ifn = linha(d, "contraste", "IFNγ")
     assert f"z = {menos(float(lps['z_estim']))}" in texto
     assert f"Fairfax LPS 2 h (z = {menos(float(lps['z_int(rho=0)']))})" in texto
+    # Discussão: z no líder do GWAS em repouso (Fairfax naive)
+    assert f"(Fairfax z = {menos(float(lps['z_naive']))};" in texto
     assert f"Fairfax IFNγ (z = {menos(float(ifn['z_int(rho=0)']))})" in texto
     estim = [float(r["z_estim"]) for r in d]
     assert max(estim) < 0

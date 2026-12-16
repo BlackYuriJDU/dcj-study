@@ -94,7 +94,9 @@ def inline(t: str) -> str:
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
     t = re.sub(r"\*(.+?)\*", r"<i>\1</i>", t)
     t = re.sub(r"`(.+?)`", r"<font face='Courier'>\1</font>", t)
-    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", r"<link href='\2' color='blue'>\1</link>", t)
+    # destino com um nível de parênteses equilibrados: https://x.org/a_(b)
+    t = re.sub(r"\[([^\]]+)\]\((https?://(?:[^()\s]|\([^()\s]*\))+)\)",
+               r"<link href='\2' color='blue'>\1</link>", t)
     return t
 
 
