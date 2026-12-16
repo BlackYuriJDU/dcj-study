@@ -14,6 +14,7 @@ import importlib.util
 import io
 import itertools
 import json
+import math
 import re
 from pathlib import Path
 
@@ -355,7 +356,7 @@ def _iguais(salvo, novo, caminho="$"):
             return [f"{caminho}: {len(salvo)} vs {len(novo)} itens"]
         return [d for i, (a, b) in enumerate(zip(salvo, novo)) for d in _iguais(a, b, f"{caminho}[{i}]")]
     if isinstance(salvo, float):
-        ok = salvo == novo or abs(salvo - novo) <= REL_FLOAT * max(abs(salvo), abs(novo))
+        ok = math.isclose(salvo, novo, rel_tol=REL_FLOAT, abs_tol=0.0)   # inf só bate com inf; nan nunca
         return [] if ok else [f"{caminho}: {salvo!r} vs {novo!r}"]
     return [] if salvo == novo else [f"{caminho}: {salvo!r} vs {novo!r}"]
 
