@@ -2,17 +2,6 @@
 
 **Arthur Araújo da Silva**: Litho Foundation, Brazil. ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
 
-*Draft for medRxiv (Genetic and Genomic Medicine). Version 0.2, 14 December 2026. Not submitted.*
-
-> **Before submission (author's checklist, delete from the posted version).** (1) Affiliation chosen by the
-> author on 14 Dec 2026: Litho Foundation. It is not a registered legal entity yet; say so if the screeners ask,
-> and do not describe it as registered or non-profit. (2) The
-> discussion and conclusions must be the author's own reading: openRxiv may decline preprints with
-> "entirely AI-generated discussion/conclusions". (3) Human review by a statistical geneticist is still
-> pending (repository issue #5). (4) A pure summary-statistic reanalysis may be redirected to bioRxiv
-> (Genetics); the cover letter should state the clinical motivation. (5) Most numbers below are checked
-> against the result files by `tests/test_manuscrito_stx6.py`.
-
 ## Abstract
 
 **Background.** The *STX6* locus is one of three replicated genetic risk loci for sporadic Creutzfeldt–Jakob
@@ -44,10 +33,10 @@ Whether the effect depends on the stimulus was inconclusive under the pre-specif
 conditional test suggested a larger effect after 2 h of LPS than at rest (0.36 SD; Benjamini–Hochberg
 p = 0.011).
 
-**Conclusions.** The sCJD signal at *STX6* and an *STX6* eQTL in LPS-stimulated monocytes probably share a
-causal variant. Certainty is low: the colocalization rests on one dataset selected after seeing a public
-resource, and the second study supports only the direction of the myeloid association. Colocalization does not
-show that monocyte *STX6* expression is involved in disease.
+**Conclusions.** The sCJD signal at *STX6* and an *STX6* eQTL in LPS-stimulated monocytes probably come from
+the same variant. This is not certain: the result comes from one dataset chosen after seeing a public resource, and
+the second study confirms only the direction. These data do not show that monocyte *STX6* is involved in the
+disease, nor do they rule it out.
 
 ## 1. Introduction
 
@@ -216,20 +205,38 @@ chosen after seeing the data.
 
 ## 4. Discussion
 
-*[Draft reading for the author to rewrite in his own words before posting.]*
+In one dataset, monocytes stimulated with LPS for 2 h (Fairfax et al., 2014), the sCJD signal at *STX6* and an
+*STX6* eQTL are much more likely to come from one shared variant than from two different ones: PP.H4 stayed
+between 0.82 and 0.98 in all 24 settings, with simulated power of 0.84. Two signals appear to point to a single
+source. How the dataset was chosen weakens this finding, although it does not invalidate it: we examined it
+after a public colocalization resource had already reported a signal there. Like a player who paid for a hint,
+we cannot present it as an independent discovery, and this is why the second study matters.
 
-1. The best-supported statement is narrow. In one dataset, selected after seeing a public resource, the sCJD
-   signal at *STX6* and an *STX6* eQTL in LPS-stimulated monocytes probably share a causal variant (low
-   certainty). There, the risk allele is associated with lower expression. The result holds across 24
-   colocalization settings, simulated power is adequate, and no common variant lies in the probe.
-2. The independent study supports only the direction of the myeloid association, and only under an allele
-   coding we inferred. Its null colocalization result carries almost no information, because it reproduced even
-   strong known eQTL weakly.
-3. Claims about a "response eQTL" are weaker still. They rest on a post hoc conditional test in one study, and
-   the test fixed in advance is inconclusive. In the second study the direction was the same at rest.
-4. Colocalization is not mediation, and nothing here shows that peripheral monocytes matter for sCJD. Higher
-   brain *STX6* (Jones et al., 2020; Küçükali et al., 2025) and lower stimulated-monocyte *STX6* could reflect
-   one regulatory variant acting differently across cell states.
+In these cells the risk allele was associated with lower *STX6* expression (z = −5.58), whereas in brain it was
+associated with higher expression (z = +6.54 to +10.00). Our preferred reading is that the same variant acts
+differently depending on the cell and its environment: the allele is the same, but the context changes the
+outcome. A measurement explanation cannot be excluded, however. Brain expression was measured by RNA-seq,
+whereas both monocyte studies used one microarray probe in the *STX6* 3′ UTR.
+
+The independent study (Kim-Hellmuth et al., 2017) supports only the direction. With the allele coding we
+inferred, the risk allele was again associated with lower *STX6* after 90 min of LPS (z = −2.64), but also at
+rest (z = −1.61). The analysis was sound, but the sample was small (n = 134), the allele coding was not
+documented in the source, and the planned orientation check failed, so the coding had to be inferred.
+Colocalization could not be evaluated, and the study reproduced known eQTL more weakly than expected, so its
+null colocalization result carries almost no information.
+
+The data do not show that the effect depends on the stimulus. The test fixed in advance was inconclusive: no
+stimulus − rest contrast reached |z| ≥ 3, and in the second study the contrast between 90 min of LPS and rest
+was z = −1.27. At the GWAS lead the risk allele was already associated with lower expression at rest (Fairfax
+z = −3.76; Kim-Hellmuth z = −1.61). A post hoc conditional test suggested a larger effect after 2 h of LPS
+(0.36 SD; Benjamini–Hochberg p = 0.011), but a test chosen after seeing the data needs confirmation in new data.
+
+Colocalization is not mediation, and these results do not show that monocyte *STX6* has a role in sCJD. The
+strongest evidence remains in brain: the risk haplotype is associated with higher brain *STX6* (Jones et al.,
+2020), the brain eQTL lies in oligodendrocytes (Küçükali et al., 2025), and syntaxin-6 changes how cells handle
+prions (Hill et al., 2025). Still, we think blood cells are worth studying further: they are easy to sample, a
+link has not been ruled out, and a future independent reanalysis with better data may show what these data
+cannot.
 
 **Limitations.**
 - All analyses use summary statistics and a 1000 Genomes European LD reference, not in-sample LD. The
@@ -248,8 +255,11 @@ chosen after seeing the data.
 - The literature search (PubMed, OpenAlex; 14 December 2026) was not systematic, and supplements of
   Fairfax et al. (2014) and Nedelec et al. (2016) were not read.
 
-**Next test.** A larger LPS-stimulated monocyte eQTL study with documented allele coding and full summary
-statistics, or in-sample LD for the existing ones, would decide the colocalization in a second cohort.
+**Next test.** We would start by checking the measurement: quantifying *STX6* by RNA-seq in LPS-stimulated
+monocytes would rule out a probe artefact. LD from the study's own samples, instead of the 1000 Genomes
+reference, would make the colocalization more reliable. Ideally, one new and larger study, with RNA-seq,
+genotypes of the same donors, documented allele coding and full summary statistics, would address all three at
+once.
 
 ## Declarations
 
@@ -271,7 +281,8 @@ https://github.com/BlackYuriJDU/dcj-study (`research/onda2_stx6/`). An automated
 this manuscript against those files. *[Add the Zenodo DOI of the release used.]*
 
 **Use of AI.** Code, analyses and text were developed with AI assistance (Claude, Anthropic) under the
-author's direction. The author is responsible for the content. Analyses were checked as follows:
+author's direction. The author is responsible for the content. The Discussion and Conclusions state the author's own
+interpretation, written in Portuguese and translated into English with AI assistance. Analyses were checked as follows:
 - a pure-Python SuSiE-RSS and coloc implementation was compared with the R packages;
 - the multi-signal colocalization of the stimulated datasets and the Fairfax conditional analysis were re-run
   blind by a second AI system from prompts without the answer key, and matched; so were the probe check and the
