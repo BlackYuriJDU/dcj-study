@@ -2,7 +2,13 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22164909.svg)](https://doi.org/10.5281/zenodo.22164909)
 [![CI](https://github.com/BlackYuriJDU/dcj-study/actions/workflows/ci.yml/badge.svg)](https://github.com/BlackYuriJDU/dcj-study/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python: 3.13](https://img.shields.io/static/v1?label=Python&message=3.13&color=007ec6&labelColor=555)](requirements.txt)
+[![R: 4.5 · coloc · susieR](https://img.shields.io/static/v1?label=R&message=4.5%20%C2%B7%20coloc%20%C2%B7%20susieR&color=276dc3&labelColor=555)](.github/workflows/oraculo-r.yml)
+[![Platform: Linux · GitHub Actions](https://img.shields.io/static/v1?label=Platform&message=Linux%20%C2%B7%20GitHub%20Actions&color=fe7d37&labelColor=555)](.github/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/static/v1?label=License&message=MIT&color=4c1&labelColor=555)](LICENSE)
+[![Bioinformatics: Statistical genetics](https://img.shields.io/static/v1?label=Bioinformatics&message=Statistical%20genetics&color=4c1&labelColor=555)](docs/en/scientists.md)
+[![Data: public only](https://img.shields.io/static/v1?label=Data&message=public%20only&color=4c1&labelColor=555)](docs/en/scientists.md)
+[![Reproducible: Yes](https://img.shields.io/static/v1?label=Reproducible&message=Yes&color=4c1&labelColor=555)](docs/en/developers.md)
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md)
 

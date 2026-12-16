@@ -22,6 +22,17 @@
 - Contagem anunciada de testes do núcleo: 388 → 394 (READMEs, guias de desenvolvedor e `tests/test_docs_i18n.py`).
 - Aceite: `python -m pytest tests/test_comparacao_ssri_m.py tests/test_docs_i18n.py -q`.
 
+## 2026-12-16 — selos no topo dos três READMEs
+
+- `README.md`, `README.pt-BR.md`, `README.es.md`: o selo de licença antigo virou uma
+  linha de selos no estilo rótulo/valor: Python 3.13 (versão do CI e do
+  `requirements.txt`), R 4.5 com coloc e susieR (workflow `oraculo-r.yml`),
+  Linux · GitHub Actions, licença MIT, genética estatística, só dados públicos e
+  reprodutível (ligado ao guia de desenvolvedores). Cada selo liga a um arquivo
+  do repositório que o comprova. Nenhum número mudou.
+- Aceite: `python -m pytest tests/test_docs_i18n.py tests/test_consistencia_docs.py -q`
+  (links relativos dos READMEs existem; selo do DOI presente).
+
 ## 2026-12-16 — nota STX6 × mieloides: DOI do Zenodo da release v0.5.2
 
 - `preprint/stx6_mieloide/manuscript.md`: disponibilidade de dados cita a release usada,
