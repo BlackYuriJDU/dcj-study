@@ -330,10 +330,45 @@ def test_tar_e_pseudobulk_versionado():
         assert r["zeros_explicitos"] == "1"
 
 
+# Tolerância relativa para floats no JSON salvo. O recálculo não é idêntico bit a
+# bit entre máquinas: em 16/12/2026 (run 49792756608, commit 74047c4) o mesmo
+# código deu t = 1.3003249203410487 no runner do CI e 1.3003249203410485 no JSON
+# salvo, diferença no último dígito (~1e-16 relativo). A comparação byte a byte
+# virou CI vermelho sem nenhum número ter mudado. 1e-12 continua pegando qualquer
+# mudança real de resultado e é a mesma ordem usada contra o PR 2 (abs=1e-12).
+REL_FLOAT = 1e-12
+
+
+def _iguais(salvo, novo, caminho="$"):
+    """Mesma estrutura, mesma ordem de chaves, mesmos tipos; strings, ints e bools
+    exatos; floats dentro de REL_FLOAT. Devolve a lista de divergências."""
+    if type(salvo) is not type(novo):
+        if {type(salvo), type(novo)} == {int, float}:     # 2.0 salvo como 2, ou vice-versa
+            return [f"{caminho}: int/float ({salvo!r} vs {novo!r})"]
+        return [f"{caminho}: tipo {type(salvo).__name__} vs {type(novo).__name__}"]
+    if isinstance(salvo, dict):
+        if list(salvo) != list(novo):
+            return [f"{caminho}: chaves {list(salvo)} vs {list(novo)}"]
+        return [d for k in salvo for d in _iguais(salvo[k], novo[k], f"{caminho}.{k}")]
+    if isinstance(salvo, list):
+        if len(salvo) != len(novo):
+            return [f"{caminho}: {len(salvo)} vs {len(novo)} itens"]
+        return [d for i, (a, b) in enumerate(zip(salvo, novo)) for d in _iguais(a, b, f"{caminho}[{i}]")]
+    if isinstance(salvo, float):
+        ok = salvo == novo or abs(salvo - novo) <= REL_FLOAT * max(abs(salvo), abs(novo))
+        return [] if ok else [f"{caminho}: {salvo!r} vs {novo!r}"]
+    return [] if salvo == novo else [f"{caminho}: {salvo!r} vs {novo!r}"]
+
+
 def test_resultados_versionados_iguais_ao_recalculo(recalculo):
     out, _, _, _ = recalculo
-    salvo = (BASE / "resultados" / "resultados.json").read_text(encoding="utf-8")
-    assert salvo == json.dumps(out, indent=1, ensure_ascii=False) + "\n"      # o JSON inteiro
+    texto = (BASE / "resultados" / "resultados.json").read_text(encoding="utf-8")
+    salvo = json.loads(texto)
+    # o JSON inteiro: estrutura, ordem, textos e inteiros exatos; floats até REL_FLOAT
+    novo = json.loads(json.dumps(out, ensure_ascii=False))
+    divergencias = _iguais(salvo, novo)
+    assert not divergencias, "resultados.json diverge do recálculo:\n" + "\n".join(divergencias[:20])
+    assert texto == json.dumps(salvo, indent=1, ensure_ascii=False) + "\n"   # formato canônico
     with open(BASE / "resultados" / "escores_por_doador.tsv", newline="", encoding="utf-8") as fh:
         linhas = list(csv.DictReader(fh, delimiter="\t"))
     assert len(linhas) == 26
