@@ -2,7 +2,13 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22164909.svg)](https://doi.org/10.5281/zenodo.22164909)
 [![CI](https://github.com/BlackYuriJDU/dcj-study/actions/workflows/ci.yml/badge.svg)](https://github.com/BlackYuriJDU/dcj-study/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python: 3.13](https://img.shields.io/static/v1?label=Python&message=3.13&color=007ec6&labelColor=555)](requirements.txt)
+[![R: 4.5 · coloc · susieR](https://img.shields.io/static/v1?label=R&message=4.5%20%C2%B7%20coloc%20%C2%B7%20susieR&color=276dc3&labelColor=555)](.github/workflows/oraculo-r.yml)
+[![Platform: Linux · GitHub Actions](https://img.shields.io/static/v1?label=Platform&message=Linux%20%C2%B7%20GitHub%20Actions&color=fe7d37&labelColor=555)](.github/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/static/v1?label=License&message=MIT&color=4c1&labelColor=555)](LICENSE)
+[![Bioinformatics: Statistical genetics](https://img.shields.io/static/v1?label=Bioinformatics&message=Statistical%20genetics&color=4c1&labelColor=555)](docs/en/scientists.md)
+[![Data: public only](https://img.shields.io/static/v1?label=Data&message=public%20only&color=4c1&labelColor=555)](docs/en/scientists.md)
+[![Reproducible: Yes](https://img.shields.io/static/v1?label=Reproducible&message=Yes&color=4c1&labelColor=555)](docs/en/developers.md)
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md)
 
@@ -39,7 +45,7 @@ The same three guides exist in [Português](docs/pt-BR/) and [Español](docs/es/
 | STX6 × brain eQTL colocalization (5 cohorts; 2,009 samples) | **PP.H4 = 0.98** with default `coloc` priors; 0.83 with p12 = 1e-6 |
 | Brain expression (GSE160208) | 441 of 742 estimable genes at FDR < 0.05 |
 | Blood miRNA (GSE140069) | 89 → 1 significant after adjustment for age, sex and RIN |
-| Tests | 387 core (census tests in `research/censo/` counted apart), none skipped in CI |
+| Tests | 388 core (census tests in `research/censo/` counted apart), none skipped in CI |
 
 **Colocalization is not mediation.** PP.H4 = 0.98 supports one causal variant shared by sCJD risk and STX6 expression, under a single-causal-variant model. It does not show that STX6 expression causes the disease, and it reproduces — it does not discover — what Jones et al. (2020) and Küçükali et al. (2025) published.
 
@@ -49,7 +55,7 @@ v0.4 said the STX6 signal did **not** colocalize with brain STX6 expression (H3 
 
 ## Wave 2 (December 2026, exploratory)
 
-New analyses after v0.5, not yet in the preprint. Each one was re-run blind by an independent second analysis, which reproduced the numbers, except two items in the STX6 row: the 24-setting SuSiE grid and the Kim-Hellmuth replication, whose blind re-runs are still pending.
+New analyses after v0.5, not yet in the preprint. Each one was re-run blind by an independent second analysis, which reproduced the numbers, except these parts of the STX6 row, whose blind re-runs are still pending: the 24-setting SuSiE grid and the power simulations for the Fairfax and Nedelec datasets. The probe check and the Kim-Hellmuth replication were re-run blind and matched ([`verificacao/07`](verificacao/07-stx6-kim-hellmuth/)).
 
 | Question | Answer | Report |
 |---|---|---|
@@ -71,7 +77,7 @@ Python 3.12+ and about 1 GB of disk.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + pinned requirements.txt
-make test                    # 387 tests + census tests; CI fails if any is skipped
+make test                    # 388 tests + census tests; CI fails if any is skipped
 make dados-gwas              # downloads the GWAS (188 MB) and checks its MD5
 make relatorios-offline      # brain + blood analyses, no network needed
 make relatorios-gwas         # GWAS QC and colocalization

@@ -2,7 +2,13 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22164909.svg)](https://doi.org/10.5281/zenodo.22164909)
 [![CI](https://github.com/BlackYuriJDU/dcj-study/actions/workflows/ci.yml/badge.svg)](https://github.com/BlackYuriJDU/dcj-study/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python: 3.13](https://img.shields.io/static/v1?label=Python&message=3.13&color=007ec6&labelColor=555)](requirements.txt)
+[![R: 4.5 · coloc · susieR](https://img.shields.io/static/v1?label=R&message=4.5%20%C2%B7%20coloc%20%C2%B7%20susieR&color=276dc3&labelColor=555)](.github/workflows/oraculo-r.yml)
+[![Plataforma: Linux · GitHub Actions](https://img.shields.io/static/v1?label=Plataforma&message=Linux%20%C2%B7%20GitHub%20Actions&color=fe7d37&labelColor=555)](.github/workflows/ci.yml)
+[![Licencia: MIT](https://img.shields.io/static/v1?label=Licencia&message=MIT&color=4c1&labelColor=555)](LICENSE)
+[![Bioinformática: Genética estadística](https://img.shields.io/static/v1?label=Bioinform%C3%A1tica&message=Gen%C3%A9tica%20estad%C3%ADstica&color=4c1&labelColor=555)](docs/es/cientificos.md)
+[![Datos: solo públicos](https://img.shields.io/static/v1?label=Datos&message=solo%20p%C3%BAblicos&color=4c1&labelColor=555)](docs/es/cientificos.md)
+[![Reproducible: Sí](https://img.shields.io/static/v1?label=Reproducible&message=S%C3%AD&color=4c1&labelColor=555)](docs/es/desarrolladores.md)
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · **Español**
 
@@ -39,7 +45,7 @@ Las mismas tres guías existen en [English](docs/en/) y [Português](docs/pt-BR/
 | Colocalización STX6 × eQTL cerebral (5 cohortes; 2,009 muestras) | **PP.H4 = 0.98** con los priors por defecto de `coloc`; 0.83 con p12 = 1e-6 |
 | Expresión cerebral (GSE160208) | 441 de 742 genes estimables con FDR < 0.05 |
 | miARN en sangre (GSE140069) | 89 → 1 significativo tras ajustar por edad, sexo y RIN |
-| Pruebas | 387 del núcleo (pruebas del censo en `research/censo/` contadas aparte), ninguna omitida en CI |
+| Pruebas | 388 del núcleo (pruebas del censo en `research/censo/` contadas aparte), ninguna omitida en CI |
 
 **Colocalización no es mediación.** PP.H4 = 0.98 respalda una variante causal compartida entre el riesgo de ECJ y la expresión de STX6, bajo un modelo de una sola variante causal. No demuestra que la expresión de STX6 cause la enfermedad, y reproduce —no descubre— lo que Jones et al. (2020) y Küçükali et al. (2025) ya publicaron.
 
@@ -49,7 +55,7 @@ La v0.4 afirmaba que la señal de STX6 **no** colocalizaba con la expresión de 
 
 ## Ola 2 (diciembre de 2026, exploratoria)
 
-Análisis nuevos posteriores a la v0.5, todavía fuera del preprint. Cada uno fue rehecho a ciegas por un segundo análisis independiente, que reprodujo los números, salvo dos elementos de la fila de STX6: la rejilla de 24 configuraciones de SuSiE y la replicación en Kim-Hellmuth, cuyas comprobaciones a ciegas siguen pendientes.
+Análisis nuevos posteriores a la v0.5, todavía fuera del preprint. Cada uno fue rehecho a ciegas por un segundo análisis independiente, que reprodujo los números, salvo estas partes de la fila de STX6, cuyas comprobaciones a ciegas siguen pendientes: la rejilla de 24 configuraciones de SuSiE y las simulaciones de poder de los conjuntos de Fairfax y Nedelec. La comprobación de la sonda y la replicación en Kim-Hellmuth se rehicieron a ciegas y coincidieron ([`verificacao/07`](verificacao/07-stx6-kim-hellmuth/)).
 
 | Pregunta | Respuesta | Informe |
 |---|---|---|
@@ -71,7 +77,7 @@ Python 3.12+ y cerca de 1 GB de disco.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + requirements.txt con versiones fijadas
-make test                    # 387 pruebas + pruebas del censo; el CI falla si alguna se omite
+make test                    # 388 pruebas + pruebas del censo; el CI falla si alguna se omite
 make dados-gwas              # descarga el GWAS (188 MB) y verifica el MD5
 make relatorios-offline      # análisis de cerebro y sangre, sin red
 make relatorios-gwas         # control de calidad del GWAS y colocalización

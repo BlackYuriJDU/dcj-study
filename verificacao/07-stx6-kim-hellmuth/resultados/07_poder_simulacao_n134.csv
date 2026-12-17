@@ -1,0 +1,3 @@
+cenario,n_sim,poder_abf_H4_0_8,IC95_abf,poder_susie_H4_0_8,IC95_susie,frac_com_CS_eqtl,mediana_abf_H4
+efeito fixo = Fairfax LPS 2 h escalado,500,0.586,0.541–0.63,0.376,0.333–0.42,0.382,0.855947783886933
+efeito com incerteza do Fairfax,500,0.58,0.535–0.624,0.404,0.361–0.448,0.414,0.870799549077029

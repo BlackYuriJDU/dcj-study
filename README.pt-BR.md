@@ -2,7 +2,13 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22164909.svg)](https://doi.org/10.5281/zenodo.22164909)
 [![CI](https://github.com/BlackYuriJDU/dcj-study/actions/workflows/ci.yml/badge.svg)](https://github.com/BlackYuriJDU/dcj-study/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python: 3.13](https://img.shields.io/static/v1?label=Python&message=3.13&color=007ec6&labelColor=555)](requirements.txt)
+[![R: 4.5 · coloc · susieR](https://img.shields.io/static/v1?label=R&message=4.5%20%C2%B7%20coloc%20%C2%B7%20susieR&color=276dc3&labelColor=555)](.github/workflows/oraculo-r.yml)
+[![Plataforma: Linux · GitHub Actions](https://img.shields.io/static/v1?label=Plataforma&message=Linux%20%C2%B7%20GitHub%20Actions&color=fe7d37&labelColor=555)](.github/workflows/ci.yml)
+[![Licença: MIT](https://img.shields.io/static/v1?label=Licen%C3%A7a&message=MIT&color=4c1&labelColor=555)](LICENSE)
+[![Bioinformática: Genética estatística](https://img.shields.io/static/v1?label=Bioinform%C3%A1tica&message=Gen%C3%A9tica%20estat%C3%ADstica&color=4c1&labelColor=555)](docs/pt-BR/cientistas.md)
+[![Dados: só públicos](https://img.shields.io/static/v1?label=Dados&message=s%C3%B3%20p%C3%BAblicos&color=4c1&labelColor=555)](docs/pt-BR/cientistas.md)
+[![Reprodutível: Sim](https://img.shields.io/static/v1?label=Reprodut%C3%ADvel&message=Sim&color=4c1&labelColor=555)](docs/pt-BR/desenvolvedores.md)
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md)
 
@@ -39,7 +45,7 @@ Os mesmos três guias existem em [English](docs/en/) e [Español](docs/es/).
 | Colocalização STX6 × eQTL cerebral (5 coortes; 2.009 amostras) | **PP.H4 = 0,98** com os priors padrão do `coloc`; 0,83 com p12 = 1e-6 |
 | Expressão cerebral (GSE160208) | 441 de 742 genes estimáveis com FDR < 0,05 |
 | miRNA no sangue (GSE140069) | 89 → 1 significativo após ajuste por idade, sexo e RIN |
-| Testes | 387 do núcleo (testes do censo em `research/censo/` contados à parte), nenhum pulado no CI |
+| Testes | 388 do núcleo (testes do censo em `research/censo/` contados à parte), nenhum pulado no CI |
 
 **Colocalização não é mediação.** PP.H4 = 0,98 sustenta uma variante causal compartilhada entre o risco de DCJ e a expressão de STX6, sob um modelo de uma variante causal. Não mostra que a expressão de STX6 causa a doença, e reproduz — não descobre — o que Jones et al. (2020) e Küçükali et al. (2025) já publicaram.
 
@@ -49,7 +55,7 @@ A v0.4 afirmava que o sinal de STX6 **não** colocalizava com a expressão de ST
 
 ## Onda 2 (dezembro de 2026, exploratória)
 
-Análises novas depois da v0.5, ainda fora do preprint. Cada uma foi refeita às cegas por uma segunda análise independente, que reproduziu os números, menos dois itens da linha de STX6: a grade de 24 configurações do SuSiE e a replicação no Kim-Hellmuth, cujas conferências cegas ainda estão pendentes.
+Análises novas depois da v0.5, ainda fora do preprint. Cada uma foi refeita às cegas por uma segunda análise independente, que reproduziu os números, menos estas partes da linha de STX6, cujas conferências cegas ainda estão pendentes: a grade de 24 configurações do SuSiE e as simulações de poder dos conjuntos do Fairfax e do Nedelec. A checagem da sonda e a replicação no Kim-Hellmuth foram refeitas às cegas e bateram ([`verificacao/07`](verificacao/07-stx6-kim-hellmuth/)).
 
 | Pergunta | Resposta | Relatório |
 |---|---|---|
@@ -71,7 +77,7 @@ Python 3.12+ e cerca de 1 GB de disco.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + requirements.txt com versões fixadas
-make test                    # 387 testes + testes do censo; o CI falha se algum for pulado
+make test                    # 388 testes + testes do censo; o CI falha se algum for pulado
 make dados-gwas              # baixa o GWAS (188 MB) e confere o MD5
 make relatorios-offline      # análises de cérebro e sangue, sem rede
 make relatorios-gwas         # controle de qualidade do GWAS e colocalização

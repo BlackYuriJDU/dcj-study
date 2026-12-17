@@ -12,6 +12,8 @@ mapeia à fonte Symbol, que os contém (verificado na extração do PDF).
 
 Entrada:  preprint/manuscrito_preprint.md
 Saídas:   preprint/manuscrito_preprint.pdf (canonical)
+Outro manuscrito: gera_preprint_pdf.py ENTRADA.md SAIDA.pdf
+(ex.: preprint/stx6_mieloide/manuscript.md → manuscript.pdf; alvo make pdf-stx6)
 """
 import re
 import unicodedata
@@ -29,7 +31,7 @@ BASE = Path(__file__).resolve().parents[2]
 SRC = BASE / "preprint" / "manuscrito_preprint.md"
 DST = BASE / "preprint" / "manuscrito_preprint.pdf"
 
-SUP = dict(zip("⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "-0123456789"))
+SUP = dict(zip("⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹", "-+0123456789"))
 SUB = dict(zip("₀₁₂₃₄₅₆₇₈₉", "0123456789"))
 SUB_LETRAS = {"ᵢ": "_i", "ᵣ": "_r", "ᵤ": "_u", "ₑ": "_e", "ₒ": "_o",
               "ₓ": "_x", "ₐ": "_a", "ₕ": "_h", "ₖ": "_k", "ₗ": "_l",
@@ -38,7 +40,7 @@ SUB_LETRAS = {"ᵢ": "_i", "ᵣ": "_r", "ᵤ": "_u", "ₑ": "_e", "ₒ": "_o",
 
 
 def sanear(texto: str) -> str:
-    texto = re.sub(r"([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)",
+    texto = re.sub(r"([⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+)",
                    lambda m: "^" + "".join(SUP[c] for c in m.group(1)), texto)
     texto = re.sub(r"([₀-₉ᵢᵣᵤₑₒₓₐₕₖₗₘₙₚₛₜⱼ]+)",
                    lambda m: "".join(SUB_LETRAS.get(c) or SUB[c]
@@ -60,7 +62,7 @@ H3 = ParagraphStyle("h3", parent=estilos["Heading3"], fontSize=11.5,
                     spaceBefore=8, spaceAfter=4)
 BODY = ParagraphStyle("body", parent=estilos["BodyText"], fontSize=9.5,
                       leading=13, alignment=4)
-MONO = ParagraphStyle("mono", parent=estilos["Code"], fontSize=7.5,
+MONO = ParagraphStyle("mono", parent=estilos["Code"], fontSize=7.5, leftIndent=0,
                       leading=9.5)
 # Bloco de citação do Markdown ("> ..."): usado na nota de correção da v0.5.
 NOTA = ParagraphStyle("nota", parent=BODY, leftIndent=10, rightIndent=6,
@@ -87,23 +89,43 @@ def figura(legenda: str, caminho: str):
 
 
 def inline(t: str) -> str:
+    # links primeiro, guardados à parte e antes de sanear(): ênfase, código e
+    # a troca de caracteres não mexem no destino.
+    # Destino com um nível de parênteses equilibrados: https://x.org/a_(b)
+    links = []
+
+    def guarda(m):
+        links.append(m.group(2).replace("&", "&amp;").replace("<", "&lt;")
+                     .replace(">", "&gt;").replace("'", "&#39;"))
+        return f"\x00{len(links) - 1}\x01{m.group(1)}\x02"
+    t = re.sub(r"\[([^\]]+)\]\((https?://(?:[^()\s]|\([^()\s]*\))+)\)", guarda, t)
     t = sanear(t)
     t = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
     t = re.sub(r"\*(.+?)\*", r"<i>\1</i>", t)
     t = re.sub(r"`(.+?)`", r"<font face='Courier'>\1</font>", t)
+    t = re.sub(r"\x00(\d+)\x01(.*?)\x02",
+               lambda m: f"<link href='{links[int(m.group(1))]}' color='blue'>{m.group(2)}</link>", t)
     return t
 
 
 def para_tabela(linhas):
-    cel = [[Paragraph(inline(c.strip()), MONO) for c in l.split("|")[1:-1]]
-           for l in linhas if l.strip("|").strip()]
-    cel = [c for c in cel if c and not all(re.match(r"^:?-+:?$", p.text) for p in c)]
-    if not cel:
+    brutas = [[c.strip() for c in l.split("|")[1:-1]]
+              for l in linhas if l.strip("|").strip()]
+    brutas = [c for c in brutas if c and not all(re.match(r"^:?-+:?$", x) for x in c)]
+    if not brutas:
         return None
+    cel = [[Paragraph(inline(x), MONO) for x in c] for c in brutas]
     ncol = len(cel[0])
-    largura = (A4[0] - 4 * cm) / ncol
-    t = Table(cel, colWidths=[largura] * ncol)
+    # largura de cada coluna proporcional ao texto dela (a maior palavra ou
+    # até 24 caracteres), para não quebrar palavras no meio em colunas estreitas
+    def peso(i):
+        textos = [re.sub(r"[*`]", "", c[i]) for c in brutas if i < len(c)]
+        maior_palavra = max(len(w) for x in textos for w in (x.split() or [""]))
+        return max(maior_palavra, min(24, max(len(x) for x in textos)), 4)
+    pesos = [peso(i) for i in range(ncol)]
+    util = A4[0] - 4 * cm
+    t = Table(cel, colWidths=[util * w / sum(pesos) for w in pesos])
     t.setStyle(TableStyle([
         ("GRID", (0, 0), (-1, -1), 0.25, colors.lightgrey),
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -115,10 +137,15 @@ def para_tabela(linhas):
 def main():
     m = re.search(r"Preprint draft (v[0-9.]+)", SRC.read_text(encoding="utf-8"))
     versao = m.group(1) if m else ""
+    titulo = f"dcj-study preprint {versao}".strip()
+    if SRC.name != "manuscrito_preprint.md":  # outro manuscrito: título do '# '
+        h1 = next((l[2:] for l in SRC.read_text(encoding="utf-8").splitlines()
+                   if l.startswith("# ")), titulo)
+        titulo = h1.replace("*", "")
     doc = SimpleDocTemplate(str(DST), pagesize=A4,
                             leftMargin=2 * cm, rightMargin=2 * cm,
                             topMargin=2 * cm, bottomMargin=2 * cm,
-                            title=f"dcj-study preprint {versao}")
+                            title=titulo, author="Arthur Araújo da Silva")
     story, pbuf, tabbuf = [], [], []
     estado = {"nota": False}
 
@@ -179,4 +206,12 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys
+    if len(sys.argv) == 3:
+        SRC = Path(sys.argv[1]).resolve()
+        DST = Path(sys.argv[2]).resolve()
+    elif len(sys.argv) != 1:
+        sys.exit("uso: gera_preprint_pdf.py [ENTRADA.md SAIDA.pdf]")
+    if SRC == DST or DST.suffix.lower() != ".pdf":
+        sys.exit("a saída tem de ser um .pdf diferente da entrada")
     main()

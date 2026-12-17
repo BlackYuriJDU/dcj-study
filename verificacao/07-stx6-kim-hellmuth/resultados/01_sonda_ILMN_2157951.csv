@@ -1,0 +1,2 @@
+sonda,sequencia,coordenadas_GRCh37,qualidade,regiao,OverlappingSNP_ReMOAT,fonte
+ILMN_2157951,GGCTTTTCAATTCTGTGGACTTTGTACCATTTGGCTTCACCTTGTACTGC,chr1:180942365-180942414 (-),Perfect,3'UTR STX6 (NM_005819),nenhum,"illuminaHumanv4.db 1.26.0 (Bioconductor, ReMOAT)"

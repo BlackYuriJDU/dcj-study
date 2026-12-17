@@ -11,6 +11,39 @@
 
 ---
 
+## 2026-12-16 — selos no topo dos três READMEs
+
+- `README.md`, `README.pt-BR.md`, `README.es.md`: o selo de licença antigo virou uma
+  linha de selos no estilo rótulo/valor: Python 3.13 (versão do CI e do
+  `requirements.txt`), R 4.5 com coloc e susieR (workflow `oraculo-r.yml`),
+  Linux · GitHub Actions, licença MIT, genética estatística, só dados públicos e
+  reprodutível (ligado ao guia de desenvolvedores). Cada selo liga a um arquivo
+  do repositório que o comprova. Nenhum número mudou.
+- Aceite: `python -m pytest tests/test_docs_i18n.py tests/test_consistencia_docs.py -q`
+  (links relativos dos READMEs existem; selo do DOI presente).
+
+## 2026-12-16 — nota STX6 × mieloides: DOI do Zenodo da release v0.5.2
+
+- `preprint/stx6_mieloide/manuscript.md`: disponibilidade de dados cita a release usada,
+  v0.5.2, com o DOI de versão 10.5281/zenodo.25290687 (lido na página do registro no
+  Zenodo, snapshot do commit 74047c4). PDF regerado (7 páginas).
+- `CITATION.cff`: DOI de versão passa de v0.5.1 para v0.5.2 (o DOI-conceito não muda).
+- `pipeline/scripts/gera_preprint_pdf.py`: o destino do link é guardado antes de
+  `sanear()`, então ênfase e troca de caracteres não alteram a URL; `'` escapado no href.
+- Aceite: `python -m pytest tests/test_manuscrito_stx6.py tests/test_metadados_citacao.py -q`
+  e `make pdf-stx6`.
+
+## 2026-12-15 — nota STX6 × mieloides: Discussão do autor e PDF para o medRxiv
+
+- `preprint/stx6_mieloide/manuscript.md`: Discussão, "Next test" e Conclusão do resumo
+  trocadas pela leitura do autor (escrita em português e traduzida, sem mudar o sentido);
+  saíram a linha de rascunho e a checklist do autor; "Use of AI" diz de onde vem a
+  interpretação. Nenhum número dos Resultados mudou.
+- `pipeline/scripts/gera_preprint_pdf.py`: aceita `ENTRADA.md SAIDA.pdf`; trata ⁺,
+  links Markdown e larguras de coluna das tabelas; título do PDF vem do `# `.
+  Novo alvo `make pdf-stx6` → `preprint/stx6_mieloide/manuscript.pdf`.
+- Aceite: `python -m pytest tests/test_manuscrito_stx6.py -q` (9 testes) e `make pdf-stx6`.
+
 ## 2026-12-13 — issue #10 (colocalização com múltiplos sinais)
 
 - Poder para um 2º sinal no GWAS (prompt 3 do pacote cego 03 do Claude

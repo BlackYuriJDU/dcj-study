@@ -244,6 +244,30 @@ Compara o coloc ABF condicionado (H4, dois p12), o beta no líder sem condiciona
 | LPS 2 h − repouso (sem condicionar): z padronizado | 1.9 | 1.899 | 0.0014 | 0.02 | sim |
 | LPS 24 h − repouso (sem condicionar): z padronizado | -1.19 | -1.191 | 0.0012 | 0.02 | sim |
 
+## 07 · Replicação no Kim-Hellmuth 2017 (STX6, monócitos com LPS)
+
+Compara o z no líder do GWAS (alelo de risco), o λ do SuSiE com a codificação por alelo menor, o coloc.abf com sdY estimado, a correlação com estudos em repouso, o z da interação LPS − repouso e o poder. Tolerâncias do GABARITO.md: ±0,05 em z, λ e PP; ±0,07 no poder (Monte Carlo).
+
+| Valor | Repositório | Claude Science | Diferença | Tolerância | Dentro |
+|---|---|---|---|---|---|
+| KH_ctrl: z no líder (alelo de risco) | -1.61 | -1.612 | 0.0022 | 0.05 | sim |
+| KH_ctrl: λ (codificação alelo menor) | 0.0255 | 0.0256 | 0.0001 | 0.05 | sim |
+| KH_ctrl: coloc.abf H4 (sdY estimado) | 0.061 | 0.06086 | 0.00014 | 0.05 | sim |
+| KH_lps90: z no líder (alelo de risco) | -2.64 | -2.64 | 0.00031 | 0.05 | sim |
+| KH_lps90: λ (codificação alelo menor) | 0.0355 | 0.0357 | 0.0002 | 0.05 | sim |
+| KH_lps90: coloc.abf H4 (sdY estimado) | 0.195 | 0.1959 | 0.00092 | 0.05 | sim |
+| KH_lps6h: z no líder (alelo de risco) | -2.97 | -2.974 | 0.0039 | 0.05 | sim |
+| KH_lps6h: λ (codificação alelo menor) | 0.2431 | 0.244 | 0.0009 | 0.05 | sim |
+| KH_lps6h: coloc.abf H4 (sdY estimado) | 0.295 | 0.297 | 0.002 | 0.05 | sim |
+| KH_ctrl: r com Quach repouso (QTD000409) | 0.565 | 0.5663 | 0.0013 | 0.05 | sim |
+| KH_ctrl: r com Fairfax repouso (QTD000081) | 0.612 | 0.6123 | 0.00028 | 0.05 | sim |
+| KH_lps90 − repouso: z da interação (ρ = 0) | -1.27 | -1.274 | 0.0044 | 0.05 | sim |
+| KH_lps6h − repouso: z da interação (ρ = 0) | -1.16 | -1.157 | 0.0034 | 0.05 | sim |
+| Poder coloc.susie (H4 ≥ 0,8; n 134) | 0.43 | 0.376 | 0.054 | 0.07 | sim |
+| Poder coloc.abf (H4 ≥ 0,8; n 134) | 0.65 | 0.586 | 0.064 | 0.07 | sim |
+| Sonda: variantes catalogadas nos 50 pb | 16 | 16 | 0 | 0 | sim |
+| Sonda: variantes com MAF ≥ 0,01 | 0 | 0 | 0 | 0 | sim |
+
 ## Resultado
 
 Todos os valores comparados estão dentro da tolerância declarada no gabarito.
