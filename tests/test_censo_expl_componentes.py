@@ -163,10 +163,14 @@ def _q2q3(r, nome, rel):
     assert f"{fmt(m3['depois']['coef'], 3)} {ic(m3['depois'])}" in l3
     assert l3.endswith(f"| {fmt(m3['razao_depois_antes'], 2)} |")
     spx = q3["spearman_down_proxy"]
-    lx = [x for x in rel.splitlines() if x.startswith(f"| {nome} | ρ = {fmt(spx['neuronio']['rho'], 3)}")]
-    assert len(lx) == 1
-    for t in ("astrocito", "microglia", "oligodendrocito"):
-        assert f"{fmt(spx[t]['rho'], 3)} (p = {fmt(spx[t]['p_descritivo'], 3)})" in lx[0]
+
+    def pfmt(p):
+        return "p < 0,001" if p < 0.001 else f"p = {fmt(p, 3)}"
+    cel = [f"ρ = {fmt(spx['neuronio']['rho'], 3)} ({pfmt(spx['neuronio']['p_descritivo'])})"]
+    cel += [f"{fmt(spx[t]['rho'], 3)} ({pfmt(spx[t]['p_descritivo'])})"
+            for t in ("astrocito", "microglia", "oligodendrocito")]
+    linha(rel, f"| {nome} | ρ = {fmt(spx['neuronio']['rho'], 3)} (")
+    assert f"| {nome} | " + " | ".join(cel) + " |" in rel.splitlines()       # ordem das colunas
     return q2, q3, m2, m3
 
 
@@ -243,15 +247,14 @@ def test_inteiros_e_leitura(r, rel, ach):
     assert r["q4"]["n"] == 14 and "Os dois conjuntos compartilham 14 doadores" in rel
     assert "Com 14 e 20 doadores" in rel
     assert b["q2"]["spearman_down_complexidade"]["n"] == 14 and s["q2"]["spearman_down_complexidade"]["n"] == 20
-    # nos núcleos, a ligação com o proxy neuronal é menor; com a complexidade, parecida
+    # nos núcleos, a ligação com o proxy neuronal é menor; com a complexidade, estimativas próximas
     nb = b["q3"]["spearman_down_proxy"]["neuronio"]["rho"]
     ns = s["q3"]["spearman_down_proxy"]["neuronio"]["rho"]
     cb = b["q2"]["spearman_down_complexidade"]["rho"]
     cs = s["q2"]["spearman_down_complexidade"]["rho"]
     assert ns < nb - 0.3 and abs(cs - cb) < 0.05
     assert (f"o componente down está menos ligado ao proxy de neurônio do que no bulk (ρ = {fmt(ns, 3)} contra "
-            f"{fmt(nb, 3)}). Com a complexidade, a ligação é parecida nos dois conjuntos (ρ = {fmt(cs, 3)} "
-            f"contra {fmt(cb, 3)}).") in rel
+            f"{fmt(nb, 3)}).") in rel
     m2 = s["q2"]["mqo_down"]["depois"]
     assert m2["ic_inf"] < 0 < m2["ic_sup"]
     assert (f"Depois do ajuste pela complexidade, a diferença não é detectada: o IC inclui 0 "
@@ -341,15 +344,21 @@ def test_q3_marcadores(r, rel):
         for t in ("neuronio", "microglia", "oligodendrocito"):
             assert len(reg[t]["usados"]) == 5 and not reg[t]["fora"]
     assert "ALDH1L1 está na assinatura congelada e saiu" in rel
+    n_astro = len(r["S"]["q3"]["marcadores"]["astrocito"]["usados"])
+    assert f"ficaram {n_astro} marcadores. Nenhum tipo ficou com menos de 3." in rel
+    assert "(quatro em astrocito)".replace("astrocito", "astrócito") in rel and n_astro == 4
 
 
 def test_q4_ensaios(r, rel, ach):
     q = r["q4"]
     assert q["n"] == 14
+    assert f"## Q4 — os dois ensaios nos {q['n']} doadores em comum (D2-3)" in rel
+    assert f"nos {q['n']} doadores em comum" in ach
     for k in ("up", "down", "escore"):
         t, s = q[k]["todos"], q[k]["sem_56093"]
-        l = linha(rel, f"| {k} | {fmt(t['pearson'], 3)} |")
-        assert l == (f"| {k} | {fmt(t['pearson'], 3)} | {fmt(s['pearson'], 3)} | "
+        rot = "escore (extensão, emenda D)" if k == "escore" else k
+        l = linha(rel, f"| {rot} | {fmt(t['pearson'], 3)} |")
+        assert l == (f"| {rot} | {fmt(t['pearson'], 3)} | {fmt(s['pearson'], 3)} | "
                      f"{fmt(t['spearman'], 3)} | {fmt(s['spearman'], 3)} |")
     # o escore reproduz a concordância publicada no PR 3b
     pr3b = json.loads((RAIZ / "research/censo/GSE214374/resultados/resultados.json").read_text())
@@ -386,7 +395,7 @@ def test_relatorio_todo_decimal_recalculado(r, rel, ach):
     pr3b = json.loads((RAIZ / "research/censo/GSE214374/resultados/resultados.json").read_text())
     junta(pr3b["primario"])
     junta({k: {d: float(v) for d, v in x.items()} for k, x in _q4_loo(r["q4"]).items()})
-    fixos = {"62,3", "0,001", "0,91"}   # 0,91: AUC do PR 3b, conferida em test_emenda_b_e_limites   # D1-2 do PR 2 (conferido em test_q4_ensaios); limiar de "p < 0,001"
+    fixos = {"62,3", "0,001", "0,91", "0,05", "1,06", "0,5"}  # 0,05: α; 1,06: EP de Spearman (Fieller 1957); 0,5: regra do plano   # 0,91: AUC do PR 3b, conferida em test_emenda_b_e_limites   # D1-2 do PR 2 (conferido em test_q4_ensaios); limiar de "p < 0,001"
     texto = rel + ach
     for n in re.findall(r"\d+,\d+", texto):
         assert n in vals or n in fixos, n
@@ -400,3 +409,118 @@ def test_linguagem(rel, ach):
             continue
         assert proibido not in t, proibido
     assert "`hipotese`" in rel and "`hipotese`" in ach
+
+
+def _ic(d):
+    return f"[{fmt(d['ic_inf'], 3)}; {fmt(d['ic_sup'], 3)}]"
+
+
+def test_emenda_d_correlacoes(r, rel, ach):
+    """3ª revisão §4: IC e MDE de cada correlação, por Fisher z, conferidos linha a linha."""
+    from scipy import stats
+    z, zp = stats.norm.ppf(0.975), stats.norm.ppf(0.80)
+
+    def esperado(v, n, sp):
+        ep = math.sqrt((1.06 if sp else 1.0) / (n - 3))
+        return (math.tanh(math.atanh(v) - z * ep), math.tanh(math.atanh(v) + z * ep), math.tanh((z + zp) * ep))
+
+    linhas = rel.splitlines()
+    nomes = {"neuronio": "neurônio", "astrocito": "astrócito", "microglia": "micróglia",
+             "oligodendrocito": "oligodendrócito"}
+    casos = []
+    for c in ("B", "S"):
+        casos.append(("Q2: Spearman down × complexidade", c, r[c]["q2"]["spearman_down_complexidade"], "rho", None))
+        for t, d in r[c]["q3"]["spearman_down_proxy"].items():
+            casos.append((f"Q3: Spearman down × {nomes[t]}", c, d, "rho", None))
+    q4 = r["q4"]
+    for k in ("up", "down", "escore"):
+        for sub, lab in (("todos", "todos"), ("sem_56093", "sem 56093")):
+            for m, ml in (("pearson", "Pearson"), ("spearman", "Spearman")):
+                d = dict(q4[k][sub][m + "_ic_mde"], valor=q4[k][sub][m],
+                         n=q4["n"] - (sub != "todos"))
+                casos.append((f"Q4: {ml} bulk × núcleos, {k}, {lab}", "B × S", d, "valor", m == "spearman"))
+    assert len(casos) == 22
+    for rot, c, d, chave, sp in casos:
+        sp = True if sp is None else sp
+        ii, ss, mm = esperado(d[chave], d["n"], sp)
+        assert math.isclose(d["ic_inf"], ii, rel_tol=1e-12) and math.isclose(d["ic_sup"], ss, rel_tol=1e-12)
+        assert math.isclose(d["mde_r"], mm, rel_tol=1e-12)
+        assert (f"| {rot} | {c} | {d['n']} | {fmt(d[chave], 3)} {_ic(d)} | {fmt(d['mde_r'], 3)} |") in linhas, rot
+    # "os IC com e sem 56093 se sobrepõem em todos os componentes"
+    for k in ("up", "down", "escore"):
+        for m in ("pearson", "spearman"):
+            a, b = q4[k]["todos"][m + "_ic_mde"], q4[k]["sem_56093"][m + "_ic_mde"]
+            assert a["ic_inf"] < b["ic_sup"] and b["ic_inf"] < a["ic_sup"], (k, m)
+    assert "os IC com e sem 56093 se sobrepõem em todos os componentes" in rel
+    assert "os IC com e sem 56093 se sobrepõem; a mudança é descrição, não teste." in ach
+    # Q2: complexidade próxima, IC se sobrepõem
+    b2, s2 = r["B"]["q2"]["spearman_down_complexidade"], r["S"]["q2"]["spearman_down_complexidade"]
+    assert s2["ic_inf"] < b2["ic_sup"] and b2["ic_inf"] < s2["ic_sup"]
+    assert (f"as estimativas são próximas nos dois conjuntos (ρ = {fmt(s2['rho'], 3)} {_ic(s2)} contra "
+            f"{fmt(b2['rho'], 3)} {_ic(b2)}), e os IC se sobrepõem.") in rel
+    assert "### Emenda D (2026-12-17, depois dos resultados e da terceira revisão independente)" in rel
+    assert "A linha `escore` da tabela da Q4 **não está no plano**" in rel
+    assert "Os escores (extensão, emenda D) concordam com ou sem ele." in rel
+    assert "O escore (extensão não pré-especificada, emenda D) vai de" in ach
+
+
+FRASES_RELATORIO = [
+    # plano e ordem
+    f"Plano: [`PLANO.md`](PLANO.md) (sha256 `{PLANO_SHA}`, commit `4cfeb1a`, antes de qualquer cálculo).",
+    "- O desvio foi percebido e declarado **depois** dos resultados, ao reler a regra do Trilho B.",
+    "### Emenda A (2026-12-15) — MQO sem o MDE",
+    "Feita antes de ver qualquer resultado da Q2 ou da Q3.",
+    "### Emenda B (2026-12-15, depois dos resultados) — sha256 das matrizes de contagem",
+    "### Emenda C (2026-12-15, depois dos resultados e da segunda revisão independente)",
+    # poder e leitura
+    "Nenhuma das duas leituras é causal. Com 14 e 20 doadores, o poder é baixo.",
+    "Com 14 e 20 doadores, o poder para detectar mudança no coeficiente é baixo, como na Q2.",
+    "pela regra do plano (razão ≤ 0,5), o componente down não se separa do proxy de marcadores neuronais",
+    "e por isso este resultado não diz se o componente down \"é\" composição.",
+    # o que não diz
+    "- Não diz que a assinatura mede perda neuronal, nem que a doença atua pelos genes down.",
+    "- Não reclassifica os primários dos PRs 2 e 3b.",
+    "- Não mostra que algum doador deva ser excluído.",
+    # limites: tecido e plataforma
+    "- **Plataforma e tecido:** B é RNA-seq de tecido (córtex frontal); S é snRNA-seq Parse Evercode do "
+    "mesmo córtex, em pseudobulk por doador.",
+    "- Os dois conjuntos compartilham 14 doadores e não são independentes.",
+]
+FRASES_ACHADOS = [
+    "Rótulo de todos: `hipotese`. Impacto: `achado_exploratorio`. Estado: `candidato`.",
+    "- **Alcance:** o sinal down do PR 2 pode refletir, ao menos em parte, o proxy de marcadores neuronais "
+    "e o número de genes detectados.",
+    "- **Alcance:** a concordância do PR 3b não depende só de 53846, mas a margem é estreita. "
+    "Este achado não reclassifica o primário.",
+    "Não mostra que essa amostra deva ser excluída.",
+]
+
+
+def test_frases_qualitativas(r, rel, ach):
+    """3ª revisão §4: frases de leitura, datas das emendas, tecido e plataforma ficam fixadas."""
+    for f in FRASES_RELATORIO:
+        assert f in rel, f
+    for f in FRASES_ACHADOS:
+        assert f in ach, f
+    # tecido e plataforma de B e S conferidos contra os relatórios de origem
+    b = (RAIZ / "research/censo/GSE214373/RELATORIO.md").read_text(encoding="utf-8")
+    s_ = (RAIZ / "research/censo/GSE214374/RELATORIO.md").read_text(encoding="utf-8")
+    plano_s = (RAIZ / "research/censo/planos/GSE214374.md").read_text(encoding="utf-8")
+    atlas_s = (RAIZ / "research/censo/GSE214374/ATLAS.tsv").read_text(encoding="utf-8")
+    assert "`Brain, Frontal Cortex` nos 14" in b and "RNA-seq total" in b
+    assert "Parse Evercode" in (s_ + plano_s)
+    fc = [l.split("\t")[3] for l in atlas_s.splitlines() if "\tfrontal cortex\t" in l]
+    assert set(r["S"]["doadores"]) <= set(fc)          # os 20 doadores post-mortem de S são de córtex frontal
+    # ordem dos commits citada no texto existe no plano (sha) e o estado não foi promovido
+    t = (rel + ach).lower()
+    for proibido in ("`verificado`", "estado: `verificado`", "replicação", "confirma ", "mecanismo",
+                     "mecanístic", "explica o ", "explicam ", "atua pel", "deve ser excluído"):
+        if proibido == "atua pel":
+            assert t.count(proibido) == 1        # só na negação "nem que a doença atua pelos genes down"
+            continue
+        assert proibido not in t, proibido
+    # "mede" só na negação "Não diz que a assinatura mede perda neuronal"
+    assert t.count(" mede ") == 1 and "não diz que a assinatura mede perda neuronal" in t
+    # "explica" só aparece na regra de leitura do plano, negada
+    for m in re.finditer(r"explic", t):
+        assert t[max(0, m.start() - 4):m.start()] in ("não ", "ão  ") or "não explica sozinh" in t[m.start() - 4:m.start() + 18], t[m.start() - 30:m.start() + 30]

@@ -40,9 +40,16 @@ A segunda revisão §4 apontou três lacunas, corrigidas aqui sem mudar nenhum n
 2. **Limites superiores na Q1.** O script passa a gravar também a faixa dos limites superiores do IC ao deixar um doador de fora, que é o lado informativo para um efeito negativo.
 3. **Q4 retirando cada doador.** Esta análise **não está no plano**, que pede só "com todos os 14 e sem 56093". Ela foi feita depois dos resultados e da primeira revisão e, até esta emenda, existia só no teste. Agora é declarada como extensão não pré-especificada, e o script grava a mudança do Pearson ao retirar cada doador (`q4.<componente>.retira_um_delta_pearson`).
 
+### Emenda D (2026-12-17, depois dos resultados e da terceira revisão independente) — escore na Q4 e IC das correlações
+
+A terceira revisão §4 apontou duas lacunas, corrigidas sem mudar nenhum número já escrito:
+
+1. **Escore na Q4.** O plano pede na Q4 o cálculo só para os componentes up e down; cita o r = 0,937 do escore apenas como contexto (PR 3b). A linha `escore` da tabela da Q4 **não está no plano**, e o valor sem 56093 é novo. Ela já estava no script desde `9a0054f`, antes de qualquer resultado, mas não tinha sido declarada. Fica declarada aqui como extensão não pré-especificada, só descritiva.
+2. **IC e MDE das correlações.** As correlações da Q2, da Q3 e da Q4 não tinham IC nem MDE. O script passa a gravar o IC 95% por Fisher z, com EP = sqrt(1/(n − 3)) para Pearson e sqrt(1,06/(n − 3)) para Spearman (Fieller, Hartley e Pearson, 1957). Grava também o MDE, o |r| detectável com poder de 80% e α 0,05 bilateral, pelo mesmo EP. A tabela está em "Correlações: IC 95% e MDE".
+
 ## Execução
 
-`.venv/bin/python -I research/censo/expl_componentes/scripts/analise.py`. O script lê só arquivos versionados e grava `resultados/resultados.json`. Ele foi rodado pela primeira vez depois do commit `9a0054f` (script e emenda A). A emenda B acrescentou só conferências de sha256, e o `resultados.json` ficou byte-idêntico. A emenda C acrescentou campos novos (MDE, limites superiores, Q4 por doador), e todos os valores que já existiam ficaram iguais.
+`.venv/bin/python -I research/censo/expl_componentes/scripts/analise.py`. O script lê só arquivos versionados e grava `resultados/resultados.json`. Ele foi rodado pela primeira vez depois do commit `9a0054f` (script e emenda A). A emenda B acrescentou só conferências de sha256, e o `resultados.json` ficou byte-idêntico. A emenda C acrescentou campos novos (MDE, limites superiores, Q4 por doador), e todos os valores que já existiam ficaram iguais. A emenda D também só acrescentou campos (IC e MDE das correlações).
 
 O teste `tests/test_censo_expl_componentes.py` recalcula tudo e confere os números deste relatório.
 
@@ -110,21 +117,52 @@ Com 14 e 20 doadores, o poder para detectar mudança no coeficiente é baixo, co
 |---|---|---|---|---|
 | up | −0,148 | 0,544 | 0,262 | 0,462 |
 | down | 0,473 | 0,868 | 0,631 | 0,698 |
-| escore | 0,937 | 0,952 | 0,886 | 0,918 |
+| escore (extensão, emenda D) | 0,937 | 0,952 | 0,886 | 0,918 |
 
 Extensão não pré-especificada (emenda C), só descritiva: 56093 é o doador cuja retirada mais muda a correlação de Pearson, +0,691 no up e +0,395 no down. Nenhum outro doador aumenta qualquer das duas em mais de 0,027. Alguns a reduzem: retirar 53846 baixa a do down em 0,217, e retirar 67104 baixa a do up em 0,126.
 
 Com os 14 doadores, a concordância entre ensaios é bem maior no escore do que em cada componente. Sem 56093, a correlação de Pearson do up sobe de −0,148 para 0,544, e a do down sobe de 0,473 para 0,868. A amostra bulk de 56093 é a que tem 62,3% das contagens em 3 loci (D1-2 do PR 2).
 
+## Correlações: IC 95% e MDE (emenda D)
+
+IC 95% por Fisher z; MDE = |r| detectável com poder de 80% e α 0,05 bilateral, com o n real.
+
+| Correlação | Conjunto | n | r ou ρ [IC 95%] | MDE |
+|---|---|---|---|---|
+| Q2: Spearman down × complexidade | B | 14 | 0,701 [0,255; 0,901] | 0,701 |
+| Q2: Spearman down × complexidade | S | 20 | 0,677 [0,322; 0,865] | 0,604 |
+| Q3: Spearman down × neurônio | B | 14 | 0,974 [0,914; 0,992] | 0,701 |
+| Q3: Spearman down × astrócito | B | 14 | −0,103 [−0,612; 0,466] | 0,701 |
+| Q3: Spearman down × micróglia | B | 14 | 0,345 [−0,244; 0,748] | 0,701 |
+| Q3: Spearman down × oligodendrócito | B | 14 | 0,446 [−0,128; 0,796] | 0,701 |
+| Q3: Spearman down × neurônio | S | 20 | 0,472 [0,023; 0,763] | 0,604 |
+| Q3: Spearman down × astrócito | S | 20 | −0,495 [−0,775; −0,053] | 0,604 |
+| Q3: Spearman down × micróglia | S | 20 | 0,023 [−0,436; 0,471] | 0,604 |
+| Q3: Spearman down × oligodendrócito | S | 20 | 0,212 [−0,267; 0,607] | 0,604 |
+| Q4: Pearson bulk × núcleos, up, todos | B × S | 14 | −0,148 [−0,629; 0,416] | 0,688 |
+| Q4: Spearman bulk × núcleos, up, todos | B × S | 14 | 0,262 [−0,328; 0,705] | 0,701 |
+| Q4: Pearson bulk × núcleos, up, sem 56093 | B × S | 13 | 0,544 [−0,011; 0,842] | 0,709 |
+| Q4: Spearman bulk × núcleos, up, sem 56093 | B × S | 13 | 0,462 [−0,138; 0,814] | 0,722 |
+| Q4: Pearson bulk × núcleos, down, todos | B × S | 14 | 0,473 [−0,076; 0,802] | 0,688 |
+| Q4: Spearman bulk × núcleos, down, todos | B × S | 14 | 0,631 [0,133; 0,874] | 0,701 |
+| Q4: Pearson bulk × núcleos, down, sem 56093 | B × S | 13 | 0,868 [0,609; 0,960] | 0,709 |
+| Q4: Spearman bulk × núcleos, down, sem 56093 | B × S | 13 | 0,698 [0,221; 0,905] | 0,722 |
+| Q4: Pearson bulk × núcleos, escore, todos | B × S | 14 | 0,937 [0,807; 0,980] | 0,688 |
+| Q4: Spearman bulk × núcleos, escore, todos | B × S | 14 | 0,886 [0,660; 0,965] | 0,701 |
+| Q4: Pearson bulk × núcleos, escore, sem 56093 | B × S | 13 | 0,952 [0,843; 0,986] | 0,709 |
+| Q4: Spearman bulk × núcleos, escore, sem 56093 | B × S | 13 | 0,918 [0,733; 0,976] | 0,722 |
+
+Os IC são largos. Na Q4, os IC com e sem 56093 se sobrepõem em todos os componentes; a mudança ao retirar 56093 é descrição, não teste.
+
 ## O que isto sugere (hipótese, não confirmação)
 
-1. **No bulk (GSE214373),** o componente down não se distingue do proxy de marcadores neuronais nem do número de genes detectados. O sinal do PR 2 pode refletir, ao menos em parte, essas duas grandezas.
-2. **Nos núcleos (GSE214374),** o componente down está menos ligado ao proxy de neurônio do que no bulk (ρ = 0,472 contra 0,974). Com a complexidade, a ligação é parecida nos dois conjuntos (ρ = 0,677 contra 0,701).
+1. **No bulk (GSE214373),** pela regra do plano (razão ≤ 0,5), o componente down não se separa do proxy de marcadores neuronais nem do número de genes detectados. O sinal do PR 2 pode refletir, ao menos em parte, essas duas grandezas.
+2. **Nos núcleos (GSE214374),** o componente down está menos ligado ao proxy de neurônio do que no bulk (ρ = 0,472 contra 0,974). Com a complexidade, as estimativas são próximas nos dois conjuntos (ρ = 0,677 [0,322; 0,865] contra 0,701 [0,255; 0,901]), e os IC se sobrepõem.
    - A diferença entre grupos continua com o IC excluindo 0 depois do ajuste pelo proxy de neurônio.
    - Depois do ajuste pela complexidade, a diferença não é detectada: o IC inclui 0 (MDE do coeficiente = 1,527 DP residual).
    - O IC também passa a incluir 0 ao retirar 51446, 52935 ou 56943.
    - O escore inteiro (up − down) mantém o IC acima de 0 com qualquer doador retirado.
-3. **Entre ensaios,** o doador 56093 é o que mais muda a concordância dos componentes. Os escores concordam com ou sem ele.
+3. **Entre ensaios,** o doador 56093 é o que mais muda a concordância dos componentes. Os escores (extensão, emenda D) concordam com ou sem ele.
 
 **O que isto não diz:**
 - Não diz que a assinatura mede perda neuronal, nem que a doença atua pelos genes down.

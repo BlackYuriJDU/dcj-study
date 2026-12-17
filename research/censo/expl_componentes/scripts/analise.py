@@ -227,9 +227,24 @@ def ajuste(y, grupo, cov):
             "nao_se_separa": bool(razao <= 0.5)}     # regra de leitura do plano
 
 
+def ic_mde_corr(r, n, spearman_=False, alpha=0.05, poder=0.80):
+    """Emenda D: IC 95% por Fisher z e MDE (|r| detectável, poder 80%, α bilateral).
+
+    EP = sqrt(1/(n − 3)) para Pearson e sqrt(1,06/(n − 3)) para Spearman (Fieller,
+    Hartley e Pearson, 1957). O MDE usa o mesmo EP: tanh((z_{1−α/2} + z_poder) × EP).
+    """
+    ep = np.sqrt((1.06 if spearman_ else 1.0) / (n - 3))
+    zc = stats.norm.ppf(1 - alpha / 2)
+    z = np.arctanh(r)
+    return {"ic_inf": float(np.tanh(z - zc * ep)), "ic_sup": float(np.tanh(z + zc * ep)),
+            "mde_r": float(np.tanh((zc + stats.norm.ppf(poder)) * ep))}
+
+
 def spearman(x, y):
     r = stats.spearmanr(x, y)
-    return {"rho": float(r.statistic), "p_descritivo": float(r.pvalue), "n": len(x)}
+    out = {"rho": float(r.statistic), "p_descritivo": float(r.pvalue), "n": len(x)}
+    out.update(ic_mde_corr(out["rho"], len(x), spearman_=True))      # emenda D
+    return out
 
 
 def q2(pr2, c, comp):
@@ -250,6 +265,14 @@ def q3(pr2, c, comp, prox, registro):
     return out
 
 
+def _corrs(a, b):
+    pe = float(np.corrcoef(a, b)[0, 1])
+    sp = float(stats.spearmanr(a, b).statistic)
+    n = len(a)
+    return {"pearson": pe, "spearman": sp,
+            "pearson_ic_mde": ic_mde_corr(pe, n), "spearman_ic_mde": ic_mde_corr(sp, n, True)}  # emenda D
+
+
 def q4(cb, compb, cs, comps):
     comum = [d for d in cs["doadores"] if d in cb["doadores"]]
     ib = [cb["doadores"].index(d) for d in comum]
@@ -258,10 +281,7 @@ def q4(cb, compb, cs, comps):
     for k in ("up", "down", "escore"):
         a, b = compb[k][ib], comps[k][is_]
         m = np.array([d != DOADOR_Q4 for d in comum])
-        out[k] = {"todos": {"pearson": float(np.corrcoef(a, b)[0, 1]),
-                            "spearman": float(stats.spearmanr(a, b).statistic)},
-                  "sem_" + DOADOR_Q4: {"pearson": float(np.corrcoef(a[m], b[m])[0, 1]),
-                                       "spearman": float(stats.spearmanr(a[m], b[m]).statistic)},
+        out[k] = {"todos": _corrs(a, b), "sem_" + DOADOR_Q4: _corrs(a[m], b[m]),
                   "bulk": dict(zip(comum, map(float, a))), "snrna": dict(zip(comum, map(float, b)))}
     # Emenda C (extensão não pré-especificada, depois dos resultados): mudança do Pearson
     # bulk × núcleos ao retirar cada doador, nos dois componentes

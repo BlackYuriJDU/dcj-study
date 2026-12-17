@@ -25,6 +25,7 @@ Este é o registro local, como nos PRs de dataset. A consolidação em `ACHADOS_
 ## D2-E1-3 — 56093 é o doador que mais muda a concordância dos componentes entre os ensaios (D2-3)
 
 - **Fonte:** `resultados/resultados.json` → `q4`.
-- **O que diz:** nos 14 doadores em comum, a correlação de Pearson entre bulk e núcleos vai, sem 56093, de −0,148 para 0,544 no componente up e de 0,473 para 0,868 no down. O escore vai de 0,937 para 0,952. Retirando cada doador (extensão não pré-especificada, emenda C), nenhum outro doador aumenta as correlações dos componentes em mais de 0,027; retirar 53846 baixa a do down em 0,217.
+- **O que diz:** nos 14 doadores em comum, a correlação de Pearson entre bulk e núcleos vai, sem 56093, de −0,148 para 0,544 no componente up e de 0,473 para 0,868 no down. O escore (extensão não pré-especificada, emenda D) vai de 0,937 para 0,952. Retirando cada doador (extensão não pré-especificada, emenda C), nenhum outro doador aumenta as correlações dos componentes em mais de 0,027; retirar 53846 baixa a do down em 0,217.
+- **IC (emenda D):** os IC com e sem 56093 se sobrepõem; a mudança é descrição, não teste.
 - **Alcance:** é coerente com o D1-2 do PR 2, a biblioteca atípica de 56093. Não mostra que essa amostra deva ser excluída.
 - **Teste:** `test_q4_ensaios`, `test_q4_56093_o_que_mais_muda`.
