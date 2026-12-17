@@ -11,12 +11,22 @@ Thank you for your interest. This is an open reanalysis of public data on sporad
 | You have… | Useful contribution |
 |---|---|
 | 30 minutes and statistical-genetics experience | Review one of the questions in [`REVIEW.md`](REVIEW.md) |
-| 1–2 hours and Python | Add a test for an edge case in `pipeline/lib/` (for example harmonization of multi-allelic or palindromic sites) |
+| 1–2 hours and Python | Add a test for an edge case in `pipeline/lib/` (for example inputs the statistical core in `stats_core.py` does not yet guard against) |
 | Knowledge of prion biology | Point out a claim in [`FINDINGS.md`](FINDINGS.md) that the literature contradicts or already reports |
 | Language skills | Translate a report from `research/` (most are in Portuguese) |
 | A different toolchain (R, another language, another AI system) | Re-run a check from [`verificacao/`](verificacao/) blind and report the numbers |
 
-Issues labelled `good first issue` are small and self-contained.
+Issues labelled [`good first issue`](https://github.com/BlackYuriJDU/dcj-study/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are small and self-contained. Each one says which files to touch and how to check your change.
+
+### Your first contribution, step by step
+
+1. **Pick an issue.** Choose a [`good first issue`](https://github.com/BlackYuriJDU/dcj-study/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and leave a comment saying you are working on it, so two people do not do the same thing. If something in it is unclear, ask there: questions are welcome.
+2. **Get the code running.** Fork the repository on GitHub, clone your fork, then run `make install` and `make test` (see the next section). On a laptop the tests take a minute or two, and every test should pass with none skipped. If they do not pass on a fresh clone, that is a bug worth reporting.
+3. **Make a branch and change one thing.** `git switch -c short-description`. Keep the change to the issue you picked.
+4. **Check it.** Run `make test` again. If you touched `corpus/` or any text that quotes a number, also run `make corpus` (needs Node.js).
+5. **Open a pull request.** Write `Closes #<issue number>` in the description, then say what you changed, why, and how you checked it. CI runs the same tests, CodeRabbit leaves automated comments, and a maintainer replies. Small follow-up commits on the same branch are normal.
+
+You do not need a background in genetics for most good first issues. Each issue says when it does.
 
 ### Set up and run the tests
 
@@ -54,6 +64,8 @@ Obrigado pelo interesse. Este é um reexame aberto de dados públicos sobre a do
 **Como ajudar:** revisar uma pergunta do [`REVIEW.md`](REVIEW.md); escrever um teste para um caso de borda em `pipeline/lib/`; apontar uma afirmação do [`FINDINGS.md`](FINDINGS.md) que a literatura contradiz ou já relata; traduzir um relatório de `research/`; refazer às cegas uma conferência de [`verificacao/`](verificacao/) com outras ferramentas.
 
 **Para rodar:** `make install` e depois `make test` (Python 3.12 ou mais novo).
+
+**Primeira contribuição, passo a passo:** escolha uma issue com o rótulo [`good first issue`](https://github.com/BlackYuriJDU/dcj-study/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) e comente que vai trabalhar nela; faça um fork, clone e rode `make install` e `make test` (todos os testes devem passar, nenhum pulado); crie um branch e mude só o que a issue pede; rode `make test` de novo (e `make corpus` se mexeu em `corpus/` ou em texto que cita número); abra o PR com `Closes #<número>`, dizendo o que mudou, por quê e como conferiu. Dúvidas podem ir na própria issue.
 
 **Regras:**
 
