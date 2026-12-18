@@ -1,0 +1,17 @@
+gene	tipo	n_var	PP.H3_ABF	PP.H4_ABF	PP.H4_ABF(p12=5e-6)	PP.H4_susie_max	CS_GWAS	CS_eQTL	z_lider(alelo_risco)	lider_eQTL(pos,z)	classe
+stx6	Astrocytes	295	0.024	0.203	0.113	sem CS	1	0	+2.14	181045421,-2.37	indeterminado
+stx6	Endothelial_cells	295	0.024	0.113	0.060	sem CS	1	0	-1.61	180917342,-2.65	indeterminado
+stx6	Excitatory_neurons	295	0.058	0.589	0.418	sem CS	1	0	+2.96	180994590,+3.94	indeterminado
+stx6	Inhibitory_neurons	295	0.024	0.314	0.186	sem CS	1	0	+2.44	181043288,+2.47	indeterminado
+stx6	Microglia	295	0.028	0.041	0.021	sem CS	1	0	+0.31	180968905,+2.53	indeterminado
+stx6	Oligodendrocytes	295	0.022	0.978	0.956	0.996	1	1	+10.66	180950126,+10.67	colocaliza
+stx6	OPCs_COPs	295	0.024	0.151	0.082	sem CS	1	0	+1.89	181090468,+2.56	indeterminado
+stx6	Pericytes	0	—	—	—	—	—	—	—	—	não testado pelo Bryois
+kiaa1614	Astrocytes	295	0.018	0.042	0.021	sem CS	1	0	-0.23	180960009,-1.91	indeterminado
+kiaa1614	Endothelial_cells	295	0.029	0.078	0.041	sem CS	1	0	-1.09	180916130,-2.55	indeterminado
+kiaa1614	Excitatory_neurons	295	0.043	0.028	0.014	sem CS	1	0	+0.45	181017211,-3.72	indeterminado
+kiaa1614	Inhibitory_neurons	295	0.021	0.053	0.027	sem CS	1	0	+0.72	180905352,-2.33	indeterminado
+kiaa1614	Microglia	0	—	—	—	—	—	—	—	—	não testado pelo Bryois
+kiaa1614	Oligodendrocytes	295	0.028	0.820	0.695	sem CS	1	0	+3.53	180950126,+3.54	discordante
+kiaa1614	OPCs_COPs	295	0.026	0.045	0.023	sem CS	1	0	-0.27	181071661,+2.81	indeterminado
+kiaa1614	Pericytes	295	0.030	0.127	0.068	sem CS	1	0	-1.69	180994590,-3.30	indeterminado

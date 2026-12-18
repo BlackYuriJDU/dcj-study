@@ -1,0 +1,28 @@
+# Fonte: Bryois et al. 2022, Zenodo 6104982 (CC-BY-4.0), baixado em 18/12/2026
+# MD5 dos arquivos de origem, conferidos contra os publicados no registro do Zenodo:
+# Astrocytes.1.gz	a266f6d00f9cc721d0b7e0d2355750b1
+# Endothelial.cells.1.gz	e383d81e2b5afc8f8743f1aed58ed9c3
+# Excitatory.neurons.1.gz	2fa4415b7fcae46108e38edc28284cc0
+# Inhibitory.neurons.1.gz	a3a6cc7b771282f90821167e410bbd06
+# Microglia.1.gz	f145af8667d8e3b455eaf8b1811967ed
+# Oligodendrocytes.1.gz	765b5363e61a29fc4134cf07f63b3c80
+# OPCs...COPs.1.gz	6951411572883434ca89401f7a5ab9b1
+# Pericytes.1.gz	457c40bc98a13064077a3b04076c5ceb
+# snp_pos.txt.gz	309df692b9a7e23553445395ae1c7eab
+tipo	gene	linhas_gene	na_janela	sem_posicao	p_ou_beta_invalido	gravadas	arquivo	sha256
+Astrocytes	STX6	3762	353	0	0	353	bryois_Astrocytes_stx6.tsv	65d27c268dc718ef32b0a82b27a1f5e058351cd20663a7b362e711ee04d8b928
+Astrocytes	KIAA1614	3825	353	0	0	353	bryois_Astrocytes_kiaa1614.tsv	90ce375c00fe356fa0edeec087af2e7ab2e119b96e8170c9609cf9ec887cfe9f
+Endothelial.cells	STX6	3762	353	0	0	353	bryois_Endothelial_cells_stx6.tsv	9a511229876917220a697ce45758dd45750e059500725fa96c83231cd9898ade
+Endothelial.cells	KIAA1614	3825	353	0	0	353	bryois_Endothelial_cells_kiaa1614.tsv	f24fa1408b4877e8da86c4fd40583976391ce4c36fd6a6e437a7211c3532083f
+Excitatory.neurons	STX6	3762	353	0	0	353	bryois_Excitatory_neurons_stx6.tsv	e69223f829216d72167713f91f15787b1d32ece49d8b5ba3e3a617121a1c8c5d
+Excitatory.neurons	KIAA1614	3825	353	0	0	353	bryois_Excitatory_neurons_kiaa1614.tsv	0733ca63723febe746febd45b4d98ba25ae6cb6df267dae1cb3ae15d2bd50952
+Inhibitory.neurons	STX6	3762	353	0	0	353	bryois_Inhibitory_neurons_stx6.tsv	4a67d206c26e44e609a51c6c410261022382059467efb89ff7ee52f032a935b5
+Inhibitory.neurons	KIAA1614	3825	353	0	0	353	bryois_Inhibitory_neurons_kiaa1614.tsv	bc385dd114814813939f88398a1519a22813f6a08c699c694b60549c2a5d75ed
+Microglia	STX6	3762	353	0	0	353	bryois_Microglia_stx6.tsv	dc3393b9ea007c12954ab7e5f6303ff25be388ab9db031a03439e68328ed3b67
+Microglia	KIAA1614	0	0	0	0	0	bryois_Microglia_kiaa1614.tsv	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Oligodendrocytes	STX6	3762	353	0	0	353	bryois_Oligodendrocytes_stx6.tsv	a468418e1f913aefda58a4026fbb8dd4b1e33f54a5ef0e64d9cc72cb85543662
+Oligodendrocytes	KIAA1614	3825	353	0	0	353	bryois_Oligodendrocytes_kiaa1614.tsv	26444c63270672f5f7bcaf0034bac34abd45c2a6711cf558b7220bc032e161df
+OPCs...COPs	STX6	3762	353	0	0	353	bryois_OPCs_COPs_stx6.tsv	8c9718497b0de1bf5dc97474e8f81775fce1b1603ab4c18fc17d9f0444c2fd51
+OPCs...COPs	KIAA1614	3825	353	0	0	353	bryois_OPCs_COPs_kiaa1614.tsv	89ef773cc5eb0bf3f8f75a80085aadebaffd58662033a6c877a4cf0b381fbf1e
+Pericytes	STX6	0	0	0	0	0	bryois_Pericytes_stx6.tsv	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+Pericytes	KIAA1614	3825	353	0	0	353	bryois_Pericytes_kiaa1614.tsv	ae7d8bd7f1164819ebb129230ed8bdfce860ac59065d619413271b7e97b3714c
