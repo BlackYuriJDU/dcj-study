@@ -23,7 +23,7 @@ Issues labelled [`good first issue`](https://github.com/BlackYuriJDU/dcj-study/i
 1. **Pick an issue.** Choose a [`good first issue`](https://github.com/BlackYuriJDU/dcj-study/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and leave a comment saying you are working on it, so two people do not do the same thing. If something in it is unclear, ask there: questions are welcome.
 2. **Get the code running.** Fork the repository on GitHub, clone your fork, then run `make install` and `make test` (see the next section). On a laptop the tests take a minute or two, and every test should pass with none skipped. If they do not pass on a fresh clone, that is a bug worth reporting.
 3. **Make a branch and change one thing.** `git switch -c short-description`. Keep the change to the issue you picked.
-4. **Check it.** Run `make test` again. If you touched `corpus/` or any text that quotes a number, also run `make corpus` (needs Node.js).
+4. **Check it.** Run `make test` again. If you touched any text that quotes a number, also run `make corpus` (needs Node.js). Good first issues do not need changes in `corpus/`. If yours does, say so in the pull request: an edit to a file listed in the release manifest makes `make corpus` fail with `hash mismatch`, and regenerating the manifest resets its approval, so the corpus owner (`biology-lead`, see [`corpus/README.md`](corpus/README.md)) regenerates and approves it.
 5. **Open a pull request.** Write `Closes #<issue number>` in the description, then say what you changed, why, and how you checked it. CI runs the same tests, CodeRabbit leaves automated comments, and a maintainer replies. Small follow-up commits on the same branch are normal.
 
 You do not need a background in genetics for most good first issues. Each issue says when it does.
@@ -65,7 +65,7 @@ Obrigado pelo interesse. Este é um reexame aberto de dados públicos sobre a do
 
 **Para rodar:** `make install` e depois `make test` (Python 3.12 ou mais novo).
 
-**Primeira contribuição, passo a passo:** escolha uma issue com o rótulo [`good first issue`](https://github.com/BlackYuriJDU/dcj-study/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) e comente que vai trabalhar nela; faça um fork, clone e rode `make install` e `make test` (todos os testes devem passar, nenhum pulado); crie um branch e mude só o que a issue pede; rode `make test` de novo (e `make corpus` se mexeu em `corpus/` ou em texto que cita número); abra o PR com `Closes #<número>`, dizendo o que mudou, por quê e como conferiu. Dúvidas podem ir na própria issue.
+**Primeira contribuição, passo a passo:** escolha uma issue com o rótulo [`good first issue`](https://github.com/BlackYuriJDU/dcj-study/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) e comente que vai trabalhar nela; faça um fork, clone e rode `make install` e `make test` (todos os testes devem passar, nenhum pulado); crie um branch e mude só o que a issue pede; rode `make test` de novo (e `make corpus` se mexeu em texto que cita número; issues para iniciantes não pedem mudança em `corpus/`, e se a sua pedir, diga no PR: quem regenera e aprova o manifesto do corpus é o dono dele, `biology-lead`); abra o PR com `Closes #<número>`, dizendo o que mudou, por quê e como conferiu. Dúvidas podem ir na própria issue.
 
 **Regras:**
 
