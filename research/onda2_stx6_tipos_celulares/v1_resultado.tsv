@@ -1,0 +1,5 @@
+conjunto	variantes_usadas	excluidas	erro_mediano	erro_maximo	passa
+QTD000051 BrainSeq DLPFC	1145	22	0.0013	0.0235	sim
+QTD000075 CommonMind DLPFC	844	43	0.0015	0.0185	sim
+QTD000434 ROSMAP DLPFC	619	92	0.0038	0.0199	sim
+V1: PASSA
