@@ -173,6 +173,10 @@ def test_faixas_citadas_no_relatorio():
     assert max(obs) <= 0.07 and "entre 0 e 0,07" in texto
     z6 = [float(r["poder(H4susie>=0.8)"]) for r in poder if r["lambda"] == "6.0"]
     assert 0.88 <= min(z6) and max(z6) <= 0.92 and "88–92%" in texto
+    z8 = [float(r["poder(H4susie>=0.8)"]) for r in poder if r["lambda"] == "8.0"]
+    assert (min(z8), max(z8)) == (0.995, 1.0) and "99,5–100%" in texto
+    # o poder é por valor de z simulado, não para "z ≥ 6", e não compara tamanhos de efeito entre tipos
+    assert "z ≥ 6" not in texto and "do tamanho do de oligodendrócitos" not in texto
     k = _resultado()[("kiaa1614", "Oligodendrocytes")]
     assert _arred(k["PP.H4_ABF"]) == 0.82 and _arred(k["PP.H4_ABF(p12=5e-6)"]) == 0.70
     assert "PP.H4 0,82 no ABF, 0,70 com p12 = 5e-6" in texto
@@ -186,5 +190,6 @@ def test_linha_do_findings_bate_com_o_resultado():
     assert f"PP.H4 {float(o['PP.H4_ABF']):.3f} (ABF), {float(o['PP.H4_susie_max']):.3f} (coloc.susie)" in linha
     assert f"+{float(o['z_lider(alelo_risco)']):.2f}" in linha
     assert "PP.H4 0.04–0.59" in linha and "0–0.07" in linha and "88–92%" in linha
+    assert "z = 6" in linha and "99.5–100% at z = 8" in linha and "z ≥ 6" not in linha
     assert f"PP.H4 {_arred(k['PP.H4_ABF']):.2f}; {_arred(k['PP.H4_ABF(p12=5e-6)']):.2f} at p12" in linha
     assert re.search(r"\| Reproduction \(of Küçükali 2025\)", linha)
