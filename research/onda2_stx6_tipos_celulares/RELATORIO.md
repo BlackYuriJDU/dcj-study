@@ -9,7 +9,7 @@ com uma extensão (poder nos tipos negativos). Nada aqui é causal ou clínico.
 | Pergunta do plano | Resposta | Natureza | Certeza |
 |---|---|---|---|
 | Q1. Em quais tipos celulares há colocalização? | Só em **oligodendrócitos**: PP.H4 0,978 (ABF) e 0,996 (coloc.susie). Nos outros 6 tipos testados, PP.H4 de 0,04 a 0,59 e nenhum conjunto credível de eQTL: **indeterminado** pela regra do plano. Pericitos não têm STX6 testado no Bryois | Reprodução | Moderada |
-| Q2. A especificidade de oligodendrócitos se sustenta? | **Indeterminada por poder** pela regra fixada: com o efeito observado em cada tipo negativo, o poder fica entre 0 e 0,07. Análise pós-plano: se qualquer outro tipo tivesse, na variante compartilhada, um eQTL com z ≥ 6 (pouco mais da metade do z de oligodendrócitos), o coloc.susie o teria achado em 88–92% das vezes. Os dados excluem um efeito do tamanho do de oligodendrócitos nos outros tipos, mas não excluem efeitos menores | Extensão | Baixa a moderada |
+| Q2. A especificidade de oligodendrócitos se sustenta? | **Indeterminada por poder** pela regra fixada: com o efeito observado em cada tipo negativo, o poder fica entre 0 e 0,07. Análise pós-plano: se qualquer outro tipo tivesse, na variante compartilhada, um eQTL com z = 6 (pouco mais da metade do z de oligodendrócitos), o coloc.susie o teria achado em 88–92% das vezes, e com z = 8 em 99,5–100%. Na escala de z do modelo simulado, os dados tornam improvável nos outros tipos um eQTL com z comparável ao de oligodendrócitos, mas não excluem z menores. Isso não compara tamanhos de efeito biológicos: z depende do n e da normalização de cada tipo | Extensão | Baixa a moderada |
 | Q3. Em que sentido? | Em oligodendrócitos, o alelo de risco **aumenta** STX6 (z +10,66 no líder do GWAS), o mesmo sentido do cérebro em bloco (ROSMAP DLPFC +10,0) e o oposto do monócito com LPS (−5,58, `../onda2_stx6/`) | Reprodução | Moderada |
 | Q5. Controle negativo KIAA1614 | **Não dispara** pela regra (colocalizar exige PP.H4 ≥ 0,8 nas duas abordagens), mas fica no limite em oligodendrócitos: PP.H4 0,82 no ABF, 0,70 com p12 = 5e-6 e nenhum conjunto credível no coloc.susie. Os z de STX6 e KIAA1614 nessa célula têm correlação de 0,85 na janela (0,24 em neurônios excitatórios, −0,01 em astrócitos) | Controle | — |
 
@@ -49,8 +49,8 @@ com uma extensão (poder nos tipos negativos). Nada aqui é causal ou clínico.
 1. O resultado reproduz, com dados e código independentes, a atribuição de Küçükali et al. 2025: o sinal de risco
    de sCJD em 1q25 colocaliza com o eQTL de STX6 em oligodendrócitos, e o alelo de risco aumenta a expressão.
 2. A especificidade é mais fraca do que "só oligodendrócitos". Pela regra fixada, os negativos são indeterminados.
-   O que os dados sustentam é: nenhum outro tipo tem um eQTL de STX6 do tamanho do de oligodendrócitos nessa
-   variante. Neurônios têm sinais fracos no mesmo sentido.
+   O que os dados sustentam é: nenhum outro tipo tem, nessa variante, um eQTL de STX6 com z comparável ao de
+   oligodendrócitos (na escala de z; tamanhos de efeito entre tipos não são comparáveis). Neurônios têm sinais fracos no mesmo sentido.
 3. O controle KIAA1614 mostra que, em oligodendrócitos, o mesmo padrão regulatório aparece nos dois genes vizinhos,
    bem mais forte em STX6. A colocalização sozinha não separa os dois genes nessa célula. No cérebro em bloco,
    KIAA1614 era H3 (outra variante).

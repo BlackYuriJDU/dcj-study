@@ -364,3 +364,15 @@ Dois itens remanescentes da triagem da issue #6, sem mudança de número publica
   `LD_POP` exportado em EUR, as duas passadas rodavam em EUR e os relatórios de ALL não eram
   regenerados. A primeira passada agora fixa `LD_POP=1000GENOMES:phase_3:ALL`, que já era o padrão
   do script.
+
+## Poder nos tipos celulares do STX6: z = 6, não z ≥ 6 (2026-12-19)
+
+Revisão do CodeRabbit no PR #64, sem mudança de número:
+
+- **`research/onda2_stx6_tipos_celulares/RELATORIO.md` (PR #63) e `FINDINGS.md`.** O texto dizia que um eQTL
+  com "z ≥ 6" seria achado em 88–92% das vezes. Os 88–92% são da simulação com z = 6; com z = 8 o poder é
+  99,5–100% (`q4_poder.tsv`). O texto agora dá os dois pontos.
+- **Mesma frase.** "Os dados excluem um efeito do tamanho do de oligodendrócitos" comparava tamanhos de efeito
+  entre tipos, o que o `PLANO.md` proíbe (escalas de normalização diferentes). A simulação é na escala de z, que
+  depende também do n de cada tipo. O texto agora fala em z comparável ao de oligodendrócitos.
+- `tests/test_tipos_celulares_stx6.py` confere os dois pontos de poder e recusa as duas formulações antigas.
