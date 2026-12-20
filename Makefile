@@ -15,7 +15,7 @@ PY := .venv/bin/python
 S  := pipeline/scripts
 
 .PHONY: install test dados-gwas dados-ld relatorios-susie poder-susie relatorios-offline-base conferir-dados relatorios relatorios-offline \
-        relatorios-gwas relatorios-rede pdf pdf-stx6 corpus aceite revisao clean
+        relatorios-gwas relatorios-rede pdf pdf-stx6 corpus aceite revisao clean contagem
 
 install:
 	python3 -m venv .venv
@@ -23,6 +23,11 @@ install:
 
 test:
 	$(PY) -m pytest tests/ -q -rs
+
+# Depois de acrescentar ou remover testes: reescreve a contagem do núcleo em
+# NUCLEO_ESPERADO, nos READMEs e nos guias (ver tests/test_docs_i18n.py).
+contagem:
+	$(PY) -I $(S)/atualiza_contagem_testes.py
 
 dados-gwas:
 	$(PY) $(S)/obter_gwas.py
