@@ -193,3 +193,14 @@ def test_contagem_de_testes_anunciada_e_real():
             assert anunciado == real, \
                 f"{rel} anuncia {anunciado} testes; a suíte tem {real}"
 
+
+@pytest.mark.parametrize("lang", list(GUIAS))
+def test_contagem_modulos_pytest_nos_guias_dev(lang):
+    txt = ler(guia(lang, "devs"))
+    m = re.search(r"\| `tests/` \| (\d+) (?:pytest modules|módulos de pytest) \|", txt)
+    assert m, f"contagem de módulos em {guia(lang, 'devs')} não encontrada"
+    anunciado = int(m.group(1))
+    real = len(list((BASE / "tests").glob("test_*.py")))
+    assert anunciado == real, f"{guia(lang, 'devs')} anuncia {anunciado} módulos; real é {real}"
+
+

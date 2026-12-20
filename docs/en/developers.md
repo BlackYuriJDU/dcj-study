@@ -101,7 +101,7 @@ Pinned dependencies (`requirements.txt`): openpyxl, matplotlib, reportlab, pysam
 | `pipeline/reports/` | Generated Markdown reports and `figuras/` |
 | `pipeline/data/` | Small derived data, provenance tables, checksums |
 | `pipeline/acceptance/` | Deterministic acceptance checks any session can rerun |
-| `tests/` | 11 pytest modules |
+| `tests/` | 28 pytest modules |
 | `corpus/` | Studies, claims, findings, evidence, `numbers.json`, release manifest, validators |
 
 ## 6. Contributing
