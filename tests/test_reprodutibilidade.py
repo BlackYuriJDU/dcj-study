@@ -124,7 +124,8 @@ def test_lambda_gc_igual_nos_dois_relatorios():
 def _imports_externos():
     stdlib = set(sys.stdlib_module_names)
     locais = {p.stem for d in ("pipeline/lib", "pipeline/scripts", "tests",
-                               "research/onda2_stx6/nota")
+                               "research/onda2_stx6/nota",
+                               "research/onda2_stx6_tipos_celulares/scripts")
               for p in (BASE / d).glob("*.py")}
     achados = set()
     for d in ("pipeline/lib", "pipeline/scripts", "tests"):
