@@ -17,6 +17,8 @@ __all__ = ["welch", "tcdf_p", "fdr_bh", "cohen_d"]
 
 def welch(xs: List[float], ys: List[float]) -> Tuple[float, float]:
     """Teste t de Welch bicaudal: retorna (t, p)."""
+    if len(xs) < 2 or len(ys) < 2:
+        raise ValueError("each group needs at least 2 values")
     n1, n2 = len(xs), len(ys)
     m1, m2 = sum(xs) / n1, sum(ys) / n2
     v1 = sum((x - m1) ** 2 for x in xs) / (n1 - 1)
@@ -91,6 +93,8 @@ def fdr_bh(pares: List[Tuple[str, float]]) -> Dict[str, float]:
 
 def cohen_d(xs: List[float], ys: List[float]) -> float:
     """Tamanho de efeito d de Cohen (pooled)."""
+    if len(xs) < 2 or len(ys) < 2:
+        raise ValueError("each group needs at least 2 values")
     n1, n2 = len(xs), len(ys)
     m1, m2 = sum(xs) / n1, sum(ys) / n2
     v1 = sum((x - m1) ** 2 for x in xs) / (n1 - 1)

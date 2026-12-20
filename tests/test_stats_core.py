@@ -72,3 +72,12 @@ def test_cohen_d_vs_numpy():
 def test_casos_degradados():
     assert welch([1.0, 1.0], [1.0, 1.0]) == (0.0, 1.0)   # variância zero
     assert fdr_bh([]) == {}                               # vazio
+    with pytest.raises(ValueError, match="each group needs at least 2 values"):
+        welch([1.0], [2.0, 3.0])
+    with pytest.raises(ValueError, match="each group needs at least 2 values"):
+        welch([2.0, 3.0], [1.0])
+    with pytest.raises(ValueError, match="each group needs at least 2 values"):
+        cohen_d([1.0], [2.0, 3.0])
+    with pytest.raises(ValueError, match="each group needs at least 2 values"):
+        cohen_d([2.0, 3.0], [1.0])
+
