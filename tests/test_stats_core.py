@@ -72,3 +72,9 @@ def test_cohen_d_vs_numpy():
 def test_casos_degradados():
     assert welch([1.0, 1.0], [1.0, 1.0]) == (0.0, 1.0)   # variância zero
     assert fdr_bh([]) == {}                               # vazio
+
+
+def test_fdr_bh_duplicate_id_raises():
+    with pytest.raises(ValueError, match="a"):
+        fdr_bh([("a", 0.01), ("a", 0.02)])
+
