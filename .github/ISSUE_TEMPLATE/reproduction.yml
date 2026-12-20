@@ -1,0 +1,44 @@
+name: I re-ran a check
+description: You reproduced (or failed to reproduce) a result with your own code, another toolchain or another AI system.
+title: "[Reproduction] "
+labels: ["review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Independent re-runs are how this project tests its numbers; see [verificacao/README.md](https://github.com/BlackYuriJDU/dcj-study/blob/main/verificacao/README.md). A mismatch is as useful as a match.
+  - type: input
+    id: result
+    attributes:
+      label: Which result or check
+      placeholder: "e.g. verificacao/04-stx6-susie-estimulados, or FINDINGS.md: STX6 × brain eQTL"
+    validations:
+      required: true
+  - type: dropdown
+    id: blind
+    attributes:
+      label: Did you work blind?
+      options:
+        - "Yes: only the input data and the question, without our code or numbers"
+        - "Partly: I looked at some of the code or numbers"
+        - "No: I re-ran the repository's own code"
+    validations:
+      required: true
+  - type: textarea
+    id: tools
+    attributes:
+      label: Tools and versions
+      placeholder: "R 4.5.3, coloc 5.2.3, susieR 0.14.2; or Python 3.13 with ...; or the AI system used"
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Your numbers next to ours
+      description: A small table is ideal. Link a gist or attach files for anything long.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything you noticed along the way

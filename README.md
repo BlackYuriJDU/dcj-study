@@ -20,7 +20,7 @@
 
 > **Use of AI.** Most code and text were written with AI assistance (Claude, Anthropic) under the author's direction. Results are checked against R, SciPy and statsmodels in the test suite, and five analyses were re-implemented blind by a second AI system ([`verificacao/`](verificacao/)). That is a reproducibility check, not human review.
 
-**Start here:** [Findings at a glance](FINDINGS.md) · [Reviewer guide](REVIEW.md) · [How to contribute](CONTRIBUTING.md)
+**Start here:** [Findings at a glance](FINDINGS.md) · [Reviewer guide](REVIEW.md) · [Open questions](OPEN_QUESTIONS.md) · [How to contribute](CONTRIBUTING.md)
 
 ---
 

@@ -20,7 +20,7 @@
 
 > **Uso de IA.** A maior parte do código e do texto foi escrita com ajuda de IA (Claude, da Anthropic), sob a direção do autor. Os resultados são conferidos contra R, SciPy e statsmodels nos testes, e quatro análises foram refeitas às cegas por um segundo sistema de IA ([`verificacao/`](verificacao/)). Isso confere a reprodutibilidade; não substitui revisão humana.
 
-**Comece por aqui:** [Achados em uma página](FINDINGS.md) (em inglês) · [Guia para revisores](REVIEW.md) (em inglês) · [Como contribuir](CONTRIBUTING.md)
+**Comece por aqui:** [Achados em uma página](FINDINGS.md) (em inglês) · [Guia para revisores](REVIEW.md) (em inglês) · [Perguntas abertas](OPEN_QUESTIONS.md) · [Como contribuir](CONTRIBUTING.md)
 
 ---
 
