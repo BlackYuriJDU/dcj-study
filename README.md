@@ -68,7 +68,7 @@ The stimulated-cell analysis was chosen after seeing Open Targets, so it is expl
 
 ## Can genetics pick who to protect? (December 2026, not yet blind-checked)
 
-A feasibility calculation, not a biological finding. With the known common loci (PRNP codon 129, STX6, GAL3ST1), the 1% of people at highest genetic risk have only about 2 times the average risk of sCJD (3 times in the most generous scenario; AUC 0.63). A 5-year prevention trial recruited by genotype would need more than a million participants even if the intervention halved risk. Within the modeled loci, prevention in sCJD therefore depends on a preclinical biomarker or a very safe intervention. These loci do not bound the effect of common SNPs not yet discovered. Report: [`research/teto_prevencao`](research/teto_prevencao/RELATORIO.md) (in Portuguese).
+A feasibility calculation, not a biological finding. With the known common loci (PRNP codon 129, STX6, GAL3ST1), the 1% of people at highest genetic risk have only about 2 times the average risk of sCJD (3 times in the most generous scenario; AUC 0.63). A 5-year prevention trial recruited by genotype would need more than a million participants even if the intervention halved risk. Within the modeled loci, prevention in sCJD therefore depends on a preclinical biomarker or a very safe intervention. These loci do not bound the effect of common SNPs not yet discovered. Report: [`research/teto_prevencao`](research/teto_prevencao/RELATORIO.en.md) (in [Portuguese](research/teto_prevencao/RELATORIO.md)).
 
 ## Reproduce it
 
