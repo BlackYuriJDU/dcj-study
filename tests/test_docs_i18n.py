@@ -149,7 +149,7 @@ def test_guias_nao_apresentam_colocalizacao_como_causa(lang):
 # ------------------------------------------------------------------ contagem
 # Testes do núcleo (fora de tests/test_censo_*.py). Sobe junto com a contagem
 # anunciada nos READMEs e guias; `make contagem` atualiza os dois juntos.
-NUCLEO_ESPERADO = 399
+NUCLEO_ESPERADO = 403
 
 
 def test_contagem_de_testes_anunciada_e_real():
@@ -205,5 +205,3 @@ def test_contagem_modulos_pytest_nos_guias_dev(lang):
     anunciado = int(m.group(1))
     real = len(list((BASE / "tests").glob("test_*.py")))
     assert anunciado == real, f"{guia(lang, 'devs')} anuncia {anunciado} módulos; real é {real}"
-
-

@@ -83,5 +83,5 @@ def test_casos_degradados():
 
 
 def test_fdr_bh_duplicate_id_raises():
-    with pytest.raises(ValueError, match="a"):
+    with pytest.raises(ValueError, match="Duplicate ID in fdr_bh: 'a'"):
         fdr_bh([("a", 0.01), ("a", 0.02)])
