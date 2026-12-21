@@ -11,6 +11,17 @@
 
 ---
 
+## 2026-12-21 — índice de `research/`, `make help` e CodeRabbit no CONTRIBUTING
+
+- `research/README.md` (novo): uma linha por análise (pergunta, por onde começar,
+  conferência cega) e uma tabela das notas de literatura. Não cita número: os
+  números ficam nos relatórios, onde os testes os conferem.
+- `Makefile`: alvo `help`, que passa a ser o padrão. `make` sem alvo agora
+  mostra os alvos em vez de criar o `.venv`; `make install` não muda.
+- `CONTRIBUTING.md`: o CodeRabbit não comenta em todo PR (em PRs de fork ele só
+  posta um resumo); o texto dizia que comentava. Nenhum número mudou.
+- Aceite: `make help && make test && make corpus`.
+
 ## 2026-12-16 — selos no topo dos três READMEs
 
 - `README.md`, `README.pt-BR.md`, `README.es.md`: o selo de licença antigo virou uma

@@ -24,7 +24,7 @@ Issues labelled [`good first issue`](https://github.com/BlackYuriJDU/dcj-study/i
 2. **Get the code running.** Fork the repository on GitHub, clone your fork, then run `make install` and `make test` (see the next section). On a laptop the tests take a minute or two, and every test should pass with none skipped. If they do not pass on a fresh clone, that is a bug worth reporting.
 3. **Make a branch and change one thing.** `git switch -c short-description`. Keep the change to the issue you picked.
 4. **Check it.** Run `make test` again. If you added or removed a test, run `make contagem`: the READMEs and guides state how many tests the core suite has, a test checks that number, and `make contagem` rewrites it everywhere (review the `git diff`; only the number should change). If you touched any text that quotes a number, also run `make corpus` (needs Node.js). Good first issues do not need changes in `corpus/`. If yours does, say so in the pull request: an edit to a file listed in the release manifest makes `make corpus` fail with `hash mismatch`, and regenerating the manifest resets its approval, so the corpus owner (`biology-lead`, see [`corpus/README.md`](corpus/README.md)) regenerates and approves it.
-5. **Open a pull request.** Write `Closes #<issue number>` in the description, then say what you changed, why, and how you checked it. CI runs the same tests, CodeRabbit leaves automated comments, and a maintainer replies. On your first pull request, GitHub holds the CI run until a maintainer approves it, so the checks show "action required" for a while; that is normal and not something you need to fix. Small follow-up commits on the same branch are normal.
+5. **Open a pull request.** Write `Closes #<issue number>` in the description, then say what you changed, why, and how you checked it. CI runs the same tests and a maintainer replies. CodeRabbit (automated review) may also comment; on some pull requests it only posts a summary, and that is not a sign of a problem. On your first pull request, GitHub holds the CI run until a maintainer approves it, so the checks show "action required" for a while; that is normal and not something you need to fix. Small follow-up commits on the same branch are normal.
 
 You do not need a background in genetics for most good first issues. Each issue says when it does.
 
@@ -50,7 +50,7 @@ Python 3.12 or newer. The statistical core in `pipeline/lib/` uses only the stan
 
 - One topic per pull request, with a short description of what changed, why, and how you checked it.
 - Code and file names in this repository are mostly in Portuguese. You can write issues, comments and pull requests in English, Portuguese or Spanish.
-- Automated review (CodeRabbit) comments on every pull request. A maintainer decides what to merge.
+- Automated review (CodeRabbit) comments on some pull requests. A maintainer reads every pull request and decides what to merge.
 - If you used AI tools, say so in the pull request and say what you checked yourself.
 
 ### Code of conduct
