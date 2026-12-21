@@ -82,6 +82,11 @@ def tcdf_p(t: float, df: float) -> float:
 
 def fdr_bh(pares: List[Tuple[str, float]]) -> Dict[str, float]:
     """Benjamini-Hochberg FDR: {id: q}. Equivalente a p.adjust('BH') no R."""
+    visto = set()
+    for item_id, _ in pares:
+        if item_id in visto:
+            raise ValueError(f"Duplicate ID in fdr_bh: '{item_id}'")
+        visto.add(item_id)
     m = len(pares)
     ordenado = sorted(pares, key=lambda t: t[1])
     prev, out = 1.0, {}

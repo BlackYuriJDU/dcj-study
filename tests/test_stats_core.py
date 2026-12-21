@@ -81,3 +81,7 @@ def test_casos_degradados():
     with pytest.raises(ValueError, match="each group needs at least 2 values"):
         cohen_d([2.0, 3.0], [1.0])
 
+
+def test_fdr_bh_duplicate_id_raises():
+    with pytest.raises(ValueError, match="a"):
+        fdr_bh([("a", 0.01), ("a", 0.02)])
