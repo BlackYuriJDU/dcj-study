@@ -101,7 +101,7 @@ Dependencias fijadas (`requirements.txt`): openpyxl, matplotlib, reportlab, pysa
 | `pipeline/reports/` | Informes Markdown generados y `figuras/` |
 | `pipeline/data/` | Datos derivados pequeños, tablas de procedencia, checksums |
 | `pipeline/acceptance/` | Controles de aceptación deterministas que cualquier sesión puede repetir |
-| `tests/` | 11 módulos de pytest |
+| `tests/` | 28 módulos de pytest |
 | `corpus/` | Estudios, afirmaciones, hallazgos, evidencias, `numbers.json`, manifiesto de release, validadores |
 
 ## 6. Cómo contribuir
