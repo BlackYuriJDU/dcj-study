@@ -287,7 +287,10 @@ interpretation, written in Portuguese and translated into English with AI assist
 - a pure-Python SuSiE-RSS and coloc implementation was compared with the R packages;
 - the multi-signal colocalization of the stimulated datasets and the Fairfax conditional analysis were re-run
   blind by a second AI system from prompts without the answer key, and matched; so were the probe check and the
-  Kim-Hellmuth replication, including allele coding (z, λ and coloc.abf within 0.005). The Kim-Hellmuth power was
+  Kim-Hellmuth replication, including allele coding (z, λ and coloc.abf within 0.005 when the check is run on our
+  settings: all variants, and the expression SD estimated). The check's own main analysis drops 24 variants of
+  uncertain orientation and fixes the SD at 1; at LPS 6 h that gives λ 0.002 and coloc.abf H4 0.34, and neither
+  analysis finds an eQTL credible set. The Kim-Hellmuth power was
   estimated again under a different simulation design (causal variant fixed at the lead rather than drawn from
   the GWAS credible set), so the two are separate scenarios, not a match: power 0.38 vs 0.43 for coloc.susie and
   0.59 vs 0.65 for coloc.abf, both well short of 0.8. The 24-setting sensitivity grid and the power simulations
