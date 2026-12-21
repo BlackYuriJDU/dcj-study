@@ -148,8 +148,8 @@ def test_guias_nao_apresentam_colocalizacao_como_causa(lang):
 
 # ------------------------------------------------------------------ contagem
 # Testes do núcleo (fora de tests/test_censo_*.py). Sobe junto com a contagem
-# anunciada nos READMEs e guias.
-NUCLEO_ESPERADO = 388
+# anunciada nos READMEs e guias; `make contagem` atualiza os dois juntos.
+NUCLEO_ESPERADO = 399
 
 
 def test_contagem_de_testes_anunciada_e_real():
@@ -171,7 +171,10 @@ def test_contagem_de_testes_anunciada_e_real():
     # não num teste novo) para não mudar a própria contagem do núcleo.
     nucleo = {l for l in saida.splitlines() if "::" in l}
     assert len(nucleo) == int(real) == NUCLEO_ESPERADO, \
-        f"núcleo: {len(nucleo)} node ids, '{real}' na coleta; esperado {NUCLEO_ESPERADO}"
+        (f"núcleo: {len(nucleo)} node ids, '{real}' na coleta; esperado {NUCLEO_ESPERADO}. "
+         "Se você acrescentou ou removeu testes de propósito, rode `make contagem` "
+         "(atualiza este número, os READMEs e os guias) e confira o git diff. / "
+         "If you added or removed tests on purpose, run `make contagem` and review the diff.")
     completo = {l for l in subprocess.run(
         [sys.executable, "-m", "pytest", "--collect-only", "-q", "tests/"],
         capture_output=True, text=True, cwd=BASE).stdout.splitlines() if "::" in l}
@@ -191,5 +194,5 @@ def test_contagem_de_testes_anunciada_e_real():
         anunciados = [a for a, _ in padrao.findall(txt)] + tabela.findall(txt)
         for anunciado in anunciados:
             assert anunciado == real, \
-                f"{rel} anuncia {anunciado} testes; a suíte tem {real}"
+                f"{rel} anuncia {anunciado} testes; a suíte tem {real}. Rode `make contagem`."
 
