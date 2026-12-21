@@ -16,6 +16,8 @@ Thank you for your interest. This is an open reanalysis of public data on sporad
 | Language skills | Translate a report from `research/` (most are in Portuguese) |
 | A different toolchain (R, another language, another AI system) | Re-run a check from [`verificacao/`](verificacao/) blind and report the numbers |
 
+For contributions that change what the study can claim (blind re-runs, replications, literature checks, review), see [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md).
+
 Issues labelled [`good first issue`](https://github.com/BlackYuriJDU/dcj-study/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are small and self-contained. Each one says which files to touch and how to check your change.
 
 ### Your first contribution, step by step
@@ -61,7 +63,7 @@ Be kind and specific. Criticise results, not people.
 
 Obrigado pelo interesse. Este é um reexame aberto de dados públicos sobre a doença de Creutzfeldt-Jakob esporádica. As contribuições mais úteis são as que encontram erros.
 
-**Como ajudar:** revisar uma pergunta do [`REVIEW.md`](REVIEW.md); escrever um teste para um caso de borda em `pipeline/lib/`; apontar uma afirmação do [`FINDINGS.md`](FINDINGS.md) que a literatura contradiz ou já relata; traduzir um relatório de `research/`; refazer às cegas uma conferência de [`verificacao/`](verificacao/) com outras ferramentas.
+**Como ajudar:** as contribuições que mais mudam o estudo estão em [`OPEN_QUESTIONS.md`](OPEN_QUESTIONS.md). Também ajuda revisar uma pergunta do [`REVIEW.md`](REVIEW.md); escrever um teste para um caso de borda em `pipeline/lib/`; apontar uma afirmação do [`FINDINGS.md`](FINDINGS.md) que a literatura contradiz ou já relata; traduzir um relatório de `research/`; refazer às cegas uma conferência de [`verificacao/`](verificacao/) com outras ferramentas.
 
 **Para rodar:** `make install` e depois `make test` (Python 3.12 ou mais novo).
 
