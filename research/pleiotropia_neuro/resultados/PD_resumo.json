@@ -1,0 +1,18 @@
+{
+ "harm": "/home/claude/dl/harm_final/harm_sCJD_PD.tsv.gz",
+ "r_descorrelacao": null,
+ "variantes": 5892187,
+ "variantes_por_iteracao_media": 158432.29,
+ "cond_forte": {
+  "loci": 3,
+  "novos": 0
+ },
+ "cond_fraco": {
+  "loci": 6,
+  "novos": 3
+ },
+ "conj": {
+  "loci": 1,
+  "novos": null
+ }
+}
