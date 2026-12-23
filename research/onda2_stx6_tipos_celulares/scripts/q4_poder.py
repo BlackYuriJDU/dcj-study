@@ -30,11 +30,8 @@ def preparar(tipo):
     gw = H.indexar_gwas(T.carregar_regiao("1", *T.REGIAO_B37))
     var, _ = H.deduplicar(T.ler(T.DADOS / f"bryois_{tipo}_stx6.tsv"))
     pares, _ = H.casar_com_gwas(var, gw, 0)
-    pl = [p for p in pares if (p["pos"], p["ref"], p["alt"]) in ld]
-    ch = [(p["pos"], p["ref"], p["alt"]) for p in pl]
-    R = S.ld_de_dosagens([ld[k] for k in ch])
-    z1 = [p["beta_gwas"] / p["se_gwas"] for p in pl]
-    z2 = [p["qtl"]["beta"] / p["qtl"]["se"] for p in pl]
+    dos, z1, _ = T.no_painel(pares, ld)
+    R = S.ld_de_dosagens(dos)
     f1 = S.run_susie(z1, R, T.N_GWAS)
     l, cs = f1["sets"]["cs_index"][0], f1["sets"]["cs"][0]
     pesos = np.array([f1["alpha"][l][j] for j in cs])

@@ -15,6 +15,7 @@ Só biblioteca padrão. Lê:
   - verificacao/05-stx6-fairfax-condicional/resultados/*.csv  x  research/onda2_stx6/resultado_condicional.tsv (PR #35)
   - verificacao/07-stx6-kim-hellmuth/resultados/*.csv  x  research/onda2_stx6/nota/resultados/f_*.tsv (PR #39)
 O pacote 07 lê f_kh.tsv, f_kh_diag_alelos.tsv, f_kh_interacao.tsv, f_poder_kh.tsv e e_sonda.tsv.
+  - verificacao/08-stx6-tipos-celulares/resultados/resultados_coloc.csv  x  research/onda2_stx6_tipos_celulares/resultado_n192.tsv (PR #63)
   - verificacao/09-poder-preclinico/resultados/*.csv  x  research/poder_preclinico/resultados/poder.json (PR #42)
 Sai com código 1 se algum valor passar da tolerância declarada no gabarito.
 """
@@ -383,6 +384,46 @@ nossas_comuns = [r for r in nossa
                  if any(m is not None and m >= 0.01 for m in (_maf(r[i_eur]), _maf(r[i_all])))]
 print(linha("Sonda: variantes catalogadas nos 50 pb", len(nossa), len(d02), 0))
 print(linha("Sonda: variantes com MAF ≥ 0,01", len(nossas_comuns), len(comuns), 0))
+
+# ---------------------------------------------------------------- pacote 08
+print("\n## 08 · STX6 por tipo celular do cérebro (Bryois 2022)\n")
+print("Compara PP.H3 e PP.H4 do coloc.abf (p12 1e-5 e 5e-6), o PP.H4 do coloc.susie, o número de conjuntos "
+      "credíveis do eQTL, o z no líder (alelo de risco) e a classe, para STX6 e KIAA1614. O repositório arredonda "
+      "a 3 casas (PP) e 2 (z). Tolerâncias do GABARITO.md: ±0,03 em PP, ±0,05 em z.\n")
+print(CAB)
+rep08 = {}
+with open(RAIZ / "research/onda2_stx6_tipos_celulares/resultado_n192.tsv", encoding="utf-8") as f:
+    for d in csv.DictReader(f, delimiter="\t"):
+        if d["n_var"] != "0":
+            rep08[(d["gene"], d["tipo"])] = d
+cs08 = {}
+with open(V / "08-stx6-tipos-celulares/resultados/resultados_coloc.csv", encoding="utf-8") as f:
+    for d in csv.DictReader(f):
+        cs08[(d["gene"], d["tipo"])] = d
+CLASSE08 = {"colocaliza": "colocaliza", "discordante": "discordante", "indeterminado": "indeterminado",
+            "nao colocaliza": "não colocaliza (H3)"}
+for k in sorted(rep08):
+    if k not in cs08:
+        falhas.append(f"08: {k} ausente")
+        continue
+    r, d = rep08[k], cs08[k]
+    rot = f"{k[0].upper()} {k[1]}"
+    print(linha(f"{rot}: PP.H3", float(r["PP.H3_ABF"]), float(d["H3"]), 0.03))
+    print(linha(f"{rot}: PP.H4", float(r["PP.H4_ABF"]), float(d["H4"]), 0.03))
+    print(linha(f"{rot}: PP.H4 p12=5e-6", float(r["PP.H4_ABF(p12=5e-6)"]), float(d["H4_5e6"]), 0.03))
+    print(linha(f"{rot}: conjuntos credíveis do eQTL", float(r["CS_eQTL"]), float(d["nCS"]), 0))
+    if r["PP.H4_susie_max"] != "sem CS":
+        print(linha(f"{rot}: PP.H4 coloc.susie", float(r["PP.H4_susie_max"]), float(d["sH4"]), 0.03))
+    elif d["sH4"]:
+        falhas.append(f"08: {k} sem CS no repositório e com coloc.susie na conferência")
+    print(linha(f"{rot}: z no líder (alelo de risco)", float(r["z_lider(alelo_risco)"]), float(d["z_lider"]), 0.05))
+    if CLASSE08.get(d["classe"]) != r["classe"]:
+        falhas.append(f"08: classe de {k}: {r['classe']} × {d['classe']}")
+if set(cs08) - set(rep08):
+    falhas.append("08: pares a mais na conferência: " + ", ".join(map(str, sorted(set(cs08) - set(rep08)))))
+print("\nAs classes coincidem nos 14 pares testados. O PP.H4 do coloc.susie em oligodendrócitos só bate depois da "
+      "correção de 23/12/2026 (variantes com alelos trocados em relação ao painel; ver `CORRECOES.md`): antes o "
+      "repositório dava 0,996.")
 
 # ---------------------------------------------------------------- pacote 09
 print("\n## 09 · Poder pré-clínico: casos de sCJD com amostra antes do início\n")

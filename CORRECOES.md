@@ -445,3 +445,24 @@ Achadas pela dupla checagem interna, antes de chegarem à `main`. Nenhum número
   Hartung-Knapp inclui zero (−0,72 a +0,08). O efeito aparece em três estudos, não no maior. O texto passa a dizer isso; o teste pré-registrado (T3, Nassiri) não muda.
 - **"12 dos 13 números batem".** A faixa publicada para 10 regiões do cérebro contava duas vezes. São 11 valores pontuais, todos batem; a faixa fica à parte. O GTEx frontal, que
   estava fora dela (70,2%), entra com o arquivo do GTEx v10 (97,8%): faltava poder no arquivo antigo.
+
+## Tipos celulares do STX6: variantes com alelos trocados fora do coloc.susie (2026-12-23)
+
+Achado da conferência cega 08 (`verificacao/08-stx6-tipos-celulares/`), corrigido no mesmo dia:
+
+- **O que estava errado.** `research/onda2_stx6_tipos_celulares/scripts/coloc_tipos_celulares.py` e `q4_poder.py`
+  (PR #63) só passavam ao SuSiE as variantes cuja chave (posição, REF, ALT) aparecia igual no painel de LD. No Bryois
+  o ALT é o alelo testado, não o da referência: em 107 das 295 variantes ele é o REF do painel. Essas 107 ficavam
+  fora do coloc.susie e da simulação de poder. O coloc.abf usava as 295 e não muda.
+- **Antes e depois.** coloc.susie em oligodendrócitos: PP.H4 0,996 → **0,957** (a conferência deu 0,9566; os conjuntos
+  credíveis têm 22 variantes no GWAS e 21 no eQTL nos dois lados). Nenhum outro tipo ganha conjunto credível de eQTL, e
+  nenhuma classe muda; n = 100 dá o mesmo. Poder nos tipos negativos: 0–0,07 → **0–0,12** no |z| observado,
+  0,885–0,92 → **0,905–0,935** em z = 6, 0,99–1,0 em z = 8. `RELATORIO.md`, `FINDINGS.md` e as tabelas foram refeitos.
+- **Correção.** As variantes com alelos trocados entram com a dosagem do painel e os dois z com o sinal invertido
+  (`no_painel()` em `coloc_tipos_celulares.py`).
+- **Alcance.** Nenhum outro script tem o problema: nos 28 arquivos de eQTL de STX6 e nos 5 de KIAA1614 do eQTL
+  Catalogue, nos 55 caches r8 de `research/onda3_stx6_r8/dados/` e nas entradas de `pipeline/scripts/coloc_susie_stx6.py`, nenhuma variante tem os alelos trocados em
+  relação ao painel. O valor 0,996 não está no preprint nem em versão depositada no Zenodo; só em `FINDINGS.md` e no
+  relatório da pasta, desde o PR #63 (18/12/2026).
+- `tests/test_tipos_celulares_stx6.py` confere os novos números e recusa o 0,996; `verificacao/scripts/concordancia.py`
+  compara os 14 pares da conferência 08.
