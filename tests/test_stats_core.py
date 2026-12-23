@@ -72,6 +72,14 @@ def test_cohen_d_vs_numpy():
 def test_casos_degradados():
     assert welch([1.0, 1.0], [1.0, 1.0]) == (0.0, 1.0)   # variância zero
     assert fdr_bh([]) == {}                               # vazio
+    with pytest.raises(ValueError, match="each group needs at least 2 values"):
+        welch([1.0], [2.0, 3.0])
+    with pytest.raises(ValueError, match="each group needs at least 2 values"):
+        welch([2.0, 3.0], [1.0])
+    with pytest.raises(ValueError, match="each group needs at least 2 values"):
+        cohen_d([1.0], [2.0, 3.0])
+    with pytest.raises(ValueError, match="each group needs at least 2 values"):
+        cohen_d([2.0, 3.0], [1.0])
 
 
 def test_welch_linha_constante_nao_da_p():
@@ -82,3 +90,8 @@ def test_welch_linha_constante_nao_da_p():
     xs, ys = [5.3] * 13, [5.3] * 11
     assert welch(xs, ys) == (0.0, 1.0)
     assert analise_gse140069.welch(xs, ys) is None and analise_gse160208.welch(xs, ys) is None
+
+
+def test_fdr_bh_duplicate_id_raises():
+    with pytest.raises(ValueError, match="Duplicate ID in fdr_bh: 'a'"):
+        fdr_bh([("a", 0.01), ("a", 0.02)])

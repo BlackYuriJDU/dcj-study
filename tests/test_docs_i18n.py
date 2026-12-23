@@ -149,7 +149,7 @@ def test_guias_nao_apresentam_colocalizacao_como_causa(lang):
 # ------------------------------------------------------------------ contagem
 # Testes do núcleo (fora de tests/test_censo_*.py). Sobe junto com a contagem
 # anunciada nos READMEs e guias; `make contagem` atualiza os dois juntos.
-NUCLEO_ESPERADO = 439
+NUCLEO_ESPERADO = 443
 
 
 def test_contagem_de_testes_anunciada_e_real():
@@ -196,3 +196,13 @@ def test_contagem_de_testes_anunciada_e_real():
             assert anunciado == real, \
                 f"{rel} anuncia {anunciado} testes; a suíte tem {real}. Rode `make contagem`."
 
+
+@pytest.mark.parametrize("lang", list(GUIAS))
+def test_contagem_modulos_pytest_nos_guias_dev(lang):
+    """Sem os test_censo_*.py: um PR de dataset do censo acrescenta um e não pode editar os guias (gate_censo.py)."""
+    txt = ler(guia(lang, "devs"))
+    m = re.search(r"\| `tests/` \| (\d+) (?:pytest modules|módulos de pytest), ", txt)
+    assert m, f"contagem de módulos em {guia(lang, 'devs')} não encontrada"
+    anunciado = int(m.group(1))
+    real = sum(not p.name.startswith("test_censo_") for p in (BASE / "tests").glob("test_*.py"))
+    assert anunciado == real, f"{guia(lang, 'devs')} anuncia {anunciado} módulos; real é {real}. Rode `make contagem`."
