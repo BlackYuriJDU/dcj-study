@@ -45,7 +45,7 @@ This is an **audit and reproduction**, not a discovery study. The STX6 expressio
 | Index variant | rs3747957 recovered at its published value (p = 9.74×10⁻⁹, β = −0.148) |
 | Inflation | λGC = 1.0587; range across MAF strata 0.0156 |
 | Blind clumping | 3/3 known loci rediscovered without hints |
-| STX6 fine-mapping | 90.5% of regional mass in the r² ≥ 0.8 lead cluster (ALL and EUR) |
+| STX6 fine-mapping | 98.1% of regional mass in the r² ≥ 0.8 lead cluster (ALL and EUR) |
 | STX6 eQTL | Lead variant p = 7.60×10⁻⁴⁷ in the meta-analysis; 89% direction concordance |
 | Colocalization | PP.H4 = 0.9796, PP.H3 = 0.0204 (n = 390 variants) |
 | sQTL | No significant cis-sQTL for STX6 in any cohort — a bound on what is detectable, not evidence of absence |

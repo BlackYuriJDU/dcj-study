@@ -197,7 +197,7 @@ def main() -> None:
               "  gradiente pequeno (<0.02) sugere inflação majoritariamente poligênica/",
               "  residual, não estratificação grave. Gradiente grande (>0.05) pede PCA.",
               f"- Conclusão para o manuscrito: λ global {lam_global:.3f} é limítrofe-saudável;",
-              "  declaramos correção por genomic control nas inferências primárias."]
+              "  nenhuma análise deste repositório corrige os p-valores por ele."]
     (REPORTS / "relatorio_lambda_gc.md").write_text("\n".join(L_lam), encoding="utf-8")
     print(f"[ok] relatorio_lambda_gc.md — λ global {lam_global:.4f}")
 
@@ -219,17 +219,22 @@ def main() -> None:
                       open(CACHE / f"{reg.lower()}_rsid_map.json", "w"))
         lead = recs[0]
         lead_rsids = mapa_rs.get(lead["pos"], [])
-        lead_rs = lead_rsids[0] if lead_rsids else None
+        # o dbSNP devolve vários rsIDs por posição (mesclados, multialélicos), em ordem que não diz qual o painel usa:
+        # testa todos. Usar só o primeiro dava "lead fora do painel" para o GAL3ST1 (rs2267158, o terceiro da lista)
+        lead_rs, ld_lead = (lead_rsids[0] if lead_rsids else None), []
+        for rs in lead_rsids:
+            try:
+                ld_lead = ld_do_lead(rs, f"ld_{POP_TAG}_{reg.lower()}_{rs}.json")
+            except Exception:
+                ld_lead = []
+            if ld_lead:
+                lead_rs = rs
+                break
 
         # ÂNCORA: se o lead não está no painel 1000G (LD vazio), usa a melhor
         # variante ranqueada que esteja — e declara isso no relatório.
         ancora_rs, ancora_pos = lead_rs, lead["pos"]
-        ld_pairs, pos_rs = {}, {}
-        if lead_rs:
-            try:
-                ld_pairs = ld_do_lead(lead_rs, f"ld_{POP_TAG}_{reg.lower()}_{lead_rs}.json")
-            except Exception:
-                ld_pairs = []
+        ld_pairs = ld_lead
         if not ld_pairs:
             for r in recs[1:16]:
                 cands = mapa_rs.get(r["pos"], [])
@@ -246,10 +251,10 @@ def main() -> None:
             if ld_pairs:
                 print(f"[info] {reg}: lead fora do painel; âncora={ancora_rs} "
                       f"@{ancora_pos} (rank {recs.index(next(r for r in recs if r['pos']==ancora_pos))+1})")
-            parceiros = sorted({d["variation2"] for d in ld_pairs}
-                               | {d["variation1"] for d in ld_pairs})
-            parceiros = [p for p in parceiros if p != lead_rs]
-            pos_rs = esummary_pos(parceiros)
+        # posições dos parceiros de LD: sempre. Até 23/12/2026 isto só rodava quando a âncora não era o lead, e as variantes
+        # além das 20 mapeadas por posição ficavam "sem dado de painel" (STX6: 90,5% em vez de 98,1%; CORRECOES.md)
+        parceiros = sorted({d[k] for d in ld_pairs for k in ("variation1", "variation2")} - {ancora_rs})
+        pos_rs = esummary_pos(parceiros) if parceiros else {}
 
         # ID EFETIVO da âncora: o Ensembl pode devolver pares com o rsID
         # MESCLADO (ex.: rs60704301→rs2093390); usar o que aparece nos pares.
@@ -297,6 +302,7 @@ def main() -> None:
             return sum(r["post"] for r in recs
                        if r["r2_lead"] is not None and r["r2_lead"] >= lim)
         m08, m05 = massa(R2_CLUSTER), massa(0.50)
+        sem_ld = sum(r["post"] for r in recs if r["r2_lead"] is None)
         com_info = sum(1 for r in recs[:20] if r["r2_lead"] is not None)
         max_r2_top = max((r["r2_lead"] or 0) for r in recs[:20]) if com_info else 0.0
         for r in sorted(recs, key=lambda x: -x["post"])[:12]:
@@ -313,7 +319,7 @@ def main() -> None:
               f"- Variantes na janela: {len(carregar_regiao(crom, ini, fim))} · pares LD da âncora: {len(ld_pairs)}",
               f"- Cobertura do painel nas top-20: {com_info}/20 · máx r² observado: {max_r2_top:.2f}",
               f"- Massa posterior do cluster âncora+proxies:",
-              f"  **r²≥{R2_CLUSTER}: {100*m08:.1f}%** · r²≥0.50: {100*m05:.1f}% · sem LD/fora do painel: {100*(1-m05):.1f}%",
+              f"  **r²≥{R2_CLUSTER}: {100*m08:.1f}%** · r²≥0.50: {100*m05:.1f}% · sem r² com a âncora no painel: {100*sem_ld:.1f}%",
               *([f"- ⚠️ Leitura: o único r²=1.00 é a própria âncora (posterior ~{100*sum(r['post'] for r in recs if r['pos']==ancora_pos):.1f}%);"
                  f" o sinal real está em variantes mal marcadas pelo painel de comuns"
                  f" (haplótipo provavelmente de baixa frequência)."] if m05 < 0.02 and max_r2_top >= 0.99 else []),

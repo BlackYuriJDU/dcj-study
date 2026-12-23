@@ -124,7 +124,8 @@ def test_lambda_gc_igual_nos_dois_relatorios():
 def _imports_externos():
     stdlib = set(sys.stdlib_module_names)
     locais = {p.stem for d in ("pipeline/lib", "pipeline/scripts", "tests",
-                               "research/onda2_stx6/nota")
+                               "research/onda2_stx6/nota",
+                               "research/onda2_stx6_tipos_celulares/scripts")
               for p in (BASE / d).glob("*.py")}
     achados = set()
     for d in ("pipeline/lib", "pipeline/scripts", "tests"):
@@ -306,3 +307,29 @@ def test_obter_gwas_parcial_completo_nao_trava_em_416(tmp_path, monkeypatch):
     assert O.baixar() == parcial
     assert chamadas == ["bytes=100-"]
     assert parcial.read_bytes() == b"x" * 100
+
+
+def test_top20_do_qc_nao_depende_da_ordem_do_arquivo():
+    import random
+    sys.path.insert(0, str(BASE / "pipeline" / "scripts"))
+    from qc_gwas_gcst90001389 import guarda_menores
+    regs = [(i / 1000, "1", i) for i in range(500)]
+    random.Random(1).shuffle(regs)
+    lista = []
+    for r in regs:
+        guarda_menores(lista, r)
+    assert lista == sorted(regs)[:20]
+
+
+def test_eixo_do_manhattan_nao_depende_da_ordem_do_arquivo():
+    """O arquivo vem ordenado por p; o eixo antigo somava um deslocamento a cada troca de cromossomo na leitura."""
+    codigo = (BASE / "pipeline/scripts/gera_figuras_v2.py").read_text(encoding="utf-8")
+    f = next(n for n in ast.parse(codigo).body if isinstance(n, ast.FunctionDef) and n.name == "deslocamentos")
+    ns = {}
+    exec(compile(ast.Module([f], []), "gera_figuras_v2.py", "exec"), ns)
+    pontos = [("20", 60, 1e-9), ("1", 240, 1e-8), ("X", 150, 1e-7), ("2", 10, 1e-6), ("1", 5, 1e-5)]
+    inicio = ns["deslocamentos"](pontos)
+    assert list(inicio) == ["1", "2", "20", "X"]
+    fim = {k: inicio[k] + max(p for c, p, _ in pontos if c == k) for k in inicio}
+    assert all(fim[a] < inicio[b] for a, b in zip(inicio, list(inicio)[1:]))
+    assert inicio == ns["deslocamentos"](pontos[::-1])

@@ -1,0 +1,7 @@
+controles	contraste	OR	IC95_inf	IC95_sup	modelo_sombra	modelo_no_IC
+controles somados	MM contra MV	2.81399	2.06096	3.84217	2.62298	sim
+controles somados	VV contra MV	3.44007	2.2874	5.17359	3.1035	sim
+só UK DNA	MM contra MV	2.69495	1.79328	4.04998	2.62298	sim
+só UK DNA	VV contra MV	5.18485	2.70451	9.93993	3.1035	sim
+só doadores escoceses	MM contra MV	2.84579	2.0689	3.9144	2.62298	sim
+só doadores escoceses	VV contra MV	3.17026	2.08878	4.81168	3.1035	sim

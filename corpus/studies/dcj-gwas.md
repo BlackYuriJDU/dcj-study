@@ -59,7 +59,7 @@ Primeiro produto do projeto que serve como **verificação documentada** para o 
 | GAL3ST1 | chr22:30.950.360, p=6,2e-10 | idem |
 | rs3747957 | chr1:180.953.853 A>G, p=9,7e-9, β=−0,148 | `relatorio_finemap_loci.md` |
 
-> O valor **STX6 90,5%** é a massa posterior do cluster LD (r²≥0,8) no finemap (`relatorio_finemap_loci.md:8`), **não** colocalização. Não cite como "90,5% causal".
+> O valor **STX6 98,1%** é a massa posterior do cluster LD (r²≥0,8) no finemap (`relatorio_finemap_loci.md:8`), **não** colocalização. Não cite como "98,1% causal".
 
 ## Evidência a registrar
 

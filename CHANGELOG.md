@@ -11,6 +11,58 @@
 
 ---
 
+## 2026-12-23 — preprint corrigido e comparação gene a gene com Küçükali 2025
+
+- `preprint/manuscrito_preprint.md` e o PDF: massa do STX6 98,1% (era 90,5%), GAL3ST1 em duas variantes comuns, GTEx v8 e 2.009 amostras (dizia v10 e 2.156). Nota de correção no topo.
+  A versão no Zenodo (v0.5.2) continua com os valores antigos: publicar a próxima é passo do autor.
+- `research/comparacao_kucukali_2025/`: PP.H4 por gene do depósito do artigo. O KIAA1614 chega a 0,978 num tecido (Mayo), ressalva agora no FINDINGS e no preprint.
+- Aceite: `python -m pytest tests/test_textos.py tests/test_numeros_publicos.py tests/test_comparacao_kucukali.py -q`.
+
+## 2026-12-23 — revisão da onda 3 e trava dos números publicados
+
+- `tests/test_numeros_publicos.py`: todo número do resumo do preprint e da tabela dos três READMEs é comparado, em ordem, com o ledger e os relatórios. Antes, trocar um p-valor
+  no preprint e rodar `rehash_evidence.py --write` passava em tudo.
+- Onda 3: o eQTL do repouso perde a frase "é real". Com efeitos aleatórios, a média dos seis estudos de RNA-seq não está estabelecida (`pos_plano_efeitos_aleatorios.tsv`).
+- `pipeline/acceptance/run.mjs` usa o Python do `.venv` quando ele existe.
+- Aceite: `python -m pytest tests/test_numeros_publicos.py tests/test_onda3_r8.py tests/test_comparacao_kucukali.py -q`.
+
+## 2026-12-23 — comparação com os números de Küçükali 2025
+
+- `research/comparacao_kucukali_2025/`: os 11 valores pontuais publicados batem com os nossos, inclusive o fine-mapping corrigido hoje. O GTEx frontal só entra na faixa publicada com o arquivo v10.
+- Aceite: `python -m pytest tests/test_comparacao_kucukali.py -q`.
+
+## 2026-12-23 — sensibilidade do PP.H4 ao desvio-padrão da expressão
+
+- `research/onda3_stx6_r8/resultados/pos_plano_sdy.tsv` e uma linha no relatório da onda 2: o ABF supunha desvio-padrão 1 sem declarar a sensibilidade. Nenhum veredito muda.
+- Aceite: `python -m pytest tests/test_onda3_r8.py -q`.
+
+## 2026-12-23 — o ledger confere o valor com a evidência e a fonte
+
+- `corpus/validation/validate.mjs`: número diferente da evidência, ou ausente da linha citada, derruba o `make corpus`.
+- Figura de Manhattan refeita; Welch, top-20 do QC e destino de `finemap_stx6.py` corrigidos (`CORRECOES.md`). Nenhum número publicado muda.
+- Aceite: `python -m pytest tests/test_corpus_gates.py tests/test_stats_core.py tests/test_reprodutibilidade.py -q` e `make corpus`.
+
+## 2026-12-23 — frequência do GWAS é MAF; frase falsa sobre o λ
+
+- Relatório de conferência do GWAS, teto da prevenção (cenário novo, RR 2,03) e relatório do λ corrigidos (`CORRECOES.md`). Nenhuma conclusão muda.
+- Aceite: `python -m pytest tests/test_teto_prevencao.py tests/test_confere_n_qtl_gwas.py -q` e `make corpus`.
+
+## 2026-12-23 — fine-mapping: STX6 98,1% e GAL3ST1 no painel
+
+- `pipeline/scripts/finemap_ld.py`: busca sempre as posições dos parceiros de LD e testa todos os rsIDs do líder. STX6 passa de 90,5% para 98,1%; GAL3ST1, de 0% para 100%.
+  Relatórios ALL e EUR regerados; READMEs, guias e corpus atualizados; o preprint fica para a próxima versão (`CORRECOES.md`).
+- Aceite: `python -m pytest tests/test_finemap_ld.py -q` e `make corpus`.
+
+## 2026-12-23 — onda 3: STX6 mieloide com o eQTL Catalogue r8 e vizinhos do PRNP
+
+- `research/onda3_stx6_r8/` (issues #75 e #71): três testes confirmatórios com plano commitado antes dos dados, em MacroMap e Nassiri 2025. O sentido
+  replica com LPS por 6 h; a colocalização fica sem resposta; o eQTL do repouso aparece fora do Fairfax, com heterogeneidade alta. `scripts/parquet_r8.py` lê janelas do r8 (parquet sem índice):
+  os blocos **não** vêm sempre em ordem, então nunca parar no primeiro acerto.
+- `research/onda3_prnp_vizinhos/` (issue #77): rs17327121 também baixa SLC23A2, RASSF2 e PRND; a razão de Wald da onda 2 perde a leitura de "efeito de PRNP".
+- `research/onda3_codon129_contagens/` (issue #76): contagens de Bishop 2009 no lugar dos riscos modelados; o teto de prevenção se mantém.
+- `CORRECOES.md`: os caches rotulados "r8" são do release anterior. Nenhuma classe muda com o r8.
+- Aceite: `python -m pytest tests/test_onda3_r8.py tests/test_onda3_codon129.py -q`.
+
 ## 2026-12-16 — comparação com a análise pública ssri-m do GSE124571 (descritivo)
 
 - `research/comparacao_ssri_m/`: compara a expressão diferencial do repositório
@@ -19,7 +71,7 @@
   do censo, 858 dos 2560 genes dele passam e a direção concorda em 857. Reaproveita as
   tabelas de pLDDT e DSSP do AlphaFold de PRNP (códon 129: pLDDT 85.12, fita β).
   Tabelas copiadas com sha256 em `dados/MANIFESTO.tsv` e a licença do autor.
-- Contagem anunciada de testes do núcleo: 388 → 394 (READMEs, guias de desenvolvedor e `tests/test_docs_i18n.py`).
+- Contagem anunciada de testes do núcleo: 443 → 449 (READMEs, guias de desenvolvedor e `tests/test_docs_i18n.py`).
 - Aceite: `python -m pytest tests/test_comparacao_ssri_m.py tests/test_docs_i18n.py -q`.
 
 ## 2026-12-16 — selos no topo dos três READMEs

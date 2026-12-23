@@ -1,0 +1,51 @@
+name: Analysis proposal
+description: Propose a new analysis or replication. Write the plan before looking at the result.
+title: "[Proposal] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This project separates confirmatory from exploratory work by fixing the plan before the data is analysed (example: [research/onda2_stx6_tipos_celulares/PLANO.md](https://github.com/BlackYuriJDU/dcj-study/blob/main/research/onda2_stx6_tipos_celulares/PLANO.md)). Ideas for what would help most are in [OPEN_QUESTIONS.md](https://github.com/BlackYuriJDU/dcj-study/blob/main/OPEN_QUESTIONS.md). Public data only.
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: One question that a yes or no can answer.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters for this study
+      description: Which claim in FINDINGS.md or which stated limitation would change.
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Data
+      description: Public sources with accession numbers, and their licence.
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: Method and decision rule
+      description: The test, its settings, and what result counts as yes, no or inconclusive. Include a power estimate if you can.
+    validations:
+      required: true
+  - type: dropdown
+    id: seen
+    attributes:
+      label: Have you already looked at the result?
+      options:
+        - "No"
+        - "Partly (say what below)"
+        - "Yes, this is exploratory"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

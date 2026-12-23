@@ -18,7 +18,7 @@ o resultado principal, mas precisavam ser medidas e registradas.
    a) β/EP × p_value × OR/IC95%, no genoma inteiro;
    b) effect_allele_frequency × frequência EUR do 1000 Genomes na janela do
       STX6, com teste de sinal por LD contra o líder (a orientação de β pode
-      estar certa mesmo com a EAF trocada).
+      estar certa mesmo com a coluna de frequência sendo MAF).
    O pipeline usa β e EP (harmoniza.py), nunca OR/IC nem EAF para orientar.
 
 Saída: pipeline/reports/relatorio_conferencia_n_qtl_gwas.md
@@ -108,7 +108,7 @@ def meta_com_n(n_por_dataset):
 def conferir_gwas_genoma():
     """Contagens de β × OR e de z por três rotas, no arquivo inteiro."""
     c = {"linhas": 0, "malformadas": 0, "sinal_diverge": 0, "sinal_ok": 0,
-         "sig": 0, "sig_diverge": 0, "amostra": 0}
+         "sig": 0, "sig_diverge": 0, "amostra": 0, "freq_acima_de_meio": 0}
     dz_p, dz_ic, razao_se, razao_beta = [], [], [], []
     with gzip.open(exigir_gwas(), "rt") as fh:
         hdr = fh.readline().rstrip("\n").split("\t")
@@ -123,6 +123,7 @@ def conferir_gwas_genoma():
                 lo = float(f[col["ci_lower"]])
                 hi = float(f[col["ci_upper"]])
                 p = float(f[col["p_value"]])
+                c["freq_acima_de_meio"] += float(f[col["effect_allele_frequency"]]) > 0.5
             except (ValueError, IndexError):
                 c["malformadas"] += 1
                 continue
@@ -255,16 +256,15 @@ def _leitura_ld(ea):
     if inc == 0 and ea["ld"]["trocada"][0] > 0:
         t = ea["ld"]["trocada"][0]
         return (f"Nenhuma variante testada é incoerente, inclusive as {t} de "
-                f"EAF trocada que passam no filtro (das {ea['cont']['trocada']}; "
+                f"alelo de efeito comum que passam no filtro (das {ea['cont']['trocada']}; "
                 "as demais não são testadas). O teste é relativo ao líder: "
                 "inverter todos os β não o mudaria, então ele não prova a "
-                "orientação absoluta nem identifica a causa da troca de EAF; "
+                "orientação absoluta; "
                 "mostra só que as variantes testadas têm sinal coerente com o "
                 "líder. "
-                "A MAF não muda com a troca, então os λ por faixa de MAF não "
-                "são afetados, e a colocalização usa só β e EP. No locus PRNP "
-                "a mesma troca aparece em 276 variantes (achado da conferência "
-                "cega 01).")
+                "Como a coluna é a MAF, os λ por faixa de MAF não são afetados, e a "
+                "colocalização usa só β e EP. No locus PRNP o mesmo acontece em "
+                "276 variantes (achado da conferência cega 01).")
     return (f"**Há {inc} variantes com sinal incoerente com o LD**: a "
             "orientação de β precisa ser revista antes de qualquer conclusão.")
 
@@ -351,10 +351,15 @@ def main() -> None:
           "usa só β e EP, então nenhuma análise do repositório é afetada; "
           "quem usar OR/IC deste arquivo deve saber que eles não reproduzem o "
           "p_value.", "",
-          "### effect_allele_frequency × 1000 Genomes EUR (janela do STX6)", "",
+          "### effect_allele_frequency é a MAF", "",
+          f"No arquivo inteiro, {_br(cg['freq_acima_de_meio'])} das "
+          f"{_br(cg['linhas'])} variantes têm valor acima de 0,5: a coluna traz a "
+          "frequência do alelo menos comum, não a do alelo de efeito. Até "
+          "23/12/2026 este relatório chamava isso de \"EAF trocada\" em parte das "
+          "variantes. Conferência com o 1000 Genomes EUR na janela do STX6:", "",
           f"Variantes do GWAS na janela: {ea['regiao']}; casadas com o painel "
           f"(503 EUR, GRCh37) pelos dois alelos: {ea['casadas']}.", "",
-          "| EAF comparada à frequência do alelo de efeito no painel | "
+          "| Valor comparado à frequência do alelo de efeito no painel | "
           "variantes | sinal de z coerente com o LD do líder | incoerente |",
           "|---|---|---|---|"]
     nomes = {"ok": "bate", "trocada": "bate com a do OUTRO alelo",
@@ -362,9 +367,9 @@ def main() -> None:
              "diverge": "não bate com nenhum"}
     for k in ("ok", "trocada", "ambigua", "diverge"):
         L.append(f"| {nomes[k]} | {ea['cont'][k]} | {ea['ld'][k][0]} | {ea['ld'][k][1]} |")
-    ex = "; ".join(f"{_br(p)} {o}>{e}: EAF {f:.3f}, painel {pf:.3f}"
+    ex = "; ".join(f"{_br(p)} {o}>{e}: coluna {f:.3f}, painel {pf:.3f}"
                    for p, o, e, f, pf in ea["exemplos"])
-    L += ["", f"Exemplos de EAF trocada: {ex}.", "",
+    L += ["", f"Exemplos em que o alelo de efeito é o mais comum: {ex}.", "",
           f"Teste de sinal: para variantes com |r| ≥ 0,3 com o líder "
           f"(chr1:{_br(LEAD_B37)}, z = {ea['z_lead']:.2f}) e |z| ≥ 2, o sinal "
           "de z × z_líder deve ser o sinal de r (r calculado com as dosagens "
@@ -377,7 +382,7 @@ def main() -> None:
           "- Quando as sumstats r8 (GTEx v10) do GTEx forem publicadas, baixar "
           "de novo e refazer a meta: os SHA-256 da proveniência denunciam a "
           "troca.",
-          "- Avisar os mantenedores do GWAS Catalog (EAF trocada; OR/IC "
+          "- Avisar os mantenedores do GWAS Catalog (a coluna de EAF traz a MAF; OR/IC "
           "inconsistentes com p) — só com aprovação do Arthur, que envia.", ""]
     saida = REPORTS / "relatorio_conferencia_n_qtl_gwas.md"
     saida.write_text("\n".join(L), encoding="utf-8")

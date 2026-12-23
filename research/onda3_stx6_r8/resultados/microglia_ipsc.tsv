@@ -1,0 +1,6 @@
+dataset	condicao	n	z_risco	p_bicaudal	passa_Bonferroni3	b_SD	ep_SD	IC95_inf	IC95_sup	CS_eQTL	coloc_susie	abf_H3	abf_H4	lambda_LD
+QTD000763	micróglia sem estímulo	208	-0.054	0.957	não	-0.006	0.103	-0.208	0.197	nenhum	NA	0.045	0.012	0.003
+QTD000759	micróglia IFNγ	211	-1.058	0.29	não	-0.107	0.102	-0.307	0.092	181065976,23,não	0.252,0.010,181065976	0.404	0.013	0.003
+QTD000761	micróglia LPS	207	-2.140	0.0323	não	-0.216	0.101	-0.413	-0.018	nenhum	NA	0.028	0.085	0.006
+QTD000762	micróglia sem estímulo, em proliferação	149	1.323	0.186	consistência	0.174	0.131	-0.084	0.431	nenhum	NA	0.034	0.043	0.009
+QTD000760	micróglia LPS, em proliferação	131	-0.418	0.676	consistência	-0.053	0.128	-0.304	0.197	nenhum	NA	0.024	0.019	0.009

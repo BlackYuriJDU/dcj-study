@@ -1,0 +1,13 @@
+item	valor_min	valor_max	casas	trecho
+STX6: SNPs com p ≤ 5e-8	23	23	0	we observed 23 GWS SNPs
+STX6: tamanho do conjunto credível de 95%	22	22	0	a credible set of 22 fine-mapped SNPs
+STX6: maior probabilidade posterior (%)	5.7	5.7	1	FINEMAP posterior probabilities (PPs) up to 5.7%
+GAL3ST1: SNPs com p ≤ 5e-8	2	2	0	we found two GWS SNPs
+GAL3ST1: probabilidade de rs2267158 (%)	57.8	57.8	1	FINEMAP PPs of 57.8% and 42.2%, respectively
+GAL3ST1: probabilidade de rs2267161 (%)	42.2	42.2	1	FINEMAP PPs of 57.8% and 42.2%, respectively
+PRNP: SNPs com p ≤ 5e-8	16	16	0	16 GWS SNPs were located within PRNP
+PRNP: tamanho do conjunto credível de 95%	4	4	0	four of which (...) were statistically fine-mapped
+PRNP: maior probabilidade posterior (%)	29.8	29.8	1	FINEMAP PPs ranging from 18.3% to 29.8%
+PRNP: menor probabilidade no conjunto (%)	18.3	18.3	1	FINEMAP PPs ranging from 18.3% to 29.8%
+STX6 × oligodendrócito (Bryois): PP.H4 (%)	97.7	97.7	1	specific for oligodendrocytes (PP4 = 97.7%)
+STX6 × cérebro em bloco, 10 regiões: PP.H4 (%)	94.3	98.0	1	across 10 bulk brain cohorts, we found strong evidence of eQTL-GWAS colocalization (PP4s = 94.3%–98.0%)

@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Where help changes the science
+    url: https://github.com/BlackYuriJDU/dcj-study/blob/main/OPEN_QUESTIONS.md
+    about: The open questions that would most change what this study can claim.
+  - name: Reviewer guide
+    url: https://github.com/BlackYuriJDU/dcj-study/blob/main/REVIEW.md
+    about: Six questions for statistical geneticists, 30 to 60 minutes.
+  - name: How to contribute
+    url: https://github.com/BlackYuriJDU/dcj-study/blob/main/CONTRIBUTING.md
+    about: Set up, run the tests and open your first pull request.

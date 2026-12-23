@@ -29,7 +29,7 @@ Claims atomicos do estudo. Cada claim cita `evidence_ids` e `number_ids`; ambos 
     "claim_id": "dcj-gwas:claim:002",
     "study_id": "dcj-gwas",
     "track": "public",
-    "claim": "O sinal de STX6 e um bloco haplotipico coeso: 90.5% da massa posterior em r2>=0.8 no painel ALL; rs3747957 (indice Brain 2025) esta presente com p=9.74e-09.",
+    "claim": "O sinal de STX6 e um bloco haplotipico coeso: 98.1% da massa posterior em r2>=0.8 no painel ALL; rs3747957 (indice Brain 2025) esta presente com p=9.74e-09.",
     "evidence_ids": [
       "dcj-gwas:finemap:STX6_posterior",
       "dcj-gwas:finemap:rs3747957"
@@ -46,7 +46,7 @@ Claims atomicos do estudo. Cada claim cita `evidence_ids` e `number_ids`; ambos 
     "claim_id": "dcj-gwas:claim:003",
     "study_id": "dcj-gwas",
     "track": "public",
-    "claim": "O sinal de GAL3ST1 e mal marcado pelo painel de variantes comuns: 0.0% da massa posterior em r2>=0.8 e 100% sem LD/fora do painel; o haplotipo provavelmente e raro.",
+    "claim": "O sinal de GAL3ST1 se concentra em duas variantes comuns em LD forte (rs2267158 e chr22:30,953,295; r2 0.80 no painel ALL): 100.0% da massa posterior em r2>=0.8.",
     "evidence_ids": [
       "dcj-gwas:finemap:GAL3ST1_posterior",
       "dcj-gwas:locus:GAL3ST1"
@@ -57,7 +57,7 @@ Claims atomicos do estudo. Cada claim cita `evidence_ids` e `number_ids`; ambos 
     ],
     "confidence": "medium",
     "status": "supported",
-    "limits": "Fine-mapping nao identifica a variante causal; o painel de comuns nao cobre o haplotipo; isso nao prova que o sinal seja falso."
+    "limits": "Fine-mapping nao identifica a variante causal; as duas variantes nao se separam com estes dados. Ate 2026-12-23 este claim dizia o contrario (lead fora do painel, haplotipo raro), por erro nosso (CORRECOES.md)."
   },
   {
     "claim_id": "dcj-gwas:claim:004",
