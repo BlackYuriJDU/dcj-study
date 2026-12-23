@@ -11,6 +11,13 @@
 
 ---
 
+## 2026-12-23 — fila de PRs: #42, #80 e #82 integrados
+
+- #42: `research/poder_preclinico/` (casos de sCJD com sangue guardado perto do início). O pacote de conferência passou de 08 para 09, porque o 08 já era dos tipos celulares.
+- #82: manuscrito STX6 mieloide com o escopo da conferência 07 e as variantes da sonda; PDF refeito.
+- #80: `research/README.md` e `make help`. O índice ganhou as pastas criadas depois dele (onda 3, comparação com Küçükali, poder pré-clínico).
+- Aceite: `make test && make corpus && python3 -I verificacao/scripts/concordancia.py`.
+
 ## 2026-12-23 — preprint corrigido e comparação gene a gene com Küçükali 2025
 
 - `preprint/manuscrito_preprint.md` e o PDF: massa do STX6 98,1% (era 90,5%), GAL3ST1 em duas variantes comuns, GTEx v8 e 2.009 amostras (dizia v10 e 2.156). Nota de correção no topo.
