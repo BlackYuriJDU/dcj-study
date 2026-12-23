@@ -45,7 +45,7 @@ Os mesmos três guias existem em [English](docs/en/) e [Español](docs/es/).
 | Colocalização STX6 × eQTL cerebral (5 coortes; 2.009 amostras) | **PP.H4 = 0,98** com os priors padrão do `coloc`; 0,83 com p12 = 1e-6 |
 | Expressão cerebral (GSE160208) | 441 de 742 genes estimáveis com FDR < 0,05 |
 | miRNA no sangue (GSE140069) | 89 → 1 significativo após ajuste por idade, sexo e RIN |
-| Testes | 449 do núcleo (testes do censo em `research/censo/` contados à parte), nenhum pulado no CI |
+| Testes | 462 do núcleo (testes do censo em `research/censo/` contados à parte), nenhum pulado no CI |
 
 **Colocalização não é mediação.** PP.H4 = 0,98 sustenta uma variante causal compartilhada entre o risco de DCJ e a expressão de STX6, sob um modelo de uma variante causal. Não mostra que a expressão de STX6 causa a doença, e reproduz — não descobre — o que Jones et al. (2020) e Küçükali et al. (2025) já publicaram.
 
@@ -70,6 +70,11 @@ A análise das células estimuladas foi escolhida depois de ver o Open Targets, 
 ## A genética consegue escolher quem proteger? (dezembro de 2026, ainda sem conferência cega)
 
 Um cálculo de viabilidade, não um achado biológico. Com os loci comuns conhecidos (códon 129 do PRNP, STX6, GAL3ST1), o 1% de maior risco genético tem só cerca de 2 vezes o risco médio de sCJD (3 vezes no cenário mais generoso; AUC 0,63). Um ensaio de prevenção de 5 anos recrutado por genótipo precisaria de mais de um milhão de participantes, mesmo que a intervenção cortasse o risco pela metade. Dentro dos loci modelados, a prevenção na sCJD depende, portanto, de um biomarcador pré-clínico ou de uma intervenção muito segura. Estes loci não limitam o efeito de SNPs comuns ainda não descobertos. Relatório: [`research/teto_prevencao`](research/teto_prevencao/RELATORIO.md) (em [inglês](research/teto_prevencao/RELATORIO.en.md)).
+
+## Os biobancos já guardam sangue de casos de sCJD pouco antes do início? (dezembro de 2026, com conferência cega)
+
+Um cálculo de viabilidade com regra fixada antes ([plano](research/poder_preclinico/PLANO.md)). UK Biobank e China Kadoorie Biobank juntos (cerca de 1 milhão de pessoas com sangue guardado) devem ter só cerca de 6 casos de sCJD com amostra colhida até 2 anos antes do início (cerca de 17 até 5 anos), mesmo com suposições generosas. A previsão do modelo para o UK Biobank (43 óbitos por sCJD até agosto de 2024) bate com os 52 óbitos por qualquer forma de CJD que o biobanco lista. A janela de 2 anos fica bem abaixo do limite fixado de 20 casos (a de 5 anos fica no limite: 21 no pior caso): pela regra, esta análise sai destes dois biobancos e passa a ser colaboração num consórcio de vários. É uma contagem de casos, não um cálculo de poder para um biomarcador específico, e a janela útil no sangue é desconhecida. Uma reimplementação cega independente reproduziu todos os números ([`verificacao/09-poder-preclinico`](verificacao/09-poder-preclinico/)); ela também apontou que, se um sinal no sangue aparecesse 10 anos antes do início, os dois biobancos teriam cerca de 40,7 casos e a conclusão deixaria de valer. Um grupo da UCL já estuda os óbitos por sCJD do UK Biobank. Relatório: [`research/poder_preclinico`](research/poder_preclinico/RELATORIO.md).
+
 ## Como reproduzir
 
 Python 3.12+ e cerca de 1 GB de disco.
@@ -77,7 +82,7 @@ Python 3.12+ e cerca de 1 GB de disco.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + requirements.txt com versões fixadas
-make test                    # 449 testes + testes do censo; o CI falha se algum for pulado
+make test                    # 462 testes + testes do censo; o CI falha se algum for pulado
 make dados-gwas              # baixa o GWAS (188 MB) e confere o MD5
 make relatorios-offline      # análises de cérebro e sangue, sem rede
 make relatorios-gwas         # controle de qualidade do GWAS e colocalização

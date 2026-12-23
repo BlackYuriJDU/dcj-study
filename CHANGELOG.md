@@ -11,6 +11,13 @@
 
 ---
 
+## 2026-12-23 — fila de PRs: #42, #80 e #82 integrados
+
+- #42: `research/poder_preclinico/` (casos de sCJD com sangue guardado perto do início). O pacote de conferência passou de 08 para 09, porque o 08 já era dos tipos celulares.
+- #82: manuscrito STX6 mieloide com o escopo da conferência 07 e as variantes da sonda; PDF refeito.
+- #80: `research/README.md` e `make help`. O índice ganhou as pastas criadas depois dele (onda 3, comparação com Küçükali, poder pré-clínico).
+- Aceite: `make test && make corpus && python3 -I verificacao/scripts/concordancia.py`.
+
 ## 2026-12-23 — preprint corrigido e comparação gene a gene com Küçükali 2025
 
 - `preprint/manuscrito_preprint.md` e o PDF: massa do STX6 98,1% (era 90,5%), GAL3ST1 em duas variantes comuns, GTEx v8 e 2.009 amostras (dizia v10 e 2.156). Nota de correção no topo.
@@ -62,6 +69,16 @@
 - `research/onda3_codon129_contagens/` (issue #76): contagens de Bishop 2009 no lugar dos riscos modelados; o teto de prevenção se mantém.
 - `CORRECOES.md`: os caches rotulados "r8" são do release anterior. Nenhuma classe muda com o r8.
 - Aceite: `python -m pytest tests/test_onda3_r8.py tests/test_onda3_codon129.py -q`.
+## 2026-12-21 — índice de `research/`, `make help` e CodeRabbit no CONTRIBUTING
+
+- `research/README.md` (novo): uma linha por análise (pergunta, por onde começar,
+  conferência cega) e uma tabela das notas de literatura. Não cita número: os
+  números ficam nos relatórios, onde os testes os conferem.
+- `Makefile`: alvo `help`, que passa a ser o padrão. `make` sem alvo agora
+  mostra os alvos em vez de criar o `.venv`; `make install` não muda.
+- `CONTRIBUTING.md`: o CodeRabbit não comenta em todo PR (em PRs de fork ele só
+  posta um resumo); o texto dizia que comentava. Nenhum número mudou.
+- Aceite: `make help && make test && make corpus`.
 
 ## 2026-12-16 — comparação com a análise pública ssri-m do GSE124571 (descritivo)
 
@@ -71,7 +88,8 @@
   do censo, 858 dos 2560 genes dele passam e a direção concorda em 857. Reaproveita as
   tabelas de pLDDT e DSSP do AlphaFold de PRNP (códon 129: pLDDT 85.12, fita β).
   Tabelas copiadas com sha256 em `dados/MANIFESTO.tsv` e a licença do autor.
-- Contagem anunciada de testes do núcleo: 443 → 449 (READMEs, guias de desenvolvedor e `tests/test_docs_i18n.py`).
+- Contagem anunciada de testes do núcleo: 456 → 462 (READMEs, guias de desenvolvedor e `tests/test_docs_i18n.py`).
+- Linha nova no índice `research/README.md`.
 - Aceite: `python -m pytest tests/test_comparacao_ssri_m.py tests/test_docs_i18n.py -q`.
 
 ## 2026-12-16 — selos no topo dos três READMEs

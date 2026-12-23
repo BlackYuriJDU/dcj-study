@@ -1,0 +1,49 @@
+# `research/` — analyses beyond the preprint
+
+**English** · [Português](#português)
+
+Each folder below is one analysis, with its own scripts, data and report. Almost all reports are in Portuguese; the summaries in the main [`README.md`](../README.md) and [`FINDINGS.md`](../FINDINGS.md) are in English. A translation of any report is a welcome contribution ([`CONTRIBUTING.md`](../CONTRIBUTING.md)).
+
+This page only points to the reports. It quotes no result: the numbers live in each report, where tests check them.
+
+## Analyses
+
+| Folder | Question | Start with | Blind re-run |
+|---|---|---|---|
+| [`onda2_prnp/`](onda2_prnp/) | Is the PRNP signal anything beyond codon 129? | [`RELATORIO.md`](onda2_prnp/RELATORIO.md) | [`verificacao/01`](../verificacao/01-prnp/) |
+| [`onda2_stx6/`](onda2_stx6/) | Does the STX6 risk signal colocalize with STX6 expression in resting or stimulated myeloid cells? | [`RELATORIO.md`](onda2_stx6/RELATORIO.md); short note in [`nota/`](onda2_stx6/nota/) | [`verificacao/02`](../verificacao/02-stx6/), [`04`](../verificacao/04-stx6-susie-estimulados/), [`05`](../verificacao/05-stx6-fairfax-condicional/), [`07`](../verificacao/07-stx6-kim-hellmuth/); see the main README for parts still pending |
+| [`onda2_stx6_tipos_celulares/`](onda2_stx6_tipos_celulares/) | In which brain cell types does the STX6 signal colocalize? | [`PLANO.md`](onda2_stx6_tipos_celulares/PLANO.md) (fixed before the data), then [`RELATORIO.md`](onda2_stx6_tipos_celulares/RELATORIO.md) | [`verificacao/08`](../verificacao/08-stx6-tipos-celulares/): prepared, not yet run |
+| [`onda3_stx6_r8/`](onda3_stx6_r8/) | Does the myeloid STX6 result hold in other cells and studies (eQTL Catalogue release 8)? | [`PLANO.md`](onda3_stx6_r8/PLANO.md) (fixed before the data), then [`RELATORIO.md`](onda3_stx6_r8/RELATORIO.md) | Not yet |
+| [`onda3_prnp_vizinhos/`](onda3_prnp_vizinhos/) | Is the cerebellar PRNP eQTL specific to PRNP? | [`RELATORIO.md`](onda3_prnp_vizinhos/RELATORIO.md) | Not yet |
+| [`onda3_codon129_contagens/`](onda3_codon129_contagens/) | Do published codon 129 genotype counts give the same risk concentration? | [`RELATORIO.md`](onda3_codon129_contagens/RELATORIO.md) | Not yet |
+| [`comparacao_kucukali_2025/`](comparacao_kucukali_2025/) | Do our fine-mapping and colocalization values match those published by Küçükali 2025? | [`RELATORIO.md`](comparacao_kucukali_2025/RELATORIO.md) | — |
+| [`comparacao_ssri_m/`](comparacao_ssri_m/) | How does a public GSE124571 analysis (ssri-m) compare with the census of the same dataset? | [`RELATORIO.md`](comparacao_ssri_m/RELATORIO.md) | — |
+| [`teto_prevencao/`](teto_prevencao/) | Can the known risk loci pick who to protect in a prevention trial? | [`RELATORIO.md`](teto_prevencao/RELATORIO.md) | Not yet |
+| [`poder_preclinico/`](poder_preclinico/) | Do biobanks already hold blood from sCJD cases shortly before onset? | [`PLANO.md`](poder_preclinico/PLANO.md) (fixed before the calculation), then [`RELATORIO.md`](poder_preclinico/RELATORIO.md) | [`verificacao/09`](../verificacao/09-poder-preclinico/) |
+| [`censo/`](censo/) | Public sCJD census: inventory, triage and pre-registered reanalysis of public datasets | [`README.md`](censo/README.md), [`PROTOCOLO.md`](censo/PROTOCOLO.md) | Its own protocol and gate |
+| [`execucao_onda1_v2.1/`](execucao_onda1_v2.1/) | Wave 1 of the v2.1 plan: STX6 risk direction in sCJD and PSP, and whether the STX6 and GAL3ST1 risk alleles shift brain white matter | [`README.md`](execucao_onda1_v2.1/README.md), then [`RELATORIO.md`](execucao_onda1_v2.1/RELATORIO.md) | — |
+| [`teste_covid_aim2/`](teste_covid_aim2/) | Is the sCJD blood methylation signature specific to prion disease? | [`PRE_REGISTRO.md`](teste_covid_aim2/PRE_REGISTRO.md), then [`RELATORIO_COVID.md`](teste_covid_aim2/RELATORIO_COVID.md) | — |
+| [`mapa_especificidade/`](mapa_especificidade/) | Specificity map of the same methylation signature across other conditions | [`README.md`](mapa_especificidade/README.md), then [`RELATORIO_MAPA.md`](mapa_especificidade/RELATORIO_MAPA.md) | — |
+| [`taxa_base_imagem/`](taxa_base_imagem/) | Paired base rate for colocalization with brain-imaging traits | [`README.md`](taxa_base_imagem/README.md), then [`RELATORIO_TAXA_BASE.md`](taxa_base_imagem/RELATORIO_TAXA_BASE.md) | — |
+
+Folders with a `PRE_REGISTRO.md` or `PLANO.md` fixed the question and the decision rule before the analysis; the SHA-256 next to some of them lets anyone check that the plan was not edited afterwards. Folders without one say in the report which parts are exploratory.
+
+## Literature and dataset notes
+
+These files are background reading, not analyses. They were written at the dates in their names or headers and are not kept up to date.
+
+| File | Contents |
+|---|---|
+| [`estado_da_arte_dcj.md`](estado_da_arte_dcj.md) | State of the art on CJD (2024–2025 coverage) |
+| [`atualizacao_literatura_2026-11-03.md`](atualizacao_literatura_2026-11-03.md) | Literature update, November 2026 |
+| [`mega_pesquisa_prion_integrated_2026-11-03.md`](mega_pesquisa_prion_integrated_2026-11-03.md) | Wider literature search, November 2026 |
+| [`catalogo_datasets_prionicas_CJD.md`](catalogo_datasets_prionicas_CJD.md) | Catalogue of public datasets on human prion diseases |
+| [`datasets_publicos.md`](datasets_publicos.md) | GEO view of the same datasets (the catalogue above is the complete one) |
+
+## Adding a new analysis
+
+Open an issue first with the question, the data and the rule that will decide the answer, before looking at the result. Then create a folder here with `scripts/`, the data or the script that downloads it with checksums, and a report that labels each result as reproduction, extension or hypothesis ([`FINDINGS.md`](../FINDINGS.md)). Every number in the report needs a test in [`tests/`](../tests/).
+
+## Português
+
+Cada pasta acima é uma análise, com scripts, dados e relatório próprios; quase todos os relatórios estão em português. Esta página só aponta para eles e não cita resultado: os números ficam nos relatórios, onde os testes os conferem. Os arquivos da segunda tabela são notas de literatura e de datasets, escritas nas datas indicadas e não atualizadas. Para propor uma análise nova, abra antes uma issue com a pergunta, os dados e a regra que vai decidir a resposta.

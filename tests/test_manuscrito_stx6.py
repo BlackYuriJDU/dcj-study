@@ -180,7 +180,37 @@ def test_conferencia_cega_07(texto):
     a_nosso = arred(nosso["fracao_H4abf>=0.8"])
     assert "different simulation design" in texto and "separate scenarios, not a match" in texto
     assert f"power {s_deles} vs {s_nosso} for coloc.susie and {a_deles} vs {a_nosso} for coloc.abf" in texto
+    # configurações da conferência: principal (sem as ambíguas, SD 1) e com todas as variantes
+    res = BASE / "verificacao" / "07-stx6-kim-hellmuth" / "resultados"
+    l6 = {r["sem_ambiguas"]: r for r in csv.DictReader((res / "06_susie_coloc_por_condicao.csv").open(encoding="utf-8"))
+          if r["condicao"] == "lps6h"}
+    princ, todas = l6["TRUE"], l6["FALSE"]
+    n_todas_nosso = int(linha(tsv(N / "f_kh.tsv"), "conjunto", "KH_lps6h")["n_var"])
+    sdy = [r for r in csv.DictReader((res / "06b_coloc_abf_sensibilidade_sdY.csv").open(encoding="utf-8"))
+           if r["condicao"] == "lps6h"]
+    assert arred(sdy[0]["H4"]) == arred(princ["abf_H4"])  # o 06b usa o conjunto sem as ambíguas
+    assert (f"which the check computed on its {princ['n_var']}-variant set and we on all {n_todas_nosso}"
+            in texto)
+    assert f"drops the {int(todas['n_var']) - int(princ['n_var'])} variants of uncertain orientation" in texto
+    assert (f"6 h it gives λ {arred(princ['lambda'], 3)}, coloc.abf H4 {arred(princ['abf_H4'])} and no eQTL"
+            in texto) and princ["n_CS_eqtl"] == "0"
+    assert todas["susie_eqtl"].startswith("fallback prior fixo")
+    assert f"fixed prior and reported {todas['n_CS_eqtl']} credible sets" in texto
+    assert f"with λ {arred(todas['lambda'])} we read neither" in texto
     # a limitação liga a sonda comum à hibridização cruzada, no próprio item das Limitações
     lim = texto.split("Limitations", 1)[1]
     item = next(i for i in lim.split(" - ") if "same probe" in i)
     assert "cross-hybridization" in item and "Quach, LPS 6 h" in item
+
+
+def test_verificacao_07_frequencias_da_sonda():
+    """Nota do verificacao/README.md: quantas variantes da sonda têm frequência relatada (conferência 07)."""
+    v = BASE / "verificacao" / "07-stx6-kim-hellmuth" / "resultados" / "02_variantes_dbSNP_na_sonda.csv"
+    rows = list(csv.DictReader(v.open(encoding="utf-8")))
+    com = [r for r in rows if r["MAF_global"] or r["max_MAF_europeu"]]
+    leia = " ".join((BASE / "verificacao" / "README.md").read_text(encoding="utf-8").split())
+    assert f"None of the {len(rows)} has a frequency above 0" in leia
+    assert all(float(r["max_MAF_europeu"] or 0) == 0 for r in rows)
+    assert f"{ {2: "Two"}[len(com)]} have a reported frequency" in leia
+    assert all(r["rsid"] in leia for r in com)
+    assert f"the other {len(rows) - len(com)} have none" in leia
