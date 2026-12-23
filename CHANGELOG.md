@@ -11,6 +11,12 @@
 
 ---
 
+## 2026-12-23 — o ledger confere o valor com a evidência e a fonte
+
+- `corpus/validation/validate.mjs`: número diferente da evidência, ou ausente da linha citada, derruba o `make corpus`.
+- Figura de Manhattan refeita; Welch, top-20 do QC e destino de `finemap_stx6.py` corrigidos (`CORRECOES.md`). Nenhum número publicado muda.
+- Aceite: `python -m pytest tests/test_corpus_gates.py tests/test_stats_core.py tests/test_reprodutibilidade.py -q` e `make corpus`.
+
 ## 2026-12-23 — frequência do GWAS é MAF; frase falsa sobre o λ
 
 - Relatório de conferência do GWAS, teto da prevenção (cenário novo, RR 2,03) e relatório do λ corrigidos (`CORRECOES.md`). Nenhuma conclusão muda.

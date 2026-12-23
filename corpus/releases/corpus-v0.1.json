@@ -55,7 +55,7 @@
     },
     {
       "path": "corpus/evidence/evidence.jsonl",
-      "sha256": "sha256:ba7926be830f1bb52e186c0349de2e5a8e047f4b9ab90e90ef643cb524ff5980"
+      "sha256": "sha256:f68a76df1242b24f2518bed0b2faf9e71f8e2c9327a703e835051303f93bedb2"
     },
     {
       "path": "corpus/evidence/external/cad5-ko.json",
@@ -155,7 +155,7 @@
     },
     {
       "path": "corpus/validation/README.md",
-      "sha256": "sha256:87559d1806de0ab504c8b864d275a781262c9d63286a374971e19b98fd1deafb"
+      "sha256": "sha256:0eb8d986103f777edb20d30dd57a94a4671bf8751dca9bcf9f584f3ab42d544e"
     }
   ],
   "excluded": [

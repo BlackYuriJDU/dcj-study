@@ -421,3 +421,12 @@ e confirmados por uma rota independente (Wakefield reescrito e LD calculado dos 
   ensaio, de 1,68 a 1,71 milhão de pessoas. A conclusão não muda. O cenário principal fica como publicado; a correção entrou como cenário próprio.
 - **λ.** `relatorio_lambda_gc.md` dizia "declaramos correção por genomic control nas inferências primárias". Essa correção nunca existiu no código. A frase foi trocada; nenhum
   número muda.
+
+## Defeitos de código sem efeito em número publicado (2026-12-23)
+
+- **Ledger.** `make corpus` aceitava um valor em `numbers.json` diferente da evidência que ele cita. Agora o valor tem de estar na evidência e na linha citada da fonte; os 92
+  números de hoje passam, dois deles declarados como derivados.
+- **Figura de Manhattan.** O eixo x misturava os cromossomos, porque o arquivo vem ordenado por p. A figura versionada foi refeita; nenhum texto a citava.
+- **Welch.** As três cópias davam p a uma linha constante por erro de arredondamento. Nos dados reais nenhuma linha caiu nisso.
+- **QC do GWAS.** A tabela das 20 menores só saía certa com o arquivo ordenado por p, que é o caso do depositado.
+- **`finemap_stx6.py`** gravava por cima do relatório de `finemap_ld.py`. Agora tem arquivo próprio.

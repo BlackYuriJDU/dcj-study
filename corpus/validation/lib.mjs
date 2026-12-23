@@ -28,6 +28,15 @@ export function listFiles(dir, acc = []) {
   return acc;
 }
 
+// Números de um texto, sem sinal: aceita 1,234 (milhar), 0,98 (decimal), 1.48e-4 e 1,48×10⁻⁴.
+export function numericTokens(text) {
+  const sup = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  const s = String(text)
+    .replace(/×10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (_, e) => "e" + [...e].map((c) => (c === "⁻" ? "-" : sup.indexOf(c))).join(""))
+    .replace(/(?<=\d),(?=\d{3}(?!\d))/g, "");
+  return (s.match(/\d+(?:[.,]\d+)?(?:e[-+]?\d+)?/gi) || []).map((x) => Number(x.replace(",", ".")));
+}
+
 export function unquote(value) {
   const s = String(value).trim();
   if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) return s.slice(1, -1);
