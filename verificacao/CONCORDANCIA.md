@@ -268,6 +268,31 @@ Compara o z no líder do GWAS (alelo de risco), o λ do SuSiE com a codificaçã
 | Sonda: variantes catalogadas nos 50 pb | 16 | 16 | 0 | 0 | sim |
 | Sonda: variantes com MAF ≥ 0,01 | 0 | 0 | 0 | 0 | sim |
 
+## 09 · Poder pré-clínico: casos de sCJD com amostra antes do início
+
+Compara casos esperados por coorte e janela, o esperado no UK Biobank contra os 52 óbitos A81.0 e as pessoas a amostrar para 20 casos. Tolerância: 2% do valor do repositório (GABARITO.md).
+
+| Valor | Repositório | Claude Science | Diferença | Tolerância | Dentro |
+|---|---|---|---|---|---|
+| janela 2 anos: UK Biobank | 3.535 | 3.538 | 0.0031 | 0.0706943 | sim |
+| janela 2 anos: China Kadoorie Biobank | 2.59 | 2.592 | 0.0022 | 0.051793 | sim |
+| janela 2 anos: CKB ressurvey 2008 | 0.09998 | 0.1001 | 8.5e-05 | 0.00199966 | sim |
+| janela 2 anos: total | 6.224 | 6.23 | 0.0054 | 0.124487 | sim |
+| janela 5 anos: UK Biobank | 9.88 | 9.886 | 0.0062 | 0.197605 | sim |
+| janela 5 anos: China Kadoorie Biobank | 7.148 | 7.153 | 0.0049 | 0.142969 | sim |
+| janela 5 anos: CKB ressurvey 2008 | 0.276 | 0.2762 | 0.00019 | 0.00551985 | sim |
+| janela 5 anos: total | 17.3 | 17.32 | 0.011 | 0.346095 | sim |
+| UK Biobank: óbitos sCJD esperados até 31/08/2024 | 42.69 | 42.72 | 0.024 | 0.85388 | sim |
+| UK Biobank: observado/esperado | 1.218 | 1.217 | 0.00069 | 0.0243594 | sim |
+| idade 55, janela 2 anos: pessoas para 20 casos (mi) | 4.093 | 4.091 | 0.0028 | 0.0818666 | sim |
+| idade 55, janela 5 anos: pessoas para 20 casos (mi) | 1.554 | 1.552 | 0.0018 | 0.0310755 | sim |
+| idade 65, janela 2 anos: pessoas para 20 casos (mi) | 1.369 | 1.368 | 0.00094 | 0.027371 | sim |
+| idade 65, janela 5 anos: pessoas para 20 casos (mi) | 0.5445 | 0.5442 | 0.00026 | 0.0108902 | sim |
+| idade 75, janela 2 anos: pessoas para 20 casos (mi) | 1.114 | 1.114 | 0.00076 | 0.0222891 | sim |
+| idade 75, janela 5 anos: pessoas para 20 casos (mi) | 0.455 | 0.4549 | 5.4e-05 | 0.00909955 | sim |
+
+A sensibilidade de 10 anos (40.7 casos) foi sugerida pela conferência e não tem gabarito; o repositório a recalcula em `poder.json` (`sensibilidade_janela_10`).
+
 ## Resultado
 
 Todos os valores comparados estão dentro da tolerância declarada no gabarito.
