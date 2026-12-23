@@ -1,0 +1,18 @@
+{
+ "harm": "/home/claude/dl/harm_final/harm_sCJD_HEIGHT.tsv.gz",
+ "r_descorrelacao": null,
+ "variantes": 2051976,
+ "variantes_por_iteracao_media": 43416.26,
+ "cond_forte": {
+  "loci": 4,
+  "novos": 1
+ },
+ "cond_fraco": {
+  "loci": 7,
+  "novos": 4
+ },
+ "conj": {
+  "loci": 10,
+  "novos": null
+ }
+}

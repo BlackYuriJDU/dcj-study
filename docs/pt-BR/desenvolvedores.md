@@ -67,7 +67,7 @@ Existe exatamente uma implementação; um teste falha se algum script definir a 
 
 ```bash
 make install            # python3 -m venv .venv && pip install -r requirements.txt
-make test               # pytest tests/ -q -rs  (456 testes + testes do censo)
+make test               # pytest tests/ -q -rs  (477 testes + testes do censo)
 make dados-gwas         # obter_gwas.py: download de 188 MB, conferência de MD5
 make relatorios-offline # só dados versionados, sem rede
 make relatorios-gwas    # precisa do arquivo do GWAS, sem rede
@@ -101,7 +101,7 @@ Dependências fixadas (`requirements.txt`): openpyxl, matplotlib, reportlab, pys
 | `pipeline/reports/` | Relatórios Markdown gerados e `figuras/` |
 | `pipeline/data/` | Dados derivados pequenos, tabelas de proveniência, checksums |
 | `pipeline/acceptance/` | Checagens de aceitação determinísticas que qualquer sessão pode refazer |
-| `tests/` | 31 módulos de pytest, sem contar os do censo |
+| `tests/` | 33 módulos de pytest, sem contar os do censo |
 | `corpus/` | Estudos, afirmações, achados, evidências, `numbers.json`, manifesto de release, validadores |
 
 ## 6. Como contribuir

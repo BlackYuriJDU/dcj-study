@@ -11,6 +11,21 @@
 
 ---
 
+## 2026-12-23 — comparação com a análise pública ssri-m (versão reduzida do #55) e regra para escolher temas (do #50)
+
+- `research/comparacao_ssri_m/`: a lista de 2560 genes do ssri-m no GSE124571 vem de limma sem log2 e com a réplica técnica GSM3536990 contada como 11º caso. No critério do censo, 858 passam.
+  Do repositório dele entram só gene, `logFC` e a anotação de amostras (MIT, commit 303a2d8); as tabelas estruturais de PRNP do #55 ficaram fora.
+- `research/README.md`: cinco linhas a escrever antes de baixar dados (consequência, efeito plausível contra o detectável, novidade, destino, limite de rodadas).
+- Aceite: `python -m pytest tests/test_comparacao_ssri_m.py -q`.
+
+## 2026-12-23 — GAL3ST1 e sulfatídeo; pleiotropia (nulo)
+
+- `research/sulfatideo_gal3st1/`: o sinal de risco no GAL3ST1 é o mesmo do sulfatídeo do sangue (PP.H4 0,999). Pré-registro de 21/12 (a54175e) no histórico; emenda 3 declara o desvio da poda,
+  roda o `coloc.susie` que faltava e corrige erros do texto e um sinal trocado no cérebro. A MR fora do locus é exploratória: depende de dois instrumentos.
+- `research/pleiotropia_neuro/`: nenhum locus compartilhado acima do nulo por permutação em seis doenças.
+- `verificacao/10-sulfatideo-gal3st1/`: pacote cego pronto, ainda não rodado.
+- Aceite: `python -m pytest tests/test_sulfatideo.py -q`; com R, `Rscript research/sulfatideo_gal3st1/scripts/coloc_susie.R` e `git diff --exit-code`.
+
 ## 2026-12-23 — fila de PRs: #42, #80 e #82 integrados
 
 - #42: `research/poder_preclinico/` (casos de sCJD com sangue guardado perto do início). O pacote de conferência passou de 08 para 09, porque o 08 já era dos tipos celulares.

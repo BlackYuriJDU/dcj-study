@@ -1,0 +1,23 @@
+{
+ "traco": "sulfatideo_total_plasma_em_PRNP",
+ "n_pares": 1580,
+ "PP.H0": 0.0,
+ "PP.H1": 0.9234,
+ "PP.H2": 0.0,
+ "PP.H3": 0.0595,
+ "PP.H4": 0.0171,
+ "PP.H4_p12_1e-6": 0.0017,
+ "lider_scjd": "rs2093390",
+ "z_scjd_lider": -7.97,
+ "lider_traco": "rs6139501",
+ "z_traco_lider": -3.32,
+ "mesmo_lider": false,
+ "variante_top_conjunta": "rs2093390",
+ "pos37_top": 4672307,
+ "z_scjd_top": -7.97,
+ "z_traco_top": 1.14,
+ "direcao_concordante": false,
+ "sem_par": 0,
+ "alelo_incompativel": 0,
+ "sem_beta": 0
+}
