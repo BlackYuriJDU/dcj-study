@@ -45,7 +45,7 @@ Las mismas tres guías existen en [English](docs/en/) y [Português](docs/pt-BR/
 | Colocalización STX6 × eQTL cerebral (5 cohortes; 2,009 muestras) | **PP.H4 = 0.98** con los priors por defecto de `coloc`; 0.83 con p12 = 1e-6 |
 | Expresión cerebral (GSE160208) | 441 de 742 genes estimables con FDR < 0.05 |
 | miARN en sangre (GSE140069) | 89 → 1 significativo tras ajustar por edad, sexo y RIN |
-| Pruebas | 472 del núcleo (pruebas del censo en `research/censo/` contadas aparte), ninguna omitida en CI |
+| Pruebas | 477 del núcleo (pruebas del censo en `research/censo/` contadas aparte), ninguna omitida en CI |
 
 **Colocalización no es mediación.** PP.H4 = 0.98 respalda una variante causal compartida entre el riesgo de ECJ y la expresión de STX6, bajo un modelo de una sola variante causal. No demuestra que la expresión de STX6 cause la enfermedad, y reproduce —no descubre— lo que Jones et al. (2020) y Küçükali et al. (2025) ya publicaron.
 
@@ -82,7 +82,7 @@ Python 3.12+ y cerca de 1 GB de disco.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + requirements.txt con versiones fijadas
-make test                    # 472 pruebas + pruebas del censo; el CI falla si alguna se omite
+make test                    # 477 pruebas + pruebas del censo; el CI falla si alguna se omite
 make dados-gwas              # descarga el GWAS (188 MB) y verifica el MD5
 make relatorios-offline      # análisis de cerebro y sangre, sin red
 make relatorios-gwas         # control de calidad del GWAS y colocalización

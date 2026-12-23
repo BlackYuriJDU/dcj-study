@@ -21,6 +21,7 @@ This page only points to the reports. It quotes no result: the numbers live in e
 | [`poder_preclinico/`](poder_preclinico/) | Do biobanks already hold blood from sCJD cases shortly before onset? | [`PLANO.md`](poder_preclinico/PLANO.md) (fixed before the calculation), then [`RELATORIO.md`](poder_preclinico/RELATORIO.md) | [`verificacao/09`](../verificacao/09-poder-preclinico/) |
 | [`sulfatideo_gal3st1/`](sulfatideo_gal3st1/) | Is the GAL3ST1 risk signal the same signal that moves blood sulfatide? | [`PRE_REGISTRO.md`](sulfatideo_gal3st1/PRE_REGISTRO.md), then [`RELATORIO.md`](sulfatideo_gal3st1/RELATORIO.md) and [`EMENDAS.md`](sulfatideo_gal3st1/EMENDAS.md) | [`verificacao/10`](../verificacao/10-sulfatideo-gal3st1/): prepared, not yet run |
 | [`pleiotropia_neuro/`](pleiotropia_neuro/) | Does sCJD share risk loci with six other neurodegenerative diseases? (null result) | [`PRE_REGISTRO.md`](pleiotropia_neuro/PRE_REGISTRO.md), then [`RELATORIO.md`](pleiotropia_neuro/RELATORIO.md) | Not yet |
+| [`comparacao_ssri_m/`](comparacao_ssri_m/) | Why does another public analysis of GSE124571 list more genes than the census? | [`RELATORIO.md`](comparacao_ssri_m/RELATORIO.md) | — |
 | [`censo/`](censo/) | Public sCJD census: inventory, triage and pre-registered reanalysis of public datasets | [`README.md`](censo/README.md), [`PROTOCOLO.md`](censo/PROTOCOLO.md) | Its own protocol and gate |
 | [`execucao_onda1_v2.1/`](execucao_onda1_v2.1/) | Wave 1 of the v2.1 plan: STX6 risk direction in sCJD and PSP, and whether the STX6 and GAL3ST1 risk alleles shift brain white matter | [`README.md`](execucao_onda1_v2.1/README.md), then [`RELATORIO.md`](execucao_onda1_v2.1/RELATORIO.md) | — |
 | [`teste_covid_aim2/`](teste_covid_aim2/) | Is the sCJD blood methylation signature specific to prion disease? | [`PRE_REGISTRO.md`](teste_covid_aim2/PRE_REGISTRO.md), then [`RELATORIO_COVID.md`](teste_covid_aim2/RELATORIO_COVID.md) | — |
@@ -43,8 +44,16 @@ These files are background reading, not analyses. They were written at the dates
 
 ## Adding a new analysis
 
+Write five lines before downloading any data:
+
+1. The question, and what each possible answer would change.
+2. The plausible effect from the literature against the smallest effect the sample can detect. If the second is more than 1.5 times the first, do not run it; a one-page feasibility note is enough.
+3. What has already been published, with the search recorded.
+4. The destination: exploratory, or meant for a publication.
+5. At most two rounds of follow-up after the result.
+
 Open an issue first with the question, the data and the rule that will decide the answer, before looking at the result. Then create a folder here with `scripts/`, the data or the script that downloads it with checksums, and a report that labels each result as reproduction, extension or hypothesis ([`FINDINGS.md`](../FINDINGS.md)). Every number in the report needs a test in [`tests/`](../tests/).
 
 ## Português
 
-Cada pasta acima é uma análise, com scripts, dados e relatório próprios; quase todos os relatórios estão em português. Esta página só aponta para eles e não cita resultado: os números ficam nos relatórios, onde os testes os conferem. Os arquivos da segunda tabela são notas de literatura e de datasets, escritas nas datas indicadas e não atualizadas. Para propor uma análise nova, abra antes uma issue com a pergunta, os dados e a regra que vai decidir a resposta.
+Cada pasta acima é uma análise, com scripts, dados e relatório próprios; quase todos os relatórios estão em português. Esta página só aponta para eles e não cita resultado: os números ficam nos relatórios, onde os testes os conferem. Os arquivos da segunda tabela são notas de literatura e de datasets, escritas nas datas indicadas e não atualizadas. Para propor uma análise nova, abra antes uma issue com a pergunta, os dados e a regra que vai decidir a resposta. Escreva também, antes de baixar dados: o que cada resposta mudaria; o efeito plausível contra o menor efeito detectável (se este passar de 1,5 vez aquele, não rode); o que já foi publicado; o destino, exploratório ou publicação; e no máximo duas rodadas de qualificação depois do resultado.

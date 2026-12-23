@@ -11,6 +11,13 @@
 
 ---
 
+## 2026-12-23 — comparação com a análise pública ssri-m (versão reduzida do #55) e regra para escolher temas (do #50)
+
+- `research/comparacao_ssri_m/`: a lista de 2560 genes do ssri-m no GSE124571 vem de limma sem log2 e com a réplica técnica GSM3536990 contada como 11º caso. No critério do censo, 858 passam.
+  Do repositório dele entram só gene, `logFC` e a anotação de amostras (MIT, commit 303a2d8); as tabelas estruturais de PRNP do #55 ficaram fora.
+- `research/README.md`: cinco linhas a escrever antes de baixar dados (consequência, efeito plausível contra o detectável, novidade, destino, limite de rodadas).
+- Aceite: `python -m pytest tests/test_comparacao_ssri_m.py -q`.
+
 ## 2026-12-23 — GAL3ST1 e sulfatídeo; pleiotropia (nulo)
 
 - `research/sulfatideo_gal3st1/`: o sinal de risco no GAL3ST1 é o mesmo do sulfatídeo do sangue (PP.H4 0,999). Pré-registro de 21/12 (a54175e) no histórico; emenda 3 declara o desvio da poda,
