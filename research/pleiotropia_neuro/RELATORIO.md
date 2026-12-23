@@ -12,7 +12,7 @@ Cruzar a sCJD com Alzheimer, Parkinson, ELA, demência com corpos de Lewy, PSP e
 
 ## Resultado principal
 
-condFDR(sCJD | doença): candidatos fortes têm condFDR < 0,01/6; fracos, < 0,01. "Novo" é a mais de 500 kb de PRNP, STX6 e GAL3ST1 e com p ≥ 5×10⁻⁸ na sCJD. O nulo é a permutação do p da outra doença em blocos de 3.000 variantes, 100 vezes; o p empírico é a fração de permutações com pelo menos tantos candidatos quanto o observado.
+condFDR(sCJD | doença): candidatos fortes têm condFDR < 0,01/6; fracos, < 0,01. "Novo" é a mais de 500 kb de PRNP, STX6 e GAL3ST1 e com p ≥ 5×10⁻⁸ na sCJD. O nulo é a permutação do p da outra doença em blocos de 3.000 variantes, 100 vezes; o p empírico é (1 + permutações com pelo menos tantos candidatos quanto o observado)/101.
 
 | Doença | Novos fortes | Nulo: média (p95) | p empírico | Novos fracos | Nulo: média (p95) | p empírico | Loci com conjFDR < 0,05 |
 |---|---|---|---|---|---|---|---|

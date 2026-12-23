@@ -11,6 +11,14 @@
 
 ---
 
+## 2026-12-23 — GAL3ST1 e sulfatídeo; pleiotropia (nulo)
+
+- `research/sulfatideo_gal3st1/`: o sinal de risco no GAL3ST1 é o mesmo do sulfatídeo do sangue (PP.H4 0,999). Pré-registro de 21/12 (a54175e) no histórico; emenda 3 declara o desvio da poda,
+  roda o `coloc.susie` que faltava e corrige erros do texto e um sinal trocado no cérebro. A MR fora do locus é exploratória: depende de dois instrumentos.
+- `research/pleiotropia_neuro/`: nenhum locus compartilhado acima do nulo por permutação em seis doenças.
+- `verificacao/10-sulfatideo-gal3st1/`: pacote cego pronto, ainda não rodado.
+- Aceite: `python -m pytest tests/test_sulfatideo.py -q`; com R, `Rscript research/sulfatideo_gal3st1/scripts/coloc_susie.R` e `git diff --exit-code`.
+
 ## 2026-12-23 — fila de PRs: #42, #80 e #82 integrados
 
 - #42: `research/poder_preclinico/` (casos de sCJD com sangue guardado perto do início). O pacote de conferência passou de 08 para 09, porque o 08 já era dos tipos celulares.
