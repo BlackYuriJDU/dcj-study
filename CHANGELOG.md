@@ -11,9 +11,17 @@
 
 ---
 
+## 2026-12-23 — revisão da onda 3 e trava dos números publicados
+
+- `tests/test_numeros_publicos.py`: todo número do resumo do preprint e da tabela dos três READMEs é comparado, em ordem, com o ledger e os relatórios. Antes, trocar um p-valor
+  no preprint e rodar `rehash_evidence.py --write` passava em tudo.
+- Onda 3: o eQTL do repouso perde a frase "é real". Com efeitos aleatórios, a média dos seis estudos de RNA-seq não está estabelecida (`pos_plano_efeitos_aleatorios.tsv`).
+- `pipeline/acceptance/run.mjs` usa o Python do `.venv` quando ele existe.
+- Aceite: `python -m pytest tests/test_numeros_publicos.py tests/test_onda3_r8.py tests/test_comparacao_kucukali.py -q`.
+
 ## 2026-12-23 — comparação com os números de Küçükali 2025
 
-- `research/comparacao_kucukali_2025/`: 12 de 13 números publicados batem com os nossos, inclusive o fine-mapping corrigido hoje. O GTEx frontal não bate e fica em aberto.
+- `research/comparacao_kucukali_2025/`: os 11 valores pontuais publicados batem com os nossos, inclusive o fine-mapping corrigido hoje. O GTEx frontal só entra na faixa publicada com o arquivo v10.
 - Aceite: `python -m pytest tests/test_comparacao_kucukali.py -q`.
 
 ## 2026-12-23 — sensibilidade do PP.H4 ao desvio-padrão da expressão
@@ -41,7 +49,7 @@
 ## 2026-12-23 — onda 3: STX6 mieloide com o eQTL Catalogue r8 e vizinhos do PRNP
 
 - `research/onda3_stx6_r8/` (issues #75 e #71): três testes confirmatórios com plano commitado antes dos dados, em MacroMap e Nassiri 2025. O sentido
-  replica com LPS por 6 h; a colocalização fica sem resposta; o eQTL do repouso é real. `scripts/parquet_r8.py` lê janelas do r8 (parquet sem índice):
+  replica com LPS por 6 h; a colocalização fica sem resposta; o eQTL do repouso aparece fora do Fairfax, com heterogeneidade alta. `scripts/parquet_r8.py` lê janelas do r8 (parquet sem índice):
   os blocos **não** vêm sempre em ordem, então nunca parar no primeiro acerto.
 - `research/onda3_prnp_vizinhos/` (issue #77): rs17327121 também baixa SLC23A2, RASSF2 e PRND; a razão de Wald da onda 2 perde a leitura de "efeito de PRNP".
 - `research/onda3_codon129_contagens/` (issue #76): contagens de Bishop 2009 no lugar dos riscos modelados; o teto de prevenção se mantém.

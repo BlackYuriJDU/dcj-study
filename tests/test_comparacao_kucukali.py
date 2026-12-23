@@ -51,11 +51,25 @@ def test_texto_segue_a_tabela():
     rel, fin = (D / "RELATORIO.md").read_text(encoding="utf-8"), (RAIZ / "FINDINGS.md").read_text(encoding="utf-8")
     for r in RES.values():
         assert f"| {r['item']} | {r['artigo'].replace('.', ',')} | {r['repositorio'].replace('.', ',')} | {r['bate']} |" in rel
-    art = {r["item"]: r for r in _tsv(D / "dados" / "artigo.tsv")}
-    assert set(art) == set(RES)
-    nao = [i for i, r in RES.items() if r["bate"] == "não"]
-    assert nao == ["STX6 × GTEx córtex frontal: PP.H4 (%)"] and len(RES) == 13
-    assert "Batem 12 dos 13" in rel and "12 of 13" in fin
+    assert {r["item"] for r in _tsv(D / "dados" / "artigo.tsv")} == set(RES) | {K.FAIXA}       # a faixa conta uma vez e fica fora da tabela
+    assert len(RES) == 11 and all(r["bate"] == "sim" for r in RES.values())
+    assert "Os 11 valores pontuais comparáveis batem" in rel and "All 11 comparable point values agree" in fin
+
+
+def test_faixa_do_cerebro_em_bloco():
+    """GTEx frontal: fora da faixa com o arquivo do v8, dentro com o do v10. Recalculado sem o GWAS completo."""
+    gwas = {(int(r["pos_b37"]), r["ref"], r["alt"]): (float(r["beta_gwas"]), float(r["se_gwas"]))
+            for r in _tsv(RAIZ / "pipeline/data/stx6_crosscheck_input.tsv")}
+    f = {r["conjunto"]: r for r in _tsv(D / "resultados" / "faixa_bulk.tsv")}
+    rel, fin = (D / "RELATORIO.md").read_text(encoding="utf-8"), (RAIZ / "FINDINGS.md").read_text(encoding="utf-8")
+    assert [r["na_faixa_do_artigo"] for r in f.values()] == ["sim", "não", "sim"]
+    for r in f.values():
+        assert "| " + " | ".join(x.replace(".", ",") if k.startswith("PP") else x for k, x in r.items()) + " |" in rel
+    novo = [x.split("\t") for x in (RAIZ / "research/onda3_stx6_r8/dados/r8_QTD000176_stx6.tsv").read_text(encoding="utf-8").splitlines()]
+    var, _ = K.H.deduplicar([(int(c[0]), c[1], c[2], c[3], *map(float, c[4:8])) for c in novo])
+    pares = [(gwas[k], (v["beta"], v["se"])) for (p, a, b), v in var.items() if (k := (p + K.F.OFFSET_B38_B37, a, b)) in gwas]
+    h4 = K.C.coloc([x for x, _ in pares], [y for _, y in pares])["pp"][4]
+    assert h4 == pytest.approx(float(f["GTEx v10, córtex frontal (n 268)"]["PP.H4"]) / 100, abs=0.002) and "0.978 with v10" in fin
 
 
 def test_gtex_frontal_nao_se_explica_pelo_sdy():

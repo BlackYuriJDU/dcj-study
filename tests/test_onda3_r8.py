@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 from statistics import NormalDist
 
+import numpy as np
 import pytest
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -99,8 +100,8 @@ def test_confirmatorios_holm_e_vereditos():
     assert float(c["T2"]["z"]) == pytest.approx(z2, abs=2e-3)
     ps = [N.cdf(float(c[t]["z"])) for t in ("T1", "T2", "T3")]
     for t, a, h in zip(("T1", "T2", "T3"), ps, AN.holm(ps)):
-        assert float(c[t]["p_unicaudal"]) == pytest.approx(a, rel=0.02)
-        assert float(c[t]["p_Holm"]) == pytest.approx(h, rel=0.02)
+        assert float(c[t]["p_unicaudal"]) == pytest.approx(a, rel=0.02, abs=0)
+        assert float(c[t]["p_Holm"]) == pytest.approx(h, rel=0.02, abs=0)
     for t in ("T1", "T2"):
         r = c[t]
         pares = [] if r["coloc_susie"] == "NA" else [tuple(x.split(",")) for x in r["coloc_susie"].split(";")]
@@ -135,7 +136,7 @@ def test_limite_sem_ld_vale_para_qualquer_r():
 def test_s7_microglia_segue_a_regra_do_adendo():
     for r in _res("microglia_ipsc.tsv"):
         p = 2 * N.cdf(-abs(float(r["z_risco"])))
-        assert float(r["p_bicaudal"]) == pytest.approx(p, rel=0.02)
+        assert float(r["p_bicaudal"]) == pytest.approx(p, rel=0.02, abs=0)
         if r["dataset"] in AN.MICROGLIA3:
             assert r["passa_Bonferroni3"] == ("sim" if p < 0.05 / 3 else "não")
 
@@ -151,7 +152,7 @@ def test_vizinhos_de_prnp_recalculados_dos_caches():
         r = tab[("cerebelo", g)]
         if ef:
             assert float(r["z_T"]) == pytest.approx(ef[0], abs=6e-4)
-            assert float(r["p"]) == pytest.approx(ef[3], rel=0.01)
+            assert float(r["p"]) == pytest.approx(ef[3], rel=0.01, abs=0)
     for (tec, _), r in tab.items():
         if r["gene"] in VZ.VIZINHOS and r["z_T"] != "NA":
             assert r["classe"] == VZ.classe_vizinho(float(r["p"]), float(r["b_SD"]), float(r["ep_SD"]),
@@ -244,3 +245,19 @@ def test_sensibilidade_ao_sdy():
     n = s["QTD000389"]
     o2 = (RAIZ / "research/onda2_stx6/RELATORIO.md").read_text(encoding="utf-8")
     assert f"({_n(n['sdY'])}), o Nedelec Salmonella passa de {_n(n['H4_sdY1'])} a {_n(n['H4_sdY_estimado'])}".replace(".", ",") in o2
+
+
+def test_eqtl_do_repouso_com_efeitos_aleatorios():
+    """O texto diz a média sem supor efeito único, recalculada aqui a partir do painel."""
+    rel, fin = (A / "RELATORIO.md").read_text(encoding="utf-8"), (RAIZ / "FINDINGS.md").read_text(encoding="utf-8")
+    ea = {r["linha"]: r for r in _res("pos_plano_efeitos_aleatorios.tsv")}
+    a, hk = ea["efeitos aleatórios"], ea["efeitos aleatórios, Hartung-Knapp"]
+    assert f"{_n(a['b_SD'])} ({_n(a['IC95_inf'])} to {_n(a['IC95_sup'])}) with random effects" in fin and "I² 77%" in fin and "I² 77%" in rel
+    assert f"Hartung-Knapp {_n(hk['IC95_inf'])} to +{_n(hk['IC95_sup'])}" in fin and float(hk["IC95_sup"]) > 0 > float(a["IC95_sup"])
+    assert "eQTL do repouso é real" not in rel
+    pa = {r["dataset"]: r for r in _res("painel.tsv")}
+    y, e = (np.array([float(pa[q][c]) for q in AN.RNASEQ]) for c in ("b_rs2331902_SD", "ep_rs2331902_SD"))
+    w = 1 / e ** 2
+    q = float((w * (y - (w * y).sum() / w.sum()) ** 2).sum())
+    v = 1 / (e ** 2 + (q - 5) / (w.sum() - (w ** 2).sum() / w.sum()))
+    assert float(a["b_SD"]) == pytest.approx((v * y).sum() / v.sum(), abs=2e-3) and float(a["ep_SD"]) == pytest.approx(v.sum() ** -0.5, abs=2e-3)

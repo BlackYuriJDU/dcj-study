@@ -11,8 +11,9 @@ rodar `analise.py`) · **Rótulo:** extensão. Sem revisão humana.
    da regra de 0,8. O plano já previa: com metade do efeito do Fairfax, o poder para PP.H4 ≥ 0,8 era 0,04.
 3. **Com IFNγ por 24 h o sinal principal é outro.** O sentido no líder do GWAS também se repete, mas a meta dá PP.H3 1,00: o eQTL
    mais forte ali está em outra variante.
-4. **O eQTL do repouso é real (P2).** rs2331902 replica em monócitos com RNA-seq (z −2,68), e nenhum erro de LD o transforma em sombra do
-   sinal do GWAS. A explicação "artefato da sonda" não se sustenta sozinha.
+4. **O eQTL do repouso não é só do Fairfax, mas varia muito entre estudos (P2).** rs2331902 replica o sentido em monócitos com RNA-seq (z −2,68), e
+   nenhum erro de LD o transforma em sombra do sinal do GWAS. Nos seis estudos de RNA-seq juntos a média é incerta (§S4): três mostram o efeito
+   e o maior, OneK1K, não mostra nada.
 5. **Os resultados cerebrais não mudam de classe com o release 8 de verdade (P3):** STX6 PP.H4 0,98; KIAA1614 PP.H3 1,00.
 
 O que **não** se pode dizer: que o efeito só aparece com o estímulo (§4.1), que é o mesmo mecanismo do monócito, ou que
@@ -25,11 +26,11 @@ baixar ou subir STX6 faria bem a alguém.
 |---|---|---|---|---|---|---|---|---|
 | T1 | −3,74 | 9,1×10⁻⁵ | 1,8×10⁻⁴ | −0,38 (−0,58 a −0,18) | sem conjunto credível | 0,10 / 0,77 | 0,01 | **sentido replica, colocalização sem resposta** |
 | T2 | −4,56 | 2,6×10⁻⁶ | 7,8×10⁻⁶ | −0,36 (−0,51 a −0,20) | 1,00 / 0,00 | 1,00 / 0,00 | 0,00 | **sentido replica por outro sinal** |
-| T3 | −2,68 | 0,0037 | 0,0037 | −0,46 (−0,80 a −0,12) | sem conjunto credível | 0,04 / 0,06 | 0,00 | **replica** |
+| T3 | −2,68 | 0,0037 | 0,0037 | −0,46 (−0,80 a −0,12) | sem conjunto credível | 0,04 / 0,06 | 0,00 | **sentido replica** |
 <!-- fim:confirmatorios -->
 
 T1 e T2: efeito por cópia do alelo de risco (rs11586493-G). T3: por cópia do alelo A de rs2331902. T3 não tem parte de
-colocalização no plano, então "replica" ali quer dizer só o sentido do efeito.
+colocalização no plano, então o veredito cobre só o sentido do efeito.
 
 ### Doadores em comum entre Fairfax e Nassiri
 
@@ -132,9 +133,11 @@ Não no repouso: qualquer que seja o LD verdadeiro, sobra z ≥ 5,47 (r8). No LP
 | diferença microarray − RNA-seq | — | — | −0,24 (−0,48 a 0,00) | −1,96 |
 <!-- fim:plataforma -->
 
-Pela regra do plano, **eQTL real**: o RNA-seq exclui zero no mesmo sentido. Duas ressalvas. Os estudos de RNA-seq são heterogêneos
-(Q 22,0 com 5 graus de liberdade): em OneK1K e Perez, que são de célula única, o efeito é nulo ou pequeno. E o
-microarray dá um efeito maior (diferença de −0,24 SD, z −1,96), então parte do tamanho no Fairfax ainda pode vir da sonda.
+Pela regra do plano, **eQTL real**: o RNA-seq exclui zero no mesmo sentido. Essa regra usou efeito fixo, que supõe o mesmo efeito em todos os
+estudos, e os dados não sustentam isso (Q 22,0 com 5 graus de liberdade; I² 77%). Conta feita depois do plano, sem essa suposição
+(`pos_plano_efeitos_aleatorios.tsv`): −0,32 SD, com IC 95% de −0,62 a −0,01 (z −2,05) ou, com a correção de Hartung-Knapp para poucos estudos, de −0,72 a +0,08.
+**O efeito existe em parte dos estudos** (BLUEPRINT z −4,23; Quach −3,02; Nassiri −2,68) **e a média entre eles não está estabelecida.** OneK1K, o maior
+(n 560), dá +0,02 SD; ele e Perez são de célula única, o que pode ou não ser a razão. Outra ressalva: o microarray dá um efeito maior (diferença de −0,24 SD, z −1,96), então parte do tamanho no Fairfax ainda pode vir da sonda.
 
 ### S5: codificação do Kim-Hellmuth
 
@@ -203,7 +206,8 @@ Números em `resultados/pos_plano_*.tsv`, de `scripts/pos_plano.py`.
 ## 5. O que muda no projeto
 
 - A frase "não replicado em um segundo estudo" do `FINDINGS.md` fica mais precisa: o **sentido** foi replicado; a **colocalização** com LPS, não.
-- A issue #71 tem resposta: não é artefato de LD nem só de sonda. O repouso tem um eQTL próprio, em outra variante.
+- A issue #71 tem resposta: não é artefato de LD nem só de sonda. O repouso tem um eQTL em outra variante, com tamanho muito
+  diferente de um estudo para outro.
 - A issue #75 fica em parte aberta: **falta monócito primário com LPS precoce (1,5 a 6 h) e n maior**. Para PP.H4 ≥ 0,8 com metade do efeito do
   Fairfax, nenhum conjunto público atual basta.
 

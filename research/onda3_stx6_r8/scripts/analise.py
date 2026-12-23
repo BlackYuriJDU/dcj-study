@@ -224,7 +224,7 @@ def main():
     ps = [p_uni(t1["z"]), p_uni(zt2), p_uni(t3["z"])]
     ph = holm(ps)
     pq = 2 * N.cdf(-math.sqrt(Q2))
-    v3 = ("replica" if ph[2] < 0.05 else
+    v3 = ("sentido replica" if ph[2] < 0.05 else
           "não replica" if t3["b"] - 1.96 * t3["ep"] > -METADE_FAIRFAX["T3"] else "indeterminado")
     grava("confirmatorios.tsv",
           ["teste", "z", "p_unicaudal", "p_Holm", "b_SD", "ep_SD", "IC95_inf", "IC95_sup", "Q_p", "CS_eQTL", "coloc_susie",

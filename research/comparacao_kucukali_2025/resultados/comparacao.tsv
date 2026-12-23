@@ -10,5 +10,3 @@ PRNP: tamanho do conjunto credível de 95%	4	4	sim
 PRNP: maior probabilidade posterior (%)	29.8	29.8	sim
 PRNP: menor probabilidade no conjunto (%)	18.3	18.3	sim
 STX6 × oligodendrócito (Bryois): PP.H4 (%)	97.7	97.8	sim
-STX6 × ROSMAP DLPFC: PP.H4 (%)	94.3 a 98.0	97.9	sim
-STX6 × GTEx córtex frontal: PP.H4 (%)	94.3 a 98.0	70.2	não

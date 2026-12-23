@@ -14,6 +14,7 @@ import analise as A  # noqa: E402
 
 IFNG = (181_002_479, 181_012_229)  # líderes do outro sinal com IFNγ no MacroMap e no Nassiri (b37)
 REP = A.REP[0]
+T975_5GL = 2.570582  # quantil 0,975 da t com 5 graus de liberdade (seis estudos)
 
 
 def condicional(z, R, j, C):
@@ -67,6 +68,7 @@ def main():
     A.grava("pos_plano_interacao.tsv", ["contraste", "dif_SD", "z_rho0", "z_rho0.3", "z_rho0.6"], linhas)
 
     sensibilidade_sdy(P)
+    efeitos_aleatorios(P)
 
 
 def sensibilidade_sdy(P):
@@ -85,6 +87,25 @@ def _abf_dois_sdy(var, sd, painel=True):
     tg, te = [(p["beta_gwas"], p["se_gwas"]) for p in pares], [(p["qtl"]["beta"], p["qtl"]["se"]) for p in pares]
     priors = A.PRIORS if painel else (1e-4, 1e-4, 1e-5)          # a onda 2 publicou com p12 = 1e-5
     return [sd] + [A.C.coloc(tg, te, "cc", "quant", sdY2=x, priors=priors)["pp"][4] for x in (1.0, sd)]
+
+
+def efeitos_aleatorios(P):
+    """rs2331902 em repouso nos seis estudos de RNA-seq, sem supor um efeito único (o plano usou efeito fixo).
+    DerSimonian-Laird; o IC de Hartung-Knapp usa t com k − 1 graus de liberdade."""
+    x = [(float(P[q]["b_rs2331902_SD"]), float(P[q]["ep_rs2331902_SD"])) for q in A.RNASEQ]
+    b, _, Q = A.ivw(x)
+    w, k = [1 / e ** 2 for _, e in x], len(x)
+    tau2 = max(0.0, (Q - (k - 1)) / (sum(w) - sum(a * a for a in w) / sum(w)))
+    v = [1 / (e * e + tau2) for _, e in x]
+    m = sum(a * y for a, (y, _) in zip(v, x)) / sum(v)
+    ep = math.sqrt(1 / sum(v))
+    hk = math.sqrt(sum(a * (y - m) ** 2 for a, (y, _) in zip(v, x)) / ((k - 1) * sum(v)))
+    linhas = [[f"{P[q]['estudo']} (n {P[q]['n']})", y, e, y - 1.96 * e, y + 1.96 * e] for q, (y, e) in zip(A.RNASEQ, x)]
+    linhas += [["efeito fixo (plano)", b, 1 / math.sqrt(sum(w)), b - 1.96 / math.sqrt(sum(w)), b + 1.96 / math.sqrt(sum(w))],
+               ["efeitos aleatórios", m, ep, m - 1.96 * ep, m + 1.96 * ep],
+               ["efeitos aleatórios, Hartung-Knapp", m, hk, m - T975_5GL * hk, m + T975_5GL * hk],
+               ["I2", (Q - (k - 1)) / Q, None, None, None]]
+    A.grava("pos_plano_efeitos_aleatorios.tsv", ["linha", "b_SD", "ep_SD", "IC95_inf", "IC95_sup"], linhas)
 
 
 if __name__ == "__main__":

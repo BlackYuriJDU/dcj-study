@@ -432,3 +432,16 @@ e confirmados por uma rota independente (Wakefield reescrito e LD calculado dos 
 - **Welch.** As três cópias davam p a uma linha constante por erro de arredondamento. Nos dados reais nenhuma linha caiu nisso.
 - **QC do GWAS.** A tabela das 20 menores só saía certa com o arquivo ordenado por p, que é o caso do depositado.
 - **`finemap_stx6.py`** gravava por cima do relatório de `finemap_ld.py`. Agora tem arquivo próprio.
+- **Testes que não testavam.** `pytest.approx` tem tolerância absoluta de 1e-12 por padrão, então um p-valor menor que isso passava contra qualquer outro também menor. Era o caso do
+  p = 7,60×10⁻⁴⁷ do eQTL do STX6 e podia ocorrer em outras comparações de p-valor. Com `abs=0` todas continuam passando: os números estavam certos, a conferência é que não valia.
+- **Número publicado sem trava.** Trocar um p-valor no preprint e rodar `rehash_evidence.py --write` passava em `make corpus` e em `make test`. `tests/test_numeros_publicos.py` agora
+  compara cada número do resumo do preprint e das tabelas dos READMEs com o ledger e os relatórios. O resto do corpo do preprint ainda não tem essa trava.
+
+## Duas frases da onda 3 e da comparação com Küçükali, corrigidas no mesmo dia (2026-12-23)
+
+Achadas pela dupla checagem interna, antes de chegarem à `main`. Nenhum número estava errado.
+
+- **"O eQTL do repouso é real".** A meta dos seis estudos de RNA-seq usou efeito fixo, com I² de 77%. Com efeitos aleatórios o IC vai de −0,62 a −0,01 SD, e com a correção de
+  Hartung-Knapp inclui zero (−0,72 a +0,08). O efeito aparece em três estudos, não no maior. O texto passa a dizer isso; o teste pré-registrado (T3, Nassiri) não muda.
+- **"12 dos 13 números batem".** A faixa publicada para 10 regiões do cérebro contava duas vezes. São 11 valores pontuais, todos batem; a faixa fica à parte. O GTEx frontal, que
+  estava fora dela (70,2%), entra com o arquivo do GTEx v10 (97,8%): faltava poder no arquivo antigo.

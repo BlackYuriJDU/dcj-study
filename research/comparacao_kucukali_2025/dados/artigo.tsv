@@ -10,5 +10,4 @@ PRNP: tamanho do conjunto credível de 95%	4	4	0	four of which (...) were statis
 PRNP: maior probabilidade posterior (%)	29.8	29.8	1	FINEMAP PPs ranging from 18.3% to 29.8%
 PRNP: menor probabilidade no conjunto (%)	18.3	18.3	1	FINEMAP PPs ranging from 18.3% to 29.8%
 STX6 × oligodendrócito (Bryois): PP.H4 (%)	97.7	97.7	1	specific for oligodendrocytes (PP4 = 97.7%)
-STX6 × ROSMAP DLPFC: PP.H4 (%)	94.3	98.0	1	across 10 bulk brain cohorts, (...) (PP4s = 94.3%–98.0%)
-STX6 × GTEx córtex frontal: PP.H4 (%)	94.3	98.0	1	across 10 bulk brain cohorts, (...) (PP4s = 94.3%–98.0%)
+STX6 × cérebro em bloco, 10 regiões: PP.H4 (%)	94.3	98.0	1	across 10 bulk brain cohorts, we found strong evidence of eQTL-GWAS colocalization (PP4s = 94.3%–98.0%)

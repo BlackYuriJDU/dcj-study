@@ -106,7 +106,7 @@ Feito:
   os 6 testes em genes vizinhos: 0,60 (antes ≈ 0 por causa do erro G1).
 - Seção 2.7 reexecutada com o GWAS real: 6.314.492 variantes, 0 malformadas,
   41 hits p<5e-8, lead STX6 chr1:180.961.245 p=7,51e-9, massa de fine-mapping
-  do STX6 90,5% (painéis ALL e EUR, via Ensembl/NCBI).
+  do STX6 90,5% (painéis ALL e EUR, via Ensembl/NCBI). [Corrigido em 23/12/2026: o valor certo é 98,1%; ver `CORRECOES.md`.]
 - D3 (adiantado): constante única 0,454936 para o λGC → 1,0587 nos dois
   relatórios (antes 1,0588 no QC, que usava 0,4549).
 
