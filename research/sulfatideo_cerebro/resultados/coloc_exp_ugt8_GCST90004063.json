@@ -1,0 +1,23 @@
+{
+ "traco": "sulfatideo_x_GCST90004063",
+ "n_pares": 1407,
+ "PP.H0": 0.0,
+ "PP.H1": 0.9591,
+ "PP.H2": 0.0,
+ "PP.H3": 0.0331,
+ "PP.H4": 0.0078,
+ "PP.H4_p12_1e-6": 0.0008,
+ "lider_scjd": "rs1460784",
+ "z_scjd_lider": -10.0,
+ "lider_traco": "rs112974357",
+ "z_traco_lider": 3.09,
+ "mesmo_lider": false,
+ "variante_top_conjunta": "rs1460785",
+ "pos37_top": 115466913,
+ "z_scjd_top": 10.0,
+ "z_traco_top": 0.97,
+ "direcao_concordante": true,
+ "sem_par": 38,
+ "alelo_incompativel": 0,
+ "sem_beta": 0
+}

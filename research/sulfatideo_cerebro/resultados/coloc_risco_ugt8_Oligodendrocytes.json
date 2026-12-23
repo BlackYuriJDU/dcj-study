@@ -1,0 +1,23 @@
+{
+ "traco": "risco_x_eQTL_ugt8_Oligodendrocytes",
+ "n_pares": 998,
+ "PP.H0": 0.8329,
+ "PP.H1": 0.1079,
+ "PP.H2": 0.0491,
+ "PP.H3": 0.0064,
+ "PP.H4": 0.0038,
+ "PP.H4_p12_1e-6": 0.0004,
+ "lider_scjd": "rs7667556",
+ "z_scjd_lider": 3.03,
+ "lider_traco": "rs60711981",
+ "z_traco_lider": 2.48,
+ "mesmo_lider": false,
+ "variante_top_conjunta": "rs4385141",
+ "pos37_top": 115320743,
+ "z_scjd_top": -2.59,
+ "z_traco_top": -1.0,
+ "direcao_concordante": true,
+ "sem_par": 447,
+ "alelo_incompativel": 0,
+ "sem_beta": 0
+}
