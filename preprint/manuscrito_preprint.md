@@ -1,7 +1,7 @@
 # Independent reanalysis of the largest sporadic Creutzfeldt–Jakob disease genome-wide association study confirms all published loci and reproduces the colocalization of the STX6 signal with brain STX6 expression
 
 **Arthur Araújo da Silva** — Independent Researcher, Brazil — ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
-*Preprint draft v0.5 — 2026-12-09 — target: bioRxiv*
+*Preprint draft v0.5 — 2026-12-23 — target: bioRxiv*
 
 > **Review pending.** The §4.6 correction (STX6 colocalization) was verified by three implementations, but human review by a statistical geneticist is still pending.
 
@@ -10,7 +10,7 @@
 *Independent data-organization initiative. This work uses only publicly deposited, anonymized
 datasets; it involves no patient-identifiable data and makes no clinical claim.*
 
-> **Correction notice (after release v0.5.2).** Released versions up to v0.5.2 reported 90.5% of the STX6 posterior mass
+> **Correction notice (v0.5.3).** Released versions up to v0.5.2 reported 90.5% of the STX6 posterior mass
 > in the lead cluster and stated that the GAL3ST1 lead variant is absent from 1000 Genomes and probably
 > on a lower-frequency haplotype. Both came from errors in our LD lookup. The correct values are 98.1%,
 > and a GAL3ST1 signal carried by two common variants (rs2267158, rs2267161). They also described the two
@@ -398,7 +398,7 @@ small-RNA-seq), both from the NCBI Gene Expression Omnibus.
 ## 8. Code availability
 All analysis code, reports containing every intermediate number, figure-generation scripts and
 input checksums are version-controlled at https://github.com/BlackYuriJDU/dcj-study
-(release `v0.5.1`; archived on Zenodo, doi:10.5281/zenodo.24989976; the corrections described in this version
+(release `v0.5.3`; every release is archived on Zenodo, doi:10.5281/zenodo.22164909; the corrections described in this version
 are recorded in `CORRECOES.md`). The inferential statistics — approximate Bayes factors and
 colocalization, the t distribution, Benjamini–Hochberg FDR, Welch's test, ordinary least squares
 — are implemented from first principles in standard-library Python and checked in the test suite

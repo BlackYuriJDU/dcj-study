@@ -413,6 +413,7 @@ e confirmados por uma rota independente (Wakefield reescrito e LD calculado dos 
 - **Por que passou.** O teste exigia a string "90.5%" e travava o valor errado. `tests/test_finemap_ld.py` agora **recalcula** a massa do STX6 por outra rota.
 - **Feito em 23/12/2026:** o manuscrito (§3.5, §4.3, resumo e discussão) e o PDF do repositório dizem 98,1% e descrevem as duas variantes do GAL3ST1, com nota de correção no
   topo. A versão publicada (v0.5.2, no Zenodo) não é reescrita e continua com o valor errado até o autor publicar a próxima.
+  A v0.5.3 leva essas correções; os metadados dela estão prontos desde 23/12/2026.
 - A linha da tabela de novembro "massa de fine-mapping do STX6 de 90,5% … sem mudança", acima, fica como registro do que se pensava.
 
 ## A coluna de frequência do GWAS é a MAF, e uma frase falsa sobre o λ (2026-12-23)
@@ -467,3 +468,9 @@ Achado da conferência cega 08 (`verificacao/08-stx6-tipos-celulares/`), corrigi
   relatório da pasta, desde o PR #63 (18/12/2026).
 - `tests/test_tipos_celulares_stx6.py` confere os novos números e recusa o 0,996; `verificacao/scripts/concordancia.py`
   compara os 14 pares da conferência 08.
+
+## Quantas conferências cegas, e se todas bateram (2026-12-23)
+
+- `FINDINGS.md`, `REVIEW.md` e `README.md` diziam "cinco análises" refeitas às cegas; `README.pt-BR.md` e `README.es.md`, "quatro". São **oito** (01 a 05 e 07 a 09).
+- `FINDINGS.md` dizia que todos os valores bateram. A conferência 08 achou um erro nosso (seção acima); os valores batem depois da correção. O texto passa a dizer isso.
+- `tests/test_metadados_citacao.py` conta as pastas com resultado e confere o número nos seis textos.
