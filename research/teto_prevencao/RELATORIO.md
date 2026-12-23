@@ -36,7 +36,7 @@ Nos 10% de maior risco o RR médio é 1,8 (17,7% dos casos); nos 25%, 1,6 (39,7%
 
 ## Limitações
 
-- Os riscos do códon 129 vêm de um modelo ajustado aos z do mesmo GWAS, não de contagens de genótipos publicadas; o cenário "teto generoso" cobre um efeito bem maior.
+- Os riscos do códon 129 vêm de um modelo ajustado aos z do mesmo GWAS, não de contagens de genótipos publicadas; o cenário "teto generoso" cobre um efeito bem maior. **Atualização de 23/12/2026:** com as contagens publicadas de Bishop 2009 a conclusão se mantém ([`../onda3_codon129_contagens/`](../onda3_codon129_contagens/RELATORIO.md)).
 - Só ancestralidade europeia. Variantes raras do *PRNP* não entram (definem a doença genética, outra população).
 - Risco de vida e incidência são aproximações dos EUA; ignoramos mortalidade competitiva e a curva etária fina.
 - O cálculo cobre só os loci modelados. Loci comuns ainda não descobertos poderiam concentrar mais o risco; nada aqui exclui isso, e o GWAS atual (4.110 casos) tem poder limitado para efeitos pequenos.

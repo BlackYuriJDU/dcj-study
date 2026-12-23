@@ -17,8 +17,9 @@
   replica com LPS por 6 h; a colocalização fica sem resposta; o eQTL do repouso é real. `scripts/parquet_r8.py` lê janelas do r8 (parquet sem índice):
   os blocos **não** vêm sempre em ordem, então nunca parar no primeiro acerto.
 - `research/onda3_prnp_vizinhos/` (issue #77): rs17327121 também baixa SLC23A2, RASSF2 e PRND; a razão de Wald da onda 2 perde a leitura de "efeito de PRNP".
+- `research/onda3_codon129_contagens/` (issue #76): contagens de Bishop 2009 no lugar dos riscos modelados; o teto de prevenção se mantém.
 - `CORRECOES.md`: os caches rotulados "r8" são do release anterior. Nenhuma classe muda com o r8.
-- Aceite: `python -m pytest tests/test_onda3_r8.py -q`.
+- Aceite: `python -m pytest tests/test_onda3_r8.py tests/test_onda3_codon129.py -q`.
 
 ## 2026-12-16 — selos no topo dos três READMEs
 
