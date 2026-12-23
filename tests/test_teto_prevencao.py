@@ -80,10 +80,11 @@ NOMES = {                                   # rótulo no JSON: (relatório em po
 
 @pytest.mark.parametrize('arquivo,lingua,decimal,milhar', [('RELATORIO.md', 0, ',', '.'), ('RELATORIO.en.md', 1, '.', ',')])
 def test_tabela_dos_relatorios_bate_com_o_json(arquivo, lingua, decimal, milhar):
-    """Cada linha da tabela, nas duas línguas, sai do teto.json arredondado."""
+    """Cada linha da tabela e a frase dos 10% e 25%, nas duas línguas, saem do teto.json arredondado."""
     texto = (R / 'research/teto_prevencao' / arquivo).read_text(encoding='utf-8')
     linhas = [[c.strip().replace('*', '') for c in l.strip('|\n').split('|')] for l in texto.splitlines() if l.startswith('| ')]
-    J = json.load(open(R / 'research/teto_prevencao/resultados/teto.json', encoding='utf-8'))['cenarios']
+    dados = json.load(open(R / 'research/teto_prevencao/resultados/teto.json', encoding='utf-8'))
+    J = dados['cenarios']
 
     def numero(s):
         return float(re.search(r'[\d.,]+', s).group().replace(milhar, '').replace(decimal, '.'))
@@ -96,6 +97,17 @@ def test_tabela_dos_relatorios_bate_com_o_json(arquivo, lingua, decimal, milhar)
         assert numero(linha[2]) == round(t['rr_medio'], 1), chave
         assert numero(linha[3].split()[-1]) == round(1 / t['risco_vida_central'], -2), chave
         assert numero(linha[4]) == round(t['ensaio_5a_hr05_65mais']['n_participantes'] / 1e6, 1), chave
+
+    principal = next(v for k, v in J.items() if k.startswith('principal'))
+    geral = next(l for l in linhas if l[0].startswith(('Sem seleção', 'No selection')[lingua]))
+    assert [numero(geral[1]), numero(geral[2]), numero(geral[3].split()[-1]), numero(geral[4])] == [
+        0.5, 1, round(1 / dados['L_central']), round(principal['ensaio_populacao_geral_65mais']['n_participantes'] / 1e6, 1)]
+    assert len(linhas) == len(NOMES) + 2                   # cabeçalho, cenários e a linha sem seleção: nenhuma fica sem conferir
+
+    frase = next(l for l in texto.splitlines() if l.startswith(('Nos 10% de maior risco', 'In the top 10% of risk')[lingua]))
+    t10, t25 = principal['topos']['10%'], principal['topos']['25%']
+    assert [float(n.replace(decimal, '.')) for n in re.findall(r'\d+(?:[.,]\d+)?', frase)] == [
+        10, round(t10['rr_medio'], 1), round(100 * t10['fracao_casos'], 1), 25, round(t25['rr_medio'], 1), round(100 * t25['fracao_casos'], 1)]
 
 
 def test_traducao_leva_as_mesmas_correcoes():
