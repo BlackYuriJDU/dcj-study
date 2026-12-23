@@ -62,6 +62,16 @@
 - `research/onda3_codon129_contagens/` (issue #76): contagens de Bishop 2009 no lugar dos riscos modelados; o teto de prevenção se mantém.
 - `CORRECOES.md`: os caches rotulados "r8" são do release anterior. Nenhuma classe muda com o r8.
 - Aceite: `python -m pytest tests/test_onda3_r8.py tests/test_onda3_codon129.py -q`.
+## 2026-12-21 — índice de `research/`, `make help` e CodeRabbit no CONTRIBUTING
+
+- `research/README.md` (novo): uma linha por análise (pergunta, por onde começar,
+  conferência cega) e uma tabela das notas de literatura. Não cita número: os
+  números ficam nos relatórios, onde os testes os conferem.
+- `Makefile`: alvo `help`, que passa a ser o padrão. `make` sem alvo agora
+  mostra os alvos em vez de criar o `.venv`; `make install` não muda.
+- `CONTRIBUTING.md`: o CodeRabbit não comenta em todo PR (em PRs de fork ele só
+  posta um resumo); o texto dizia que comentava. Nenhum número mudou.
+- Aceite: `make help && make test && make corpus`.
 
 ## 2026-12-16 — selos no topo dos três READMEs
 
