@@ -15,9 +15,11 @@ Só biblioteca padrão. Lê:
   - verificacao/05-stx6-fairfax-condicional/resultados/*.csv  x  research/onda2_stx6/resultado_condicional.tsv (PR #35)
   - verificacao/07-stx6-kim-hellmuth/resultados/*.csv  x  research/onda2_stx6/nota/resultados/f_*.tsv (PR #39)
 O pacote 07 lê f_kh.tsv, f_kh_diag_alelos.tsv, f_kh_interacao.tsv, f_poder_kh.tsv e e_sonda.tsv.
+  - verificacao/09-poder-preclinico/resultados/*.csv  x  research/poder_preclinico/resultados/poder.json (PR #42)
 Sai com código 1 se algum valor passar da tolerância declarada no gabarito.
 """
 import csv
+import json
 import math
 import sys
 from pathlib import Path
@@ -381,6 +383,45 @@ nossas_comuns = [r for r in nossa
                  if any(m is not None and m >= 0.01 for m in (_maf(r[i_eur]), _maf(r[i_all])))]
 print(linha("Sonda: variantes catalogadas nos 50 pb", len(nossa), len(d02), 0))
 print(linha("Sonda: variantes com MAF ≥ 0,01", len(nossas_comuns), len(comuns), 0))
+
+# ---------------------------------------------------------------- pacote 09
+print("\n## 09 · Poder pré-clínico: casos de sCJD com amostra antes do início\n")
+print("Compara casos esperados por coorte e janela, o esperado no UK Biobank contra os 52 óbitos A81.0 "
+      "e as pessoas a amostrar para 20 casos. Tolerância: 2% do valor do repositório (GABARITO.md).\n")
+print(CAB)
+g = json.load(open(RAIZ / "research/poder_preclinico/resultados/poder.json", encoding="utf-8"))
+COL09 = {"UKB": "UK Biobank", "CKB_linha_base": "China Kadoorie Biobank",
+         "CKB_ressurvey": "CKB ressurvey 2008", "total_com_ressurvey": "total"}
+n09 = 0
+with open(V / "09-poder-preclinico/resultados/p1_casos_esperados_por_janela.csv", encoding="utf-8") as f:
+    for d in csv.DictReader(f):
+        jn = d["janela_anos"]
+        for col, chave in COL09.items():
+            nosso = g["janelas"][jn][chave]
+            print(linha(f"janela {jn} anos: {chave}", nosso, float(d[col]), 0.02 * nosso))
+            n09 += 1
+        if (d["abaixo_de_20"] == "True") != (g["janelas"][jn]["total"] < 20):
+            falhas.append(f"09: decisão <20 difere na janela {jn}")
+with open(V / "09-poder-preclinico/resultados/p2_obitos_esperados_vs_observados_UKB.csv", encoding="utf-8") as f:
+    d = next(csv.DictReader(f))
+    cu = g["conferencia_ukb"]
+    print(linha("UK Biobank: óbitos sCJD esperados até 31/08/2024", cu["esperado_scjd"],
+                float(d["esperado_sCJD"]), 0.02 * cu["esperado_scjd"]))
+    print(linha("UK Biobank: observado/esperado", cu["razao_obs_esp"], float(d["O_sobre_E"]),
+                0.02 * cu["razao_obs_esp"]))
+    if int(d["observado_A810"]) != cu["observado_cid_A81_0"]:
+        falhas.append("09: observado A81.0 difere")
+    n09 += 2
+with open(V / "09-poder-preclinico/resultados/p3a_tamanho_amostral_por_idade.csv", encoding="utf-8") as f:
+    for d in csv.DictReader(f):
+        nosso = g["escala"][d["idade"]][d["janela"]]
+        print(linha(f"idade {d['idade']}, janela {d['janela']} anos: pessoas para 20 casos (mi)",
+                    nosso / 1e6, float(d["N_para_20_casos"]) / 1e6, 0.02 * nosso / 1e6))
+        n09 += 1
+if n09 != 16:
+    falhas.append(f"09: esperava 16 comparações, houve {n09}")
+print(f"\nA sensibilidade de 10 anos ({g['sensibilidade_janela_10']['total']:.1f} casos) foi sugerida pela conferência e não tem gabarito; "
+      "o repositório a recalcula em `poder.json` (`sensibilidade_janela_10`).")
 
 print("\n## Resultado\n")
 if falhas:
