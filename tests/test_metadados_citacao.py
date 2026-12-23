@@ -114,3 +114,27 @@ def test_doi_conceito_e_nao_o_da_v04():
     txt = _ler("CITATION.cff")
     assert "10.5281/zenodo.23173672" not in txt
     assert "10.5281/zenodo.22164909" in txt
+
+
+def test_zenodo_descreve_a_versao_que_sai():
+    """A descrição e a nota de correção do manuscrito falam da versão do CITATION.cff, não da anterior."""
+    versao = _cff()["version"]
+    assert _zenodo()["description"].startswith(f"<p>{versao} "), versao
+    ms = _ler("preprint/manuscrito_preprint.md")
+    assert f"**Correction notice ({versao}).**" in ms
+    assert f"(release `{versao}`;" in ms
+
+
+def test_contagem_de_conferencias_cegas():
+    """READMEs, FINDINGS, REVIEW e o índice de verificacao/ dizem quantas conferências cegas já voltaram com resultado."""
+    n = sum(1 for p in (BASE / "verificacao").glob("[0-9][0-9]-*") if (p / "resultados").is_dir())
+    en, pt, es = {8: ("eight", "oito", "ocho"), 9: ("nine", "nove", "nueve"), 10: ("ten", "dez", "diez")}[n]
+    for arquivo, frase in (
+        ("README.md", f"{en} analyses were re-implemented blind"),
+        ("REVIEW.md", f"{en} analyses were re-implemented blind"),
+        ("README.pt-BR.md", f"{pt} análises foram refeitas às cegas"),
+        ("README.es.md", f"{es} análisis fueron rehechos a ciegas"),
+        ("FINDINGS.md", f"{en.capitalize()} analyses were re-implemented blind"),
+        ("verificacao/README.md", f"{en.capitalize()} analyses from this repository were re-done from scratch"),
+    ):
+        assert frase in _ler(arquivo), f"{arquivo}: esperado '{frase}'"

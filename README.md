@@ -18,7 +18,7 @@
 
 > **Status.** Preprint draft v0.5, not peer-reviewed. The STX6 colocalization correction (§4.6) was verified by three implementations; review by a statistical geneticist is still pending ([issue #5](https://github.com/BlackYuriJDU/dcj-study/issues/5)).
 
-> **Use of AI.** Most code and text were written with AI assistance (Claude, Anthropic) under the author's direction. Results are checked against R, SciPy and statsmodels in the test suite, and five analyses were re-implemented blind by a second AI system ([`verificacao/`](verificacao/)). That is a reproducibility check, not human review.
+> **Use of AI.** Most code and text were written with AI assistance (Claude, Anthropic) under the author's direction. Results are checked against R, SciPy and statsmodels in the test suite, and eight analyses were re-implemented blind by a second AI system ([`verificacao/`](verificacao/)). That is a reproducibility check, not human review.
 
 **Start here:** [Findings at a glance](FINDINGS.md) · [Reviewer guide](REVIEW.md) · [Open questions](OPEN_QUESTIONS.md) · [How to contribute](CONTRIBUTING.md)
 
@@ -45,7 +45,7 @@ The same three guides exist in [Português](docs/pt-BR/) and [Español](docs/es/
 | STX6 × brain eQTL colocalization (5 cohorts; 2,009 samples) | **PP.H4 = 0.98** with default `coloc` priors; 0.83 with p12 = 1e-6 |
 | Brain expression (GSE160208) | 441 of 742 estimable genes at FDR < 0.05 |
 | Blood miRNA (GSE140069) | 89 → 1 significant after adjustment for age, sex and RIN |
-| Tests | 480 core (census tests in `research/censo/` counted apart), none skipped in CI |
+| Tests | 482 core (census tests in `research/censo/` counted apart), none skipped in CI |
 
 **Colocalization is not mediation.** PP.H4 = 0.98 supports one causal variant shared by sCJD risk and STX6 expression, under a single-causal-variant model. It does not show that STX6 expression causes the disease, and it reproduces — it does not discover — what Jones et al. (2020) and Küçükali et al. (2025) published.
 
@@ -81,7 +81,7 @@ Python 3.12+ and about 1 GB of disk.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + pinned requirements.txt
-make test                    # 480 tests + census tests; CI fails if any is skipped
+make test                    # 482 tests + census tests; CI fails if any is skipped
 make dados-gwas              # downloads the GWAS (188 MB) and checks its MD5
 make relatorios-offline      # brain + blood analyses, no network needed
 make relatorios-gwas         # GWAS QC and colocalization
@@ -124,7 +124,7 @@ For anyone evaluating the work, not only the biology:
 
 ## Citation, licence, ethics
 
-- **Cite** via [`CITATION.cff`](CITATION.cff). The concept DOI [10.5281/zenodo.22164909](https://doi.org/10.5281/zenodo.22164909) always resolves to the latest version; v0.5.1 has the version DOI [10.5281/zenodo.24989976](https://doi.org/10.5281/zenodo.24989976).
+- **Cite** via [`CITATION.cff`](CITATION.cff). The concept DOI [10.5281/zenodo.22164909](https://doi.org/10.5281/zenodo.22164909) always resolves to the latest version; the version DOI of v0.5.2, which predates the corrections of v0.5.3, is [10.5281/zenodo.25290687](https://doi.org/10.5281/zenodo.25290687).
 - **Licence:** MIT for code and documentation ([`LICENSE`](LICENSE)).
 - **Ethics:** computational research on public, anonymised data only. Nothing here is medical advice; for medical decisions, see a neurologist.
 

@@ -40,5 +40,5 @@ Last updated 23 December 2026. The full numbers and caveats are in the linked re
 ## Checks of the work itself
 
 - The statistical core is tested against R `coloc` 5.2.3, SciPy and statsmodels (`make test`). The SuSiE-RSS code was checked separately against susieR 0.14.2 and coloc 5.2.3 (|Δ| ≤ 1.3×10⁻⁷, PR #28); that R oracle is not part of `make test`.
-- Five analyses were re-implemented blind by a second AI system. All compared values matched within tolerance ([`verificacao/`](verificacao/)). This tests reproducibility. It is not human review.
+- Eight analyses were re-implemented blind by a second AI system ([`verificacao/`](verificacao/)). One check (08, brain cell types) found an error in our code, now corrected; with that correction, all compared values match within tolerance. This tests reproducibility. It is not human review.
 - Every error found so far is kept on record in [`CORRECOES.md`](CORRECOES.md).
