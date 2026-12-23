@@ -412,3 +412,12 @@ e confirmados por uma rota independente (Wakefield reescrito e LD calculado dos 
 - **Pendente:** o manuscrito (§4.3, resumo e discussão) e o PDF ainda dizem 90,5% e "absent from 1000G". **A corrigir na próxima versão do preprint**; o PDF publicado não é
   reescrito.
 - A linha da tabela de novembro "massa de fine-mapping do STX6 de 90,5% … sem mudança", acima, fica como registro do que se pensava.
+
+## A coluna de frequência do GWAS é a MAF, e uma frase falsa sobre o λ (2026-12-23)
+
+- **`effect_allele_frequency` do GCST90001389.** Dizíamos que ela vinha "trocada" em 47 variantes do STX6 e 276 do PRNP. Não é troca: nos 6.314.492 registros nenhum valor
+  passa de 0,5, então a coluna é a MAF. As conferências cegas 04 e 05 já diziam isso e não tínhamos incorporado. Colocalização, fine-mapping e λ por faixa de MAF não mudam.
+- **Teto da prevenção.** O alelo de risco do GAL3ST1 é o comum (T), e o cálculo usou a frequência do raro. Com a certa, o RR médio no 1% de maior risco vai de 2,07 a 2,03 e o
+  ensaio, de 1,68 a 1,71 milhão de pessoas. A conclusão não muda. O cenário principal fica como publicado; a correção entrou como cenário próprio.
+- **λ.** `relatorio_lambda_gc.md` dizia "declaramos correção por genomic control nas inferências primárias". Essa correção nunca existiu no código. A frase foi trocada; nenhum
+  número muda.

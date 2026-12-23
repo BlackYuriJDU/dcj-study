@@ -197,7 +197,7 @@ def main() -> None:
               "  gradiente pequeno (<0.02) sugere inflação majoritariamente poligênica/",
               "  residual, não estratificação grave. Gradiente grande (>0.05) pede PCA.",
               f"- Conclusão para o manuscrito: λ global {lam_global:.3f} é limítrofe-saudável;",
-              "  declaramos correção por genomic control nas inferências primárias."]
+              "  nenhuma análise deste repositório corrige os p-valores por ele."]
     (REPORTS / "relatorio_lambda_gc.md").write_text("\n".join(L_lam), encoding="utf-8")
     print(f"[ok] relatorio_lambda_gc.md — λ global {lam_global:.4f}")
 

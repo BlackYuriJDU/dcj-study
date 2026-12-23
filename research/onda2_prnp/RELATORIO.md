@@ -100,7 +100,7 @@ Conferência independente no Claude Science (prompts cegos, gabarito aberto só 
 
 - **Deslocamento entre builds.** Não é constante na janela: −19.353 até b38 4.519.935 e −19.354 depois. Com −19.354 em tudo, 361 variantes do BrainSeq abaixo desse ponto não casavam com o painel. O líder do BrainSeq passou de rs1029273 (z 3,18; r² 0,25 com o 129) para rs159795 (z −3,68; r² 0,002), e o do ROSMAP de rs2326510 (z 2,46) para rs2199566 (z −2,94). A conclusão não muda: o 129 não é eQTL de PRNP no cérebro. O líder global agora também é reportado quando fica fora do painel (GTEx DLPFC, ROSMAP).
 - **Calibração da imputação otimista.** Registrada no §2.
-- **`effect_allele_frequency` trocada em 276 SNPs do GWAS.** Nada aqui usa essa coluna (frequências vêm do painel); os sinais de beta concordam com os vizinhos em LD.
+- **`effect_allele_frequency` trocada em 276 SNPs do GWAS.** (Correção de 23/12/2026: a coluna é a MAF em todo o arquivo; são os SNPs em que o alelo de efeito é o mais comum.) Nada aqui usa essa coluna (frequências vêm do painel); os sinais de beta concordam com os vizinhos em LD.
 - **Vazamento do 129 na imputação.** Achado também pelo Claude Science (z padronizado 1,0 a 2,1 tirando o sinal esperado do 129), de acordo com o §3.3.
 
 Revisão automática do PR (CodeRabbit), também incorporada:

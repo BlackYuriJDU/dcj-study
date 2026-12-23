@@ -42,6 +42,8 @@ Sem revisão humana.
 - Um país, 309 casos sequenciados (o artigo os compara com os 647 da vigilância: p 0,582). Razão de chances usada como risco relativo, o que vale para doença rara.
 - O item 1 do plano não era cego: as razões de chances já tinham sido vistas. As contas do teto e do modelo sombra, não.
 - *STX6*, *GAL3ST1*, risco de vida e incidência são os do cálculo original, com os mesmos limites. Nada aqui é risco individual.
+- A frequência do alelo de risco do *GAL3ST1* herdada do cálculo original é a do outro alelo (`CORRECOES.md`, 23/12/2026). Com a certa, o RR do 1% de maior risco vai de
+  2,17 a 2,15; a conclusão não muda.
 
 ## 4. Fonte e reprodução
 

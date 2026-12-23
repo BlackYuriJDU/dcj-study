@@ -49,8 +49,14 @@ def test_teto_e_sombra_reproduzem_o_publicado_e_a_regra_do_plano():
     assert _br(p["RR_topo1"]) == "2,07" and float(p["participantes"]) == pytest.approx(1.68e6, rel=0.01)
     assert float(s["RR_sup"]) <= 3 and float(s["part_inf"]) > 1e6            # regra do plano: "se mantém"
     assert float(t["só UK DNA"]["RR_sup"]) > 3                                # a sensibilidade que não passa
-    # as fórmulas dos alvos devolvem os z do GWAS com os riscos do modelo sombra
     import json
+    J = json.load(open(RAIZ / "research/teto_prevencao/resultados/teto.json", encoding="utf-8"))
+    g, (ca, ctl) = J["loci_gwas"], C.contagens()
+    co = ctl["controles somados"]
+    certo = [(g["STX6"]["beta"], g["STX6"]["eaf"]), (g["GAL3ST1"]["beta"], 1 - g["GAL3ST1"]["eaf"])]   # alelo T do GAL3ST1
+    rr = C.topo1(C.razao(ca, co, 0)[0], C.razao(ca, co, 2)[0], co / co.sum(), certo, J["incidencia_65_esporadica"])[0]
+    assert f"2,17 a {_br(rr)};" in (D / "RELATORIO.md").read_text(encoding="utf-8")
+    # as fórmulas dos alvos devolvem os z do GWAS com os riscos do modelo sombra
     S = json.load(open(RAIZ / "research/onda2_prnp/dados/sombra_resumo.json", encoding="utf-8"))
     za, zh = C.alvos_sombra(S["rMM_vs_MV"], S["rVV_vs_MV"], S["freq_129_MM_MV_VV"])
     assert za == pytest.approx(S["z129_sombra"], abs=1e-3) and zh == pytest.approx(S["z_het_sombra"], abs=1e-3)

@@ -11,6 +11,11 @@
 
 ---
 
+## 2026-12-23 — frequência do GWAS é MAF; frase falsa sobre o λ
+
+- Relatório de conferência do GWAS, teto da prevenção (cenário novo, RR 2,03) e relatório do λ corrigidos (`CORRECOES.md`). Nenhuma conclusão muda.
+- Aceite: `python -m pytest tests/test_teto_prevencao.py tests/test_confere_n_qtl_gwas.py -q` e `make corpus`.
+
 ## 2026-12-23 — fine-mapping: STX6 98,1% e GAL3ST1 no painel
 
 - `pipeline/scripts/finemap_ld.py`: busca sempre as posições dos parceiros de LD e testa todos os rsIDs do líder. STX6 passa de 90,5% para 98,1%; GAL3ST1, de 0% para 100%.
