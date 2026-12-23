@@ -1,5 +1,5 @@
 # Diagnóstico λ_GC — GCST90001389
-*`finemap_ld.py` em 2026-11-11. λ = mediana(χ²)/0.454936.*
+*`finemap_ld.py` em 2026-12-23. λ = mediana(χ²)/0.454936.*
 
 - λ global (amostra sistemática de 631,449): **1.0587**
 

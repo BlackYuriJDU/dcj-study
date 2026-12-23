@@ -55,7 +55,7 @@ LOCI = [
         "grch37": {"chrom": "chr1", "pos": 180961245, "ref": "G", "alt": "A"},
         "grch38": {"chrom": "chr1", "pos": 180992109, "ref": "G", "alt": "A"},
         "gwas_p": "7.51e-09",
-        "note": "Cluster de LD concentrado (posterior 90,5% em r2>=0.8); a lead "
+        "note": "Cluster de LD concentrado (posterior 98,1% em r2>=0.8); a lead "
                 "nao e necessariamente a variante funcional.",
     },
     {

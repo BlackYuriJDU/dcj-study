@@ -45,7 +45,7 @@ Trata-se de **auditoria e reprodução**, não de estudo de descoberta. A relaç
 | Variante índice | rs3747957 recuperada no valor publicado (p = 9,74×10⁻⁹, β = −0,148) |
 | Inflação | λGC = 1,0587; amplitude entre estratos de MAF 0,0156 |
 | Clumping cego | 3/3 loci conhecidos redescobertos sem pistas |
-| Fine-mapping de STX6 | 90,5% da massa regional no cluster líder com r² ≥ 0,8 (ALL e EUR) |
+| Fine-mapping de STX6 | 98,1% da massa regional no cluster líder com r² ≥ 0,8 (ALL e EUR) |
 | eQTL de STX6 | Variante líder com p = 7,60×10⁻⁴⁷ na metanálise; 89% de concordância de direção |
 | Colocalização | PP.H4 = 0,9796, PP.H3 = 0,0204 (n = 390 variantes) |
 | sQTL | Nenhum cis-sQTL significativo para STX6 em nenhuma coorte — um limite do que é detectável, não evidência de ausência |

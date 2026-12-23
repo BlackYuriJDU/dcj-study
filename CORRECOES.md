@@ -394,3 +394,21 @@ Sem mudança de número publicado; muda o rótulo de uma fonte e a leitura de um
   ([`research/onda3_prnp_vizinhos/`](research/onda3_prnp_vizinhos/RELATORIO.md)). O OR de 0,93 a 0,94 por DP **não** pode ser lido como efeito
   da expressão de PRNP. `FINDINGS.md`, READMEs e o relatório passam a dizer isso.
 - `tests/test_onda3_r8.py` recalcula os z a partir dos caches e confere tabelas e números dos textos.
+
+## Fine-mapping: STX6 é 98,1%, não 90,5%; e o líder do GAL3ST1 está no 1000G (2026-12-23)
+
+Dois erros de `pipeline/scripts/finemap_ld.py`, presentes desde agosto de 2026 e publicados no preprint (DOI). Foram achados numa auditoria interna do código
+e confirmados por uma rota independente (Wakefield reescrito e LD calculado dos genótipos do 1000G EUR versionados aqui).
+
+| Resultado | Antes | Depois | Causa |
+|---|---|---|---|
+| Massa do STX6 no cluster do líder, r² ≥ 0,8 (ALL e EUR) | 90,5% | **98,1%** | As posições dos parceiros de LD só eram buscadas quando a âncora não era o líder. As variantes além das 20 primeiras ficavam sem r² e contavam como "fora do painel" |
+| Massa do GAL3ST1, r² ≥ 0,8 (ALL e EUR) | 0,0% ("lead ausente do 1000G", "haplótipo provavelmente de baixa frequência") | **100,0%**, em duas variantes comuns | O script testava só o primeiro rsID que o dbSNP devolve. O do painel é o terceiro, rs2267158 (frequência do alelo C 0,34 nos europeus) |
+| Massa do PRNP | 58,9% (ALL), 80,9% (EUR) | sem mudança | — |
+
+- **O que muda na leitura.** O STX6 fica mais concentrado num só bloco do que dizíamos. A ressalva sobre replicar o GAL3ST1 por imputação cai: o sinal é bem marcado por variantes
+  comuns. Colocalização, QC e clumping não usam estes números.
+- **Por que passou.** O teste exigia a string "90.5%" e travava o valor errado. `tests/test_finemap_ld.py` agora **recalcula** a massa do STX6 por outra rota.
+- **Pendente:** o manuscrito (§4.3, resumo e discussão) e o PDF ainda dizem 90,5% e "absent from 1000G". **A corrigir na próxima versão do preprint**; o PDF publicado não é
+  reescrito.
+- A linha da tabela de novembro "massa de fine-mapping do STX6 de 90,5% … sem mudança", acima, fica como registro do que se pensava.

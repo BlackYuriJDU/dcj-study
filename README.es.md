@@ -41,11 +41,11 @@ Las mismas tres guías existen en [English](docs/en/) y [Português](docs/pt-BR/
 | Variantes del GWAS analizadas | 6,314,492 (0 malformadas) |
 | Loci publicados reproducidos | 3/3 — PRNP (p = 1.62×10⁻¹⁵), GAL3ST1 (6.18×10⁻¹⁰), STX6 (7.51×10⁻⁹) |
 | Inflación genómica (λGC) | 1.0587; gradiente entre estratos de MAF 0.0156 |
-| Fine-mapping de STX6 (masa del clúster líder, r² ≥ 0.8) | 90.5% (paneles ALL y EUR) |
+| Fine-mapping de STX6 (masa del clúster líder, r² ≥ 0.8) | 98.1% (paneles ALL y EUR) |
 | Colocalización STX6 × eQTL cerebral (5 cohortes; 2,009 muestras) | **PP.H4 = 0.98** con los priors por defecto de `coloc`; 0.83 con p12 = 1e-6 |
 | Expresión cerebral (GSE160208) | 441 de 742 genes estimables con FDR < 0.05 |
 | miARN en sangre (GSE140069) | 89 → 1 significativo tras ajustar por edad, sexo y RIN |
-| Pruebas | 415 del núcleo (pruebas del censo en `research/censo/` contadas aparte), ninguna omitida en CI |
+| Pruebas | 418 del núcleo (pruebas del censo en `research/censo/` contadas aparte), ninguna omitida en CI |
 
 **Colocalización no es mediación.** PP.H4 = 0.98 respalda una variante causal compartida entre el riesgo de ECJ y la expresión de STX6, bajo un modelo de una sola variante causal. No demuestra que la expresión de STX6 cause la enfermedad, y reproduce —no descubre— lo que Jones et al. (2020) y Küçükali et al. (2025) ya publicaron.
 
@@ -77,7 +77,7 @@ Python 3.12+ y cerca de 1 GB de disco.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + requirements.txt con versiones fijadas
-make test                    # 415 pruebas + pruebas del censo; el CI falla si alguna se omite
+make test                    # 418 pruebas + pruebas del censo; el CI falla si alguna se omite
 make dados-gwas              # descarga el GWAS (188 MB) y verifica el MD5
 make relatorios-offline      # análisis de cerebro y sangre, sin red
 make relatorios-gwas         # control de calidad del GWAS y colocalización

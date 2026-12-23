@@ -76,7 +76,7 @@
         "alt": "A"
       },
       "gwas_p": "7.51e-09",
-      "note": "Cluster de LD concentrado (posterior 90,5% em r2>=0.8); a lead nao e necessariamente a variante funcional."
+      "note": "Cluster de LD concentrado (posterior 98,1% em r2>=0.8); a lead nao e necessariamente a variante funcional."
     },
     {
       "locus": "GAL3ST1",

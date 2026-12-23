@@ -77,18 +77,18 @@
     {
       "number_id": "dcj-gwas:finemap:STX6_posterior",
       "study_id": "dcj-gwas",
-      "value": "90.5",
+      "value": "98.1",
       "unit": "percent",
       "evidence_id": "dcj-gwas:finemap:STX6_posterior",
-      "context": "STX6 cluster posterior mass at r2>=0.8; 90.5% at r2>=0.50; 9.5% no LD/outside panel."
+      "context": "STX6 cluster posterior mass at r2>=0.8; 98.2% at r2>=0.50; 0.0% without r2 to the anchor. Was 90.5 until 2026-12-23 (CORRECOES.md)."
     },
     {
       "number_id": "dcj-gwas:finemap:GAL3ST1_posterior",
       "study_id": "dcj-gwas",
-      "value": "0.0",
+      "value": "100.0",
       "unit": "percent",
       "evidence_id": "dcj-gwas:finemap:GAL3ST1_posterior",
-      "context": "GAL3ST1 cluster posterior mass at r2>=0.8 is 0.0%; 100% no LD/outside panel."
+      "context": "GAL3ST1 cluster posterior mass at r2>=0.8 (two common variants, r2 0.80 in ALL and 0.93 in EUR). Was 0.0 until 2026-12-23 (CORRECOES.md)."
     },
     {
       "number_id": "dcj-gwas:finemap:PRNP_posterior",

@@ -11,6 +11,12 @@
 
 ---
 
+## 2026-12-23 — fine-mapping: STX6 98,1% e GAL3ST1 no painel
+
+- `pipeline/scripts/finemap_ld.py`: busca sempre as posições dos parceiros de LD e testa todos os rsIDs do líder. STX6 passa de 90,5% para 98,1%; GAL3ST1, de 0% para 100%.
+  Relatórios ALL e EUR regerados; READMEs, guias e corpus atualizados; o preprint fica para a próxima versão (`CORRECOES.md`).
+- Aceite: `python -m pytest tests/test_finemap_ld.py -q` e `make corpus`.
+
 ## 2026-12-23 — onda 3: STX6 mieloide com o eQTL Catalogue r8 e vizinhos do PRNP
 
 - `research/onda3_stx6_r8/` (issues #75 e #71): três testes confirmatórios com plano commitado antes dos dados, em MacroMap e Nassiri 2025. O sentido
