@@ -42,6 +42,12 @@ CONJ.update({
     "QTD000504": ("QTS000026", "Schmiedel", "repouso", 91, {"stx6": STX6}),
     "QTD000609": ("QTS000038", "OneK1K", "repouso (CD14)", 560, {"stx6": STX6}),
     "QTD000603": ("QTS000037", "Perez", "repouso", 165, {"stx6": STX6}),
+    # Adendo 1 do plano: micróglia de iPSC (metadata r8 de 12/2026)
+    "QTD000763": ("QTS000043", "Perez-Alcantara", "micróglia sem estímulo", 208, {"stx6": STX6}),
+    "QTD000759": ("QTS000043", "Perez-Alcantara", "micróglia IFNγ", 211, {"stx6": STX6}),
+    "QTD000761": ("QTS000043", "Perez-Alcantara", "micróglia LPS", 207, {"stx6": STX6}),
+    "QTD000762": ("QTS000043", "Perez-Alcantara", "micróglia sem estímulo, em proliferação", 149, {"stx6": STX6}),
+    "QTD000760": ("QTS000043", "Perez-Alcantara", "micróglia LPS, em proliferação", 131, {"stx6": STX6}),
     "QTD000051": ("QTS000005", "BrainSeq", "córtex DLPFC", 479, {"stx6": STX6, "kiaa1614": KIAA1614}),
     "QTD000075": ("QTS000008", "CommonMind", "córtex DLPFC", 586, {"stx6": STX6, "kiaa1614": KIAA1614}),
     "QTD000434": ("QTS000025", "ROSMAP", "córtex DLPFC", 560, {"stx6": STX6, "kiaa1614": KIAA1614}),
@@ -80,7 +86,7 @@ def main():
     # sem argumentos, baixa só o que falta (dá para retomar depois de uma falha de rede)
     alvo = sys.argv[1:] or [q for q in CONJ if any((q, t) not in antigas for t in CONJ[q][4])]
     falhas = []
-    with ThreadPoolExecutor(5) as ex:
+    with ThreadPoolExecutor(8) as ex:
         for fut in as_completed({ex.submit(baixar, q): q for q in alvo}):
             try:
                 for r in fut.result():

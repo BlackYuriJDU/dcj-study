@@ -118,3 +118,17 @@ LD: 503 europeus do 1000G, como no resto do projeto (não é o LD da amostra). �
 
 Colocalização não é mediação nem causalidade. Macrófago de iPSC não é monócito nem micróglia. Nada aqui diz se baixar ou
 subir STX6 ajudaria alguém. O que for feito fora desta lista entra no relatório como **pós-plano**.
+
+## Adendo 1 (23/12/2026, antes de baixar estes conjuntos e antes de rodar `analise.py`)
+
+O release 8 ganhou em 03/12/2026 a micróglia de iPSC de Perez-Alcantara 2026 (QTS000043;
+[doi:10.1038/s41588-026-02843-0](https://doi.org/10.1038/s41588-026-02843-0)), que não estava na metadata do commit
+7a5b65b usada para escrever o plano. n da metadata atual (sha256 61aa656f…): sem estímulo QTD000763 (208), IFNγ
+QTD000759 (211), LPS QTD000761 (207), todos "nonProlif"; e as versões "Prolif", menores, QTD000762 (149) e QTD000760 (131).
+Célula única em pseudobulk, linhagens HipSci: independente do Fairfax, **não** independente do MacroMap.
+
+- **S7.** Líder do GWAS nas três condições "nonProlif", teste **bicaudal**, Bonferroni com 3 (p < 0,0167): no cérebro em bulk o
+  alelo de risco sobe STX6 e em monócitos com LPS baixa, então não há sentido previsto. Reportam-se efeito em SD, IC 95%, ABF e
+  coloc.susie; as duas "Prolif" entram só como consistência. Com n ≈ 208, o efeito mínimo detectável (poder 0,8) é
+  3,24/√(208 × 0,49) = 0,32 SD.
+- Não muda a família confirmatória (T1–T3) nem os vereditos dela. As 5 condições não entram no BH de S2.

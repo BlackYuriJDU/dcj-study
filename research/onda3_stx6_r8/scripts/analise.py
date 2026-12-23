@@ -1,4 +1,4 @@
-"""Análises do PLANO.md (T1–T3, S1–S6) sobre os caches em ../dados. Saídas em ../resultados/*.tsv.
+"""Análises do PLANO.md (T1–T3, S1–S7) sobre os caches em ../dados. Saídas em ../resultados/*.tsv.
 
 Orientação: no líder do GWAS (rs11586493) tudo é por cópia do alelo de RISCO (G); em rs2331902, por cópia de A (ALT).
 Efeito em SD = β / sdY estimado (coloc_abf.estimar_sdY). ABF ao lado do coloc.susie com p12 = 5e-6.
@@ -35,6 +35,7 @@ CEREBRO = ("QTD000051", "QTD000075", "QTD000434", "QTD000176", "QTD000166")
 FAIRFAX = ("QTD000081", "QTD000083", "QTD000082", "QTD000084")
 SONDA = {"QTD000069", "QTD000752"}
 RNASEQ = ("QTD001030", "QTD000021", "QTD000409", "QTD000504", "QTD000609", "QTD000603")
+MICROGLIA3 = ("QTD000763", "QTD000759", "QTD000761")
 METADE_FAIRFAX = {"T1": 0.235, "T2": 0.24, "T3": 0.35}
 
 
@@ -280,6 +281,17 @@ def main():
                            P[q]["risco"]["b"], P[q]["risco"]["ep"]])
     grava("kh_orientacao.tsv", ["condicao", "codificacao_do_repositorio", "n_var", "correlacao_z", "z_risco_catalogo",
                                 "b_risco_SD_catalogo", "ep_SD"], linhas)
+    # --- S7: micróglia de iPSC (Adendo 1), bicaudal, Bonferroni com 3
+    linhas = []
+    for q in ("QTD000763", "QTD000759", "QTD000761", "QTD000762", "QTD000760"):
+        x = P[q]["risco"]
+        p = 2 * N.cdf(-abs(x["z"]))
+        linhas.append([q, P[q]["condicao"], P[q]["n"], x["z"], f"{p:.3g}", "sim" if q in MICROGLIA3 and p < 0.05 / 3 else
+                       "não" if q in MICROGLIA3 else "consistência", x["b"], x["ep"], x["b"] - 1.96 * x["ep"],
+                       x["b"] + 1.96 * x["ep"], txt_cs(P[q]), txt_pares(P[q]), P[q]["abf_h3"], P[q]["abf_h4"],
+                       P[q]["lambda"]])
+    grava("microglia_ipsc.tsv", ["dataset", "condicao", "n", "z_risco", "p_bicaudal", "passa_Bonferroni3", "b_SD", "ep_SD",
+                                 "IC95_inf", "IC95_sup", "CS_eQTL", "coloc_susie", "abf_H3", "abf_H4", "lambda_LD"], linhas)
     # --- S6: meta cerebral e Fairfax, release 7 × release 8
     gwas, linhas = M.carregar_gwas_regiao(), []
     for gene, traco in (("STX6", "stx6"), ("KIAA1614", "kiaa1614")):

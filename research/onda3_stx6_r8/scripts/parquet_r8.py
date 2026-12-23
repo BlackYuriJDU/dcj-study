@@ -104,11 +104,16 @@ def ler_janela(qts, qtd, cromossomo, ini, fim, tipo="all", colunas=None):
         # um row group na virada de cromossomo tem max < início do anterior; min/max ainda delimitam as posições
         if st is None or not st.has_min_max or (st.min <= fim and st.max >= ini):
             cand.append(i)
-    linhas = []
+    linhas, ultimo = [], None
     for i in cand:
+        if ultimo is not None and i != ultimo + 1:
+            break  # cada cromossomo é contíguo no arquivo: a janela já foi lida inteira
         cr = pf.read_row_group(i, columns=["chromosome"]).column(0)
         if cromossomo not in set(pc.unique(cr).to_pylist()):
+            if ultimo is not None:
+                break
             continue
+        ultimo = i
         t = pf.read_row_group(i, columns=[c for c in (colunas or COLUNAS) if c in nomes])
         m = pc.and_(pc.equal(t["chromosome"], cromossomo),
                     pc.and_(pc.greater_equal(t["position"], ini), pc.less_equal(t["position"], fim)))
