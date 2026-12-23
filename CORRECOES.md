@@ -474,3 +474,5 @@ Achado da conferência cega 08 (`verificacao/08-stx6-tipos-celulares/`), corrigi
 - `FINDINGS.md`, `REVIEW.md` e `README.md` diziam "cinco análises" refeitas às cegas; `README.pt-BR.md` e `README.es.md`, "quatro". São **oito** (01 a 05 e 07 a 09).
 - `FINDINGS.md` dizia que todos os valores bateram. A conferência 08 achou um erro nosso (seção acima); os valores batem depois da correção. O texto passa a dizer isso.
 - `tests/test_metadados_citacao.py` conta as pastas com resultado e confere o número nos seis textos.
+- Os guias para leigos diziam "2.009 pessoas" na meta-análise do cérebro. São **2.009 amostras**: os dois tecidos do GTEx têm doadores em comum, então as pessoas são menos. O número é
+  uma estimativa feita a partir dos arquivos (`pipeline/reports/relatorio_conferencia_n_qtl_gwas.md`). A v0.5.3 saiu ainda com "pessoas" nesses três guias; o preprint sempre disse amostras.

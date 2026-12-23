@@ -137,4 +137,4 @@ def test_contagem_de_conferencias_cegas():
         ("FINDINGS.md", f"{en.capitalize()} analyses were re-implemented blind"),
         ("verificacao/README.md", f"{en.capitalize()} analyses from this repository were re-done from scratch"),
     ):
-        assert frase in _ler(arquivo), f"{arquivo}: esperado '{frase}'"
+        assert re.search(r"(?<![\w-])" + re.escape(frase), _ler(arquivo)), f"{arquivo}: esperado '{frase}'"
