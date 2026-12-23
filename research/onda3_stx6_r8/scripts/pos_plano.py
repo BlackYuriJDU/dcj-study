@@ -66,6 +66,26 @@ def main():
         linhas.append([f"{x['condicao']} − {y['condicao']}", d] + [d / math.sqrt(ea ** 2 + eb ** 2 - 2 * r * ea * eb) for r in (0, 0.3, 0.6)])
     A.grava("pos_plano_interacao.tsv", ["contraste", "dif_SD", "z_rho0", "z_rho0.3", "z_rho0.6"], linhas)
 
+    sensibilidade_sdy(P)
+
+
+def sensibilidade_sdy(P):
+    """PP.H4 do ABF com sdY = 1 (o do plano) e com o sdY estimado, que muda a variância do prior (0,15·sdY)²."""
+    linhas = []
+    for q, r in P.items():
+        var, n = A.variantes(q), int(r["n"])
+        linhas.append([q, f"{r['estudo']} {r['condicao']}", *_abf_dois_sdy(var, A.sdy(var, n))])
+    var = A.H.deduplicar(A.K.ler_arquivo(A.RAIZ / "research/onda2_stx6/dados_estimulados/eqtl_QTD000389_stx6.tsv"))[0]
+    linhas.append(["QTD000389", "Nedelec Salmonella (r7, onda 2)", *_abf_dois_sdy(var, A.sdy(var, 167), painel=False)])
+    A.grava("pos_plano_sdy.tsv", ["dataset", "conjunto", "sdY", "H4_sdY1", "H4_sdY_estimado"], linhas)
+
+
+def _abf_dois_sdy(var, sd, painel=True):
+    pares = A.traco_ld(var)[0] if painel else A.H.casar_com_gwas(var, A.K.gwas(), A.OFFSET_B38_B37)[0]
+    tg, te = [(p["beta_gwas"], p["se_gwas"]) for p in pares], [(p["qtl"]["beta"], p["qtl"]["se"]) for p in pares]
+    priors = A.PRIORS if painel else (1e-4, 1e-4, 1e-5)          # a onda 2 publicou com p12 = 1e-5
+    return [sd] + [A.C.coloc(tg, te, "cc", "quant", sdY2=x, priors=priors)["pp"][4] for x in (1.0, sd)]
+
 
 if __name__ == "__main__":
     main()

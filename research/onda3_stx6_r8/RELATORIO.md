@@ -196,6 +196,9 @@ Números em `resultados/pos_plano_*.tsv`, de `scripts/pos_plano.py`.
    em T1 a evidência de um efeito próprio é modesta.
 3. **LPS precoce sem o Fairfax.** Kim-Hellmuth (90 min), Quach (6 h) e MacroMap (6 h) apontam todos para baixo; juntos, z −4,80 (468
    pessoas). Sem o MacroMap, z −3,13. Kim-Hellmuth e Quach já eram conhecidos, então o número junto não é um teste limpo.
+4. **O ABF depende de supor desvio-padrão 1 para a expressão?** Pouco, e nenhum veredito muda. Com o desvio estimado em cada conjunto, o PP.H4 de T1 vai de 0,77 a
+   0,71 e o do IFNβ 6 h, de 0,94 a 0,92. Dois conjuntos cruzam o corte de 0,8: Fairfax IFNγ 24 h sobe de 0,40 a 0,80 e MacroMap poli I:C 24 h desce de 0,87 a 0,78.
+   Os dois já não contavam como colocalização, porque o critério é o coloc.susie. Tabela em `pos_plano_sdy.tsv`.
 
 ## 5. O que muda no projeto
 

@@ -57,6 +57,7 @@ O Open Targets 26.12 dá o mesmo quadro por outro método (COLOC_PIP_ECAVIAR): H
 
 - O bloco estimulado foi definido depois de ver o Open Targets, então não é confirmatório. O bloco naive era pré-definido e deu nulo.
 - O coloc ABF supõe uma variante causal; o 1q25 pode ter mais de uma (ver issue #10, coloc.susie).
+- **Sensibilidade não declarada antes (23/12/2026).** O ABF supõe desvio-padrão 1 para a expressão. Com o desvio estimado (0,63), o Nedelec Salmonella passa de 0,64 a 0,92. A leitura não muda: com vários sinais por traço ele vira H3 (§5b). Conta em `../onda3_stx6_r8/resultados/pos_plano_sdy.tsv`.
 - O Fairfax é microarray de uma sonda; o Nedelec é RNA-seq. Os n são de 163 a 420.
 - No Fairfax naive, PP.H3 = 1,00 mostra um eQTL de STX6 de outra variante no repouso, o que precisa de explicação (troca de variante com o estímulo, ou LD).
 - O offset b38→b37 constante (−30.864) foi validado para a região de STX6 no pipeline principal.

@@ -11,6 +11,11 @@
 
 ---
 
+## 2026-12-23 — sensibilidade do PP.H4 ao desvio-padrão da expressão
+
+- `research/onda3_stx6_r8/resultados/pos_plano_sdy.tsv` e uma linha no relatório da onda 2: o ABF supunha desvio-padrão 1 sem declarar a sensibilidade. Nenhum veredito muda.
+- Aceite: `python -m pytest tests/test_onda3_r8.py -q`.
+
 ## 2026-12-23 — o ledger confere o valor com a evidência e a fonte
 
 - `corpus/validation/validate.mjs`: número diferente da evidência, ou ausente da linha citada, derruba o `make corpus`.

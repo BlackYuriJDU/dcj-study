@@ -219,3 +219,28 @@ def test_numeros_citados_nos_textos():
     for tec, gene in (("cerebelo", "PRNP"), ("cerebelo", "SLC23A2"), ("hemisfério cerebelar", "RASSF2"), ("hemisfério cerebelar", "PRND")):
         z = _n(g[(tec, gene)]["z_T"])
         assert z in fin and z.replace(".", ",") in (B / "RELATORIO.md").read_text(encoding="utf-8"), (tec, gene, z)
+
+
+def test_sensibilidade_ao_sdy():
+    """PP.H4 com sdY = 1 e com o estimado: T1 recalculado sem o GWAS completo, e os valores citados nos textos."""
+    s = {r["dataset"]: r for r in _res("pos_plano_sdy.tsv")}
+    painel = {r["dataset"]: r for r in _res("painel.tsv")}
+    assert set(painel) == set(s) - {"QTD000389"}
+    assert all(float(s[q]["H4_sdY1"]) == pytest.approx(float(r["abf_H4"]), abs=2e-3) for q, r in painel.items())
+    gwas = {(int(r["pos_b37"]), r["ref"], r["alt"]): (float(r["beta_gwas"]), float(r["se_gwas"]))
+            for r in _tsv(RAIZ / "pipeline/data/stx6_crosscheck_input.tsv")}
+    var = AN.variantes("QTD001193")
+    comuns = [(gwas[k], (v["beta"], v["se"])) for (p, a, b), v in var.items() if (k := (p + AN.OFFSET_B38_B37, a, b)) in gwas]
+    assert len(comuns) >= 0.95 * int(painel["QTD001193"]["n_var"])
+    sd = AN.sdy(var, 188)
+    for x, col in ((1.0, "H4_sdY1"), (sd, "H4_sdY_estimado")):
+        h4 = AN.C.coloc([c[0] for c in comuns], [c[1] for c in comuns], "cc", "quant", sdY2=x, priors=AN.PRIORS)["pp"][4]
+        assert h4 == pytest.approx(float(s["QTD001193"][col]), abs=0.02)
+    cruzam = {q for q, r in s.items() if (float(r["H4_sdY1"]) >= 0.8) != (float(r["H4_sdY_estimado"]) >= 0.8)}
+    assert cruzam == {"QTD000082", "QTD001151", "QTD000389"}
+    rel = (A / "RELATORIO.md").read_text(encoding="utf-8")
+    for q in ("QTD001193", "QTD001085", "QTD000082", "QTD001151"):
+        assert f"de {_n(s[q]['H4_sdY1'])} a".replace(".", ",") in rel and _n(s[q]["H4_sdY_estimado"]).replace(".", ",") in rel, q
+    n = s["QTD000389"]
+    o2 = (RAIZ / "research/onda2_stx6/RELATORIO.md").read_text(encoding="utf-8")
+    assert f"({_n(n['sdY'])}), o Nedelec Salmonella passa de {_n(n['H4_sdY1'])} a {_n(n['H4_sdY_estimado'])}".replace(".", ",") in o2
