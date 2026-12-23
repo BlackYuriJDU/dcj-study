@@ -150,6 +150,9 @@ O §5c foi conferido às cegas (14/12/2026, `verificacao/05-stx6-fairfax-condici
 5. Fairfax IFNγ 24 h: separar os dois sinais com LD da própria amostra ou com análise condicional, já que o resultado depende do filtro de pureza. Condicional feito (§5c): continua sem resposta; falta LD da própria amostra.
 6. Interação genótipo × estímulo com dados individuais do Fairfax (expressão e genótipos; conferir o acesso), que dariam o teste pareado no lugar do EP conservador do §5c.
 
+**Atualização de 23/12/2026:** com o eQTL Catalogue r8 e plano fixado antes, o sentido no LPS precoce replica fora do Fairfax, a colocalização
+fica sem resposta e o eQTL do repouso se confirma em RNA-seq ([`../onda3_stx6_r8/`](../onda3_stx6_r8/RELATORIO.md)).
+
 ## 8. Reprodução
 
 ```bash

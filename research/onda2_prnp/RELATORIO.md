@@ -82,7 +82,7 @@ O alelo T reduz a expressão de PRNP no cerebelo e aparece mais nos casos; ou se
 
 - Exploratório: a pergunta veio depois de ver o Open Targets.
 - LD de referência de 503 pessoas, fora da amostra do GWAS, que mistura coortes europeias de vários países.
-- Instrumento único, num tecido, com eQTL ao nível do gene. Pode refletir isoforma ou início de transcrição alternativo (sem checagem de txrevise ou sQTL), e o efeito em outros genes da região (PRND, RASSF2, SLC23A2) não foi checado (pleiotropia).
+- Instrumento único, num tecido, com eQTL ao nível do gene. Pode refletir isoforma ou início de transcrição alternativo (sem checagem de txrevise ou sQTL), e o efeito em outros genes da região (PRND, RASSF2, SLC23A2) não foi checado (pleiotropia). **Atualização de 23/12/2026:** foi checado e **há pleiotropia**; a razão de Wald não pode ser lida como efeito da expressão de PRNP ([`../onda3_prnp_vizinhos/`](../onda3_prnp_vizinhos/RELATORIO.md)).
 - O rs17327121 foi imputado; nenhum proxy direto tem r² > 0,53.
 - O modelo sombra usa o z heterozigoto de um resumo publicado; não há sumstats estratificados pelo 129.
 - mRNA não é proteína; não há pQTL de PrP no cérebro.

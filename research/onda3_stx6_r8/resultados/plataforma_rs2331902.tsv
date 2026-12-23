@@ -1,0 +1,5 @@
+grupo	estudos	n_total	b_SD	ep_SD	IC95_inf	IC95_sup	z	Q	gl_Q
+microarray sem Fairfax (mesma sonda)	CEDAR+Kim-Hellmuth	382	-0.508	0.102	-0.707	-0.309	-5.003	1.845	1
+RNA-seq	Nassiri+BLUEPRINT+Quach+Schmiedel+OneK1K+Perez	1384	-0.267	0.069	-0.403	-0.131	-3.859	22.027	5
+microarray com Fairfax	Fairfax+CEDAR+Kim-Hellmuth	802	-0.582	0.071	-0.722	-0.443	-8.177	2.893	2
+diferença microarray − RNA-seq		NA	-0.241	0.123	-0.482	-0.000	-1.962	NA	NA

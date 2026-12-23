@@ -1,0 +1,5 @@
+release	comparacao	z_alvo	n_CS	pior_variante_b37	z_pior	z_condicional_minimo	passa_4
+r7	repouso: rs2331902 contra o CS do GWAS	-7.148	22	180957962	3.789	6.061	sim
+r7	LPS 2 h: líder do GWAS contra o CS do repouso	5.584	6	181011922	4.136	3.751	não
+r8	repouso: rs2331902 contra o CS do GWAS	-6.548	22	180943529	3.592	5.475	sim
+r8	LPS 2 h: líder do GWAS contra o CS do repouso	5.535	6	181011922	4.346	3.427	não

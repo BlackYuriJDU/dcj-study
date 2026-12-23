@@ -376,3 +376,21 @@ Revisão do CodeRabbit no PR #64, sem mudança de número:
   entre tipos, o que o `PLANO.md` proíbe (escalas de normalização diferentes). A simulação é na escala de z, que
   depende também do n de cada tipo. O texto agora fala em z comparável ao de oligodendrócitos.
 - `tests/test_tipos_celulares_stx6.py` confere os dois pontos de poder e recusa as duas formulações antigas.
+
+## O "release 8" do eQTL Catalogue era o anterior; e a razão de Wald do PRNP não vale como efeito de PRNP (2026-12-23)
+
+Sem mudança de número publicado; muda o rótulo de uma fonte e a leitura de um resultado.
+
+- **R4 e G8 revistos: a pasta.** `pipeline/data/proveniencia_qtl.tsv` diz "release: r8", e os textos repetem. Os arquivos vieram de
+  `eQTL/sumstats/`, a pasta anterior. O release 8 está em `eQTL/r8/sumstats/`, em parquet, com datas de 09 a 12/2026. Em 13/12 isso foi percebido só
+  para o GTEx. Dos 13 conjuntos de STX6 comparados, 12 têm valores diferentes no r8; só o CommonMind (QTD000075) é idêntico. Os de sQTL não foram
+  comparados. Exemplo: Fairfax LPS 2 h no líder do GWAS tem β 0,359 (EP 0,064) no cache e 0,302 (0,055) no r8.
+- **Efeito nos resultados: nenhuma classe muda.** Com o r8 de verdade, STX6 na meta cerebral dá PP.H4 0,979 (publicado: 0,980) e KIAA1614 dá PP.H3 1,000. No
+  Fairfax, LPS 2 h continua com PP.H4 0,96 e o repouso com PP.H3 1,00
+  ([`research/onda3_stx6_r8/`](research/onda3_stx6_r8/RELATORIO.md), S6). Os números publicados continuam os dos arquivos antigos, cujos SHA-256 estão
+  certos. O cabeçalho da proveniência e os textos que dizem "release 8" ficam para um PR próprio, com os hashes de evidência.
+- **Razão de Wald do PRNP (`research/onda2_prnp/`).** O relatório avisava que o efeito do rs17327121 em genes vizinhos não tinha sido checado. Foi: a
+  variante também baixa SLC23A2, RASSF2 e PRND, com a mesma variante no topo
+  ([`research/onda3_prnp_vizinhos/`](research/onda3_prnp_vizinhos/RELATORIO.md)). O OR de 0,93 a 0,94 por DP **não** pode ser lido como efeito
+  da expressão de PRNP. `FINDINGS.md`, READMEs e o relatório passam a dizer isso.
+- `tests/test_onda3_r8.py` recalcula os z a partir dos caches e confere tabelas e números dos textos.

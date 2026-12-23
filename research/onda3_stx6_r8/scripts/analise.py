@@ -2,7 +2,7 @@
 
 Orientação: no líder do GWAS (rs11586493) tudo é por cópia do alelo de RISCO (G); em rs2331902, por cópia de A (ALT).
 Efeito em SD = β / sdY estimado (coloc_abf.estimar_sdY). ABF ao lado do coloc.susie com p12 = 5e-6.
-Uso: python3 -I analise.py (cerca de 1 min com 4 núcleos; precisa do GWAS: make dados-gwas)."""
+Uso: python3 -I analise.py (cerca de 3,5 min com 4 núcleos; precisa do GWAS: make dados-gwas)."""
 import csv
 import math
 import sys

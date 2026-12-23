@@ -1,0 +1,6 @@
+conjunto	n	z_risco	p_unicaudal
+Kim-Hellmuth LPS 90 min (r8)	96	-2.544	0.00548
+Quach LPS 6 h (r7)	184	-2.027	0.0213
+MacroMap LPS 6 h (r8)	188	-3.744	9.06e-05
+Stouffer (√n), os três	468	-4.796	8.08e-07
+Stouffer (√n), sem o MacroMap	280	-3.133	0.000865

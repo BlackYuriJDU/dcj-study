@@ -11,6 +11,15 @@
 
 ---
 
+## 2026-12-23 — onda 3: STX6 mieloide com o eQTL Catalogue r8 e vizinhos do PRNP
+
+- `research/onda3_stx6_r8/` (issues #75 e #71): três testes confirmatórios com plano commitado antes dos dados, em MacroMap e Nassiri 2025. O sentido
+  replica com LPS por 6 h; a colocalização fica sem resposta; o eQTL do repouso é real. `scripts/parquet_r8.py` lê janelas do r8 (parquet sem índice):
+  os blocos **não** vêm sempre em ordem, então nunca parar no primeiro acerto.
+- `research/onda3_prnp_vizinhos/` (issue #77): rs17327121 também baixa SLC23A2, RASSF2 e PRND; a razão de Wald da onda 2 perde a leitura de "efeito de PRNP".
+- `CORRECOES.md`: os caches rotulados "r8" são do release anterior. Nenhuma classe muda com o r8.
+- Aceite: `python -m pytest tests/test_onda3_r8.py -q`.
+
 ## 2026-12-16 — selos no topo dos três READMEs
 
 - `README.md`, `README.pt-BR.md`, `README.es.md`: o selo de licença antigo virou uma
