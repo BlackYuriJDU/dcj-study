@@ -1,0 +1,9 @@
+teste	rotulo	n	efeito_SD	fracao_do_Fairfax	poder_direcao_0.05	poder_direcao_0.0167	poder_coloc_H4_0.8
+T1	MacroMap LPS 6 h, líder do GWAS	188	0.470	1.0	0.998	0.991	0.679
+T1	MacroMap LPS 6 h, líder do GWAS	188	0.235	0.5	0.729	0.551	0.037
+T2	Nassiri IFNγ 24 h + MacroMap IFNγ 24 h, líder do GWAS	139+195	0.480	1.0	1.000	1.000	0.972
+T2	Nassiri IFNγ 24 h + MacroMap IFNγ 24 h, líder do GWAS	139+195	0.240	0.5	0.923	0.827	0.242
+T3	Nassiri repouso, rs2331902	177	0.700	1.0	0.995	0.982	NA
+T3	Nassiri repouso, rs2331902	177	0.350	0.5	0.681	0.495	NA
+S1	Nassiri LPS 24 h, líder do GWAS	176	0.140	1.0	0.365	0.204	0.003
+S1	Nassiri LPS 24 h, líder do GWAS	176	0.070	0.5	0.160	0.070	0.000
