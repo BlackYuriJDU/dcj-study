@@ -11,6 +11,13 @@
 
 ---
 
+## 2026-12-23 — preprint corrigido e comparação gene a gene com Küçükali 2025
+
+- `preprint/manuscrito_preprint.md` e o PDF: massa do STX6 98,1% (era 90,5%), GAL3ST1 em duas variantes comuns, GTEx v8 e 2.009 amostras (dizia v10 e 2.156). Nota de correção no topo.
+  A versão no Zenodo (v0.5.2) continua com os valores antigos: publicar a próxima é passo do autor.
+- `research/comparacao_kucukali_2025/`: PP.H4 por gene do depósito do artigo. O KIAA1614 chega a 0,978 num tecido (Mayo), ressalva agora no FINDINGS e no preprint.
+- Aceite: `python -m pytest tests/test_textos.py tests/test_numeros_publicos.py tests/test_comparacao_kucukali.py -q`.
+
 ## 2026-12-23 — revisão da onda 3 e trava dos números publicados
 
 - `tests/test_numeros_publicos.py`: todo número do resumo do preprint e da tabela dos três READMEs é comparado, em ordem, com o ledger e os relatórios. Antes, trocar um p-valor

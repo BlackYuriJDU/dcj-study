@@ -104,8 +104,10 @@ def test_manuscrito_p_do_eqtl_e_minimo_regional(ms, coloc):
 
 
 def test_manuscrito_tamanhos_amostrais(ms):
-    assert "(2,156 samples)" in ms and "2,156 brain samples" in ms
-    assert "GTEx v10 DLPFC (n=268) and GTEx v10 cerebellum (n=263)" in ms
+    """Os arquivos do GTEx são os do v8 (175 e 209); a metadata r8 os rotula como v10 (268 e 263)."""
+    assert "(2,009 samples)" in ms and "2,009 brain samples" in ms and 586 + 560 + 479 + 175 + 209 == 2009
+    assert "GTEx v8 frontal cortex (n=175) and GTEx v8 cerebellum (n=209)" in ms
+    assert "GTEx v10 DLPFC" not in ms and "(2,156 samples)" not in ms
     for velho in ("n=285", "n=272"):
         assert velho not in ms
     for m in re.finditer(r"2,182", ms):               # só na nota de correção

@@ -6,7 +6,7 @@ em bloco duas vezes, uma por tecido.*
 **Pergunta.** Küçükali et al. analisaram o mesmo GWAS com outro programa (FINEMAP) e publicaram números por locus. Os nossos batem?
 
 **Resposta.** Os 11 valores pontuais comparáveis batem. A faixa que o artigo dá para o cérebro em bloco contém o nosso ROSMAP, e contém o nosso GTEx
-frontal só quando usamos o arquivo mais novo.
+frontal só quando usamos o arquivo mais novo. Gene a gene, o depósito do artigo conta a mesma história que a nossa nos três loci, com uma ressalva sobre o *KIAA1614*.
 
 <!-- tabela -->
 | Item | Artigo | Aqui | Bate? |
@@ -49,16 +49,34 @@ entre elas).
 O córtex frontal do GTEx v8 dá 70,2% aqui e pelo menos 94,3% no artigo. O que falta no nosso número é poder, não concordância: 25,2% vão para "não há eQTL detectável" (H1) e só
 4,6% para "variantes diferentes" (H3). Com mais pessoas (GTEx v10, arquivo do release 8 do eQTL Catalogue baixado na onda 3), o mesmo tecido dá 97,8%.
 
-Fica sem explicação por que o artigo já chega lá com o v8. Não é o desvio-padrão suposto para a expressão: com o estimado, o nosso cai para 60,6%. Hipótese não testada: o artigo usa os
-eQTL do próprio GTEx, e nós os do eQTL Catalogue, com outra normalização. Os resultados por gene estão em
-[doi:10.5281/zenodo.12507354](https://doi.org/10.5281/zenodo.12507354); não os abrimos, porque a rede desta sessão não alcança o Zenodo. A meta-análise das cinco coortes não depende
-disso (PP.H4 0,98 sem os dois GTEx).
+O artigo já chega lá com o v8: no depósito, o córtex frontal do GTEx v8 é justamente o menor valor da faixa, 94,3%, com só 0,6% em H1. Não é o desvio-padrão suposto para a
+expressão: com o estimado, o nosso cai para 60,6%. A janela maior do artigo (4.228 variantes) também não explica, porque os dois discordam na força do eQTL (H1), não em qual
+variante. O artigo usa os eQTL do próprio GTEx e nós os do eQTL Catalogue, com outra normalização. É a explicação mais provável, mas não a testamos com os arquivos do GTEx. A
+meta-análise das cinco coortes não depende disso (PP.H4 0,98 sem os dois GTEx).
+
+## Gene a gene, no depósito do artigo
+
+Os autores depositaram o PP.H4 de todos os genes ([doi:10.5281/zenodo.12507355](https://doi.org/10.5281/zenodo.12507355), CC BY 4.0). As linhas de cinco genes dos três loci estão em
+`dados/deposito_loci.tsv`: 11 conjuntos de tecido em bloco ou microglia, 13 de tipos celulares e 1 de proteína. Gene ausente de um conjunto não foi testado lá.
+
+| Gene | PP.H4 no depósito (%) | Aqui |
+|---|---|---|
+| *STX6* | 94,3 a 98,0 nas 10 regiões em bloco; 97,7 no oligodendrócito; 99,2 na proteína (ROSMAP); até 36,8 nos outros 13 conjuntos | 98,0 na meta; 97,8 no oligodendrócito; até 58,9 nos outros tipos |
+| *KIAA1614* | **97,8** no temporal da Mayo, 84,7 e 72,7 em dois córtices do GTEx v8; 0,0 no ROSMAP; 4,1 a 54,9 nas outras seis regiões | 80,9 no GTEx frontal; 0,0 no ROSMAP e na meta |
+| *GAL3ST1* | no máximo 8,6 em 13 conjuntos | sem eQTL testado |
+| *TCN2* | no máximo 34,1; 0,0 no ROSMAP (H3 100,0) | sem eQTL testado |
+| *PRNP* | no máximo 30,2 em RNA; 41,1 na proteína, com H1 de 58,2 | sem colocalização (onda 2) |
+
+- ***KIAA1614* não está descartado.** O resumo do artigo chama a evidência de limitada, e na soma das coortes ela é. Mas em três das dez regiões o PP.H4 passa de 70%, e num deles chega ao
+  mesmo nível do *STX6*. A leitura "o sinal aponta para o *STX6*" vem da meta-análise e do modelo de vários sinais, não de todos os tecidos.
+- ***GAL3ST1* não colocaliza com expressão em lugar nenhum.** Combina com o sinal passar por uma variante que muda a proteína (rs2267161), e não pela quantidade de RNA. É ausência de
+  prova, não prova de ausência: em 12 dos 13 conjuntos a maior parte da massa está em "não há eQTL detectável" (H1).
 
 ## Limites
 
 - É o **mesmo** GWAS. Concordar mostra que as contas estão certas, não que o achado se repete em outras pessoas.
 - Os dois métodos supõem coisas parecidas quando há um só sinal forte no locus, então a concordância era esperada.
-- Só os números do texto principal entraram; as tabelas suplementares não foram lidas.
+- Da parte por gene, só os cinco genes dos três loci foram comparados. O TWAS e o PWAS do depósito não foram usados.
 
 ## Fonte e reprodução
 
@@ -66,4 +84,5 @@ Küçükali F et al., *Brain* 2025 ([doi:10.1093/brain/awaf032](https://doi.org/
 
 ```bash
 .venv/bin/python -I research/comparacao_kucukali_2025/scripts/comparar.py   # segundos; precisa do GWAS (make dados-gwas)
+python3 -I research/comparacao_kucukali_2025/scripts/deposito.py PASTA      # segundos; PASTA com os zips do Zenodo (MD5 conferido)
 ```

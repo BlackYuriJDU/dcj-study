@@ -13,8 +13,6 @@ import pytest
 RAIZ = Path(__file__).resolve().parents[1]
 LEDGER = {n["number_id"]: n["value"] for n in json.loads((RAIZ / "corpus/numbers.json").read_text(encoding="utf-8"))["numbers"]}
 SUP = str.maketrans("⁻⁰¹²³⁴⁵⁶⁷⁸⁹", "-0123456789")
-# publicado com erro e já registrado no CORRECOES.md; ao corrigir o preprint, apagar esta linha
-PENDENTE = {"STX6_posterior": 90.5}
 
 
 def ler(rel):
@@ -61,9 +59,9 @@ def loci(com_posicao):
 def resumo_esperado():
     return [*loci(True), L(GWAS + "finemap:rs3747957"), rel("relatorio_finemap_loci.md", r"\| 180,953,853 \| A>G \| 9.74e-09 \| (-[\d.]+) \|"),
             L(GWAS + "qc:lambda_gc"), rel("relatorio_lambda_gc.md", r"Gradiente de λ entre estratos: \*\*([\d.]+)\*\*"),
-            PENDENTE.get("STX6_posterior", L(GWAS + "finemap:STX6_posterior")),
+            L(GWAS + "finemap:STX6_posterior"),
             3, 3,                                                                    # "3/3" loci
-            rel(META, r"GTEx: 268 e 263; total (2\.156)") * 1000, rel(META, r"eQTL-meta z = -14.37, p = ([\d.e-]+),"),
+            rel(META, r"os n publicados do v8; total (2\.009)") * 1000, rel(META, r"eQTL-meta z = -14.37, p = ([\d.e-]+),"),
             rel(META, r"\*\*348/390 \((\d+)%\)"), L(GWAS + "coloc:meta_h4", 2), L(GWAS + "coloc:meta_h4_p12_1e6", 2), 1e-6,
             rel(SUSIE, r"\| 5e-06 \(padrão do coloc.susie\) \| ([\d.]+) \|", 2),
             L("gse140069:raw:89"), L("gse140069:raw:84"), L("gse140069:mirna:tested") - L("gse140069:mirna:estimable"),
@@ -80,11 +78,6 @@ def test_resumo_do_preprint():
     s = ler("preprint/manuscrito_preprint.md")
     s = s[s.index("**Results.**"):s.index("**Conclusions.**")]
     assert re.findall(r"chr\d+|rs\d+|GSE\d+|v0\.\d", s) == ["chr20", "chr22", "chr1", "rs3747957", "GSE140069", "v0.4"]
-
-
-def test_pendencia_do_preprint_esta_registrada():
-    assert PENDENTE["STX6_posterior"] != L(GWAS + "finemap:STX6_posterior")
-    assert "ainda dizem 90,5%" in ler("CORRECOES.md") and "A corrigir na próxima versão do preprint" in ler("CORRECOES.md")
 
 
 def test_tabela_de_loci_do_preprint():

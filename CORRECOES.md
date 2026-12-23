@@ -331,9 +331,9 @@ de fato gerou os arquivos é o do release 7.
 | Cenário GLS extremo (todos os doadores em comum): ρ máximo e PP.H4 | 0,991; 0,597 | 0,915; 0,979 com os n estimados |
 
 O relatório da meta mantém o n da metadata no cenário GLS, porque ele dá o pior caso, e passa a
-citar os n estimados. O manuscrito v0.5.1 diz "GTEx v10 … n=268 … n=263" e "2,156 samples": **a
-corrigir na próxima versão do preprint** (o PDF publicado não é reescrito). O corpus de evidências
-mantém 2.156 como "pela metadata" até essa versão.
+citar os n estimados. O manuscrito v0.5.1 diz "GTEx v10 … n=268 … n=263" e "2,156 samples": **corrigido
+no manuscrito do repositório em 23/12/2026** para GTEx v8 (n = 175 e 209) e 2,009 (o PDF publicado não
+é reescrito). O corpus de evidências mantém 2.156 como "pela metadata".
 
 **GWAS GCST90001389 (o arquivo depositado).** Duas inconsistências do próprio arquivo, sem efeito
 nas análises do repositório, que usam só β e EP:
@@ -411,8 +411,8 @@ e confirmados por uma rota independente (Wakefield reescrito e LD calculado dos 
 - **O que muda na leitura.** O STX6 fica mais concentrado num só bloco do que dizíamos. A ressalva sobre replicar o GAL3ST1 por imputação cai: o sinal é bem marcado por variantes
   comuns. Colocalização, QC e clumping não usam estes números.
 - **Por que passou.** O teste exigia a string "90.5%" e travava o valor errado. `tests/test_finemap_ld.py` agora **recalcula** a massa do STX6 por outra rota.
-- **Pendente:** o manuscrito (§4.3, resumo e discussão) e o PDF ainda dizem 90,5% e "absent from 1000G". **A corrigir na próxima versão do preprint**; o PDF publicado não é
-  reescrito.
+- **Feito em 23/12/2026:** o manuscrito (§3.5, §4.3, resumo e discussão) e o PDF do repositório dizem 98,1% e descrevem as duas variantes do GAL3ST1, com nota de correção no
+  topo. A versão publicada (v0.5.2, no Zenodo) não é reescrita e continua com o valor errado até o autor publicar a próxima.
 - A linha da tabela de novembro "massa de fine-mapping do STX6 de 90,5% … sem mudança", acima, fica como registro do que se pensava.
 
 ## A coluna de frequência do GWAS é a MAF, e uma frase falsa sobre o λ (2026-12-23)

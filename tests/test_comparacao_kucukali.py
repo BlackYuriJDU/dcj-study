@@ -83,3 +83,34 @@ def test_gtex_frontal_nao_se_explica_pelo_sdy():
     h4 = [K.C.coloc([x for x, _ in pares], [y for _, y in pares], "cc", "quant", sdY2=s)["pp"][4] for s in (1.0, sd)]
     assert h4 == pytest.approx([0.702, 0.606], abs=0.01)
     assert "70,2%" in (D / "RELATORIO.md").read_text(encoding="utf-8") and "60,6%" in (D / "RELATORIO.md").read_text(encoding="utf-8")
+
+
+def test_deposito_gene_a_gene():
+    """A tabela do depósito do artigo sai de dados/deposito_loci.tsv, e os PP somam 1."""
+    dep = _tsv(D / "dados" / "deposito_loci.tsv")
+    assert len(dep) == 100 and len({(r["tipo"], r["conjunto"]) for r in dep}) == 25
+    assert all(sum(float(r[f"PP.H{i}"]) for i in range(5)) == pytest.approx(1, abs=5e-4) for r in dep)
+    h = {(r["gene"], r["tipo"], r["conjunto"]): {i: 100 * float(r[f"PP.H{i}"]) for i in (1, 3, 4)} for r in dep}
+    bloco = lambda g: {c: x[4] for (gg, t, c), x in h.items() if gg == g and t == "eQTL" and "Microglia" not in c}     # noqa: E731
+    br = lambda x: f"{x:.1f}".replace(".", ",")     # noqa: E731
+    rel, ms = (D / "RELATORIO.md").read_text(encoding="utf-8"), (RAIZ / "preprint/manuscrito_preprint.md").read_text(encoding="utf-8")
+    s, k = bloco("STX6"), bloco("KIAA1614")
+    # a faixa publicada (94,3 a 98,0) é a das 10 regiões do depósito, e o mínimo é o GTEx v8 frontal
+    faixa = next(r for r in _tsv(D / "dados" / "artigo.tsv") if r["item"] == K.FAIXA)
+    assert len(s) == len(k) == 10 and min(s, key=s.get) == "GTEx_v8_Brain_Frontal_Cortex_BA9"
+    assert (round(min(s.values()), 1), round(max(s.values()), 1)) == (float(faixa["valor_min"]), float(faixa["valor_max"]))
+    assert f"com só {br(h['STX6', 'eQTL', 'GTEx_v8_Brain_Frontal_Cortex_BA9'][1])}% em H1" in rel
+    olig, prot = h["STX6", "cteQTL", "Bryois_etal_Oligodendrocytes"][4], h["STX6", "pQTL", "ROSMAP_DLPFC"][4]
+    resto = [x[4] for (g, t, c), x in h.items() if g == "STX6" and t != "pQTL" and c not in s and "Oligo" not in c]
+    assert f"{br(olig)} no oligodendrócito; {br(prot)} na proteína (ROSMAP); até {br(max(resto))} nos outros {len(resto)} conjuntos" in rel
+    alto, baixo = sorted(k.values(), reverse=True)[:3], sorted(k.values())
+    assert (f"**{br(alto[0])}** no temporal da Mayo, {br(alto[1])} e {br(alto[2])} em dois córtices do GTEx v8; {br(baixo[0])} no ROSMAP; "
+            f"{br(baixo[1])} a {br(baixo[-4])} nas outras seis regiões") in rel
+    assert min(k, key=k.get) == "ROSMAP_DLPFC" and max(k, key=k.get) == "MayoRNAseq_TCX" and alto[2] > 70
+    assert (f"is {k['MayoRNAseq_TCX'] / 100:.2f} in Mayo temporal cortex and {k['GTEx_v8_Brain_Cortex'] / 100:.2f} in GTEx v8 cortex, "
+            "but below 0.001 in ROSMAP") in ms.replace("\n", " ") and k["ROSMAP_DLPFC"] < 0.1
+    gal = [x for (g, _, _), x in h.items() if g == "GAL3ST1"]
+    assert f"no máximo {br(max(x[4] for x in gal))} em {len(gal)} conjuntos" in rel and sum(x[1] > 50 for x in gal) == 12
+    assert f"no máximo {br(max(x[4] for (g, _, _), x in h.items() if g == 'TCN2'))}; 0,0 no ROSMAP (H3 {br(h['TCN2', 'eQTL', 'ROSMAP_DLPFC'][3])})" in rel
+    prnp = h["PRNP", "pQTL", "ROSMAP_DLPFC"]
+    assert f"no máximo {br(max(x[4] for (g, t, _), x in h.items() if g == 'PRNP' and t != 'pQTL'))} em RNA; {br(prnp[4])} na proteína, com H1 de {br(prnp[1])}" in rel
