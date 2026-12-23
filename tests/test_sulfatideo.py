@@ -4,6 +4,7 @@ Refaz as colocalizações no sangue, as sensibilidades e a MR a partir das tabel
 com a implementação em Python do repositório, numa janela menor; e compara os números do texto com os resultados."""
 import csv
 import hashlib
+import importlib.util
 import json
 import re
 import sys
@@ -15,9 +16,12 @@ import pytest
 
 RAIZ = Path(__file__).resolve().parents[1]
 S, P = RAIZ / "research" / "sulfatideo_gal3st1", RAIZ / "research" / "pleiotropia_neuro"
-sys.path[:0] = [str(RAIZ / "pipeline" / "lib"), str(S / "scripts")]
-import reanalise as RE  # noqa: E402
+sys.path.insert(0, str(RAIZ / "pipeline" / "lib"))
 import susie_rss as SU  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("sulfatideo_reanalise", S / "scripts" / "reanalise.py")
+RE = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(RE)
 
 TEXTO = " ".join((S / "RELATORIO.md").read_text(encoding="utf-8").split())
 FINDINGS = (RAIZ / "FINDINGS.md").read_text(encoding="utf-8").splitlines()
