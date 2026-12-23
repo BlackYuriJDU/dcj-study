@@ -11,6 +11,11 @@
 
 ---
 
+## 2026-12-23 — comparação com os números de Küçükali 2025
+
+- `research/comparacao_kucukali_2025/`: 12 de 13 números publicados batem com os nossos, inclusive o fine-mapping corrigido hoje. O GTEx frontal não bate e fica em aberto.
+- Aceite: `python -m pytest tests/test_comparacao_kucukali.py -q`.
+
 ## 2026-12-23 — sensibilidade do PP.H4 ao desvio-padrão da expressão
 
 - `research/onda3_stx6_r8/resultados/pos_plano_sdy.tsv` e uma linha no relatório da onda 2: o ABF supunha desvio-padrão 1 sem declarar a sensibilidade. Nenhum veredito muda.

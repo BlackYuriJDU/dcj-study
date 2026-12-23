@@ -406,6 +406,8 @@ e confirmados por uma rota independente (Wakefield reescrito e LD calculado dos 
 | Massa do GAL3ST1, r² ≥ 0,8 (ALL e EUR) | 0,0% ("lead ausente do 1000G", "haplótipo provavelmente de baixa frequência") | **100,0%**, em duas variantes comuns | O script testava só o primeiro rsID que o dbSNP devolve. O do painel é o terceiro, rs2267158 (frequência do alelo C 0,34 nos europeus) |
 | Massa do PRNP | 58,9% (ALL), 80,9% (EUR) | sem mudança | — |
 
+- **Confirmação externa.** Küçükali 2025, já citado pelo projeto, publica os mesmos valores com outro programa: 22 variantes no conjunto credível do STX6 e, no GAL3ST1, rs2267158 com 57,8% e
+  rs2267161 com 42,2% (`research/comparacao_kucukali_2025/`). Ter comparado antes teria evitado o segundo erro.
 - **O que muda na leitura.** O STX6 fica mais concentrado num só bloco do que dizíamos. A ressalva sobre replicar o GAL3ST1 por imputação cai: o sinal é bem marcado por variantes
   comuns. Colocalização, QC e clumping não usam estes números.
 - **Por que passou.** O teste exigia a string "90.5%" e travava o valor errado. `tests/test_finemap_ld.py` agora **recalcula** a massa do STX6 por outra rota.
