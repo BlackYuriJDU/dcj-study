@@ -7,8 +7,10 @@ tem estatística no rodapé: é lido nos row groups candidatos.
 
 Precisa de pyarrow (não está no requirements.txt; só este download usa). Os caches gerados são versionados e as
 análises e testes não precisam dele."""
+import http.client
 import io
 import time
+import urllib.error
 import urllib.request
 
 BASE = "https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/r8/sumstats"
@@ -26,23 +28,33 @@ class ArquivoHTTP(io.RawIOBase):
         self.modificado = cab.get("Last-Modified", "")
 
     def _faixa(self, a, b):
-        erro = None
-        for k in range(self.tentativas):
+        """Bytes a..b, retomando do ponto em que a conexão caiu; só conta tentativa quando nada chegou."""
+        partes, i, falhas, erro, cab = [], a, 0, None, None
+        while i <= b:
+            if falhas >= self.tentativas:
+                raise OSError(f"{self.url}: {erro}")
             try:
-                req = urllib.request.Request(self.url, headers={"Range": f"bytes={a}-{b}"})
+                req = urllib.request.Request(self.url, headers={"Range": f"bytes={i}-{b}"})
                 with urllib.request.urlopen(req, timeout=60) as r:
-                    dados = r.read()
-                if len(dados) != b - a + 1:
-                    raise OSError(f"faixa incompleta: {len(dados)} de {b - a + 1}")
-                return r.headers, dados
+                    if r.status != 206:
+                        raise OSError(f"servidor ignorou Range (HTTP {r.status})")
+                    cab = r.headers
+                    try:
+                        d = r.read()
+                    except http.client.IncompleteRead as e:
+                        d, erro = e.partial, e
             except urllib.error.HTTPError as e:
                 if e.code == 404:
                     raise
-                erro = e
-            except (OSError, TimeoutError) as e:
-                erro = e
-            time.sleep(1 + k)
-        raise OSError(f"{self.url}: {erro}")
+                d, erro = b"", e
+            except (OSError, http.client.HTTPException) as e:
+                d, erro = b"", e
+            partes.append(d)
+            i += len(d)
+            if i <= b:
+                falhas = 0 if d else falhas + 1
+                time.sleep(1 + falhas)
+        return cab, b"".join(partes)
 
     def seekable(self):
         return True
