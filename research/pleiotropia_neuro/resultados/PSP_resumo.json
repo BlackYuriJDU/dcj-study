@@ -1,0 +1,18 @@
+{
+ "harm": "/home/claude/dl/harm_final/harm_sCJD_PSP.tsv.gz",
+ "r_descorrelacao": null,
+ "variantes": 5848959,
+ "variantes_por_iteracao_media": 155743.63,
+ "cond_forte": {
+  "loci": 3,
+  "novos": 0
+ },
+ "cond_fraco": {
+  "loci": 5,
+  "novos": 2
+ },
+ "conj": {
+  "loci": 1,
+  "novos": null
+ }
+}

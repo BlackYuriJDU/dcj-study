@@ -1,0 +1,23 @@
+{
+ "traco": "sulfatideo_cerebral_d18:1/24:1",
+ "n_pares": 1203,
+ "PP.H0": 0.0003,
+ "PP.H1": 0.9595,
+ "PP.H2": 0.0,
+ "PP.H3": 0.0342,
+ "PP.H4": 0.0061,
+ "PP.H4_p12_1e-6": 0.0006,
+ "lider_scjd": "rs2267158",
+ "z_scjd_lider": -6.19,
+ "lider_traco": "rs141308978",
+ "z_traco_lider": -3.35,
+ "mesmo_lider": false,
+ "variante_top_conjunta": "rs2267161",
+ "pos37_top": 30953295,
+ "z_scjd_top": -6.13,
+ "z_traco_top": -0.87,
+ "direcao_concordante": true,
+ "sem_par": 324,
+ "alelo_incompativel": 2,
+ "sem_beta": 0
+}

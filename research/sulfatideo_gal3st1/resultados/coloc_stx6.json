@@ -1,0 +1,23 @@
+{
+ "traco": "sulfatideo_total_plasma_em_STX6",
+ "n_pares": 984,
+ "PP.H0": 0.0003,
+ "PP.H1": 0.9002,
+ "PP.H2": 0.0,
+ "PP.H3": 0.078,
+ "PP.H4": 0.0214,
+ "PP.H4_p12_1e-6": 0.0022,
+ "lider_scjd": "rs11586493",
+ "z_scjd_lider": -5.78,
+ "lider_traco": "rs79939829",
+ "z_traco_lider": -3.06,
+ "mesmo_lider": false,
+ "variante_top_conjunta": "rs11586493",
+ "pos37_top": 180961245,
+ "z_scjd_top": -5.78,
+ "z_traco_top": -1.42,
+ "direcao_concordante": true,
+ "sem_par": 0,
+ "alelo_incompativel": 0,
+ "sem_beta": 0
+}
