@@ -1,0 +1,23 @@
+{
+ "traco": "sulfatideo_d18:1/24:0(OH)",
+ "n_pares": 1529,
+ "PP.H0": 0.0,
+ "PP.H1": 0.0,
+ "PP.H2": 0.0,
+ "PP.H3": 0.0014,
+ "PP.H4": 0.9986,
+ "PP.H4_p12_1e-6": 0.9865,
+ "lider_scjd": "rs2267158",
+ "z_scjd_lider": -6.19,
+ "lider_traco": "rs2267161",
+ "z_traco_lider": -10.0,
+ "mesmo_lider": false,
+ "variante_top_conjunta": "rs2267161",
+ "pos37_top": 30953295,
+ "z_scjd_top": -6.13,
+ "z_traco_top": -10.0,
+ "direcao_concordante": true,
+ "sem_par": 0,
+ "alelo_incompativel": 0,
+ "sem_beta": 0
+}

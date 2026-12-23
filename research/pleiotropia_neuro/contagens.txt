@@ -1,0 +1,8 @@
+AD {'lidas_validas': 10528592, 'fora_da_sCJD': 4684021, 'alelos_incompativeis': 158, 'invertidas': 2715264, 'fita_trocada': 15, 'duplicadas': 0, 'casadas': 5844413}
+ALS {'lidas_validas': 10429850, 'fora_da_sCJD': 4591954, 'alelos_incompativeis': 0, 'invertidas': 0, 'fita_trocada': 0, 'duplicadas': 1, 'casadas': 5837894}
+DLB {'lidas_validas': 7232942, 'fora_da_sCJD': 2011322, 'alelos_incompativeis': 10, 'invertidas': 0, 'fita_trocada': 0, 'duplicadas': 8, 'casadas': 5221599}
+HEIGHT {'lidas_validas': 2333897, 'fora_da_sCJD': 281797, 'alelos_incompativeis': 0, 'invertidas': 997605, 'fita_trocada': 1, 'duplicadas': 0, 'casadas': 2052100}
+MSA {'lidas_validas': 7129986, 'fora_da_sCJD': 1998054, 'alelos_incompativeis': 10, 'invertidas': 0, 'fita_trocada': 0, 'duplicadas': 8, 'casadas': 5131911}
+PD {'lidas_validas': 17343065, 'fora_da_sCJD': 11450501, 'alelos_incompativeis': 6, 'invertidas': 0, 'fita_trocada': 0, 'duplicadas': 1, 'casadas': 5892556}
+PSP {'lidas_validas': 8795698, 'fora_da_sCJD': 2946304, 'alelos_incompativeis': 64, 'invertidas': 0, 'fita_trocada': 0, 'duplicadas': 0, 'casadas': 5849330}
+sCJD {'lidas': 6300402, 'maf<1%': 313974, 'palindromica_ambigua': 91466, 'rsid_duplicado': 4} 5894954
