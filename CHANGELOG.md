@@ -11,6 +11,12 @@
 
 ---
 
+## 2026-12-23 — teto da prevenção: a tradução em inglês recebe as correções da portuguesa
+
+- `research/teto_prevencao/RELATORIO.en.md`: faltavam a correção da frequência (MAF), a linha do alelo de risco conferido e a nota sobre Bishop 2009. Nenhum número muda.
+- `tests/test_teto_prevencao.py`: cada linha da tabela, nas duas línguas, é conferida com o `teto.json`; as duas versões têm de trazer as mesmas correções datadas.
+- Aceite: `python -m pytest tests/test_teto_prevencao.py -q`.
+
 ## 2026-12-23 — comparação com a análise pública ssri-m (versão reduzida do #55) e regra para escolher temas (do #50)
 
 - `research/comparacao_ssri_m/`: a lista de 2560 genes do ssri-m no GSE124571 vem de limma sem log2 e com a réplica técnica GSM3536990 contada como 11º caso. No critério do censo, 858 passam.

@@ -421,6 +421,7 @@ e confirmados por uma rota independente (Wakefield reescrito e LD calculado dos 
   passa de 0,5, então a coluna é a MAF. As conferências cegas 04 e 05 já diziam isso e não tínhamos incorporado. Colocalização, fine-mapping e λ por faixa de MAF não mudam.
 - **Teto da prevenção.** O alelo de risco do GAL3ST1 é o comum (T), e o cálculo usou a frequência do raro. Com a certa, o RR médio no 1% de maior risco vai de 2,07 a 2,03 e o
   ensaio, de 1,68 a 1,71 milhão de pessoas. A conclusão não muda. O cenário principal fica como publicado; a correção entrou como cenário próprio.
+  A tradução em inglês do relatório ficou sem essa correção até o fim do mesmo dia; agora um teste compara as duas versões com o `teto.json` e entre si.
 - **λ.** `relatorio_lambda_gc.md` dizia "declaramos correção por genomic control nas inferências primárias". Essa correção nunca existiu no código. A frase foi trocada; nenhum
   número muda.
 

@@ -7,7 +7,7 @@
 ## Method (`scripts/teto_genetico.py`)
 
 - Codon 129: genotypic risks from the shadow model already fitted to the GWAS ([`../onda2_prnp/RELATORIO.md`](../onda2_prnp/RELATORIO.md) §3.1): MM 2.62 and VV 3.10 versus MV = 1; frequencies from 1000G EUR (MM 45.5%, MV 43.9%, VV 10.5%).
-- *STX6* (chr1:180,961,245, GRCh37) and *GAL3ST1* (chr22:30,950,360): lead SNP from GCST90001389 (file checked by MD5), |β| 0.149 and 0.169 per allele (OR 1.16 and 1.18, matching those published by Jones 2020, PMID 32949544), additive effect on log risk. The risk allele frequency is the EAF from the file; since the EAF is inverted for some of the SNPs (for the lead SNP of *STX6*, 0.42 for A in the GWAS versus 0.57 in 1000G EUR), one scenario uses 1 − EAF.
+- *STX6* (chr1:180,961,245, GRCh37) and *GAL3ST1* (chr22:30,950,360): lead SNP from GCST90001389 (file checked by MD5), |β| 0.149 and 0.169 per allele (OR 1.16 and 1.18, matching those published by Jones 2020, PMID 32949544), additive effect on log risk. The risk allele frequency is the EAF from the file; since the EAF is inverted for some of the SNPs (for the lead SNP of *STX6*, 0.42 for A in the GWAS versus 0.57 in 1000G EUR), one scenario uses 1 − EAF. **Correction of 2026-12-23:** the column is not inverted for some of the SNPs; it is the MAF throughout the file. The risk allele is G at *STX6* (the minor allele, 0.42: the value we used was right) and T at *GAL3ST1* (the major allele, 0.68: we used 0.32). The "risk allele checked" scenario fixes this.
 - Loci on different chromosomes, Hardy-Weinberg, multiplicative model, exact enumeration of the 27 genotypes; relative risk normalized to mean 1 in the population.
 - Lifetime risk of sCJD: 1 in 7,000 (range 1/5,000 to 1/10,000). Base: 5,212 deaths from prion disease in the US in 2003–2015 (Maddox 2020, PMID 31757870) out of about 32 million deaths in the period yields ≈1 in 6,200 for all prion diseases; 80–85% are sporadic. This is our approximation, not a published figure.
 - Hypothetical trial: people aged 65 and older, 5 years of follow-up, intervention that cuts risk by half (HR 0.5, optimistic), α 0.05, 80% power, 1:1 allocation, events by Schoenfeld's formula (65 events). Incidence from age 65 onwards: 5.9 per million per year (all prion diseases, Maddox 2020) × 0.85.
@@ -21,6 +21,7 @@
 | Main (129 + *STX6* + *GAL3ST1*) | 0.63 | 2.1 | 1 in 3,400 | 1.7 million |
 | Betas shrunk 25% | 0.63 | 1.9 | 1 in 3,600 | 1.8 million |
 | Risk allele inverted (1 − EAF) | 0.63 | 2.0 | 1 in 3,500 | 1.8 million |
+| Risk allele checked against 1000G (correction of 2026-12-23) | 0.63 | 2.0 | 1 in 3,400 | 1.7 million |
 | Codon 129 only | 0.61 | 1.6 | 1 in 4,400 | 2.2 million |
 | Generous ceiling (129 doubled + chr16) | 0.71 | 3.0 | 1 in 2,400 | 1.2 million |
 | No selection (general population 65+) | 0.50 | 1 | 1 in 7,000 | 3.5 million |
@@ -36,7 +37,7 @@ In the top 10% of risk, mean RR is 1.8 (17.7% of cases); in the top 25%, 1.6 (39
 
 ## Limitations
 
-- Codon 129 risks come from a model fitted to z-scores from the same GWAS, not from published genotype counts; the "generous ceiling" scenario covers a much larger effect.
+- Codon 129 risks come from a model fitted to z-scores from the same GWAS, not from published genotype counts; the "generous ceiling" scenario covers a much larger effect. **Update of 2026-12-23:** with the published counts of Bishop 2009 the conclusion holds ([`../onda3_codon129_contagens/`](../onda3_codon129_contagens/RELATORIO.md), in Portuguese).
 - European ancestry only. Rare *PRNP* variants are not included (they define genetic disease, a different population).
 - Lifetime risk and incidence are US approximations; we ignore competing mortality and fine age structure.
 - The calculation covers only the modeled loci. Undiscovered common loci could concentrate risk further; nothing here excludes that, and the current GWAS (4,110 cases) has limited power for small effects.
