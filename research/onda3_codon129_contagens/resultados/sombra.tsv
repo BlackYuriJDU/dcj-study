@@ -1,0 +1,7 @@
+controles	alvo	previsto	IC95_inf	IC95_sup	observado_no_GWAS	dentro
+controles somados	z aditivo do rs1799990 (Val)	-6.74761	-14.7295	1.86961	-7.90484	sim
+controles somados	|z| do modelo heterozigoto	26.5613	20.1417	32.6729	24.7952	sim
+só UK DNA	z aditivo do rs1799990 (Val)	-1.20165	-11.9645	9.38562	-7.90484	sim
+só UK DNA	|z| do modelo heterozigoto	27.4913	18.1425	36.4754	24.7952	sim
+só doadores escoceses	z aditivo do rs1799990 (Val)	-8.08415	-16.2808	0.686611	-7.90484	sim
+só doadores escoceses	|z| do modelo heterozigoto	26.3318	19.7144	32.6128	24.7952	sim

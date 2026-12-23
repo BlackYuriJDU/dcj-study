@@ -1,0 +1,12 @@
+item	artigo	repositorio	bate
+STX6: SNPs com p ≤ 5e-8	23	23	sim
+STX6: tamanho do conjunto credível de 95%	22	22	sim
+STX6: maior probabilidade posterior (%)	5.7	5.8	sim
+GAL3ST1: SNPs com p ≤ 5e-8	2	2	sim
+GAL3ST1: probabilidade de rs2267158 (%)	57.8	57.8	sim
+GAL3ST1: probabilidade de rs2267161 (%)	42.2	42.2	sim
+PRNP: SNPs com p ≤ 5e-8	16	16	sim
+PRNP: tamanho do conjunto credível de 95%	4	4	sim
+PRNP: maior probabilidade posterior (%)	29.8	29.8	sim
+PRNP: menor probabilidade no conjunto (%)	18.3	18.3	sim
+STX6 × oligodendrócito (Bryois): PP.H4 (%)	97.7	97.8	sim

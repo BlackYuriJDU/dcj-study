@@ -14,38 +14,49 @@ FIGS.mkdir(parents=True, exist_ok=True)
 # ---------- Manhattan (p<1e-4 para legibilidade; leads destacados) ----------
 LOCI = {"PRNP": ("20", 4_672_307), "GAL3ST1": ("22", 30_950_360),
         "STX6": ("1", 180_961_245)}
-xs, ys, cs, labels = [], [], [], []
-offset, chr_max, cores = 0, {}, ["#2563eb", "#7c3aed"]
+cores = ["#2563eb", "#7c3aed"]
 import sys as _sys
 _sys.path.insert(0, str(BASE / "lib"))
 from gwas_fonte import exigir_gwas  # noqa: E402  (mensagem clara se o GWAS faltar)
+
+
+def deslocamentos(pontos):
+    """{cromossomo: início no eixo x}, na ordem 1..22, X; não depende da ordem do arquivo (o do GWAS vem por p, não por posição)."""
+    maior = {}
+    for chrom, pos, _ in pontos:
+        maior[chrom] = max(maior.get(chrom, 0), pos)
+    inicio, soma = {}, 0
+    for chrom in sorted(maior, key=lambda k: (0, int(k)) if k.isdigit() else (1, k)):
+        inicio[chrom] = soma
+        soma += maior[chrom] + 5_000_000
+    return inicio
+
+
+pontos = []
 with gzip.open(exigir_gwas(), "rt") as fh:
-    hdr = fh.readline().split("\t")
-    c = {n: i for i, n in enumerate(h) for h in [hdr]}[  # noqa
-        "p_value"] if False else {n: i for i, n in enumerate(hdr)}
-    c_chr, c_pos = c["chromosome"], c["base_pair_location"]
-    atual, off = None, 0
+    c = {n: i for i, n in enumerate(fh.readline().rstrip("\n").split("\t"))}
     for line in fh:
         f = line.split("\t")
         p = float(f[c["p_value"]])
-        if p >= 1e-4:
-            continue
-        chrom, pos = f[c_chr], int(f[c_pos])
-        if chrom != atual:
-            atual, off = chrom, chr_max.get(chrom, offset)
-        x = pos + off
-        xs.append(x); ys.append(-math.log10(p))
-        cs.append(cores[ord(chrom[-1]) % 2])
-        chr_max[chrom] = max(chr_max.get(chrom, 0), x + 1e6)
+        if p < 1e-4:
+            pontos.append((f[c["chromosome"]], int(f[c["base_pair_location"]]), p))
+inicio = deslocamentos(pontos)
+ordem = {k: i for i, k in enumerate(inicio)}
+xs = [pos + inicio[k] for k, pos, _ in pontos]
+ys = [-math.log10(p) for *_, p in pontos]
+cs = [cores[ordem[k] % 2] for k, *_ in pontos]
 fig, ax = plt.subplots(figsize=(12, 5))
 ax.scatter(xs, ys, c=cs, s=4, alpha=0.6)
 ax.axhline(-math.log10(5e-8), ls="--", c="#dc2626", lw=1)
-ax.text(1, -math.log10(5e-8) + 0.15, "GWS 5×10⁻⁸", c="#dc2626", fontsize=8)
+ax.text(max(xs) * 0.4, -math.log10(5e-8) + 0.15, "GWS 5×10⁻⁸", c="#dc2626", fontsize=8)
 for nome, (chrom, pos) in LOCI.items():
-    x = pos + chr_max.get(chrom, 0) - 1e6
-    ax.annotate(nome, (x, 9.2), fontsize=10, weight="bold",
-                ha="center", c="#111111")
-ax.set_xlabel("Genoma (GRCh37)"); ax.set_ylabel("−log10(p)")
+    x = pos + inicio[chrom]
+    topo = max(y for y, (k, q, _) in zip(ys, pontos) if k == chrom and abs(q - pos) < 100_000)
+    ax.annotate(nome, (x, topo + 0.3), fontsize=10, weight="bold", ha="center", c="#111111")
+ax.set_ylim(top=max(ys) + 1)
+fins = [*list(inicio.values())[1:], max(xs)]
+ax.set_xticks([(a + b) / 2 for a, b in zip(inicio.values(), fins)], list(inicio), fontsize=7)
+ax.set_xlabel("Cromossomo (GRCh37)"); ax.set_ylabel("−log10(p)")
 ax.set_title("GWAS sCJD — GCST90001389 (p<10⁻⁴ exibidos; QC independente)")
 fig.tight_layout(); fig.savefig(FIGS / "manhattan_gwas.png", dpi=150); plt.close(fig)
 

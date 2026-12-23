@@ -57,6 +57,7 @@ O Open Targets 26.12 dá o mesmo quadro por outro método (COLOC_PIP_ECAVIAR): H
 
 - O bloco estimulado foi definido depois de ver o Open Targets, então não é confirmatório. O bloco naive era pré-definido e deu nulo.
 - O coloc ABF supõe uma variante causal; o 1q25 pode ter mais de uma (ver issue #10, coloc.susie).
+- **Sensibilidade não declarada antes (23/12/2026).** O ABF supõe desvio-padrão 1 para a expressão. Com o desvio estimado (0,63), o Nedelec Salmonella passa de 0,64 a 0,92. A leitura não muda: com vários sinais por traço ele vira H3 (§5b). Conta em `../onda3_stx6_r8/resultados/pos_plano_sdy.tsv`.
 - O Fairfax é microarray de uma sonda; o Nedelec é RNA-seq. Os n são de 163 a 420.
 - No Fairfax naive, PP.H3 = 1,00 mostra um eQTL de STX6 de outra variante no repouso, o que precisa de explicação (troca de variante com o estímulo, ou LD).
 - O offset b38→b37 constante (−30.864) foi validado para a região de STX6 no pipeline principal.
@@ -149,6 +150,9 @@ O §5c foi conferido às cegas (14/12/2026, `verificacao/05-stx6-fairfax-condici
 4. Conferir no Claude Science, às cegas, a tabela do §3. Feito (§6).
 5. Fairfax IFNγ 24 h: separar os dois sinais com LD da própria amostra ou com análise condicional, já que o resultado depende do filtro de pureza. Condicional feito (§5c): continua sem resposta; falta LD da própria amostra.
 6. Interação genótipo × estímulo com dados individuais do Fairfax (expressão e genótipos; conferir o acesso), que dariam o teste pareado no lugar do EP conservador do §5c.
+
+**Atualização de 23/12/2026:** com o eQTL Catalogue r8 e plano fixado antes, o sentido no LPS precoce replica fora do Fairfax, a colocalização
+fica sem resposta e o eQTL do repouso se confirma em RNA-seq ([`../onda3_stx6_r8/`](../onda3_stx6_r8/RELATORIO.md)).
 
 ## 8. Reprodução
 

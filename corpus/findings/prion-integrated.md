@@ -15,14 +15,14 @@ Quais alvos priônicos sobrevivem à interseção entre genética humana (GWAS) 
 ## O que está sugerido
 
 - A direção GWAS × expressão é compatível; a colocalização do STX6 foi recalculada na v0.5: **PP.H4 = 0.9796** na meta de 5 coortes (2.156 amostras pela metadata r8; ~2.009 estimadas pela MAF dos arquivos), 0.8277 com p12 = 1e-6, e o `coloc.abf` real concorda a 1.83e-15 (`dcj-gwas:claim:007`; `dcj-gwas:coloc:meta_h4` = 0.9796). O resultado **está ingerido no corpus** e sustenta uma variante causal compartilhada sob o modelo de um sinal por traço. Não é mediação, não é descoberta nova, e cobre só o STX6 (não PRNP nem GAL3ST1). A divisão H3/H4 depende de p12; o GTEx sozinho é inconclusivo; a colocalização não mostra que a expressão esteja no caminho causal.
-- STX6 tem massa posterior concentrada em um cluster de LD (`dcj-gwas:claim:002`; `dcj-gwas:finemap:STX6_posterior` = 90.5), o que não é probabilidade causal nem colocalização.
+- STX6 tem massa posterior concentrada em um cluster de LD (`dcj-gwas:claim:002`; `dcj-gwas:finemap:STX6_posterior` = 98.1), o que não é probabilidade causal nem colocalização.
 - A interseção GWAS × perturbação foi calculada em B2 e é **nominal**: 1 gene (PRNP), justamente o readout da tela de CAD5. Não é priorização útil (`prion-integrated:claim:001`).
 - A convergência transferível é de **via**, não de gene: âncora GPI (15/21 dos positivos core), N-glicosilação e proteostase de ER (HSPA5/BiP). Isso descreve como a célula regula PrP de superfície, não o que causa DCJ.
 
 ## O que não está sustentado
 
 - “PRNP estável” (`gse160208:claim:003`; `gse160208:gene:PRNP` = -0.42, sem FDR no recorte).
-- STX6 90,5% como probabilidade causal: é massa posterior de um cluster de LD, não probabilidade causal (`dcj-gwas:claim:002`). A colocalização (`dcj-gwas:claim:007`; PP.H4 = 0.98) é evidência separada e **não é mediação**.
+- STX6 98,1% como probabilidade causal: é massa posterior de um cluster de LD, não probabilidade causal (`dcj-gwas:claim:002`). A colocalização (`dcj-gwas:claim:007`; PP.H4 = 0.98) é evidência separada e **não é mediação**.
 - miRNA como biomarcador clínico pronto (`gse140069:claim:005`).
 - A tabela de n por estrato de MAF do preprint e a do relatório de lambda descrevem a mesma amostra sistemática de 1 em 10 (631,449 variantes) e coincidem após a correção de 2026-11-01 (`dcj-gwas:claim:006`).
 
@@ -84,7 +84,7 @@ Quais alvos priônicos sobrevivem à interseção entre genética humana (GWAS) 
 | `dcj-gwas:replication:3of3` | 3 | `dcj-gwas:replication:3of3` |
 | `dcj-gwas:coloc:meta_h4` | 0.9796 | `dcj-gwas:coloc:meta_h4` |
 | `dcj-gwas:coloc:meta_n` | 390 | `dcj-gwas:coloc:meta_n` |
-| `dcj-gwas:finemap:STX6_posterior` | 90.5 | `dcj-gwas:finemap:STX6_posterior` |
+| `dcj-gwas:finemap:STX6_posterior` | 98.1 | `dcj-gwas:finemap:STX6_posterior` |
 | `gse160208:gene:PRNP` | -0.42 | `gse160208:gene:PRNP` |
 | `gse140069:mir93:q_filtered` | 0.048 | `gse140069:mir93:q_filtered` |
 | `cad5-ko:core:gpi_positive` | `15/21` | `cad5-ko:core:gpi_positive` |

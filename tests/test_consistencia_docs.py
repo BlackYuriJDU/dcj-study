@@ -58,7 +58,7 @@ def test_relatorios_de_coloc_nao_citam_o_resultado_da_formula_antiga():
 def test_validacao_eur_existe():
     txt = ler("pipeline/reports/relatorio_finemap_loci_EUR.md")
     assert "phase_3:EUR" in txt
-    assert "90.5%" in txt, "massa STX6 (90.5%) ausente no run EUR"
+    assert "98.1%" in txt, "massa STX6 (98.1%) ausente no run EUR"   # recalculada em tests/test_finemap_ld.py
 
 
 def test_offset_genomico_verificado_sem_exagero():

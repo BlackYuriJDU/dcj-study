@@ -120,7 +120,7 @@ def test_meta_ivw_bate_com_numpy():
     assert m["beta"] == pytest.approx(beta, rel=1e-12)
     assert m["se"] == pytest.approx(float(np.sqrt(1 / w.sum())), rel=1e-12)
     assert m["Q"] == pytest.approx(q, rel=1e-10)
-    assert m["p_Q"] == pytest.approx(float(chi2.sf(q, 4)), rel=1e-9)
+    assert m["p_Q"] == pytest.approx(float(chi2.sf(q, 4)), rel=1e-9, abs=0)
     assert m["I2"] == pytest.approx(max(0.0, (q - 4) / q), rel=1e-10)
 
 
@@ -265,7 +265,7 @@ def test_meta_real_por_variante_completa(eqtl_real):
     assert lead["I2"] == pytest.approx(0.484, abs=5e-4)
     assert lead["beta"] / lead["se"] == pytest.approx(-14.37, abs=5e-3)
     assert H.p_de_z(lead["beta"] / lead["se"]) == pytest.approx(7.60e-47,
-                                                                rel=5e-3)
+                                                                rel=5e-3, abs=0)
 
 
 def test_indel_normalizado_nao_perde_variantes(eqtl_real):

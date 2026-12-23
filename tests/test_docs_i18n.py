@@ -33,7 +33,7 @@ GUIAS = {
 
 # Números centrais, já normalizados (ponto decimal, sem separador de milhar).
 NUMEROS_README = ["6314492", "1.62", "6.18", "7.51", "1.0587", "0.0156",
-                  "90.5", "2009", "0.98", "0.83", "441", "742"]
+                  "98.1", "2009", "0.98", "0.83", "441", "742"]
 NUMEROS_CIENTISTAS = NUMEROS_README[:-4] + [
     "0.9796", "0.8277", "0.9600", "7.60", "9.74", "4110", "13569", "441", "742"]
 NUMEROS_CONVIDADOS = ["2009", "0.98"]
@@ -149,7 +149,7 @@ def test_guias_nao_apresentam_colocalizacao_como_causa(lang):
 # ------------------------------------------------------------------ contagem
 # Testes do núcleo (fora de tests/test_censo_*.py). Sobe junto com a contagem
 # anunciada nos READMEs e guias; `make contagem` atualiza os dois juntos.
-NUCLEO_ESPERADO = 403
+NUCLEO_ESPERADO = 443
 
 
 def test_contagem_de_testes_anunciada_e_real():
@@ -199,9 +199,10 @@ def test_contagem_de_testes_anunciada_e_real():
 
 @pytest.mark.parametrize("lang", list(GUIAS))
 def test_contagem_modulos_pytest_nos_guias_dev(lang):
+    """Sem os test_censo_*.py: um PR de dataset do censo acrescenta um e não pode editar os guias (gate_censo.py)."""
     txt = ler(guia(lang, "devs"))
-    m = re.search(r"\| `tests/` \| (\d+) (?:pytest modules|módulos de pytest) \|", txt)
+    m = re.search(r"\| `tests/` \| (\d+) (?:pytest modules|módulos de pytest), ", txt)
     assert m, f"contagem de módulos em {guia(lang, 'devs')} não encontrada"
     anunciado = int(m.group(1))
-    real = len(list((BASE / "tests").glob("test_*.py")))
-    assert anunciado == real, f"{guia(lang, 'devs')} anuncia {anunciado} módulos; real é {real}"
+    real = sum(not p.name.startswith("test_censo_") for p in (BASE / "tests").glob("test_*.py"))
+    assert anunciado == real, f"{guia(lang, 'devs')} anuncia {anunciado} módulos; real é {real}. Rode `make contagem`."

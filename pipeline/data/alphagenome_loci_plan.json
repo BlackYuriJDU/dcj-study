@@ -7,9 +7,9 @@
     "source": "alphagenome/models/v1/dna_client.py:create() na wheel 0.10.0"
   },
   "platform": {
-    "python": "3.14.6",
-    "machine": "ARM64",
-    "system": "Windows",
+    "python": "3.13.18",
+    "machine": "x86_64",
+    "system": "Linux",
     "jax_installed": false,
     "grpcio_installed": false,
     "verdict": "plataforma sem suporte: nem jax/jaxlib nem grpcio publicam wheels para Windows ARM64 + Python 3.14, e nao ha WSL nesta maquina. Nao e bloqueio de credencial; e de runtime."
@@ -76,7 +76,7 @@
         "alt": "A"
       },
       "gwas_p": "7.51e-09",
-      "note": "Cluster de LD concentrado (posterior 90,5% em r2>=0.8); a lead nao e necessariamente a variante funcional."
+      "note": "Cluster de LD concentrado (posterior 98,1% em r2>=0.8); a lead nao e necessariamente a variante funcional."
     },
     {
       "locus": "GAL3ST1",

@@ -10,7 +10,7 @@ Validadores do corpus. Se qualquer um falhar, o release não sai. Implementado e
 | `study` | `study_id` existe no INDEX | id órfão |
 | `track` | `public|simulated|real` | valor inválido |
 | `evidence` | `evidence_id` resolve para `source_path:source_line` + hash | id não resolve |
-| `numbers` | todo número citado está em `numbers.json` | número sem `evidence_id` |
+| `numbers` | todo número citado está em `numbers.json`, na evidência e na linha citada da fonte | número sem `evidence_id`, diferente da evidência ou ausente da linha (exceção declarada em `derived`) |
 | `claims` | todo claim tem evidência | claim vazio |
 | `license` | fonte restrita não tem payload | payload NC/GPL/restrito |
 | `public-face` | release não inclui arquivos privados | arquivo proibido presente |

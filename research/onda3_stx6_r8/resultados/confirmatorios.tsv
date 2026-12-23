@@ -1,0 +1,4 @@
+teste	z	p_unicaudal	p_Holm	b_SD	ep_SD	IC95_inf	IC95_sup	Q_p	CS_eQTL	coloc_susie	abf_H3	abf_H4	lambda_LD	veredito
+T1	-3.744	9.07e-05	0.000181	-0.380	0.101	-0.579	-0.181	NA	nenhum	NA	0.095	0.769	0.010	sentido replica, colocalização sem resposta
+T2	-4.558	2.58e-06	7.75e-06	-0.356	0.078	-0.508	-0.203	0.914	181002479,13,não	1.000,0.000,181002479	0.999	0.000	0.004	sentido replica por outro sinal
+T3	-2.683	0.00365	0.00365	-0.464	0.173	-0.802	-0.125	NA	nenhum	NA	0.038	0.059	0.004	sentido replica

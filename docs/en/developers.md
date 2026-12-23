@@ -67,7 +67,7 @@ There is exactly one implementation; a test fails if any script defines its own 
 
 ```bash
 make install            # python3 -m venv .venv && pip install -r requirements.txt
-make test               # pytest tests/ -q -rs  (403 tests + census tests)
+make test               # pytest tests/ -q -rs  (443 tests + census tests)
 make dados-gwas         # obter_gwas.py: 188 MB download, MD5 check
 make relatorios-offline # versioned data only, no network
 make relatorios-gwas    # needs the GWAS file, no network
@@ -101,7 +101,7 @@ Pinned dependencies (`requirements.txt`): openpyxl, matplotlib, reportlab, pysam
 | `pipeline/reports/` | Generated Markdown reports and `figuras/` |
 | `pipeline/data/` | Small derived data, provenance tables, checksums |
 | `pipeline/acceptance/` | Deterministic acceptance checks any session can rerun |
-| `tests/` | 29 pytest modules |
+| `tests/` | 30 pytest modules, census tests apart |
 | `corpus/` | Studies, claims, findings, evidence, `numbers.json`, release manifest, validators |
 
 ## 6. Contributing

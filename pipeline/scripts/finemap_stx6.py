@@ -92,7 +92,7 @@ def main() -> None:
           "  esperada (coortes maiores em 2025).",
           "- PRNP: o sinal regional inclui o gene do príon; interpretação biológica",
           "  (códon 129) pertence à literatura, não a este arquivo."]
-    destino = REPORTS / "relatorio_finemap_loci.md"
+    destino = REPORTS / "relatorio_finemap_descritivo.md"   # relatorio_finemap_loci.md é do finemap_ld.py
     destino.write_text("\n".join(L), encoding="utf-8")
     print(f"[ok] {destino}")
     for nome, recs in resultados.items():

@@ -52,7 +52,9 @@ for (const c of picked) {
   let status = "ok";
   let detail = "";
   try {
-    const out = execFileSync(c.command[0], c.command.slice(1), {
+    const venv = path.join(ROOT, ".venv", "bin", "python");
+    const prog = c.command[0] === "python" && fs.existsSync(venv) ? venv : c.command[0];
+    const out = execFileSync(prog, c.command.slice(1), {
       cwd: ROOT,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"],

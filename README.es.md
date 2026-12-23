@@ -41,11 +41,11 @@ Las mismas tres guías existen en [English](docs/en/) y [Português](docs/pt-BR/
 | Variantes del GWAS analizadas | 6,314,492 (0 malformadas) |
 | Loci publicados reproducidos | 3/3 — PRNP (p = 1.62×10⁻¹⁵), GAL3ST1 (6.18×10⁻¹⁰), STX6 (7.51×10⁻⁹) |
 | Inflación genómica (λGC) | 1.0587; gradiente entre estratos de MAF 0.0156 |
-| Fine-mapping de STX6 (masa del clúster líder, r² ≥ 0.8) | 90.5% (paneles ALL y EUR) |
+| Fine-mapping de STX6 (masa del clúster líder, r² ≥ 0.8) | 98.1% (paneles ALL y EUR) |
 | Colocalización STX6 × eQTL cerebral (5 cohortes; 2,009 muestras) | **PP.H4 = 0.98** con los priors por defecto de `coloc`; 0.83 con p12 = 1e-6 |
 | Expresión cerebral (GSE160208) | 441 de 742 genes estimables con FDR < 0.05 |
 | miARN en sangre (GSE140069) | 89 → 1 significativo tras ajustar por edad, sexo y RIN |
-| Pruebas | 403 del núcleo (pruebas del censo en `research/censo/` contadas aparte), ninguna omitida en CI |
+| Pruebas | 443 del núcleo (pruebas del censo en `research/censo/` contadas aparte), ninguna omitida en CI |
 
 **Colocalización no es mediación.** PP.H4 = 0.98 respalda una variante causal compartida entre el riesgo de ECJ y la expresión de STX6, bajo un modelo de una sola variante causal. No demuestra que la expresión de STX6 cause la enfermedad, y reproduce —no descubre— lo que Jones et al. (2020) y Küçükali et al. (2025) ya publicaron.
 
@@ -61,8 +61,8 @@ Análisis nuevos posteriores a la v0.5, todavía fuera del preprint. Cada uno fu
 |---|---|---|
 | ¿La señal de PRNP va más allá del codón 129? | Sin segunda señal detectable: todo el locus se ajusta a un efecto solo genotípico del codón 129 (segundo SNP libre, p empírico 0,78) | [`research/onda2_prnp`](research/onda2_prnp/RELATORIO.md) |
 | ¿La colocalización con eQTL de PRNP en tejidos periféricos indica mediación por la expresión? | No: allí el eQTL de PRNP es el propio haplotipo del codón 129; en el cerebro el codón 129 no es eQTL de PRNP | ídem |
-| ¿Más expresión de PRNP en el cerebelo (variante independiente del 129) aumenta el riesgo? | Sin evidencia de aumento: OR 0,93 a 0,94 por DE, p 0,07 a 0,11 condicional al 129. Hipótesis, no hallazgo | ídem |
-| ¿La señal de riesgo en STX6 colocaliza con la expresión de STX6 en células mieloides? | En reposo, no (7 conjuntos, PP.H4 ≤ 0,14). El coloc de una señal sugería que sí en monocitos y macrófagos **estimulados** (dos estudios), con el alelo de riesgo **disminuyendo** STX6, lo opuesto al cerebro. Admitiendo varias señales por rasgo (SuSiE), solo los monocitos con LPS (un estudio) siguen colocalizando (PP.H4 0,96). Esto se mantiene en las 24 configuraciones de SuSiE probadas ([nota](research/onda2_stx6/nota/NOTA.md)). En un estudio independiente de monocitos (Kim-Hellmuth 2017, n 134), el alelo de riesgo también reduce STX6 tras LPS (z −2,64; ese sentido supone que la pendiente es por alelo menor, lo que los archivos no dicen, y se invertiría con la codificación opuesta), pero la colocalización queda sin respuesta allí (sin conjunto creíble; poder 0,43, fijado antes de leer los datos). El análisis condicional sugiere un eQTL de respuesta transitorio: quitada la señal del reposo, el efecto del líder no se detecta en reposo, es claro tras 2 h de LPS y menor (indistinguible de cero) a las 24 h (post hoc; la prueba sin condicionar, con regla fijada antes, es inconclusa) | [`research/onda2_stx6`](research/onda2_stx6/RELATORIO.md) |
+| ¿Más expresión de PRNP en el cerebelo (variante independiente del 129) aumenta el riesgo? | Sin evidencia de aumento: OR 0,93 a 0,94 por DE, p 0,07 a 0,11 condicional al 129. Hipótesis, no hallazgo. La variante también baja genes vecinos (SLC23A2, RASSF2, PRND), así que el OR no puede leerse como efecto de la expresión de PRNP ([informe](research/onda3_prnp_vizinhos/RELATORIO.md)) | ídem |
+| ¿La señal de riesgo en STX6 colocaliza con la expresión de STX6 en células mieloides? | En reposo, no (7 conjuntos, PP.H4 ≤ 0,14). El coloc de una señal sugería que sí en monocitos y macrófagos **estimulados** (dos estudios), con el alelo de riesgo **disminuyendo** STX6, lo opuesto al cerebro. Admitiendo varias señales por rasgo (SuSiE), solo los monocitos con LPS (un estudio) siguen colocalizando (PP.H4 0,96). Esto se mantiene en las 24 configuraciones de SuSiE probadas ([nota](research/onda2_stx6/nota/NOTA.md)). En un estudio independiente de monocitos (Kim-Hellmuth 2017, n 134), el alelo de riesgo también reduce STX6 tras LPS (z −2,64; los archivos no dicen la codificación del alelo, y la versión de los mismos datos en el eQTL Catalogue confirma el sentido), pero la colocalización queda sin respuesta allí (sin conjunto creíble; poder 0,43, fijado antes de leer los datos). El análisis condicional sugiere un eQTL de respuesta transitorio: quitada la señal del reposo, el efecto del líder no se detecta en reposo, es claro tras 2 h de LPS y menor (indistinguible de cero) a las 24 h (post hoc; la prueba sin condicionar, con regla fijada antes, es inconclusa). Con un plan fijado antes de los datos, el sentido se replica en macrófagos de iPSC con LPS durante 6 h (n 188, z −3,74), pero la colocalización queda otra vez sin respuesta (PP.H4 0,77) ([informe](research/onda3_stx6_r8/RELATORIO.md)) | [`research/onda2_stx6`](research/onda2_stx6/RELATORIO.md) |
 
 El análisis de células estimuladas se eligió después de ver Open Targets, así que es exploratorio; colocalización no es mediación.
 
@@ -77,7 +77,7 @@ Python 3.12+ y cerca de 1 GB de disco.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + requirements.txt con versiones fijadas
-make test                    # 403 pruebas + pruebas del censo; el CI falla si alguna se omite
+make test                    # 443 pruebas + pruebas del censo; el CI falla si alguna se omite
 make dados-gwas              # descarga el GWAS (188 MB) y verifica el MD5
 make relatorios-offline      # análisis de cerebro y sangre, sin red
 make relatorios-gwas         # control de calidad del GWAS y colocalización

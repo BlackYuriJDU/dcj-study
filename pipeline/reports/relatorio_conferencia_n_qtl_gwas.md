@@ -1,6 +1,6 @@
 # Conferência dos n dos eQTL e da consistência interna do GWAS
 
-Gerado em 2026-12-13 por `pipeline/scripts/confere_n_qtl_e_gwas.py`.
+Gerado em 2026-12-23 por `pipeline/scripts/confere_n_qtl_e_gwas.py`.
 Nenhum dos dois achados muda o PP.H4 principal do STX6; ambos mudam o que se pode afirmar sobre os dados de entrada.
 
 ## 1. Quantos indivíduos geraram cada cache de eQTL
@@ -48,24 +48,26 @@ Linhas: 6.314.492 · malformadas ou com OR/IC/EP ≤ 0: 0.
 
 Leitura: β, EP e p vêm de um mesmo modelo; OR e IC vêm de outro (provavelmente de outra etapa ou ajuste da meta-análise original). Nos sinais fortes as duas rotas concordam em direção. O pipeline usa só β e EP, então nenhuma análise do repositório é afetada; quem usar OR/IC deste arquivo deve saber que eles não reproduzem o p_value.
 
-### effect_allele_frequency × 1000 Genomes EUR (janela do STX6)
+### effect_allele_frequency é a MAF
+
+No arquivo inteiro, 0 das 6.314.492 variantes têm valor acima de 0,5: a coluna traz a frequência do alelo menos comum, não a do alelo de efeito. Até 23/12/2026 este relatório chamava isso de "EAF trocada" em parte das variantes. Conferência com o 1000 Genomes EUR na janela do STX6:
 
 Variantes do GWAS na janela: 411; casadas com o painel (503 EUR, GRCh37) pelos dois alelos: 388.
 
-| EAF comparada à frequência do alelo de efeito no painel | variantes | sinal de z coerente com o LD do líder | incoerente |
+| Valor comparado à frequência do alelo de efeito no painel | variantes | sinal de z coerente com o LD do líder | incoerente |
 |---|---|---|---|
 | bate | 272 | 41 | 0 |
 | bate com a do OUTRO alelo | 47 | 23 | 0 |
 | ambígua (alelo de efeito com frequência 0,4–0,6 no painel) | 69 | 43 | 0 |
 | não bate com nenhum | 0 | 0 | 0 |
 
-Exemplos de EAF trocada: 180.961.121 G>A: EAF 0.303, painel 0.679; 180.957.130 C>A: EAF 0.303, painel 0.679; 180.956.195 T>C: EAF 0.303, painel 0.679.
+Exemplos em que o alelo de efeito é o mais comum: 180.961.121 G>A: coluna 0.303, painel 0.679; 180.957.130 C>A: coluna 0.303, painel 0.679; 180.956.195 T>C: coluna 0.303, painel 0.679.
 
-Teste de sinal: para variantes com |r| ≥ 0,3 com o líder (chr1:180.961.245, z = -5.78) e |z| ≥ 2, o sinal de z × z_líder deve ser o sinal de r (r calculado com as dosagens do alelo de efeito). Nenhuma variante testada é incoerente, inclusive as 23 de EAF trocada que passam no filtro (das 47; as demais não são testadas). O teste é relativo ao líder: inverter todos os β não o mudaria, então ele não prova a orientação absoluta nem identifica a causa da troca de EAF; mostra só que as variantes testadas têm sinal coerente com o líder. A MAF não muda com a troca, então os λ por faixa de MAF não são afetados, e a colocalização usa só β e EP. No locus PRNP a mesma troca aparece em 276 variantes (achado da conferência cega 01).
+Teste de sinal: para variantes com |r| ≥ 0,3 com o líder (chr1:180.961.245, z = -5.78) e |z| ≥ 2, o sinal de z × z_líder deve ser o sinal de r (r calculado com as dosagens do alelo de efeito). Nenhuma variante testada é incoerente, inclusive as 23 de alelo de efeito comum que passam no filtro (das 47; as demais não são testadas). O teste é relativo ao líder: inverter todos os β não o mudaria, então ele não prova a orientação absoluta; mostra só que as variantes testadas têm sinal coerente com o líder. Como a coluna é a MAF, os λ por faixa de MAF não são afetados, e a colocalização usa só β e EP. No locus PRNP o mesmo acontece em 276 variantes (achado da conferência cega 01).
 
 ## O que fazer com isso
 
 - Citar a meta cerebral do STX6 como 2.009 amostras estimadas pela MAF dos arquivos (2.156 pela metadata r8).
 - Não usar OR/IC nem EAF deste GWAS para orientar alelos ou calcular z; usar β e EP.
 - Quando as sumstats r8 (GTEx v10) do GTEx forem publicadas, baixar de novo e refazer a meta: os SHA-256 da proveniência denunciam a troca.
-- Avisar os mantenedores do GWAS Catalog (EAF trocada; OR/IC inconsistentes com p) — só com aprovação do Arthur, que envia.
+- Avisar os mantenedores do GWAS Catalog (a coluna de EAF traz a MAF; OR/IC inconsistentes com p) — só com aprovação do Arthur, que envia.

@@ -103,7 +103,8 @@ def welch(xs: list[float], ys: list[float]):
     v1 = sum((x - m1) ** 2 for x in xs) / (n1 - 1)
     v2 = sum((y - m2) ** 2 for y in ys) / (n2 - 1)
     se2 = v1 / n1 + v2 / n2
-    if se2 == 0:
+    # max == min, não se2 == 0: com arredondamento, uma linha constante tem se2 ~ 1e-31 e daria um p falso
+    if se2 == 0 or (max(xs) == min(xs) and max(ys) == min(ys)):
         return None            # variância nula nos dois grupos: não estimável
     t = (m1 - m2) / math.sqrt(se2)
     df = se2 ** 2 / ((v1 / n1) ** 2 / (n1 - 1) + (v2 / n2) ** 2 / (n2 - 1))

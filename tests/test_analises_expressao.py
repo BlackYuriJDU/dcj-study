@@ -100,7 +100,7 @@ def test_fdr_bate_com_statsmodels(mirna):
     ms = sorted(mirna["pB"])
     q_ref = multipletests([mirna["pB"][m] for m in ms], method="fdr_bh")[1]
     for m, q in zip(ms, q_ref):
-        assert mirna["qB"][m] == pytest.approx(q, rel=1e-10)
+        assert mirna["qB"][m] == pytest.approx(q, rel=1e-10, abs=0)
 
 
 def test_contagens_no_universo_declarado_e_no_legado(mirna):
@@ -231,7 +231,7 @@ def test_welch_e_delta_batem_com_scipy(cerebro):
             continue
         xs, ys = [l[i] for i in g["CJD_FC"]], [l[i] for i in g["CT_FC"]]
         assert r["p"] == pytest.approx(
-            stats.ttest_ind(xs, ys, equal_var=False).pvalue, rel=1e-7)
+            stats.ttest_ind(xs, ys, equal_var=False).pvalue, rel=1e-7, abs=0)
         assert r["delta"] == pytest.approx(np.mean(xs) - np.mean(ys), abs=1e-12)
 
 
