@@ -1,0 +1,23 @@
+{
+ "traco": "trihexosilceramida_controle",
+ "n_pares": 1529,
+ "PP.H0": 0.0003,
+ "PP.H1": 0.9202,
+ "PP.H2": 0.0,
+ "PP.H3": 0.0703,
+ "PP.H4": 0.0092,
+ "PP.H4_p12_1e-6": 0.0009,
+ "lider_scjd": "rs2267158",
+ "z_scjd_lider": -6.19,
+ "lider_traco": "rs35103975",
+ "z_traco_lider": 3.33,
+ "mesmo_lider": false,
+ "variante_top_conjunta": "rs2267158",
+ "pos37_top": 30950360,
+ "z_scjd_top": -6.19,
+ "z_traco_top": -0.0,
+ "direcao_concordante": true,
+ "sem_par": 0,
+ "alelo_incompativel": 0,
+ "sem_beta": 0
+}
