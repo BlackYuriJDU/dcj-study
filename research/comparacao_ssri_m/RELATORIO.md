@@ -46,4 +46,4 @@ Nada disso diz algo sobre risco ou mecanismo; é a posição do polimorfismo na 
 
 - O teste é Welch por sonda, não o limma do ssri-m; os números da tabela não reproduzem os 2560 dele, só mostram o efeito de cada escolha.
 - As tabelas do ssri-m foram geradas com consultas ao vivo a bancos externos (STRING, UniProt, AlphaFold); as cópias aqui valem para o commit `303a2d8`.
-- Os dois pontos de método foram descritos ao autor do ssri-m numa issue no repositório dele (link a acrescentar quando publicada).
+- Os dois pontos de método foram descritos ao autor do ssri-m na issue [ssri-m#1](https://github.com/ssri-m/Systems-Biology-of-Creutzfeldt-Jakob-Disease/issues/1).
