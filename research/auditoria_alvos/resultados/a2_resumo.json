@@ -1,0 +1,40 @@
+{
+  "n_janelas": 10000,
+  "semente": 20261215,
+  "limiar_percentil": 0.05,
+  "zonas_excluidas_b38": {
+    "1": [
+      179974393,
+      181993146
+    ],
+    "20": [
+      3687183,
+      5703640
+    ],
+    "22": [
+      29554373,
+      31557308
+    ]
+  },
+  "n_genes_s4": 49,
+  "n_priorizados": 32,
+  "n_priorizados_fora_gws": 29,
+  "n_fora_gws_acima_do_fundo": 11,
+  "fora_gws_acima_do_fundo": [
+    "DCLK3",
+    "TRANK1",
+    "ACAA1",
+    "NCKIPSD",
+    "INKA1",
+    "PDIA4",
+    "ARL14EP",
+    "MPPED2",
+    "BMERB1",
+    "CA11",
+    "SIRPB1"
+  ],
+  "n_tier1_fora_gws": 14,
+  "n_tier1_fora_gws_acima_do_fundo": 4,
+  "n_fora_gws_abaixo_da_mediana": 2,
+  "sha256_gwas": "f2764609b9b552317efabc33d7162ccbadf6815a22f4ce9d4429e63f396f6b57"
+}

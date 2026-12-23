@@ -1,0 +1,6 @@
+rsid	chr	pos_b38	ref	alt	gene_proximo	locus	locus_no	tipo_locus	p_gwas	alelo_efeito	outro_alelo	or_ic95	alelo_risco
+rs3747957	1	180984717	A	G	STX6	STX6 Locus	G1	GWS	9.74198e-09	G	A	0.84 (0.8-0.88)	A
+rs1799990	20	4699605	A	G	PRNP	PRNP Locus	G2	GWS	2.683e-15	G	A	0.78 (0.74-0.83)	A
+rs2267161	22	30557308	C	T	GAL3ST1	GAL3ST1 Locus	G3	GWS	8.5986e-10	T	C	0.85 (0.81-0.9)	C
+rs9065	7	149003757	C	T	PDIA4	PDIA4 Locus	S1	Subthreshold	1.65907e-06	T	C	1.19 (1.12-1.27)	T
+rs6498552	16	15446044	T	G	BMERB1	BMERB1 Locus	S2	Subthreshold	5.74999e-08	G	T	0.83 (0.77-0.9)	T

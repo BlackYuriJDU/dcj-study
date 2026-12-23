@@ -35,3 +35,7 @@ bioRxiv-*.pdf
 # Execuções experimentais do poder (--nsim ≠ 200)
 pipeline/reports/poder_experimental/
 research/onda2_stx6/nota/dados_sonda/
+
+# Brutos grandes da auditoria de alvos e da F0b (baixados com MD5 conferido por script)
+research/auditoria_alvos/brutos/
+research/duracao_inicio/brutos/

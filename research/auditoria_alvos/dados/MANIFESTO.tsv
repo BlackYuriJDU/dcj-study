@@ -1,0 +1,3 @@
+arquivo	url	data	md5	sha256	nota
+awaf032_supplementary_data.zip	https://pmc-oa-opendata.s3.amazonaws.com/PMC12404779.1/awaf032_supplementary_data.zip	2026-12-15	6343b31ff98758af03eaebe7dd5dbf56	39a99970dfc7aed71ade7f88cb32b5b770d192cf9e980f309d9a10b4dd15b850	suplemento Küçükali 2025, CC-BY 4.0
+32949544-GCST90001389-EFO_1000656.h.tsv.gz	https://ftp.ebi.ac.uk/pub/databases/gwas/summary_statistics/GCST90001001-GCST90002000/GCST90001389/harmonised/32949544-GCST90001389-EFO_1000656.h.tsv.gz	2026-12-15	c31636c7d67332f7a5ffddbe4c9dc499	f2764609b9b552317efabc33d7162ccbadf6815a22f4ce9d4429e63f396f6b57	GWAS sCJD harmonizado GRCh38; MD5 = md5sum.txt do GWAS Catalog

@@ -1,0 +1,50 @@
+gene	ensg	chr	inicio_b38	fim_b38	tipo_gene	grupo_p_gwas	locus	locus_no	tipo_locus	score	tier
+VDAC1P4	ENSG00000235060	1	180434800	180435936	noncoding_genes	p5e8_smaller	STX6 Locus	G1	GWS	3	-
+KIAA1614	ENSG00000135835	1	180913154	180951614	protein_coding_genes	p5e8_smaller	STX6 Locus	G1	GWS	4	-
+STX6	ENSG00000135823	1	180972712	181023121	protein_coding_genes	p5e8_smaller	STX6 Locus	G1	GWS	23	Tier 1
+LGR6	ENSG00000133067	1	202193901	202319781	protein_coding_genes	p5e4_p1e4	O1 - Other Locus	O1	Other	4	Tier 1
+ENSG00000215795	ENSG00000215795	1	247183813	247185482	noncoding_genes	p5e5_p1e5	O2 - Other Locus	O2	Other	4	-
+LPIN1	ENSG00000134324	2	11677595	11827409	protein_coding_genes	p5e5_p1e5	O3 - Other Locus	O3	Other	7	Tier 1
+ZNF514	ENSG00000144026	2	95147937	95165413	protein_coding_genes	p5e4_p1e4	O4 - Other Locus	O4	Other	4	Tier 1
+INHA	ENSG00000123999	2	219569162	219575713	protein_coding_genes	p1e3_p5e4	O5 - Other Locus	O5	Other	3	Tier 2
+CIDECP1	ENSG00000186162	3	10017490	10023747	noncoding_genes	p5e4_p1e4	O6 - Other Locus	O6	Other	4	-
+DCLK3	ENSG00000163673	3	36712422	36739861	protein_coding_genes	p5e5_p1e5	O7 - Other Locus	O7	Other	3	Tier 2
+TRANK1	ENSG00000168016	3	36826820	36945057	protein_coding_genes	p5e5_p1e5	O7 - Other Locus	O7	Other	3	Tier 2
+ACAA1	ENSG00000060971	3	38103129	38137242	protein_coding_genes	p5e5_p1e5	O8 - Other Locus	O8	Other	3	Tier 2
+NCKIPSD	ENSG00000213672	3	48673844	48686364	protein_coding_genes	p1e5_p5e6	O9 - Other Locus	O9	Other	7	Tier 2
+WDR6	ENSG00000178252	3	49007155	49015803	protein_coding_genes	p1e5_p5e6	O9 - Other Locus	O9	Other	3	-
+DALRD3	ENSG00000178149	3	49015954	49022293	protein_coding_genes	p1e5_p5e6	O9 - Other Locus	O9	Other	3	-
+BSN-DT	ENSG00000226913	3	49549306	49554366	noncoding_genes	p1e5_p5e6	O9 - Other Locus	O9	Other	3	-
+INKA1	ENSG00000185614	3	49803261	49805030	protein_coding_genes	p1e5_p5e6	O9 - Other Locus	O9	Other	6	Tier 2
+MANF	ENSG00000145050	3	51385047	51389397	protein_coding_genes	p1e4_p5e5	O10 - Other Locus	O10	Other	8	Tier 1
+TEX264	ENSG00000164081	3	51671175	51704323	protein_coding_genes	p1e4_p5e5	O10 - Other Locus	O10	Other	4	-
+ABHD10	ENSG00000144827	3	111979010	111993363	protein_coding_genes	p5e3_p1e3	O11 - Other Locus	O11	Other	4	Tier 1
+RPLP1P6	ENSG00000213433	5	151765859	151766378	noncoding_genes	p5e5_p1e5	O12 - Other Locus	O12	Other	4	-
+G3BP1	ENSG00000145907	5	151771045	151812785	protein_coding_genes	p5e5_p1e5	O12 - Other Locus	O12	Other	3	Tier 2
+LINC01933	ENSG00000254226	5	151949571	152270449	noncoding_genes	p5e5_p1e5	O12 - Other Locus	O12	Other	4	-
+SERPINB6	ENSG00000124570	6	2948159	2972165	protein_coding_genes	p5e4_p1e4	O13 - Other Locus	O13	Other	3	Tier 2
+HBS1L	ENSG00000112339	6	134960378	135103056	protein_coding_genes	p1e4_p5e5	O14 - Other Locus	O14	Other	7	Tier 1
+FUCA2	ENSG00000001036	6	143494811	143511690	protein_coding_genes	p5e4_p1e4	O15 - Other Locus	O15	Other	4	Tier 1
+GSAP	ENSG00000186088	7	77310751	77416400	protein_coding_genes	p5e4_p1e4	O16 - Other Locus	O16	Other	7	Tier 1
+CBLL1-AS1	ENSG00000241764	7	107739999	107744436	noncoding_genes	p5e4_p1e4	O17 - Other Locus	O17	Other	3	-
+GHET1	ENSG00000281189	7	148987527	148989432	noncoding_genes	p5e6_p1e6	PDIA4 Locus	S1	Subthreshold	3	-
+PDIA4	ENSG00000155660	7	149003062	149028641	protein_coding_genes	p5e6_p1e6	PDIA4 Locus	S1	Subthreshold	21	Tier 1
+ARL14EP	ENSG00000152219	11	30323051	30338227	protein_coding_genes	p5e5_p1e5	O18 - Other Locus	O18	Other	3	Tier 2
+MPPED2	ENSG00000066382	11	30384493	30586872	protein_coding_genes	p5e5_p1e5	O18 - Other Locus	O18	Other	4	Tier 1
+SBNO1	ENSG00000139697	12	123289109	123350441	protein_coding_genes	p5e5_p1e5	O19 - Other Locus	O19	Other	3	Tier 2
+PSME1	ENSG00000092010	14	24136158	24138964	protein_coding_genes	p1e4_p5e5	O20 - Other Locus	O20	Other	3	Tier 2
+CSPG4P11	ENSG00000259726	15	84186752	84197384	noncoding_genes	p5e4_p1e4	O21 - Other Locus	O21	Other	4	-
+MPV17L	ENSG00000156968	16	15395754	15413268	protein_coding_genes	p1e7_p5e8	BMERB1 Locus	S2	Subthreshold	2	-
+BMERB1	ENSG00000166780	16	15434475	15625015	protein_coding_genes	p1e7_p5e8	BMERB1 Locus	S2	Subthreshold	7	Tier 1
+MYO15A	ENSG00000091536	17	18118582	18179802	protein_coding_genes	p1e4_p5e5	O22 - Other Locus	O22	Other	3	Tier 2
+ALKBH5	ENSG00000091542	17	18183078	18209954	protein_coding_genes	p1e4_p5e5	O22 - Other Locus	O22	Other	4	Tier 1
+XYLT2	ENSG00000015532	17	50346092	50361151	protein_coding_genes	p1e4_p5e5	O23 - Other Locus	O23	Other	3	Tier 2
+ENSG00000279792	ENSG00000279792	17	50362967	50365232	noncoding_genes	p1e4_p5e5	O23 - Other Locus	O23	Other	3	-
+EME1	ENSG00000154920	17	50373220	50381237	protein_coding_genes	p1e4_p5e5	O23 - Other Locus	O23	Other	4	Tier 1
+CA11	ENSG00000063180	19	48637942	48646312	protein_coding_genes	p5e5_p1e5	O24 - Other Locus	O24	Other	4	Tier 1
+SIRPB1	ENSG00000101307	20	1563521	1620061	protein_coding_genes	p1e5_p5e6	O25 - Other Locus	O25	Other	3	Tier 2
+PRNP	ENSG00000171867	20	4686236	4701590	protein_coding_genes	p5e8_smaller	PRNP Locus	G2	GWS	17	Tier 1
+SNAI1	ENSG00000124216	20	49982999	49988886	protein_coding_genes	p5e4_p1e4	O26 - Other Locus	O26	Other	3	Tier 2
+GAL3ST1	ENSG00000128242	22	30554635	30574587	protein_coding_genes	p5e8_smaller	GAL3ST1 Locus	G3	GWS	17	Tier 1
+TCN2	ENSG00000185339	22	30607084	30627278	protein_coding_genes	p5e8_smaller	GAL3ST1 Locus	G3	GWS	4	-
+INPP5J	ENSG00000185133	22	31122731	31134696	protein_coding_genes	p5e8_smaller	GAL3ST1 Locus	G3	GWS	3	-
