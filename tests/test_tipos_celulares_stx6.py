@@ -9,6 +9,7 @@ import csv
 import hashlib
 import math
 import re
+import statistics
 import sys
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
@@ -170,11 +171,21 @@ def test_faixas_citadas_no_relatorio():
     assert (round(min(h4_neg), 2), round(max(h4_neg), 2)) == (0.04, 0.59)
     assert "PP.H4 de 0,04 a 0,59" in texto
     obs = [float(r["poder(H4susie>=0.8)"]) for r in poder if r["lambda"] == "obs"]
-    assert max(obs) <= 0.07 and "entre 0 e 0,07" in texto
+    assert max(obs) <= 0.12 and "entre 0 e 0,12" in texto
     z6 = [float(r["poder(H4susie>=0.8)"]) for r in poder if r["lambda"] == "6.0"]
-    assert 0.88 <= min(z6) and max(z6) <= 0.92 and "88–92%" in texto
+    assert (_arred(100 * min(z6), 0), _arred(100 * max(z6), 0)) == (91, 94) and "91–94%" in texto
     z8 = [float(r["poder(H4susie>=0.8)"]) for r in poder if r["lambda"] == "8.0"]
-    assert (min(z8), max(z8)) == (0.995, 1.0) and "99,5–100%" in texto
+    assert (_arred(100 * min(z8), 0), max(z8)) == (99, 1.0) and "99–100%" in texto
+    # coloc.susie com as 295 variantes orientadas pelo painel (erro de alelos achado na conferência cega 08)
+    assert "0,996" not in texto and "PP.H4 0,978 (ABF) e 0,957 (coloc.susie)" in texto
+    # correlação dos z de STX6 e KIAA1614 nas 353 variantes da janela, citada em Q5
+    for tipo, r in (("Oligodendrocytes", "0,85"), ("Excitatory_neurons", "0,24"), ("Astrocytes", "−0,01")):
+        a = {l[0]: l[5] / l[6] for l in CT.ler(PASTA / "dados" / f"bryois_{tipo}_stx6.tsv")}
+        b = {l[0]: l[5] / l[6] for l in CT.ler(PASTA / "dados" / f"bryois_{tipo}_kiaa1614.tsv")}
+        k = sorted(set(a) & set(b))
+        assert len(k) == 353
+        c = statistics.correlation([a[x] for x in k], [b[x] for x in k])
+        assert f"{_arred(c):.2f}".replace(".", ",").replace("-", "−") == r, (tipo, c)
     # o poder é por valor de z simulado, não para "z ≥ 6", e não compara tamanhos de efeito entre tipos
     assert "z ≥ 6" not in texto and "do tamanho do de oligodendrócitos" not in texto
     k = _resultado()[("kiaa1614", "Oligodendrocytes")]
@@ -189,7 +200,7 @@ def test_linha_do_findings_bate_com_o_resultado():
     k = _resultado()[("kiaa1614", "Oligodendrocytes")]
     assert f"PP.H4 {float(o['PP.H4_ABF']):.3f} (ABF), {float(o['PP.H4_susie_max']):.3f} (coloc.susie)" in linha
     assert f"+{float(o['z_lider(alelo_risco)']):.2f}" in linha
-    assert "PP.H4 0.04–0.59" in linha and "0–0.07" in linha and "88–92%" in linha
-    assert "z = 6" in linha and "99.5–100% at z = 8" in linha and "z ≥ 6" not in linha
+    assert "PP.H4 0.04–0.59" in linha and "0–0.12" in linha and "91–94%" in linha
+    assert "z = 6" in linha and "99–100% at z = 8" in linha and "z ≥ 6" not in linha
     assert f"PP.H4 {_arred(k['PP.H4_ABF']):.2f}; {_arred(k['PP.H4_ABF(p12=5e-6)']):.2f} at p12" in linha
     assert re.search(r"\| Reproduction \(of Küçükali 2025\)", linha)
