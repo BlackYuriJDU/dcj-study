@@ -66,14 +66,17 @@ exposição, com a imagem fraca demais para o teste decidir.
 
 ## O que não se sustentou
 
-**A versão simples da hipótese está refutada.** Se o que importasse fosse o nível de sulfatídeo,
+**O nível de sulfatídeo não prevê a direção na substância branca.** Se o que importasse fosse o nível,
 qualquer locus que o aumentasse deslocaria a substância branca na mesma direção. FADS1/2 aumenta o
 sulfatídeo (z +6,5) e **aumenta** o ICVF (z +2,8 a +3,3), com colocalização moderada no corpo
 caloso (PP.H4 0,60 e 0,64), e não mexe no risco (z -0,57). Ou seja, o nível medido de sulfatídeo
 circulante não determina a direção na substância branca. FADS altera a dessaturação de ácidos
 graxos e com isso a composição de todas as classes de lipídio, então o efeito dele sobre o
 sulfatídeo total não é a mesma intervenção que mexer no passo de sulfação; mas isso é
-interpretação, não resultado.
+interpretação, não resultado. São quatro loci numa coorte só, e FADS1/2 é muito pleiotrópico, então
+o contraste descreve os dados e não isola a via. Ele converge com o que a frente do GAL3ST1 achou
+depois, na `main`: o segundo sinal de sulfatídeo do locus, a 236 kb, move o lipídio e não move o
+risco (razão de Wald -0,04, ep 0,32, contra 0,83 na líder).
 
 **UGT8 fica como sugestão, não como resultado.** Além do PP.H4 baixo, a análise condicional
 aproximada na janela (`resultados/condicional_ugt8.json`) mostra que ali há mais de um sinal: na

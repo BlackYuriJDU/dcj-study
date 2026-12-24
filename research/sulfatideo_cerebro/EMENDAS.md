@@ -30,3 +30,13 @@ Igual à emenda 2 de `../sulfatideo_gal3st1/EMENDAS.md`, e pela mesma razão: n�
 ambiente. O pré-registro já previa a análise condicional aproximada para esta frente, então aqui
 isto é só o registro de que ela cumpre o papel de checar mais de um sinal causal, com as mesmas
 limitações: testa um sinal secundário por vez e usa um painel de 503 pessoas.
+
+## 4 — 24/12/2026: o `coloc.susie` da frente do GAL3ST1 foi feito depois, na `main`
+
+A emenda 3 acima trocou o `coloc.susie` pela análise condicional por falta de R. Depois desta frente
+ser escrita, a frente do GAL3ST1 foi revista e integrada à `main`, e lá o `coloc.susie` foi rodado
+como pré-registrado (R 4.5.3, coloc 5.2.3, susieR 0.14.2) e confirma H1 com PP.H4 = 0,9991.
+
+As janelas de imagem **não** foram refeitas com `coloc.susie`. Então, para a imagem, o que existe
+continua sendo o coloc ABF de variante única mais a análise condicional aproximada, e a conclusão de
+UGT8 permanece como está: direção certa, sem colocalização, com mais de um sinal na janela.
