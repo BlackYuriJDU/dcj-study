@@ -2,16 +2,17 @@
 
 **Arthur Araújo da Silva**: Litho Foundation, Brazil. ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
 
-*Preprint draft v0.1 — 2026-12-23*
+*Preprint draft v0.2 — 2026-12-24*
 
 > **Independent data-organization initiative.** This work uses only publicly deposited, anonymized
 > summary statistics. It involves no patient-identifiable data and makes no clinical claim.
 
 > **Review pending.** No one with formal training in statistical genetics has reviewed this work.
 
-> **Use of AI.** Most of the code and text were written with AI assistance (Claude, Anthropic)
-> under the author's direction. Section 7 states what was pre-specified, what was changed and what
-> was decided after seeing data.
+> **Use of AI.** Most of the code and most of the text of this manuscript were written by a large
+> language model (Claude, Anthropic) under the author's direction, who is responsible for the
+> content. Section 2.6 and the acknowledgments give the detail; §7 states what was pre-specified,
+> what was changed and what was decided after seeing data.
 
 ## Abstract
 
@@ -143,6 +144,15 @@ Parkinson's disease, amyotrophic lateral sclerosis, dementia with Lewy bodies, p
 supranuclear palsy and multiple system atrophy, with adult height as a negative control, 100
 iterations of random LD pruning, 100 block permutations per trait as the null, and colocalization
 of every candidate. Thresholds and excluded regions were fixed in the pre-registration.
+
+### 2.6 Use of AI tools
+
+Most of the analysis code and most of the text of this manuscript were written by a large language
+model (Claude, Anthropic) working under the author's direction. The author set the question, chose
+which hypotheses were worth testing, decided what counted as a result, and is responsible for the
+content. The model is not an author and is not listed as one. Every number in §3 was recomputed from
+the stored result files and checked against the source files named in §2.1; §7 states what was
+pre-specified, what was changed and what was decided after seeing data.
 
 ## 3. Results
 
@@ -374,6 +384,19 @@ A literature search on PubMed and OpenAlex on 2026-12-21 and 2026-12-23 found th
 with a measured sulfatide trait, runs Mendelian randomization with sulfatide as exposure, or tests
 the pathway against brain imaging. *UGT8* is not mentioned in [4]. Not finding something is not
 proof that it does not exist.
+
+## Acknowledgments and competing interests
+
+A large language model (Claude, Anthropic) wrote most of the analysis code and most of the text of
+this manuscript under the author's direction, as described in §2.6. The author declares no competing
+interests, financial or non-financial, and received no funding for this work. Litho Foundation is an
+informal open-science initiative with no legal registration and no funding.
+
+This analysis uses only publicly deposited, anonymized summary statistics, obtained from the
+repositories named in §2.1 under their published terms of use. No individual-level data were
+accessed, no patient-identifiable information was handled, and no new data were collected, so no
+ethics approval or participant consent was required for this work; consent for the original studies
+was obtained by those studies.
 
 ## 8. References
 

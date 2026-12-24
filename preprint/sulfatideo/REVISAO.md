@@ -65,22 +65,22 @@ Em ordem do que mais me faria hesitar antes de mandar para uma revista.
 
 ## 4. Onde publicar, comparado
 
-Conferido nas páginas oficiais em 18 a 21/12/2026; os preços e as regras podem ter mudado desde
-então, e valem ser reconferidos antes de qualquer envio.
+A comparação completa, reconferida nas páginas oficiais em 24/12/2026, está em
+`preprint/sulfatideo/ONDE_PUBLICAR.md`. A tabela que estava aqui ficou desatualizada em dois pontos
+no mesmo dia, então foi substituída.
 
-| Lugar | Custo | Exige vínculo institucional | Revisão | Observação |
-|---|---|---|---|---|
-| Research Square | grátis para postar | não aparece como exigência | nenhuma no preprint | aceita depósito direto; fica indexado e citável |
-| Preprints.org | grátis | pede afiliação e que os autores sejam pesquisadores | triagem editorial | aceita versão revista de algo postado em outro lugar |
-| PCI Genomics | grátis | não | **revisão por pares de verdade**, e a recomendação é citável | exige código e dados num repositório com DOI |
-| bioRxiv / medRxiv | grátis | **sim**, todos os autores precisam de organização | triagem | o medRxiv já recusou duas vezes por escopo e por falta de vínculo |
-| F1000Research | US$ 1.758 artigo, US$ 1.003 data note | não | revisão aberta pós-publicação | fora de alcance sem financiamento |
-| PLOS ONE | US$ 2.477 | não | revisão por pares | tem programa de isenção para quem não pode pagar |
+**O que mudou em relação ao que eu tinha escrito de manhã.**
 
-**Para onde eu pendo.** Research Square primeiro, como preprint, e em seguida pedir avaliação no
-PCI Genomics. O preprint dá data e citabilidade sem exigir vínculo institucional, e o PCI dá a única
-revisão por pares de verdade que não custa nada. O repositório já tem DOI de versão pelo Zenodo
-(a v0.5.3 saiu com 10.5281/zenodo.25589164), então o requisito de código e dados com DOI do PCI já
-está quase resolvido: falta uma versão que inclua estas duas frentes.
+1. A minha preferência era Research Square e depois PCI Genomics. Ela caiu. O caminho recomendado
+   agora é **depositar no Zenodo, pedir avaliação ao PCI Genomics e, se recomendado, publicar no
+   Peer Community Journal**, que é gratuito e indexado no Scopus e no Web of Science. O que decidiu
+   foi que das cinco opções de arquivo que o PCI nomeia, o Zenodo é a única aberta para o Arthur.
+   O Research Square virou segunda opção, para leitores em vez de revisão.
+2. Eu tinha posto o bioRxiv e o medRxiv na mesma linha, por escopo. Errado: a frase sobre "análises
+   automáticas/computacionais simples de dados públicos" é do medRxiv, e o artigo é genética, não
+   medicina clínica. O que fecha o bioRxiv é o vínculo institucional, e não o escopo.
+3. O OSF Preprints está excluído pela letra da política de IA, e o texto deste artigo cai nela.
+4. Periódico híbrido sem acesso aberto não cobra taxa, então a barreira de dinheiro não vale para
+   todo periódico. Isso eu não tinha visto.
 
 A decisão é do Arthur, e nada foi enviado, postado ou submetido.
