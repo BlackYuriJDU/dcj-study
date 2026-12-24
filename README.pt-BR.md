@@ -14,7 +14,7 @@
 
 > **A doença de Creutzfeldt-Jakob esporádica (DCJ esporádica, sCJD)** é uma doença cerebral rara e fatal. Este repositório confere do zero, de forma aberta, três conjuntos de dados públicos sobre ela: o maior estudo genético (GWAS GCST90001389), um estudo de expressão no cérebro (GSE160208) e um de microRNA no sangue (GSE140069). Só dados públicos e anonimizados; nenhum paciente novo.
 
-**Autor:** Arthur Araújo da Silva · pesquisador independente · Brasil · [GitHub](https://github.com/BlackYuriJDU) · [ORCID](https://orcid.org/0009-0002-6850-5120)
+**Autor:** Arthur Araújo da Silva · Litho Foundation · Brasil · [GitHub](https://github.com/BlackYuriJDU) · [ORCID](https://orcid.org/0009-0002-6850-5120)
 
 > **Situação.** Rascunho de preprint v0.5, sem revisão por pares. A correção da colocalização de STX6 (§4.6) foi verificada por três implementações; falta a revisão de um geneticista estatístico ([issue #5](https://github.com/BlackYuriJDU/dcj-study/issues/5)).
 
@@ -45,7 +45,7 @@ Os mesmos três guias existem em [English](docs/en/) e [Español](docs/es/).
 | Colocalização STX6 × eQTL cerebral (5 coortes; 2.009 amostras) | **PP.H4 = 0,98** com os priors padrão do `coloc`; 0,83 com p12 = 1e-6 |
 | Expressão cerebral (GSE160208) | 441 de 742 genes estimáveis com FDR < 0,05 |
 | miRNA no sangue (GSE140069) | 89 → 1 significativo após ajuste por idade, sexo e RIN |
-| Testes | 485 do núcleo (testes do censo em `research/censo/` contados à parte), nenhum pulado no CI |
+| Testes | 486 do núcleo (testes do censo em `research/censo/` contados à parte), nenhum pulado no CI |
 
 **Colocalização não é mediação.** PP.H4 = 0,98 sustenta uma variante causal compartilhada entre o risco de DCJ e a expressão de STX6, sob um modelo de uma variante causal. Não mostra que a expressão de STX6 causa a doença, e reproduz — não descobre — o que Jones et al. (2020) e Küçükali et al. (2025) já publicaram.
 
@@ -82,7 +82,7 @@ Python 3.12+ e cerca de 1 GB de disco.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + requirements.txt com versões fixadas
-make test                    # 485 testes + testes do censo; o CI falha se algum for pulado
+make test                    # 486 testes + testes do censo; o CI falha se algum for pulado
 make dados-gwas              # baixa o GWAS (188 MB) e confere o MD5
 make relatorios-offline      # análises de cérebro e sangue, sem rede
 make relatorios-gwas         # controle de qualidade do GWAS e colocalização

@@ -11,6 +11,12 @@
 
 ---
 
+## 2026-12-24 — Afiliação do autor igual em todos os textos
+
+- Litho Foundation, Brazil, no preprint (PDF regerado), `CITATION.cff`, `.zenodo.json`, READMEs e `REVIEW.md` (`CORRECOES.md`). Vale para a próxima release; a v0.5.3 não muda.
+- Guias para leigos: "cerca de 2.009 amostras", porque o número é estimado.
+- Aceite: `python -m pytest tests/test_metadados_citacao.py tests/test_docs_i18n.py -q` e `make corpus`.
+
 ## 2026-12-24 — v0.5.3 publicada: DOI de versão na citação
 
 - A release v0.5.3 saiu no GitHub (commit 4c1bd75) e o Zenodo a arquivou com o DOI de versão 10.5281/zenodo.25589164 (lido na API do Zenodo). O DOI-conceito não muda.

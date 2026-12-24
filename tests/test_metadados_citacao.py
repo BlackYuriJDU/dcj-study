@@ -92,6 +92,16 @@ def test_autores_iguais_e_na_mesma_ordem():
     assert afil_cff == afil_zen
 
 
+def test_afiliacao_igual_em_todos_os_textos():
+    """Até 24/12/2026 metade dos textos dizia "Independent Researcher" e a outra metade, "Litho Foundation"."""
+    nome, pais = _zenodo()["creators"][0]["affiliation"].split(", ")
+    for arquivo in ["REVIEW.md"] + sorted(p.relative_to(BASE).as_posix() for p in (BASE / "preprint").rglob("*.md")
+                                          if "ORCID [" in p.read_text(encoding="utf-8")):
+        assert f"{nome}, {pais}" in _ler(arquivo), arquivo
+    for arquivo in ("README.md", "README.pt-BR.md", "README.es.md"):
+        assert f"· {nome} ·" in _ler(arquivo), arquivo
+
+
 def test_orcid_igual_nos_dois():
     """Issue #16: o ORCID do autor aparece no CITATION.cff e no .zenodo.json."""
     cff = [a.get("orcid", "").replace("https://orcid.org/", "") for a in _cff()["authors"]]
