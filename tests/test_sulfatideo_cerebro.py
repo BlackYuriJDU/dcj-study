@@ -345,6 +345,16 @@ def test_artigo_sem_as_frases_retiradas():
         assert frase not in corpo, frase
 
 
+def test_guia_do_revisor(novo, gal):
+    guia, c, m = _corrido(RAIZ / "REVIEW.md"), gal["coloc"], gal["mr"]["r2<0.001"]["todos"]
+    t = c["gal3st1:total"]["publicado"]
+    img = [novo["coloc"][f"gal3st1:{g}"][l]["PP.H4"] for g in RI.TRACOS for l in ("sulfatideo", "risco")]
+    assert len(img) == 12 and {round(x, 3) for x in img} == {0.999}
+    _tem(guia, f"(PP.H4 {t['PP.H4']:.3f} with default priors, {t['PP.H4_p12_1e-6']:.3f} with p12 = 10⁻⁶", "six UK Biobank imaging GWAS (PP.H4 0.999)",
+         f"({m['beta']:.3f}, SE {m['se']:.3f}, seven instruments)", f"(PP.H4 {c['cerebro:cerebro']['em_desvios_padrao']['PP.H4']:.3f})")
+    assert m["n"] == 7
+
+
 def test_artigo_pleiotropia():
     h4 = [float(r["PP.H4"]) for a in (P / "resultados").glob("coloc_*.tsv") for r in _tsv(a)]
     _tem(ARTIGO, f"no candidate reaches PP.H4 ≥ 0.8 (maximum {max(h4):.2f})")

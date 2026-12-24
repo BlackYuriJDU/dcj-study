@@ -17,6 +17,7 @@
 - `coloc.susie` nas janelas de imagem (emenda 5, regra de leitura publicada antes de rodar): confirma GAL3ST1 e derruba a leitura de FADS1/2.
 - Conferência cega 10 registrada (`verificacao/10-sulfatideo-gal3st1/`, 193 comparações). Achou um erro de escala no teste do cérebro (`CORRECOES.md`). A contagem de conferências passa a nove nos READMEs, `REVIEW.md` e `FINDINGS.md`.
 - Artigo do sulfatídeo v0.2: título, resumo, seção 3.6 e discussão rebaixados. Não enviado a lugar nenhum.
+- `REVIEW.md` e o formulário de revisão passam a cobrir também o resultado do GAL3ST1 (perguntas 7 a 10).
 - `CHANGELOG`: a entrada da afiliação (abaixo) não dizia que a contagem de testes do núcleo subiu de 485 para 486 (READMEs, guias de desenvolvedores e `tests/test_docs_i18n.py`).
 - Aceite: `python -m pytest tests/test_sulfatideo.py tests/test_sulfatideo_cerebro.py tests/test_metadados_citacao.py -q`, `python3 -I verificacao/scripts/concordancia.py` e `make corpus`.
 
