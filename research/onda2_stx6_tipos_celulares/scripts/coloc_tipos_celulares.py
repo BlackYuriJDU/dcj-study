@@ -2,7 +2,7 @@
 controle negativo, KIAA1614) nos 8 tipos celulares de Bryois et al. 2022.
 - coloc ABF (pipeline/lib/coloc_abf.py), priors padrão e p12 = 5e-6.
 - coloc.susie (pipeline/lib/susie_rss.py) com o LD de 503 europeus do 1000G (pipeline/data), restrito às
-  variantes genotipadas no painel. LD de referência, não da amostra.
+  variantes genotipadas no painel, orientadas pelo ALT do painel (no_painel). LD de referência, não da amostra.
 - z do eQTL no líder do GWAS (b37 180.961.245), orientado para o alelo que aumenta o risco.
 n do eQTL no coloc.susie: N_EQTL (ver RELATORIO.md, limitação).
 Uso: python3 -I scripts/coloc_tipos_celulares.py [n_eqtl]"""
@@ -29,6 +29,27 @@ TIPOS = ["Astrocytes", "Endothelial_cells", "Excitatory_neurons", "Inhibitory_ne
 def ler(p):
     return [(int(f[0]), f[1], f[2], f[3], float(f[4]), float(f[5]), float(f[6]), float(f[7]))
             for f in (linha.split("\t") for linha in p.read_text().splitlines())]
+
+
+def no_painel(pares, ld):
+    """Variantes com genótipo no painel, orientadas pelo ALT do painel.
+
+    No Bryois o ALT é o alelo testado, não o da referência: em 107 das 295 variantes ele é o REF do painel.
+    Essas entram com a dosagem do painel e os dois z com o sinal trocado (antes eram descartadas; ver
+    CORRECOES.md, conferência cega 08). Devolve (dosagens, z_gwas, z_eqtl)."""
+    dos, z1, z2 = [], [], []
+    for p in pares:
+        k, kt = (p["pos"], p["ref"], p["alt"]), (p["pos"], p["alt"], p["ref"])
+        if k in ld:
+            d, s = ld[k], 1
+        elif kt in ld:
+            d, s = ld[kt], -1
+        else:
+            continue
+        dos.append(d)
+        z1.append(s * p["beta_gwas"] / p["se_gwas"])
+        z2.append(s * p["qtl"]["beta"] / p["qtl"]["se"])
+    return dos, z1, z2
 
 
 def classificar(h4_abf, h4_susie, h3_abf):
@@ -66,11 +87,10 @@ def main(n_eqtl):
                     zl = f"{s * te[i][0] / te[i][1]:+.2f}"
             il = max(range(len(pares)), key=lambda i: abs(te[i][0] / te[i][1]))
             # coloc.susie nas variantes com genótipo no painel
-            pl = [p for p in pares if (p["pos"], p["ref"], p["alt"]) in ld]
-            ch = [(p["pos"], p["ref"], p["alt"]) for p in pl]
-            R = S.ld_de_dosagens([ld[k] for k in ch])
-            f1 = S.run_susie([p["beta_gwas"] / p["se_gwas"] for p in pl], R, N_GWAS)
-            f2 = S.run_susie([p["qtl"]["beta"] / p["qtl"]["se"] for p in pl], R, n_eqtl)
+            dos, z1, z2 = no_painel(pares, ld)
+            R = S.ld_de_dosagens(dos)
+            f1 = S.run_susie(z1, R, N_GWAS)
+            f2 = S.run_susie(z2, R, n_eqtl)
             cc = S.coloc_susie(f1, f2, 1e-4, 1e-4, 5e-6)
             h4s = max((r["pp"][4] for r in cc), default=None)
             ncs1, ncs2 = len(f1["sets"]["cs_index"]), len(f2["sets"]["cs_index"])

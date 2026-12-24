@@ -7,7 +7,7 @@
 ## Método (`scripts/teto_genetico.py`)
 
 - Códon 129: riscos genotípicos do modelo sombra já ajustado ao GWAS ([`../onda2_prnp/RELATORIO.md`](../onda2_prnp/RELATORIO.md) §3.1): MM 2,62 e VV 3,10 contra MV = 1; frequências do 1000G EUR (MM 45,5%, MV 43,9%, VV 10,5%).
-- *STX6* (chr1:180.961.245, GRCh37) e *GAL3ST1* (chr22:30.950.360): SNP líder do GCST90001389 (arquivo conferido por MD5), |β| 0,149 e 0,169 por alelo (OR 1,16 e 1,18, iguais aos publicados por Jones 2020, PMID 32949544), efeito aditivo no log do risco. A frequência do alelo de risco é o EAF do arquivo; como o EAF vem invertido em parte dos SNPs (no líder do *STX6*, 0,42 para A no GWAS contra 0,57 no 1000G EUR), um cenário usa 1 − EAF.
+- *STX6* (chr1:180.961.245, GRCh37) e *GAL3ST1* (chr22:30.950.360): SNP líder do GCST90001389 (arquivo conferido por MD5), |β| 0,149 e 0,169 por alelo (OR 1,16 e 1,18, iguais aos publicados por Jones 2020, PMID 32949544), efeito aditivo no log do risco. A frequência do alelo de risco é o EAF do arquivo; como o EAF vem invertido em parte dos SNPs (no líder do *STX6*, 0,42 para A no GWAS contra 0,57 no 1000G EUR), um cenário usa 1 − EAF. **Correção de 23/12/2026:** a coluna não vem invertida em parte dos SNPs; ela é a MAF em todo o arquivo. O alelo de risco é o G no *STX6* (minoritário, 0,42: o valor usado estava certo) e o T no *GAL3ST1* (majoritário, 0,68: usamos 0,32). O cenário "alelo de risco conferido" corrige isso.
 - Loci em cromossomos diferentes, Hardy-Weinberg, modelo multiplicativo, enumeração exata dos 27 genótipos; risco relativo normalizado para média 1 na população.
 - Risco de vida da sCJD: 1 em 7.000 (faixa 1/5.000 a 1/10.000). Base: 5.212 mortes por doença priônica nos EUA em 2003–2015 (Maddox 2020, PMID 31757870) sobre cerca de 32 milhões de óbitos no período dá ≈1 em 6.200 para todas as priônicas; 80–85% são esporádicas. É uma aproximação nossa, não um número publicado.
 - Ensaio hipotético: pessoas com 65 anos ou mais, 5 anos de seguimento, intervenção que corta o risco pela metade (HR 0,5, otimista), α 0,05, poder 80%, alocação 1:1, eventos pela fórmula de Schoenfeld (65 eventos). Incidência a partir de 65 anos: 5,9 por milhão por ano (todas as priônicas, Maddox 2020) × 0,85.
@@ -21,6 +21,7 @@
 | Principal (129 + *STX6* + *GAL3ST1*) | 0,63 | 2,1 | 1 em 3.400 | 1,7 milhão |
 | Betas encolhidos 25% | 0,63 | 1,9 | 1 em 3.600 | 1,8 milhão |
 | Alelo de risco invertido (1 − EAF) | 0,63 | 2,0 | 1 em 3.500 | 1,8 milhão |
+| Alelo de risco conferido no 1000G (correção de 23/12/2026) | 0,63 | 2,0 | 1 em 3.400 | 1,7 milhão |
 | Só códon 129 | 0,61 | 1,6 | 1 em 4.400 | 2,2 milhões |
 | Teto generoso (129 dobrado + chr16) | 0,71 | 3,0 | 1 em 2.400 | 1,2 milhão |
 | Sem seleção (população geral 65+) | 0,50 | 1 | 1 em 7.000 | 3,5 milhões |
@@ -36,7 +37,7 @@ Nos 10% de maior risco o RR médio é 1,8 (17,7% dos casos); nos 25%, 1,6 (39,7%
 
 ## Limitações
 
-- Os riscos do códon 129 vêm de um modelo ajustado aos z do mesmo GWAS, não de contagens de genótipos publicadas; o cenário "teto generoso" cobre um efeito bem maior.
+- Os riscos do códon 129 vêm de um modelo ajustado aos z do mesmo GWAS, não de contagens de genótipos publicadas; o cenário "teto generoso" cobre um efeito bem maior. **Atualização de 23/12/2026:** com as contagens publicadas de Bishop 2009 a conclusão se mantém ([`../onda3_codon129_contagens/`](../onda3_codon129_contagens/RELATORIO.md)).
 - Só ancestralidade europeia. Variantes raras do *PRNP* não entram (definem a doença genética, outra população).
 - Risco de vida e incidência são aproximações dos EUA; ignoramos mortalidade competitiva e a curva etária fina.
 - O cálculo cobre só os loci modelados. Loci comuns ainda não descobertos poderiam concentrar mais o risco; nada aqui exclui isso, e o GWAS atual (4.110 casos) tem poder limitado para efeitos pequenos.

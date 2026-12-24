@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
+  numericTokens,
   ROOT, CORPUS, TRACKS, STUDY_STATUSES, CONFIDENCE, CLAIM_STATUSES, RESTRICTED,
   REQUIRED_EXCLUSIONS, abs, exists, readText, sha256, lineCount, listFiles,
   backtickTokens, stripTicks, readJsonl
@@ -51,6 +52,7 @@ for (const f of cardFiles) {
 const evidence = exists("corpus/evidence/evidence.jsonl") ? readJsonl("corpus/evidence/evidence.jsonl") : [];
 const evidenceById = new Map(evidence.map((e) => [e.evidence_id, e]));
 
+const SOURCE_WINDOW = 7;
 const numbersDoc = exists("corpus/numbers.json") ? JSON.parse(readText("corpus/numbers.json")) : { schema_version: 0, numbers: [] };
 const numbers = Array.isArray(numbersDoc.numbers) ? numbersDoc.numbers : [];
 const numbersById = new Map(numbers.map((n) => [n.number_id, n]));
@@ -217,6 +219,20 @@ run("numbers", (errors) => {
     const e = evidenceById.get(n.evidence_id);
     if (!e) errors.push(`${n.number_id}: evidence_id not found: ${n.evidence_id}`);
     else if (e.study_id !== n.study_id) errors.push(`${n.number_id}: study_id differs from evidence`);
+    if (!e) continue;
+    // O valor tem de estar na evidência e na fonte: o primeiro número na linha citada, os demais entre a linha de cima e
+    // SOURCE_WINDOW linhas abaixo.
+    // `derived` (texto) na evidência declara o valor que nenhuma linha traz escrito.
+    const want = numericTokens(n.value);
+    const inEvidence = new Set(numericTokens(e.value));
+    if (want.some((v) => !inEvidence.has(v))) errors.push(`${n.number_id}: value ${n.value} not in evidence value: ${e.value}`);
+    if (e.derived || !want.length || !e.source_path || !exists(e.source_path) || !Number.isInteger(e.source_line)) continue;
+    const lines = readText(e.source_path).split(/\r?\n/);
+    const at = new Set(numericTokens(lines[e.source_line - 1] || ""));
+    const near = new Set(numericTokens(lines.slice(Math.max(0, e.source_line - 2), e.source_line + SOURCE_WINDOW).join("\n")));
+    if (!at.has(want[0]) || want.some((v) => !near.has(v))) {
+      errors.push(`${n.number_id}: value ${n.value} not at ${e.source_path}:${e.source_line}`);
+    }
   }
 });
 

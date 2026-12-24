@@ -27,6 +27,13 @@
   topo 25%: RR médio 1.58; 39.5% dos casos; risco de vida 1 em 4,429; ensaio 5a HR0,5: 2.2 mi pessoas
   pop. geral 65+: 3.5 mi pessoas
 
+## alelo de risco conferido no 1000G (STX6 MAF, GAL3ST1 1 - MAF): RR max 2.08 (em 0.85% da pop.), AUC 0.632
+  topo  1%: RR médio 2.03; 2.0% dos casos; risco de vida 1 em 3,444; ensaio 5a HR0,5: 1.7 mi pessoas
+  topo  5%: RR médio 1.83; 9.1% dos casos; risco de vida 1 em 3,835; ensaio 5a HR0,5: 1.9 mi pessoas
+  topo 10%: RR médio 1.74; 17.4% dos casos; risco de vida 1 em 4,028; ensaio 5a HR0,5: 2.0 mi pessoas
+  topo 25%: RR médio 1.60; 40.0% dos casos; risco de vida 1 em 4,380; ensaio 5a HR0,5: 2.2 mi pessoas
+  pop. geral 65+: 3.5 mi pessoas
+
 ## só códon 129: RR max 1.58 (em 10.54% da pop.), AUC 0.614
   topo  1%: RR médio 1.58; 1.6% dos casos; risco de vida 1 em 4,422; ensaio 5a HR0,5: 2.2 mi pessoas
   topo  5%: RR médio 1.58; 7.9% dos casos; risco de vida 1 em 4,422; ensaio 5a HR0,5: 2.2 mi pessoas

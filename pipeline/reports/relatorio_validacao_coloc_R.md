@@ -1,6 +1,6 @@
 # Validação da colocalização contra o pacote R `coloc`
 
-*`crosscheck_coloc_R.py` em 2026-12-09. Compara a implementação única do projeto (`pipeline/lib/coloc_abf.py`) com a saída do `coloc.abf` real (R 4.5, coloc 5.2.3, executado em 2026-08-29) guardada em `tests/fixtures/`.*
+*`crosscheck_coloc_R.py` em 2026-12-23. Compara a implementação única do projeto (`pipeline/lib/coloc_abf.py`) com a saída do `coloc.abf` real (R 4.5, coloc 5.2.3, executado em 2026-08-29) guardada em `tests/fixtures/`.*
 
 ## O que aconteceu (registro da correção de 2026-11)
 
@@ -36,7 +36,7 @@ A fórmula antiga foi removida de todo o código. O que valida a implementação
 ## Fine-mapping: mesmo fator de Bayes
 
 `finemap_ld.py` usa a mesma função de fator de Bayes de Wakefield da colocalização (`coloc_abf.abf`, W = 0,04). A forma já estava correta nesse script; a troca pela função única não altera os resultados.
-Massa posterior do cluster de STX6 (r² ≥ 0,8 com o lead): painel ALL 90.5%; painel EUR 90.5% (ver `relatorio_finemap_loci.md` e `relatorio_finemap_loci_EUR.md`).
+Massa posterior do cluster de STX6 (r² ≥ 0,8 com o lead): painel ALL 98.1%; painel EUR 98.1% (ver `relatorio_finemap_loci.md` e `relatorio_finemap_loci_EUR.md`).
 
 ## Reprodução
 

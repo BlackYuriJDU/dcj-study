@@ -18,6 +18,9 @@ on:
       - "pipeline/scripts/coloc_susie_stx6.py"
       - "pipeline/scripts/confere_coloc_susie_R.py"
       - "pipeline/data/ld_1000g_eur_stx6.tsv.gz"
+      - "research/sulfatideo_gal3st1/scripts/coloc_susie.R"
+      - "research/sulfatideo_gal3st1/dados/pares_gal3st1.tsv.gz"
+      - "research/sulfatideo_gal3st1/dados/ld_1000g_eur_gal3st1.tsv.gz"
       - ".github/workflows/oraculo-r.yml"
 
 permissions:
@@ -64,6 +67,10 @@ jobs:
           Rscript pipeline/scripts/coloc_susie_R.R stx6
           Rscript pipeline/scripts/coloc_susie_R.R kiaa1614
           python pipeline/scripts/confere_coloc_susie_R.py
+      - name: GAL3ST1 × sulfatídeo — coloc.susie igual ao versionado
+        run: |
+          Rscript research/sulfatideo_gal3st1/scripts/coloc_susie.R
+          git diff --exit-code research/sulfatideo_gal3st1/resultados/coloc_susie.tsv
       - name: Guardar a saída do R
         if: always()
         uses: actions/upload-artifact@v4

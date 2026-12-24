@@ -12,7 +12,8 @@ Modelo (declarado antes de rodar):
   |beta| do arquivo (o sinal do beta não importa para a dispersão do risco);
   frequência do alelo de risco = EAF do arquivo. O EAF do arquivo é invertido em parte
   dos SNPs (no líder do STX6, 0,42 para A no GWAS contra 0,57 no 1000G EUR, e o risco
-  está no G), então a orientação é incerta: um cenário usa 1 - EAF.
+  está no G), então a orientação é incerta: um cenário usa 1 - EAF. [2026-12-23: a coluna é a
+  MAF em todo o arquivo; o cenário 'alelo de risco conferido no 1000G' usa a orientação certa.]
 - Loci independentes (cromossomos 20, 1 e 22), Hardy-Weinberg, modelo multiplicativo.
 - Risco relativo normalizado para média populacional 1; risco absoluto =
   RR x risco de vida de sCJD (L, com faixa de sensibilidade).
@@ -96,6 +97,10 @@ if __name__ == '__main__':
         'otimista (+ chr16 sugestivo)': ([(loc[k]['beta'], loc[k]['eaf']) for k in ('STX6','GAL3ST1','chr16_sugestivo')]),
         'alelo de risco invertido (frequência 1 - EAF em STX6 e GAL3ST1)': ([(loc['STX6']['beta'], 1-loc['STX6']['eaf']),
                                                                            (loc['GAL3ST1']['beta'], 1-loc['GAL3ST1']['eaf'])]),
+        # os dois betas são negativos: o risco está no G do STX6 (minoritário) e no T do GAL3ST1 (majoritário), e a coluna
+        # de frequência do arquivo é a MAF (CORRECOES.md, 2026-12-23)
+        'alelo de risco conferido no 1000G (STX6 MAF, GAL3ST1 1 - MAF)': ([(loc['STX6']['beta'], loc['STX6']['eaf']),
+                                                                         (loc['GAL3ST1']['beta'], 1-loc['GAL3ST1']['eaf'])]),
         'só códon 129': ([]),
         'teto generoso (129 com o dobro do log RR + chr16)': ([(loc[k]['beta'], loc[k]['eaf']) for k in ('STX6','GAL3ST1','chr16_sugestivo')], 2.0),
     }

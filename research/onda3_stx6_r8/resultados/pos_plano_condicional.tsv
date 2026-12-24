@@ -1,0 +1,41 @@
+conjunto	condicionado_em	r_com_o_lider	z_risco
+MacroMap LPS 6 h (T1)	nenhum	NA	-3.744
+MacroMap LPS 6 h (T1)	rs2331902	-0.309	-2.894
+MacroMap LPS 6 h (T1)	181.002.479 (IFNγ, MacroMap)	0.408	-2.798
+MacroMap LPS 6 h (T1)	181.012.229 (IFNγ, Nassiri)	0.402	-2.857
+MacroMap LPS 6 h (T1)	rs2331902 + 181.002.479	NA	-2.162
+MacroMap IFNβ 6 h	nenhum	NA	-4.515
+MacroMap IFNβ 6 h	rs2331902	-0.309	-4.540
+MacroMap IFNβ 6 h	181.002.479 (IFNγ, MacroMap)	0.408	-3.487
+MacroMap IFNβ 6 h	181.012.229 (IFNγ, Nassiri)	0.402	-3.474
+MacroMap IFNβ 6 h	rs2331902 + 181.002.479	NA	-3.601
+MacroMap IFNγ 6 h	nenhum	NA	-4.783
+MacroMap IFNγ 6 h	rs2331902	-0.309	-4.499
+MacroMap IFNγ 6 h	181.002.479 (IFNγ, MacroMap)	0.408	-2.968
+MacroMap IFNγ 6 h	181.012.229 (IFNγ, Nassiri)	0.402	-3.010
+MacroMap IFNγ 6 h	rs2331902 + 181.002.479	NA	-2.881
+MacroMap IFNγ 24 h	nenhum	NA	-3.535
+MacroMap IFNγ 24 h	rs2331902	-0.309	-2.816
+MacroMap IFNγ 24 h	181.002.479 (IFNγ, MacroMap)	0.408	-1.830
+MacroMap IFNγ 24 h	181.012.229 (IFNγ, Nassiri)	0.402	-1.920
+MacroMap IFNγ 24 h	rs2331902 + 181.002.479	NA	-1.363
+Nassiri IFNγ 24 h	nenhum	NA	-2.878
+Nassiri IFNγ 24 h	rs2331902	-0.309	-2.489
+Nassiri IFNγ 24 h	181.002.479 (IFNγ, MacroMap)	0.408	-0.582
+Nassiri IFNγ 24 h	181.012.229 (IFNγ, Nassiri)	0.402	-0.616
+Nassiri IFNγ 24 h	rs2331902 + 181.002.479	NA	-0.438
+IFNγ 24 h, meta de T2	nenhum	NA	-4.557
+IFNγ 24 h, meta de T2	rs2331902	-0.309	-3.758
+IFNγ 24 h, meta de T2	181.002.479 (IFNγ, MacroMap)	0.408	-1.750
+IFNγ 24 h, meta de T2	181.012.229 (IFNγ, Nassiri)	0.402	-1.825
+IFNγ 24 h, meta de T2	rs2331902 + 181.002.479	NA	-1.302
+Fairfax LPS 2 h (r8)	nenhum	NA	-5.535
+Fairfax LPS 2 h (r8)	rs2331902	-0.309	-4.441
+Fairfax LPS 2 h (r8)	181.002.479 (IFNγ, MacroMap)	0.408	-5.224
+Fairfax LPS 2 h (r8)	181.012.229 (IFNγ, Nassiri)	0.402	-5.217
+Fairfax LPS 2 h (r8)	rs2331902 + 181.002.479	NA	-4.338
+Fairfax IFNγ 24 h (r8)	nenhum	NA	-8.173
+Fairfax IFNγ 24 h (r8)	rs2331902	-0.309	-7.031
+Fairfax IFNγ 24 h (r8)	181.002.479 (IFNγ, MacroMap)	0.408	-4.991
+Fairfax IFNγ 24 h (r8)	181.012.229 (IFNγ, Nassiri)	0.402	-5.014
+Fairfax IFNγ 24 h (r8)	rs2331902 + 181.002.479	NA	-4.293

@@ -46,3 +46,26 @@ coloc ABF se sustenta.
 vez e usa um painel de 503 pessoas no lugar da amostra do estudo, então erra mais em variantes
 raras. Ela não substitui o `coloc.susie` quando há três ou mais sinais. Quem tiver R deve
 refazer H1 com `coloc.susie` e a LD do mesmo painel.
+
+## 3 — 23/12/2026: desvio não declarado, `coloc.susie` e correções do texto
+
+Revisão feita antes de levar esta frente para a `main`, com todos os resultados de 21/12 já vistos.
+
+1. **Desvio que faltava declarar.** O pré-registro fixa a poda da MR em r² < 0,001; a análise usou r² < 0,01. As
+   duas versões estão agora no relatório e em `resultados/reanalise.json`. A conclusão não muda.
+2. **`coloc.susie` feito.** A emenda 2 trocou o `coloc.susie` pré-registrado pela análise condicional porque não havia R.
+   Com R 4.5.3, coloc 5.2.3 e susieR 0.14.2, ele foi rodado como pré-registrado e confirma H1. A análise condicional
+   fica como segunda rota.
+3. **Refutação 2 e parte de H7 feitas** com o depósito de Küçükali 2025, em vez do eQTL Catalogue r8.
+4. **Erros do texto, corrigidos.** A razão de Wald em cis é de rs2267158 (posição 30.950.360 em `mr_cis.json`), e o
+   texto dizia rs2267161. As duas variantes não estão no promotor: rs2267158 fica depois do fim do gene e
+   rs2267161 é missense. "Ninguém tinha testado" passou a citar Küçükali 2025, que já relata a associação com sulfatídeo.
+5. **Frase errada no pré-registro.** O item 4 das refutações diz que o arquivo da sCJD tem "276 SNPs com alelo trocado". Não
+   tem: a coluna de frequência é a do alelo menor (ver `CORRECOES.md`). O pré-registro fica como foi congelado. A regra
+   que ele tirou daí, usar as frequências do 1000 Genomas, continua certa.
+6. **Sinal trocado no cérebro.** `coloc_cerebro.json` trazia z = +0,87 e direção discordante. Refeito do mesmo arquivo (SHA-256
+   igual), o z é -0,87, concordante e sem significância; a frequência do alelo de efeito bate com a do 1000 Genomas. O PP.H4 não muda,
+   porque o ABF usa z². Não achei a causa da troca no script versionado, que dá o sinal certo.
+7. **Análises acrescentadas depois de ver os resultados**, e por isso exploratórias: z recuperado do p, MR sem dois
+   cromossomos e a comparação da razão de Wald entre os dois sinais do sulfatídeo.
+8. **MR rebaixada para exploratória** no relatório e no `FINDINGS.md`, porque depende de dois instrumentos.

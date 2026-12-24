@@ -1,0 +1,23 @@
+{
+  "correto_q005_fc15": 447,
+  "direcao_concordante": 857,
+  "genes_q005_por_cenario": {
+    "linear_10_sCJD": 137,
+    "linear_11_sCJD": 1559,
+    "log2_10_sCJD": 923,
+    "log2_11_sCJD": 2443
+  },
+  "matriz_GEO_valor_max": 29702.66,
+  "ssri_m": {
+    "commit": "303a2d8",
+    "fracao_DEG_com_abs_logFC_maior_1": 1.0,
+    "logFC_max": 11028.0707,
+    "logFC_min": -7595.60844545454,
+    "n_genes_DEG": 2560,
+    "n_sCJD_no_desenho": 11,
+    "replica_tecnica_contada_como_caso": true
+  },
+  "ssri_m_genes_que_nao_passam_no_correto": 1702,
+  "ssri_m_genes_que_passam_correto_com_fc15": 430,
+  "ssri_m_genes_que_passam_no_correto": 858
+}

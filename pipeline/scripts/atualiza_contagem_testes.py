@@ -37,6 +37,8 @@ TEXTOS = [
 PADRAO = re.compile(r"\b(\d{3})( (?:tests|testes|pruebas|checks|verificações|comprobaciones)\b)")
 TABELA = re.compile(r"(\| (?:Tests|Testes|Pruebas) \| )(\d+)")
 CONSTANTE = re.compile(r"^(NUCLEO_ESPERADO = )(\d+)$", re.M)
+# Módulos do núcleo nos guias de desenvolvimento (test_contagem_modulos_pytest_nos_guias_dev).
+MODULOS = re.compile(r"(\| `tests/` \| )(\d+)( (?:pytest modules|módulos de pytest), )")
 
 
 def contar_nucleo():
@@ -50,8 +52,13 @@ def contar_nucleo():
     return int(m.group(1))
 
 
+def contar_modulos():
+    return sum(not p.name.startswith("test_censo_") for p in (BASE / "tests").glob("test_*.py"))
+
+
 def reescrever(txt, n):
     novo = PADRAO.sub(lambda m: f"{n}{m.group(2)}", txt)
+    novo = MODULOS.sub(lambda m: f"{m.group(1)}{contar_modulos()}{m.group(3)}", novo)
     return TABELA.sub(lambda m: f"{m.group(1)}{n}", novo)
 
 

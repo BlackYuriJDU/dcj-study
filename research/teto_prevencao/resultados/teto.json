@@ -327,6 +327,79 @@
     "n_participantes": 3474677.793758508
    }
   },
+  "alelo de risco conferido no 1000G (STX6 MAF, GAL3ST1 1 - MAF)": {
+   "rr_max": 2.076679001684486,
+   "fracao_pop_rr_max": 0.008462484897706173,
+   "rr_min": 0.35403892400298076,
+   "auc": 0.6317004466037461,
+   "var_log_rr": 0.27012157786401325,
+   "topos": {
+    "1%": {
+     "fracao_pop": 0.01,
+     "rr_medio": 2.032380038260207,
+     "fracao_casos": 0.02032380038260207,
+     "risco_vida_central": 0.00029034000546574384,
+     "risco_vida_faixa": [
+      0.0004064760076520414,
+      0.0002032380038260207
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 1709659.477236827
+     },
+     "genotipados_por_participante": 100.0
+    },
+    "5%": {
+     "fracao_pop": 0.05000000000000001,
+     "rr_medio": 1.8252064312528693,
+     "fracao_casos": 0.09126032156264348,
+     "risco_vida_central": 0.0002607437758932671,
+     "risco_vida_faixa": [
+      0.0003650412862505739,
+      0.00018252064312528695
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 1903717.7024263486
+     },
+     "genotipados_por_participante": 20.0
+    },
+    "10%": {
+     "fracao_pop": 0.1,
+     "rr_medio": 1.7376796326145583,
+     "fracao_casos": 0.17376796326145583,
+     "risco_vida_central": 0.0002482399475163655,
+     "risco_vida_faixa": [
+      0.00034753592652291167,
+      0.00017376796326145583
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 1999607.826749063
+     },
+     "genotipados_por_participante": 10.0
+    },
+    "25%": {
+     "fracao_pop": 0.25,
+     "rr_medio": 1.5980162809345517,
+     "fracao_casos": 0.39950407023363793,
+     "risco_vida_central": 0.0002282880401335074,
+     "risco_vida_faixa": [
+      0.00031960325618691035,
+      0.00015980162809345517
+     ],
+     "ensaio_5a_hr05_65mais": {
+      "eventos": 65.34565925887094,
+      "n_participantes": 2174369.4574416024
+     },
+     "genotipados_por_participante": 4.0
+    }
+   },
+   "ensaio_populacao_geral_65mais": {
+    "eventos": 65.34565925887094,
+    "n_participantes": 3474677.793758508
+   }
+  },
   "só códon 129": {
    "rr_max": 1.5829894045704933,
    "fracao_pop_rr_max": 0.10536779324055666,

@@ -21,6 +21,7 @@ Saída: pipeline/reports/relatorio_qc_gwas_gcst90001389.md
 import gzip
 import math
 import datetime
+from bisect import insort
 from collections import Counter
 from pathlib import Path
 
@@ -37,6 +38,13 @@ STX6_START, STX6_END = 180_850_000, 181_050_000
 GW_SIG = 5e-8
 
 
+def guarda_menores(lista: list, registro: tuple, n: int = 20) -> None:
+    """Mantém em `lista`, em ordem, os n registros de menor p (primeiro campo), em qualquer ordem de chegada."""
+    if len(lista) < n or registro[0] < lista[-1][0]:
+        insort(lista, registro)
+        del lista[n:]
+
+
 def main() -> None:
     n_total = n_bad = 0
     por_crom = Counter()
@@ -45,7 +53,7 @@ def main() -> None:
     n_piso_maf = 0
     hits_sig: list[tuple] = []
     stx6_best: tuple | None = None
-    top20: list[tuple] = []  # heap implícito por p
+    top20: list[tuple] = []
 
     with gzip.open(exigir_gwas(), "rt") as fh:
         header = fh.readline().rstrip("\n").split("\t")
@@ -87,12 +95,7 @@ def main() -> None:
             if crom == STX6_CHR and STX6_START <= pos <= STX6_END:
                 if stx6_best is None or p < stx6_best[0]:
                     stx6_best = registro
-            if len(top20) < 20:
-                top20.append(registro)
-                top20.sort(reverse=True)
-            elif p < top20[-1][0]:
-                top20[-1] = registro
-                top20.sort(reverse=True)
+            guarda_menores(top20, registro)
 
     chi2_vals.sort()
     n_chi = len(chi2_vals)

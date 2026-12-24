@@ -17,12 +17,15 @@ __all__ = ["welch", "tcdf_p", "fdr_bh", "cohen_d"]
 
 def welch(xs: List[float], ys: List[float]) -> Tuple[float, float]:
     """Teste t de Welch bicaudal: retorna (t, p)."""
+    if len(xs) < 2 or len(ys) < 2:
+        raise ValueError("each group needs at least 2 values")
     n1, n2 = len(xs), len(ys)
     m1, m2 = sum(xs) / n1, sum(ys) / n2
     v1 = sum((x - m1) ** 2 for x in xs) / (n1 - 1)
     v2 = sum((y - m2) ** 2 for y in ys) / (n2 - 1)
     se2 = v1 / n1 + v2 / n2
-    if se2 == 0:
+    # max == min, não se2 == 0: com arredondamento, uma linha constante tem se2 ~ 1e-31 e daria um p falso
+    if se2 == 0 or (max(xs) == min(xs) and max(ys) == min(ys)):
         return 0.0, 1.0
     t = (m1 - m2) / math.sqrt(se2)
     df = se2 ** 2 / ((v1 / n1) ** 2 / (n1 - 1) + (v2 / n2) ** 2 / (n2 - 1))
@@ -80,6 +83,11 @@ def tcdf_p(t: float, df: float) -> float:
 
 def fdr_bh(pares: List[Tuple[str, float]]) -> Dict[str, float]:
     """Benjamini-Hochberg FDR: {id: q}. Equivalente a p.adjust('BH') no R."""
+    visto = set()
+    for item_id, _ in pares:
+        if item_id in visto:
+            raise ValueError(f"Duplicate ID in fdr_bh: '{item_id}'")
+        visto.add(item_id)
     m = len(pares)
     ordenado = sorted(pares, key=lambda t: t[1])
     prev, out = 1.0, {}
@@ -91,6 +99,8 @@ def fdr_bh(pares: List[Tuple[str, float]]) -> Dict[str, float]:
 
 def cohen_d(xs: List[float], ys: List[float]) -> float:
     """Tamanho de efeito d de Cohen (pooled)."""
+    if len(xs) < 2 or len(ys) < 2:
+        raise ValueError("each group needs at least 2 values")
     n1, n2 = len(xs), len(ys)
     m1, m2 = sum(xs) / n1, sum(ys) / n2
     v1 = sum((x - m1) ** 2 for x in xs) / (n1 - 1)

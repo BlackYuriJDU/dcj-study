@@ -18,9 +18,9 @@
 
 > **Status.** Preprint draft v0.5, not peer-reviewed. The STX6 colocalization correction (§4.6) was verified by three implementations; review by a statistical geneticist is still pending ([issue #5](https://github.com/BlackYuriJDU/dcj-study/issues/5)).
 
-> **Use of AI.** Most code and text were written with AI assistance (Claude, Anthropic) under the author's direction. Results are checked against R, SciPy and statsmodels in the test suite, and five analyses were re-implemented blind by a second AI system ([`verificacao/`](verificacao/)). That is a reproducibility check, not human review.
+> **Use of AI.** Most code and text were written with AI assistance (Claude, Anthropic) under the author's direction. Results are checked against R, SciPy and statsmodels in the test suite, and eight analyses were re-implemented blind by a second AI system ([`verificacao/`](verificacao/)). That is a reproducibility check, not human review.
 
-**Start here:** [Findings at a glance](FINDINGS.md) · [Reviewer guide](REVIEW.md) · [How to contribute](CONTRIBUTING.md)
+**Start here:** [Findings at a glance](FINDINGS.md) · [Reviewer guide](REVIEW.md) · [Open questions](OPEN_QUESTIONS.md) · [How to contribute](CONTRIBUTING.md)
 
 ---
 
@@ -41,11 +41,11 @@ The same three guides exist in [Português](docs/pt-BR/) and [Español](docs/es/
 | GWAS variants analysed | 6,314,492 (0 malformed) |
 | Published loci reproduced | 3/3 — PRNP (p = 1.62×10⁻¹⁵), GAL3ST1 (6.18×10⁻¹⁰), STX6 (7.51×10⁻⁹) |
 | Genomic inflation (λGC) | 1.0587; MAF-stratum gradient 0.0156 |
-| STX6 fine-mapping (lead-cluster mass, r² ≥ 0.8) | 90.5% (ALL and EUR panels) |
+| STX6 fine-mapping (lead-cluster mass, r² ≥ 0.8) | 98.1% (ALL and EUR panels) |
 | STX6 × brain eQTL colocalization (5 cohorts; 2,009 samples) | **PP.H4 = 0.98** with default `coloc` priors; 0.83 with p12 = 1e-6 |
 | Brain expression (GSE160208) | 441 of 742 estimable genes at FDR < 0.05 |
 | Blood miRNA (GSE140069) | 89 → 1 significant after adjustment for age, sex and RIN |
-| Tests | 399 core (census tests in `research/censo/` counted apart), none skipped in CI |
+| Tests | 485 core (census tests in `research/censo/` counted apart), none skipped in CI |
 
 **Colocalization is not mediation.** PP.H4 = 0.98 supports one causal variant shared by sCJD risk and STX6 expression, under a single-causal-variant model. It does not show that STX6 expression causes the disease, and it reproduces — it does not discover — what Jones et al. (2020) and Küçükali et al. (2025) published.
 
@@ -61,14 +61,18 @@ New analyses after v0.5, not yet in the preprint. Each one was re-run blind by a
 |---|---|---|
 | Is the PRNP signal anything beyond codon 129? | No detectable second signal: the whole locus fits a genotype-only codon-129 model (second free SNP, empirical p = 0.78) | [`research/onda2_prnp`](research/onda2_prnp/RELATORIO.md) |
 | Does the PRNP–eQTL colocalization in peripheral tissues mean expression mediates risk? | No: there the PRNP eQTL is the codon-129 haplotype itself; codon 129 is not a PRNP eQTL in brain | same |
-| Does more cerebellar PRNP expression (variant independent of codon 129) raise risk? | No evidence of an increase: OR 0.93–0.94 per SD, p 0.07–0.11 after conditioning on codon 129. Hypothesis, not a finding | same |
-| Does the STX6 risk signal colocalize with STX6 expression in myeloid cells? | Not at rest (7 datasets, PP.H4 ≤ 0.14). Single-signal coloc suggested yes in **stimulated** monocytes and macrophages (two studies), with the risk allele **lowering** STX6, the opposite of brain. Allowing several signals per trait (SuSiE), only LPS-stimulated monocytes (one study) still colocalize (PP.H4 0.96), in all 24 SuSiE settings tested ([note](research/onda2_stx6/nota/NOTA.md)). In an independent monocyte study (Kim-Hellmuth 2017, n 134) the risk allele also lowers STX6 after LPS (z −2.64; this direction assumes the slope is per minor allele, which the files do not state, and would reverse under the opposite coding), but colocalization is unresolved there (no credible set; power 0.43, fixed before reading the data). Conditional analysis suggests a transient response eQTL: once the resting signal is removed, no effect of the lead is detected at rest, there is a clear effect after 2 h of LPS, and a smaller one (not distinguishable from zero) at 24 h (post hoc; the unconditioned test with a rule fixed in advance is inconclusive) | [`research/onda2_stx6`](research/onda2_stx6/RELATORIO.md) |
+| Does more cerebellar PRNP expression (variant independent of codon 129) raise risk? | No evidence of an increase: OR 0.93–0.94 per SD, p 0.07–0.11 after conditioning on codon 129. Hypothesis, not a finding. The variant also lowers neighbouring genes (SLC23A2, RASSF2, PRND), so the OR cannot be read as an effect of PRNP expression ([report](research/onda3_prnp_vizinhos/RELATORIO.md)) | same |
+| Does the STX6 risk signal colocalize with STX6 expression in myeloid cells? | Not at rest (7 datasets, PP.H4 ≤ 0.14). Single-signal coloc suggested yes in **stimulated** monocytes and macrophages (two studies), with the risk allele **lowering** STX6, the opposite of brain. Allowing several signals per trait (SuSiE), only LPS-stimulated monocytes (one study) still colocalize (PP.H4 0.96), in all 24 SuSiE settings tested ([note](research/onda2_stx6/nota/NOTA.md)). In an independent monocyte study (Kim-Hellmuth 2017, n 134) the risk allele also lowers STX6 after LPS (z −2.64; the files do not state the allele coding, and the eQTL Catalogue version of the same data confirms the direction), but colocalization is unresolved there (no credible set; power 0.43, fixed before reading the data). Conditional analysis suggests a transient response eQTL: once the resting signal is removed, no effect of the lead is detected at rest, there is a clear effect after 2 h of LPS, and a smaller one (not distinguishable from zero) at 24 h (post hoc; the unconditioned test with a rule fixed in advance is inconclusive). With a plan fixed before the data, the direction replicates in iPSC macrophages after 6 h of LPS (n 188, z −3.74), but colocalization is again unresolved (PP.H4 0.77) ([report](research/onda3_stx6_r8/RELATORIO.md)) | [`research/onda2_stx6`](research/onda2_stx6/RELATORIO.md) |
 
 The stimulated-cell analysis was chosen after seeing Open Targets, so it is exploratory; colocalization is not mediation.
 
 ## Can genetics pick who to protect? (December 2026, not yet blind-checked)
 
-A feasibility calculation, not a biological finding. With the known common loci (PRNP codon 129, STX6, GAL3ST1), the 1% of people at highest genetic risk have only about 2 times the average risk of sCJD (3 times in the most generous scenario; AUC 0.63). A 5-year prevention trial recruited by genotype would need more than a million participants even if the intervention halved risk. Within the modeled loci, prevention in sCJD therefore depends on a preclinical biomarker or a very safe intervention. These loci do not bound the effect of common SNPs not yet discovered. Report: [`research/teto_prevencao`](research/teto_prevencao/RELATORIO.md) (in Portuguese).
+A feasibility calculation, not a biological finding. With the known common loci (PRNP codon 129, STX6, GAL3ST1), the 1% of people at highest genetic risk have only about 2 times the average risk of sCJD (3 times in the most generous scenario; AUC 0.63). A 5-year prevention trial recruited by genotype would need more than a million participants even if the intervention halved risk. Within the modeled loci, prevention in sCJD therefore depends on a preclinical biomarker or a very safe intervention. These loci do not bound the effect of common SNPs not yet discovered. Report: [`research/teto_prevencao`](research/teto_prevencao/RELATORIO.en.md) (in [Portuguese](research/teto_prevencao/RELATORIO.md)).
+
+## Do biobanks already hold blood from sCJD cases shortly before onset? (December 2026, blind-checked)
+
+A feasibility calculation fixed in advance ([plan](research/poder_preclinico/PLANO.md)). UK Biobank and China Kadoorie Biobank together (about 1 million people with stored blood) are expected to hold only about 6 sCJD cases sampled within 2 years before onset (about 17 within 5 years), using generous assumptions. The model's prediction for UK Biobank (43 sCJD deaths by August 2024) matches the 52 deaths from any form of CJD that the biobank lists. The 2-year window is well below the pre-set threshold of 20 cases (the 5-year window is borderline: 21 in the worst case), so under that rule this analysis moves from these two biobanks to collaboration in a multi-biobank consortium. This counts cases; it is not a power calculation for any specific biomarker, and the useful window in blood is unknown. An independent blind re-implementation matched every number ([`verificacao/09-poder-preclinico`](verificacao/09-poder-preclinico/)); it also pointed out that if a blood signal appeared 10 years before onset, the two biobanks would hold about 40.7 cases and the conclusion would no longer hold. A group at UCL already studies the UK Biobank sCJD deaths. Report: [`research/poder_preclinico`](research/poder_preclinico/RELATORIO.md) (in Portuguese).
 
 ## Reproduce it
 
@@ -77,7 +81,7 @@ Python 3.12+ and about 1 GB of disk.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + pinned requirements.txt
-make test                    # 399 tests + census tests; CI fails if any is skipped
+make test                    # 485 tests + census tests; CI fails if any is skipped
 make dados-gwas              # downloads the GWAS (188 MB) and checks its MD5
 make relatorios-offline      # brain + blood analyses, no network needed
 make relatorios-gwas         # GWAS QC and colocalization
@@ -120,7 +124,7 @@ For anyone evaluating the work, not only the biology:
 
 ## Citation, licence, ethics
 
-- **Cite** via [`CITATION.cff`](CITATION.cff). The concept DOI [10.5281/zenodo.22164909](https://doi.org/10.5281/zenodo.22164909) always resolves to the latest version; v0.5.1 has the version DOI [10.5281/zenodo.24989976](https://doi.org/10.5281/zenodo.24989976).
+- **Cite** via [`CITATION.cff`](CITATION.cff). The concept DOI [10.5281/zenodo.22164909](https://doi.org/10.5281/zenodo.22164909) always resolves to the latest version; the version DOI of v0.5.3 is [10.5281/zenodo.25589164](https://doi.org/10.5281/zenodo.25589164).
 - **Licence:** MIT for code and documentation ([`LICENSE`](LICENSE)).
 - **Ethics:** computational research on public, anonymised data only. Nothing here is medical advice; for medical decisions, see a neurologist.
 

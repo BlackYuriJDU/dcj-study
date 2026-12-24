@@ -4,7 +4,7 @@ stx6	Endothelial_cells	295	0.024	0.113	0.060	sem CS	1	0	-1.61	180917342,-2.65	in
 stx6	Excitatory_neurons	295	0.058	0.589	0.418	sem CS	1	0	+2.96	180994590,+3.94	indeterminado
 stx6	Inhibitory_neurons	295	0.024	0.314	0.186	sem CS	1	0	+2.44	181043288,+2.47	indeterminado
 stx6	Microglia	295	0.028	0.041	0.021	sem CS	1	0	+0.31	180968905,+2.53	indeterminado
-stx6	Oligodendrocytes	295	0.022	0.978	0.956	0.996	1	1	+10.66	180950126,+10.67	colocaliza
+stx6	Oligodendrocytes	295	0.022	0.978	0.956	0.957	1	1	+10.66	180950126,+10.67	colocaliza
 stx6	OPCs_COPs	295	0.024	0.151	0.082	sem CS	1	0	+1.89	181090468,+2.56	indeterminado
 stx6	Pericytes	0	—	—	—	—	—	—	—	—	não testado pelo Bryois
 kiaa1614	Astrocytes	295	0.018	0.042	0.021	sem CS	1	0	-0.23	180960009,-1.91	indeterminado

@@ -5,7 +5,7 @@
   "track": "public",
   "status": "draft",
   "generated_at": "2026-10-22",
-  "regenerated_at": "2026-12-13",
+  "regenerated_at": "2026-12-24",
   "approved_by": null,
   "approved_at": null,
   "files": [
@@ -27,7 +27,7 @@
     },
     {
       "path": "corpus/claims/dcj-gwas.md",
-      "sha256": "sha256:a1179946469a2061766139a6d44a6febd7e9b18f00a09927d1dd3ac21118a37b"
+      "sha256": "sha256:3d1d44917bc0a856c1473eae00eac704ea17e917e902fc72c0c432a63896fc5f"
     },
     {
       "path": "corpus/claims/gse140069.md",
@@ -55,7 +55,7 @@
     },
     {
       "path": "corpus/evidence/evidence.jsonl",
-      "sha256": "sha256:081c3f5792a0496c2aa7f71152285035e4201a8cd3bfa390b358e29a0a0254f0"
+      "sha256": "sha256:cdec9d29eaffa2bfd7b0a6e8a434fff8787135a3f67f73d3f4f4c70df38e77ea"
     },
     {
       "path": "corpus/evidence/external/cad5-ko.json",
@@ -87,7 +87,7 @@
     },
     {
       "path": "corpus/findings/dcj-gwas.md",
-      "sha256": "sha256:d1234c868a1c4e08ff73dd62c1eadcbba43c88003f952c718513f7f6e0fdb5ac"
+      "sha256": "sha256:819b55517fe7d64510519452d1a6700ae897c2004d032abef41c0c69e794bc6f"
     },
     {
       "path": "corpus/findings/gse140069.md",
@@ -103,7 +103,7 @@
     },
     {
       "path": "corpus/findings/prion-integrated.md",
-      "sha256": "sha256:b317aa270f3781fb8627e68887aecd8d8e8f6e8594bdcea7ff3033bfdfe77bba"
+      "sha256": "sha256:c42b1ccf4b7edb63a2b59b33660e67a2ce412602842b0478b5d678e3ae41e59f"
     },
     {
       "path": "corpus/findings/sangue-metilacao.md",
@@ -111,7 +111,7 @@
     },
     {
       "path": "corpus/numbers.json",
-      "sha256": "sha256:3787e9ffcd481332d5f507cdeaf46a32111d48bc20f9b345dcf7c3c2f596ac53"
+      "sha256": "sha256:f24cefe49bb2c049d862a488b82c910eb82d613b09088dc9237e3665c0da6b0e"
     },
     {
       "path": "corpus/releases/README.md",
@@ -131,7 +131,7 @@
     },
     {
       "path": "corpus/studies/dcj-gwas.md",
-      "sha256": "sha256:5037ae5cf2f2218c205d19c6c7ac4b97380d44a25b5d77d658483864ff026f5f"
+      "sha256": "sha256:a0f50a9c2dabbb79ecca336c3e4d0e7804cf0f934b915a0770335a6a49e0f44a"
     },
     {
       "path": "corpus/studies/gse140069.md",
@@ -155,7 +155,7 @@
     },
     {
       "path": "corpus/validation/README.md",
-      "sha256": "sha256:87559d1806de0ab504c8b864d275a781262c9d63286a374971e19b98fd1deafb"
+      "sha256": "sha256:0eb8d986103f777edb20d30dd57a94a4671bf8751dca9bcf9f584f3ab42d544e"
     }
   ],
   "excluded": [

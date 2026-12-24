@@ -19,7 +19,7 @@ It checked their work, independently and from scratch:
 - It downloaded the public data and confirmed it was complete and undamaged.
 - It rewrote the calculations itself, instead of trusting ready-made tools, and then compared its answers with the standard tools to make sure they agree.
 - It found the same three DNA places, with the same strength, without being told where to look.
-- It asked a follow-up question: is the risk signal near STX6 the same one that changes how much STX6 is "switched on" in the brain? Using brain data from 2,009 people, the answer is very probably yes (a score of 0.98 out of 1).
+- It asked a follow-up question: is the risk signal near STX6 the same one that changes how much STX6 is "switched on" in the brain? Using 2,009 brain samples (some people gave more than one), the answer is very probably yes (a score of 0.98 out of 1).
 - It also looked at two smaller public studies, one of brain tissue and one of blood.
 
 ## Is this a new discovery?

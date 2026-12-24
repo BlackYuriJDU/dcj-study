@@ -45,7 +45,7 @@ Es una **auditoría y reproducción**, no un estudio de descubrimiento. La relac
 | Variante índice | rs3747957 recuperada en su valor publicado (p = 9.74×10⁻⁹, β = −0.148) |
 | Inflación | λGC = 1.0587; rango entre estratos de MAF 0.0156 |
 | Clumping ciego | 3/3 loci conocidos redescubiertos sin pistas |
-| Fine-mapping de STX6 | 90.5% de la masa regional en el clúster líder con r² ≥ 0.8 (ALL y EUR) |
+| Fine-mapping de STX6 | 98.1% de la masa regional en el clúster líder con r² ≥ 0.8 (ALL y EUR) |
 | eQTL de STX6 | Variante líder con p = 7.60×10⁻⁴⁷ en el metaanálisis; 89% de concordancia de dirección |
 | Colocalización | PP.H4 = 0.9796, PP.H3 = 0.0204 (n = 390 variantes) |
 | sQTL | Ningún cis-sQTL significativo para STX6 en ninguna cohorte: un límite de lo detectable, no evidencia de ausencia |

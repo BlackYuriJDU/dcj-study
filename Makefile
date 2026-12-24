@@ -14,7 +14,15 @@
 PY := .venv/bin/python
 S  := pipeline/scripts
 
-.PHONY: install test dados-gwas dados-ld relatorios-susie poder-susie relatorios-offline-base conferir-dados relatorios relatorios-offline \
+# `make` sem alvo mostra esta ajuda (antes criava o .venv sem avisar).
+.DEFAULT_GOAL := help
+
+help:
+	@sed -n '2,/^$$/p' $(firstword $(MAKEFILE_LIST)) | sed 's/^# \{0,1\}//'
+	@echo 'Outros alvos: contagem, corpus, aceite, conferir-dados, dados-ld, poder-susie, relatorios-offline, relatorios-gwas, relatorios-rede.'
+	@echo 'Detalhes: docs/en/developers.md'
+
+.PHONY: help install test dados-gwas dados-ld relatorios-susie poder-susie relatorios-offline-base conferir-dados relatorios relatorios-offline \
         relatorios-gwas relatorios-rede pdf pdf-stx6 corpus aceite revisao clean contagem
 
 install:

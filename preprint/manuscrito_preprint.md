@@ -1,7 +1,7 @@
 # Independent reanalysis of the largest sporadic Creutzfeldt–Jakob disease genome-wide association study confirms all published loci and reproduces the colocalization of the STX6 signal with brain STX6 expression
 
 **Arthur Araújo da Silva** — Independent Researcher, Brazil — ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
-*Preprint draft v0.5 — 2026-12-09 — target: bioRxiv*
+*Preprint draft v0.5 — 2026-12-24 — target: bioRxiv*
 
 > **Review pending.** The §4.6 correction (STX6 colocalization) was verified by three implementations, but human review by a statistical geneticist is still pending.
 
@@ -9,6 +9,14 @@
 
 *Independent data-organization initiative. This work uses only publicly deposited, anonymized
 datasets; it involves no patient-identifiable data and makes no clinical claim.*
+
+> **Correction notice (v0.5.3).** Released versions up to v0.5.2 reported 90.5% of the STX6 posterior mass
+> in the lead cluster and stated that the GAL3ST1 lead variant is absent from 1000 Genomes and probably
+> on a lower-frequency haplotype. Both came from errors in our LD lookup. The correct values are 98.1%,
+> and a GAL3ST1 signal carried by two common variants (rs2267158, rs2267161). They also described the two
+> GTEx datasets as GTEx v10 (n = 268 and 263; 2,156 samples in total). The files we used are GTEx v8
+> (n = 175 and 209; about 2,009 samples in total). Colocalization is unaffected by either error. See
+> `CORRECOES.md`.
 
 > **Correction notice (v0.5, replaces v0.4).** Version 0.4 of this preprint stated that the STX6
 > GWAS signal and the brain STX6 eQTL could not be attributed to a shared causal variant (H₃ ≈ 0.995,
@@ -67,9 +75,9 @@ companion expression datasets (GSE160208 brain; GSE140069 whole blood).
 (p = 7.51×10⁻⁹) — recovered the published STX6 index variant rs3747957 at its exact reported value
 (p = 9.74×10⁻⁹, β = −0.148), and found no malformed records; global λ = 1.0587, varying by only
 0.0156 across allele-frequency strata. Fine-mapping shows the STX6 signal is one cohesive
-haplotype block carrying 90.5% of regional posterior mass. A blind clumping scan rediscovered the
+haplotype block carrying 98.1% of regional posterior mass. A blind clumping scan rediscovered the
 three known loci without locus hints (3/3), indicating pipeline sensitivity rather than circular
-confirmation. A five-cohort brain eQTL meta-analysis (2,156 samples) makes the STX6 lead variant
+confirmation. A five-cohort brain eQTL meta-analysis (2,009 samples) makes the STX6 lead variant
 a genome-wide significant eQTL (p = 7.60×10⁻⁴⁷) with 89% direction concordance, and
 approximate-Bayes-factor colocalization gives a posterior probability of 0.98 for a causal variant
 shared between sCJD risk and STX6 expression under the default `coloc` priors (0.83 with
@@ -124,7 +132,7 @@ something, we state precisely what is new and what is not.
 
 | Resource | Accession | Content |
 |---|---|---|
-| sCJD GWAS sumstats | GCST90001389 | 6,314,492 variants, GRCh37, β/SE/p/EAF |
+| sCJD GWAS sumstats | GCST90001389 | 6,314,492 variants, GRCh37, β/SE/p/MAF (deposited as `effect_allele_frequency`; no value exceeds 0.5) |
 | Brain expression | GSE160208 | 47 samples (27 CJD / 20 controls), NanoString 800 genes |
 | Blood microRNA | GSE140069 | 57 sCJD / 48 controls, 939 miRNAs |
 | LD reference | 1000 Genomes phase 3 (ALL) | via Ensembl REST `ld` endpoint |
@@ -146,7 +154,7 @@ Per-variant Wakefield ABF [6] with prior variance W = 0.04 on log(OR): ABF_i = �
 GSE160208: Welch t-tests on log₂-transformed normalized intensities, frontal-cortex-only contrasts, Benjamini–Hochberg FDR. The original authors' criteria (p < 0.05, q ≤ 0.06, |log₂FC| > 1) are applied with the order of the filters as an explicit parameter (FDR over the whole test universe followed by the magnitude filter, or magnitude filter first), alongside our FDR < 0.05 criterion. GSE140069: log₂(x+1) transform; primary model = OLS log₂ ~ group + sex + age + RIN, fitted by QR decomposition (covariates from the series matrix; the original publication adjusted age); sensitivity analyses unadjusted and detection-filtered. Effect sizes as Cohen's d. In both datasets a feature with no variance is not estimable: it receives no p-value and is excluded from the FDR universe, which is stated with every count (counts over all measured features, as used in v0.4, are given alongside). Group and sex categories and numeric covariates are validated on input. The t distribution, Welch test, BH procedure and least-squares fit are checked in the test suite against SciPy, statsmodels and NumPy.
 
 ### 3.5 Colocalization with brain eQTLs
-For the STX6 region (chr1:180.9–181.1 Mb GRCh37), we tested whether the GWAS signal and STX6 expression quantitative trait loci (eQTLs) share a causal variant, using approximate-Bayes-factor colocalization (Giambartolomei et al. 2014 [5]) as implemented in the R package `coloc` (`approx.bf.estimates`, `combine.abf`), which we reimplemented in log space. Effect-size priors follow `coloc`: prior variance 0.04 (SD 0.2) for the case–control GWAS and 0.0225 (SD 0.15·sdY with sdY = 1) for the eQTL, whose expression phenotype is normalised before mapping (the sdY implied by the summary statistics is 0.67–1.00 across cohorts). Per-variant hypothesis priors are p₁ = p₂ = 10⁻⁴ and p₁₂ = 10⁻⁵, with sensitivity to p₁₂ (5×10⁻⁶ and 10⁻⁶ at fixed p₁ and p₂) and to the effect prior. eQTL summary statistics were retrieved as remote tabix region queries (pysam/htslib) from the eQTL Catalogue release 8 [11], which uniformly reprocessed GTEx v10 (GTEx project: [12]) and independent brain cohorts: CommonMind DLPFC (n=586), ROSMAP DLPFC (n=560), BrainSeq DLPFC (n=479), GTEx v10 DLPFC (n=268) and GTEx v10 cerebellum (n=263); sample sizes are those of the release-8 dataset metadata and do not enter the Bayes factors, which are computed from β and SE. The extracts are versioned with checksums and were confirmed byte-identical to the live release on 2026-11-10. eQTL coordinates (GRCh38) were converted to GRCh37 by subtracting a single constant offset (−30,864 bp) determined from the STX6 gene boundaries. **We verified this offset against the Ensembl assembly-mapping service**, sampling points across the full STX6 span in GRCh37: the returned GRCh38 coordinate is exactly +30,864 bp at every point sampled, and every eQTL variant that pairs with a GWAS variant under the constant also pairs under the service's own mapping. A constant offset is exact only where no assembly-level indel intervenes, so this verification bounds rather than eliminates the concern — a reimplementation should still prefer a chain-file liftOver — but for the STX6 window it holds empirically, and the colocalization result does not depend on the approximation. Variants were harmonised by full identity (position, REF, ALT; indels trimmed; rows repeated per rsID collapsed), with the eQTL ALT allele as effect allele; the GWAS was matched on both alleles, inverting its sign where its effect allele is the eQTL REF (among the 390 matched variants: 0 sign inversions needed, 0 incompatible alleles, 0 matches on the complementary strand only). Because no single cohort is individually powered, we performed a fixed-effect inverse-variance-weighted meta-eQTL across the five cohorts (2,156 brain samples; variants present in at least three cohorts; only identical alleles combined), yielding a meta-eQTL signal at the GWAS lead variant of p = 7.60×10⁻⁴⁷. Sensitivity analyses: DerSimonian–Laird random effects, leave-one-cohort-out, exclusion of both GTEx tissues (which share donors) and single-cohort analyses. Implementation check: per-variant posteriors (SNP.PP.H4) from our code agree with `coloc.abf` (coloc 5.2.3, R 4.5.3) to within 2×10⁻¹⁵ on all 390 variants, the summary posteriors agree, and synthetic cases are checked against explicit enumeration of the causal configurations. LD-panel sensitivity: re-running the fine-mapping with the population-matched 1000 Genomes EUR panel leaves the STX6 lead-cluster posterior unchanged (90.5% at r²≥0.8), improves PRNP tagging (58.9% → 80.9%), and leaves GAL3ST1 poorly tagged in both panels (consistent with a lower-frequency haplotype). Splicing scan: leafcutter sQTL summary statistics for the same five cohorts (eQTL Catalogue r8 `cc` files, which contain only intron clusters with a significant cis signal; cluster identity given by genomic coordinates) were harmonised to the GWAS in the same way and tested by colocalization per cohort×cluster; clusters were attributed to genes by the catalogue's gene_id column (STX6 = ENSG00000135823, GRCh37 chr1:180,941,861–180,992,047, verified via Ensembl REST lookup). Multiple causal signals (issue #10): on the same harmonised variants we ran SuSiE-RSS [14] on each trait (L = 10, n = 17,679 for the GWAS and 2,156 for the meta-eQTL, residual variance fixed at 1, prior variance of each effect estimated) and `coloc.susie` [13] on every pair of credible sets (p₁ = p₂ = 10⁻⁴, p₁₂ = 5×10⁻⁶, the `coloc.susie` default). The GWAS deposits no in-sample LD, so LD is the Pearson correlation of allele dosages in the 503 European individuals of 1000 Genomes phase 3 [15] (GRCh37, matched on both alleles; 388 of the 390 variants genotyped). Discordance between the z-scores and this reference LD was measured with the susieR diagnostics (λ from `estimate_s_rss`; `kriging_rss`). Our standard-library implementation reproduces susieR 0.14.2 and coloc 5.2.3 (credible sets identical; per-variant log Bayes factors, PIPs and pairwise posteriors within 2×10⁻⁷).
+For the STX6 region (chr1:180.9–181.1 Mb GRCh37), we tested whether the GWAS signal and STX6 expression quantitative trait loci (eQTLs) share a causal variant, using approximate-Bayes-factor colocalization (Giambartolomei et al. 2014 [5]) as implemented in the R package `coloc` (`approx.bf.estimates`, `combine.abf`), which we reimplemented in log space. Effect-size priors follow `coloc`: prior variance 0.04 (SD 0.2) for the case–control GWAS and 0.0225 (SD 0.15·sdY with sdY = 1) for the eQTL, whose expression phenotype is normalised before mapping (the sdY implied by the summary statistics is 0.67–1.00 across cohorts). Per-variant hypothesis priors are p₁ = p₂ = 10⁻⁴ and p₁₂ = 10⁻⁵, with sensitivity to p₁₂ (5×10⁻⁶ and 10⁻⁶ at fixed p₁ and p₂) and to the effect prior. eQTL summary statistics were retrieved as remote tabix region queries (pysam/htslib) from the eQTL Catalogue [11], which uniformly reprocessed GTEx (GTEx project: [12]) and independent brain cohorts: CommonMind DLPFC (n=586), ROSMAP DLPFC (n=560), BrainSeq DLPFC (n=479), GTEx v8 frontal cortex (n=175) and GTEx v8 cerebellum (n=209). The release-8 metadata labels the two GTEx datasets as GTEx v10 (n=268 and 263), but the files served under those identifiers were still those of release 7, that is, GTEx v8; the sample sizes given here are the ones implied by the allele-frequency granularity of the files (`relatorio_conferencia_n_qtl_gwas.md`). Sample sizes do not enter the Bayes factors, which are computed from β and SE. The extracts are versioned with checksums and were confirmed byte-identical to the live release on 2026-11-10. eQTL coordinates (GRCh38) were converted to GRCh37 by subtracting a single constant offset (−30,864 bp) determined from the STX6 gene boundaries. **We verified this offset against the Ensembl assembly-mapping service**, sampling points across the full STX6 span in GRCh37: the returned GRCh38 coordinate is exactly +30,864 bp at every point sampled, and every eQTL variant that pairs with a GWAS variant under the constant also pairs under the service's own mapping. A constant offset is exact only where no assembly-level indel intervenes, so this verification bounds rather than eliminates the concern — a reimplementation should still prefer a chain-file liftOver — but for the STX6 window it holds empirically, and the colocalization result does not depend on the approximation. Variants were harmonised by full identity (position, REF, ALT; indels trimmed; rows repeated per rsID collapsed), with the eQTL ALT allele as effect allele; the GWAS was matched on both alleles, inverting its sign where its effect allele is the eQTL REF (among the 390 matched variants: 0 sign inversions needed, 0 incompatible alleles, 0 matches on the complementary strand only). Because no single cohort is individually powered, we performed a fixed-effect inverse-variance-weighted meta-eQTL across the five cohorts (2,009 brain samples; variants present in at least three cohorts; only identical alleles combined), yielding a meta-eQTL signal at the GWAS lead variant of p = 7.60×10⁻⁴⁷. Sensitivity analyses: DerSimonian–Laird random effects, leave-one-cohort-out, exclusion of both GTEx tissues (which share donors) and single-cohort analyses. Implementation check: per-variant posteriors (SNP.PP.H4) from our code agree with `coloc.abf` (coloc 5.2.3, R 4.5.3) to within 2×10⁻¹⁵ on all 390 variants, the summary posteriors agree, and synthetic cases are checked against explicit enumeration of the causal configurations. LD-panel sensitivity: re-running the fine-mapping with the population-matched 1000 Genomes EUR panel leaves the STX6 lead-cluster posterior unchanged (98.1% at r²≥0.8), improves PRNP tagging (58.9% → 80.9%), and leaves GAL3ST1 at 100% (two common variants, r² = 0.80 in ALL and 0.93 in EUR). Splicing scan: leafcutter sQTL summary statistics for the same five cohorts (eQTL Catalogue r8 `cc` files, which contain only intron clusters with a significant cis signal; cluster identity given by genomic coordinates) were harmonised to the GWAS in the same way and tested by colocalization per cohort×cluster; clusters were attributed to genes by the catalogue's gene_id column (STX6 = ENSG00000135823, GRCh37 chr1:180,941,861–180,992,047, verified via Ensembl REST lookup). Multiple causal signals (issue #10): on the same harmonised variants we ran SuSiE-RSS [14] on each trait (L = 10, n = 17,679 for the GWAS and 2,156, the metadata total, for the meta-eQTL, residual variance fixed at 1, prior variance of each effect estimated) and `coloc.susie` [13] on every pair of credible sets (p₁ = p₂ = 10⁻⁴, p₁₂ = 5×10⁻⁶, the `coloc.susie` default). The GWAS deposits no in-sample LD, so LD is the Pearson correlation of allele dosages in the 503 European individuals of 1000 Genomes phase 3 [15] (GRCh37, matched on both alleles; 388 of the 390 variants genotyped). Discordance between the z-scores and this reference LD was measured with the susieR diagnostics (λ from `estimate_s_rss`; `kriging_rss`). Our standard-library implementation reproduces susieR 0.14.2 and coloc 5.2.3 (credible sets identical; per-variant log Bayes factors, PIPs and pairwise posteriors within 2×10⁻⁷).
 
 ### 3.6 Blind whole-genome clumping (discovery sensitivity)
 To demonstrate that our pipeline would find the known loci rather than merely confirm them, we scanned all 6,314,492 variants blind (threshold p < 10⁻⁵) and applied greedy distance clumping (±500 kb; lead = smallest p within cluster), with no locus annotation used until after cluster definition. Known loci were matched post hoc.
@@ -176,8 +184,8 @@ All 41 genome-wide-significant variants fall within these three regions (16 at P
 
 ### 4.3 Cluster-level fine-mapping
 - **PRNP**: 337 regional variants; anchor rs60704301 (merged → rs2093390). Posterior mass 100% within r²≥0.50 of the anchor in **both LD panels** (58.9% at r²≥0.80 with the ALL panel; **80.9%** with the population-matched EUR panel); codon-129 variant rs1799990 appears among proxy rsIDs. The entire signal is one haplotype structure around the prion-protein gene.
-- **STX6**: 162 variants; anchor = lead rs11586493; 20/20 top variants panel-covered, max r² = 1.00; **90.5%** of mass in the r²≥0.80 lead cluster — a single cohesive block that includes rs3747957 (r² = 0.99); **identical (90.5%) under the EUR panel**.
-- **GAL3ST1**: 322 variants; lead absent from 1000G phase 3 (anchor rs386462923→rs8142452, rank 3); only 4/20 top variants panel-covered; best cross-r² ≈ 0.45 — **unchanged under the EUR panel**. The signal is poorly tagged by common proxies — consistent with a lower-frequency haplotype and an explicit caveat for imputation-based replication.
+- **STX6**: 162 variants; anchor = lead rs11586493; 20/20 top variants panel-covered, max r² = 1.00; **98.1%** of mass in the r²≥0.80 lead cluster — a single cohesive block that includes rs3747957 (r² = 0.99); **identical (98.1%) under the EUR panel**. The 95% credible set has 22 variants, as in the FINEMAP analysis of the same GWAS [4].
+- **GAL3ST1**: 322 variants; anchor = lead rs2267158 (C allele frequency 0.34 in 1000G EUR). **100%** of mass is on two common variants in strong LD, rs2267158 (57.8%) and the missense variant rs2267161 (42.2%), r² = 0.80 (ALL) and 0.93 (EUR), matching the published fine-mapping [4]. Summary statistics cannot separate the two.
 
 ### 4.4 Independent recovery of the STX6 index variant from the deposited statistics
 The index variant at STX6 is **rs3747957** (chr1:180,953,853 GRCh37). This variant was reported by
@@ -193,7 +201,7 @@ genotypes and no reference to either source paper's tables — returns p = 9.74�
 β = −0.148, matching the published values to the reported precision, with the same effect
 direction as our lead variant (β = −0.149); it ranks 11th of 162 regional variants by p-value.
 The value of this recovery is not the association itself but the LD architecture it permits us to
-quantify: rs3747957 sits at r² = 0.99 from our lead, inside a single cluster carrying 90.5% of
+quantify: rs3747957 sits at r² = 0.99 from our lead, inside a single cluster carrying 98.1% of
 regional posterior mass (§4.3). Reconstructing that block structure from deposited statistics —
 rather than from the original authors' fine-mapping output — is what allows an independent party
 to confirm that the STX6 signal is one cohesive haplotype rather than a set of independent
@@ -263,8 +271,10 @@ five eQTL datasets, window, harmonization and priors (`relatorio_coloc_kiaa1614.
 meta-eQTL points to a different variant: H₃ = 0.9997 and H₄ = 4×10⁻⁶, on the same 390 variants
 that give H₄ = 0.9796 for STX6. Its strongest eQTL (chr1:180,901,122, rs12144934; p = 1.9×10⁻²⁰)
 carries no GWAS signal (p = 0.85), and the 95% credible sets of the two genes share no variant.
-GTEx v10 DLPFC alone gives H₄ = 0.81 for KIAA1614, closer to the Open Targets result; the three
-larger DLPFC cohorts pull the meta-analysis towards the main KIAA1614 eQTL. This does not exclude
+GTEx v8 frontal cortex alone gives H₄ = 0.81 for KIAA1614, closer to the Open Targets result; the three
+larger DLPFC cohorts pull the meta-analysis towards the main KIAA1614 eQTL. The full results deposited
+with the multi-omic study [4] show the same split between datasets: H₄ for KIAA1614 is 0.98 in Mayo
+temporal cortex and 0.85 in GTEx v8 cortex, but below 0.001 in ROSMAP. This does not exclude
 KIAA1614. Under the single-causal-variant model, a weaker secondary KIAA1614 eQTL coinciding with
 the GWAS signal would be masked (the KIAA1614 meta-eQTL z at the GWAS lead is −4.49, which partial
 LD with the main eQTL could also produce). The multi-signal analysis below separates these signals.
@@ -342,7 +352,7 @@ pQTL data with SMR and colocalization across 43 authors; the same direction of a
 also been reported for Alzheimer disease protein abundance, where the evidence on causality was
 conflicting between COLOC and SMR/HEIDI [9]. We do not claim this as a
 discovery. What we add is a reconstruction from a different source: a five-cohort brain meta-eQTL
-built from eQTL Catalogue release 8 (2,156 samples), which makes the GWAS lead variant a
+built from eQTL Catalogue data (2,009 samples), which makes the GWAS lead variant a
 genome-wide significant STX6 eQTL (p = 7.60×10⁻⁴⁷) with concordant effect direction in 89% of
 regional variants, and an approximate-Bayes-factor colocalization that gives a posterior
 probability of 0.98 for a shared causal variant under the default priors — 0.83 with a ten-fold
@@ -356,13 +366,12 @@ that plainly, because a reader of v0.4 would have been misled.
 Third, **an independent reconstruction of the STX6 haplotype block from deposited statistics
 alone**. Using only the summary statistics and no access to the original authors' fine-mapping
 output, we recover rs3747957 [1,4] at its published p = 9.74×10⁻⁹ and effect direction, and show it
-lies at r² = 0.99 from our own lead inside a single cluster carrying 90.5% of regional posterior
+lies at r² = 0.99 from our own lead inside a single cluster carrying 98.1% of regional posterior
 mass (§4.3, §4.4). This is a verification result rather than a discovery: the association and the
 index variant were both already published [1,4]. What it establishes is that the deposited
 statistics are complete and internally consistent enough to reproduce a published locus and its
-local LD structure from scratch — and it quantifies, for the first time in this locus, how much
-regional posterior mass a summary-statistics-only analysis can attribute (90.5%) versus how much
-remains unattributed, which is the honest ceiling of cluster-level inference.
+local LD structure from scratch. It assigns almost all regional posterior mass (98.1%) to one
+cluster, but it cannot say which of the variants in that cluster matters.
 
 Fourth, **a cautionary quantification for biomarker research**. In the blood microRNA data for sCJD (Nat Commun 2020), the number of FDR-significant miRNAs falls from 89 without covariate adjustment (84 in the v0.4 test universe) to 1 after adjustment for age, sex and RNA integrity. Adding each covariate separately to the group-only model (92 significant) leaves 4 with age, 28 with RNA integrity and 94 with sex. Cases were 12.8 years older than controls (d = 1.07), so age and disease status are partly confounded by design. The counts show that the unadjusted signature does not survive adjustment for age; a comparison of counts across models is not an estimate of how much of the effect age explains, and we no longer state one. Directionality and nominal significance of the four discovery miRNAs survive — consistent with a genuine but weaker-than-presented signal. We stress this is not an accusation: the original authors adjusted age themselves; our contribution is making the divergence between unadjusted and adjusted analyses explicit and reproducible for future biomarker pipelines.
 
@@ -389,7 +398,7 @@ small-RNA-seq), both from the NCBI Gene Expression Omnibus.
 ## 8. Code availability
 All analysis code, reports containing every intermediate number, figure-generation scripts and
 input checksums are version-controlled at https://github.com/BlackYuriJDU/dcj-study
-(release `v0.5.1`; archived on Zenodo, doi:10.5281/zenodo.24989976; the corrections described in this version
+(release `v0.5.3`; every release is archived on Zenodo, doi:10.5281/zenodo.22164909; the corrections described in this version
 are recorded in `CORRECOES.md`). The inferential statistics — approximate Bayes factors and
 colocalization, the t distribution, Benjamini–Hochberg FDR, Welch's test, ordinary least squares
 — are implemented from first principles in standard-library Python and checked in the test suite

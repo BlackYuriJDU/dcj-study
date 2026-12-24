@@ -1,0 +1,36 @@
+name: Something is wrong
+description: A number, a test, a script or a statement that looks wrong. Every error found so far is kept in CORRECOES.md.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Finding mistakes is the most useful contribution to this project. You can write in English, Portuguese or Spanish.
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: File and line, report section, or command.
+      placeholder: "pipeline/lib/stats_core.py:84, or FINDINGS.md row 3, or `make revisao`"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What looks wrong, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: How to see it
+      description: Commands, inputs or references that show the problem. Paste output as text.
+      render: shell
+  - type: dropdown
+    id: numbers
+    attributes:
+      label: Could this change a published number?
+      options:
+        - "I don't know"
+        - "Yes"
+        - "No"

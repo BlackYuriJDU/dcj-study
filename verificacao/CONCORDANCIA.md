@@ -268,6 +268,111 @@ Compara o z no líder do GWAS (alelo de risco), o λ do SuSiE com a codificaçã
 | Sonda: variantes catalogadas nos 50 pb | 16 | 16 | 0 | 0 | sim |
 | Sonda: variantes com MAF ≥ 0,01 | 0 | 0 | 0 | 0 | sim |
 
+## 08 · STX6 por tipo celular do cérebro (Bryois 2022)
+
+Compara PP.H3 e PP.H4 do coloc.abf (p12 1e-5 e 5e-6), o PP.H4 do coloc.susie, o número de conjuntos credíveis do eQTL, o z no líder (alelo de risco) e a classe, para STX6 e KIAA1614. O repositório arredonda a 3 casas (PP) e 2 (z). Tolerâncias do GABARITO.md: ±0,03 em PP, ±0,05 em z.
+
+| Valor | Repositório | Claude Science | Diferença | Tolerância | Dentro |
+|---|---|---|---|---|---|
+| KIAA1614 Astrocytes: PP.H3 | 0.018 | 0.0185 | 0.0005 | 0.03 | sim |
+| KIAA1614 Astrocytes: PP.H4 | 0.042 | 0.04183 | 0.00017 | 0.03 | sim |
+| KIAA1614 Astrocytes: PP.H4 p12=5e-6 | 0.021 | 0.02136 | 0.00036 | 0.03 | sim |
+| KIAA1614 Astrocytes: conjuntos credíveis do eQTL | 0 | 0 | 0 | 0 | sim |
+| KIAA1614 Astrocytes: z no líder (alelo de risco) | -0.23 | -0.2279 | 0.0021 | 0.05 | sim |
+| KIAA1614 Endothelial_cells: PP.H3 | 0.029 | 0.02885 | 0.00015 | 0.03 | sim |
+| KIAA1614 Endothelial_cells: PP.H4 | 0.078 | 0.07808 | 7.7e-05 | 0.03 | sim |
+| KIAA1614 Endothelial_cells: PP.H4 p12=5e-6 | 0.041 | 0.04062 | 0.00038 | 0.03 | sim |
+| KIAA1614 Endothelial_cells: conjuntos credíveis do eQTL | 0 | 0 | 0 | 0 | sim |
+| KIAA1614 Endothelial_cells: z no líder (alelo de risco) | -1.09 | -1.089 | 0.0013 | 0.05 | sim |
+| KIAA1614 Excitatory_neurons: PP.H3 | 0.043 | 0.04285 | 0.00015 | 0.03 | sim |
+| KIAA1614 Excitatory_neurons: PP.H4 | 0.028 | 0.02821 | 0.00021 | 0.03 | sim |
+| KIAA1614 Excitatory_neurons: PP.H4 p12=5e-6 | 0.014 | 0.01431 | 0.00031 | 0.03 | sim |
+| KIAA1614 Excitatory_neurons: conjuntos credíveis do eQTL | 0 | 0 | 0 | 0 | sim |
+| KIAA1614 Excitatory_neurons: z no líder (alelo de risco) | 0.45 | 0.4476 | 0.0024 | 0.05 | sim |
+| KIAA1614 Inhibitory_neurons: PP.H3 | 0.021 | 0.02057 | 0.00043 | 0.03 | sim |
+| KIAA1614 Inhibitory_neurons: PP.H4 | 0.053 | 0.05304 | 4.2e-05 | 0.03 | sim |
+| KIAA1614 Inhibitory_neurons: PP.H4 p12=5e-6 | 0.027 | 0.02724 | 0.00024 | 0.03 | sim |
+| KIAA1614 Inhibitory_neurons: conjuntos credíveis do eQTL | 0 | 0 | 0 | 0 | sim |
+| KIAA1614 Inhibitory_neurons: z no líder (alelo de risco) | 0.72 | 0.7152 | 0.0048 | 0.05 | sim |
+| KIAA1614 OPCs_COPs: PP.H3 | 0.026 | 0.0257 | 0.0003 | 0.03 | sim |
+| KIAA1614 OPCs_COPs: PP.H4 | 0.045 | 0.04468 | 0.00032 | 0.03 | sim |
+| KIAA1614 OPCs_COPs: PP.H4 p12=5e-6 | 0.023 | 0.02285 | 0.00015 | 0.03 | sim |
+| KIAA1614 OPCs_COPs: conjuntos credíveis do eQTL | 0 | 0 | 0 | 0 | sim |
+| KIAA1614 OPCs_COPs: z no líder (alelo de risco) | -0.27 | -0.2734 | 0.0034 | 0.05 | sim |
+| KIAA1614 Oligodendrocytes: PP.H3 | 0.028 | 0.02788 | 0.00012 | 0.03 | sim |
+| KIAA1614 Oligodendrocytes: PP.H4 | 0.82 | 0.8198 | 0.0002 | 0.03 | sim |
+| KIAA1614 Oligodendrocytes: PP.H4 p12=5e-6 | 0.695 | 0.6946 | 0.00037 | 0.03 | sim |
+| KIAA1614 Oligodendrocytes: conjuntos credíveis do eQTL | 0 | 0 | 0 | 0 | sim |
+| KIAA1614 Oligodendrocytes: z no líder (alelo de risco) | 3.53 | 3.532 | 0.0018 | 0.05 | sim |
+| KIAA1614 Pericytes: PP.H3 | 0.03 | 0.02959 | 0.00041 | 0.03 | sim |
+| KIAA1614 Pericytes: PP.H4 | 0.127 | 0.1274 | 0.00037 | 0.03 | sim |
+| KIAA1614 Pericytes: PP.H4 p12=5e-6 | 0.068 | 0.06802 | 1.5e-05 | 0.03 | sim |
+| KIAA1614 Pericytes: conjuntos credíveis do eQTL | 0 | 0 | 0 | 0 | sim |
+| KIAA1614 Pericytes: z no líder (alelo de risco) | -1.69 | -1.69 | 0.00037 | 0.05 | sim |
+| STX6 Astrocytes: PP.H3 | 0.024 | 0.02429 | 0.00029 | 0.03 | sim |
+| STX6 Astrocytes: PP.H4 | 0.203 | 0.2034 | 0.00035 | 0.03 | sim |
+| STX6 Astrocytes: PP.H4 p12=5e-6 | 0.113 | 0.1132 | 0.00018 | 0.03 | sim |
+| STX6 Astrocytes: conjuntos credíveis do eQTL | 0 | 0 | 0 | 0 | sim |
+| STX6 Astrocytes: z no líder (alelo de risco) | 2.14 | 2.135 | 0.0047 | 0.05 | sim |
+| STX6 Endothelial_cells: PP.H3 | 0.024 | 0.02362 | 0.00038 | 0.03 | sim |
+| STX6 Endothelial_cells: PP.H4 | 0.113 | 0.113 | 1.1e-05 | 0.03 | sim |
+| STX6 Endothelial_cells: PP.H4 p12=5e-6 | 0.06 | 0.05989 | 0.00011 | 0.03 | sim |
+| STX6 Endothelial_cells: conjuntos credíveis do eQTL | 0 | 0 | 0 | 0 | sim |
+| STX6 Endothelial_cells: z no líder (alelo de risco) | -1.61 | -1.609 | 0.0013 | 0.05 | sim |
+| STX6 Excitatory_neurons: PP.H3 | 0.058 | 0.05848 | 0.00048 | 0.03 | sim |
+| STX6 Excitatory_neurons: PP.H4 | 0.589 | 0.5892 | 0.00024 | 0.03 | sim |
+| STX6 Excitatory_neurons: PP.H4 p12=5e-6 | 0.418 | 0.4177 | 0.00033 | 0.03 | sim |
+| STX6 Excitatory_neurons: conjuntos credíveis do eQTL | 0 | 0 | 0 | 0 | sim |
+| STX6 Excitatory_neurons: z no líder (alelo de risco) | 2.96 | 2.964 | 0.0043 | 0.05 | sim |
+| STX6 Inhibitory_neurons: PP.H3 | 0.024 | 0.02392 | 8.2e-05 | 0.03 | sim |
+| STX6 Inhibitory_neurons: PP.H4 | 0.314 | 0.3141 | 0.00011 | 0.03 | sim |
+| STX6 Inhibitory_neurons: PP.H4 p12=5e-6 | 0.186 | 0.1863 | 0.00031 | 0.03 | sim |
+| STX6 Inhibitory_neurons: conjuntos credíveis do eQTL | 0 | 0 | 0 | 0 | sim |
+| STX6 Inhibitory_neurons: z no líder (alelo de risco) | 2.44 | 2.443 | 0.0028 | 0.05 | sim |
+| STX6 Microglia: PP.H3 | 0.028 | 0.0279 | 0.0001 | 0.03 | sim |
+| STX6 Microglia: PP.H4 | 0.041 | 0.04113 | 0.00013 | 0.03 | sim |
+| STX6 Microglia: PP.H4 p12=5e-6 | 0.021 | 0.021 | 4.7e-06 | 0.03 | sim |
+| STX6 Microglia: conjuntos credíveis do eQTL | 0 | 0 | 0 | 0 | sim |
+| STX6 Microglia: z no líder (alelo de risco) | 0.31 | 0.3072 | 0.0028 | 0.05 | sim |
+| STX6 OPCs_COPs: PP.H3 | 0.024 | 0.02392 | 8e-05 | 0.03 | sim |
+| STX6 OPCs_COPs: PP.H4 | 0.151 | 0.1515 | 0.00048 | 0.03 | sim |
+| STX6 OPCs_COPs: PP.H4 p12=5e-6 | 0.082 | 0.08195 | 5.4e-05 | 0.03 | sim |
+| STX6 OPCs_COPs: conjuntos credíveis do eQTL | 0 | 0 | 0 | 0 | sim |
+| STX6 OPCs_COPs: z no líder (alelo de risco) | 1.89 | 1.889 | 0.00097 | 0.05 | sim |
+| STX6 Oligodendrocytes: PP.H3 | 0.022 | 0.02238 | 0.00038 | 0.03 | sim |
+| STX6 Oligodendrocytes: PP.H4 | 0.978 | 0.9776 | 0.00039 | 0.03 | sim |
+| STX6 Oligodendrocytes: PP.H4 p12=5e-6 | 0.956 | 0.9562 | 0.0002 | 0.03 | sim |
+| STX6 Oligodendrocytes: conjuntos credíveis do eQTL | 1 | 1 | 0 | 0 | sim |
+| STX6 Oligodendrocytes: PP.H4 coloc.susie | 0.957 | 0.9566 | 0.0004 | 0.03 | sim |
+| STX6 Oligodendrocytes: z no líder (alelo de risco) | 10.66 | 10.66 | 0.0048 | 0.05 | sim |
+
+As classes coincidem nos 14 pares testados. O PP.H4 do coloc.susie em oligodendrócitos só bate depois da correção de 23/12/2026 (variantes com alelos trocados em relação ao painel; ver `CORRECOES.md`): antes o repositório dava 0,996.
+
+## 09 · Poder pré-clínico: casos de sCJD com amostra antes do início
+
+Compara casos esperados por coorte e janela, o esperado no UK Biobank contra os 52 óbitos A81.0 e as pessoas a amostrar para 20 casos. Tolerância: 2% do valor do repositório (GABARITO.md).
+
+| Valor | Repositório | Claude Science | Diferença | Tolerância | Dentro |
+|---|---|---|---|---|---|
+| janela 2 anos: UK Biobank | 3.535 | 3.538 | 0.0031 | 0.0706943 | sim |
+| janela 2 anos: China Kadoorie Biobank | 2.59 | 2.592 | 0.0022 | 0.051793 | sim |
+| janela 2 anos: CKB ressurvey 2008 | 0.09998 | 0.1001 | 8.5e-05 | 0.00199966 | sim |
+| janela 2 anos: total | 6.224 | 6.23 | 0.0054 | 0.124487 | sim |
+| janela 5 anos: UK Biobank | 9.88 | 9.886 | 0.0062 | 0.197605 | sim |
+| janela 5 anos: China Kadoorie Biobank | 7.148 | 7.153 | 0.0049 | 0.142969 | sim |
+| janela 5 anos: CKB ressurvey 2008 | 0.276 | 0.2762 | 0.00019 | 0.00551985 | sim |
+| janela 5 anos: total | 17.3 | 17.32 | 0.011 | 0.346095 | sim |
+| UK Biobank: óbitos sCJD esperados até 31/08/2024 | 42.69 | 42.72 | 0.024 | 0.85388 | sim |
+| UK Biobank: observado/esperado | 1.218 | 1.217 | 0.00069 | 0.0243594 | sim |
+| idade 55, janela 2 anos: pessoas para 20 casos (mi) | 4.093 | 4.091 | 0.0028 | 0.0818666 | sim |
+| idade 55, janela 5 anos: pessoas para 20 casos (mi) | 1.554 | 1.552 | 0.0018 | 0.0310755 | sim |
+| idade 65, janela 2 anos: pessoas para 20 casos (mi) | 1.369 | 1.368 | 0.00094 | 0.027371 | sim |
+| idade 65, janela 5 anos: pessoas para 20 casos (mi) | 0.5445 | 0.5442 | 0.00026 | 0.0108902 | sim |
+| idade 75, janela 2 anos: pessoas para 20 casos (mi) | 1.114 | 1.114 | 0.00076 | 0.0222891 | sim |
+| idade 75, janela 5 anos: pessoas para 20 casos (mi) | 0.455 | 0.4549 | 5.4e-05 | 0.00909955 | sim |
+
+A sensibilidade de 10 anos (40.7 casos) foi sugerida pela conferência e não tem gabarito; o repositório a recalcula em `poder.json` (`sensibilidade_janela_10`).
+
 ## Resultado
 
 Todos os valores comparados estão dentro da tolerância declarada no gabarito.

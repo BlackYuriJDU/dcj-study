@@ -331,9 +331,9 @@ de fato gerou os arquivos é o do release 7.
 | Cenário GLS extremo (todos os doadores em comum): ρ máximo e PP.H4 | 0,991; 0,597 | 0,915; 0,979 com os n estimados |
 
 O relatório da meta mantém o n da metadata no cenário GLS, porque ele dá o pior caso, e passa a
-citar os n estimados. O manuscrito v0.5.1 diz "GTEx v10 … n=268 … n=263" e "2,156 samples": **a
-corrigir na próxima versão do preprint** (o PDF publicado não é reescrito). O corpus de evidências
-mantém 2.156 como "pela metadata" até essa versão.
+citar os n estimados. O manuscrito v0.5.1 diz "GTEx v10 … n=268 … n=263" e "2,156 samples": **corrigido
+no manuscrito do repositório em 23/12/2026** para GTEx v8 (n = 175 e 209) e 2,009 (o PDF publicado não
+é reescrito). O corpus de evidências mantém 2.156 como "pela metadata".
 
 **GWAS GCST90001389 (o arquivo depositado).** Duas inconsistências do próprio arquivo, sem efeito
 nas análises do repositório, que usam só β e EP:
@@ -376,3 +376,103 @@ Revisão do CodeRabbit no PR #64, sem mudança de número:
   entre tipos, o que o `PLANO.md` proíbe (escalas de normalização diferentes). A simulação é na escala de z, que
   depende também do n de cada tipo. O texto agora fala em z comparável ao de oligodendrócitos.
 - `tests/test_tipos_celulares_stx6.py` confere os dois pontos de poder e recusa as duas formulações antigas.
+
+## O "release 8" do eQTL Catalogue era o anterior; e a razão de Wald do PRNP não vale como efeito de PRNP (2026-12-23)
+
+Sem mudança de número publicado; muda o rótulo de uma fonte e a leitura de um resultado.
+
+- **R4 e G8 revistos: a pasta.** `pipeline/data/proveniencia_qtl.tsv` diz "release: r8", e os textos repetem. Os arquivos vieram de
+  `eQTL/sumstats/`, a pasta anterior. O release 8 está em `eQTL/r8/sumstats/`, em parquet, com datas de 09 a 12/2026. Em 13/12 isso foi percebido só
+  para o GTEx. Dos 13 conjuntos de STX6 comparados, 12 têm valores diferentes no r8; só o CommonMind (QTD000075) é idêntico. Os de sQTL não foram
+  comparados. Exemplo: Fairfax LPS 2 h no líder do GWAS tem β 0,359 (EP 0,064) no cache e 0,302 (0,055) no r8.
+- **Efeito nos resultados: nenhuma classe muda.** Com o r8 de verdade, STX6 na meta cerebral dá PP.H4 0,979 (publicado: 0,980) e KIAA1614 dá PP.H3 1,000. No
+  Fairfax, LPS 2 h continua com PP.H4 0,96 e o repouso com PP.H3 1,00
+  ([`research/onda3_stx6_r8/`](research/onda3_stx6_r8/RELATORIO.md), S6). Os números publicados continuam os dos arquivos antigos, cujos SHA-256 estão
+  certos. O cabeçalho da proveniência e os textos que dizem "release 8" ficam para um PR próprio, com os hashes de evidência.
+- **Razão de Wald do PRNP (`research/onda2_prnp/`).** O relatório avisava que o efeito do rs17327121 em genes vizinhos não tinha sido checado. Foi: a
+  variante também baixa SLC23A2, RASSF2 e PRND, com a mesma variante no topo
+  ([`research/onda3_prnp_vizinhos/`](research/onda3_prnp_vizinhos/RELATORIO.md)). O OR de 0,93 a 0,94 por DP **não** pode ser lido como efeito
+  da expressão de PRNP. `FINDINGS.md`, READMEs e o relatório passam a dizer isso.
+- `tests/test_onda3_r8.py` recalcula os z a partir dos caches e confere tabelas e números dos textos.
+
+## Fine-mapping: STX6 é 98,1%, não 90,5%; e o líder do GAL3ST1 está no 1000G (2026-12-23)
+
+Dois erros de `pipeline/scripts/finemap_ld.py`, presentes desde agosto de 2026 e publicados no preprint (DOI). Foram achados numa auditoria interna do código
+e confirmados por uma rota independente (Wakefield reescrito e LD calculado dos genótipos do 1000G EUR versionados aqui).
+
+| Resultado | Antes | Depois | Causa |
+|---|---|---|---|
+| Massa do STX6 no cluster do líder, r² ≥ 0,8 (ALL e EUR) | 90,5% | **98,1%** | As posições dos parceiros de LD só eram buscadas quando a âncora não era o líder. As variantes além das 20 primeiras ficavam sem r² e contavam como "fora do painel" |
+| Massa do GAL3ST1, r² ≥ 0,8 (ALL e EUR) | 0,0% ("lead ausente do 1000G", "haplótipo provavelmente de baixa frequência") | **100,0%**, em duas variantes comuns | O script testava só o primeiro rsID que o dbSNP devolve. O do painel é o terceiro, rs2267158 (frequência do alelo C 0,34 nos europeus) |
+| Massa do PRNP | 58,9% (ALL), 80,9% (EUR) | sem mudança | — |
+
+- **Confirmação externa.** Küçükali 2025, já citado pelo projeto, publica os mesmos valores com outro programa: 22 variantes no conjunto credível do STX6 e, no GAL3ST1, rs2267158 com 57,8% e
+  rs2267161 com 42,2% (`research/comparacao_kucukali_2025/`). Ter comparado antes teria evitado o segundo erro.
+- **O que muda na leitura.** O STX6 fica mais concentrado num só bloco do que dizíamos. A ressalva sobre replicar o GAL3ST1 por imputação cai: o sinal é bem marcado por variantes
+  comuns. Colocalização, QC e clumping não usam estes números.
+- **Por que passou.** O teste exigia a string "90.5%" e travava o valor errado. `tests/test_finemap_ld.py` agora **recalcula** a massa do STX6 por outra rota.
+- **Feito em 23/12/2026:** o manuscrito (§3.5, §4.3, resumo e discussão) e o PDF do repositório dizem 98,1% e descrevem as duas variantes do GAL3ST1, com nota de correção no
+  topo. A versão publicada (v0.5.2, no Zenodo) não é reescrita e continua com o valor errado até o autor publicar a próxima.
+  A v0.5.3 leva essas correções e foi publicada em 24/12/2026 (doi:10.5281/zenodo.25589164).
+- A linha da tabela de novembro "massa de fine-mapping do STX6 de 90,5% … sem mudança", acima, fica como registro do que se pensava.
+
+## A coluna de frequência do GWAS é a MAF, e uma frase falsa sobre o λ (2026-12-23)
+
+- **`effect_allele_frequency` do GCST90001389.** Dizíamos que ela vinha "trocada" em 47 variantes do STX6 e 276 do PRNP. Não é troca: nos 6.314.492 registros nenhum valor
+  passa de 0,5, então a coluna é a MAF. As conferências cegas 04 e 05 já diziam isso e não tínhamos incorporado. Colocalização, fine-mapping e λ por faixa de MAF não mudam.
+- **Teto da prevenção.** O alelo de risco do GAL3ST1 é o comum (T), e o cálculo usou a frequência do raro. Com a certa, o RR médio no 1% de maior risco vai de 2,07 a 2,03 e o
+  ensaio, de 1,68 a 1,71 milhão de pessoas. A conclusão não muda. O cenário principal fica como publicado; a correção entrou como cenário próprio.
+  A tradução em inglês do relatório ficou sem essa correção até o fim do mesmo dia; agora um teste compara as duas versões com o `teto.json` e entre si.
+- **λ.** `relatorio_lambda_gc.md` dizia "declaramos correção por genomic control nas inferências primárias". Essa correção nunca existiu no código. A frase foi trocada; nenhum
+  número muda.
+
+## Defeitos de código sem efeito em número publicado (2026-12-23)
+
+- **Ledger.** `make corpus` aceitava um valor em `numbers.json` diferente da evidência que ele cita. Agora o valor tem de estar na evidência e na linha citada da fonte; os 92
+  números de hoje passam, dois deles declarados como derivados.
+- **Figura de Manhattan.** O eixo x misturava os cromossomos, porque o arquivo vem ordenado por p. A figura versionada foi refeita; nenhum texto a citava.
+- **Welch.** As três cópias davam p a uma linha constante por erro de arredondamento. Nos dados reais nenhuma linha caiu nisso.
+- **QC do GWAS.** A tabela das 20 menores só saía certa com o arquivo ordenado por p, que é o caso do depositado.
+- **`finemap_stx6.py`** gravava por cima do relatório de `finemap_ld.py`. Agora tem arquivo próprio.
+- **Testes que não testavam.** `pytest.approx` tem tolerância absoluta de 1e-12 por padrão, então um p-valor menor que isso passava contra qualquer outro também menor. Era o caso do
+  p = 7,60×10⁻⁴⁷ do eQTL do STX6 e podia ocorrer em outras comparações de p-valor. Com `abs=0` todas continuam passando: os números estavam certos, a conferência é que não valia.
+- **Número publicado sem trava.** Trocar um p-valor no preprint e rodar `rehash_evidence.py --write` passava em `make corpus` e em `make test`. `tests/test_numeros_publicos.py` agora
+  compara cada número do resumo do preprint e das tabelas dos READMEs com o ledger e os relatórios. O resto do corpo do preprint ainda não tem essa trava.
+
+## Duas frases da onda 3 e da comparação com Küçükali, corrigidas no mesmo dia (2026-12-23)
+
+Achadas pela dupla checagem interna, antes de chegarem à `main`. Nenhum número estava errado.
+
+- **"O eQTL do repouso é real".** A meta dos seis estudos de RNA-seq usou efeito fixo, com I² de 77%. Com efeitos aleatórios o IC vai de −0,62 a −0,01 SD, e com a correção de
+  Hartung-Knapp inclui zero (−0,72 a +0,08). O efeito aparece em três estudos, não no maior. O texto passa a dizer isso; o teste pré-registrado (T3, Nassiri) não muda.
+- **"12 dos 13 números batem".** A faixa publicada para 10 regiões do cérebro contava duas vezes. São 11 valores pontuais, todos batem; a faixa fica à parte. O GTEx frontal, que
+  estava fora dela (70,2%), entra com o arquivo do GTEx v10 (97,8%): faltava poder no arquivo antigo.
+
+## Tipos celulares do STX6: variantes com alelos trocados fora do coloc.susie (2026-12-23)
+
+Achado da conferência cega 08 (`verificacao/08-stx6-tipos-celulares/`), corrigido no mesmo dia:
+
+- **O que estava errado.** `research/onda2_stx6_tipos_celulares/scripts/coloc_tipos_celulares.py` e `q4_poder.py`
+  (PR #63) só passavam ao SuSiE as variantes cuja chave (posição, REF, ALT) aparecia igual no painel de LD. No Bryois
+  o ALT é o alelo testado, não o da referência: em 107 das 295 variantes ele é o REF do painel. Essas 107 ficavam
+  fora do coloc.susie e da simulação de poder. O coloc.abf usava as 295 e não muda.
+- **Antes e depois.** coloc.susie em oligodendrócitos: PP.H4 0,996 → **0,957** (a conferência deu 0,9566; os conjuntos
+  credíveis têm 22 variantes no GWAS e 21 no eQTL nos dois lados). Nenhum outro tipo ganha conjunto credível de eQTL, e
+  nenhuma classe muda; n = 100 dá o mesmo. Poder nos tipos negativos: 0–0,07 → **0–0,12** no |z| observado,
+  0,885–0,92 → **0,905–0,935** em z = 6, 0,99–1,0 em z = 8. `RELATORIO.md`, `FINDINGS.md` e as tabelas foram refeitos.
+- **Correção.** As variantes com alelos trocados entram com a dosagem do painel e os dois z com o sinal invertido
+  (`no_painel()` em `coloc_tipos_celulares.py`).
+- **Alcance.** Nenhum outro script tem o problema: nos 28 arquivos de eQTL de STX6 e nos 5 de KIAA1614 do eQTL
+  Catalogue, nos 55 caches r8 de `research/onda3_stx6_r8/dados/` e nas entradas de `pipeline/scripts/coloc_susie_stx6.py`, nenhuma variante tem os alelos trocados em
+  relação ao painel. O valor 0,996 não está no preprint nem em versão depositada no Zenodo; só em `FINDINGS.md` e no
+  relatório da pasta, desde o PR #63 (18/12/2026).
+- `tests/test_tipos_celulares_stx6.py` confere os novos números e recusa o 0,996; `verificacao/scripts/concordancia.py`
+  compara os 14 pares da conferência 08.
+
+## Quantas conferências cegas, e se todas bateram (2026-12-23)
+
+- `FINDINGS.md`, `REVIEW.md` e `README.md` diziam "cinco análises" refeitas às cegas; `README.pt-BR.md` e `README.es.md`, "quatro". São **oito** (01 a 05 e 07 a 09).
+- `FINDINGS.md` dizia que todos os valores bateram. A conferência 08 achou um erro nosso (seção acima); os valores batem depois da correção. O texto passa a dizer isso.
+- `tests/test_metadados_citacao.py` conta as pastas com resultado e confere o número nos seis textos.
+- Os guias para leigos diziam "2.009 pessoas" na meta-análise do cérebro. São **2.009 amostras**: os dois tecidos do GTEx têm doadores em comum, então as pessoas são menos. O número é
+  uma estimativa feita a partir dos arquivos (`pipeline/reports/relatorio_conferencia_n_qtl_gwas.md`). O texto dos três guias foi trocado em 23/12/2026; o preprint sempre disse amostras.
