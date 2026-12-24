@@ -413,7 +413,7 @@ e confirmados por uma rota independente (Wakefield reescrito e LD calculado dos 
 - **Por que passou.** O teste exigia a string "90.5%" e travava o valor errado. `tests/test_finemap_ld.py` agora **recalcula** a massa do STX6 por outra rota.
 - **Feito em 23/12/2026:** o manuscrito (§3.5, §4.3, resumo e discussão) e o PDF do repositório dizem 98,1% e descrevem as duas variantes do GAL3ST1, com nota de correção no
   topo. A versão publicada (v0.5.2, no Zenodo) não é reescrita e continua com o valor errado até o autor publicar a próxima.
-  A v0.5.3 leva essas correções; os metadados dela estão prontos desde 23/12/2026.
+  A v0.5.3 leva essas correções e foi publicada em 24/12/2026 (doi:10.5281/zenodo.25589164).
 - A linha da tabela de novembro "massa de fine-mapping do STX6 de 90,5% … sem mudança", acima, fica como registro do que se pensava.
 
 ## A coluna de frequência do GWAS é a MAF, e uma frase falsa sobre o λ (2026-12-23)

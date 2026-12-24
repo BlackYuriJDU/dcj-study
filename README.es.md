@@ -127,7 +127,7 @@ El código y los nombres de archivo están en portugués; las guías explican ca
 
 ## Cita, licencia, ética
 
-- **Cita** mediante [`CITATION.cff`](CITATION.cff). El DOI-concepto [10.5281/zenodo.22164909](https://doi.org/10.5281/zenodo.22164909) siempre apunta a la versión más reciente; el DOI de versión de la v0.5.2, anterior a las correcciones de la v0.5.3, es [10.5281/zenodo.25290687](https://doi.org/10.5281/zenodo.25290687).
+- **Cita** mediante [`CITATION.cff`](CITATION.cff). El DOI-concepto [10.5281/zenodo.22164909](https://doi.org/10.5281/zenodo.22164909) siempre apunta a la versión más reciente; el DOI de versión de la v0.5.3 es [10.5281/zenodo.25589164](https://doi.org/10.5281/zenodo.25589164).
 - **Licencia:** MIT para código y documentación ([`LICENSE`](LICENSE)).
 - **Ética:** investigación computacional solo con datos públicos y anonimizados. Nada aquí es consejo médico; para decisiones médicas, consulte a un neurólogo.
 
