@@ -150,7 +150,7 @@ def test_guias_nao_apresentam_colocalizacao_como_causa(lang):
 def test_guias_contam_amostras_e_nao_pessoas(arquivo, numero):
     """Os dois tecidos do GTEx têm doadores em comum: 2.009 são amostras, não pessoas."""
     texto = (BASE / "docs" / arquivo).read_text(encoding="utf-8")
-    assert re.search(re.escape(numero) + r" (brain samples|muestras|amostras)", texto)
+    assert re.search(r"(about|unas|cerca de) " + re.escape(numero) + r" (brain samples|muestras|amostras)", texto)
     assert not re.search(re.escape(numero) + r" (people|personas|pessoas)", texto)
 
 
