@@ -40,3 +40,29 @@ como pré-registrado (R 4.5.3, coloc 5.2.3, susieR 0.14.2) e confirma H1 com PP.
 As janelas de imagem **não** foram refeitas com `coloc.susie`. Então, para a imagem, o que existe
 continua sendo o coloc ABF de variante única mais a análise condicional aproximada, e a conclusão de
 UGT8 permanece como está: direção certa, sem colocalização, com mais de um sinal na janela.
+
+## 5 — 24/12/2026: recortes de imagem versionados e `coloc.susie` nas janelas de imagem
+
+**O que muda.** (a) Os recortes dos seis GWAS de imagem não estavam no repositório, então ninguém podia refazer H8a, H8b e
+H8c sem baixá-los. Agora estão em `dados/pares_imagem_*.tsv.gz`, extraídos de novo na fonte por outro código
+(`scripts/prepara_pares_imagem.py`), que casa por rsID e, quando o rsID falta, por posição. Por isso o número de pares muda.
+(b) O `coloc.susie` passa a ser rodado também nas janelas de imagem, porque o coloc ABF supõe um sinal por janela e a
+análise condicional já mostrou mais de um em UGT8.
+
+**O que eu já tinha visto.** Todos os resultados de H8a, H8b e H8c, a análise condicional de UGT8 e o `coloc.susie` do
+GAL3ST1 no sangue. Portanto (b) é uma checagem **posterior aos resultados**, não um teste pré-registrado. Nenhum
+`coloc.susie` de imagem foi rodado antes desta emenda ser publicada.
+
+**Como.** Igual a `../sulfatideo_gal3st1/scripts/coloc_susie.R`: susieR 0.14.2 e coloc 5.2.3, L = 10, cobertura 0,95, LD de
+503 europeus do 1000 Genomas, z do sulfatídeo recuperado do p, imagem com desvio-padrão 1 e n = 20.859 (ICVF) ou 20.860
+(MD). Janelas GAL3ST1, UGT8 e FADS1/2; em PRNP nenhum traço de imagem tem |z| que permita um conjunto crível. Pares:
+sulfatídeo × cada traço nas três janelas, e risco × cada traço em GAL3ST1.
+
+**Como vou ler, decidido antes de rodar.**
+
+- Sinal compartilhado: um par de conjuntos críveis com PP.H4 ≥ 0,8 em p12 = 1e-5, dizendo também o valor em 1e-6.
+- Traço de imagem sem conjunto crível: **indeciso**, não negativo.
+- GAL3ST1: a leitura atual se mantém se o conjunto da líder (rs2267158 e rs2267161) der PP.H4 ≥ 0,8 nos seis traços, contra
+  o risco e contra o sulfatídeo. Se falhar em algum, o relatório e o artigo passam a dizer em quais.
+- UGT8 continua como sugestão se a imagem não tiver conjunto crível. Se tiver, vale o PP.H4 do par, para qualquer lado.
+- FADS1/2: PP.H4 ≥ 0,8 com a direção invertida reforça que o nível de sulfatídeo não prevê a direção.
