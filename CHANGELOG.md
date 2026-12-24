@@ -11,11 +11,18 @@
 
 ---
 
+## 2026-12-24 — v0.5.3 publicada: DOI de versão na citação
+
+- A release v0.5.3 saiu no GitHub (commit 4c1bd75) e o Zenodo a arquivou com o DOI de versão 10.5281/zenodo.25589164 (lido na API do Zenodo). O DOI-conceito não muda.
+- `CITATION.cff` e os três READMEs: o DOI de versão passa da v0.5.2 para a v0.5.3. A nota STX6 × mieloides continua citando a v0.5.2, que é a versão usada nela.
+- `CORRECOES.md`: registra que a versão corrigida saiu.
+- Aceite: `python -m pytest tests/test_metadados_citacao.py tests/test_consistencia_docs.py -q` e `make corpus`.
+
 ## 2026-12-23 — v0.5.3 pronta para publicar
 
 - Versão e data em `CITATION.cff`, `.zenodo.json` e no cabeçalho do manuscrito; nota de correção e §8 do preprint citam a v0.5.3; PDF regerado. Nenhum resultado muda em relação à `main`.
 - A release leva para o Zenodo as correções feitas depois da v0.5.2 (STX6 98,1%, GAL3ST1 em duas variantes comuns, GTEx v8). **Falta o autor criar a release no GitHub**; o DOI de versão só existe depois disso.
-- Se a release sair em outro dia, mudar a data nos três arquivos, rodar `make pdf`, `rehash_evidence.py --write` e `node corpus/validation/make_release.mjs`, nessa ordem (os testes e `make corpus` forçam a coerência).
+- Se a release sair em outro dia, mudar a data nos três arquivos, rodar `make pdf`, `python pipeline/scripts/rehash_evidence.py --write` e `node corpus/validation/make_release.mjs`, nessa ordem (os testes e `make corpus` forçam a coerência).
 - READMEs, `FINDINGS.md` e `REVIEW.md`: são oito conferências cegas, e uma delas achou um erro (`CORRECOES.md`).
 - Aceite: `python -m pytest tests/test_metadados_citacao.py -q` e `make corpus`.
 
