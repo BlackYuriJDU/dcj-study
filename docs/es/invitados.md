@@ -19,7 +19,7 @@ Revisó su trabajo, de forma independiente y desde cero:
 - Descargó los datos públicos y confirmó que estaban completos y sin daños.
 - Rehízo los cálculos por su cuenta, en lugar de confiar en herramientas ya hechas, y luego comparó sus respuestas con las herramientas estándar para asegurarse de que coinciden.
 - Encontró los mismos tres lugares del ADN, con la misma fuerza, sin que nadie le dijera dónde buscar.
-- Hizo una pregunta más: ¿la señal de riesgo cerca de STX6 es la misma que cambia cuánto se "enciende" STX6 en el cerebro? Con 2,009 muestras de cerebro (algunas personas dieron más de una), la respuesta es: muy probablemente sí (una nota de 0.98 sobre 1).
+- Hizo una pregunta más: ¿la señal de riesgo cerca de STX6 es la misma que cambia cuánto se "enciende" STX6 en el cerebro? Con unas 2,009 muestras de cerebro (algunas personas dieron más de una), la respuesta es: muy probablemente sí (una nota de 0.98 sobre 1).
 - También revisó dos estudios públicos más pequeños, uno de tejido cerebral y otro de sangre.
 
 ## ¿Es un descubrimiento nuevo?

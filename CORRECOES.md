@@ -476,3 +476,8 @@ Achado da conferência cega 08 (`verificacao/08-stx6-tipos-celulares/`), corrigi
 - `tests/test_metadados_citacao.py` conta as pastas com resultado e confere o número nos seis textos.
 - Os guias para leigos diziam "2.009 pessoas" na meta-análise do cérebro. São **2.009 amostras**: os dois tecidos do GTEx têm doadores em comum, então as pessoas são menos. O número é
   uma estimativa feita a partir dos arquivos (`pipeline/reports/relatorio_conferencia_n_qtl_gwas.md`). O texto dos três guias foi trocado em 23/12/2026; o preprint sempre disse amostras.
+
+## Afiliação do autor (2026-12-24)
+
+- O preprint, o `CITATION.cff`, o `.zenodo.json`, os READMEs e o `REVIEW.md` diziam "Independent Researcher"; a nota STX6 × mieloides dizia "Litho Foundation". A afiliação é
+  **Litho Foundation, Brazil**, por decisão do autor, e agora é a mesma em todos (`tests/test_metadados_citacao.py`). O arquivo da v0.5.3 no Zenodo saiu com a afiliação anterior.

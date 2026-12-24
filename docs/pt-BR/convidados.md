@@ -19,7 +19,7 @@ Conferiu o trabalho deles, de forma independente e do zero:
 - Baixou os dados públicos e confirmou que estavam completos e sem defeito.
 - Refez as contas por conta própria, em vez de confiar em ferramentas prontas, e depois comparou as respostas com as ferramentas padrão para garantir que batem.
 - Encontrou os mesmos três lugares no DNA, com a mesma força, sem que ninguém dissesse onde procurar.
-- Fez uma pergunta a mais: o sinal de risco perto do STX6 é o mesmo que muda o quanto o STX6 fica "ligado" no cérebro? Com 2.009 amostras de cérebro (algumas pessoas deram mais de uma), a resposta é: muito provavelmente sim (nota 0,98 de 1).
+- Fez uma pergunta a mais: o sinal de risco perto do STX6 é o mesmo que muda o quanto o STX6 fica "ligado" no cérebro? Com cerca de 2.009 amostras de cérebro (algumas pessoas deram mais de uma), a resposta é: muito provavelmente sim (nota 0,98 de 1).
 - Também olhou dois estudos públicos menores, um de tecido do cérebro e um de sangue.
 
 ## Isso é uma descoberta nova?
