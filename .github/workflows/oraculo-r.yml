@@ -21,6 +21,8 @@ on:
       - "research/sulfatideo_gal3st1/scripts/coloc_susie.R"
       - "research/sulfatideo_gal3st1/dados/pares_gal3st1.tsv.gz"
       - "research/sulfatideo_gal3st1/dados/ld_1000g_eur_gal3st1.tsv.gz"
+      - "research/sulfatideo_cerebro/scripts/coloc_susie_imagem.R"
+      - "research/sulfatideo_cerebro/dados/*.tsv.gz"
       - ".github/workflows/oraculo-r.yml"
 
 permissions:
@@ -71,6 +73,10 @@ jobs:
         run: |
           Rscript research/sulfatideo_gal3st1/scripts/coloc_susie.R
           git diff --exit-code research/sulfatideo_gal3st1/resultados/coloc_susie.tsv
+      - name: Sulfatídeo × imagem — coloc.susie igual ao versionado
+        run: |
+          for l in gal3st1 ugt8 fads; do Rscript research/sulfatideo_cerebro/scripts/coloc_susie_imagem.R $l; done
+          git diff --exit-code -- research/sulfatideo_cerebro/resultados
       - name: Guardar a saída do R
         if: always()
         uses: actions/upload-artifact@v4

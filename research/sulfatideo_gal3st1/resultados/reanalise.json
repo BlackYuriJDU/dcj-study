@@ -187,7 +187,14 @@
     "PP.H4_p12_1e-6": 0.0006
    },
    "z_rs2267161": -0.87,
-   "freq_ea_rs2267161": 0.336
+   "freq_ea_rs2267161": 0.336,
+   "dp_implicito": 0.222,
+   "em_desvios_padrao": {
+    "PP.H1": 0.8912,
+    "PP.H3": 0.0839,
+    "PP.H4": 0.0247,
+    "PP.H4_p12_1e-6": 0.0025
+   }
   }
  },
  "mr": {
@@ -591,6 +598,14 @@
      "Q_p": 0.202
     }
    }
+  },
+  "palindromico_por_ld": {
+   "instrumento": "17:37400025",
+   "wald": 0.658,
+   "vizinhas": 81,
+   "mesmo_sinal": 81,
+   "wald_min": 0.618,
+   "wald_max": 0.712
   }
  },
  "wald_cis": {
@@ -630,6 +645,19 @@
   "diferenca_lider_menos_segundo": {
    "z": 2.51,
    "p": 0.0122
+  },
+  "ajustados_um_pelo_outro": {
+   "r": -0.024,
+   "wald": [
+    0.814,
+    -0.085
+   ],
+   "wald_se": [
+    0.153,
+    0.302
+   ],
+   "z": 2.65,
+   "p": 0.008
   }
  }
 }

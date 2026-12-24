@@ -69,3 +69,17 @@ Revisão feita antes de levar esta frente para a `main`, com todos os resultados
 7. **Análises acrescentadas depois de ver os resultados**, e por isso exploratórias: z recuperado do p, MR sem dois
    cromossomos e a comparação da razão de Wald entre os dois sinais do sulfatídeo.
 8. **MR rebaixada para exploratória** no relatório e no `FINDINGS.md`, porque depende de dois instrumentos.
+
+## 4 — 24/12/2026: o que a conferência cega 10 achou
+
+A conferência (`../../verificacao/10-sulfatideo-gal3st1/`) recebeu os dados e as perguntas, sem o gabarito. Confirmou H1, os
+conjuntos credíveis, o `coloc.susie` e a randomização mendeliana. O que mudou aqui por causa dela:
+
+1. **Erro nosso no cérebro.** O W = 0,2² do coloc é em desvios-padrão, e o beta do sulfatídeo cerebral não está nessa escala (um
+   desvio-padrão vale cerca de 0,22). O prior ficou 4,5 vezes mais largo que o declarado. Na escala certa, PP.H1 passa de 0,96
+   para 0,89 e PP.H4 de 0,0061 para 0,025. O teste continua indeciso. O valor antigo fica em `resultados/coloc_cerebro.json` e em
+   `publicado`, no `reanalise.json`; o certo é `em_desvios_padrao`.
+2. **Razão de Wald com os sinais ajustados um pelo outro.** O gabarito usava efeitos sem ajuste. A diferença entre os dois sinais
+   fica um pouco maior (p = 0,008 em vez de 0,012). Continua exploratória: a conferência calculou só 56% de poder.
+3. **O instrumento palindrômico do chr17 pode ser conferido pela LD**, ao contrário do que o relatório dizia. As 81 vizinhas
+   concordam com a orientação dele.

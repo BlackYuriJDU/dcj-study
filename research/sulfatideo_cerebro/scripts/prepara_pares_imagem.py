@@ -4,7 +4,8 @@
 
 Os alelos seguem o alelo de efeito da sCJD. Entram as SNVs da janela com sCJD e sulfatídeo; onde um traço de imagem não
 tem a variante, as colunas dele ficam vazias. A imagem está em GRCh38: casa primeiro pelo rsID e, se não der, pela posição
-convertida com o deslocamento do vizinho casado mais próximo, sempre conferindo os alelos.
+convertida com o deslocamento do vizinho casado mais próximo, sempre conferindo os alelos. `maf_scjd` é a frequência que o
+arquivo da sCJD publica, que é a do alelo menor (CORRECOES.md); serve para achar as palindrômicas ambíguas, não para orientar.
 
 Uso: .venv/bin/python -I prepara_pares_imagem.py <GCST90001389_buildGRCh37.tsv.gz> <GCST90025214_buildGRCh37.tsv.gz> <dir de saída>
 Precisa de rede (FTP do EBI, índice tabix remoto).
@@ -18,6 +19,7 @@ import sys
 import tempfile
 import time
 import zlib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pysam
@@ -114,7 +116,8 @@ def main(gwas, sulfatideo, saida):
     saida = Path(saida)
     scjd, sulf = le_janelas(gwas), le_janelas(sulfatideo)
     with tempfile.TemporaryDirectory() as tmp:
-        img = {g: baixa(g, tmp) for g in TRACOS}
+        with ThreadPoolExecutor(3) as ex:
+            img = dict(zip(TRACOS, ex.map(lambda g: baixa(g, tmp), TRACOS)))
     prov = [["acesso", "md5_arquivo_ebi", "md5_indice_ebi", *(f"linhas_{n}" for n in JANELAS)], *(list(img[g][1]) for g in TRACOS)]
     resumo = [["locus", "variantes", *(f"com_{g}" for g in TRACOS), "sha256"]]
     for n in JANELAS:
@@ -130,10 +133,10 @@ def main(gwas, sulfatideo, saida):
             if y:
                 rs = y["variant_id"].strip('"')
                 linhas.append({"rsid": rs if rs.startswith("rs") else "", "pos37": int(d["base_pair_location"]), "ea": ea, "oa": oa,
-                               "fixas": [d["beta"], d["standard_error"], d["p_value"], troca(y["beta"], s), y["standard_error"], y["p_value"]]})
+                               "fixas": [d["effect_allele_frequency"], d["beta"], d["standard_error"], d["p_value"], troca(y["beta"], s), y["standard_error"], y["p_value"]]})
         linhas.sort(key=lambda x: x["pos37"])
         cols = [casa_imagem(linhas, img[g][0][n]) for g in TRACOS]
-        cab = ["rsid", "pos37", "ea", "oa", "beta_scjd", "se_scjd", "p_scjd", "beta_total", "se_total", "p_total",
+        cab = ["rsid", "pos37", "ea", "oa", "maf_scjd", "beta_scjd", "se_scjd", "p_scjd", "beta_total", "se_total", "p_total",
                *(f"{q}_{g}" for g in TRACOS for q in ("beta", "se"))]
         corpo = [[x["rsid"], str(x["pos37"]), x["ea"], x["oa"], *x["fixas"],
                   *(v for c in cols for v in ((troca(c[k][0]["beta"], c[k][1]), c[k][0]["standard_error"]) if c[k][0] else ("", "")))]

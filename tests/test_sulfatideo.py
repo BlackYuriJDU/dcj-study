@@ -100,7 +100,12 @@ def test_direcoes_gravadas_seguem_os_arquivos():
 def test_cerebro(novo):
     c = novo["coloc"]["cerebro:cerebro"]
     assert c["n_pares"] == _json(S / "resultados" / "coloc_cerebro.json")["n_pares"]
-    assert f"PP.H1 = {_br(c['publicado']['PP.H1'], 2)}, PP.H4 = {_br(c['publicado']['PP.H4'], 4)}" in TEXTO
+    # O traço não está em desvios-padrão; o prior do coloc está (emenda 4, achado da conferência cega 10)
+    certo, velho = c["em_desvios_padrao"], _json(S / "resultados" / "coloc_cerebro.json")
+    assert f"PP.H1 = {_br(certo['PP.H1'], 2)}, PP.H4 = {_br(certo['PP.H4'], 3)} (até 24/12 este relatório dizia {_br(velho['PP.H1'], 2)} e {_br(velho['PP.H4'], 4)}" in TEXTO
+    assert c["publicado"]["PP.H4"] == pytest.approx(velho["PP.H4"], abs=1.01e-4)
+    assert f"um desvio-padrão vale cerca de {_br(c['dp_implicito'], 2)} na escala do arquivo" in TEXTO
+    assert certo["PP.H4"] < 0.8 and certo["PP.H1"] < 0.95
     assert f"Em rs2267161 o z do traço é {_br(c['z_rs2267161'], 2)} no alelo que baixa o risco" in TEXTO
     f = next(float(r["freq_alt_eur"]) for (_, p), r in RE.dosagens("ld_1000g_eur_gal3st1.tsv.gz").items() if p == RE.MISSENSE)
     assert min(f, 1 - f) == pytest.approx(c["freq_ea_rs2267161"], abs=0.05)
@@ -166,6 +171,11 @@ def test_mr_e_o_que_a_derruba(novo):
     assert f"Sem o chr4 e sem o chr17, p = {_br(par['p'], 2)} ({_br(par_pre['p'], 2)} com a poda pré-registrada)" in TEXTO
     assert f"sobra {_br(par['beta'], 3)} (ep {_br(par['se'], 3)})" in TEXTO
     assert usada["palindromicos"] == pre["palindromicos"] == ["17:37400025"]
+    v = novo["mr"]["palindromico_por_ld"]
+    assert v["vizinhas"] == v["mesmo_sinal"] > 0 and v["wald_min"] < v["wald"] < v["wald_max"]
+    assert f"as {v['vizinhas']} vizinhas não palindrômicas com r² ≥ 0,95" in TEXTO
+    assert f"({_br(v['wald_min'], 2)} a {_br(v['wald_max'], 2)}, contra {_br(v['wald'], 2)} nele)" in TEXTO
+    assert f"its {v['vizinhas']} close proxies all agree" in next(x for x in FINDINGS if x.startswith("| Outside GAL3ST1"))
     l = next(x for x in FINDINGS if x.startswith("| Outside GAL3ST1"))
     assert f"IVW {t['beta']:.3f} (SE {t['se']:.3f}), p = {t['p']:.4f}, {t['n']} instruments" in l
     assert f"Without the UGT8 instrument p = {pre['sem_um_cromossomo']['4']['p']:.3f}" in l and f"p = {par_pre['p']:.2f}" in l
@@ -191,6 +201,9 @@ def test_segundo_sinal_e_wald_em_cis(novo):
     a, b, d = w["rs2267158"], w["rs1040422_segundo_sinal"], w["diferenca_lider_menos_segundo"]
     assert (f"A razão de Wald é {_br(a['wald'], 2)} (ep {_br(a['wald_se'], 2)}) na líder e {_br(b['wald'], 2)} "
             f"(ep {_br(b['wald_se'], 2)}) no segundo sinal; a diferença dá z = {_br(d['z'], 2)}, p = {_br(d['p'], 3)}") in TEXTO
+    j = w["ajustados_um_pelo_outro"]
+    assert (f"dá {_br(j['wald'][0], 2)} (ep {_br(j['wald_se'][0], 2)}) contra {_br(j['wald'][1], 2)} (ep {_br(j['wald_se'][1], 2)}), "
+            f"p = {_br(j['p'], 3)} (emenda 4)") in TEXTO
     assert b["r2_com_lider"] < 0.01 and b["p_scjd"] > 0.8 and w["rs2267161"]["r2_com_lider"] > 0.9
     cis = _json(S / "resultados" / "mr_cis.json")["instrumentos"][0]
     assert cis["pos37"] == int(RE.LIDER) and "razão de Wald com rs2267158 (F = 110)" in TEXTO
@@ -216,7 +229,9 @@ def test_texto_sem_os_erros_corrigidos_na_emenda_3():
     assert "rs2267161 (F = 110)" not in TEXTO and "276" not in TEXTO
     assert "Colocalização não é mediação" in TEXTO and "10.1093/brain/awaf032" in TEXTO
     l = next(x for x in FINDINGS if x.startswith("| The sCJD risk signal at GAL3ST1"))
-    assert "not mediation" in l and "Küçükali 2025" in l and "Not blind-checked" in l
+    assert "not mediation" in l and "Küçükali 2025" in l and "Blind-checked ([`verificacao/10`]" in l
+    c = _json(S / "resultados" / "reanalise.json")["coloc"]["cerebro:cerebro"]["em_desvios_padrao"]
+    assert f"indeterminate (PP.H1 {c['PP.H1']:.2f}, PP.H4 {c['PP.H4']:.3f})" in l
 
 
 def test_pleiotropia_tabela_do_nulo():

@@ -481,3 +481,17 @@ Achado da conferência cega 08 (`verificacao/08-stx6-tipos-celulares/`), corrigi
 
 - O preprint, o `CITATION.cff`, o `.zenodo.json`, os READMEs e o `REVIEW.md` diziam "Independent Researcher"; a nota STX6 × mieloides dizia "Litho Foundation". A afiliação é
   **Litho Foundation, Brazil**, por decisão do autor, e agora é a mesma em todos (`tests/test_metadados_citacao.py`). O arquivo da v0.5.3 no Zenodo saiu com a afiliação anterior.
+
+## Sulfatídeo: escala do teste no cérebro e o que se dizia de FADS1/2 (2026-12-24)
+
+Nada disso está numa versão publicada: as duas frentes entraram depois da v0.5.3, e o artigo do sulfatídeo é rascunho.
+
+- **Cérebro (`research/sulfatideo_gal3st1/`).** O coloc com o sulfatídeo cerebral usava o beta do arquivo com um prior em desvios-padrão, mas um desvio-padrão
+  desse traço vale cerca de 0,22 na escala do arquivo. **Antes:** PP.H1 0,96 e PP.H4 0,0061. **Depois:** PP.H1 0,89 e PP.H4 0,025. O teste continua indeciso.
+  Achado pela conferência cega 10 (`verificacao/10-sulfatideo-gal3st1/`); recalculado em `reanalise.json` e em `tests/test_sulfatideo.py`.
+- **FADS1/2 na imagem (`research/sulfatideo_cerebro/`).** O relatório, o `FINDINGS.md` e o título do rascunho diziam que o nível de sulfatídeo "não prevê a direção na substância branca".
+  Com `coloc.susie`, cinco dos seis traços não têm conjunto crível ali e o sexto tem outro sinal (PP.H3 0,994). **Agora:** o padrão de GAL3ST1 não se confirma em FADS1/2.
+- **UGT8 na imagem.** "Mais de um sinal em cada traço" vinha de um traço só. **Agora:** indício de um pico em UGT8 que não é o do sulfatídeo, sem conjunto crível.
+- **Desvio do plano não declarado.** As palindrômicas com frequência entre 0,42 e 0,58 deviam sair das janelas de imagem e não saíam. Agora saem; nenhuma probabilidade muda mais de 0,012.
+- **Orientação do instrumento do chr17.** O relatório e o rascunho diziam que ela não podia ser conferida. Pela frequência não pode; pela LD pode, e está certa (81 de 81 vizinhas concordam).
+- Testes: `tests/test_sulfatideo.py` e `tests/test_sulfatideo_cerebro.py`.

@@ -85,7 +85,8 @@ que é onde ele importa aqui. O `coloc.susie` chega à mesma conclusão.
 
 **O segundo sinal não acompanha o risco (exploratório, visto depois).** Se o nível de sulfatídeo no sangue
 bastasse para mudar o risco, rs1040422 também deveria mexer nele, na mesma proporção. A razão de Wald é
-0,83 (ep 0,14) na líder e -0,04 (ep 0,32) no segundo sinal; a diferença dá z = 2,51, p = 0,012. O segundo sinal é
+0,83 (ep 0,14) na líder e -0,04 (ep 0,32) no segundo sinal; a diferença dá z = 2,51, p = 0,012. Ajustando cada sinal pelo
+outro, como fez a conferência cega, dá 0,81 (ep 0,15) contra -0,09 (ep 0,30), p = 0,008 (emenda 4). O segundo sinal é
 fraco (p = 2,9×10⁻⁶ no sulfatídeo, abaixo do limiar genômico) e fica num íntron de OSBP2, então pode ter outro
 mecanismo. Mesmo assim, aponta para a enzima, e não para o nível no sangue, como o que acompanha o risco.
 
@@ -103,8 +104,10 @@ quase o mesmo: IVW 0,240 (ep 0,077), p = 0,0020 (emenda 3).
 
 **O que derruba o resultado.** Sem o chr4 (UGT8), p = 0,070. Sem o chr4 e sem o chr17, p = 0,37 (0,34 com a poda
 pré-registrada). O instrumento do chr17 é palindrômico (C/G) e Cadby não publica a frequência, então a
-orientação dele não pode ser conferida pela frequência; a favor dela, as 552 variantes não palindrômicas estão
-todas na mesma fita nos dois arquivos. Por isso esta parte fica como exploratória.
+orientação dele não pode ser conferida pela frequência. Pela LD pode, como mostrou a conferência cega: as 81 vizinhas não
+palindrômicas com r² ≥ 0,95 têm razão de Wald do mesmo sinal e do mesmo tamanho (0,62 a 0,71, contra 0,66 nele), e as
+552 variantes não palindrômicas estão todas na mesma fita nos dois arquivos. A orientação está certa; o que mantém esta
+parte como exploratória é depender de dois instrumentos.
 
 - IVW: 0,2219 (ep 0,0745), z = 2,98, p = 0,0029, OR 1,25 por desvio-padrão de sulfatídeo
 - mediana ponderada: 0,269
@@ -129,14 +132,15 @@ estimativas ajustadas podem estar enviesadas.
 ## O que não se sustentou, e o que isso pode e não pode significar
 
 **O sulfatídeo cerebral não acompanha (H4).** O único GWAS público de sulfatídeo no cérebro
-(d18:1/24:1, n = 1.016) não tem sinal no locus: PP.H1 = 0,96, PP.H4 = 0,0061. Em rs2267161 o z do
+(d18:1/24:1, n = 1.016) não tem sinal no locus: PP.H1 = 0,89, PP.H4 = 0,025 (até 24/12 este relatório dizia 0,96 e
+0,0061, com o beta na escala errada; emenda 4). Em rs2267161 o z do
 traço é -0,87 no alelo que baixa o risco: a direção é a do sangue, mas sem significância. Isso **não** quer dizer que o mecanismo seja periférico. Primeiro, a espécie
 medida no cérebro é justamente a única que não colocaliza no sangue, onde o efeito nela é de só 0,03
 desvio-padrão. Segundo, o poder depende do tamanho do efeito: com 1.016 pessoas, um efeito de 0,20
 desvio-padrão, como o do sulfatídeo total no sangue, daria |z| perto de 4,3 e teria aparecido; um de 0,03 daria
-0,7. Terceiro, os erros-padrão desse arquivo são pequenos demais para esse tamanho de
-amostra, o que indica que o traço não está em unidades de desvio-padrão, então os betas dos dois
-estudos não são comparáveis e só a inferência por z vale. A leitura honesta é que o teste no
+0,7. Os erros-padrão desse arquivo são pequenos demais para esse tamanho de amostra: o traço não está em unidades de
+desvio-padrão (um desvio-padrão vale cerca de 0,22 na escala do arquivo). Por isso o coloc usa o beta refeito a partir do
+z, da frequência e de n. A leitura honesta é que o teste no
 cérebro ficou indeciso, não negativo.
 
 **H7 ficou pela metade.** A camada da expressão foi respondida com o depósito de Küçükali 2025 (acima): não

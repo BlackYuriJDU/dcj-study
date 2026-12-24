@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Refaz, só com os arquivos versionados em `dados/`, as colocalizações e a MR do relatório, e acrescenta as
 sensibilidades da emenda 3: z recuperado do p (o Cadby publica beta e EP com um a dois algarismos), poda pré-registrada
-r² < 0,001, MR sem um e sem dois locos, e o segundo sinal do sulfatídeo.
+r² < 0,001, MR sem um e sem dois locos, e o segundo sinal do sulfatídeo. Da emenda 4: o cérebro na escala do
+desvio-padrão, a razão de Wald com os dois sinais ajustados um pelo outro e a orientação do instrumento palindrômico.
 
 Uso (na raiz): .venv/bin/python -I research/sulfatideo_gal3st1/scripts/reanalise.py   (segundos)
 Grava resultados/reanalise.json.
@@ -24,7 +25,7 @@ import mr  # noqa: E402
 from coloc_locus import coloc, labf  # noqa: E402
 
 DADOS = AQUI.parent / "dados"
-N_LIPIDIO = 6057
+N_LIPIDIO, N_CEREBRO = 6057, 1016
 LIDER, MISSENSE, SEGUNDO = "30950360", "30953295", "31186297"
 
 
@@ -63,7 +64,11 @@ def colocalizacoes():
             saida[f"{locus}:{t}"] = {"n_pares": len(L), "publicado": pp(l1, labf(b, s))}
             if locus == "cerebro":
                 k = next(i for i, r in enumerate(L) if r["pos37"] == MISSENSE)
-                saida[f"{locus}:{t}"].update(z_rs2267161=round(b[k] / s[k], 2), freq_ea_rs2267161=float(L[k]["freq_ea_cerebro"]))
+                # O traço do cérebro não tem desvio-padrão 1, e o W = 0,2² do coloc é em desvios-padrão: refaz o beta a partir do z
+                f = np.array([float(r["freq_ea_cerebro"]) for r in L])
+                ep = 1 / np.sqrt(2 * f * (1 - f) * N_CEREBRO)
+                saida[f"{locus}:{t}"].update(z_rs2267161=round(b[k] / s[k], 2), freq_ea_rs2267161=float(L[k]["freq_ea_cerebro"]),
+                                             dp_implicito=round(float(np.median(s / ep)), 3), em_desvios_padrao=pp(l1, labf(b / s * ep, ep)))
             if locus != "gal3st1":
                 continue
             i = [k for k, r in enumerate(L) if ("22", r["pos37"]) in ld]
@@ -74,7 +79,8 @@ def colocalizacoes():
     return saida
 
 
-def instrumentos(r2):
+def exposicao():
+    """Variantes da MR fora do locus, com o beta do desfecho no alelo da exposição, e as dosagens por cromossomo."""
     ref = {}
     for (c, p), r in dosagens("ld_1000g_eur_mr.tsv.gz").items():
         ref.setdefault(c, []).append((int(p), vetor(r)))
@@ -86,6 +92,27 @@ def instrumentos(r2):
             b = mr.orienta(d["ea_exp"], d["oa_exp"], d["ea_out"], d["oa_out"], float(d["beta_out"]))
             if b is not None:
                 reg.append({**d, "b": b})
+    return reg, ref
+
+
+def palindromica(d):
+    return {d["ea_exp"], d["oa_exp"]} in ({"A", "T"}, {"C", "G"})
+
+
+def orientacao_por_ld(chrom, pos, r2=0.95):
+    """Vizinhas não palindrômicas em LD forte com um instrumento palindrômico: se ele estivesse na fita trocada, a razão de Wald
+    dele teria o sinal contrário ao delas. Não precisa saber qual alelo o painel conta."""
+    reg, ref = exposicao()
+    g, alvo = dict(ref[chrom]), next(d for d in reg if (d["chr"], int(d["pos37"])) == (chrom, pos))
+    viz = [d["b"] / float(d["beta_exp"]) for d in reg if d["chr"] == chrom and not palindromica(d) and int(d["pos37"]) in g
+           and np.corrcoef(g[int(d["pos37"])], g[pos])[0, 1] ** 2 >= r2]
+    w = alvo["b"] / float(alvo["beta_exp"])
+    return {"instrumento": f"{chrom}:{pos}", "wald": round(w, 3), "vizinhas": len(viz), "mesmo_sinal": sum(v * w > 0 for v in viz),
+            "wald_min": round(min(viz), 3), "wald_max": round(max(viz), 3)}
+
+
+def instrumentos(r2):
+    reg, ref = exposicao()
     with tempfile.TemporaryDirectory() as tmp:
         for c, v in ref.items():
             np.savez(f"{tmp}/chr{c}.npz", pos=np.array([p for p, _ in v]), geno=np.array([g for _, g in v]))
@@ -110,10 +137,11 @@ def randomizacao():
         e = mr.egger(*(np.array([float(d[k]) for d in q]) for k in ("beta_exp", "b", "se_out")))
         saida[f"r2<{r2}"] = {
             "instrumentos": [f"{d['chr']}:{d['pos37']}" for d in q],
-            "palindromicos": [f"{d['chr']}:{d['pos37']}" for d in q if {d["ea_exp"], d["oa_exp"]} in ({"A", "T"}, {"C", "G"})],
+            "palindromicos": [f"{d['chr']}:{d['pos37']}" for d in q if palindromica(d)],
             "todos": ivw(q), "egger": {k: round(v, 4) for k, v in zip(("beta", "se", "intercepto", "intercepto_se"), e)},
             "sem_um_cromossomo": {c: ivw([d for d in q if d["chr"] != c]) for c in loc},
             "sem_dois_cromossomos": {f"{a}+{b}": ivw([d for d in q if d["chr"] not in (a, b)]) for a, b in combinations(loc, 2)}}
+    saida["palindromico_por_ld"] = orientacao_por_ld("17", 37400025)
     return saida
 
 
@@ -136,7 +164,26 @@ def wald_cis():
     a, b = saida["rs2267158"], saida["rs1040422_segundo_sinal"]
     z = (a["wald"] - b["wald"]) / math.hypot(a["wald_se"], b["wald_se"])
     saida["diferenca_lider_menos_segundo"] = {"z": round(z, 2), "p": round(float(2 * norm.sf(abs(z))), 4)}
+    saida["ajustados_um_pelo_outro"] = wald_conjunto(L, ld)
     return saida
+
+
+def wald_conjunto(L, ld):
+    """As mesmas razões com cada sinal ajustado pelo outro (r de 503 europeus), beta e EP publicados, e o erro dos dois lados."""
+    def dose(p):
+        v = vetor(ld["22", p])
+        return v if L[p]["ea"] == ld["22", p]["alt"] else 2 - v
+    r = float(np.corrcoef(dose(LIDER), dose(SEGUNDO))[0, 1])
+    inv = np.linalg.inv(np.array([[1, r], [r, 1]]))
+
+    def conjunto(t):
+        b, s = (np.array([float(L[p][f"{q}_{t}"]) for p in (LIDER, SEGUNDO)]) for q in ("beta", "se"))
+        return inv @ (b / s) * s, np.sqrt(np.diag(inv)) * s
+    (y, sy), (x, sx) = conjunto("scjd"), conjunto("total")
+    w, ep = y / x, np.sqrt(sy ** 2 / x ** 2 + y ** 2 * sx ** 2 / x ** 4)
+    z = (w[0] - w[1]) / math.hypot(*ep)
+    return {"r": round(r, 3), "wald": [round(float(v), 3) for v in w], "wald_se": [round(float(v), 3) for v in ep],
+            "z": round(float(z), 2), "p": round(float(2 * norm.sf(abs(z))), 4)}
 
 
 def tudo():

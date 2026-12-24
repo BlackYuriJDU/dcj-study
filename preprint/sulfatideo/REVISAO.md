@@ -84,3 +84,16 @@ revisão por pares de verdade que não custa nada. O repositório já tem DOI de
 está quase resolvido: falta uma versão que inclua estas duas frentes.
 
 A decisão é do Arthur, e nada foi enviado, postado ou submetido.
+
+## 5. Depois desta revisão (24/12/2026, artigo v0.2)
+
+A revisão acima fica como foi escrita. O que mudou depois:
+
+1. **O item 3 da seção 3 virou correção.** Com `coloc.susie` nas janelas de imagem, FADS1/2 não tem sinal compartilhado com o
+   sulfatídeo. A frase "o nível de sulfatídeo não prevê a direção" saiu do título, do resumo e da discussão.
+2. **O item 6 foi feito.** Em UGT8 a imagem não tem conjunto crível em nenhum dos seis traços: continua "direção certa" e nada mais.
+3. **A conferência cega 10 voltou** (`verificacao/10-sulfatideo-gal3st1/`). Ela não veio de uma "reanálise independente em R", como a
+   seção 1 dizia do gabarito: o gabarito sai do nosso próprio código, e a conferência é que é independente. Ela achou um erro no teste do
+   cérebro (PP.H4 0,025, e não 0,0061) e mostrou que a orientação do instrumento do chr17 pode ser conferida pela LD.
+4. **Os números do artigo agora têm teste** (`tests/test_sulfatideo_cerebro.py`, `tests/test_sulfatideo.py`).
+5. **O artigo ainda não tem DOI próprio.** A v0.5.3 foi arquivada antes destas frentes; é preciso uma versão nova.

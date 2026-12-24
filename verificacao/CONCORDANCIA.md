@@ -373,6 +373,208 @@ Compara casos esperados por coorte e janela, o esperado no UK Biobank contra os 
 
 A sensibilidade de 10 anos (40.7 casos) foi sugerida pela conferência e não tem gabarito; o repositório a recalcula em `poder.json` (`sensibilidade_janela_10`).
 
+## 10 · Risco de sCJD e sulfatídeo do sangue no GAL3ST1
+
+Compara o coloc.abf de 12 pares e o do cérebro, os conjuntos credíveis e o coloc.susie, as razões de Wald dos dois sinais e a randomização mendeliana nas duas podas. Tolerâncias do GABARITO.md: ±0,01 em PP; ±0,02 em betas da MR e razões de Wald; ±10% em p; instrumentos e conjuntos credíveis exatos.
+
+| Valor | Repositório | Claude Science | Diferença | Tolerância | Dentro |
+|---|---|---|---|---|---|
+| GAL3ST1 × total: PP.H1 | 0 | 1.988e-22 | 2e-22 | 0.01 | sim |
+| GAL3ST1 × total: PP.H3 | 0.001 | 0.0009999 | 6.4e-08 | 0.01 | sim |
+| GAL3ST1 × total: PP.H4 | 0.999 | 0.999 | 5.3e-07 | 0.01 | sim |
+| GAL3ST1 × total: PP.H4 p12=1e-6 | 0.9901 | 0.9901 | 1.6e-05 | 0.01 | sim |
+| GAL3ST1 × total: PP.H4 com o z do p | 0.9992 | 0.9992 | 2.4e-05 | 0.01 | sim |
+| GAL3ST1 × sm16_0: PP.H1 | 0 | 1.099e-34 | 1.1e-34 | 0.01 | sim |
+| GAL3ST1 × sm16_0: PP.H3 | 0.0014 | 0.001368 | 3.2e-05 | 0.01 | sim |
+| GAL3ST1 × sm16_0: PP.H4 | 0.9986 | 0.9986 | 3.1e-05 | 0.01 | sim |
+| GAL3ST1 × sm16_0: PP.H4 p12=1e-6 | 0.9865 | 0.9865 | 2.5e-05 | 0.01 | sim |
+| GAL3ST1 × sm16_0: PP.H4 com o z do p | 0.9991 | 0.9991 | 4.6e-05 | 0.01 | sim |
+| GAL3ST1 × sm16_0_oh: PP.H1 | 0 | 3.703e-27 | 3.7e-27 | 0.01 | sim |
+| GAL3ST1 × sm16_0_oh: PP.H3 | 0.001 | 0.0009999 | 6.4e-08 | 0.01 | sim |
+| GAL3ST1 × sm16_0_oh: PP.H4 | 0.999 | 0.999 | 5.3e-07 | 0.01 | sim |
+| GAL3ST1 × sm16_0_oh: PP.H4 p12=1e-6 | 0.9901 | 0.9901 | 1.6e-05 | 0.01 | sim |
+| GAL3ST1 × sm16_0_oh: PP.H4 com o z do p | 0.9989 | 0.9989 | 2.7e-05 | 0.01 | sim |
+| GAL3ST1 × sm24_0: PP.H1 | 0 | 1.746e-12 | 1.7e-12 | 0.01 | sim |
+| GAL3ST1 × sm24_0: PP.H3 | 0.001 | 0.001 | 1.4e-07 | 0.01 | sim |
+| GAL3ST1 × sm24_0: PP.H4 | 0.999 | 0.999 | 7.4e-07 | 0.01 | sim |
+| GAL3ST1 × sm24_0: PP.H4 p12=1e-6 | 0.9901 | 0.9901 | 1.8e-05 | 0.01 | sim |
+| GAL3ST1 × sm24_0: PP.H4 com o z do p | 0.9991 | 0.9991 | 1.9e-05 | 0.01 | sim |
+| GAL3ST1 × sm24_0_oh: PP.H1 | 0 | 7.451e-20 | 7.5e-20 | 0.01 | sim |
+| GAL3ST1 × sm24_0_oh: PP.H3 | 0.0014 | 0.001363 | 3.7e-05 | 0.01 | sim |
+| GAL3ST1 × sm24_0_oh: PP.H4 | 0.9986 | 0.9986 | 3.6e-05 | 0.01 | sim |
+| GAL3ST1 × sm24_0_oh: PP.H4 p12=1e-6 | 0.9865 | 0.9865 | 2.7e-05 | 0.01 | sim |
+| GAL3ST1 × sm24_0_oh: PP.H4 com o z do p | 0.9989 | 0.9989 | 3.6e-05 | 0.01 | sim |
+| GAL3ST1 × sm24_1: PP.H1 | 0.8838 | 0.8838 | 3.2e-05 | 0.01 | sim |
+| GAL3ST1 × sm24_1: PP.H3 | 0.0893 | 0.08932 | 1.6e-05 | 0.01 | sim |
+| GAL3ST1 × sm24_1: PP.H4 | 0.0266 | 0.02663 | 2.6e-05 | 0.01 | sim |
+| GAL3ST1 × sm24_1: PP.H4 p12=1e-6 | 0.0027 | 0.002728 | 2.8e-05 | 0.01 | sim |
+| GAL3ST1 × sm24_1: PP.H4 com o z do p | 0.0259 | 0.02664 | 0.00074 | 0.01 | sim |
+| GAL3ST1 × sm24_1_oh: PP.H1 | 0 | 1.746e-12 | 1.7e-12 | 0.01 | sim |
+| GAL3ST1 × sm24_1_oh: PP.H3 | 0.001 | 0.0009999 | 6.4e-08 | 0.01 | sim |
+| GAL3ST1 × sm24_1_oh: PP.H4 | 0.999 | 0.999 | 5.3e-07 | 0.01 | sim |
+| GAL3ST1 × sm24_1_oh: PP.H4 p12=1e-6 | 0.9901 | 0.9901 | 1.6e-05 | 0.01 | sim |
+| GAL3ST1 × sm24_1_oh: PP.H4 com o z do p | 0.9992 | 0.9992 | 1.6e-05 | 0.01 | sim |
+| GAL3ST1 × dihex: PP.H1 | 0.9347 | 0.9347 | 4.8e-05 | 0.01 | sim |
+| GAL3ST1 × dihex: PP.H3 | 0.0556 | 0.05563 | 3.2e-05 | 0.01 | sim |
+| GAL3ST1 × dihex: PP.H4 | 0.0093 | 0.009325 | 2.5e-05 | 0.01 | sim |
+| GAL3ST1 × dihex: PP.H4 p12=1e-6 | 0.0009 | 0.0009404 | 4e-05 | 0.01 | sim |
+| GAL3ST1 × dihex: PP.H4 com o z do p | 0.009 | 0.009333 | 0.00033 | 0.01 | sim |
+| GAL3ST1 × monohex: PP.H1 | 0.9145 | 0.9145 | 5.4e-06 | 0.01 | sim |
+| GAL3ST1 × monohex: PP.H3 | 0.0757 | 0.07571 | 1.4e-05 | 0.01 | sim |
+| GAL3ST1 × monohex: PP.H4 | 0.0095 | 0.009486 | 1.4e-05 | 0.01 | sim |
+| GAL3ST1 × monohex: PP.H4 p12=1e-6 | 0.001 | 0.0009568 | 4.3e-05 | 0.01 | sim |
+| GAL3ST1 × monohex: PP.H4 com o z do p | 0.0092 | 0.009481 | 0.00028 | 0.01 | sim |
+| GAL3ST1 × trihex: PP.H1 | 0.9202 | 0.9202 | 3.2e-05 | 0.01 | sim |
+| GAL3ST1 × trihex: PP.H3 | 0.0703 | 0.0703 | 4.8e-06 | 0.01 | sim |
+| GAL3ST1 × trihex: PP.H4 | 0.0092 | 0.009178 | 2.2e-05 | 0.01 | sim |
+| GAL3ST1 × trihex: PP.H4 p12=1e-6 | 0.0009 | 0.0009254 | 2.5e-05 | 0.01 | sim |
+| GAL3ST1 × trihex: PP.H4 com o z do p | 0.0089 | 0.009197 | 0.0003 | 0.01 | sim |
+| PRNP × total: PP.H1 | 0.9234 | 0.9234 | 3.1e-05 | 0.01 | sim |
+| PRNP × total: PP.H3 | 0.0595 | 0.0595 | 1.5e-06 | 0.01 | sim |
+| PRNP × total: PP.H4 | 0.0171 | 0.01713 | 2.9e-05 | 0.01 | sim |
+| PRNP × total: PP.H4 p12=1e-6 | 0.0017 | 0.00174 | 4e-05 | 0.01 | sim |
+| STX6 × total: PP.H1 | 0.9002 | 0.9002 | 3e-06 | 0.01 | sim |
+| STX6 × total: PP.H3 | 0.078 | 0.07805 | 4.7e-05 | 0.01 | sim |
+| STX6 × total: PP.H4 | 0.0214 | 0.02143 | 2.7e-05 | 0.01 | sim |
+| STX6 × total: PP.H4 p12=1e-6 | 0.0022 | 0.002185 | 1.5e-05 | 0.01 | sim |
+| cérebro: PP.H1 | 0.8912 | 0.8912 | 0 | 0.01 | sim |
+| cérebro: PP.H3 | 0.0839 | 0.0839 | 0 | 0.01 | sim |
+| cérebro: PP.H4 | 0.0247 | 0.0247 | 0 | 0.01 | sim |
+| cérebro: PP.H4 p12=1e-6 | 0.0025 | 0.0025 | 0 | 0.01 | sim |
+| scjd: conjuntos credíveis | 1 | 1 | 0 | 0 | sim |
+| total: conjuntos credíveis | 2 | 2 | 0 | 0 | sim |
+| sm16_0: conjuntos credíveis | 2 | 2 | 0 | 0 | sim |
+| sm16_0_oh: conjuntos credíveis | 1 | 1 | 0 | 0 | sim |
+| sm24_0: conjuntos credíveis | 1 | 1 | 0 | 0 | sim |
+| sm24_0_oh: conjuntos credíveis | 1 | 1 | 0 | 0 | sim |
+| sm24_1: conjuntos credíveis | 0 | 0 | 0 | 0 | sim |
+| sm24_1_oh: conjuntos credíveis | 1 | 1 | 0 | 0 | sim |
+| coloc.susie total, 30950360 × 30950360: PP.H3 | 0.0009 | 0.0009 | 0 | 0.01 | sim |
+| coloc.susie total, 30950360 × 30950360: PP.H4 | 0.9991 | 0.9991 | 0 | 0.01 | sim |
+| coloc.susie total, 30950360 × 30950360: PP.H4 p12=1e-6 | 0.9915 | 0.9915 | 0 | 0.01 | sim |
+| coloc.susie total, 30950360 × 31186297: PP.H3 | 0.9297 | 0.9297 | 0 | 0.01 | sim |
+| coloc.susie total, 30950360 × 31186297: PP.H4 | 0.0015 | 0.0015 | 0 | 0.01 | sim |
+| coloc.susie total, 30950360 × 31186297: PP.H4 p12=1e-6 | 0.0002 | 0.0002 | 0 | 0.01 | sim |
+| coloc.susie sm16_0, 30950360 × 30950360: PP.H3 | 0.0009 | 0.0009 | 0 | 0.01 | sim |
+| coloc.susie sm16_0, 30950360 × 30950360: PP.H4 | 0.9991 | 0.9991 | 0 | 0.01 | sim |
+| coloc.susie sm16_0, 30950360 × 30950360: PP.H4 p12=1e-6 | 0.9912 | 0.9912 | 0 | 0.01 | sim |
+| coloc.susie sm16_0, 30950360 × 31186297: PP.H3 | 0.903 | 0.903 | 0 | 0.01 | sim |
+| coloc.susie sm16_0, 30950360 × 31186297: PP.H4 | 0.0022 | 0.0022 | 0 | 0.01 | sim |
+| coloc.susie sm16_0, 30950360 × 31186297: PP.H4 p12=1e-6 | 0.0002 | 0.0002 | 0 | 0.01 | sim |
+| coloc.susie sm16_0_oh, 30950360 × 30953295: PP.H3 | 0.0011 | 0.0011 | 0 | 0.01 | sim |
+| coloc.susie sm16_0_oh, 30950360 × 30953295: PP.H4 | 0.9989 | 0.9989 | 0 | 0.01 | sim |
+| coloc.susie sm16_0_oh, 30950360 × 30953295: PP.H4 p12=1e-6 | 0.9891 | 0.9891 | 0 | 0.01 | sim |
+| coloc.susie sm24_0, 30950360 × 30950360: PP.H3 | 0.0009 | 0.0009 | 0 | 0.01 | sim |
+| coloc.susie sm24_0, 30950360 × 30950360: PP.H4 | 0.9991 | 0.9991 | 0 | 0.01 | sim |
+| coloc.susie sm24_0, 30950360 × 30950360: PP.H4 p12=1e-6 | 0.9911 | 0.9911 | 0 | 0.01 | sim |
+| coloc.susie sm24_0_oh, 30950360 × 30953295: PP.H3 | 0.0011 | 0.0011 | 0 | 0.01 | sim |
+| coloc.susie sm24_0_oh, 30950360 × 30953295: PP.H4 | 0.9989 | 0.9989 | 0 | 0.01 | sim |
+| coloc.susie sm24_0_oh, 30950360 × 30953295: PP.H4 p12=1e-6 | 0.989 | 0.989 | 0 | 0.01 | sim |
+| coloc.susie sm24_1_oh, 30950360 × 30950360: PP.H3 | 0.0008 | 0.0008 | 0 | 0.01 | sim |
+| coloc.susie sm24_1_oh, 30950360 × 30950360: PP.H4 | 0.9992 | 0.9992 | 0 | 0.01 | sim |
+| coloc.susie sm24_1_oh, 30950360 × 30950360: PP.H4 p12=1e-6 | 0.9918 | 0.9918 | 0 | 0.01 | sim |
+| Wald do sulfatídeo total, líder, sinais ajustados um pelo outro | 0.814 | 0.8136 | 0.00039 | 0.02 | sim |
+| erro-padrão, líder | 0.153 | 0.153 | 1.7e-05 | 0.02 | sim |
+| Wald do sulfatídeo total, segundo sinal, sinais ajustados um pelo outro | -0.085 | -0.08536 | 0.00036 | 0.02 | sim |
+| erro-padrão, segundo sinal | 0.302 | 0.3022 | 0.00022 | 0.02 | sim |
+| p da diferença entre as razões | 0.008 | 0.007955 | 4.5e-05 | 0.0008 | sim |
+| MR r²<0.001: instrumentos | 7 | 7 | 0 | 0 | sim |
+| MR r²<0.001, sem nenhum: IVW | 0.2398 | 0.2398 | 4.3e-05 | 0.02 | sim |
+| MR r²<0.001, sem nenhum: p | 0.002 | 0.001951 | 4.9e-05 | 0.0002 | sim |
+| MR r²<0.001, sem 1: IVW | 0.263 | 0.263 | 7.4e-06 | 0.02 | sim |
+| MR r²<0.001, sem 1: p | 0.0013 | 0.001335 | 3.5e-05 | 0.00013 | sim |
+| MR r²<0.001, sem 4: IVW | 0.1764 | 0.1764 | 1.7e-05 | 0.02 | sim |
+| MR r²<0.001, sem 4: p | 0.056 | 0.05561 | 0.00039 | 0.0056 | sim |
+| MR r²<0.001, sem 11: IVW | 0.297 | 0.297 | 3.7e-05 | 0.02 | sim |
+| MR r²<0.001, sem 11: p | 0.00037 | 0.000368 | 2e-06 | 3.7e-05 | sim |
+| MR r²<0.001, sem 12: IVW | 0.2379 | 0.2379 | 4.9e-05 | 0.02 | sim |
+| MR r²<0.001, sem 12: p | 0.004 | 0.003967 | 3.3e-05 | 0.0004 | sim |
+| MR r²<0.001, sem 17: IVW | 0.1925 | 0.1925 | 2.2e-05 | 0.02 | sim |
+| MR r²<0.001, sem 17: p | 0.018 | 0.01845 | 0.00045 | 0.0018 | sim |
+| MR r²<0.001, sem 19: IVW | 0.265 | 0.265 | 2.8e-05 | 0.02 | sim |
+| MR r²<0.001, sem 19: p | 0.0028 | 0.002827 | 2.7e-05 | 0.00028 | sim |
+| MR r²<0.001, sem 1+4: IVW | 0.1995 | 0.1995 | 1.4e-05 | 0.02 | sim |
+| MR r²<0.001, sem 1+4: p | 0.046 | 0.04628 | 0.00028 | 0.0046 | sim |
+| MR r²<0.001, sem 1+11: IVW | 0.3325 | 0.3325 | 2.5e-05 | 0.02 | sim |
+| MR r²<0.001, sem 1+11: p | 0.00019 | 0.0001909 | 9.3e-07 | 1.9e-05 | sim |
+| MR r²<0.001, sem 1+12: IVW | 0.2643 | 0.2643 | 3.8e-05 | 0.02 | sim |
+| MR r²<0.001, sem 1+12: p | 0.0027 | 0.002707 | 6.9e-06 | 0.00027 | sim |
+| MR r²<0.001, sem 1+17: IVW | 0.2122 | 0.2122 | 5.6e-06 | 0.02 | sim |
+| MR r²<0.001, sem 1+17: p | 0.015 | 0.01482 | 0.00018 | 0.0015 | sim |
+| MR r²<0.001, sem 1+19: IVW | 0.3007 | 0.3007 | 1.6e-05 | 0.02 | sim |
+| MR r²<0.001, sem 1+19: p | 0.0017 | 0.00169 | 1e-05 | 0.00017 | sim |
+| MR r²<0.001, sem 4+11: IVW | 0.2477 | 0.2477 | 3.9e-07 | 0.02 | sim |
+| MR r²<0.001, sem 4+11: p | 0.016 | 0.01585 | 0.00015 | 0.0016 | sim |
+| MR r²<0.001, sem 4+12: IVW | 0.1603 | 0.1603 | 3.2e-05 | 0.02 | sim |
+| MR r²<0.001, sem 4+12: p | 0.11 | 0.1131 | 0.0031 | 0.011 | sim |
+| MR r²<0.001, sem 4+17: IVW | 0.0954 | 0.09536 | 4.5e-05 | 0.02 | sim |
+| MR r²<0.001, sem 4+17: p | 0.34 | 0.3384 | 0.0016 | 0.034 | sim |
+| MR r²<0.001, sem 4+19: IVW | 0.1849 | 0.1849 | 1.4e-05 | 0.02 | sim |
+| MR r²<0.001, sem 4+19: p | 0.1 | 0.1026 | 0.0026 | 0.01 | sim |
+| MR r²<0.001, sem 11+12: IVW | 0.3039 | 0.3039 | 2.2e-05 | 0.02 | sim |
+| MR r²<0.001, sem 11+12: p | 0.00072 | 0.0007228 | 2.8e-06 | 7.2e-05 | sim |
+| MR r²<0.001, sem 11+17: IVW | 0.2487 | 0.2487 | 3.5e-05 | 0.02 | sim |
+| MR r²<0.001, sem 11+17: p | 0.0051 | 0.005078 | 2.2e-05 | 0.00051 | sim |
+| MR r²<0.001, sem 11+19: IVW | 0.3495 | 0.3495 | 2.3e-05 | 0.02 | sim |
+| MR r²<0.001, sem 11+19: p | 0.00036 | 0.0003637 | 3.7e-06 | 3.6e-05 | sim |
+| MR r²<0.001, sem 12+17: IVW | 0.1829 | 0.1829 | 3.9e-05 | 0.02 | sim |
+| MR r²<0.001, sem 12+17: p | 0.037 | 0.0372 | 0.0002 | 0.0037 | sim |
+| MR r²<0.001, sem 12+19: IVW | 0.267 | 0.267 | 3.5e-05 | 0.02 | sim |
+| MR r²<0.001, sem 12+19: p | 0.0058 | 0.005779 | 2.1e-05 | 0.00058 | sim |
+| MR r²<0.001, sem 17+19: IVW | 0.2044 | 0.2044 | 5.9e-06 | 0.02 | sim |
+| MR r²<0.001, sem 17+19: p | 0.032 | 0.03204 | 3.5e-05 | 0.0032 | sim |
+| MR r²<0.001: Q | 8.82 | 8.817 | 0.0028 | 0.02 | sim |
+| MR r²<0.001: inclinação de Egger | 0.1452 | 0.1452 | 1.2e-05 | 0.02 | sim |
+| MR r²<0.01: instrumentos | 8 | 8 | 0 | 0 | sim |
+| MR r²<0.01, sem nenhum: IVW | 0.2219 | 0.2219 | 4.7e-05 | 0.02 | sim |
+| MR r²<0.01, sem nenhum: p | 0.0029 | 0.002887 | 1.3e-05 | 0.00029 | sim |
+| MR r²<0.01, sem 1: IVW | 0.2412 | 0.2412 | 7.3e-07 | 0.02 | sim |
+| MR r²<0.01, sem 1: p | 0.0021 | 0.002123 | 2.3e-05 | 0.00021 | sim |
+| MR r²<0.01, sem 4: IVW | 0.1583 | 0.1583 | 8.3e-06 | 0.02 | sim |
+| MR r²<0.01, sem 4: p | 0.07 | 0.06983 | 0.00017 | 0.007 | sim |
+| MR r²<0.01, sem 11: IVW | 0.2716 | 0.2716 | 1.5e-05 | 0.02 | sim |
+| MR r²<0.01, sem 11: p | 0.00066 | 0.0006588 | 1.2e-06 | 6.6e-05 | sim |
+| MR r²<0.01, sem 12: IVW | 0.2179 | 0.2179 | 2.4e-05 | 0.02 | sim |
+| MR r²<0.01, sem 12: p | 0.0058 | 0.005834 | 3.4e-05 | 0.00058 | sim |
+| MR r²<0.01, sem 17: IVW | 0.1767 | 0.1767 | 4.3e-05 | 0.02 | sim |
+| MR r²<0.01, sem 17: p | 0.024 | 0.024 | 1.9e-06 | 0.0024 | sim |
+| MR r²<0.01, sem 19: IVW | 0.265 | 0.265 | 2.8e-05 | 0.02 | sim |
+| MR r²<0.01, sem 19: p | 0.0028 | 0.002827 | 2.7e-05 | 0.00028 | sim |
+| MR r²<0.01, sem 1+4: IVW | 0.1758 | 0.1758 | 1.5e-05 | 0.02 | sim |
+| MR r²<0.01, sem 1+4: p | 0.061 | 0.06142 | 0.00042 | 0.0061 | sim |
+| MR r²<0.01, sem 1+11: IVW | 0.3004 | 0.3004 | 5.1e-06 | 0.02 | sim |
+| MR r²<0.01, sem 1+11: p | 0.00039 | 0.0003911 | 1.1e-06 | 3.9e-05 | sim |
+| MR r²<0.01, sem 1+12: IVW | 0.2393 | 0.2393 | 3.8e-05 | 0.02 | sim |
+| MR r²<0.01, sem 1+12: p | 0.0043 | 0.004323 | 2.3e-05 | 0.00043 | sim |
+| MR r²<0.01, sem 1+17: IVW | 0.1926 | 0.1926 | 4e-05 | 0.02 | sim |
+| MR r²<0.01, sem 1+17: p | 0.02 | 0.02029 | 0.00029 | 0.002 | sim |
+| MR r²<0.01, sem 1+19: IVW | 0.3007 | 0.3007 | 1.6e-05 | 0.02 | sim |
+| MR r²<0.01, sem 1+19: p | 0.0017 | 0.00169 | 1e-05 | 0.00017 | sim |
+| MR r²<0.01, sem 4+11: IVW | 0.2169 | 0.2169 | 3.6e-05 | 0.02 | sim |
+| MR r²<0.01, sem 4+11: p | 0.024 | 0.02399 | 5e-06 | 0.0024 | sim |
+| MR r²<0.01, sem 4+12: IVW | 0.1409 | 0.1409 | 7e-06 | 0.02 | sim |
+| MR r²<0.01, sem 4+12: p | 0.14 | 0.1375 | 0.0025 | 0.014 | sim |
+| MR r²<0.01, sem 4+17: IVW | 0.0841 | 0.0841 | 1.9e-06 | 0.02 | sim |
+| MR r²<0.01, sem 4+17: p | 0.37 | 0.3688 | 0.0012 | 0.037 | sim |
+| MR r²<0.01, sem 4+19: IVW | 0.1849 | 0.1849 | 1.4e-05 | 0.02 | sim |
+| MR r²<0.01, sem 4+19: p | 0.1 | 0.1026 | 0.0026 | 0.01 | sim |
+| MR r²<0.01, sem 11+12: IVW | 0.2741 | 0.2741 | 6.4e-06 | 0.02 | sim |
+| MR r²<0.01, sem 11+12: p | 0.0013 | 0.001324 | 2.4e-05 | 0.00013 | sim |
+| MR r²<0.01, sem 11+17: IVW | 0.2249 | 0.2249 | 1.2e-06 | 0.02 | sim |
+| MR r²<0.01, sem 11+17: p | 0.0077 | 0.007718 | 1.8e-05 | 0.00077 | sim |
+| MR r²<0.01, sem 11+19: IVW | 0.3495 | 0.3495 | 2.3e-05 | 0.02 | sim |
+| MR r²<0.01, sem 11+19: p | 0.00036 | 0.0003637 | 3.7e-06 | 3.6e-05 | sim |
+| MR r²<0.01, sem 12+17: IVW | 0.1657 | 0.1657 | 4.5e-05 | 0.02 | sim |
+| MR r²<0.01, sem 12+17: p | 0.047 | 0.04736 | 0.00036 | 0.0047 | sim |
+| MR r²<0.01, sem 12+19: IVW | 0.267 | 0.267 | 3.5e-05 | 0.02 | sim |
+| MR r²<0.01, sem 12+19: p | 0.0058 | 0.005779 | 2.1e-05 | 0.00058 | sim |
+| MR r²<0.01, sem 17+19: IVW | 0.2044 | 0.2044 | 5.9e-06 | 0.02 | sim |
+| MR r²<0.01, sem 17+19: p | 0.032 | 0.03204 | 3.5e-05 | 0.0032 | sim |
+| MR r²<0.01: Q | 9.53 | 9.534 | 0.0044 | 0.02 | sim |
+| MR r²<0.01: inclinação de Egger | 0.1709 | 0.1709 | 2.6e-05 | 0.02 | sim |
+
+Dois valores do gabarito ficaram fora da tolerância, e a comparação acima usa o que o repositório passou a dar depois. No cérebro, o gabarito dizia PP.H4 0.0061 e a conferência deu 0.0247: o erro era nosso, porque o beta do cérebro não está em desvios-padrão (o desvio-padrão implícito é 0.22). No segundo sinal do sulfatídeo, o gabarito dizia razão de Wald -0.04 e a conferência deu -0.09, porque ela ajusta um sinal pelo outro e o gabarito não ajustava; as duas contas estão certas, e o repositório agora dá as duas. Nenhuma conclusão muda (`CORRECOES.md`).
+
 ## Resultado
 
 Todos os valores comparados estão dentro da tolerância declarada no gabarito.

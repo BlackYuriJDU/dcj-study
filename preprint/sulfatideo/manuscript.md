@@ -1,8 +1,8 @@
-# The sporadic Creutzfeldt–Jakob disease risk signal at *GAL3ST1* is shared with circulating sulfatide and with white-matter microstructure, but the measured sulfatide level does not predict the white-matter direction across loci
+# The sporadic Creutzfeldt–Jakob disease risk signal at *GAL3ST1* is shared with circulating sulfatide and with white-matter microstructure
 
 **Arthur Araújo da Silva**: Litho Foundation, Brazil. ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
 
-*Preprint draft v0.1 — 2026-12-23*
+*Preprint draft v0.2 — 2026-12-24*
 
 > **Independent data-organization initiative.** This work uses only publicly deposited, anonymized
 > summary statistics. It involves no patient-identifiable data and makes no clinical claim.
@@ -10,8 +10,9 @@
 > **Review pending.** No one with formal training in statistical genetics has reviewed this work.
 
 > **Use of AI.** Most of the code and text were written with AI assistance (Claude, Anthropic)
-> under the author's direction. Section 7 states what was pre-specified, what was changed and what
-> was decided after seeing data.
+> under the author's direction. A second AI system re-did the blood colocalization and the Mendelian
+> randomization without seeing our numbers (§7). Section 7 states what was pre-specified, what was
+> changed and what was decided after seeing data.
 
 ## Abstract
 
@@ -44,18 +45,19 @@ multi-signal analysis gives the same answer (PP.H4 0.9991). Mendelian randomizat
 locus points the same way but is fragile and exploratory (inverse-variance weighted 0.240, SE 0.077,
 p = 0.0020, seven instruments; Egger intercept 0.018, SE 0.048): dropping the instrument 57 kb
 upstream of *UGT8*, the enzyme immediately upstream in the pathway, takes it to p = 0.056, and
-dropping that one and a palindromic instrument on chromosome 17 to p = 0.34. In the living brain, the *GAL3ST1* signal
+dropping that one and the instrument on chromosome 17 to p = 0.34. In the living brain, the *GAL3ST1* signal
 is shared with white-matter microstructure in all six imaging traits (PP.H4 0.999 against both
-sulfatide and risk); the sulfatide-raising allele lowers the intra-cellular volume fraction (ICVF,
-z −7.7 to −9.3) and raises mean diffusivity (z +5.8, +6.1). The direction does not follow the
-sulfatide level across loci: *FADS1/2* raises sulfatide and *raises* ICVF, with no risk effect. Of
+sulfatide and risk; at least 0.998 when several signals per trait are allowed); the sulfatide-raising allele lowers the intra-cellular volume fraction (ICVF,
+z −7.7 to −9.3) and raises mean diffusivity (z +5.8, +6.1). We could not confirm that pattern at the
+other sulfatide loci: at *UGT8* the imaging signs agree but no imaging signal can be resolved, and at
+*FADS1/2* they are reversed, weakly, with no imaging signal shared with sulfatide. Of
 eight brain cell types, *GAL3ST1* and *UGT8* are tested only in oligodendrocytes and OPCs/COPs, and
 no eQTL colocalizes with risk, as expected for a missense mechanism [4].
 
 **Conclusion.** At *GAL3ST1* one genetic signal is shared by sCJD risk, circulating sulfatide and
-white-matter microstructure in healthy adults. Colocalization is not mediation, and the measured
-sulfatide level alone does not explain the white-matter direction, so the exposure that matters is
-narrower than "more sulfatide". The direct brain-sulfatide test remains indeterminate.
+white-matter microstructure in healthy adults. Colocalization is not mediation. Whether raising
+sulfatide by other routes does the same to white matter or to risk is not established, and the direct
+brain-sulfatide test remains indeterminate.
 
 ## 1. Introduction
 
@@ -92,8 +94,10 @@ between sCJD and six other neurodegenerative diseases.
 | Cell-type cis-eQTL, 8 brain cell types | Zenodo 6104982 | Bryois et al. 2022 [8] | GRCh37 | ≈192 donors |
 
 The lipidomic traits are rank-based inverse-normal transformed residuals [2], so their effect sizes
-are per standard deviation. SHA-256 checksums of every input file, and the md5 of every Zenodo file
-checked against the record, are in the repository (§6).
+are per standard deviation. The brain sulfatide trait is not on that scale (its implied standard
+deviation is about 0.22), so for it we rebuilt the effects from z, allele frequency and n. File
+checksums are in the repository (§6); for the imaging files, of which only the four windows were read
+over the network, they are the MD5 values published by the EBI.
 
 Two practical points cost us time and are worth stating for anyone reusing these files. First, the
 GWAS Catalog harmonised files carry GRCh38 coordinates even when the file name says GRCh37; we
@@ -108,12 +112,15 @@ the standardized quantitative traits, per-variant priors p1 = p2 = 10⁻⁴ and 
 sensitivity at p12 = 10⁻⁶ reported for every pair. Windows: *GAL3ST1* chr22:30,700,000–31,200,000;
 *UGT8* chr4:115,200,000–115,750,000; *FADS1/2* chr11:61,350,000–61,850,000; *PRNP*
 chr20:4,400,000–4,950,000 (GRCh37). Alleles were oriented to the sCJD effect allele, strand flips
-handled, and palindromic variants with minor allele frequency 0.42–0.58 dropped. We report PP.H0 to
+handled. In the imaging windows, palindromic variants with minor allele frequency 0.42–0.58 were dropped,
+as pre-registered; in the blood windows they were kept, which cannot change a Bayes factor that
+depends on z². We report PP.H0 to
 PP.H4 and the z-score of each trait at the lead, so that a low PP.H4 can be read as indeterminate
 rather than negative. For more than one causal signal we used two routes. At *GAL3ST1* the
 pre-registered `coloc.susie` [13], on credible sets from SuSiE-RSS [14], was run with reference linkage disequilibrium from the 503
-European individuals of 1000 Genomes phase 3 [9] (susieR 0.14.2, coloc 5.2.3). Everywhere, and as
-the only route for the imaging windows, we used approximate conditional analysis
+European individuals of 1000 Genomes phase 3 [9] (susieR 0.14.2, coloc 5.2.3). We later ran the same
+analysis on the *GAL3ST1*, *UGT8* and *FADS1/2* imaging windows, after seeing the single-signal
+results, with the reading rules published beforehand (§7). We also used approximate conditional analysis
 (z_cond = (z_j − r·z_lead)/√(1 − r²)) on allele-aligned dosages of the same panel, which tests one
 secondary signal at a time. Neither route uses in-sample linkage disequilibrium, which the
 deposited studies do not provide.
@@ -127,7 +134,8 @@ leaves seven instruments; the first run used r² < 0.01, which leaves eight, and
 deviation is logged (§7). We report both. Estimators: per-instrument Wald ratio, inverse-variance
 weighting, weighted median and MR-Egger [10], with Cochran's Q, leave-one-out and leave-two-out.
 One instrument, chr17:37,400,025, is palindromic (C/G) and the exposure study publishes no allele
-frequency, so its orientation cannot be checked that way.
+frequency; we checked its orientation against its non-palindromic neighbours in linkage
+disequilibrium.
 
 ### 2.4 Cell-type expression
 
@@ -185,7 +193,8 @@ signal 236 kb away (rs1040422, conditional z 4.44, r = −0.02 with the lead), w
 effect (p = 0.89); `coloc.susie` finds the same two sulfatide signals and shares only the first.
 The single-causal-variant assumption therefore holds where it matters here. Post hoc, we compared
 the Wald ratio of the two sulfatide signals: 0.83 (SE 0.14) at the lead against −0.04 (SE 0.32) at
-the second signal, a difference of z = 2.51 (p = 0.012). The second signal is weak (p = 2.9×10⁻⁶,
+the second signal, a difference of z = 2.51 (p = 0.012); with each signal adjusted for the other,
+0.81 (SE 0.15) against −0.09 (SE 0.30), p = 0.008. The second signal is weak (p = 2.9×10⁻⁶,
 below genome-wide significance) and sits in an intron of *OSBP2*, so it may act by another route;
 as far as it goes, it points to the enzyme rather than to the blood level.
 
@@ -197,19 +206,19 @@ With the *GAL3ST1* region removed and the pre-registered pruning (r² < 0.001), 
 give an inverse-variance-weighted estimate of 0.240 (SE 0.077; p = 0.0020), an odds ratio of 1.27
 per standard deviation of circulating sulfatide; Cochran's Q is 8.82 (p = 0.18) and the MR-Egger
 intercept 0.018 (SE 0.048). At r² < 0.01, which is what the first run used, eight instruments give
-0.222 (SE 0.075; p = 0.0029), weighted median 0.269, Q 9.53 (p = 0.22, I² 27%), Egger intercept
+0.222 (SE 0.074; p = 0.0029), weighted median 0.269, Q 9.53 (p = 0.22, I² 27%), Egger intercept
 0.010 (SE 0.045). The cis Wald ratio at *GAL3ST1*, from rs2267158, is larger (0.804, SE 0.130), as
 expected for an instrument discovered in the outcome study itself.
 
 What breaks it. Dropping the chromosome 4 instrument takes the estimate to p = 0.056 (0.070 at
 r² < 0.01); dropping that one and the chromosome 17 instrument takes it to p = 0.34 (0.37), the worst of the
-21 pairs; the other pairs that include chromosome 4 give p = 0.046, 0.10 and 0.11. Every
+21 pairs; the other four pairs that include chromosome 4 give p from 0.016 to 0.11. Every
 leave-one-out estimate stays positive (0.176 to 0.297), but two instruments carry the result. The chromosome 4
 instrument, rs1460784, lies 56.9 kb upstream of *UGT8*, the galactosyltransferase that makes
 GAL3ST1's substrate, and its sulfatide-lowering allele lowers risk (Wald ratio +0.392, SE 0.143,
 p = 0.006). The chromosome 17 instrument, rs8076462, near *FBXL20*, points the same way (+0.658,
-SE 0.243, p = 0.007) but is the palindromic one whose orientation cannot be checked by allele
-frequency; in its favour, all 552 non-palindromic instruments are on the same strand in both files.
+SE 0.243, p = 0.007). It is palindromic, but its orientation holds: all 81 non-palindromic variants
+with r² ≥ 0.95 to it have Wald ratios of the same sign and size (0.62 to 0.71).
 
 The two *APOE* instruments, which move circulating sulfatide strongly, have no effect on risk
 (+0.004 and −0.000). That argues against generic lipoprotein confounding, and it argues just as
@@ -219,35 +228,44 @@ flags *APOE* and *FADS* as regions where its adjusted estimates may be biased [2
 ### 3.5 White-matter microstructure in the living brain
 
 The one public brain sulfatide GWAS does not resolve the brain question: at n = 1,016 and for the
-single species that does not colocalize in blood, PP.H1 is 0.96 and PP.H4 0.0061. At the shared
+single species that does not colocalize in blood, PP.H1 is 0.89 and PP.H4 0.025. At the shared
 variant the brain z is −0.87 on the risk-lowering allele, so the direction is concordant and far
-from significant. Its standard errors are too small for that sample size to be on a
-standard-deviation scale, so only z-based inference is valid. That test is indeterminate, not
-negative.
+from significant. That test is indeterminate, not negative.
 
 We therefore used a brain phenotype with twenty times the sample. At *GAL3ST1*, all six imaging
 traits colocalize with PP.H4 0.999 both against circulating sulfatide (0.989–0.990 at p12 = 10⁻⁶)
-and against risk (0.987–0.991). At the lead variant, oriented to the sulfatide-raising allele, ICVF
+and against risk (0.987–0.991). With several signals allowed per trait, each imaging trait has a
+credible set holding only rs2267158 and rs2267161, and that set pairs with the risk set at PP.H4
+0.9989–0.9991 and with the main sulfatide set at 0.9984–0.9994. Two ICVF traits have a second, low-purity
+set that is not shared with risk (PP.H4 at most 0.007), and the second sulfatide signal is not seen in
+any imaging trait. At the lead variant, oriented to the sulfatide-raising allele, ICVF
 falls (z −8.53, −7.69, −9.29, −8.26) and mean diffusivity rises (z +6.06, +5.81). The six traits
 come from one cohort and from overlapping tracts; they are one correlated readout, with ICVF and MD
 as two views of it, not six replications. This part reproduces, with our own code, the published
 colocalizations of this credible set with brain imaging that are already visible in Open Targets.
 
-### 3.6 The sulfatide level does not predict the direction across loci
+### 3.6 The pattern is not confirmed at other sulfatide loci
 
 If the exposure were the sulfatide level, every locus that raises it should move white matter the
-same way. At *FADS1/2*, rs174577 raises sulfatide (z +6.5), *raises* ICVF (z +2.79 to +3.31) and
-lowers MD (−1.91, −2.60), colocalizing moderately with sulfatide in the corpus callosum (PP.H4 0.60
-and 0.64) and having no risk effect (z −0.57). At *PRNP*, the largest risk locus, no imaging trait
-moves (all |z| ≤ 1.0). At *UGT8*, all six signs match the prediction (ICVF z −0.90 to −2.41, MD
-+0.91, +1.07), but colocalization does not support a shared variant (PP.H4 0.005–0.077, PP.H1
-0.52–0.96) and conditional analysis shows more than one signal in the window in both traits, with
-the imaging peak inside *UGT8* rather than at the sulfatide lead; that arm is suggestive only.
+same way. Neither of the other two sulfatide loci shows that clearly. At *UGT8*, all six signs match
+the prediction (ICVF z −0.90 to −2.41, MD +0.91, +1.07), but colocalization does not support a shared
+variant (PP.H4 0.005–0.077, PP.H1 0.50–0.96) and no imaging trait has a credible set in the window.
+In five of the six traits the imaging peak is the same variant inside *UGT8* (chr4:115,534,729), not the
+sulfatide lead (r = 0.26): |z| 3.55 to 3.76 for ICVF and 4.39 for MD in the forceps minor, 3.03 to 4.26
+after conditioning on the lead. That hints at an imaging signal at *UGT8* other than the sulfatide one,
+below genome-wide significance. This arm is suggestive only.
 
-Four loci in one imaging cohort cannot isolate a pathway, and *FADS1/2* is strongly pleiotropic, so
-this is a description of the data rather than a mechanism. What it does show is that the simplest
-reading, in which the circulating sulfatide level sets the white-matter direction, does not survive
-contact with a second locus that raises it.
+At *FADS1/2*, rs174577 raises sulfatide (z +6.5) and has no risk effect (z −0.57), and the imaging
+signs are the opposite of the prediction (ICVF z +2.79 to +3.31, MD −1.91, −2.60). The single-signal
+test gives a moderate PP.H4 with sulfatide in the corpus callosum (0.60 and 0.64), but the multi-signal
+test does not support sharing: five of the six imaging traits have no credible set in the window, those
+two included, and in the sixth, the internal capsule, the imaging signal is 90 kb from the sulfatide lead
+and distinct from it (PP.H3 0.994, PP.H4 0.0001). We therefore read *FADS1/2* as a failure to
+confirm the pattern, not as evidence that it reverses.
+
+At *PRNP*, the largest risk locus, no imaging trait moves (all |z| ≤ 1.0), so the white-matter signal
+is not a general feature of sCJD risk loci. Four loci in one imaging cohort cannot isolate a pathway, and
+*FADS1/2* is strongly pleiotropic.
 
 ### 3.7 Cell types
 
@@ -283,13 +301,13 @@ either side of the sulfation step. Independently of that locus, raising circulat
 associated with higher risk, with no sign of directional pleiotropy, but that estimate rests on two
 instruments and collapses without them, so it is a direction rather than a measurement.
 
-Against that, the simplest mechanistic reading fails. If the circulating level were the exposure,
-*FADS1/2* should behave like *GAL3ST1*, and it does the opposite in white matter while doing
-nothing to risk. A natural explanation is that *FADS1/2* changes acyl-chain desaturation across
-every lipid class, so its effect on total sulfatide is not the same intervention as changing flux
-through the sulfation step; but that is a hypothesis, not a result, and the species-level pattern
-we observe — where the one species that does not follow the locus is a monounsaturated,
-non-hydroxylated one — is the obvious place to test it.
+The simplest mechanistic reading, in which the circulating level is the exposure, is not supported
+beyond *GAL3ST1*. *FADS1/2* and *APOE* move sulfatide with no detectable effect on risk, nor does the second
+sulfatide signal near *GAL3ST1*, and in white matter neither of the two other sulfatide loci we tested shares
+a signal we can resolve. None of this refutes a role for sulfatide: *FADS1/2* changes acyl-chain
+desaturation across every lipid class, so its effect on total sulfatide is not the same intervention as
+changing flux through the sulfation step. That is a hypothesis, not a result. The one species that does
+not follow the locus is monounsaturated and non-hydroxylated, which is where we would test it first.
 
 A tension with the experimental literature deserves emphasis. In mice, adult-onset depletion of
 sulfatide produces axonal degeneration with relative myelin sparing [11]. ICVF is an axonal-density
@@ -312,8 +330,8 @@ enzyme rather than the lipid. And it makes no clinical claim of any kind.
 3. The cis estimate at *GAL3ST1* is inflated by winner's curse: the instrument was discovered in
    the outcome study.
 4. The genome-wide Mendelian randomization rests on two instruments: without the *UGT8* one
-   p = 0.056, without that one and the chromosome 17 one p = 0.34. The chromosome 17 instrument is
-   palindromic and its orientation cannot be checked by allele frequency.
+   p = 0.056, without that one and the chromosome 17 one p = 0.34. Several instruments lie at
+   lipoprotein loci (*PCSK9*, *FADS1/2*, *APOE*), and we did not adjust for lipoprotein traits.
 5. Sample overlap was not verified. The lipidomic study draws on Busselton, ADNI and AIBL; the sCJD
    controls come from seven countries including the United States, the source of ADNI.
 6. Linkage disequilibrium comes from 503 European individuals, not from the study samples; pruning
@@ -321,14 +339,15 @@ enzyme rather than the lipid. And it makes no clinical claim of any kind.
    signal at a time.
 7. The six imaging traits are one correlated readout from one cohort of healthy adults, and ICVF
    and MD are indirect measures.
-8. The *UGT8* imaging arm is underpowered and its window holds more than one signal.
+8. At *UGT8* and *FADS1/2* the imaging signals are too weak to resolve, so those arms neither support
+   nor refute the reading at *GAL3ST1*.
 9. Colocalization priors are the field's defaults; sensitivity at p12 = 10⁻⁶ is reported throughout.
 10. Everything here is European-ancestry.
 
 ## 6. Data and code availability
 
-Every input is a public deposit, listed with its accession in §2.1 and with a SHA-256 checksum in
-the repository. All analysis code, the pre-registrations, the amendment logs and the per-analysis
+Every input is a public deposit, listed with its accession in §2.1 and with a checksum in the
+repository. The windows used are versioned there, so every colocalization can be recomputed offline. All analysis code, the pre-registrations, the amendment logs and the per-analysis
 reports are in `research/sulfatideo_gal3st1/`, `research/sulfatideo_cerebro/` and
 `research/pleiotropia_neuro/` of the project repository, and will be archived with a DOI before
 submission.
@@ -352,8 +371,9 @@ SHA-256 record. Within them:
 - **Deviations from the pre-registration, declared late:** the pre-registration fixes the
   Mendelian-randomization pruning at r² < 0.001 and the first run used r² < 0.01. Both are now
   reported; the conclusion does not change. The pre-registered `coloc.susie` was first replaced by
-  approximate conditional analysis because the environment had no R, and was then run as written;
-  the imaging windows were not redone with it.
+  approximate conditional analysis because the environment had no R, and was then run as written. The
+  imaging plan drops palindromic variants with minor allele frequency 0.42–0.58; the first run kept them.
+  They are now dropped, and no posterior probability moves by more than 0.012.
 - **Plain errors found on review and corrected:** an allele-orientation bug in the conditional
   analysis; a column-order bug in the imaging reader; a sign error in the stored brain
   colocalization output (z +0.87 where the same input gives −0.87, which changes the reported
@@ -362,12 +382,24 @@ SHA-256 record. Within them:
   negative strand, and rs2267161 is the missense variant; and an attribution of the cis Wald ratio
   to rs2267161 where the computation used rs2267158. One value of the primary imaging test
   (rs1460784 in GCST90004385) was seen before the panel was run, while checking the file format.
+  A later error, found by the blind re-analysis below: the brain sulfatide colocalization used effects
+  that are not in standard-deviation units, which gave PP.H4 0.0061 instead of 0.025.
   All are logged in `EMENDAS.md` in each directory.
+- **Run after seeing the single-signal results:** `coloc.susie` in the imaging windows. The reading rules
+  were published in a commit before it was run. It confirmed *GAL3ST1* and did not support a shared
+  signal at *FADS1/2*. An earlier draft of this article said, on the single-signal results alone, that
+  the sulfatide level "does not predict" the white-matter direction; that claim was withdrawn.
 - **Downgraded after review:** the Mendelian randomization is reported as exploratory, because it
   depends on two instruments.
 - **Decided after seeing data:** the choice to interpret the *FADS1/2* result as a desaturation
-  effect; the gene-inventory and the reading of the *UGT8* window's multiple signals; and the
+  effect; the gene inventory of the *UGT8* window; the Wald ratios of the two sulfatide signals; and the
   comparison with the mouse depletion literature.
+
+**Blind re-analysis.** A second AI system (Claude Science, Anthropic) received the blood and brain sulfatide
+inputs and the questions, without our code, numbers or answer key, and wrote its own analysis. It reproduced
+the colocalizations, credible sets, instruments and Mendelian-randomization estimates, found the brain-scale
+error above and showed that the palindromic instrument could be checked. The imaging and cell-type parts
+have not been checked this way. This tests reproducibility; it is not human review.
 
 A literature search on PubMed and OpenAlex on 2026-12-21 and 2026-12-23 found three works linking
 *GAL3ST1* and sCJD (PMIDs 32565065, 32949544, 39865733) and none that colocalizes the risk signal
