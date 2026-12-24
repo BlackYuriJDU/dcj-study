@@ -11,6 +11,13 @@
 
 ---
 
+## 2026-12-24 — v0.5.3 publicada: DOI de versão na citação
+
+- A release v0.5.3 saiu no GitHub (commit 4c1bd75) e o Zenodo a arquivou com o DOI de versão 10.5281/zenodo.25589164 (lido na API do Zenodo). O DOI-conceito não muda.
+- `CITATION.cff` e os três READMEs: o DOI de versão passa da v0.5.2 para a v0.5.3. A nota STX6 × mieloides continua citando a v0.5.2, que é a versão usada nela.
+- `CORRECOES.md`: registra que a versão corrigida saiu.
+- Aceite: `python -m pytest tests/test_metadados_citacao.py tests/test_consistencia_docs.py -q` e `make corpus`.
+
 ## 2026-12-23 — v0.5.3 pronta para publicar
 
 - Versão e data em `CITATION.cff`, `.zenodo.json` e no cabeçalho do manuscrito; nota de correção e §8 do preprint citam a v0.5.3; PDF regerado. Nenhum resultado muda em relação à `main`.
