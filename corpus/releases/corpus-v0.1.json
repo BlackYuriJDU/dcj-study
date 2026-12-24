@@ -5,7 +5,7 @@
   "track": "public",
   "status": "draft",
   "generated_at": "2026-10-22",
-  "regenerated_at": "2026-12-23",
+  "regenerated_at": "2026-12-24",
   "approved_by": null,
   "approved_at": null,
   "files": [
@@ -55,7 +55,7 @@
     },
     {
       "path": "corpus/evidence/evidence.jsonl",
-      "sha256": "sha256:f75cfd5a2e00d6a9750937fde86f1163605624c85fdc441b74c37d359a799844"
+      "sha256": "sha256:cdec9d29eaffa2bfd7b0a6e8a434fff8787135a3f67f73d3f4f4c70df38e77ea"
     },
     {
       "path": "corpus/evidence/external/cad5-ko.json",
