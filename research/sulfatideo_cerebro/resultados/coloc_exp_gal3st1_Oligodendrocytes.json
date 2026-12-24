@@ -1,0 +1,23 @@
+{
+ "traco": "sulfatideo_x_eQTL_gal3st1_Oligodendrocytes",
+ "n_pares": 916,
+ "PP.H0": 0.0,
+ "PP.H1": 0.8994,
+ "PP.H2": 0.0,
+ "PP.H3": 0.0679,
+ "PP.H4": 0.0327,
+ "PP.H4_p12_1e-6": 0.0034,
+ "lider_scjd": "rs2267158",
+ "z_scjd_lider": 10.5,
+ "lider_traco": "rs136267",
+ "z_traco_lider": 2.94,
+ "mesmo_lider": false,
+ "variante_top_conjunta": "rs2267161",
+ "pos37_top": 30953295,
+ "z_scjd_top": -10.5,
+ "z_traco_top": -1.03,
+ "direcao_concordante": true,
+ "sem_par": 613,
+ "alelo_incompativel": 0,
+ "sem_beta": 0
+}

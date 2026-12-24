@@ -1,0 +1,23 @@
+{
+ "traco": "risco_x_eQTL_gal3st1_Oligodendrocytes",
+ "n_pares": 916,
+ "PP.H0": 0.0003,
+ "PP.H1": 0.8997,
+ "PP.H2": 0.0,
+ "PP.H3": 0.0679,
+ "PP.H4": 0.0321,
+ "PP.H4_p12_1e-6": 0.0033,
+ "lider_scjd": "rs2267158",
+ "z_scjd_lider": -6.19,
+ "lider_traco": "rs136267",
+ "z_traco_lider": -2.94,
+ "mesmo_lider": false,
+ "variante_top_conjunta": "rs2267158",
+ "pos37_top": 30950360,
+ "z_scjd_top": -6.19,
+ "z_traco_top": -0.76,
+ "direcao_concordante": true,
+ "sem_par": 613,
+ "alelo_incompativel": 0,
+ "sem_beta": 0
+}
