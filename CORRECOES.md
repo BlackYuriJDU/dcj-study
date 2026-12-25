@@ -481,6 +481,15 @@ Achado da conferência cega 08 (`verificacao/08-stx6-tipos-celulares/`), corrigi
 
 - O preprint, o `CITATION.cff`, o `.zenodo.json`, os READMEs e o `REVIEW.md` diziam "Independent Researcher"; a nota STX6 × mieloides dizia "Litho Foundation". A afiliação é
   **Litho Foundation, Brazil**, por decisão do autor, e agora é a mesma em todos (`tests/test_metadados_citacao.py`). O arquivo da v0.5.3 no Zenodo saiu com a afiliação anterior.
+- **25/12/2026: volta para "Independent Researcher, Brazil"** em todos os textos, também por decisão do autor. "Litho Foundation" continua na nota STX6 × mieloides
+  das v0.5.2 e v0.5.3 arquivadas no Zenodo e em cinco e-mails enviados a possíveis revisores em 25/12/2026. Nenhum dos dois é reescrito.
+
+## Nota STX6 × mieloides: de onde vêm os eQTL (2026-12-25)
+
+- A nota dizia que os eQTL vinham do "eQTL Catalogue release 8". **Errado:** os arquivos usados vieram da pasta `sumstats/`, anterior ao release 8. O repositório já
+  registrava isso para os dados, e a nota ficou para trás; as v0.5.2 e v0.5.3 arquivadas trazem a frase errada. **Agora:** a nota diz a origem certa, e a seção 3.7 nova repete os
+  resultados principais com o release 8 (Fairfax com LPS por 2 h, PP.H4 0,96; em repouso, PP.H3 1,00: a mesma leitura). Nenhum número das seções anteriores muda. A discussão e as conclusões do autor não foram tocadas.
+- A versão corrigida é a que está no Zenodo como preprint, doi:10.5281/zenodo.25619566. Teste: `tests/test_manuscrito_stx6.py`.
 
 ## Sulfatídeo: escala do teste no cérebro e o que se dizia de FADS1/2 (2026-12-24)
 

@@ -1,6 +1,8 @@
 # The sporadic Creutzfeldt–Jakob disease risk signal at *STX6* colocalizes with an *STX6* eQTL in one LPS-stimulated monocyte dataset, with the opposite direction to brain: a stress-tested summary-statistic reanalysis
 
-**Arthur Araújo da Silva**: Litho Foundation, Brazil. ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
+**Arthur Araújo da Silva**: Independent Researcher, Brazil. ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
+
+*Preprint, version 1, 2026-12-25. Not peer-reviewed. Licence: CC BY 4.0.*
 
 ## Abstract
 
@@ -31,7 +33,9 @@ failed. No credible set was found, so colocalization was unresolved; the power w
 data was 0.43, and the study reproduced known eQTL more weakly than expected.
 Whether the effect depends on the stimulus was inconclusive under the pre-specified test. A post hoc
 conditional test suggested a larger effect after 2 h of LPS than at rest (0.36 SD; Benjamini–Hochberg
-p = 0.011).
+p = 0.011). In a follow-up with a third study (stem-cell-derived macrophages, 6 h of LPS, RNA-seq; n = 188) and a new
+plan committed before its data were read, the risk allele was again associated with lower *STX6* (z = −3.74), but
+no credible set was found, so colocalization was again unresolved.
 
 **Conclusions.** The sCJD signal at *STX6* and an *STX6* eQTL in LPS-stimulated monocytes probably come from
 the same variant. This is not certain: the result comes from one dataset chosen after seeing a public resource, and
@@ -57,7 +61,8 @@ What we add is a written analysis with fixed decision rules and attempts to refu
 
 **Data.** GWAS: GCST90001389 (GRCh37), window chr1:180.90–181.10 Mb. The lead variant was rs11586493
 (chr1:180,961,245; p = 7.5 × 10⁻⁹), and its risk allele was G. eQTL: *STX6* (ENSG00000135823) summary
-statistics from eQTL Catalogue release 8 (Kerimov et al., 2021), as listed in Table 1. Fairfax monocytes were
+statistics from the eQTL Catalogue (Kerimov et al., 2021), as listed in Table 1. The files came from the catalogue's
+`sumstats/` folder, which precedes release 8; Section 3.7 repeats the key results with release 8. Fairfax monocytes were
 assayed on Illumina HT-12 microarrays (probe ILMN_2157951); the other studies used RNA-seq. Brain datasets
 were CommonMind, ROSMAP and BrainSeq (dorsolateral prefrontal cortex). Variants were matched on position and
 both alleles, and restricted to variants genotyped in the 503 European individuals of 1000 Genomes phase 3
@@ -203,6 +208,24 @@ the LPS 2 h − rest contrast passed: 0.36 SD, Benjamini–Hochberg p = 0.011. T
 (p = 0.11). This test depends on removing the resting signal with reference LD and on a conditioning set
 chosen after seeing the data.
 
+### 3.7 Follow-up with eQTL Catalogue release 8
+
+After the analyses above, we found that our eQTL files preceded release 8 of the catalogue. We ran a follow-up on
+release 8 under a new plan, committed before the new data were read (repository folder `research/onda3_stx6_r8/`).
+- **Same data, newer files.** In Fairfax monocytes, coloc.susie still gives PP.H4 = 0.96 after 2 h of LPS
+  (z = −5.54) and PP.H3 = 1.00 at rest.
+- **A third study.** In macrophages derived from induced pluripotent stem cells and assayed by RNA-seq after 6 h of
+  LPS (MacroMap; Panousis et al., 2025; n = 188), the risk allele was again associated with lower *STX6*
+  (z = −3.74; −0.38 SD, 95% CI −0.58 to −0.18; one-sided Holm-corrected p = 1.8 × 10⁻⁴). No eQTL credible set was
+  found, and single-variant PP.H4 was 0.77, below our threshold of 0.8, so colocalization is again unresolved. With
+  half the Fairfax effect, the power to reach that threshold was 0.04.
+- **Allele coding in Kim-Hellmuth.** Release 8 includes this study with documented alleles (n = 96). Its z-scores
+  correlate with ours at 0.80 (LPS 90 min) and 0.83 (LPS 6 h) under the coding we inferred, against −0.33 and −0.20
+  under the alternative. At rest the correlation is 0.78, just below the 0.8 our rule required.
+
+The direction after LPS therefore no longer rests on one probe or on an inferred coding. A shared causal variant
+outside the Fairfax data has still not been shown.
+
 ## 4. Discussion
 
 In one dataset, monocytes stimulated with LPS for 2 h (Fairfax et al., 2014), the sCJD signal at *STX6* and an
@@ -244,14 +267,14 @@ cannot.
 - Fairfax and Kim-Hellmuth are microarray studies that measure *STX6* with the same probe, in the 3′ UTR. The
   replication therefore cannot detect a probe artefact that is not a SNP, such as cross-hybridization. Only the
   RNA-seq datasets are free of it, and the one stimulated with LPS (Quach, LPS 6 h, n 184) gave no answer
-  (Table 1).
+  (Table 1). The RNA-seq macrophages of Section 3.7 repeat the direction, not the colocalization.
 - The stimulated datasets were chosen after seeing Open Targets, and the grid covers 19 datasets with 24
   settings each, so the one robust result was in effect pre-selected.
 - Conditions within a study share donors. Contrasts with ρ = 0 are conservative only if the correlation between
   the estimates is positive, which is expected but not observed.
 - In Kim-Hellmuth, effects are on an unstandardized expression scale whose spread differs between conditions,
   so the raw stimulus − rest contrast mixes scales; standardized by an estimated expression SD it is z = −0.72.
-- Allele coding in the replication data was inferred, not documented.
+- Allele coding in the replication data was inferred, not documented; release 8 supports it after LPS (Section 3.7).
 - The literature search (PubMed, OpenAlex; 14 December 2026) was not systematic, and supplements of
   Fairfax et al. (2014) and Nedelec et al. (2016) were not read.
 
@@ -275,11 +298,12 @@ Benjamini–Hochberg where stated).
 
 **Competing interests.** None declared.
 
-**Data and code availability.** All inputs are public: GWAS Catalog GCST90001389, eQTL Catalogue release 8,
+**Data and code availability.** All inputs are public: GWAS Catalog GCST90001389, eQTL Catalogue (release 8 for Section 3.7),
 ArrayExpress E-MTAB-5631, 1000 Genomes phase 3 and GEO GPL10558. Code, intermediate files and results are in
 https://github.com/BlackYuriJDU/dcj-study (`research/onda2_stx6/`). An automated test checks the main numbers in
 this manuscript against those files. The release used for this manuscript (v0.5.2) is archived at Zenodo,
-https://doi.org/10.5281/zenodo.25290687.
+https://doi.org/10.5281/zenodo.25290687; the follow-up of Section 3.7 is in release v0.5.3,
+https://doi.org/10.5281/zenodo.25589164.
 
 **Use of AI.** Code, analyses and text were developed with AI assistance (Claude, Anthropic) under the
 author's direction. The author is responsible for the content. The Discussion and Conclusions state the author's own
@@ -296,14 +320,14 @@ interpretation, written in Portuguese and translated into English with AI assist
   estimated again under a different simulation design (causal variant fixed at the lead rather than drawn from
   the GWAS credible set), so the two are separate scenarios, not a match: power 0.38 vs 0.43 for coloc.susie and
   0.59 vs 0.65 for coloc.abf, both well short of 0.8. The 24-setting sensitivity grid and the power simulations
-  for the Fairfax and Nedelec datasets have not been re-run blind;
+  for the Fairfax and Nedelec datasets, and the follow-up of Section 3.7, have not been re-run blind;
 - a separate adversarial review agent checked the code and results, and its findings are listed in the
   repository;
 - independent human review by a statistical geneticist is pending.
 
 ## References
 
-DOIs checked against OpenAlex on 14 December 2026 (12 of 12 exact matches).
+DOIs checked against OpenAlex on 14 December 2026 (Panousis et al.: 25 December 2026).
 
 1000 Genomes Project Consortium (2015). A global reference for human genetic variation. *Nature*. doi:10.1038/nature15393
 
@@ -322,6 +346,8 @@ Kim-Hellmuth S, et al. (2017). Genetic regulatory effects modified by immune act
 Küçükali F, et al. (2025). Multiomic analyses direct hypotheses for Creutzfeldt-Jakob disease risk genes. *Brain*. doi:10.1093/brain/awaf032
 
 Nédélec Y, et al. (2016). Genetic ancestry and natural selection drive population differences in immune responses to pathogens. *Cell*. doi:10.1016/j.cell.2016.09.025
+
+Panousis NI, et al. (2025). Gene expression QTL mapping in stimulated iPSC-derived macrophages provides insights into common complex diseases. *Nat Commun* 16:7204. doi:10.1038/s41467-025-61670-9
 
 Wallace C (2021). A more accurate method for colocalisation analysis allowing for multiple causal variants. *PLoS Genet*. doi:10.1371/journal.pgen.1009440
 

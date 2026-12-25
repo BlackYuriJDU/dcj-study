@@ -14,7 +14,7 @@
 
 > **Sporadic Creutzfeldt–Jakob disease (sCJD)** is a rare, fatal brain disease. This repository re-checks, from scratch and in the open, three public datasets about it: the largest genetic study (GWAS GCST90001389), a brain expression study (GSE160208) and a blood microRNA study (GSE140069). Public, anonymised data only; no new patients.
 
-**Author:** Arthur Araújo da Silva · Litho Foundation · Brazil · [GitHub](https://github.com/BlackYuriJDU) · [ORCID](https://orcid.org/0009-0002-6850-5120)
+**Author:** Arthur Araújo da Silva · Independent Researcher · Brazil · [GitHub](https://github.com/BlackYuriJDU) · [ORCID](https://orcid.org/0009-0002-6850-5120)
 
 > **Status.** Preprint draft v0.5, not peer-reviewed. The STX6 colocalization correction (§4.6) was verified by three implementations; review by a statistical geneticist is still pending ([issue #5](https://github.com/BlackYuriJDU/dcj-study/issues/5)).
 
@@ -45,7 +45,7 @@ The same three guides exist in [Português](docs/pt-BR/) and [Español](docs/es/
 | STX6 × brain eQTL colocalization (5 cohorts; 2,009 samples) | **PP.H4 = 0.98** with default `coloc` priors; 0.83 with p12 = 1e-6 |
 | Brain expression (GSE160208) | 441 of 742 estimable genes at FDR < 0.05 |
 | Blood miRNA (GSE140069) | 89 → 1 significant after adjustment for age, sex and RIN |
-| Tests | 512 core (census tests in `research/censo/` counted apart), none skipped in CI |
+| Tests | 516 core (census tests in `research/censo/` counted apart), none skipped in CI |
 
 **Colocalization is not mediation.** PP.H4 = 0.98 supports one causal variant shared by sCJD risk and STX6 expression, under a single-causal-variant model. It does not show that STX6 expression causes the disease, and it reproduces — it does not discover — what Jones et al. (2020) and Küçükali et al. (2025) published.
 
@@ -81,7 +81,7 @@ Python 3.12+ and about 1 GB of disk.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + pinned requirements.txt
-make test                    # 512 tests + census tests; CI fails if any is skipped
+make test                    # 516 tests + census tests; CI fails if any is skipped
 make dados-gwas              # downloads the GWAS (188 MB) and checks its MD5
 make relatorios-offline      # brain + blood analyses, no network needed
 make relatorios-gwas         # GWAS QC and colocalization
