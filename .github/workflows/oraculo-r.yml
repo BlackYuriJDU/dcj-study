@@ -21,8 +21,10 @@ on:
       - "research/sulfatideo_gal3st1/scripts/coloc_susie.R"
       - "research/sulfatideo_gal3st1/dados/pares_gal3st1.tsv.gz"
       - "research/sulfatideo_gal3st1/dados/ld_1000g_eur_gal3st1.tsv.gz"
+      - "research/sulfatideo_gal3st1/resultados/coloc_susie.tsv"
       - "research/sulfatideo_cerebro/scripts/coloc_susie_imagem.R"
       - "research/sulfatideo_cerebro/dados/*.tsv.gz"
+      - "research/sulfatideo_cerebro/resultados/coloc_susie_imagem_*.tsv"
       - ".github/workflows/oraculo-r.yml"
 
 permissions:

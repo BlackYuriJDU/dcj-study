@@ -217,8 +217,8 @@ leave-one-out estimate stays positive (0.176 to 0.297), but two instruments carr
 instrument, rs1460784, lies 56.9 kb upstream of *UGT8*, the galactosyltransferase that makes
 GAL3ST1's substrate, and its sulfatide-lowering allele lowers risk (Wald ratio +0.392, SE 0.143,
 p = 0.006). The chromosome 17 instrument, rs8076462, near *FBXL20*, points the same way (+0.658,
-SE 0.243, p = 0.007). It is palindromic, but its orientation holds: all 81 non-palindromic variants
-with r² ≥ 0.95 to it have Wald ratios of the same sign and size (0.62 to 0.71).
+SE 0.243, p = 0.007). It is palindromic, but linkage disequilibrium supports its orientation: all 81
+non-palindromic variants with r² ≥ 0.95 to it have Wald ratios of the same sign and size (0.62 to 0.71).
 
 The two *APOE* instruments, which move circulating sulfatide strongly, have no effect on risk
 (+0.004 and −0.000). That argues against generic lipoprotein confounding, and it argues just as

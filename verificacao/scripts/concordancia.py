@@ -527,8 +527,9 @@ for traco in dict.fromkeys(r["traco"] for r in nosso_s):
         falhas.append(f"10: conjuntos credíveis de {traco} diferentes")
 deles_p = {(r["lip"], float(r["p12"]), pos10(r["hit_scjd"]), pos10(r["hit_lip"])): r for r in csv10("p1_coloc_susie.csv")}
 pares10 = [r for r in nosso_s if r["PP.H4"]]
-if len(deles_p) != 2 * len(pares10):
-    falhas.append("10: número de pares do coloc.susie diferente")
+chaves10 = [(r["traco"], q, r["hit_scjd"], r["hit_traco"]) for r in pares10 for q in (1e-5, 1e-6)]
+if len(chaves10) != len(set(chaves10)) or set(chaves10) != set(deles_p):
+    falhas.append("10: pares do coloc.susie diferentes ou repetidos")
 for r in pares10:
     k = (r["hit_scjd"], r["hit_traco"])
     l10(f"coloc.susie {r['traco']}, {k[0]} × {k[1]}: PP.H3", r["PP.H3"], deles_p[(r["traco"], 1e-5, *k)]["H3"], 0.01)

@@ -37,7 +37,7 @@ def main(fexp, fscjd, lider, por, saida, *imgs):
     E = {d["rsid"]: d for d in le(fexp)}
     S = {d["rsid"]: d for d in le(fscjd)}
     if lider not in E or lider not in S:
-        print(json.dumps({"erro": "lider ausente", "no_exp": lider in E, "no_scjd": lider in S})); return
+        sys.exit(json.dumps({"erro": "lider ausente", "no_exp": lider in E, "no_scjd": lider in S}))
     e, s = E[lider], S[lider]
     if por == "exposicao":
         bexp = float(e["beta_scjd"])

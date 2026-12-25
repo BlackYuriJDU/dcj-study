@@ -106,8 +106,9 @@ quase o mesmo: IVW 0,240 (ep 0,077), p = 0,0020 (emenda 3).
 pré-registrada). O instrumento do chr17 é palindrômico (C/G) e Cadby não publica a frequência, então a
 orientação dele não pode ser conferida pela frequência. Pela LD pode, como mostrou a conferência cega: as 81 vizinhas não
 palindrômicas com r² ≥ 0,95 têm razão de Wald do mesmo sinal e do mesmo tamanho (0,62 a 0,71, contra 0,66 nele), e as
-552 variantes não palindrômicas estão todas na mesma fita nos dois arquivos. A orientação está certa; o que mantém esta
-parte como exploratória é depender de dois instrumentos.
+552 variantes não palindrômicas estão todas na mesma fita nos dois arquivos. A LD sustenta a orientação
+dele em relação às vizinhas; uma inversão do arquivo inteiro não apareceria nesta conta. O que mantém esta parte como
+exploratória é depender de dois instrumentos.
 
 - IVW: 0,2219 (ep 0,0745), z = 2,98, p = 0,0029, OR 1,25 por desvio-padrão de sulfatídeo
 - mediana ponderada: 0,269

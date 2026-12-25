@@ -24,7 +24,7 @@ make install
 make revisao   # reruns results 1 and 2 and fails if any number differs from the committed one
 ```
 
-Result 3 reruns offline from committed extracts, with no download, after `make install`: `.venv/bin/python -m pytest tests/test_sulfatideo.py tests/test_sulfatideo_cerebro.py`.
+Result 3 needs no download. After `make install`, `.venv/bin/python -m pytest tests/test_sulfatideo.py tests/test_sulfatideo_cerebro.py` recomputes the single-signal colocalizations and the Mendelian randomization from committed extracts. It does not rerun the coloc.susie step: it compares the committed R output with a Python version on smaller windows. To rerun that step in full (R with coloc 5.2.3 and susieR 0.14.2), use `Rscript research/sulfatideo_gal3st1/scripts/coloc_susie.R` and `Rscript research/sulfatideo_cerebro/scripts/coloc_susie_imagem.R gal3st1`; `git diff` should then show no change.
 
 The eQTL extracts are committed under `pipeline/data/` and `research/onda2_stx6/dados*/`, with provenance and checksums. The colocalization code is [`pipeline/lib/coloc_abf.py`](pipeline/lib/coloc_abf.py) and [`pipeline/lib/harmoniza.py`](pipeline/lib/harmoniza.py), standard library only.
 
