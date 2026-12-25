@@ -11,6 +11,14 @@
 
 ---
 
+## 2026-12-25 — Preprint principal, revisão 2: dois erros corrigidos e registro do Zenodo trocado
+
+- `preprint/manuscrito_preprint.md` e PDF: o líder do GAL3ST1 não está no promotor (§4.2) e os n do GTEx no §4.6 são 175 e 209 (`CORRECOES.md`). Nenhum resultado muda. Cabeçalho com "revision 2" e aviso no topo.
+- O preprint no Zenodo ganha uma versão nova, 10.5281/zenodo.25620677, no lugar da de 13/12/2026 (25161606), que trazia 90,5%. O PDF é o versionado aqui
+  (md5 5c2fd3382ecf4b9e4e8807e483b61ede): mudar o texto pede outra versão lá.
+- `tests/test_textos.py`: o teste que travava o n errado lê agora o relatório de conferência; entra o da posição do GAL3ST1.
+- Aceite: `python -m pytest tests/test_textos.py tests/test_metadados_citacao.py -q` e `make corpus`.
+
 ## 2026-12-25 — v0.5.4 publicada: DOI de versão e registro do artigo do sulfatídeo
 
 - A release v0.5.4 saiu no GitHub (commit c57bf6e) e o Zenodo a arquivou com o DOI de versão 10.5281/zenodo.25620067 (lido na API do Zenodo). O DOI-conceito não muda.
