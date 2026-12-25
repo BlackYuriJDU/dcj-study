@@ -203,6 +203,33 @@ def test_conferencia_cega_07(texto):
     assert "cross-hybridization" in item and "Quach, LPS 6 h" in item
 
 
+def test_seguimento_com_o_release_8(texto):
+    """§3.7: os números vêm de research/onda3_stx6_r8, e os da grade não são chamados de release 8."""
+    r = BASE / "research" / "onda3_stx6_r8" / "resultados"
+    s = texto.split("### 3.7", 1)[1].split("## 4.", 1)[0]
+    assert "from eQTL Catalogue release 8" not in texto and "`sumstats/` folder, which precedes release 8" in texto
+    painel = tsv(r / "painel.tsv")
+    fx = {x["condicao"]: x for x in painel if x["estudo"] == "Fairfax"}
+    h = {k: fx[k]["coloc_susie(H3,H4,hit_eQTL)"].split(",") for k in ("LPS 2 h", "repouso")}
+    assert (f"PP.H4 = {arred(h['LPS 2 h'][1])} after 2 h of LPS (z = {menos(fx['LPS 2 h']['z_risco'])}) "
+            f"and PP.H3 = {arred(h['repouso'][0])} at rest") in s
+    t1 = linha(tsv(r / "confirmatorios.tsv"), "teste", "T1")
+    n = next(x["n"] for x in painel if x["estudo"] == "MacroMap" and x["condicao"] == "LPS 6 h")
+    assert f"2025; n = {n})" in s and f"RNA-seq; n = {n})" in texto
+    assert (f"(z = {menos(t1['z'])}; {menos(t1['b_SD'])} SD, 95% CI {menos(t1['IC95_inf'])} to {menos(t1['IC95_sup'])}; "
+            f"one-sided Holm-corrected p = {float(t1['p_Holm']) * 1e4:.1f} × 10⁻⁴)") in s
+    assert f"lower *STX6* (z = {menos(t1['z'])}), but no credible set" in texto and t1["CS_eQTL"] == "nenhum"
+    assert f"single-variant PP.H4 was {arred(t1['abf_H4'])}, below" in s
+    meio = next(x for x in tsv(r / "poder.tsv") if x["teste"] == "T1" and x["fracao_do_Fairfax"] == "0.5")
+    assert f"threshold was {arred(meio['poder_coloc_H4_0.8'])}." in s
+    k = {(x["condicao"], x["codificacao_do_repositorio"]): arred(x["correlacao_z"]).replace("-", "−")
+         for x in tsv(r / "kh_orientacao.tsv")}
+    assert (f"at {k['LPS 90 min', 'alelo menor']} (LPS 90 min) and {k['LPS 6 h', 'alelo menor']} (LPS 6 h) under the coding "
+            f"we inferred, against {k['LPS 90 min', 'ALT']} and {k['LPS 6 h', 'ALT']} under the alternative") in s
+    assert f"At rest the correlation is {k['repouso', 'alelo menor']}, just below the 0.8" in s
+    assert f"documented alleles (n = {next(x['n'] for x in painel if x['estudo'] == 'Kim-Hellmuth')})" in s
+
+
 def test_verificacao_07_frequencias_da_sonda():
     """Nota do verificacao/README.md: quantas variantes da sonda têm frequência relatada (conferência 07)."""
     v = BASE / "verificacao" / "07-stx6-kim-hellmuth" / "resultados" / "02_variantes_dbSNP_na_sonda.csv"

@@ -1,18 +1,18 @@
 {
   "title": "Independent verification of publicly deposited prion-disease datasets (dcj-study)",
   "upload_type": "software",
-  "version": "v0.5.3",
-  "publication_date": "2026-12-24",
+  "version": "v0.5.4",
+  "publication_date": "2026-12-25",
   "creators": [
     {
       "name": "Araújo da Silva, Arthur",
-      "affiliation": "Litho Foundation, Brazil",
+      "affiliation": "Independent Researcher, Brazil",
       "orcid": "0009-0002-6850-5120"
     }
   ],
   "license": "MIT",
   "access_right": "open",
-  "description": "<p>v0.5.3 corrects statements published in the preprint up to v0.5.2: the lead cluster at STX6 carries 98.1% of the fine-mapping posterior mass, not 90.5%; the GAL3ST1 lead variant is present in 1000 Genomes, and the signal sits on two common variants; the two GTEx eQTL files are GTEx v8 (175 and 209 donors; about 2,009 samples in the five-cohort meta-analysis, estimated from the files), not GTEx v10. The STX6 colocalization result does not change. The release also contains analyses made after the preprint, listed with their limits in FINDINGS.md. Not peer-reviewed.</p><p>End-to-end independent reanalysis of the largest sCJD GWAS (GCST90001389) from summary statistics: all three published loci are reproduced from the deposited statistics; cluster-level fine-mapping with 1000G LD via Ensembl REST; stratified genomic-inflation diagnostics; colocalization of the STX6 signal with brain STX6 expression (posterior 0.98 for a shared causal variant under default coloc priors; corrected in November 2026); reproduction of the published brain-expression DEG count (GSE160208) under a stated filter order; covariate-adjusted reassessment of blood miRNA signature (GSE140069). Statistical core in standard-library Python, tested against coloc, SciPy and statsmodels.</p><p>Preprint draft v0.5, not peer-reviewed. This version supersedes v1.0.0-preprint-clean (10.5281/zenodo.23173672), whose manuscript (v0.4) concluded that the STX6 signal does not colocalize with brain STX6 expression; that conclusion came from a formula error and is corrected here (PP.H4 = 0.98 with default coloc priors). Before/after values are listed in CORRECOES.md.</p>",
+  "description": "<p>v0.5.4 adds a short article, not peer-reviewed, on the sCJD risk signal at GAL3ST1, which is shared with circulating sulfatide and with white-matter microstructure (preprint/sulfatideo), with the analyses, extracts and tests behind it. It also corrects the stated source of the eQTL files in the note on STX6 in myeloid cells and adds a follow-up section to it (preprint/stx6_mieloide, doi:10.5281/zenodo.25619566). No number of the main preprint changes from v0.5.3.</p><p>v0.5.3 corrected statements published in the main preprint up to v0.5.2: the lead cluster at STX6 carries 98.1% of the fine-mapping posterior mass, not 90.5%; the GAL3ST1 lead variant is present in 1000 Genomes, and the signal sits on two common variants; the two GTEx eQTL files are GTEx v8 (175 and 209 donors; about 2,009 samples in the five-cohort meta-analysis, estimated from the files), not GTEx v10. The STX6 colocalization result does not change. Analyses made after the main preprint are listed with their limits in FINDINGS.md.</p><p>End-to-end independent reanalysis of the largest sCJD GWAS (GCST90001389) from summary statistics: all three published loci are reproduced from the deposited statistics; cluster-level fine-mapping with 1000G LD via Ensembl REST; stratified genomic-inflation diagnostics; colocalization of the STX6 signal with brain STX6 expression (posterior 0.98 for a shared causal variant under default coloc priors; corrected in November 2026); reproduction of the published brain-expression DEG count (GSE160208) under a stated filter order; covariate-adjusted reassessment of blood miRNA signature (GSE140069). Statistical core in standard-library Python, tested against coloc, SciPy and statsmodels.</p><p>Preprint draft v0.5, not peer-reviewed. This version supersedes v1.0.0-preprint-clean (10.5281/zenodo.23173672), whose manuscript (v0.4) concluded that the STX6 signal does not colocalize with brain STX6 expression; that conclusion came from a formula error and is corrected here (PP.H4 = 0.98 with default coloc priors). Before/after values are listed in CORRECOES.md.</p>",
   "keywords": [
     "prion disease",
     "Creutzfeldt-Jakob",

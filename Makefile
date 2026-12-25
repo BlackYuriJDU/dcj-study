@@ -6,7 +6,8 @@
 #   make relatorios     regenera TODOS os relatórios e figuras das análises
 #                       (= relatorios-offline + relatorios-gwas + relatorios-rede)
 #   make pdf            regenera o PDF do preprint
-#   make pdf-stx6       gera o PDF da nota STX6 × mieloides (medRxiv)
+#   make pdf-stx6       gera o PDF da nota STX6 × mieloides
+#   make pdf-sulfatideo gera a figura e o PDF do artigo do sulfatídeo
 #   make revisao        para revisores: refaz a coloc do STX6 (cérebro e mieloides)
 #                       e falha se algum número divergir do que está versionado
 #   make clean          remove só derivados não versionados (nunca dados)
@@ -23,7 +24,7 @@ help:
 	@echo 'Detalhes: docs/en/developers.md'
 
 .PHONY: help install test dados-gwas dados-ld relatorios-susie poder-susie relatorios-offline-base conferir-dados relatorios relatorios-offline \
-        relatorios-gwas relatorios-rede pdf pdf-stx6 corpus aceite revisao clean contagem
+        relatorios-gwas relatorios-rede pdf pdf-stx6 pdf-sulfatideo corpus aceite revisao clean contagem
 
 install:
 	python3 -m venv .venv
@@ -104,6 +105,11 @@ pdf:
 
 pdf-stx6:
 	$(PY) $(S)/gera_preprint_pdf.py preprint/stx6_mieloide/manuscript.md preprint/stx6_mieloide/manuscript.pdf
+
+# Figura 1 e PDF com linhas numeradas, como o PCI Genomics pede
+pdf-sulfatideo:
+	$(PY) -I research/sulfatideo_cerebro/scripts/figura_regional.py
+	$(PY) $(S)/gera_preprint_pdf.py preprint/sulfatideo/manuscript.md preprint/sulfatideo/manuscript.pdf --linhas
 
 # --- Para revisores (REVIEW.md): precisa do GWAS (baixado aqui) e não de rede -
 # Refaz a meta-coloc cerebral do STX6 (§4.6), a do KIAA1614 e a tabela do STX6

@@ -93,13 +93,15 @@ def test_autores_iguais_e_na_mesma_ordem():
 
 
 def test_afiliacao_igual_em_todos_os_textos():
-    """Até 24/12/2026 metade dos textos dizia "Independent Researcher" e a outra metade, "Litho Foundation"."""
+    """Os textos já divergiram; desde 25/12/2026 todos dizem pesquisador independente (CORRECOES.md)."""
     nome, pais = _zenodo()["creators"][0]["affiliation"].split(", ")
     for arquivo in ["REVIEW.md"] + sorted(p.relative_to(BASE).as_posix() for p in (BASE / "preprint").rglob("*.md")
                                           if "ORCID [" in p.read_text(encoding="utf-8")):
         assert f"{nome}, {pais}" in _ler(arquivo), arquivo
-    for arquivo in ("README.md", "README.pt-BR.md", "README.es.md"):
-        assert f"· {nome} ·" in _ler(arquivo), arquivo
+    assert nome == "Independent Researcher"
+    for arquivo, trecho in (("README.md", nome), ("README.pt-BR.md", "pesquisador independente"),
+                            ("README.es.md", "investigador independiente")):
+        assert f"· {trecho} ·" in _ler(arquivo), arquivo
 
 
 def test_orcid_igual_nos_dois():

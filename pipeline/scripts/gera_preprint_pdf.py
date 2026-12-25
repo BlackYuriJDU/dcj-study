@@ -5,8 +5,8 @@ gera_preprint_pdf.py — Markdown → PDF limpo para submissão (medRxiv/bioRxiv
 
 Por que existe: o PDF de 2026-08-30 levou caixas ■ para expoentes/superscritos
 (⁻ ⁴ ⁵...) e subscritos (₂ ₃ ₄) — fora do Latin-1 das fontes base do PDF.
-Este script sanitiza esses glifos ANTES de renderizar:
-  10⁻¹⁵ → 10^-15      H₂/H₃/H₄ → H2/H3/H4      π_i → pi_i
+Este script troca esses glifos ANTES de renderizar por texto comum, que o
+ReportLab sobe ou desce de linha (10⁻¹⁵, H₂, π_i viram <super> e <sub>).
 Greekglyphs (λ β ρ × → ≈ ≥ √ ∝ ↑ ↓ — –) passam intactos: o ReportLab os
 mapeia à fonte Symbol, que os contém (verificado na extração do PDF).
 
@@ -14,6 +14,8 @@ Entrada:  preprint/manuscrito_preprint.md
 Saídas:   preprint/manuscrito_preprint.pdf (canonical)
 Outro manuscrito: gera_preprint_pdf.py ENTRADA.md SAIDA.pdf
 (ex.: preprint/stx6_mieloide/manuscript.md → manuscript.pdf; alvo make pdf-stx6)
+Com --linhas depois dos caminhos, numera as linhas do texto, como o PCI pede
+(alvo make pdf-sulfatideo).
 """
 import re
 import unicodedata
@@ -40,11 +42,12 @@ SUB_LETRAS = {"ᵢ": "_i", "ᵣ": "_r", "ᵤ": "_u", "ₑ": "_e", "ₒ": "_o",
 
 
 def sanear(texto: str) -> str:
+    # \x03…\x04 e \x05…\x06 viram <super> e <sub> em inline(), depois do escape
     texto = re.sub(r"([⁻⁺⁰¹²³⁴⁵⁶⁷⁸⁹]+)",
-                   lambda m: "^" + "".join(SUP[c] for c in m.group(1)), texto)
+                   lambda m: "\x03" + "".join(SUP[c] for c in m.group(1)) + "\x04", texto)
     texto = re.sub(r"([₀-₉ᵢᵣᵤₑₒₓₐₕₖₗₘₙₚₛₜⱼ]+)",
-                   lambda m: "".join(SUB_LETRAS.get(c) or SUB[c]
-                                     for c in m.group(1)),
+                   lambda m: "\x05" + "".join(SUB_LETRAS.get(c, SUB.get(c, "")).lstrip("_")
+                                              for c in m.group(1)) + "\x06",
                    texto)
     # Latin Extended (ex.: Areškevičiūtė → Areskeviciute): fora do Latin-1 =
     # caixa no PDF; NFKD remove diacríticos com segurança.
@@ -55,11 +58,11 @@ def sanear(texto: str) -> str:
 
 
 estilos = getSampleStyleSheet()
-H1 = ParagraphStyle("h1", parent=estilos["Heading1"], fontSize=15, spaceAfter=8)
+H1 = ParagraphStyle("h1", parent=estilos["Heading1"], fontSize=15, spaceAfter=8, keepWithNext=1)
 H2 = ParagraphStyle("h2", parent=estilos["Heading2"], fontSize=13,
-                    spaceBefore=12, spaceAfter=6)
+                    spaceBefore=12, spaceAfter=6, keepWithNext=1)
 H3 = ParagraphStyle("h3", parent=estilos["Heading3"], fontSize=11.5,
-                    spaceBefore=8, spaceAfter=4)
+                    spaceBefore=8, spaceAfter=4, keepWithNext=1)
 BODY = ParagraphStyle("body", parent=estilos["BodyText"], fontSize=9.5,
                       leading=13, alignment=4)
 MONO = ParagraphStyle("mono", parent=estilos["Code"], fontSize=7.5, leftIndent=0,
@@ -67,6 +70,25 @@ MONO = ParagraphStyle("mono", parent=estilos["Code"], fontSize=7.5, leftIndent=0
 # Bloco de citação do Markdown ("> ..."): usado na nota de correção da v0.5.
 NOTA = ParagraphStyle("nota", parent=BODY, leftIndent=10, rightIndent=6,
                       backColor=colors.whitesmoke, borderPadding=3)
+
+
+class Numerado(Paragraph):
+    """Parágrafo que escreve na margem o número de cada linha, contado no documento inteiro."""
+    ligado = False
+    linha = 0
+
+    def draw(self):
+        super().draw()
+        if not Numerado.ligado:
+            return
+        self.canv.saveState()
+        self.canv.setFont("Helvetica", 6.5)
+        self.canv.setFillColor(colors.grey)
+        for i in range(len(self.blPara.lines)):
+            Numerado.linha += 1
+            self.canv.drawRightString(-8, self.height - self.style.fontSize - i * self.style.leading,
+                                      str(Numerado.linha))
+        self.canv.restoreState()
 
 
 LEGENDA = ParagraphStyle("legenda", parent=BODY, fontSize=8.5, leading=11)
@@ -85,7 +107,7 @@ def figura(legenda: str, caminho: str):
     w, h = ImageReader(str(arq)).getSize()
     img = Image(str(arq), width=LARGURA_UTIL, height=LARGURA_UTIL * h / w)
     return KeepTogether([img, Spacer(1, 3),
-                         Paragraph(inline(legenda), LEGENDA), Spacer(1, 8)])
+                         Numerado(inline(legenda), LEGENDA), Spacer(1, 8)])
 
 
 def inline(t: str) -> str:
@@ -104,6 +126,8 @@ def inline(t: str) -> str:
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
     t = re.sub(r"\*(.+?)\*", r"<i>\1</i>", t)
     t = re.sub(r"`(.+?)`", r"<font face='Courier'>\1</font>", t)
+    t = re.sub(r"\x03(.*?)\x04", r"<super size='70%'>\1</super>", t)
+    t = re.sub(r"\x05(.*?)\x06", r"<sub size='70%' rise='2'>\1</sub>", t)
     t = re.sub(r"\x00(\d+)\x01(.*?)\x02",
                lambda m: f"<link href='{links[int(m.group(1))]}' color='blue'>{m.group(2)}</link>", t)
     return t
@@ -153,8 +177,8 @@ def main():
         if pbuf:
             texto = " ".join(pbuf).strip()
             if texto:
-                story.append(Paragraph(inline(texto),
-                                       NOTA if estado["nota"] else BODY))
+                story.append(Numerado(inline(texto),
+                                      NOTA if estado["nota"] else BODY))
                 story.append(Spacer(1, 4))
             pbuf.clear()
 
@@ -190,12 +214,17 @@ def main():
             flush_para()
             pbuf.append("• " + l[2:])
             continue
+        # item numerado (listas e referências): idem, com o número que já tem
+        if re.match(r"\d{1,2}\. ", l):
+            flush_para()
+            pbuf.append(l)
+            continue
         if l.startswith("### "):
-            flush_para(); story.append(Paragraph(inline(l[4:]), H3))
+            flush_para(); story.append(Numerado(inline(l[4:]), H3))
         elif l.startswith("## "):
-            flush_para(); story.append(Paragraph(inline(l[3:]), H2))
+            flush_para(); story.append(Numerado(inline(l[3:]), H2))
         elif l.startswith("# "):
-            flush_para(); story.append(Paragraph(inline(l[2:]), H1))
+            flush_para(); story.append(Numerado(inline(l[2:]), H1))
         elif l.strip() in ("---", ""):
             flush_para()
         else:
@@ -207,11 +236,15 @@ def main():
 
 if __name__ == "__main__":
     import sys
-    if len(sys.argv) == 3:
-        SRC = Path(sys.argv[1]).resolve()
-        DST = Path(sys.argv[2]).resolve()
-    elif len(sys.argv) != 1:
-        sys.exit("uso: gera_preprint_pdf.py [ENTRADA.md SAIDA.pdf]")
+    args = [a for a in sys.argv[1:] if a != "--linhas"]
+    Numerado.ligado = "--linhas" in sys.argv
+    if Numerado.ligado:  # versão para revisão: sem justificar, os espaços ficam iguais
+        BODY.alignment = 0
+    if len(args) == 2:
+        SRC = Path(args[0]).resolve()
+        DST = Path(args[1]).resolve()
+    elif args:
+        sys.exit("uso: gera_preprint_pdf.py [ENTRADA.md SAIDA.pdf] [--linhas]")
     if SRC == DST or DST.suffix.lower() != ".pdf":
         sys.exit("a saída tem de ser um .pdf diferente da entrada")
     main()

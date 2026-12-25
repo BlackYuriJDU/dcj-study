@@ -97,3 +97,11 @@ A revisão acima fica como foi escrita. O que mudou depois:
    cérebro (PP.H4 0,025, e não 0,0061) e mostrou que a orientação do instrumento do chr17 pode ser conferida pela LD.
 4. **Os números do artigo agora têm teste** (`tests/test_sulfatideo_cerebro.py`, `tests/test_sulfatideo.py`).
 5. **O artigo ainda não tem DOI próprio.** A v0.5.3 foi arquivada antes destas frentes; é preciso uma versão nova.
+
+### 25/12/2026, artigo versão 1
+
+- Item 5 resolvido em parte: a v0.5.4 arquiva as duas frentes. O DOI do artigo sai quando ele for publicado no Zenodo como preprint.
+- Entraram a Figura 1 (`research/sulfatideo_cerebro/scripts/figura_regional.py`), a seção 2.6 sobre tamanho de amostra e as declarações que o
+  PCI Genomics pede. As referências estão na ordem em que aparecem, e as 17 foram conferidas no PubMed, no OpenAlex ou no Zenodo.
+- A seção 3.5 diz o que o estudo do cérebro consegue ver: um efeito do tamanho do sulfatídeo total no sangue fica de fora do IC; o da mesma espécie, não.
+  Essa conta foi feita depois de ver o resultado.

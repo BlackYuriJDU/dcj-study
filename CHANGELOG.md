@@ -11,6 +11,17 @@
 
 ---
 
+## 2026-12-25 — v0.5.4: artigo do sulfatídeo versão 1, nota STX6 publicada e afiliação
+
+- Artigo do sulfatídeo (`preprint/sulfatideo/`): Figura 1, seção 2.6 (tamanho de amostra), declarações do PCI Genomics, referências na ordem de citação e PDF com linhas numeradas
+  (`make pdf-sulfatideo`). Entra `research/sulfatideo_cerebro/dados/genes_gal3st1_b37.tsv` (Ensembl GRCh37). Nenhum resultado muda.
+- Nota STX6 × mieloides publicada no Zenodo como preprint (10.5281/zenodo.25619566, CC BY 4.0). Antes de publicar: origem dos eQTL corrigida e seção 3.7 (`CORRECOES.md`).
+  O PDF versionado é igual ao do Zenodo (md5 3ccce62f9de6b9f9c03d24cd0b76be7e): mudar o texto pede uma versão nova lá.
+- Afiliação volta a "Independent Researcher, Brazil" em todos os textos (`CORRECOES.md`).
+- `gera_preprint_pdf.py`: expoentes e subscritos de verdade, itens de lista separados, títulos presos ao texto e `--linhas`.
+- Versão e data da v0.5.4 em `CITATION.cff`, `.zenodo.json` e no manuscrito. O registro do preprint principal no Zenodo (25161606) ainda traz o valor errado de 90,5%; trocar depende do autor.
+- Aceite: `python -m pytest tests/test_sulfatideo_cerebro.py tests/test_manuscrito_stx6.py tests/test_metadados_citacao.py -q` e `make corpus`.
+
 ## 2026-12-24 — Sulfatídeo: conferência cega 10, imagem conferida na fonte e artigo v0.2
 
 - Entram `research/sulfatideo_cerebro/` e `preprint/sulfatideo/` (branch `prereg-pleiotropia-neuro`). Os recortes dos seis GWAS de imagem foram baixados de novo e versionados; os 56 PP e os 32 z reproduzem.
