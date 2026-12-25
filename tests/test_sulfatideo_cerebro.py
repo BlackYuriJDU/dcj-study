@@ -375,9 +375,11 @@ def test_figura_regional_sai_dos_recortes():
     genes = {g["gene"]: g for g in RI.tabela(C / "dados" / "genes_gal3st1_b37.tsv")}
     assert int(genes["GAL3ST1"]["inicio"]) - F.LIDER == 262
     assert int(genes["GAL3ST1"]["inicio"]) < F.MISSENSE < int(genes["GAL3ST1"]["fim"])
+    sem_ld = {p for p in risco if p not in r2}
     legenda, png = re.search(r"!\[(\*\*Figure 1\.\*\*.+?)\]\((\S+)\)", ARTIGO).groups()
     assert "(Figure 1)" in ARTIGO and (RAIZ / "preprint" / "sulfatideo" / png).read_bytes()[:4] == b"\x89PNG"
-    assert "two unnamed gene models are omitted" in legenda
+    assert "two unnamed gene models are omitted" in legenda and f"the {len(sem_ld)} variants absent from that panel are grey" in legenda
+    assert all(sem_ld >= {p for p in d if p not in r2} for d in (total, icvf, mono))
 
 
 def test_precisao_do_estudo_no_cerebro():

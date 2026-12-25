@@ -178,7 +178,7 @@ the next protein-coding genes are *SEC14L6* at 7.6 kb, *PES1* at 22.3 kb, *SEC14
 *TCN2* at 52.8 kb. Proximity is not gene assignment, and *TCN2* has been nominated at this locus as
 a single-cohort TWAS hit [2].
 
-![**Figure 1.** The *GAL3ST1* window in four traits. Each point is a variant; colour is its r² with rs2267158 (diamond) in 503 European individuals of 1000 Genomes. The same two variants, rs2267158 and rs2267161, lead sCJD risk (a), circulating total sulfatide (b) and white-matter ICVF (c), and are not associated with monohexosylceramide (d). The second sulfatide signal is marked in b. The dashed line is p = 5 × 10⁻⁸. P-values are as published in a, b and d, and computed from z in c. Bottom: protein-coding genes (Ensembl, GRCh37; two unnamed gene models are omitted).](figure1_gal3st1.png)
+![**Figure 1.** The *GAL3ST1* window in four traits. Each point is a variant; colour is its r² with rs2267158 (diamond) in 503 European individuals of 1000 Genomes; the 12 variants absent from that panel are grey. The same two variants, rs2267158 and rs2267161, lead sCJD risk (a), circulating total sulfatide (b) and white-matter ICVF (c), and are not associated with monohexosylceramide (d). The second sulfatide signal is marked in b. The dashed line is p = 5 × 10⁻⁸. P-values are as published in a, b and d, and computed from z in c. Bottom: protein-coding genes (Ensembl, GRCh37; two unnamed gene models are omitted).](figure1_gal3st1.png)
 
 ### 3.2 Specificity
 
