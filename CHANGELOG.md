@@ -11,6 +11,13 @@
 
 ---
 
+## 2026-12-25 — v0.5.4 publicada: DOI de versão e registro do artigo do sulfatídeo
+
+- A release v0.5.4 saiu no GitHub (commit c57bf6e) e o Zenodo a arquivou com o DOI de versão 10.5281/zenodo.25620067 (lido na API do Zenodo). O DOI-conceito não muda.
+- `CITATION.cff`, os três READMEs e a referência 17 do artigo do sulfatídeo citam o DOI de versão. O PDF do artigo que está dentro da v0.5.4 cita o DOI-conceito; é a única diferença.
+- O artigo do sulfatídeo vai para o Zenodo como preprint, 10.5281/zenodo.25620074 (CC BY 4.0), com o PDF versionado aqui (md5 fff5dcd0d3207f663804bc64be803140): mudar o texto pede uma versão nova lá.
+- Aceite: `python -m pytest tests/test_metadados_citacao.py tests/test_sulfatideo_cerebro.py -q` e `make corpus`.
+
 ## 2026-12-25 — v0.5.4: artigo do sulfatídeo versão 1, nota STX6 publicada e afiliação
 
 - Artigo do sulfatídeo (`preprint/sulfatideo/`): Figura 1, seção 2.6 (tamanho de amostra), declarações do PCI Genomics, referências na ordem de citação e PDF com linhas numeradas
