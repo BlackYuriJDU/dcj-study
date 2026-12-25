@@ -1,0 +1,23 @@
+{
+ "traco": "risco_x_eQTL_ugt8_OPCs_COPs",
+ "n_pares": 998,
+ "PP.H0": 0.8093,
+ "PP.H1": 0.1048,
+ "PP.H2": 0.0688,
+ "PP.H3": 0.0089,
+ "PP.H4": 0.0081,
+ "PP.H4_p12_1e-6": 0.0008,
+ "lider_scjd": "rs7667556",
+ "z_scjd_lider": 3.03,
+ "lider_traco": "rs9790468",
+ "z_traco_lider": -2.59,
+ "mesmo_lider": false,
+ "variante_top_conjunta": "rs7667556",
+ "pos37_top": 115456515,
+ "z_scjd_top": 3.03,
+ "z_traco_top": -1.48,
+ "direcao_concordante": false,
+ "sem_par": 447,
+ "alelo_incompativel": 0,
+ "sem_beta": 0
+}

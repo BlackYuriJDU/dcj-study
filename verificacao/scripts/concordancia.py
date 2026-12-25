@@ -17,6 +17,7 @@ Só biblioteca padrão. Lê:
 O pacote 07 lê f_kh.tsv, f_kh_diag_alelos.tsv, f_kh_interacao.tsv, f_poder_kh.tsv e e_sonda.tsv.
   - verificacao/08-stx6-tipos-celulares/resultados/resultados_coloc.csv  x  research/onda2_stx6_tipos_celulares/resultado_n192.tsv (PR #63)
   - verificacao/09-poder-preclinico/resultados/*.csv  x  research/poder_preclinico/resultados/poder.json (PR #42)
+  - verificacao/10-sulfatideo-gal3st1/resultados/*.csv  x  research/sulfatideo_gal3st1/resultados/{reanalise.json,coloc_susie.tsv}
 Sai com código 1 se algum valor passar da tolerância declarada no gabarito.
 """
 import csv
@@ -463,6 +464,108 @@ if n09 != 16:
     falhas.append(f"09: esperava 16 comparações, houve {n09}")
 print(f"\nA sensibilidade de 10 anos ({g['sensibilidade_janela_10']['total']:.1f} casos) foi sugerida pela conferência e não tem gabarito; "
       "o repositório a recalcula em `poder.json` (`sensibilidade_janela_10`).")
+
+# ---------------------------------------------------------------- pacote 10
+print("\n## 10 · Risco de sCJD e sulfatídeo do sangue no GAL3ST1\n")
+print("Compara o coloc.abf de 12 pares e o do cérebro, os conjuntos credíveis e o coloc.susie, as razões de Wald dos dois sinais e a "
+      "randomização mendeliana nas duas podas. Tolerâncias do GABARITO.md: ±0,01 em PP; ±0,02 em betas da MR e razões de Wald; "
+      "±10% em p; instrumentos e conjuntos credíveis exatos.\n")
+print(CAB)
+S10, R10 = RAIZ / "research/sulfatideo_gal3st1/resultados", V / "10-sulfatideo-gal3st1/resultados"
+g10 = json.loads((S10 / "reanalise.json").read_text(encoding="utf-8"))
+
+
+def csv10(nome):
+    with open(R10 / nome, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+n10 = 0
+
+
+def l10(nome, nosso, deles, tol):
+    global n10
+    n10 += 1
+    print(linha(nome, float(nosso), float(deles), tol))
+
+
+abf10 = {(r["locus"].lower(), r["lip"], float(r["p12"]), r["modo"]): r for r in csv10("p1_coloc_abf.csv")}
+for par, v in g10["coloc"].items():
+    locus, lip = par.split(":")
+    if locus == "cerebro":
+        continue
+    a5, a6 = (abf10[locus, lip, q, "arredondado"] for q in (1e-5, 1e-6))
+    for h in ("H1", "H3", "H4"):
+        l10(f"{locus.upper()} × {lip}: PP.{h}", v["publicado"][f"PP.{h}"], a5[h], 0.01)
+    l10(f"{locus.upper()} × {lip}: PP.H4 p12=1e-6", v["publicado"]["PP.H4_p12_1e-6"], a6["H4"], 0.01)
+    if "z_do_p" in v:
+        l10(f"{locus.upper()} × {lip}: PP.H4 com o z do p", v["z_do_p"]["PP.H4"], abf10[locus, lip, 1e-5, "z_do_p (b=z*EP)"]["H4"], 0.01)
+cer = {float(r["p12"]): r for r in csv10("p1_cerebro_abf.csv") if r["modo"] == "z"}
+nosso_cer = g10["coloc"]["cerebro:cerebro"]
+for h in ("H1", "H3", "H4"):
+    l10(f"cérebro: PP.{h}", nosso_cer["em_desvios_padrao"][f"PP.{h}"], cer[1e-5][h], 0.01)
+l10("cérebro: PP.H4 p12=1e-6", nosso_cer["em_desvios_padrao"]["PP.H4_p12_1e-6"], cer[1e-6]["H4"], 0.01)
+
+with open(S10 / "coloc_susie.tsv", encoding="utf-8") as f:
+    nosso_s = list(csv.DictReader(f, delimiter="\t"))
+
+
+def pos10(x):
+    return x.split("@")[-1].split(":")[-1]
+
+
+deles_cs = {}
+for r in csv10("p1_susie_conjuntos.csv"):
+    deles_cs.setdefault(r["traco"], set())
+    if r["n"]:
+        deles_cs[r["traco"]].add((pos10(r["topo"]), int(r["n"])))
+for traco in dict.fromkeys(r["traco"] for r in nosso_s):
+    texto = next(r["conjuntos"] for r in nosso_s if r["traco"] == traco)
+    nossos = set() if texto == "nenhum" else {(c.split("(")[0], int(c.split("n=")[1].split(",")[0])) for c in texto.split(";")}
+    l10(f"{traco}: conjuntos credíveis", len(nossos), len(deles_cs[traco]), 0)
+    if nossos != deles_cs[traco]:
+        falhas.append(f"10: conjuntos credíveis de {traco} diferentes")
+deles_p = {(r["lip"], float(r["p12"]), pos10(r["hit_scjd"]), pos10(r["hit_lip"])): r for r in csv10("p1_coloc_susie.csv")}
+pares10 = [r for r in nosso_s if r["PP.H4"]]
+chaves10 = [(r["traco"], q, r["hit_scjd"], r["hit_traco"]) for r in pares10 for q in (1e-5, 1e-6)]
+if len(chaves10) != len(set(chaves10)) or set(chaves10) != set(deles_p):
+    falhas.append("10: pares do coloc.susie diferentes ou repetidos")
+for r in pares10:
+    k = (r["hit_scjd"], r["hit_traco"])
+    l10(f"coloc.susie {r['traco']}, {k[0]} × {k[1]}: PP.H3", r["PP.H3"], deles_p[(r["traco"], 1e-5, *k)]["H3"], 0.01)
+    l10(f"coloc.susie {r['traco']}, {k[0]} × {k[1]}: PP.H4", r["PP.H4"], deles_p[(r["traco"], 1e-5, *k)]["H4"], 0.01)
+    l10(f"coloc.susie {r['traco']}, {k[0]} × {k[1]}: PP.H4 p12=1e-6", r["PP.H4_p12_1e6"], deles_p[(r["traco"], 1e-6, *k)]["H4"], 0.01)
+
+w10 = next(r for r in csv10("p1_razao_wald.csv") if r["lip"] == "total")
+aj = g10["wald_cis"]["ajustados_um_pelo_outro"]
+for i, nome in ((0, "líder"), (1, "segundo sinal")):
+    l10(f"Wald do sulfatídeo total, {nome}, sinais ajustados um pelo outro", aj["wald"][i], w10[f"wald{i + 1}"], 0.02)
+    l10(f"erro-padrão, {nome}", aj["wald_se"][i], w10[f"ep{i + 1}"], 0.02)
+l10("p da diferença entre as razões", aj["p"], w10["p_dif_delta"], 0.1 * aj["p"])
+
+deles_mr = {(r["poda"], r["sem"]): r for r in csv10("p2_mr_ivw_exclusoes.csv")}
+for poda in ("0.001", "0.01"):
+    v = g10["mr"][f"r2<{poda}"]
+    inst = {f"{r['chr']}:{r['pos37']}" for r in csv10(f"p2_instrumentos_r2_{poda}.csv")}
+    l10(f"MR r²<{poda}: instrumentos", v["todos"]["n"], len(inst), 0)
+    if inst != set(v["instrumentos"]):
+        falhas.append(f"10: instrumentos diferentes na poda {poda}")
+    casos = {"nenhum": v["todos"], **v["sem_um_cromossomo"], **v["sem_dois_cromossomos"]}
+    for sem, nosso in casos.items():
+        d = deles_mr[poda, sem]
+        l10(f"MR r²<{poda}, sem {sem}: IVW", nosso["beta"], d["b"], 0.02)
+        l10(f"MR r²<{poda}, sem {sem}: p", nosso["p"], d["p"], 0.1 * nosso["p"])
+    d = deles_mr[poda, "nenhum"]
+    l10(f"MR r²<{poda}: Q", v["todos"]["Q"], d["Q"], 0.02)
+    l10(f"MR r²<{poda}: inclinação de Egger", v["egger"]["beta"], d["egger_incl"], 0.02)
+if n10 != 193:
+    falhas.append(f"10: esperava 193 comparações, houve {n10}")
+gab = g10["wald_cis"]["rs1040422_segundo_sinal"]["wald"]
+print(f"\nDois valores do gabarito ficaram fora da tolerância, e a comparação acima usa o que o repositório passou a dar depois. "
+      f"No cérebro, o gabarito dizia PP.H4 {nosso_cer['publicado']['PP.H4']:.4f} e a conferência deu {float(cer[1e-5]['H4']):.4f}: o erro era nosso, "
+      f"porque o beta do cérebro não está em desvios-padrão (o desvio-padrão implícito é {nosso_cer['dp_implicito']:.2f}). "
+      f"No segundo sinal do sulfatídeo, o gabarito dizia razão de Wald {gab:.2f} e a conferência deu {float(w10['wald2']):.2f}, porque ela ajusta um sinal "
+      "pelo outro e o gabarito não ajustava; as duas contas estão certas, e o repositório agora dá as duas. Nenhuma conclusão muda (`CORRECOES.md`).")
 
 print("\n## Resultado\n")
 if falhas:

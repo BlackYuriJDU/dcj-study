@@ -18,7 +18,7 @@
 
 > **Situação.** Rascunho de preprint v0.5, sem revisão por pares. A correção da colocalização de STX6 (§4.6) foi verificada por três implementações; falta a revisão de um geneticista estatístico ([issue #5](https://github.com/BlackYuriJDU/dcj-study/issues/5)).
 
-> **Uso de IA.** A maior parte do código e do texto foi escrita com ajuda de IA (Claude, da Anthropic), sob a direção do autor. Os resultados são conferidos contra R, SciPy e statsmodels nos testes, e oito análises foram refeitas às cegas por um segundo sistema de IA ([`verificacao/`](verificacao/)). Isso confere a reprodutibilidade; não substitui revisão humana.
+> **Uso de IA.** A maior parte do código e do texto foi escrita com ajuda de IA (Claude, da Anthropic), sob a direção do autor. Os resultados são conferidos contra R, SciPy e statsmodels nos testes, e nove análises foram refeitas às cegas por um segundo sistema de IA ([`verificacao/`](verificacao/)). Isso confere a reprodutibilidade; não substitui revisão humana.
 
 **Comece por aqui:** [Achados em uma página](FINDINGS.md) (em inglês) · [Guia para revisores](REVIEW.md) (em inglês) · [Perguntas abertas](OPEN_QUESTIONS.md) · [Como contribuir](CONTRIBUTING.md)
 
@@ -45,7 +45,7 @@ Os mesmos três guias existem em [English](docs/en/) e [Español](docs/es/).
 | Colocalização STX6 × eQTL cerebral (5 coortes; 2.009 amostras) | **PP.H4 = 0,98** com os priors padrão do `coloc`; 0,83 com p12 = 1e-6 |
 | Expressão cerebral (GSE160208) | 441 de 742 genes estimáveis com FDR < 0,05 |
 | miRNA no sangue (GSE140069) | 89 → 1 significativo após ajuste por idade, sexo e RIN |
-| Testes | 486 do núcleo (testes do censo em `research/censo/` contados à parte), nenhum pulado no CI |
+| Testes | 512 do núcleo (testes do censo em `research/censo/` contados à parte), nenhum pulado no CI |
 
 **Colocalização não é mediação.** PP.H4 = 0,98 sustenta uma variante causal compartilhada entre o risco de DCJ e a expressão de STX6, sob um modelo de uma variante causal. Não mostra que a expressão de STX6 causa a doença, e reproduz — não descobre — o que Jones et al. (2020) e Küçükali et al. (2025) já publicaram.
 
@@ -82,7 +82,7 @@ Python 3.12+ e cerca de 1 GB de disco.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + requirements.txt com versões fixadas
-make test                    # 486 testes + testes do censo; o CI falha se algum for pulado
+make test                    # 512 testes + testes do censo; o CI falha se algum for pulado
 make dados-gwas              # baixa o GWAS (188 MB) e confere o MD5
 make relatorios-offline      # análises de cérebro e sangue, sem rede
 make relatorios-gwas         # controle de qualidade do GWAS e colocalização

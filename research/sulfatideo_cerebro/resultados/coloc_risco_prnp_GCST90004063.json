@@ -1,0 +1,23 @@
+{
+ "traco": "risco_x_GCST90004063",
+ "n_pares": 1579,
+ "PP.H0": 0.0,
+ "PP.H1": 0.9604,
+ "PP.H2": 0.0,
+ "PP.H3": 0.0338,
+ "PP.H4": 0.0057,
+ "PP.H4_p12_1e-6": 0.0006,
+ "lider_scjd": "rs2093390",
+ "z_scjd_lider": -7.97,
+ "lider_traco": "rs144830778",
+ "z_traco_lider": -3.09,
+ "mesmo_lider": false,
+ "variante_top_conjunta": "rs2093390",
+ "pos37_top": 4672307,
+ "z_scjd_top": -7.97,
+ "z_traco_top": -0.45,
+ "direcao_concordante": true,
+ "sem_par": 1,
+ "alelo_incompativel": 0,
+ "sem_beta": 0
+}

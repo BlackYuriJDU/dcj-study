@@ -1,0 +1,24 @@
+# Fonte: Bryois e col. 2022, Zenodo 6104982 (CC-BY-4.0), baixado em 23/12/2026
+# MD5 dos arquivos de origem, conferidos contra os publicados no registro do Zenodo:
+# Astrocytes.4.gz	003c02f45dd22a99ffd3f900fb5c6aef
+# Astrocytes.22.gz	7be2ef9fe357ae5ea851220859b4f510
+# Endothelial.cells.4.gz	12bd17d25b0ea747dbe2a04321e7d70b
+# Endothelial.cells.22.gz	e832a16dbf9404ef7d8971910ad7674d
+# Excitatory.neurons.4.gz	437d644ad1de1cd57c1f8ed6ba170eae
+# Excitatory.neurons.22.gz	7b2ac81bdc0659861a480d1bafceead4
+# Inhibitory.neurons.4.gz	1c618d644dc83b63f42eb00852f524cb
+# Inhibitory.neurons.22.gz	c2e3bf0f493635865c14d13754f478c3
+# Microglia.4.gz	a5cb545cc0147694069f97aabd715772
+# Microglia.22.gz	06e93dee821937dab62a05d9c048bb2d
+# Oligodendrocytes.4.gz	9943285681b516959c30f04063d49a51
+# Oligodendrocytes.22.gz	4f22c4d6bc6afc16318fe8cdb81e4f2f
+# OPCs...COPs.4.gz	b855d6d40ccd644e40c47926515c0922
+# OPCs...COPs.22.gz	0e105b1eb42e62454ff5365180be0510
+# Pericytes.4.gz	7ab800883cc2d291753bec6bfda77de0
+# Pericytes.22.gz	308cff0e535906d616f0c588b2703f2d
+# snp_pos.txt.gz	309df692b9a7e23553445395ae1c7eab
+tipo	gene	linhas_gene	na_janela	sem_posicao	p_ou_beta_invalido	gravadas	arquivo	sha256
+OPCs...COPs	GAL3ST1	3329	1014	0	0	1014	bryois_OPCs_COPs_gal3st1.tsv	816a1ad9dfb0ae92bb195662cb80f153c2943b7936c376b6ff79b7994c14b381
+OPCs...COPs	UGT8	4479	1118	0	0	1118	bryois_OPCs_COPs_ugt8.tsv	aa33e2671bc07941a9adda55d746dee4fa3563f124cda0b686e08f0fd2f26e3f
+Oligodendrocytes	GAL3ST1	3329	1014	0	0	1014	bryois_Oligodendrocytes_gal3st1.tsv	dfa7c862051b937e5badca8adc2ff66ffca871a2b21915a3afbb71b55d8c68ef
+Oligodendrocytes	UGT8	4479	1118	0	0	1118	bryois_Oligodendrocytes_ugt8.tsv	c7bdef25406b331f345c3e3cfa7feab08672276115d3e30fbe57158bcb99b1dc

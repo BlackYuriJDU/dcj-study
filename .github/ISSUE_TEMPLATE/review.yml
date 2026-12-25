@@ -16,6 +16,7 @@ body:
         - "STX6 × brain eQTL colocalization (preprint §4.6)"
         - "STX6 in stimulated myeloid cells (research/onda2_stx6)"
         - "Multiple signals: SuSiE-RSS / coloc.susie (PR #28)"
+        - "GAL3ST1 and sulfatide (preprint/sulfatideo)"
         - "PRNP locus and codon 129 (research/onda2_prnp)"
         - "Other (say which below)"
     validations:
