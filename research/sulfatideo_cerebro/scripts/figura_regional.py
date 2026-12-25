@@ -21,6 +21,7 @@ SAIDA = RAIZ / "preprint" / "sulfatideo" / "figure1_gal3st1.png"
 LIDER, MISSENSE, SEGUNDO = 30_950_360, 30_953_295, "rs1040422"
 IMAGEM = "GCST90004330"
 FAIXAS = ((0.0, 0.2, "#84b9f3"), (0.2, 0.5, "#338ced"), (0.5, 0.8, "#1b64be"), (0.8, 1.01, "#0e3d7e"))
+SEM_LD = "#b5b5b5"                                       # fora do painel do 1000 Genomes: não há r² para mostrar
 TINTA, CINZA = "#191919", "#666666"
 
 
@@ -62,8 +63,10 @@ def desenha(saida=SAIDA):
     fig, eixos = plt.subplots(5, 1, figsize=(6.7, 8.2), sharex=True, gridspec_kw={"height_ratios": [1, 1.25, 1, 0.7, 0.55], "hspace": 0.32})
     for ax, (titulo, d) in zip(eixos, P):
         for lo, hi, cor in FAIXAS:                      # as de r² alto por cima
-            pos = [p for p in d if lo <= r2.get(p, 0.0) < hi]
+            pos = [p for p in d if p in r2 and lo <= r2[p] < hi]
             ax.scatter([p / 1e6 for p in pos], [d[p] for p in pos], s=13, c=cor, edgecolors="white", linewidths=0.3, zorder=3 + lo)
+        pos = [p for p in d if p not in r2]
+        ax.scatter([p / 1e6 for p in pos], [d[p] for p in pos], s=13, c=SEM_LD, edgecolors="white", linewidths=0.3, zorder=3.9)
         ax.scatter([LIDER / 1e6], [d[LIDER]], s=46, marker="D", c=FAIXAS[-1][2], edgecolors="white", linewidths=0.8, zorder=6, clip_on=False)
         ax.axhline(-math.log10(5e-8), color="#9c9c9c", lw=0.7, ls=(0, (4, 3)), zorder=1)
         ax.set_title(titulo, loc="left", fontsize=8.5, color=TINTA, pad=4)
@@ -80,6 +83,7 @@ def desenha(saida=SAIDA):
     b.annotate("rs1040422\n(second sulfatide signal)", (s / 1e6, P[1][1][s]), xytext=(9, 14), textcoords="offset points", ha="right",
                va="bottom", fontsize=7.5, arrowprops={"arrowstyle": "-", "color": "#9c9c9c", "lw": 0.6})
     marcas = [plt.Line2D([], [], marker="o", ls="", ms=5, mfc=c, mec="white", label=f"{lo:g}–{min(hi, 1):g}") for lo, hi, c in FAIXAS]
+    marcas.append(plt.Line2D([], [], marker="o", ls="", ms=5, mfc=SEM_LD, mec="white", label="no LD data"))
     marcas.append(plt.Line2D([], [], marker="D", ls="", ms=6, mfc=FAIXAS[-1][2], mec="white", label="rs2267158"))
     b.legend(handles=marcas, title="r² with rs2267158", loc="upper left", frameon=False, fontsize=7, title_fontsize=7, alignment="left",
              handletextpad=0.2, labelspacing=0.3)
