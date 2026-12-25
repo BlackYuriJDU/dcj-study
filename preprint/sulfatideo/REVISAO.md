@@ -100,7 +100,7 @@ A revisão acima fica como foi escrita. O que mudou depois:
 
 ### 25/12/2026, artigo versão 1
 
-- Item 5 resolvido em parte: a v0.5.4 arquiva as duas frentes. O DOI do artigo sai quando ele for publicado no Zenodo como preprint.
+- Item 5 resolvido: a v0.5.4 arquiva as duas frentes (10.5281/zenodo.25620067), e o artigo tem registro próprio no Zenodo, como preprint: 10.5281/zenodo.25620074.
 - Entraram a Figura 1 (`research/sulfatideo_cerebro/scripts/figura_regional.py`), a seção 2.6 sobre tamanho de amostra e as declarações que o
   PCI Genomics pede. As referências estão na ordem em que aparecem, e as 17 foram conferidas no PubMed, no OpenAlex ou no Zenodo.
 - A seção 3.5 diz o que o estudo do cérebro consegue ver: um efeito do tamanho do sulfatídeo total no sangue fica de fora do IC; o da mesma espécie, não.
