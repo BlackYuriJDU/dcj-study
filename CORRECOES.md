@@ -517,3 +517,14 @@ palindrômicas) entraram depois da v0.5.3, e o artigo ainda era rascunho.
 - **Desvio do plano não declarado.** As palindrômicas com frequência entre 0,42 e 0,58 deviam sair das janelas de imagem e não saíam. Agora saem; nenhuma probabilidade muda mais de 0,012.
 - **Orientação do instrumento do chr17.** O relatório e o rascunho diziam que ela não podia ser conferida. Pela frequência não pode; pela LD pode, e está certa (81 de 81 vizinhas concordam).
 - Testes: `tests/test_sulfatideo.py` e `tests/test_sulfatideo_cerebro.py`.
+
+## Nota STX6 × mieloides: a segunda sonda do microarray (2026-12-28)
+
+- **O que faltava.** O microarray do Fairfax mede STX6 com duas sondas. A nota, o relatório e a versão 1 do artigo (doi:10.5281/zenodo.25619566) usam só a
+  ILMN_2157951, a única que o Open Targets 26.12 traz para este sinal, e não diziam que existe a ILMN_1777915.
+- **Como foi achado.** Numa conferência dos nossos dados contra as fontes públicas, em 28/12/2026, depois de publicada a versão 1.
+- **O que muda.** Com a segunda sonda, o LPS 2 h não passa a regra de robustez (PP.H4 0,73–0,96, sem conjunto credível em 6 de 24 configurações; poder 0,45).
+  O IFNγ 24 h, que não passava, passa (0,82–0,98). O teste pós-hoc de resposta ao LPS não se sustenta (p BH 0,064; era 0,011 com a primeira).
+- **O que não muda.** Nenhum número da versão 1. O sentido do efeito é o mesmo com as duas sondas, e em repouso o eQTL continua sendo de outra variante.
+- **O que não é cego.** O plano (`research/onda2_stx6/nota/PLANO_G.md`) foi para o git antes do coloc.susie com a segunda sonda, mas depois de ver o coloc ABF dela (0,97 no LPS 2 h).
+- A versão 2 do artigo diz isso no resumo, nos métodos, na discussão e na conclusão: doi:10.5281/zenodo.25705655. Teste: `tests/test_manuscrito_stx6.py`.

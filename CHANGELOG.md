@@ -11,6 +11,16 @@
 
 ---
 
+## 2026-12-28 — Artigo STX6 × mieloides, versão 2: a segunda sonda do microarray
+
+- O Fairfax mede STX6 com duas sondas e só uma tinha sido usada, sem aviso (`CORRECOES.md`). Plano G (`research/onda2_stx6/nota/PLANO_G.md`), scripts `g_*`, dados em
+  `research/onda2_stx6/dados_sonda2/` e resultados em `nota/sonda2/resultados/`. Com a segunda sonda, o LPS 2 h não passa a regra de robustez e o IFNγ 24 h passa.
+- `preprint/stx6_mieloide/`: versão 2, com aviso no topo, §3.8 e Tabela 2; resumo, métodos, discussão e conclusão dizem que o resultado depende da sonda. Nenhum número da versão 1 muda.
+- `FINDINGS.md`, `REVIEW.md`, os três READMEs, `research/onda2_stx6/RELATORIO.md` (§5d) e `NOTA.md` dizem o mesmo.
+- Zenodo: versão 2 em 10.5281/zenodo.25705655, no lugar da 1 (25619566), que continua acessível. O PDF é o versionado aqui
+  (md5 fb706fafd982e38d377ab8355f395a83): mudar o texto pede outra versão lá.
+- Aceite: `python -m pytest tests/test_manuscrito_stx6.py tests/test_textos.py -q` e `make corpus`.
+
 ## 2026-12-25 — Preprint principal, revisão 2: dois erros corrigidos e registro do Zenodo trocado
 
 - `preprint/manuscrito_preprint.md` e PDF: o líder do GAL3ST1 não está no promotor (§4.2) e os n do GTEx no §4.6 são 175 e 209 (`CORRECOES.md`). Nenhum resultado muda. Cabeçalho com "revision 2" e aviso no topo.
