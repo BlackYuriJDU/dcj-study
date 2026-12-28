@@ -30,7 +30,7 @@ Uma revisão automática da PR apontou falhas nos scripts. As confirmadas foram 
 
 1. **Retomada.** Uma queda no meio da escrita podia deixar uma tarefa de várias linhas pela metade e tratá-la como pronta. Agora só conta a tarefa inteira. As tabelas publicadas têm todas as linhas (conferido).
 2. **Conjuntos do atalho em NumPy.** A conferência comparava a quantidade de conjuntos e se continham a causal, não os conjuntos. Refeita variante a variante: 62 de 62 iguais.
-3. **BLAS com 1 thread.** Em quatro scripts o limite entrava depois do NumPy e não valia. Refeita com 1 thread, a grade do coloc.abf muda em um valor de 966 linhas, por 10⁻⁸; nenhuma contagem muda. Fica a tabela original.
+3. **BLAS com 1 thread.** Em quatro scripts o limite entrava depois do NumPy e não valia. Refeitas com 1 thread, a grade do coloc.abf (966 linhas) e a do prior (600) mudam em um valor cada, por 10⁻⁸ e 10⁻¹⁰; nenhuma contagem muda. Ficam as tabelas originais.
 4. **Célula incompleta** agora aparece no `resumo.json` e deixa o critério sem julgamento. Não há nenhuma.
 5. **Proposta de testes.** V6 usava as mesmas regiões H4 de V3 (8.000 no total). Passou a ter estrato próprio, como na bateria escolhida (9.600). A versão certa passa e os cinco erros reprovam, como antes.
 6. Número de repetições diferente do plano só roda em modo de teste (`SIM_FUMACA`).
