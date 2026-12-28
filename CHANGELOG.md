@@ -11,6 +11,14 @@
 
 ---
 
+## 2026-12-28 — Simulação de métodos, fase 1 (branch `sim/validacao-metodos`)
+
+- `research/simulacao_metodos/`: `coloc.abf` e `coloc.susie` em dados 100% sintéticos, com plano congelado por sha256 antes de simular. Fala do método, não da doença. A fase 2 (LD de painel, n errado) está no plano e espera o ok do autor.
+- Nenhum número publicado muda e `pipeline/` não foi tocado. Resultados e critérios que falharam: `RELATORIO.md` da pasta.
+- `verificacao/11-simulacao-metodos/`: perguntas e gabarito prontos; a conferência cega não foi rodada. `tests/test_metadados_citacao.py` passa a contar só pacotes com arquivo de resultado.
+- Lacuna achada: nenhum teste cobre a inversão de alelos de `no_painel` (correção de 23/12). Proposta em `research/simulacao_metodos/proposta_testes/`, fora do `make test`.
+- Aceite: `python -m pytest tests/test_simulacao_metodos.py tests/test_metadados_citacao.py -q` e `make corpus`.
+
 ## 2026-12-25 — v0.5.4 publicada: DOI de versão e registro do artigo do sulfatídeo
 
 - A release v0.5.4 saiu no GitHub (commit c57bf6e) e o Zenodo a arquivou com o DOI de versão 10.5281/zenodo.25620067 (lido na API do Zenodo). O DOI-conceito não muda.

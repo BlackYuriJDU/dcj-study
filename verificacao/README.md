@@ -26,6 +26,8 @@ t=$(mktemp) && python3 -I verificacao/scripts/concordancia.py > "$t" && mv "$t" 
 
 There is no folder 06: that number is reserved for the sCJD census (`research/censo/`), whose check has not been merged.
 
+[`11-simulacao-metodos/`](11-simulacao-metodos/) (methods simulation, `research/simulacao_metodos/`) is prepared and has not been run: it holds the questions and the answer key, no results, and is not counted above.
+
 Each folder has `PROMPTS.md` (the blind questions), `GABARITO.md` (answer key, in Portuguese), and `resultados/` (the tables returned by the check). Folders 02 to 05 and 07 to 10 also have `codigo/` (the notebook as returned, with outputs) and `RESPOSTA.md` (the summary returned with it).
 
 ## Input data
