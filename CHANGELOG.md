@@ -11,6 +11,13 @@
 
 ---
 
+## 2026-12-28 — Herdabilidade da sCJD: intercepto, escala e teto dos SNPs comuns
+
+- `research/teto_herdabilidade/`: LDSC próprio (igual ao pacote oficial) e modelo LDAK-Thin no GCST90001389. O h² publicado (0,26) só sai com intercepto fixo em 1; livre, é 0,041 (ep 0,040). A causa da inflação fica em aberto.
+- O teto com genética comum perfeita: 195 mil participantes no caso mais favorável do plano. Fecha a ressalva "não limitam" de `research/teto_prevencao/`, que recebeu a atualização nas duas línguas.
+- `FINDINGS.md`, `OPEN_QUESTIONS.md` (item 10), `research/README.md` e os três READMEs. Nenhum número anterior muda.
+- Aceite: `python -m pytest tests/test_teto_herdabilidade.py -q`.
+
 ## 2026-12-28 — Artigo STX6 × mieloides, versão 2: a segunda sonda do microarray
 
 - O Fairfax mede STX6 com duas sondas e só uma tinha sido usada, sem aviso (`CORRECOES.md`). Plano G (`research/onda2_stx6/nota/PLANO_G.md`), scripts `g_*`, dados em

@@ -1,0 +1,29 @@
+{
+ "intercepto": 1.0617014646983285,
+ "loci": {
+  "PRNP": {
+   "p_publicado": 1.61614e-15,
+   "p_corrigido": 1.0524788496784511e-14,
+   "p_corrigido_sup95": 1.6933316991045655e-14
+  },
+  "STX6": {
+   "p_publicado": 7.51208e-09,
+   "p_corrigido": 2.039379911538141e-08,
+   "p_corrigido_sup95": 2.6280632476218484e-08
+  },
+  "GAL3ST1": {
+   "p_publicado": 6.17919e-10,
+   "p_corrigido": 1.9330539642735864e-09,
+   "p_corrigido_sup95": 2.5821373308737863e-09
+  },
+  "chr16 (sugestivo)": {
+   "p_publicado": 5.72919e-08,
+   "p_corrigido": 1.3868111240564475e-07,
+   "p_corrigido_sup95": 1.7358250570204211e-07
+  }
+ },
+ "sugestivos_1e-5": {
+  "antes": 213,
+  "depois": 141
+ }
+}
