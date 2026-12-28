@@ -1,0 +1,5 @@
+conjunto	z_eQTL_lider_GWAS(risco)	lider_eQTL(b37,rsid,z_risco)	r(lider_GWAS,lider_eQTL)	z_lider_GWAS|lider_eQTL	z_lider_eQTL|lider_GWAS	lideres_CS_eQTL(b37,r_com_lider_GWAS)	z_lider_GWAS|cada_CS	z_lider_GWAS|todos_CS	veredito(|lider_eQTL)	veredito(|todos_CS)	z_lider_GWAS|lider_eQTL+rs2331902(pos-plano)
+QTD000081 Fairfax monócito	-3.64	180994590,rs2331902,+7.13	-0.309	-1.51	+6.32	180994590,-0.31	-1.51	-1.51	explicado por outra variante	explicado por outra variante	-1.51
+QTD000083 Fairfax monócito LPS 2 h	-4.27	180943529,rs1044595,-4.33	+0.986	LD≈1	LD≈1	180943529,+0.99	LD≈1	LD≈1	LD quase perfeito	LD quase perfeito	LD≈1
+QTD000082 Fairfax monócito IFNγ 24 h	-7.42	180953853,rs3747957,-7.42	+1.000	LD≈1	LD≈1	180948574,+1.00	LD≈1	LD≈1	LD quase perfeito	LD quase perfeito	LD≈1
+QTD000084 Fairfax monócito LPS 24 h	-2.75	180957962,rs12754041,-2.78	+1.000	LD≈1	LD≈1	nenhum	—	-2.75	LD quase perfeito	sem CS	LD≈1

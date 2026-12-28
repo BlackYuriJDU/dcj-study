@@ -1,7 +1,7 @@
 # Independent reanalysis of the largest sporadic Creutzfeldt–Jakob disease genome-wide association study confirms all published loci and reproduces the colocalization of the STX6 signal with brain STX6 expression
 
 **Arthur Araújo da Silva** — Independent Researcher, Brazil — ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
-*Preprint draft v0.5 — 2026-12-25 — target: bioRxiv*
+*Preprint draft v0.5 — 2026-12-25 — revision 2 — target: bioRxiv*
 
 > **Review pending.** The §4.6 correction (STX6 colocalization) was verified by three implementations, but human review by a statistical geneticist is still pending.
 
@@ -9,6 +9,12 @@
 
 *Independent data-organization initiative. This work uses only publicly deposited, anonymized
 datasets; it involves no patient-identifiable data and makes no clinical claim.*
+
+> **Correction notice (revision 2, 2026-12-25).** This revision replaces the v0.5 PDF deposited on Zenodo on
+> 2026-12-13 (doi:10.5281/zenodo.25161606). It brings the v0.5.3 corrections below and the multi-signal
+> colocalization of §4.6. It also corrects two statements that were still wrong in the manuscript of release
+> v0.5.4: §4.2 placed the GAL3ST1 lead variant at the promoter, when it lies 262 bp past the 3′ end of the gene,
+> and §4.6 gave the two GTEx tissues n = 268 and 263 instead of 175 and 209. Neither of these two changes a result.
 
 > **Correction notice (v0.5.4).** No number in this manuscript changes from v0.5.3; the corrections below still
 > apply to v0.5.2 and earlier.
@@ -180,7 +186,7 @@ Gradient 0.0156 — inconsistent with major residual population stratification, 
 | Locus | Our best hit (GRCh37) | p | β | Annotation |
 |---|---|---|---|---|
 | PRNP | chr20:4,672,307 C>T | 1.62×10⁻¹⁵ | −0.219 | PRNP region; rs60704301/rs2093390/rs4254562 |
-| GAL3ST1 | chr22:30,950,360 T>C | 6.18×10⁻¹⁰ | −0.169 | GAL3ST1 promoter/5′ region |
+| GAL3ST1 | chr22:30,950,360 T>C | 6.18×10⁻¹⁰ | −0.169 | 262 bp past the 3′ end of GAL3ST1 (reverse strand) |
 | STX6 | chr1:180,961,245 G>A | 7.51×10⁻⁹ | −0.149 | intragenic STX6 (Ensembl 180,941,861–180,992,047) |
 
 All 41 genome-wide-significant variants fall within these three regions (16 at PRNP, 2 at GAL3ST1, 23 at STX6); none elsewhere. A blind whole-genome clumping scan (Section 3.6) independently rediscovers all three loci as the top three clusters, confirming pipeline sensitivity rather than circular confirmation.
@@ -248,8 +254,8 @@ favours H₄; it gives 0.9998 and is not used as evidence.)
 is 0.975 with DerSimonian–Laird random effects (Cochran's Q has p < 0.05 at 36 of the 390
 variants, and I² > 50% at 51); 0.979–0.980 leaving out any one cohort; and 0.979 without both GTEx
 tissues. CommonMind, ROSMAP and BrainSeq each give 0.978–0.979 on their own. The two GTEx tissues,
-which share donors and are not independent cohorts, give 0.70 (DLPFC, n = 268) and 0.57
-(cerebellum, n = 263) on their own, with most of the remaining mass on H₁ (H₃ ≈ 0.05): a power
+which share donors and are not independent cohorts, give 0.70 (frontal cortex, n = 175) and 0.57
+(cerebellum, n = 209) on their own, with most of the remaining mass on H₁ (H₃ ≈ 0.05): a power
 limitation of small single-tissue eQTL samples, not support for distinct variants.
 
 *How much comes from the prior.* The associated variants form a block in near-perfect LD. If all

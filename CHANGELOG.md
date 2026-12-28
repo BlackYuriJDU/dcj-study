@@ -19,6 +19,24 @@
 - Lacuna achada: nenhum teste cobre a inversão de alelos de `no_painel` (correção de 23/12). Proposta em `research/simulacao_metodos/proposta_testes/`, fora do `make test`.
 - Aceite: `python -m pytest tests/test_simulacao_metodos.py tests/test_metadados_citacao.py -q` e `make corpus`.
 
+## 2026-12-28 — Artigo STX6 × mieloides, versão 2: a segunda sonda do microarray
+
+- O Fairfax mede STX6 com duas sondas e só uma tinha sido usada, sem aviso (`CORRECOES.md`). Plano G (`research/onda2_stx6/nota/PLANO_G.md`), scripts `g_*`, dados em
+  `research/onda2_stx6/dados_sonda2/` e resultados em `nota/sonda2/resultados/`. Com a segunda sonda, o LPS 2 h não passa a regra de robustez e o IFNγ 24 h passa.
+- `preprint/stx6_mieloide/`: versão 2, com aviso no topo, §3.8 e Tabela 2; resumo, métodos, discussão e conclusão dizem que o resultado depende da sonda. Nenhum número da versão 1 muda.
+- `FINDINGS.md`, `REVIEW.md`, os três READMEs, `research/onda2_stx6/RELATORIO.md` (§5d) e `NOTA.md` dizem o mesmo.
+- Zenodo: versão 2 em 10.5281/zenodo.25705655, no lugar da 1 (25619566), que continua acessível. O PDF é o versionado aqui
+  (md5 fb706fafd982e38d377ab8355f395a83): mudar o texto pede outra versão lá.
+- Aceite: `python -m pytest tests/test_manuscrito_stx6.py tests/test_textos.py -q` e `make corpus`.
+
+## 2026-12-25 — Preprint principal, revisão 2: dois erros corrigidos e registro do Zenodo trocado
+
+- `preprint/manuscrito_preprint.md` e PDF: o líder do GAL3ST1 não está no promotor (§4.2) e os n do GTEx no §4.6 são 175 e 209 (`CORRECOES.md`). Nenhum resultado muda. Cabeçalho com "revision 2" e aviso no topo.
+- O preprint no Zenodo ganha uma versão nova, 10.5281/zenodo.25620677, no lugar da de 13/12/2026 (25161606), que trazia 90,5%. O PDF é o versionado aqui
+  (md5 5c2fd3382ecf4b9e4e8807e483b61ede): mudar o texto pede outra versão lá.
+- `tests/test_textos.py`: o teste que travava o n errado lê agora o relatório de conferência; entra o da posição do GAL3ST1.
+- Aceite: `python -m pytest tests/test_textos.py tests/test_metadados_citacao.py -q` e `make corpus`.
+
 ## 2026-12-25 — v0.5.4 publicada: DOI de versão e registro do artigo do sulfatídeo
 
 - A release v0.5.4 saiu no GitHub (commit c57bf6e) e o Zenodo a arquivou com o DOI de versão 10.5281/zenodo.25620067 (lido na API do Zenodo). O DOI-conceito não muda.
