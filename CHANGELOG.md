@@ -11,6 +11,13 @@
 
 ---
 
+## 2026-12-28 — Teto da estratificação genética sob herdabilidade comum arbitrária
+
+- Entra `research/teto_herdabilidade/`: plano congelado antes de qualquer cálculo (sha256 em `CONGELAMENTO.md`), script `scripts/teto_h2.py`, resultados em `resultados/teto_h2.json`/`.tsv`, `RELATORIO.md`, `EMENDAS.md` e a Figura 1 (`scripts/figura_teto.py` → `resultados/figura_teto.png`, só lê o JSON).
+- O que muda em número publicado: nada é recalculado, mas a conclusão do teto de prevenção ganha uma qualificação. Com R² = 0,30 na escala de responsabilidade, o estrato de 1% exigiria 86.067 participantes — abaixo dos 100.000 — logo a inviabilidade atual (R² = 0,0173 dos três loci conhecidos, 1,04 milhão de participantes) vem do tamanho do escore, não da estrutura do modelo. A inversão do desfecho E1 dá R² = 0,263. Entram o item 5 de `research/teto_prevencao/RELATORIO.md` e `RELATORIO.en.md` (espelhados), uma linha em `FINDINGS.md` (rótulo extensão/limite), uma linha em `research/README.md` e o item 10 em `OPEN_QUESTIONS.md` (estimar h² por LDSC é o que mais mudaria este resultado).
+- A contagem de testes do núcleo sobe de 516 para 543 (READMEs, guias de desenvolvedores e `tests/test_docs_i18n.py`, por `pipeline/scripts/atualiza_contagem_testes.py`).
+- Aceite: `python -m pytest tests/test_teto_herdabilidade.py tests/test_teto_prevencao.py tests/test_docs_i18n.py -q` e `make corpus`.
+
 ## 2026-12-25 — v0.5.4 publicada: DOI de versão e registro do artigo do sulfatídeo
 
 - A release v0.5.4 saiu no GitHub (commit c57bf6e) e o Zenodo a arquivou com o DOI de versão 10.5281/zenodo.25620067 (lido na API do Zenodo). O DOI-conceito não muda.

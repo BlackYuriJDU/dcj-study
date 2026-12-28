@@ -51,3 +51,21 @@ independente no regime de R² pequeno.
 **Por quê.** Ela não usa integração numérica nenhuma, então pega erro de grade. Em R² grande ela
 quebra (69,6 contra 40,4 em R² = 0,30), e o relatório diz isso: entra como conferência de regime
 pequeno, não como confirmação geral.
+
+## 3 — 28/12/2026: entrou o teste de compatibilidade com a descoberta (Resultado 4)
+
+**O que mudou.** O plano não previa nenhum teste que confrontasse a curva com o número de loci que o
+GWAS realmente achou. Depois de ver E1, E2 e E3, acrescentei o Resultado 4: repartir R² em n
+variantes causais comuns de efeito igual e calcular quantos loci um GWAS de 4.110 casos e 13.569
+controles acharia.
+
+**O que eu já tinha visto quando decidi acrescentar.** A curva inteira, a inversão (R² 0,263), a
+regra de decisão já disparada e as sensibilidades.
+
+**Por quê.** É a objeção mais forte contra ler a curva como relevante: se a variação comum
+explicasse tanto, o GWAS teria achado mais loci. Deixar essa objeção sem resposta no relatório seria
+pior do que respondê-la com rótulo exploratório.
+
+**Como está rotulado.** Exploratório, declarado fora do plano, com as ressalvas no próprio texto
+(efeitos iguais, sem LD, piso do alfa). Nenhuma conclusão do relatório depende dele: ele qualifica a
+leitura do cenário R² = 0,30 e exclui R² perto de 0,9.

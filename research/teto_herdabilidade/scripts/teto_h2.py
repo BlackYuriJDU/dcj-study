@@ -157,6 +157,60 @@ def escore_discreto(R2, n_loci, q, K, p=0.3):
     return float((pega * risco).sum() / pega.sum() / K)
 
 
+def poder_descoberta(R2, n_causais, K, p=0.3, n_caso=4110, n_ctrl=13569, alfa=5e-8):
+    """Quantos loci um GWAS deste tamanho acharia se R2 estivesse repartido em
+    `n_causais` variantes comuns de efeito igual (EMENDAS.md 3).
+
+    Sem fórmula de conversão de escala: as frequências alélicas em casos e controles
+    saem das penetrâncias do próprio modelo de limiar, e o qui-quadrado é o do teste
+    de frequência alélica. Serve para checar se um R2 alto é compatível com um GWAS
+    que achou três loci — a objeção mais forte contra a leitura da curva.
+    """
+    from scipy.stats import chi2, ncx2
+    v = R2 / n_causais                                   # variância por variante
+    a = np.sqrt(v / (2 * p * (1 - p)))                   # efeito por alelo
+    k = np.array([0, 1, 2])
+    f = np.array([(1 - p) ** 2, 2 * p * (1 - p), p * p])
+    if R2 >= 1.0:
+        raise ValueError("poder de descoberta não é definido sem variância residual (R2 = 1)")
+    pen = norm.cdf((a * (k - 2 * p) - norm.isf(K)) / np.sqrt(1 - R2))
+    pa = float((f * pen * k / 2).sum() / (f * pen).sum())          # freq. do alelo em casos
+    pu = float((f * (1 - pen) * k / 2).sum() / (f * (1 - pen)).sum())
+    pbar = (2 * n_caso * pa + 2 * n_ctrl * pu) / (2 * n_caso + 2 * n_ctrl)
+    ncp = (pa - pu) ** 2 / (pbar * (1 - pbar) * (1 / (2 * n_caso) + 1 / (2 * n_ctrl)))
+    poder = float(ncx2.sf(chi2.isf(alfa, 1), 1, ncp))
+    return {"R2": R2, "n_causais": n_causais, "maf": p,
+            "variancia_por_variante": v, "or_por_alelo": float(np.exp(np.log(pa / (1 - pa))
+                                                                     - np.log(pu / (1 - pu)))),
+            "ncp": float(ncp), "poder_por_variante": poder,
+            "loci_esperados": n_causais * poder}
+
+
+def causais_minimos(R2, K, p=0.3, loci_observados=3, lo=50, hi=1_000_000, n=241):
+    """Menor número de variantes causais de efeito igual (entre `lo` e `hi`) em que um
+    GWAS deste tamanho acharia no máximo `loci_observados` loci com essa R2.
+
+    Varredura log-espaçada, não busca binária: `loci_esperados` NÃO é monótono em n_causais
+    — com muitas variantes o poder encosta no próprio alfa e a contagem esperada volta a
+    subir (falso-positivo). Devolve também se alguma n_causais MAIOR volta a ficar
+    incompatível, para que o relatório não leia o valor como um limite limpo.
+
+    O GCST90001389 reproduz 3 loci genome-wide neste repositório
+    (pipeline/reports/relatorio_qc_gwas_gcst90001389.md).
+    """
+    grade = np.geomspace(lo, hi, n)
+    esp = np.array([poder_descoberta(R2, float(m), K, p=p)["loci_esperados"] for m in grade])
+    ok = np.where(esp <= loci_observados)[0]
+    if len(ok) == 0:
+        return {"minimo": None, "nao_monotono": False,
+                "motivo": f"nenhuma poligenia entre {lo} e {hi} compatível com {loci_observados} loci"}
+    i = int(ok[0])
+    return {"minimo": float(grade[i]), "loci_esperados_no_minimo": float(esp[i]),
+            "nao_monotono": bool((esp[i:] > loci_observados).any()),
+            "maior_incompativel": (float(grade[i:][esp[i:] > loci_observados][-1])
+                                   if (esp[i:] > loci_observados).any() else None)}
+
+
 def _ida_e_volta(R2, n_loci, K, p=0.3):
     """Gera os RR por genótipo de um escore aditivo com variância R2 no modelo de limiar
     e devolve a R2 recuperada por `r2_de_modelo_rr` (validação da conversão)."""
@@ -324,6 +378,15 @@ def main(teto_json, prefixo):
                             for L in (3, 10, 30, 100, 300, 1000)}}
             for r2 in (round(r2_rota_a, 6), 0.30)},
         "rr_maximo_possivel_no_modelo_publicado": princ["rr_max"],
+        # Objeção do revisor (EMENDAS 3): um R2 alto seria incompatível com um GWAS que
+        # achou só três loci? Quantos loci cada combinação (R2, nº de variantes causais)
+        # faria aparecer neste tamanho de amostra.
+        "compatibilidade_com_a_descoberta": {
+            f"R2={r2},causais={mc},maf={maf}": poder_descoberta(r2, mc, K_CENTRAL, p=maf)
+            for r2 in (0.10, 0.30, 0.60) for mc in (100, 1000, 10000) for maf in (0.1, 0.3)},
+        "causais_minimos_compativeis_com_3_loci": {
+            str(r2): {f"maf={maf}": causais_minimos(r2, K_CENTRAL, p=maf) for maf in (0.1, 0.3)}
+            for r2 in (0.05, 0.10, 0.20, 0.30, 0.50, 0.70, 0.90)},
         # Ida e volta: parte-se do modelo de limiar com R2 conhecido, geram-se os RR por
         # genótipo e devolve-se a R2 com r2_de_modelo_rr. Testa a conversão, não a repete.
         "ida_e_volta_conversao": {

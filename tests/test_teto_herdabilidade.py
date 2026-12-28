@@ -151,6 +151,39 @@ def test_preditor_imperfeito_e_so_reescala_de_R2():
         M.risco_estrato(0.25, 0.01, K) / K)
 
 
+def test_compatibilidade_com_a_descoberta():
+    """Resultado 4 (exploratório): recalcula o poder de descoberta por rota própria —
+    frequências alélicas em casos e controles a partir das penetrâncias — e confere a
+    varredura de poligenia mínima."""
+    c = J["validacoes"]["compatibilidade_com_a_descoberta"]
+    d = c["R2=0.3,causais=1000,maf=0.3"]
+    assert d["loci_esperados"] == pytest.approx(M.poder_descoberta(0.30, 1000, K, p=0.3)["loci_esperados"])
+    # efeito por variante cai com a poligenia, e com ele o OR
+    ors = [c[f"R2=0.3,causais={mc},maf=0.3"]["or_por_alelo"] for mc in (100, 1000, 10000)]
+    assert ors == sorted(ors, reverse=True) and ors[0] > 1.5 > ors[-1] > 1.0
+    # 100 variantes causais com R2 = 0,30 teriam sido todas achadas; o GWAS achou 3
+    assert c["R2=0.3,causais=100,maf=0.3"]["loci_esperados"] > 90
+    assert c["R2=0.3,causais=10000,maf=0.3"]["loci_esperados"] < 3
+    mins = J["validacoes"]["causais_minimos_compativeis_com_3_loci"]
+    anteriores = 0
+    for r2 in ("0.05", "0.1", "0.2", "0.3", "0.5", "0.7"):
+        v = mins[r2]["maf=0.3"]
+        assert v["minimo"] > anteriores                      # mais R2 exige mais poligenia
+        assert v["loci_esperados_no_minimo"] <= 3
+        assert not v["nao_monotono"]
+        assert M.poder_descoberta(r2 and float(r2), v["minimo"], K, p=0.3)["loci_esperados"] <= 3
+        anteriores = v["minimo"]
+    assert mins["0.9"]["maf=0.3"]["minimo"] is None          # R2 ~ 0,9 fica excluído
+    assert round(mins["0.3"]["maf=0.3"]["minimo"]) == 6248 and "6.248" in REL
+    assert round(mins["0.7"]["maf=0.3"]["minimo"]) == 217232 and "217.232" in REL
+    assert "exploratório" in REL.lower() and "efeitos iguais" in REL.lower()
+
+
+def test_poder_descoberta_recusa_r2_sem_residuo():
+    with pytest.raises(ValueError):
+        M.poder_descoberta(1.0, 1000, K)
+
+
 # ------------------------------------------------------- 3. o relatório cita o JSON
 def _num(s):
     return float(s.replace(".", "").replace(",", ".")) if re.fullmatch(r"[\d.,]+", s) else None
@@ -159,6 +192,7 @@ def _num(s):
 def test_relatorio_tabela_do_teto_bate_com_o_json():
     linhas = [[c.strip() for c in l.strip("|\n").split("|")]
               for l in REL.splitlines() if l.startswith(("| 0,", "| 1,"))]
+    linhas = [l for l in linhas if len(l) == 7]          # só a tabela do teto
     assert len(linhas) >= 8
     vistos = 0
     for lin in linhas:
@@ -221,6 +255,17 @@ def test_relatorio_sensibilidades_batem():
     for v, t in ((s["preditor_imperfeito"]["h2=0.3,rho2=0.5"]["n_participantes"], "186.738"),
                  (s["preditor_imperfeito"]["h2=0.3,rho2=0.25"]["n_participantes"], "367.525")):
         assert f"{v:,.0f}".replace(",", ".") == t and t in REL
+
+
+def test_figura_sai_do_json_e_e_citada(tmp_path):
+    """A figura não recalcula nada: lê o mesmo JSON. Se o script quebrar, o teste cai."""
+    import subprocess
+    alvo = tmp_path / "f.png"
+    subprocess.run([__import__("sys").executable, "-I",
+                    str(D / "scripts/figura_teto.py"), str(alvo)], check=True)
+    assert alvo.stat().st_size > 10_000
+    assert (D / "resultados/figura_teto.png").exists()
+    assert "resultados/figura_teto.png" in REL and "Figura 1" in REL
 
 
 def test_relatorio_nao_promete_clinica_nem_causalidade():

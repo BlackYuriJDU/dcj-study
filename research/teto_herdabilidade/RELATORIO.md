@@ -86,6 +86,8 @@ escore poligênico futuro com a mesma variância explicada já concentraria 1,6 
 No estrato de 0,1% os números do ensaio caem mais (27,6 mil participantes em R² = 0,30), ao custo de
 genotipar 27,6 milhões de pessoas.
 
+![**Figura 1.** Teto da estratificação genética na sCJD. **A.** Risco relativo médio do estrato de 1% e de 10% de maior risco, contra a variância da responsabilidade explicada pelo escore (R²); a estrela marca os três loci conhecidos (R² 0,0173), e ela fica abaixo da curva porque aquele escore tem risco relativo máximo 2,34 (Resultado 1). **B.** Participantes de um ensaio de prevenção de 5 anos recrutado no 1% de maior risco, e quantas pessoas é preciso genotipar para achá-los; a linha horizontal é o limiar de 100.000 fixado no plano e a vertical, o R² = 0,263 que o alcança. Eixos em escala log. Modelo de limiar com risco de vida 1 em 7.000; R² da sCJD é desconhecido.](resultados/figura_teto.png)
+
 **Inversão (desfecho principal E1).** O menor R² em que o ensaio de 5 anos cabe em 100.000
 participantes é **0,263** no estrato de 1% e **0,129** no de 0,1%. A partir de 5% de estrato não
 existe R² que resolva: nem com R² = 1 o ensaio cai abaixo de 100.000 (174 mil em 5%).
@@ -111,6 +113,43 @@ Duas ressalvas que vêm do mesmo cálculo e não podem ser separadas dele:
    neurodegenerativas", sem dar o número no texto que conseguimos ler. R² = 0,30 é **cenário
    declarado no plano**, não estimativa. A tabela inteira existe justamente porque o valor é
    desconhecido.
+
+## Resultado 4 — a objeção mais forte: um R² alto seria compatível com um GWAS que achou 3 loci?
+
+**Exploratório, fora do plano** (acrescentado depois de ver os resultados acima: [`EMENDAS.md`](EMENDAS.md),
+emenda 3). Um revisor hostil diria: se a variação comum explicasse 30% da responsabilidade, o GWAS já
+teria achado muito mais do que três loci. Dá para responder com o próprio modelo, sem nenhuma fórmula
+de conversão de escala: reparte-se R² em n variantes causais comuns de efeito igual, calcula-se a
+frequência alélica em casos e controles a partir das penetrâncias, e daí o poder de cada variante no
+tamanho de amostra do arquivo depositado (4.110 casos, 13.569 controles, α = 5×10⁻⁸).
+
+| R² | Variantes causais mínimas compatíveis com 3 loci (MAF 0,3) |
+|---|---|
+| 0,05 | 271 |
+| 0,10 | 762 |
+| 0,20 | 2.627 |
+| 0,30 | **6.248** |
+| 0,50 | 31.235 |
+| 0,70 | 217.232 |
+| 0,90 | nenhuma até 1 milhão: **incompatível** |
+
+Com MAF 0,1 os mínimos sobem pouco (282, 827, 2.737, 6.511, 32.551, 226.384). Exemplos do cálculo:
+R² = 0,30 repartido em 100 variantes daria OR 1,58 por alelo e 100 loci descobertos; em 1.000, OR
+1,16 e cerca de 476; em 10.000, OR 1,047 e 0,8 locus. O GWAS achou 3.
+
+Leitura: **R² = 0,30 não é incompatível com o que o GWAS achou, mas exige que a responsabilidade
+esteja espalhada por pelo menos uns 6.000 variantes comuns** — poligenia parecida com a de outros
+traços complexos. Já R² perto de 0,9 é incompatível com 3 loci em qualquer poligenia testada: com
+tão pouca variância residual o genótipo quase determina a doença, e as associações seriam enormes.
+Isso é um limite superior grosseiro vindo do dado, não uma estimativa de herdabilidade.
+
+Ressalvas deste resultado, que é o mais frágil do relatório: efeitos iguais entre as variantes
+causais (irreal), variantes independentes e sem LD, um único limiar de descoberta, e o próprio piso
+do α — com muitas variantes o número esperado volta a subir por falso-positivo, e por isso a
+varredura é log-espaçada entre 50 e 1 milhão e o relatório não lê o mínimo como limite limpo. O
+comparador "3 loci" é o que este repositório reproduz no arquivo depositado
+(`pipeline/reports/relatorio_qc_gwas_gcst90001389.md`); o artigo original usou desenho de dois
+estágios com 41 SNPs genome-wide.
 
 ## Sensibilidades (refutação 3 do plano)
 
