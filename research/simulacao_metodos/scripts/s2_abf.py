@@ -3,7 +3,7 @@ import sys
 
 import numpy as np
 
-import comum as K
+import sim_comum as K
 
 CAMPOS = ("hip", "faixa", "i1", "i2", "in2", "lambda1", "lambda2", "n2", "r2_medio", "p12", "n", "x80", "x90",
           "media_h3", "media_h4", "mediana_h4", "bins_n", "bins_soma")

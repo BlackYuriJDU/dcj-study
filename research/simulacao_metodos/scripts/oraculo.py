@@ -4,7 +4,7 @@ import csv
 import gzip
 import sys
 
-import comum as K
+import sim_comum as K
 import s2_susie as B
 
 PASTA = K.CACHE / "oraculo"

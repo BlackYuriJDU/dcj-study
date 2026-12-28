@@ -4,7 +4,7 @@ import sys
 
 import numpy as np
 
-import comum as K
+import sim_comum as K
 
 CAMPOS = ("in2", "hip", "lote", "n2", "p12", "n", "soma_pp", "bins_n", "bins_soma")
 CHAVE = ("in2", "hip", "lote")

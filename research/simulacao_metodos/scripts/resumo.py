@@ -7,7 +7,7 @@ from collections import defaultdict
 
 import numpy as np
 
-import comum as K
+import sim_comum as K
 from s2_susie import CONFIG
 
 FAIXA = [f[0] for f in K.FAIXAS]

@@ -2,7 +2,7 @@
 Uso: python s2_susie.py [repetições] | python s2_susie.py conferir"""
 import sys
 
-import comum as K
+import sim_comum as K
 
 CONFIG = ((6.0, 6.0, 0), (8.0, 8.0, 0), (4.0, 4.0, 0), (6.0, 6.0, 1), (5.78, 14.43, 1))
 CHAVE = ("hip", "faixa", "cfg", "rep")

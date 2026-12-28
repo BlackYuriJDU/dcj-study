@@ -6,7 +6,7 @@ import contextlib
 import sys
 import types
 
-import comum as K
+import sim_comum as K
 
 ABF = K.RAIZ / "pipeline/lib/coloc_abf.py"
 SUSIE = K.RAIZ / "pipeline/lib/susie_rss.py"

@@ -4,7 +4,7 @@ import sys
 
 import numpy as np
 
-import comum as K
+import sim_comum as K
 import mutantes as M
 
 N2 = 4_000

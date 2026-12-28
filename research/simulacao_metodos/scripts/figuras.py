@@ -5,7 +5,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
-import comum as K  # noqa: E402
+import sim_comum as K  # noqa: E402
 
 AZUL, LARANJA, VERDE, TINTA, CINZA, GRADE = "#257de0", "#f47230", "#00b894", "#191919", "#666666", "#e6e6e6"
 FAIXAS = ["0", "0.2", "0.5", "0.8", "0.95"]
@@ -18,7 +18,7 @@ plt.rcParams.update({"font.size": 9, "text.color": TINTA, "axes.labelcolor": CIN
 
 
 def pt(x):
-    return str(x).replace(".", ",")
+    return f"{float(x):g}".replace(".", ",")
 
 
 def salva(fig, nome, titulo, topo):
@@ -41,28 +41,28 @@ def linha(ax, xs, cs, cor, rot, marca="o"):
 def falsa(r):
     """P(PP.H4 > 0,9 | H3) por r² entre as causais: coloc.abf e SuSiE nas mesmas regiões."""
     fig, axs = plt.subplots(1, 5, figsize=(11, 3.3), sharey=True)
-    for g, ax in enumerate(axs):
+    for g, ax in zip((2, 0, 1, 3, 4), axs):
         cs = {c["faixa"]: c for c in r["susie"]["celulas"] if c["hip"] == 3 and c["cfg"] == g}
         linha(ax, range(5), [cs[f]["1e5"]["abf"]["p90"] for f in FAIXAS], AZUL, "coloc.abf, p12 = 1e-5")
         linha(ax, range(5), [cs[f]["5e6"]["susie"]["p90"] for f in FAIXAS], LARANJA, "coloc.susie, p12 = 5e-6", "s")
         ax.axhline(5, color=CINZA, lw=1, ls=(0, (4, 3)))
-        ax.set_xticks(range(5), [pt(f) for f in FAIXAS])
+        ax.set_xticks(range(5), [f.replace(".", ",") for f in FAIXAS])
         ax.set_title(f"λ₁ = {pt(cs['0']['l1'])}; λ₂ = {pt(cs['0']['l2'])}\nn₂ = {cs['0']['n2']}")
         ax.set_xlabel("r² entre as duas causais")
         ax.set_ylim(-2, 100)
     axs[0].set_ylabel("% de regiões com PP.H4 > 0,9")
     axs[0].text(-0.2, 7, "critério: 5%", color=CINZA, fontsize=7.5)
     fig.legend(*axs[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.005, 0.94), ncols=2)
-    salva(fig, "falsa_colocalizacao.png", "Colocalização falsa quando as causais são distintas (H3)", 0.9)
+    salva(fig, "falsa_colocalizacao.png", "Colocalização falsa quando as causais são distintas (H3)", 0.95)
 
 
 def poder(r):
     """P(PP.H4 > 0,8 | H4) na grade do coloc.abf, n₂ = 2.156."""
     lam = [3.0, 4.0, 5.0, 6.0, 8.0]
-    fig, axs = plt.subplots(1, 3, figsize=(10, 3.7))
+    fig, axs = plt.subplots(1, 3, figsize=(10, 4.3))
     for ax, (s, rot) in zip(axs, (("1e5", "p12 = 1e-5"), ("5e6", "p12 = 5e-6"), ("1e6", "p12 = 1e-6"))):
         v = {(c["l1"], c["l2"]): 100 * c["p80"]["taxa"] for c in r["abf_grade"]["poder"][s] if c["n2"] == 2156}
-        ax.imshow([[v[a, b] for b in lam] for a in lam], cmap="Blues", vmin=0, vmax=110, origin="lower")
+        ax.imshow([[v[a, b] for b in lam] for a in lam], cmap="Blues", vmin=0, vmax=110, origin="lower", aspect="auto")
         for i, a in enumerate(lam):
             for j, b in enumerate(lam):
                 ax.text(j, i, f"{v[a, b]:.0f}", ha="center", va="center",
@@ -73,7 +73,7 @@ def poder(r):
         ax.set_title(rot)
         ax.set_xlabel("λ₂ (eQTL)")
     axs[0].set_ylabel("λ₁ (GWAS)")
-    salva(fig, "poder_abf.png", "Poder do coloc.abf: % de regiões H4 com PP.H4 > 0,8 (n₂ = 2.156)", 0.96)
+    salva(fig, "poder_abf.png", "Poder do coloc.abf: % de regiões H4 com PP.H4 > 0,8 (n₂ = 2.156)", 1)
 
 
 def calibracao(r):
@@ -91,13 +91,13 @@ def calibracao(r):
         ax.set_ylim(0, 1)
     axs[0].set_ylabel("fração de regiões com causal comum")
     fig.legend(*axs[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0.005, 0.94), ncols=2)
-    salva(fig, "calibracao_prior.png", "coloc.abf com p12 = 1e-5, efeitos sorteados do próprio prior", 0.9)
+    salva(fig, "calibracao_prior.png", "coloc.abf com p12 = 1e-5, efeitos sorteados do próprio prior", 0.96)
 
 
 def deteccao():
     t = K.ler_tsv(K.RESULTADOS / "s1_deteccao.tsv")
-    nomes = {"certo": "versão certa (alarme falso)", "a": "a: H4 com p1·p2·p12", "b": "b: √r no lugar de r",
-             "c": "c: W = 0,04² no GWAS", "d": "d: p12 = 1e-5 no susie", "e": "e: descarta alelos trocados"}
+    nomes = {"certo": "versão certa (alarme falso)", "a": "a: H4 com p1·p2·p12", "b": "b: √r no lugar de √(1−r)",
+             "c": "c: W = 0,0016 nos dois traços", "d": "d: p12 = 1e-5 no susie", "e": "e: descarta alelos trocados"}
     qs = [f"V{i}" for i in range(1, 8)]
     ns = sorted({int(r["n"]) for r in t})
     fig, axs = plt.subplots(2, 3, figsize=(10.5, 6), sharex=True, sharey=True)
@@ -114,7 +114,7 @@ def deteccao():
         ax.set_title(rot)
     for ax in axs[1]:
         ax.set_xlabel("regiões por estrato")
-    salva(fig, "deteccao_erros.png", "% de baterias em que cada verificação reprova", 0.97)
+    salva(fig, "deteccao_erros.png", "% de baterias em que cada verificação reprova", 1)
 
 
 if __name__ == "__main__":

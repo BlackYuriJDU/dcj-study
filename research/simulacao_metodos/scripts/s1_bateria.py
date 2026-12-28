@@ -13,7 +13,7 @@ from multiprocessing import Pool
 import numpy as np
 from scipy.stats import binom, norm
 
-import comum as K
+import sim_comum as K
 import mutantes as M
 
 VERSOES = ("certo", "a", "b", "c", "d", "e", "v0.4")

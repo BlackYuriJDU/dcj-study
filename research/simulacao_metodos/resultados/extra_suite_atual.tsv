@@ -1,0 +1,7 @@
+versao	passam	falham	testes_que_falham
+certo	545	0	
+a	489	56	tests/test_coloc_abf.py,tests/test_coloc_kiaa1614.py,tests/test_coloc_pipeline.py,tests/test_comparacao_kucukali.py,tests/test_onda3_r8.py,tests/test_reprodutibilidade.py,tests/test_sulfatideo.py,tests/test_sulfatideo_cerebro.py,tests/test_susie_rss.py,tests/test_textos.py
+b	498	47	tests/test_coloc_abf.py,tests/test_coloc_kiaa1614.py,tests/test_coloc_pipeline.py,tests/test_comparacao_kucukali.py,tests/test_onda3_r8.py,tests/test_reprodutibilidade.py,tests/test_susie_rss.py,tests/test_textos.py
+c	504	41	tests/test_coloc_abf.py,tests/test_coloc_kiaa1614.py,tests/test_coloc_pipeline.py,tests/test_comparacao_kucukali.py,tests/test_onda3_r8.py,tests/test_reprodutibilidade.py,tests/test_susie_rss.py,tests/test_textos.py
+d	541	4	tests/test_susie_rss.py
+e	545	0	
