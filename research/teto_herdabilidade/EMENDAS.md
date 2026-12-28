@@ -17,3 +17,13 @@
 - **T5, consequência nos loci conhecidos.** χ² dividido pelo intercepto em PRNP, STX6 e GAL3ST1: continuam abaixo de 5×10⁻⁸?
 
 **D2 não muda:** o teto continua usando o limite superior do estimador mais favorável, que supõe zero confundimento, então a emenda não facilita o "inviável".
+
+## Emenda 2 (28/12/2026): herdabilidade em SNPs de LD baixo
+
+**O que eu já tinha visto ao escrever isto:** T1 (negativo: |z| ≤ 0,15 nos três eixos); T2 completo (0 de 200 réplicas extremas em cada arquitetura); T4 (Crohn z 11,8, ELA z 4,2, Lewy z 2,3); o teto. A regra do T2 foi cumprida, mas ela é mais fraca do que eu pensava: com herdabilidade proporcional a 1/l, h²obs = 0,26 já produz E1 = 0,053 e intercepto 1,039. Com um h² verdadeiro maior, o intercepto observado poderia aparecer sem confundimento nenhum. Fixar h² = 0,26 na simulação favorecia a minha leitura.
+
+**T6.** Variância por SNP proporcional a l^(−g), com g = 0, 0,25, 0,5, 0,75 e 1. Para cada g, o h² verdadeiro é escolhido para reproduzir E2 (0,2204). Nesse h², quantas de 200 réplicas têm h² de E1 ≤ 0,0415 **e** intercepto ≥ 1,0617? Os g com 5% ou mais são "compatíveis sem confundimento".
+
+**Comparação.** A razão E1/E2 na sCJD (0,19) contra a mesma razão em Crohn, ELA e Lewy, para ver que g as outras doenças mostram.
+
+**Leitura fixada agora.** Se algum g for compatível, o texto diz que a inflação pode vir de confundimento **ou** de herdabilidade concentrada em LD baixo, e que o sumário não separa as duas. "Confundimento demonstrado" não será escrito em nenhum caso: T1 foi negativo e não há dado individual.

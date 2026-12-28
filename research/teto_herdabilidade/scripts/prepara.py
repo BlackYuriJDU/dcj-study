@@ -40,7 +40,7 @@ def main(gwas, eur, ukb, ldak, saida):
                  nef_mediana=float(nef.median()), nef_p05=float(nef.quantile(.05)), nef_p95=float(nef.quantile(.95)),
                  max_dif_log10p=float(np.nanmax(np.abs(np.log10(qui.sf(z ** 2, 1)) - np.log10(m.p_value)))),
                  lambda_gwas=float(((g.beta / g.standard_error) ** 2).median() / qui.ppf(.5, 1)))
-    np.savez_compressed(saida, chr=m.CHR, bp=m.BP, chi2=z ** 2, maf=np.minimum(m.effect_allele_frequency, 1 - m.effect_allele_frequency),
+    np.savez_compressed(saida, chr=m.CHR, bp=m.BP, chi2=z ** 2, z=z, snp=m.SNP.to_numpy(str), ea=m.effect_allele.to_numpy(str), oa=m.other_allele.to_numpy(str), maf=np.minimum(m.effect_allele_frequency, 1 - m.effect_allele_frequency),
                         l_eur=m.L2, l_ukb=m.L2_ukb, ldak_tag=m.Tagging, ldak_base=m.Base, diag=json.dumps(diag))
     print(json.dumps(diag, indent=1))
 
