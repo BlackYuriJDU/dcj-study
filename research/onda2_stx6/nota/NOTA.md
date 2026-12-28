@@ -13,6 +13,11 @@ como provar cegueira; por isso D é chamado aqui de "regra fixada antes de rodar
 fixa (|z| ≥ 3) deixa os 8 contrastes nulos; o Bonferroni exato sobre 8 dá IFNγ − repouso p 0,040 e LPS 2 h − repouso
 p 0,245 (`resultados/d_interacao.tsv`).
 
+**Atualização de 28/12/2026 (plano `PLANO_G.md`):** o microarray tem duas sondas de STX6, e esta nota usa uma. Com a outra, o Fairfax LPS 2 h
+**não** passa a regra de robustez (PP.H4 0,73–0,96, sem conjunto credível em 6 de 24; poder 0,45), e o IFNγ 24 h passa
+(0,82–0,98). O teste pós-hoc de resposta ao LPS também não se sustenta. Onde se lê "robusta" abaixo, leia-se "com a primeira sonda". Ver §5d do
+[RELATORIO](../RELATORIO.md).
+
 ## 1. Resposta curta
 
 1. A colocalização do sinal de sCJD em STX6 (líder rs11586493, b37 180.961.245) com o eQTL de STX6 em
@@ -198,6 +203,8 @@ python3 b_condicional.py             # ~20 s
 python3 c_simulacao_poder.py 200     # ~4 min (S1, S2)
 python3 c_simulacao_poder.py 200 S3  # ~4 min (pós-plano)
 python3 d_interacao.py               # ~10 s
+python3 g_segunda_sonda.py           # ~3 min (segunda sonda; G6 precisa de rede)
+python3 g_confere_R.py               # ~1 min (precisa de Rscript com coloc e susieR)
 ```
 
 Testes: `tests/test_nota_stx6.py` (condicional contra regressão conjunta, z de interação, raiz do LD, Wilson,

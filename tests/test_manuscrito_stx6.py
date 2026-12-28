@@ -241,3 +241,101 @@ def test_verificacao_07_frequencias_da_sonda():
     assert f"{ {2: "Two"}[len(com)]} have a reported frequency" in leia
     assert all(r["rsid"] in leia for r in com)
     assert f"the other {len(rows) - len(com)} have none" in leia
+
+
+def test_segunda_sonda(texto):
+    """§3.8 e resumo: cada número da segunda sonda vem de nota/sonda2/resultados (PLANO_G.md)."""
+    G = R / "nota" / "sonda2" / "resultados"
+    s = texto.split("### 3.8", 1)[1].split("## 4.", 1)[0]
+    resumo = texto.split("## Abstract", 1)[1].split("## 1. ", 1)[0]
+    a1, a2 = tsv(N / "a_resumo.tsv"), tsv(G / "a_resumo.tsv")
+    d1, d2 = tsv(N / "d_interacao.tsv"), tsv(G / "d_interacao.tsv")
+    classe = {"robusta": "robust", "sem resposta": "no answer"}
+
+    def frag(r):
+        nula = float(r["PP.H4_max"]) < 0.8
+        return classe.get(r["classe_plano"]) or ("fragile (null)" if nula else "fragile")
+    for nome, q in (("Rest", "QTD000081"), ("LPS 2 h", "QTD000083"), ("IFNγ 24 h", "QTD000082"), ("LPS 24 h", "QTD000084")):
+        l = [c.strip().replace("**", "") for c in s.split(f"| {nome} |", 1)[1].split("|")[:4]]
+        r1, r2 = linha(a1, "conjunto", q), linha(a2, "conjunto", q)
+        col = "z_naive" if nome == "Rest" else "z_estim"
+        chave = "LPS 2 h" if nome == "Rest" else nome
+        assert l[0] == f"{menos(linha(d1, 'contraste', chave)[col])} / {menos(linha(d2, 'contraste', chave)[col])}"
+        assert l[2] == f"{arred(r2['PP.H4_min'])}–{arred(r2['PP.H4_max'])} ({r2['config_sem_CS']})"
+        assert l[1].endswith(f"({r1['config_sem_CS']})") and l[3] == f"{frag(r1)} → {frag(r2)}"
+    lps = linha(a2, "conjunto", "QTD000083")
+    ifn = linha(a2, "conjunto", "QTD000082")
+    # regra do PLANO_G: não robusta no LPS 2 h → resumo e conclusão dizem que depende da sonda
+    assert lps["classe_plano"] != "robusta" and "the evidence depends on the microarray probe" in resumo
+    assert f"PP.H4 {arred(lps['PP.H4_min'])}–{arred(lps['PP.H4_max'])} in 18 settings" in resumo and lps["config_sem_CS"] == "6/24"
+    assert ifn["classe_plano"] == "robusta" and f"({arred(ifn['PP.H4_min'])}–{arred(ifn['PP.H4_max'])} in all 24)" in resumo
+    g = [r for r in tsv(G / "a_grade.tsv") if "QTD000083" in r["conjunto"]]
+    assert {(r["cobertura"], r["pureza_min"]) for r in g if r["PP.H4"] == "—"} == {("0.99", "0.5")}
+    assert {r["p12"] for r in g if r["PP.H4"] != "—" and float(r["PP.H4"]) < 0.8} == {"1e-06"}
+    assert all(r["lider_GWAS_em_CS_eQTL"] == "sim" for r in g if r["PP.H4"] != "—")
+    c = tsv(G / "c_resumo_s1.tsv")
+    p, i = linha(c, "conjunto", "QTD000083"), linha(c, "conjunto", "QTD000082")
+    lo, hi = p["IC95_Wilson"].split("–")
+    assert f"in only {arred(p['fracao_H4susie>=0.8'])} of replicates (95% CI {arred(lo)}–{arred(hi)})" in s
+    assert f"(simulated power {arred(p['fracao_H4susie>=0.8'])})" in resumo and f"power was {arred(i['fracao_H4susie>=0.8'])}" in s
+    b = linha(tsv(G / "b_condicional.tsv"), "conjunto", "QTD000082")
+    assert float(b["r(lider_GWAS,lider_eQTL)"]) == 1 and "(r = 1.000)" in s
+    zi = [float(r["z_int(rho=0)"]) for r in d2]
+    assert max(map(abs, zi)) < 3 and f"IFNγ, z = {menos(min(zi))}" in s
+    com = [r for r in secao(G / "condicional_5c.tsv", "Parte C:", "versão") if r.get("versão") == "comum"]
+    cl, ci = (next(r for r in com if k in r["comparação"]) for k in ("LPS 2 h", "IFNγ"))
+    assert f"({arred(cl['dif_std'])} SD, Benjamini–Hochberg p = {arred(cl['p_BH'], 3)})" in s and float(cl["p_BH"]) > 0.05
+    assert f"({arred(ci['dif_std'])} SD, p = {arred(ci['p_BH'], 3)})" in s and f"({arred(cl['dif_std'])} SD; p = {arred(cl['p_BH'], 3)})" in resumo
+    r8 = {(r["estudo"], r["condicao"]): r for r in tsv(G / "r8_painel.tsv")}
+    h4 = {k: max(float(x.split(",")[1]) for x in r8["Fairfax", k]["coloc_susie(H3,H4,hit_eQTL)"].split(";")) for k in ("LPS 2 h", "IFNγ 24 h")}
+    assert f"was {arred(h4['LPS 2 h'])} after 2 h of LPS and {arred(h4['IFNγ 24 h'])} after IFNγ" in s
+    kh = {k: r8["Kim-Hellmuth", k] for k in ("LPS 90 min", "LPS 6 h", "repouso")}
+    assert (f"90 min of LPS (z = {menos(kh['LPS 90 min']['z_risco'])}) and after 6 h (z = {menos(kh['LPS 6 h']['z_risco'])}), as the plan "
+            f"predicted, and also at rest (z = {menos(kh['repouso']['z_risco'])})") in s
+    assert all(r["CS_eQTL(topo,tam,contem_lider)"] == "nenhum" and r["n"] == "96" for r in kh.values()) and "(n = 96)" in s
+    pos = [(int(x) for x in (f / "e_sonda.tsv").read_text().splitlines()[0].split(":")[1].split("-")) for f in (N, G)]
+    (_, fim1), (ini2, fim2) = map(tuple, pos)
+    assert f"{ini2 - fim1 - 1} nucleotides from the main probe (chr1:{ini2:,}–{fim2:,}" in s
+    vs = tsv(G / "e_sonda.tsv")
+    assert f"Of the {len(vs)} known variants" in s and not any(v["maf_1000g_eur"] or v["maf_1000g_all"] for v in vs)
+
+
+def test_segunda_sonda_bate_com_o_r():
+    linhas = tsv(R / "nota" / "sonda2" / "resultados" / "confere_R.tsv")
+    assert len(linhas) == 48 and all(r["PP.H4_R"] == r["PP.H4_py"] and r["n_CS_eQTL_R"] == r["n_CS_eQTL_py"] for r in linhas)
+
+
+def test_segunda_sonda_recalculada_dos_dados():
+    """O coloc.susie padrão do LPS 2 h, refeito a partir de dados_sonda2, bate com a grade. O GWAS da janela vem de um recorte
+    versionado (o arquivo inteiro não está no CI); os arquivos da sonda conferem com a proveniência."""
+    import gzip
+    import hashlib
+    import sys
+    sys.path.insert(0, str(R / "nota"))
+    import comum as K
+    pasta = R / "dados_sonda2"
+    for modo, n in (("r7", 4), ("r8", 8)):
+        prov = tsv(pasta / f"proveniencia_{modo}.tsv")
+        assert len(prov) == n
+        for p in prov:
+            dados = (pasta / p["arquivo"]).read_bytes()
+            assert p["sonda"] == "ILMN_1777915" and hashlib.sha256(dados).hexdigest() == p["sha256"]
+            assert len(dados.decode().splitlines()) == int(p["linhas"])
+    with gzip.open(BASE / "research" / "sulfatideo_gal3st1" / "dados" / "pares_stx6.tsv.gz", "rt") as f:
+        ini, fim = K.REGIAO_B37
+        gw = [{"pos": int(r["pos37"]), "efeito": r["ea"], "outro": r["oa"], "beta": float(r["beta_scjd"]), "se": float(r["se_scjd"]),
+               "eaf": 0.5, "p": 1.0} for r in csv.DictReader(f, delimiter="\t") if ini <= int(r["pos37"]) <= fim]
+    antes = K.DIRS, K._GW
+    K.DIRS, K._GW = [pasta], K.H.indexar_gwas(gw)
+    try:
+        d = K.carregar("QTD000083")
+        f1, f2 = (K.S.run_susie(z, d["R"], n) for z, n in ((d["z1"], K.N_GWAS), (d["z2"], d["n"])))
+        r = max(K.S.coloc_susie(f1, f2, 1e-4, 1e-4, 5e-6), key=lambda x: x["pp"][4])
+    finally:
+        K.DIRS, K._GW = antes
+    g = next(x for x in tsv(R / "nota" / "sonda2" / "resultados" / "a_grade.tsv") if "QTD000083" in x["conjunto"]
+             and (x["L"], x["cobertura"], x["pureza_min"], x["p12"]) == ("10", "0.95", "0.5", "5e-06"))
+    assert len(d["chaves"]) == int(g["n_var"]) == 359
+    assert f"{r['pp'][4]:.3f}" == g["PP.H4"] and f"{r['pp'][3]:.3f}" == g["PP.H3"]
+    i = d["i_lider"]
+    assert abs(d["z2"][i]) == pytest.approx(4.27, abs=0.005) and d["z1"][i] * d["z2"][i] < 0

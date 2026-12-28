@@ -134,6 +134,24 @@ Leitura:
 
 Limitações: o condicional usa LD de 1000G EUR, não o da amostra; a padronização por SD_y não corrige diferenças de normalização entre lotes do microarray; no LPS 2 h, a variante 180.940.588 tem z −3,37 condicionada no líder (r² 0,60), um possível 2º sinal fraco; a sonda HT-12 (ILMN_2157951) não contém variante comum em 1000G (checado em nota/e_sonda.py; nota/NOTA.md, seção E), mas variantes raras ou não catalogadas não são excluídas; tudo é pós-hoc, e o conjunto de condicionamento foi escolhido depois de ver os dados.
 
+## 5d. A segunda sonda do microarray (28/12/2026)
+
+O HT-12 mede STX6 com duas sondas. Todas as análises acima do Fairfax usam a ILMN_2157951 e não diziam que havia outra, a ILMN_1777915. O plano
+([`nota/PLANO_G.md`](nota/PLANO_G.md)) foi para o git antes do coloc.susie com ela, mas depois de ver o coloc ABF. Resultados em `nota/sonda2/resultados/`.
+
+| Fairfax | z no líder, 1ª / 2ª sonda | PP.H4 na grade, 1ª sonda (sem CS) | PP.H4 na grade, 2ª sonda (sem CS) | Classe, 1ª → 2ª |
+|---|---|---|---|---|
+| repouso | −3,76 / −3,64 | 0,000 (0/24) | 0,00–0,09 (0/24) | frágil (nula) → frágil (nula) |
+| LPS 2 h | −5,58 / −4,27 | 0,82–0,98 (0/24) | 0,73–0,96 (6/24) | **robusta → sem resposta** |
+| IFNγ 24 h | −6,57 / −7,42 | 0,002–0,91 (0/24) | 0,82–0,98 (0/24) | **frágil → robusta** |
+| LPS 24 h | −1,71 / −2,75 | 0,01–0,10 (12/24) | 0,07–0,43 (12/24) | sem resposta → sem resposta |
+
+- **O que se mantém com as duas:** o alelo de risco vai com menos STX6; em repouso o eQTL é de outra variante; uma condição estimulada colocaliza nas 24 configurações.
+- **O que muda:** qual condição é essa. O LPS 2 h com a segunda sonda tem poder 0,45, então a falta de resposta não pesa contra a variante comum.
+- **O teste pós-hoc do §5c não se sustenta:** LPS 2 h − repouso dá 0,25 SD, p BH 0,064 (era 0,36 e 0,011). O IFNγ − repouso passa (0,28 SD, p BH 0,041).
+- A segunda sonda fica na mesma 3′ UTR, a 215 nt da primeira, sem variante comum. As duas vêm das mesmas pessoas: concordância não é replicação.
+- susieR e coloc em R dão o mesmo PP.H4 nas 48 configurações do LPS 2 h e do IFNγ (`nota/sonda2/resultados/confere_R.tsv`).
+
 ## 6. Conferência independente
 
 O Arthur rodou o prompt cego no Claude Science (13/12/2026), com liftover pela cadeia hg38ToHg19 da UCSC (pyliftover) em vez do offset. As 1.168 posições mapearam com o mesmo deslocamento de 30.864. Os 21 conjuntos reproduziram PP.H3, PP.H4 (com os dois p12) e o z no líder até a terceira casa decimal. Os pontos novos da conferência estão no §5. A conferência também registrou que `beta` e `odds_ratio` do GWAS discordam de sinal em cerca de 10% das variantes; aqui só se usa `beta`, que é coerente com o EP e o p (ver `research/onda2_prnp`).

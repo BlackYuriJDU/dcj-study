@@ -70,7 +70,10 @@ def test_manuscrito_cita_a_colocalizacao_recalculada(ms, coloc):
     assert f"{sens['Sem os dois GTEx (3 conjuntos, mínimo 3)']:.3f} without both GTEx" in ms
     so = {n: h4 for n, h4 in sens.items() if n.startswith("Só GTEx")}
     dl, cb = (so[n] for n in sorted(so, key=lambda n: "cerebelo" in n))
-    assert f"give {dl:.2f} (DLPFC, n = 268) and {cb:.2f}" in ms
+    rel = (BASE / "pipeline/reports/relatorio_conferencia_n_qtl_gwas.md").read_text(encoding="utf-8")
+    n_dl, n_cb = (re.search(rf"\| STX6 \| GTEx_v10 {t} \(\w+\) \| \d+ \| [\d.]+ \| (\d+) ", rel).group(1)
+                  for t in ("DLPFC", "cerebelo"))
+    assert f"give {dl:.2f} (frontal cortex, n = {n_dl}) and {cb:.2f}\n(cerebellum, n = {n_cb})" in ms
     conc = sum(1 for (bg, _), (be, _) in zip(a["tg"], a["te"]) if bg * be > 0)
     assert f"({conc}/{len(a['pares'])})" in ms and "89% effect-direction" in ms
     snp = a["res"]["snp_pp_h4"]
@@ -179,6 +182,17 @@ def test_manuscrito_integracao(ms):
             f"and {t[2]['p']:.2f})") in ms
     assert "reflects peripheral processes" not in ms
     assert "all q = 1.0" not in ms
+
+
+def test_lider_do_gal3st1_fica_depois_da_ponta_3_linha(ms):
+    tab = (BASE / "research/sulfatideo_cerebro/dados/genes_gal3st1_b37.tsv").read_text(encoding="utf-8")
+    ini, _fim, fita = next(l.split("\t")[1:4] for l in tab.splitlines() if l.startswith("GAL3ST1\t"))
+    pos = int(re.search(r"\| GAL3ST1 \| chr22:([\d,]+) T>C", ms).group(1).replace(",", ""))
+    assert fita == "-1" and pos < int(ini)
+    dist = int(ini) - pos
+    assert f"| {dist} bp past the 3′ end of GAL3ST1 (reverse strand) |" in ms
+    assert f"it lies {dist} bp past the 3′ end of the gene" in ms
+    assert "GAL3ST1 promoter" not in ms
 
 
 # ------------------------------------------------------------ guardas de redação

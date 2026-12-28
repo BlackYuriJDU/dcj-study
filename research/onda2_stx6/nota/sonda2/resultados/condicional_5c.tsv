@@ -1,0 +1,80 @@
+## Parte A: eQTL condicionado
+conjunto	condicionado_em	n_var	r_com_lider	z_lider_antes	z_lider_depois	max|z|_depois(pos)	r(max,lider)	H3_5e-6	H4_5e-6	H3_1e-5	H4_1e-5
+Fairfax repouso	nada	371	1.000	+3.64	+3.64	7.13(180994590)	-0.31	1.000	0.000	0.999	0.000
+Fairfax repouso	180994590	369	-0.31	+3.64	+1.51	2.52(180945052)	+0.25	0.029	0.041	0.028	0.079
+Fairfax repouso	180961245	348	1.00	+3.64	—	6.48(180940588)	+0.77	0.523	0.468	0.356	0.638
+Fairfax repouso	181099586 (controle negativo)	370	-0.04	+3.64	+3.56	6.94(180994590)	-0.31	0.999	0.000	0.999	0.000
+Fairfax LPS 2 h	nada	359	1.000	+4.27	+4.27	4.33(180943529)	+0.99	0.043	0.932	0.022	0.965
+Fairfax LPS 2 h	180940588	355	0.77	+4.27	+4.22	4.25(180953853)	+1.00	0.042	0.873	0.023	0.932
+Fairfax LPS 2 h	180961245	336	1.00	+4.27	—	2.42(180919151)	+0.49	0.025	0.029	0.025	0.056
+Fairfax LPS 2 h	181099586 (controle negativo)	358	-0.04	+4.27	+4.20	4.28(180943529)	+0.99	0.043	0.926	0.022	0.962
+Fairfax IFNγ 24 h	nada	373	1.000	+7.42	+7.42	7.42(180953853)	+1.00	0.041	0.959	0.021	0.979
+Fairfax IFNγ 24 h	181012797	359	0.40	+7.42	+5.48	5.62(180991665)	+0.62	0.064	0.936	0.033	0.967
+Fairfax IFNγ 24 h	181012797+180994590	357	0.40;-0.31	+7.42	+4.53	4.58(180958946)	+1.00	0.055	0.938	0.028	0.968
+Fairfax IFNγ 24 h	180961245	350	1.00	+7.42	—	4.27(181089601)	+0.13	0.392	0.139	0.344	0.244
+Fairfax IFNγ 24 h	181099586 (controle negativo)	372	-0.04	+7.42	+7.31	7.31(180953853)	+1.00	0.041	0.959	0.021	0.979
+Fairfax LPS 24 h	nada	373	1.000	+2.75	+2.75	2.78(180957962)	+1.00	0.034	0.308	0.026	0.471
+Fairfax LPS 24 h	180961245	350	1.00	+2.75	—	2.97(180999211)	-0.59	0.031	0.064	0.029	0.120
+Fairfax LPS 24 h	180909549 (controle negativo)	366	-0.02	+2.75	+2.71	2.73(180957962)	+1.00	0.031	0.287	0.024	0.446
+
+## Parte B: efeito do eQTL no líder do GWAS (alelo ALT, b37 180961245), por condição do Fairfax
+condição	beta	se	z
+Fairfax repouso	+0.1902	0.0523	+3.64
+Fairfax LPS 2 h	+0.2847	0.0667	+4.27
+Fairfax IFNγ 24 h	+0.3779	0.0509	+7.42
+Fairfax LPS 24 h	+0.1581	0.0574	+2.75
+comparação	dif_beta	se_dif(conservador)	z_dif	p_bilateral
+Fairfax LPS 2 h − repouso	+0.0944	0.0848	+1.11	0.27
+Fairfax IFNγ 24 h − repouso	+0.1877	0.0730	+2.57	0.01
+Fairfax LPS 24 h − repouso	-0.0321	0.0777	-0.41	0.68
+
+## Parte B2: o mesmo, com o eQTL condicionado no outro sinal (repouso e IFNγ; os demais sem outro sinal)
+condição	condicionado_em	beta	se	z
+Fairfax repouso	180994590	+0.0829	0.0550	+1.51
+Fairfax LPS 2 h	nada	+0.2847	0.0667	+4.27
+Fairfax IFNγ 24 h	181012797	+0.3045	0.0556	+5.48
+Fairfax LPS 24 h	nada	+0.1581	0.0574	+2.75
+comparação	dif_beta	se_dif(conservador)	z_dif	p_bilateral
+Fairfax LPS 2 h − repouso	+0.2018	0.0864	+2.33	0.02
+Fairfax IFNγ 24 h − repouso	+0.2216	0.0782	+2.83	0.0046
+Fairfax LPS 24 h − repouso	+0.0752	0.0795	+0.95	0.34
+
+## Parte C: condicionamento comum (180994590 + 181012797) nas quatro condições, efeito padronizado por SD_y
+condição	SD_y	beta_std_sem	se_std_sem	beta_std_comum	se_std_comum
+Fairfax repouso	0.7517	+0.2530	0.0695	+0.0894	0.0787
+Fairfax LPS 2 h	0.7839	+0.3631	0.0851	+0.3413	0.0963
+Fairfax IFNγ 24 h	0.7104	+0.5319	0.0717	+0.3679	0.0812
+Fairfax LPS 24 h	0.7297	+0.2167	0.0787	+0.1753	0.0891
+versão	comparação	dif_std	se	z	p	p_BH
+sem condicionar	Fairfax LPS 2 h − repouso	+0.1101	0.1099	+1.00	0.317	0.475
+sem condicionar	Fairfax IFNγ 24 h − repouso	+0.2789	0.0999	+2.79	0.00524	0.0157
+sem condicionar	Fairfax LPS 24 h − repouso	-0.0364	0.1050	-0.35	0.729	0.729
+comum	Fairfax LPS 2 h − repouso	+0.2519	0.1244	+2.02	0.0429	0.0643
+comum	Fairfax IFNγ 24 h − repouso	+0.2785	0.1131	+2.46	0.0138	0.0413
+comum	Fairfax LPS 24 h − repouso	+0.0860	0.1189	+0.72	0.47	0.47
+
+## Parte C2: IC 95% do efeito padronizado no líder (condicionamento comum)
+condição	beta_std	IC95_inf	IC95_sup
+Fairfax repouso	+0.089	-0.065	+0.244
+Fairfax LPS 2 h	+0.341	+0.152	+0.530
+Fairfax IFNγ 24 h	+0.368	+0.209	+0.527
+Fairfax LPS 24 h	+0.175	+0.001	+0.350
+
+## Parte C3: sensibilidade a ρ (condicionamento comum); EP = sqrt(se1² + se2² − 2ρ·se1·se2), BH nos três contrastes com o repouso
+ρ	comparação	z	p	p_BH
+-0.3	Fairfax LPS 2 h − repouso	+1.78	0.0751	0.113
+-0.3	Fairfax IFNγ 24 h − repouso	+2.16	0.0307	0.0922
+-0.3	Fairfax LPS 24 h − repouso	+0.63	0.526	0.526
++0.0	Fairfax LPS 2 h − repouso	+2.02	0.0429	0.0643
++0.0	Fairfax IFNγ 24 h − repouso	+2.46	0.0138	0.0413
++0.0	Fairfax LPS 24 h − repouso	+0.72	0.47	0.47
++0.3	Fairfax LPS 2 h − repouso	+2.41	0.016	0.0239
++0.3	Fairfax IFNγ 24 h − repouso	+2.94	0.00324	0.00972
++0.3	Fairfax LPS 24 h − repouso	+0.86	0.388	0.388
++0.6	Fairfax LPS 2 h − repouso	+3.15	0.00161	0.00241
++0.6	Fairfax IFNγ 24 h − repouso	+3.89	9.88e-05	0.000296
++0.6	Fairfax LPS 24 h − repouso	+1.14	0.256	0.256
+
+## Parte C4: contraste direto LPS 2 h − LPS 24 h (condicionamento comum, ρ = 0)
+dif_std	se	z	p	IC95
++0.1660	0.1312	+1.26	0.206	-0.091 a +0.423

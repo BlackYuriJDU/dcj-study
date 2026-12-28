@@ -491,6 +491,17 @@ Achado da conferência cega 08 (`verificacao/08-stx6-tipos-celulares/`), corrigi
   resultados principais com o release 8 (Fairfax com LPS por 2 h, PP.H4 0,96; em repouso, PP.H3 1,00: a mesma leitura). Nenhum número das seções anteriores muda. A interpretação e as conclusões do autor não mudam; duas limitações, dentro da discussão, passam a citar o release 8.
 - A versão corrigida é a que está no Zenodo como preprint, doi:10.5281/zenodo.25619566. Teste: `tests/test_manuscrito_stx6.py`.
 
+## Preprint principal: promotor do GAL3ST1 e n do GTEx no §4.6 (2026-12-25)
+
+Dois erros que continuavam no manuscrito, inclusive no da v0.5.4 arquivada, achados na leitura feita antes de trocar o registro do Zenodo. Nenhum muda um resultado.
+
+- **§4.2, tabela.** A anotação do líder do GAL3ST1 dizia "promoter/5′ region". **Errado:** rs2267158 fica 262 pb depois da ponta 3′ do gene, que está na fita negativa (Ensembl GRCh37).
+  O erro já estava corrigido nos textos do sulfatídeo, e o preprint ficou para trás.
+- **§4.6.** Os dois tecidos do GTEx apareciam com n = 268 e 263. **Certo:** 175 e 209, como o próprio §3.5 já dizia. Os n não entram no fator de Bayes.
+- **Por que passou.** O teste exigia a frase com 268 e travava o valor errado. Agora ele lê os n do relatório de conferência e calcula a distância ao gene (`tests/test_textos.py`).
+- **Zenodo.** O registro do preprint (v0.5 de 13/12/2026, doi:10.5281/zenodo.25161606) trazia ainda os 90,5% e o GAL3ST1 "ausente do 1000G". A revisão 2, doi:10.5281/zenodo.25620677,
+  leva todas as correções. A versão antiga continua acessível lá, com o aviso de que há uma mais nova.
+
 ## Sulfatídeo: escala do teste no cérebro e o que se dizia de FADS1/2 (2026-12-24)
 
 **O que estava na v0.5.3 arquivada** (corrigido em 25/12/2026; esta entrada dizia que nada disso estava numa versão publicada, e era falso): os valores do cérebro
@@ -506,3 +517,14 @@ palindrômicas) entraram depois da v0.5.3, e o artigo ainda era rascunho.
 - **Desvio do plano não declarado.** As palindrômicas com frequência entre 0,42 e 0,58 deviam sair das janelas de imagem e não saíam. Agora saem; nenhuma probabilidade muda mais de 0,012.
 - **Orientação do instrumento do chr17.** O relatório e o rascunho diziam que ela não podia ser conferida. Pela frequência não pode; pela LD pode, e está certa (81 de 81 vizinhas concordam).
 - Testes: `tests/test_sulfatideo.py` e `tests/test_sulfatideo_cerebro.py`.
+
+## Nota STX6 × mieloides: a segunda sonda do microarray (2026-12-28)
+
+- **O que faltava.** O microarray do Fairfax mede STX6 com duas sondas. A nota, o relatório e a versão 1 do artigo (doi:10.5281/zenodo.25619566) usam só a
+  ILMN_2157951, a única que o Open Targets 26.12 traz para este sinal, e não diziam que existe a ILMN_1777915.
+- **Como foi achado.** Numa conferência dos nossos dados contra as fontes públicas, em 28/12/2026, depois de publicada a versão 1.
+- **O que muda.** Com a segunda sonda, o LPS 2 h não passa a regra de robustez (PP.H4 0,73–0,96, sem conjunto credível em 6 de 24 configurações; poder 0,45).
+  O IFNγ 24 h, que não passava, passa (0,82–0,98). O teste pós-hoc de resposta ao LPS não se sustenta (p BH 0,064; era 0,011 com a primeira).
+- **O que não muda.** Nenhum número da versão 1. O sentido do efeito é o mesmo com as duas sondas, e em repouso o eQTL continua sendo de outra variante.
+- **O que não é cego.** O plano (`research/onda2_stx6/nota/PLANO_G.md`) foi para o git antes do coloc.susie com a segunda sonda, mas depois de ver o coloc ABF dela (0,97 no LPS 2 h).
+- A versão 2 do artigo diz isso no resumo, nos métodos, na discussão e na conclusão: doi:10.5281/zenodo.25705655. Teste: `tests/test_manuscrito_stx6.py`.
