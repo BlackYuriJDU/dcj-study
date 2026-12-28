@@ -27,3 +27,12 @@
 **Comparação.** A razão E1/E2 na sCJD (0,19) contra a mesma razão em Crohn, ELA e Lewy, para ver que g as outras doenças mostram.
 
 **Leitura fixada agora.** Se algum g for compatível, o texto diz que a inflação pode vir de confundimento **ou** de herdabilidade concentrada em LD baixo, e que o sumário não separa as duas. "Confundimento demonstrado" não será escrito em nenhum caso: T1 foi negativo e não há dado individual.
+
+## Emenda 3 (28/12/2026, revisão): condições do veredito e o LDSC dos próprios autores
+
+**O que já tinha sido visto ao escrever isto:** o relatório inteiro; uma segunda análise da mesma pergunta, feita em paralelo (`test/ultrathinkb-com-skill`); que com 10 anos de ensaio o caso mais favorável cai para cerca de 97 mil; e a tabela S6 de Hummerich 2024 (DOI 10.1371/journal.pone.0304528, arquivo `s020`, SHA-256 `0c50f7d9…c7cbc`), que dá h² = 0,18 por LDSC para o GWAS caso-controle, sem informar o intercepto. O relatório citava o artigo e não tinha aberto essa tabela. Tudo abaixo é, portanto, **posterior aos dados** (`scripts/revisao.py`).
+
+1. **Condições de D2.** O plano fixou 5 anos, 1% do topo e HR 0,5. Recalcular com 5 e 10 anos, 1% e 0,1%, HR 0,5 e 0,7. A regra D2 disparou e continua registrada como disparou; se alguma dessas condições inverter o veredito, a frase do relatório passa a trazer as condições.
+2. **O 0,18.** Calcular que intercepto fixo daria h² = 0,18 nas nossas somas por bloco, com N total e com N efetivo, e a quantos erros-padrão ele está do estimado. Não repetimos a configuração deles, que não é informada.
+3. **Incerteza dos 80%.** IC95% da parte da inflação no intercepto, com o χ² médio fixo.
+4. **Da análise paralela** entram só a conversão dos três loci para a escala de suscetibilidade e a curva do teto contra a variância explicada. A conclusão dela ("não é estrutural") não entra: partia de não haver h² publicada, o que é falso.
