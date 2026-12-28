@@ -45,7 +45,7 @@ The same three guides exist in [Português](docs/pt-BR/) and [Español](docs/es/
 | STX6 × brain eQTL colocalization (5 cohorts; 2,009 samples) | **PP.H4 = 0.98** with default `coloc` priors; 0.83 with p12 = 1e-6 |
 | Brain expression (GSE160208) | 441 of 742 estimable genes at FDR < 0.05 |
 | Blood miRNA (GSE140069) | 89 → 1 significant after adjustment for age, sex and RIN |
-| Tests | 535 core (census tests in `research/censo/` counted apart), none skipped in CI |
+| Tests | 539 core (census tests in `research/censo/` counted apart), none skipped in CI |
 
 **Colocalization is not mediation.** PP.H4 = 0.98 supports one causal variant shared by sCJD risk and STX6 expression, under a single-causal-variant model. It does not show that STX6 expression causes the disease, and it reproduces — it does not discover — what Jones et al. (2020) and Küçükali et al. (2025) published.
 
@@ -68,7 +68,7 @@ The stimulated-cell analysis was chosen after seeing Open Targets, so it is expl
 
 ## Can genetics pick who to protect? (December 2026, not yet blind-checked)
 
-A feasibility calculation, not a biological finding. With the known common loci (PRNP codon 129, STX6, GAL3ST1), the 1% of people at highest genetic risk have only about 2 times the average risk of sCJD (3 times in the most generous scenario; AUC 0.63). A 5-year prevention trial recruited by genotype would need more than a million participants even if the intervention halved risk. Within the modeled loci, prevention in sCJD therefore depends on a preclinical biomarker or a very safe intervention. These loci do not bound the effect of common SNPs not yet discovered; a follow-up does. Even a perfect score from every common SNP would leave about 195,000 participants under the most favourable of its four planned estimates. The same analysis finds that the published SNP heritability (0.26) assumes no confounding: with a free LD score intercept it is 0.04 (SE 0.04), and public data cannot say why ([report](research/teto_herdabilidade/RELATORIO.md), in Portuguese, not blind-checked). Report: [`research/teto_prevencao`](research/teto_prevencao/RELATORIO.en.md) (in [Portuguese](research/teto_prevencao/RELATORIO.md)).
+A feasibility calculation, not a biological finding. With the known common loci (PRNP codon 129, STX6, GAL3ST1), the 1% of people at highest genetic risk have only about 2 times the average risk of sCJD (3 times in the most generous scenario; AUC 0.63). A 5-year prevention trial recruited by genotype would need more than a million participants even if the intervention halved risk. Within the modeled loci, prevention in sCJD therefore depends on a preclinical biomarker or a very safe intervention. These loci do not bound the effect of common SNPs not yet discovered; a follow-up does. Even a perfect score from every common SNP would leave about 195,000 participants in that 5-year trial under the most favourable of its four planned estimates (97,000 over 10 years, ignoring deaths from other causes). In the same analysis we recover the published SNP heritability (0.26) only by assuming no confounding: with a free LD score intercept it is 0.04 (SE 0.04). The authors' own LDSC run gives 0.18 without stating the intercept, and public data cannot settle the difference ([report](research/teto_herdabilidade/RELATORIO.md), in Portuguese, not blind-checked). Report: [`research/teto_prevencao`](research/teto_prevencao/RELATORIO.en.md) (in [Portuguese](research/teto_prevencao/RELATORIO.md)).
 
 ## Do biobanks already hold blood from sCJD cases shortly before onset? (December 2026, blind-checked)
 
@@ -81,7 +81,7 @@ Python 3.12+ and about 1 GB of disk.
 ```bash
 git clone https://github.com/BlackYuriJDU/dcj-study.git && cd dcj-study
 make install                 # .venv + pinned requirements.txt
-make test                    # 535 tests + census tests; CI fails if any is skipped
+make test                    # 539 tests + census tests; CI fails if any is skipped
 make dados-gwas              # downloads the GWAS (188 MB) and checks its MD5
 make relatorios-offline      # brain + blood analyses, no network needed
 make relatorios-gwas         # GWAS QC and colocalization

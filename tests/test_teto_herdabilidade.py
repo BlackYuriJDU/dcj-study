@@ -123,3 +123,59 @@ def test_numeros_do_texto():
     assert all(t5['loci'][k]['p_corrigido_sup95'] < 5e-8 for k in ('PRNP', 'STX6', 'GAL3ST1')) and f"{t5['loci']['STX6']['p_corrigido']:.1e}" == '2.0e-08'
     assert list(t5['sugestivos_1e-5'].values()) == [213, 141] and 'de 213 para 141' in TXT
     g = TETO['gwas']; assert [round(g[k]['60000']['casos_para_metade'] / 1e3) for k in ('E4 central', 'E1 sup95')] == [40, 87]
+
+
+# ------------------------------------------------------------------ emenda 3
+REV = _json('resultados/revisao.json')
+V = _mod('revisao')
+
+
+def _cond(c, anos, topo, hr=.5):
+    return next(x['participantes'] for x in REV['condicoes'] if (x['cenario'], x['anos'], x['topo'], x['hr']) == (c, anos, topo, hr))
+
+
+def test_revisao_condicoes_do_veredito():
+    """A tabela de condições é a do JSON, o JSON sai da fórmula, e o veredito vira com 10 anos."""
+    novo = V.condicoes(TETO['cenarios'], F129, R129)
+    assert [x['participantes'] for x in novo] == pytest.approx([x['participantes'] for x in REV['condicoes']])
+    corpo = TXT[TXT.index('O veredito não resiste'):]
+    for rot, c in (('E1, central', 'E1 central'), ('E1, limite superior', 'E1 sup95'), ('E4, central', 'E4 central'), ('E4, limite superior', 'E4 sup95')):
+        lin = next(l for l in corpo.splitlines() if l.startswith(f'| {rot} |'))
+        assert [v.strip() for v in lin.split('|')[2:6]] == [f'{_cond(c, a, q) / 1e3:.0f} mil' for q in (.01, .001) for a in (5, 10)]
+    assert _cond('E4 sup95', 5, .01) > 100_000 > _cond('E4 sup95', 10, .01)
+    assert min(x['participantes'] for x in REV['condicoes'] if x['hr'] == .7) > 100_000
+    assert min(x['participantes'] for x in REV['condicoes'] if x['cenario'].startswith('E1')) > 100_000
+    g = [x['genotipar'] / 1e6 for x in REV['condicoes'] if x['topo'] == .001 and x['hr'] == .5]
+    assert (round(min(g)), round(max(g))) == (38, 573) and 'de 38 a 573 milhões' in TXT
+
+
+def test_revisao_ldsc_dos_autores():
+    """0,18 publicado: intercepto implícito, conferido contra o ajuste com intercepto fixo em 1 (outra rota)."""
+    b = _json('dados/blocos.json')['E1_genoma']
+    assert V.intercepto_para(H['estimadores']['E2_genoma']['h2'], b)['intercepto'] == pytest.approx(1, abs=.003)
+    t, n = REV['ldsc_018']['N total'], REV['ldsc_018']['N efetivo 4NP(1-P)']
+    assert t == pytest.approx(V.intercepto_para(.18, b))
+    assert (_br(t['intercepto'], 3), _br(n['intercepto'], 3)) == ('1,016', '1,033') and '1,016 (1,033 com N efetivo)' in TXT
+    assert (_br(t['h2_acima_do_livre_em_ep'], 1), _br(n['h2_acima_do_livre_em_ep'], 1)) == ('3,4', '2,2') and '3,4 erros-padrão' in TXT
+    fi = REV['fracao_intercepto']; assert [round(100 * v) for v in (fi['valor'], *fi['ic95'])] == [80, 58, 102] and 'IC95% de 58% a 102%' in TXT
+
+
+def test_revisao_escala_de_suscetibilidade():
+    """0,263 (suscetibilidade) e 0,26 (observada) não são a mesma coisa; a curva é refeita por Monte Carlo."""
+    s = REV['suscetibilidade']; pub = json.loads((R / 'research/teto_prevencao/resultados/teto.json').read_text())
+    assert V.r2_loci(pub, ('STX6', 'GAL3ST1'), V.K) == pytest.approx(s['loci3'])
+    assert [_br(s[k], 4) for k in ('loci3', 'so129')] == ['0,0173', '0,0159']
+    assert [_br(s['R2_para_100_mil'][a], 3) for a in ('5', '10')] == ['0,263', '0,141']
+    assert [_br(s['publicado'][h]['1/7000'], 3) for h in ('0.26', '0.18')] == ['0,097', '0,067']
+    assert all(x in TXT for x in ('0,0173', '0,0159', '0,263', '0,141', '0,097', '0,067'))
+    from scipy.stats import norm
+    rng = np.random.default_rng(11); g = np.sort(rng.normal(0, .3 ** .5, 4_000_000))[-40_000:]
+    rr = norm.sf((norm.isf(V.K) - g) / .7 ** .5).mean() / V.K
+    assert rr == pytest.approx(next(c['rr1'] for c in s['curva'] if c['R2'] == .3), rel=.03)
+
+
+def test_figura_e_texto_sobre_ld_baixo():
+    """A frase sobre LD segue a tabela: já inflado na primeira faixa, média mais alta na última."""
+    f = list(csv.DictReader(open(D / 'dados/faixas_ld.tsv'), delimiter='\t')); x = [float(r['chi2']) for r in f]
+    assert (_br(x[0], 3), _br(x[-1], 3), _br(float(f[-1]['ep']), 3)) == ('1,090', '1,225', '0,106') and max(x) == x[-1]
+    assert all(v in TXT for v in ('1,090', '1,225', '0,106')) and 'inflação é maior' not in TXT
