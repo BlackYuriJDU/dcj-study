@@ -221,3 +221,18 @@ def ajustar(z, R, n, rapido=True):
         return S.run_susie(z.tolist() if hasattr(z, "tolist") else z, R, n, L=10)
     finally:
         S._matvec = _MATVEC_LIB
+
+
+def ajustar_com_teto(z, R, n, rapido=True):
+    """Os dois primeiros passos do run_susie (100 e 10.000 iterações). Devolve (ajuste, "") ou (None, motivo da falha)."""
+    S._matvec = _matvec_np if rapido else _MATVEC_LIB
+    try:
+        for teto in (100, 10_000):
+            f = S.susie_rss(z.tolist(), R, n, L=10, max_iter=teto)
+            if f["converged"]:
+                return f, ""
+        return None, "não convergiu em 10.000 iterações"
+    except ValueError as e:
+        return None, str(e)[:40]
+    finally:
+        S._matvec = _MATVEC_LIB
