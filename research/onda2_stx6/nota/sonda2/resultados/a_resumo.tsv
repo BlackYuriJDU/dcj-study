@@ -1,0 +1,5 @@
+conjunto	estado	PP.H4_min	PP.H4_max	config_sem_CS	classe_plano	descricao_pos_plano
+QTD000081 Fairfax monócito	naive	0.000	0.091	0/24	frágil	nula
+QTD000083 Fairfax monócito LPS 2 h	estimulado	0.727	0.964	6/24	sem resposta	frágil
+QTD000082 Fairfax monócito IFNγ 24 h	estimulado	0.823	0.979	0/24	robusta	robusta
+QTD000084 Fairfax monócito LPS 24 h	estimulado	0.069	0.426	12/24	sem resposta	nula ou sem resposta

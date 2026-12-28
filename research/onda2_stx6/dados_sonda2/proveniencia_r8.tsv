@@ -1,0 +1,9 @@
+dataset	sonda	arquivo	linhas	sha256	url	baixado_em
+QTD000081	ILMN_1777915	r8_QTD000081_stx6.tsv	773	bae838e1a2af63be79a25a89be9d503e12f0cc0a0346c07ffa27b6e4beae08ee	https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/r8/sumstats/QTS000010/QTD000081/QTD000081.all.parquet	2026-12-28
+QTD000082	ILMN_1777915	r8_QTD000082_stx6.tsv	772	3f540ce2fed01bfe2f0710f1f5fd40f3bf1609740f3f72dd47741693f8fed42b	https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/r8/sumstats/QTS000010/QTD000082/QTD000082.all.parquet	2026-12-28
+QTD000083	ILMN_1777915	r8_QTD000083_stx6.tsv	751	0c752e1f2301299fcc76bfa6e17c82b29671cd72ab1de02c3a5361feb3879870	https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/r8/sumstats/QTS000010/QTD000083/QTD000083.all.parquet	2026-12-28
+QTD000084	ILMN_1777915	r8_QTD000084_stx6.tsv	770	41c1a4633fc3a8717a37bc23d4e126fe9de68c9a3d867adf8288439462873d94	https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/r8/sumstats/QTS000010/QTD000084/QTD000084.all.parquet	2026-12-28
+QTD000069	ILMN_1777915	r8_QTD000069_stx6.tsv	804	40e28e1ebeda8910c2ba9d7df6693e49ad7e1fd0fd227574fab07a0659b219f1	https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/r8/sumstats/QTS000007/QTD000069/QTD000069.all.parquet	2026-12-28
+QTD000752	ILMN_1777915	r8_QTD000752_stx6.tsv	672	bd9af6edc56982834342ecc4d9273401d1ed34489f15f206bf02313b2c4fbc68	https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/r8/sumstats/QTS000042/QTD000752/QTD000752.all.parquet	2026-12-28
+QTD000756	ILMN_1777915	r8_QTD000756_stx6.tsv	672	c33acfe7a4eb3cfb6cf4e6003f2ed88a24ea0c42c6a30d6fcff1faa9fa034629	https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/r8/sumstats/QTS000042/QTD000756/QTD000756.all.parquet	2026-12-28
+QTD000755	ILMN_1777915	r8_QTD000755_stx6.tsv	672	63cc3b1a8086f35325904fa6bbaecbb0e70e1dd31a560365427feab5cf6ed8ce	https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/r8/sumstats/QTS000042/QTD000755/QTD000755.all.parquet	2026-12-28

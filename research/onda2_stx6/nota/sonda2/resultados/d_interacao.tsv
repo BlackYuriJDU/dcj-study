@@ -1,0 +1,4 @@
+contraste	b_naive(EP)	b_estim(EP)	z_naive	z_estim	z_int(rho=0)	z_int(0.3)	z_int(0.5)	rho_hat(n_var)	z_int(rho_hat)	p_bonf8(rho=0)	veredito
+Fairfax monócito LPS 2 h − naive	-0.190(0.052)	-0.285(0.067)	-3.64	-4.27	-1.11	-1.32	-1.55	+0.06(195)	-1.15	1.000	sem evidência suficiente
+Fairfax monócito LPS 24 h − naive	-0.190(0.052)	-0.158(0.057)	-3.64	-2.75	+0.41	+0.49	+0.58	+0.11(237)	+0.44	1.000	sem evidência suficiente
+Fairfax monócito IFNγ 24 h − naive	-0.190(0.052)	-0.378(0.051)	-3.64	-7.42	-2.57	-3.07	-3.64	+0.16(156)	-2.81	0.081	sem evidência suficiente

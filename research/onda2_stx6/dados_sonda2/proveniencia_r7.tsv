@@ -1,0 +1,5 @@
+dataset	sonda	arquivo	linhas	sha256	url	baixado_em
+QTD000081	ILMN_1777915	eqtl_QTD000081_stx6.tsv	773	9fa5ca2f5747c82dc99750ae56264d7b244f4cee0cb36562d01ed5ac2060af89	https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/sumstats/QTS000010/QTD000081/QTD000081.all.tsv.gz	2026-12-28
+QTD000082	ILMN_1777915	eqtl_QTD000082_stx6.tsv	772	7a6b90e696d983ea4a0a3be508098964a02788728633581971748a9f4c2a595a	https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/sumstats/QTS000010/QTD000082/QTD000082.all.tsv.gz	2026-12-28
+QTD000083	ILMN_1777915	eqtl_QTD000083_stx6.tsv	751	1dcc0790894c4dcc8f0591b05e5f5ff9e2f9869e6fda4cb19e38fe0004529bbf	https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/sumstats/QTS000010/QTD000083/QTD000083.all.tsv.gz	2026-12-28
+QTD000084	ILMN_1777915	eqtl_QTD000084_stx6.tsv	770	ba7ded4c2129cacff7105eb9312446e9208f9d371a13c16145857672609a485c	https://ftp.ebi.ac.uk/pub/databases/spot/eQTL/sumstats/QTS000010/QTD000084/QTD000084.all.tsv.gz	2026-12-28
