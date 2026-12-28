@@ -1,4 +1,4 @@
-# Simulação de métodos: relatório da fase 1
+# Simulação de métodos: relatório das fases 1 e 2
 
 Simulação de métodos, com dados 100% sintéticos. Nada aqui diz se alguma colocalização publicada neste repositório é verdadeira, nem fala de doença, de gene ou de paciente.
 Plano congelado antes de simular: [`PLANO.md`](PLANO.md). Esclarecimentos posteriores: [`ADENDOS.md`](ADENDOS.md). Escrito com assistência de IA (Claude, Anthropic); não revisado por geneticista estatístico.
@@ -10,6 +10,8 @@ Plano congelado antes de simular: [`PLANO.md`](PLANO.md). Esclarecimentos poster
    Com r² perto de 0,95 chega a 97,7% e 93,2%: nessa situação PP.H4 alto não separa "mesma causal" de "duas causais em LD alto".
 3. **Três verificações simuladas pegam os cinco erros plantados**, mas o alarme falso não foi confirmado: 1 em 100 na versão certa, e o plano só aceitava 0.
    A suíte atual não pega um dos cinco, o descarte das variantes com alelos trocados.
+4. **LD de painel (fase 2): 503 pessoas bastam aqui, 100 não.** Com 100 pessoas e eQTL forte, o SuSiE inventa um segundo sinal em 57,2% das regiões, e o PP.H4 quase não muda. É o caso otimista, com painel da mesma população.
+5. **n errado (fase 2) quase não muda a resposta.** No pior caso, 1,4% das regiões mudam de classe (PP.H4 > 0,8). O limite era 5%. Amostras de eQTL com centenas de pessoas não foram testadas.
 
 ## O que rodou
 
@@ -20,9 +22,12 @@ Plano congelado antes de simular: [`PLANO.md`](PLANO.md). Esclarecimentos poster
 | SuSiE-RSS + `coloc.susie` | 31 células × 650 regiões, nenhum erro de ajuste | 31 min 34 s |
 | Erros plantados: desvio | 19 células × 1.000, mais 600 regiões com SuSiE | 1 min 46 s |
 | Erros plantados: detecção e confirmação | 160 mil regiões por estrato, depois 160 mil novas nos estratos usados | 18 min 21 s |
-| Conferências (biblioteca sem atalho, R) | 62 e 155 regiões | menos de 1 min |
+| Conferências da fase 1 (biblioteca sem atalho, R) | 62 e 155 regiões | menos de 1 min |
+| S3: LD de painel | 6 células × 650 regiões × 4 matrizes | 38 min |
+| S4: n errado | 6 células × 650 regiões, 4 conjuntos de n no SuSiE e 6 no `coloc.abf` | 19 min |
+| Conferências da fase 2 (biblioteca sem atalho, R) | 48 e 252 regiões | 1 min |
 
-Nenhuma célula ficou incompleta e nenhum número de repetições mudou. A rodada inteira levou 57 min.
+Nenhuma célula ficou incompleta e nenhum número de repetições mudou. A fase 1 levou 57 min.
 
 λ é o z esperado na variante causal (λ₁ no GWAS, λ₂ no eQTL) e n₂ é o tamanho do eQTL. H3 = causais distintas; H4 = a mesma causal. IC de 95%, Clopper-Pearson.
 
@@ -71,7 +76,7 @@ Com o mesmo p12 (5×10⁻⁶), a diferença em P(PP.H4 > 0,8) é relevante (crit
 | 5,78; 14,43; 4.000 | 97,4% | 90,8% | 39,7% | 37,5% |
 
 O motivo provável é que o `coloc.susie` só responde quando os dois traços têm conjunto credível, o que com λ (4; 4) acontece em 15,7% das regiões H4. Com p12 = 10⁻⁶ nenhuma célula difere de forma relevante.
-O SuSiE não inventou segundo sinal: dois ou mais conjuntos em no máximo 0,6% das regiões de qualquer célula. Isso vale com o LD verdadeiro; o LD de painel é a fase 2.
+O SuSiE não inventou segundo sinal: dois ou mais conjuntos em no máximo 0,6% das regiões de qualquer célula. Isso vale com o LD verdadeiro; o LD de painel está em S3.
 O conjunto credível contém a causal em 90,7% a 99,5% das vezes. As menores coberturas são de λ₂ = 4, só entre as regiões em que algum conjunto passou.
 
 ### Efeitos sorteados do próprio prior (controle positivo)
@@ -111,23 +116,76 @@ Rodei `tests/` contra cada erro, em cópias fora do repositório (`scripts/extra
 A proposta está em [`proposta_testes/bateria_minima.py`](proposta_testes/bateria_minima.py): dois testes instantâneos, (d) e (e), e a bateria com semente fixa (cerca de 10 s). A versão certa passa e os cinco erros reprovam.
 A primeira versão dela não pegava (c), porque o gerador lia W da mesma biblioteca com erro e os dois erravam juntos. O gerador agora tem o W próprio.
 
+## S3. LD de painel
+
+O SuSiE recebeu os mesmos z com quatro matrizes de LD: a verdadeira e a de painéis simulados com 100, 503 e 2.000 pessoas. São 6 células de 650 regiões, com n₂ = 4.000. Cada matriz é julgada em 12 combinações de célula e traço.
+
+**O painel de 503 pessoas, tamanho usado neste repositório, passa nas 12. O de 100 falha.**
+
+| Painel | Falham no falso segundo sinal | Falham na cobertura | λ (6; 6), eQTL | λ (8; 8), eQTL | λ₂ = 14,43, eQTL | Conjuntos com a causal, λ₂ = 14,43 |
+|---|---|---|---|---|---|---|
+| LD verdadeiro | 0 | 0 | 0,0 e 0,2% | 0,2 e 0,2% | 0,2 e 0,0% | 98,0 e 98,8% |
+| 2.000 | 0 | 0 | 0,0 e 0,2% | 0,3 e 0,0% | 0,8 e 0,3% | 97,4 e 98,5% |
+| 503 | 0 | 0 | 0,2 e 0,3% | 0,5 e 0,3% | 2,2 e 2,6% | 95,5 e 96,0% |
+| 100 | 7 | 8 | 3,2 e 4,2% | 7,7 e 9,5% | 57,2 e 54,9% | 39,2 e 41,5% |
+
+As colunas de λ dão a fração de regiões com falso segundo sinal (dois ou mais conjuntos, ou falha de ajuste) com a mesma causal e com causais distintas, nessa ordem. O limite superior do IC tinha de ficar em até 5%.
+
+- **O painel de 503 passa com pouca folga no eQTL forte.** Com λ₂ = 14,43 o IC do falso segundo sinal vai até 4,2%. Sinais mais fortes não foram testados.
+- **O erro cresce com o sinal e com o painel pequeno**, como o adendo previa (erro perto de λ/√n do painel).
+- **O PP.H4 quase não muda.** Nenhuma diferença contra o LD verdadeiro é relevante; a maior em P(PP.H4 > 0,8) é de 1,4 ponto, com 100 pessoas. O painel pequeno estraga os conjuntos credíveis sem dar aviso no PP.H4.
+- **O diagnóstico de discordância não resolve.** Nas 14 combinações em que dá para comparar, a chance de `estimar_s_rss` ser maior numa região com falso segundo sinal do que numa sem fica entre 0,47 e 0,68 (0,5 é acaso). Com 503 pessoas, as duas comparações dão 0,50 e 0,47.
+- Houve uma única falha em 31.200 ajustes, com 100 pessoas.
+
+**Este é o caso otimista:** o painel vem da mesma distribuição do estudo. Ancestralidade diferente, variantes raras e genótipos reais ficaram de fora. O resultado não é evidência a favor de nenhuma colocalização publicada.
+
+![Efeito do tamanho do painel](figuras/painel_ld.png)
+
+## S4. n errado
+
+Os mesmos dados foram analisados com o n certo e com um n errado por vez. A pergunta é em quantas regiões a classe (PP.H4 > 0,8) muda. São 6 células de 650 regiões, com o LD verdadeiro; λ (4; 4) é um extra declarado antes de rodar.
+
+**O efeito não é relevante em nenhuma das 42 comparações.** Todos os limites superiores do IC ficam abaixo de 5%.
+
+| Método | n errado | Pior caso com λ 6 e 8 | Pior caso com λ 4 (extra) |
+|---|---|---|---|
+| `coloc.susie` | GWAS: efetivo (12.618) no lugar do total (17.679) | 0,0% | 0,0% |
+| `coloc.susie` | eQTL: metade (2.000) | 0,2% | 0,0% |
+| `coloc.susie` | eQTL: dobro (8.000) | 0,0% | 0,0% |
+| `coloc.abf`, EP reconstruído | GWAS: efetivo, com φ real | 0,3% | 0,6% |
+| `coloc.abf`, EP reconstruído | GWAS: total, com φ = 0,5 | 0,2% | 0,8% |
+| `coloc.abf`, EP reconstruído | eQTL: metade (2.000) | 0,6% | 0,9% |
+| `coloc.abf`, EP reconstruído | eQTL: dobro (8.000) | 0,6% | 1,4% |
+
+- **Com β e erro-padrão publicados, o `coloc.abf` nem recebe o n.** O n só entra quando o erro-padrão é reconstruído a partir de z e da frequência.
+- **O tamanho da mudança também é pequeno:** em cada comparação, 95% das regiões mudam menos de 0,06 no PP.H4.
+- **Há exceções isoladas.** Em 4 regiões, o n do eQTL fez um conjunto credível aparecer ou sumir, e o PP.H4 do `coloc.susie` mudou em até 0,94.
+- **O controle deu certo.** O n efetivo com φ = 0,5, que por álgebra é o uso correto, dá exatamente o mesmo PP.H4.
+
+**Alcance:** vale para n de eQTL entre 2.000 e 8.000 e erro de até duas vezes. Com centenas de pessoas o n pode pesar mais, e isso não foi testado. O n diferente de variante para variante, comum em meta-análise, também não.
+
+![Efeito do n errado](figuras/n_errado.png)
+
 ## Conferências
 
-- **R:** 155 de 155 regiões com o mesmo número de conjuntos e |Δ PP| ≤ 10⁻⁶ (maior: 3×10⁻⁹).
-- **Atalho em NumPy:** 62 de 62 regiões refeitas com a biblioteca sem alteração dão os mesmos conjuntos (maior |Δ|: 4×10⁻⁹).
-- **Conferência cega:** pacote pronto em `verificacao/11-simulacao-metodos/`, ainda não rodado.
+- **R, fase 1:** 155 de 155 regiões com o mesmo número de conjuntos e |Δ PP| ≤ 10⁻⁶ (maior: 3×10⁻⁹).
+- **R, fase 2:** 252 de 252 pelo mesmo critério (72 em S3, 72 do SuSiE em S4 e 108 do `coloc.abf`; maior: 5×10⁻⁹).
+- **Atalho em NumPy:** 62 de 62 regiões da fase 1 e 48 de 48 da fase 2, refeitas com a biblioteca sem alteração, dão os mesmos conjuntos (maior |Δ|: 4×10⁻⁹).
+- **Conferência cega:** pacote pronto em `verificacao/11-simulacao-metodos/`, ainda não rodado. Cobre só a fase 1.
 
 ## O que isto não permite concluir
 
 - Se uma colocalização real com PP.H4 alto é verdadeira. Isso depende do LD entre as causais possíveis e do p12 verdadeiro, e nenhum dos dois é observado.
 - A taxa de falsa colocalização "em geral". Ela depende de λ, r² e p12; aqui há uma região e um LD. As células não são ponderadas por quão comuns são.
-- Como os métodos se saem com LD de painel ou n errado (fase 2), com dois sinais por traço, ancestralidade misturada, amostra em comum ou causal fora das variantes analisadas.
+- Que um painel de 503 pessoas basta em dados reais. O painel simulado vem da mesma população do estudo.
+- Como os métodos se saem com dois sinais por traço, ancestralidade misturada, amostra em comum, eQTL pequeno ou causal fora das variantes analisadas.
 
-O gerador supõe z gaussiano e o LD certo, então os resultados do SuSiE são otimistas.
+O gerador supõe z gaussiano, então os resultados do SuSiE são otimistas.
 
 ## O que proponho
 
 1. Em PR separado: levar a proposta de testes para `tests/`, a começar pelo de `no_painel`.
 2. Ressalvas nos textos: o plano pedia propor uma se o critério 1 falhasse. O manuscrito principal (§4.6 e limitações), a nota STX6 e o artigo do sulfatídeo já dizem que LD alto e p12 pesam no PP.H4. Não vi falta nesses três; os outros textos não foram conferidos um a um.
+3. Fase 2: nenhuma ressalva nova é obrigatória pelo plano, porque o painel de 503 passou e o n errado não mudou a classe. Sugiro não ler PP.H4 alto como prova de que os conjuntos credíveis estão certos quando o painel é pequeno.
 
-Nenhum número publicado muda por causa desta fase.
+Nenhum número publicado muda por causa destas duas fases. Não apareceu erro em `pipeline/lib/`, por isso não há `ACHADOS_PIPELINE.md`.

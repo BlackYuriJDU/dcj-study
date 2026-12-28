@@ -5,12 +5,11 @@ O que sai daqui descreve o método (`coloc.abf`, SuSiE-RSS, `coloc.susie`), nunc
 
 - [`PLANO.md`](PLANO.md): perguntas, desenho e critérios, congelados por sha256 antes de simular (o hash está em `tests/test_simulacao_metodos.py`).
 - [`ADENDOS.md`](ADENDOS.md): o que se esclareceu ou mudou depois, com data.
-- [`RELATORIO.md`](RELATORIO.md) ([resumo em inglês](RELATORIO.en.md)): resultados da fase 1 (erros plantados e calibração).
-- [`resultados/`](resultados/): tabelas TSV e `resumo.json`, com os critérios aplicados. [`figuras/`](figuras/): PNG.
+- [`RELATORIO.md`](RELATORIO.md) ([resumo em inglês](RELATORIO.en.md)): resultados da fase 1 (erros plantados e calibração) e da fase 2 (LD de painel e n errado).
+- [`artigo/manuscrito.md`](artigo/manuscrito.md): rascunho de artigo em inglês, não revisado por humano, não submeter.
+- [`resultados/`](resultados/): tabelas TSV, `resumo.json` e `resumo_fase2.json`, com os critérios aplicados. [`figuras/`](figuras/): PNG.
 - [`proposta_testes/`](proposta_testes/): testes sugeridos para `tests/`. Não rodam no `make test`.
 - [`../../verificacao/11-simulacao-metodos/`](../../verificacao/11-simulacao-metodos/): pacote da conferência cega, preparado e ainda não rodado.
-
-A fase 2 (painel de LD diferente, n errado) está no plano e não foi rodada.
 
 ## Refazer
 
@@ -18,6 +17,8 @@ A fase 2 (painel de LD diferente, n errado) está no plano e não foi rodada.
 sh research/simulacao_metodos/scripts/rodar.sh          # fase 1 inteira; retomável
 cd research/simulacao_metodos/scripts
 ../../../.venv/bin/python resumo.py && ../../../.venv/bin/python figuras.py
+sh rodar_fase2.sh                                       # fase 2 inteira, cerca de 1 h; retomável
+../../../.venv/bin/python resumo_fase2.py && ../../../.venv/bin/python figuras_fase2.py
 ../../../.venv/bin/python extra_suite.py                # extra: a suíte atual contra cada erro plantado
 ```
 

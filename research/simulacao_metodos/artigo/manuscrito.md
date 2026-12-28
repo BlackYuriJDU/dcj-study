@@ -11,9 +11,9 @@
 
 **Methods.** We simulated z-scores for two traits over 388 variants with the LD of one real region. The analysis plan was frozen before simulating. We asked whether PP.H4 is calibrated, whether simulated checks detect five planted code errors, what a finite LD panel does to SuSiE, and what a wrong sample size does to both methods.
 
-**Results.** @@RESUMO@@
+**Results.** With effects drawn from the method's own prior, `coloc.abf` was calibrated wherever precision allowed a judgement. With two distinct causal variants at r² near 0.5, PP.H4 exceeded 0.9 in up to 12.7% of regions for `coloc.abf` and 6.8% for `coloc.susie`, above the pre-specified 5% limit. At r² near 0.95 the figures were 97.7% and 93.2%. Three simulated checks caught all five planted errors, but their false-alarm criterion was not confirmed. A 503-person panel met every SuSiE criterion. A 100-person panel produced false second signals in 57.2% of regions with a strong eQTL, while PP.H4 hardly changed. A wrong sample size moved at most 1.4% of regions across PP.H4 = 0.8.
 
-**Conclusions.** @@CONCLUSAO@@
+**Conclusions.** In this region, LD between candidate causal variants and the prior p12 decided whether a high PP.H4 could be trusted. Panels of 503 people and two-fold errors in sample size mattered little. The simulation covers one region and an idealized panel, so the rates should not be carried over to other data.
 
 ## 1. Introduction
 
@@ -46,11 +46,54 @@ Coverage was adequate if the lower 95% limit was at least 90%, both per region a
 
 ## 3. Results
 
-@@RESULTADOS@@
+**Agreement with theory and with R.** With effects drawn from the method's prior, the largest gap between mean PP.H4 and the observed fraction of H4 regions was 0.040. Of 60 bins, 34 were precise enough to judge and 26 were inconclusive. All 155 regions re-run in R in this part matched, with differences below 10⁻⁶.
+
+**False colocalization (H3).** Criterion 1 failed for both methods, always at r² near 0.5: in 33 of 150 cells for `coloc.abf` and 2 of 15 for `coloc.susie` (Table 1). It would have been met with p12 = 10⁻⁶. At r² of 0.8 and 0.95, outside the criterion, both methods often reported a shared variant where there were two.
+
+**Table 1.** Lowest and highest P(PP.H4 > 0.9) across cells with two distinct causal variants (%). `coloc.abf`: 50 cells per row, 2,000 regions each. `coloc.susie`: 5 cells per row, 650 regions each.
+
+| r² between causal variants | `coloc.abf`, p12 = 10⁻⁵ | `coloc.abf`, p12 = 10⁻⁶ | `coloc.susie`, p12 = 5×10⁻⁶ |
+|---|---|---|---|
+| 0 | 0.0–0.1 | 0.0–0.0 | 0.0–0.0 |
+| 0.2 | 0.0–1.2 | 0.0–0.1 | 0.0–0.2 |
+| 0.5 | 0.4–12.7 | 0.0–0.9 | 0.6–6.8 |
+| 0.8 (outside the criterion) | 1.7–66.0 | 0.0–6.7 | 6.8–46.5 |
+| 0.95 (outside the criterion) | 3.2–97.7 | 0.1–28.7 | 15.1–93.2 |
+
+**Power (H4).** `coloc.abf` had adequate power for PP.H4 > 0.8 (lower 95% limit of at least 80%) in 18 of 50 cells, exactly those with both λ ≥ 5. With λ = (4; 4) and n₂ = 2,156, a shared variant passed 0.8 in 42.6% of regions. With the same p12, P(PP.H4 > 0.8) differed relevantly between the methods in 10 of 31 cells, and `coloc.susie` was always the lower one.
+
+**Wrong prior.** When the true p12 was ten times smaller than the one used, regions with mean PP.H4 of 0.97–0.98 shared a causal variant only 82.5–83.1% of the time.
+
+**Planted errors (S1).** The smallest battery that caught all five errors had three checks and 1,600 regions per stratum: symmetry between null hypotheses and H1/H2 in `coloc.abf`, symmetry between H3 and H4 in `coloc.susie`, and coverage after allele matching. In fresh regions it caught each error in 100 of 100 runs. The false-alarm criterion was not confirmed: the correct code failed once in 100 (upper limit 5.4%, allowed 5%).
+Strong signals hid errors. With λ = (8; 8) and a shared variant, replacing √(1−r) by √r moved PP.H4 by no more than 0.01 in any of 1,000 regions. The repository's existing test suite caught four of the five errors and missed the allele error.
+
+**Panel LD (S3).** With the true LD, all 12 cell-by-trait combinations passed both criteria. The 503-person and 2,000-person panels also passed all 12. The 100-person panel failed 7 for false second signals and 8 for coverage (Table 2, Figure 1).
+PP.H4 hardly moved: the largest difference from the true LD in P(PP.H4 > 0.8) was 1.4 points. A small panel therefore damaged credible sets without a visible change in PP.H4. The susieR estimate of LD mismatch (`estimate_s_rss`) separated regions with and without a false second signal poorly (probability of a higher value 0.47–0.68, where 0.5 is chance).
+
+**Table 2.** Strong eQTL signal (λ₂ = 14.43), shared / distinct causal variants.
+
+| LD used by SuSiE | False second signal, % | Credible sets containing the causal variant, % |
+|---|---|---|
+| True matrix | 0.2 / 0.0 | 98.0 / 98.8 |
+| Panel, 2,000 people | 0.8 / 0.3 | 97.4 / 98.5 |
+| Panel, 503 people | 2.2 / 2.6 | 95.5 / 96.0 |
+| Panel, 100 people | 57.2 / 54.9 | 39.2 / 41.5 |
+
+![Panel size and SuSiE](../figuras/painel_ld.png)
+**Figure 1.** Methods simulation, eQTL trait, one shared causal variant. Labels in Portuguese; dashed lines are the pre-specified limits.
+
+**Wrong sample size (S4).** No comparison reached the 5% limit. The largest share of regions crossing PP.H4 = 0.8 was 1.4%, for `coloc.abf` with a doubled eQTL n and λ = (4; 4), an extra cell declared before the run. For `coloc.susie` the largest was 0.2%. In every comparison, 95% of regions moved by less than 0.06.
+Isolated exceptions exist: in 4 regions the wrong eQTL n made a credible set appear or vanish, and PP.H4 changed by up to 0.94. All 252 regions re-run in R for S3 and S4 matched.
 
 ## 4. Discussion
 
-@@DISCUSSAO@@
+**What limits PP.H4 here is LD and the prior.** Two distinct variants in high LD produce nearly the same z-score profile, and the default p12 favours the explanation with one variant. This agrees with earlier warnings about priors [5,6] and is a property of the model, not a code error. A smaller p12 lowers false colocalization and also lowers power, so it moves the trade-off without removing it. Reporting PP.H4 under more than one p12, with the LD between the lead variants of the two traits, would let readers judge this.
+
+**A high PP.H4 does not validate the credible sets.** With the 100-person panel, most credible sets for the strong eQTL did not contain the causal variant, and PP.H4 looked normal. Our result for 503 people is more favourable than the advice in [7] to avoid panels of that size. The two are not in conflict: we drew the panel from the study's own distribution, tested expected z-scores only up to 14.43 and used one region. With the strong eQTL, the upper limit for false second signals was already 4.2% against a limit of 5%.
+
+**Sample size mattered little in the range tested.** `coloc.abf` does not receive n when effects and standard errors are supplied. When n does enter, a two-fold error changed few classifications. This does not cover eQTL studies with a few hundred people or sample sizes that differ between variants, which are a known problem in meta-analysis [8].
+
+**Checking code needs weak signals.** Strong loci gave the right answer with a wrong Bayes factor, so reproducing one well-known colocalization is a poor test of an implementation. Symmetry identities and a coverage check, which any correct implementation satisfies, found the errors without a reference version. One planted error, the wrong default p12, was visible to only one check and set the size of the whole battery.
 
 ## 5. Limitations
 
@@ -69,7 +112,7 @@ Generalization is therefore limited. A PP.H4 from a real region cannot be correc
 
 **Pre-specification.** The plan and the S3/S4 details were fixed before the corresponding simulations. The extra run of the repository's test suite against the planted errors was added after phase 1 results were known and is descriptive.
 
-**Use of AI.** Claude (Anthropic) wrote the code and this draft under the direction of the repository owner. Automated tests recompute the numbers quoted here. References were looked up in PubMed and OpenAlex on 28 December 2026; most were read as abstracts only. No human has reviewed the draft.
+**Use of AI.** Claude (Anthropic) wrote the code and this draft under the direction of the repository owner. Automated tests recompute the numbers quoted here. References were looked up in PubMed and OpenAlex on 28 December 2026; they were read as abstracts or bibliographic records, not in full. No human has reviewed the draft.
 
 **Funding and conflicts of interest.** To be completed by the author.
 

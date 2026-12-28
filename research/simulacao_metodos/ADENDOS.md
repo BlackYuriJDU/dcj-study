@@ -75,3 +75,10 @@ Atalho em NumPy: 2 primeiras repetições de cada célula e matriz de S3 (48) co
 | A matriz verdadeira falha | O critério não é cumprido nem com o LD certo; relatar e olhar a diferença pareada, não culpar o painel |
 | n errado muda a classe em mais de 5% | Dizer qual n e em que λ; propor que o texto declare o n usado |
 | n errado não muda | Nesta faixa, o n não é o que decide o PP.H4; relatar com o mesmo destaque |
+
+## 28/12/2026, depois de rodar a fase 2
+
+- Nada mudou no desenho nem nos critérios. As 6 células de S3 e as 6 de S4 têm as 650 repetições. O código dos critérios (`resumo_fase2.py`) foi enviado ao GitHub antes de qualquer resultado ser visto.
+- A leitura segue a tabela de desfechos: "painel de 503 passa", "só o de 100 falha" e "n errado não muda".
+- **Conferência a mais, feita depois:** a variância do erro de cada painel simulado bate com a teoria, (1 − r²)²/(n − 1), e virou teste.
+- **Limite percebido depois:** S4 só usa eQTL com 2.000 a 8.000 pessoas. Não responde pelos eQTL com centenas de pessoas que aparecem em outras análises do repositório.

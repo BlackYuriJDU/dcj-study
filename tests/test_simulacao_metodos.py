@@ -2,6 +2,7 @@
 e sementes que reproduzem linhas versionadas. A simulação inteira não roda aqui."""
 import csv
 import hashlib
+import inspect
 import json
 import re
 import sys
@@ -19,9 +20,13 @@ SHA_PLANO = "b2e6fafa1f5d8690884f0e7ed595071f5fd970762b4bd2bbb9911e8eb247f937"
 sys.path.insert(0, str(SIM / "scripts"))
 import sim_comum as K  # noqa: E402
 import mutantes as M  # noqa: E402
+import numpy as np  # noqa: E402
 import resumo as R  # noqa: E402
+import resumo_fase2 as F  # noqa: E402
 import s2_abf  # noqa: E402
 import s2_susie  # noqa: E402
+import s3_painel  # noqa: E402
+import s4_n  # noqa: E402
 
 FAIXAS = ["0", "0.2", "0.5", "0.8", "0.95"]
 
@@ -294,3 +299,140 @@ def test_resumo_em_ingles_traz_os_mesmos_numeros(res):
                   f"reach {p(a['por_faixa']['0.95']['p90_max'])}% and {p(s['por_faixa']['0.95']['p90_max'])}%",
                   f"in {p(p42['taxa'])}% of regions", "82.5–83.1%", "26 of 60 bins"):
         assert frase in en, frase
+
+
+@pytest.fixture(scope="module")
+def res2():
+    return json.loads((RES / "resumo_fase2.json").read_text(encoding="utf-8"))
+
+
+def test_resumo_da_fase_2_e_o_que_as_tabelas_dao(res2):
+    novo = {"rotulo": "simulação de métodos", "s3": F.s3(), "s4": F.s4(), "conferencias": F.conferencias()}
+    assert json.loads(json.dumps(novo)) == res2
+    assert res2["s3"]["incompletas"] == res2["s4"]["incompletas"] == []
+    assert len(tsv("s3_painel.tsv")) == 6 * 650 * 4 and len(tsv("s4_n.tsv")) == 6 * 650
+
+
+def test_sementes_da_fase_2_reproduzem_as_tabelas():
+    """Uma repetição de S3 (LD verdadeiro e painel de 503) e uma de S4 refeitas com o código atual."""
+    velhas = {(r["hip"], r["cfg"], r["rep"], r["painel"]): r for r in tsv("s3_painel.tsv")}
+    for n in s3_painel.repeticao((3, 2, 2, 5), quais=(0, 2)):
+        v = velhas["3", "2", "5", str(n["painel"])]
+        assert (str(n["n_cs1"]), str(n["n_cs2"])) == (v["n_cs1"], v["n_cs2"])
+        assert (n["susie_h4"] == "") == (v["susie_h4"] == "")
+        assert float(v["susie_h4"] or 0) == pytest.approx(float(n["susie_h4"] or 0), abs=1e-6)
+    n = s4_n.repeticao((4, -1, 0, 3))[0]
+    v = next(r for r in tsv("s4_n.tsv") if (r["hip"], r["cfg"], r["rep"]) == ("4", "0", "3"))
+    for c in [x for x in v if x.endswith("_h4")]:
+        assert (n[c] == "") == (v[c] == "") and float(v[c] or 0) == pytest.approx(float(n[c] or 0), abs=1e-6)
+
+
+def test_painel_simulado_tem_o_erro_que_a_teoria_preve():
+    """Var(r amostral) = (1 − r²)²/(n − 1), na média dos pares."""
+    R0 = K.regiao().R
+    iu = np.triu_indices(len(R0), 1)
+    for k, n in ((1, 100), (2, 503), (3, 2000)):
+        e2 = np.mean([(s3_painel.matriz(4, -1, 2, i, k)[iu] - R0[iu]) ** 2 for i in range(8)], axis=0)
+        assert e2.mean() / ((1 - R0[iu] ** 2) ** 2 / (n - 1)).mean() == pytest.approx(1, abs=0.2)
+
+
+def test_coloc_abf_com_beta_e_ep_nao_usa_n():
+    """Com β e EP dados, nenhuma função do coloc.abf recebe tamanho de amostra."""
+    for f in (K.C.log_abf, K.C.combinar, K.C.coloc):
+        assert not {"n", "N", "n1", "n2", "n_eff"} & set(inspect.signature(f).parameters)
+
+
+def test_s3_no_relatorio(res2, rel):
+    s3 = res2["s3"]
+    cel = {(c["hip"], c["cfg"], c["painel"]): c for c in s3["celulas"]}
+    for p, nome in ((0, "LD verdadeiro"), (2000, "2.000"), (503, "503"), (100, "100")):
+        k = s3["criterio"][str(p)]
+        assert k["julgadas"] == 12 and k["adequada"] == (p != 100)
+        falso = [" e ".join(pct(cel[h, g, p]["tracos"]["2"]["dois_ou_falha"]["taxa"]) for h in (4, 3)) for g in range(3)]
+        cob = " e ".join(pct(cel[h, 2, p]["tracos"]["2"]["cobre_conjunto"]["taxa"]) for h in (4, 3))
+        assert (f"| {nome} | {len(k['falham_falso_sinal'])} | {len(k['falham_cobertura'])} | "
+                + " | ".join(f"{x}%" for x in (*falso, cob)) + " |") in rel
+    alto = max(cel[h, 2, 503]["tracos"]["2"]["dois_ou_falha"]["ic"][1] for h in (4, 3))
+    assert f"o IC do falso segundo sinal vai até {pct(alto)}%" in rel
+    dif = {c["painel"]: 0 for c in s3["celulas"]}
+    for c in s3["celulas"]:
+        assert not c["contra_verdadeira"]["p80"]["relevante"]
+        dif[c["painel"]] = max(dif[c["painel"]], abs(c["contra_verdadeira"]["p80"]["dif"]))
+    assert max(dif, key=dif.get) == 100 and f"é de {pct(dif[100]).rstrip('%')} ponto, com 100 pessoas" in rel
+    dg = {(c["painel"], c["cfg"], c["hip"], q): x["diagnostico"]["prob_maior"] for c in s3["celulas"]
+          for q, x in c["tracos"].items() if "diagnostico" in x}
+
+    def v(x):
+        return f"{x:.2f}".replace(".", ",")
+    assert f"Nas {len(dg)} combinações" in rel and f"fica entre {v(min(dg.values()))} e {v(max(dg.values()))}" in rel
+    assert [k for k in dg if k[0] == 503] == [(503, 2, 4, "2"), (503, 2, 3, "2")]
+    assert f"as duas comparações dão {v(dg[503, 2, 4, '2'])} e {v(dg[503, 2, 3, '2'])}" in rel
+    assert sum(x["falha"] for c in s3["celulas"] for x in c["tracos"].values()) == 1
+    assert "uma única falha em 31.200 ajustes" in rel and 2 * len(tsv("s3_painel.tsv")) == 31_200
+
+
+def test_s4_no_relatorio(res2, rel):
+    s4 = res2["s4"]
+    assert s4["controle_delta_max"] == 0 and s4["falhas"] == 0 and len(s4["celulas"]) == 42
+    assert not any(c["relevante"] for c in s4["celulas"]) and all(c["muda"]["ic"][1] < 0.05 for c in s4["celulas"])
+    linhas = [x.split(" | ") for x in rel.split("## S4. n errado")[1].splitlines() if x.startswith("| `coloc.")]
+    ordem = [("susie", v) for v in ("gwas_ef", "eqtl_meio", "eqtl_dobro")]
+    ordem += [("abf", v) for v in ("gwas_ef_phi", "gwas_total_05", "eqtl_meio", "eqtl_dobro")]
+    assert len(linhas) == len(ordem)
+    for ln, (m, v) in zip(linhas, ordem):
+        cs = [c for c in s4["celulas"] if (c["metodo"], c["n_errado"]) == (m, v)]
+        pior = [pct(max(c["muda"]["taxa"] for c in cs if c["extra"] == e)) for e in (False, True)]
+        assert ln[2:] == [f"{pior[0]}%", f"{pior[1]}% |"]
+    pior = max(c["muda"]["taxa"] for c in s4["celulas"])
+    assert f"No pior caso, {pct(pior)}% das regiões mudam de classe" in rel
+    assert max(c["delta_abs_p95"] for c in s4["celulas"]) < 0.06
+    salto = [r for r in tsv("s4_n.tsv") for v in ("eqtl_meio", "eqtl_dobro")
+             if abs(float(r[f"susie_{v}_h4"] or 0) - float(r["susie_certo_h4"] or 0)) > 0.05]
+    assert len(salto) == 4 and "Em 4 regiões" in rel
+    grande = max(c["delta_abs_max"] for c in s4["celulas"] if c["metodo"] == "susie")
+    assert f"mudou em até {grande:.2f}".replace(".", ",") in rel
+    o = res2["conferencias"]["oraculo_r"]
+    assert [(o[k]["conferem"], o[k]["n"]) for k in ("s3", "s4", "s4_abf")] == [(72, 72), (72, 72), (108, 108)]
+    assert max(x["delta_max"] for x in o.values()) < 5e-9 and "maior: 5×10⁻⁹" in rel
+    lib = res2["conferencias"]["lib_pura"]
+    assert (lib["mesmos_cs"], lib["n"]) == (48, 48) and lib["delta_max"] <= 1e-6
+
+
+def test_resumo_em_ingles_e_artigo_trazem_os_numeros_das_tabelas(res, res2):
+    """Rótulos obrigatórios do rascunho e números do resumo, dos resultados e da discussão."""
+    en = (SIM / "RELATORIO.en.md").read_text(encoding="utf-8")
+    art = (SIM / "artigo" / "manuscrito.md").read_text(encoding="utf-8")
+    assert art.startswith("> **Rascunho, não revisado por humano, não submeter.**") and "@@" not in art
+    assert "## 5. Limitations" in art and "**Use of AI.** Claude (Anthropic)" in art
+
+    def p(x):
+        return pct(x).replace(",", ".")
+
+    def faixa(d):
+        return f"{p(d['p90_min'])}–{p(d['p90_max'])}"
+    a, s = res["abf_grade"]["criterio1"], res["susie"]["criterio1"]["susie_5e6"]
+    for f in FAIXAS:
+        nome = f + (" (outside the criterion)" if f in ("0.8", "0.95") else "")
+        assert (f"| {nome} | {faixa(a['1e5']['por_faixa'][f])} | {faixa(a['1e6']['por_faixa'][f])} | "
+                f"{faixa(s['por_faixa'][f])} |") in art
+    cel = {(c["hip"], c["painel"]): c["tracos"]["2"] for c in res2["s3"]["celulas"] if c["cfg"] == 2}
+    for k, nome in ((0, "True matrix"), (2000, "Panel, 2,000 people"), (503, "Panel, 503 people"), (100, "Panel, 100 people")):
+        v = [" / ".join(p(cel[h, k][x]["taxa"]) for h in (4, 3)) for x in ("dois_ou_falha", "cobre_conjunto")]
+        assert f"| {nome} | {v[0]} | {v[1]} |" in art
+    k = res2["s3"]["criterio"]["100"]
+    assert f"failed {len(k['falham_falso_sinal'])} for false second signals and {len(k['falham_cobertura'])} for coverage" in art
+    falso, pior = p(cel[4, 100]["dois_ou_falha"]["taxa"]), p(max(c["muda"]["taxa"] for c in res2["s4"]["celulas"]))
+    for t in (en, art):
+        assert f"in {falso}% of regions" in t and f"at most {pior}% of regions across PP.H4 = 0.8" in t
+    sus = p(max(c["muda"]["taxa"] for c in res2["s4"]["celulas"] if c["metodo"] == "susie"))
+    dif = p(max(abs(c["contra_verdadeira"]["p80"]["dif"]) for c in res2["s3"]["celulas"]))
+    alto = p(max(cel[h, 503]["dois_ou_falha"]["ic"][1] for h in (4, 3)))
+    p42 = next(c for c in res["abf_grade"]["poder"]["1e5"] if (c["l1"], c["l2"], c["n2"]) == (4, 4, 2156))["p80"]
+    rele = [c for c in res["susie"]["celulas"] if c["5e6"]["pareada_80"]["relevante"]]
+    for frase in (f"For `coloc.susie` the largest was {sus}%", f"P(PP.H4 > 0.8) was {dif} points",
+                  f"was already {alto}% against a limit of 5%", f"passed 0.8 in {p(p42['taxa'])}% of regions",
+                  f"in {a['1e5']['falhas']} of {a['1e5']['celulas']} cells for `coloc.abf` and {s['falhas']} of {s['celulas']}",
+                  f"in {len(rele)} of {len(res['susie']['celulas'])} cells", "82.5–83.1%", "was 0.040", "All 155 regions",
+                  "All 252 regions", f"up to {p(a['1e5']['por_faixa']['0.5']['p90_max'])}% of regions for `coloc.abf` and "
+                  f"{p(s['por_faixa']['0.5']['p90_max'])}% for `coloc.susie`"):
+        assert frase in art, frase

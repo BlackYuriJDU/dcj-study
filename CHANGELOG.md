@@ -11,9 +11,9 @@
 
 ---
 
-## 2026-12-28 — Simulação de métodos, fase 1 (branch `sim/validacao-metodos`)
+## 2026-12-28 — Simulação de métodos, fases 1 e 2 (branch `sim/validacao-metodos`)
 
-- `research/simulacao_metodos/`: `coloc.abf` e `coloc.susie` em dados 100% sintéticos, com plano congelado por sha256 antes de simular. Fala do método, não da doença. A fase 2 (LD de painel, n errado) está no plano e espera o ok do autor.
+- `research/simulacao_metodos/`: `coloc.abf` e `coloc.susie` em dados 100% sintéticos, com plano congelado por sha256 antes de simular. Fala do método, não da doença. Os detalhes da fase 2 foram congelados antes de rodá-la.
 - Nenhum número publicado muda e `pipeline/` não foi tocado. Resultados e critérios que falharam: `RELATORIO.md` da pasta.
 - `verificacao/11-simulacao-metodos/`: perguntas e gabarito prontos; a conferência cega não foi rodada. `tests/test_metadados_citacao.py` passa a contar só pacotes com arquivo de resultado.
 - Lacuna achada: nenhum teste cobre a inversão de alelos de `no_painel` (correção de 23/12). Proposta em `research/simulacao_metodos/proposta_testes/`, fora do `make test`.
