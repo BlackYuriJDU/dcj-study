@@ -11,6 +11,13 @@
 
 ---
 
+## 2026-12-28 — Herdabilidade da sCJD: intercepto, escala e teto dos SNPs comuns
+
+- `research/teto_herdabilidade/`: LDSC próprio (igual ao pacote oficial) e modelo LDAK-Thin no GCST90001389. O h² publicado (0,26) só sai com intercepto fixo em 1; livre, é 0,041 (ep 0,040). A causa da inflação fica em aberto.
+- O teto com genética comum perfeita: 195 mil participantes no caso mais favorável do plano. Fecha a ressalva "não limitam" de `research/teto_prevencao/`, que recebeu a atualização nas duas línguas.
+- `FINDINGS.md`, `OPEN_QUESTIONS.md` (item 10), `research/README.md` e os três READMEs. Nenhum número anterior muda.
+- Aceite: `python -m pytest tests/test_teto_herdabilidade.py -q`.
+
 ## 2026-12-25 — v0.5.4 publicada: DOI de versão e registro do artigo do sulfatídeo
 
 - A release v0.5.4 saiu no GitHub (commit c57bf6e) e o Zenodo a arquivou com o DOI de versão 10.5281/zenodo.25620067 (lido na API do Zenodo). O DOI-conceito não muda.

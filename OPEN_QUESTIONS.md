@@ -31,6 +31,10 @@ Before you start on one, comment on its issue (or open one) so work is not dupli
 
 **7. Check a claim against the literature.** Point out any row of [`FINDINGS.md`](FINDINGS.md) that published work contradicts, already reports, or qualifies. A comment with the reference is enough.
 
+### For groups that hold the individual genotypes
+
+**10. Find out what inflates the sCJD GWAS.** In the public file, 80% of the χ² excess does not follow LD ([`research/teto_herdabilidade/`](research/teto_herdabilidade/RELATORIO.md)). Two checks that need individual data would separate technical confounding from heritability in low-LD SNPs: a GWAS of one control set against another, and the LD score intercept by imputation quality. Skills: access to the data, GWAS quality control.
+
 ### For developers
 
 **8. Triage the remaining automated review findings.** [Issue #6](https://github.com/BlackYuriJDU/dcj-study/issues/6) lists 26 findings from automated code review of the first pull request; the nine priority ones were fixed in #9, and some others have since been fixed in the code (for example, the median in `pipeline/lib/gwas_fonte.py` already averages the two middle values). For each remaining item, check the current code and either open a small pull request or comment why it no longer applies. Several touch the evidence gates (`corpus/validation/`) and the provenance scripts, which protect every published number. Skills: Python or JavaScript. Size: each item is small.
@@ -52,3 +56,4 @@ Antes de começar, comente na issue (ou abra uma). Toda análise nova começa po
 7. **Conferir uma afirmação do [`FINDINGS.md`](FINDINGS.md) contra a literatura.**
 8. **Triar os achados restantes da [issue #6](https://github.com/BlackYuriJDU/dcj-study/issues/6)** contra o código atual.
 9. **Traduzir para o inglês** os relatórios `research/onda2_stx6/RELATORIO.md` e `research/onda2_prnp/RELATORIO.md`.
+10. **Descobrir o que infla o GWAS da sCJD** (para quem tem os genótipos): 80% do excesso de χ² não acompanha o LD ([`research/teto_herdabilidade/`](research/teto_herdabilidade/RELATORIO.md)). Um GWAS entre conjuntos de controles e o intercepto por qualidade de imputação separariam confundimento técnico de herdabilidade em LD baixo.

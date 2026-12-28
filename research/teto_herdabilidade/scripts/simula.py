@@ -20,6 +20,8 @@ def efeitos(arq, l, maf, rng, R):
         b = rng.standard_normal((n, R), np.float32) * (rng.random((n, R), np.float32) < float(arq[7:]))
     else:
         b = rng.standard_normal((n, R), np.float32)
+        if arq.startswith('gama'):                  # emenda 2: variância por SNP proporcional a l^-g
+            b *= (np.maximum(l, 1) ** (-float(arq[4:]) / 2)).astype(np.float32)[:, None]
         if arq == 'ld_baixo':
             b *= np.sqrt((maf * (1 - maf)) ** .75 / np.maximum(l, 1)).astype(np.float32)[:, None]
     return b

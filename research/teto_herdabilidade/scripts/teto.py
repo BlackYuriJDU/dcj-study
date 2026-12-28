@@ -70,7 +70,11 @@ if __name__ == '__main__':
     z1 = H['estimadores']['E1_genoma']['h2'] / H['estimadores']['E1_genoma']['ep']
     out['D2'] = dict(mais_favoravel=fav, participantes_mais_favoravel=n_fav, participantes_E1_central=n_cen, z_E1=z1,
                      veredito='inviável mesmo com genética perfeita' if n_fav > CORTE else 'viável em princípio' if n_cen < CORTE and z1 >= 2 else 'indeterminado')
-    h2o = .26; P_ = P
+    # Estresse (emenda 2, posterior): se toda a inflação for herdabilidade em LD baixo (g = 1), h2 verdadeiro = 0,3737 reproduz E2;
+    # sup95 herda o erro relativo de E2. E o h2 que faria o ensaio caber no corte.
+    e2 = H['estimadores']['E2_sem_PRNP']; hs = .3737 * (1 + 1.96 * e2['ep'] / e2['h2'])
+    out['estresse'] = {'LD baixo g=1, central': dict(h2obs=.3737) | cenario(.3737 * k, f, r), 'LD baixo g=1, sup95': dict(h2obs=hs) | cenario(hs * k, f, r)}
+    out['h2obs_que_vira_D2'] = brentq(lambda h: tp.ensaio(topo(h * k, f, r, .01), INC65)['n_participantes'] - CORTE, .05, 2)
     out['D1'] = dict(h2obs_se_026_fosse_suscetibilidade=.26 / liab(1, P, 1/7000), chi2_medio_previsto=1 + N * (.26 / liab(1, P, 1/7000)) * H['estimadores']['E1_genoma']['l_medio'] / H['estimadores']['E1_genoma']['M'],
                      chi2_medio_observado=H['estimadores']['E1_genoma']['chi2_medio'], publicado_em_suscetibilidade={f'1/{round(1/K)}': liab(.26, P, K) for K in (1/5000, 1/7000, 1/10000)})
     # GWAS com controles ilimitados: n* = casos. Fração capturada = 1/(1 + Me/(n* s2))
@@ -86,6 +90,8 @@ if __name__ == '__main__':
     print('só 129', out['so_129']['auc'], out['so_129']['topos']['0.01'])
     for c, v in out['cenarios'].items():
         t = v['topos']; print(f"{c:11s} h2 {v['h2obs']:.3f} s2 {v['s2']:.2f} AUC {v['auc']:.2f} RR1% {t['0.01']['rr']:.2f} N {t['0.01']['participantes']:,.0f} | RR0,1% {t['0.001']['rr']:.1f} N {t['0.001']['participantes']:,.0f} genotipar {t['0.001']['a_genotipar']:,.0f} | h2l {out['suscetibilidade'][c]['1/7000']['h2l']:.3f} rr1 {out['suscetibilidade'][c]['1/7000']['rr1']:.1f}")
+    for c, v in out['estresse'].items(): print(c, round(v['h2obs'], 3), 's2', round(v['s2'], 2), 'RR1%', round(v['topos']['0.01']['rr'], 1), 'N', round(v['topos']['0.01']['participantes']))
+    print('h2obs que vira D2', out['h2obs_que_vira_D2'])
     print(out['D1']); print(out['D2'])
     for c, v in out['gwas'].items():
         print(c, {m: round(x['casos_para_metade']) for m, x in v.items()}, {n: (round(x['fracao'], 2), round(x['rr1'], 2), round(x['participantes'])) for n, x in v['60000']['por_casos'].items()})
