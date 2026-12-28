@@ -12,3 +12,14 @@ Esclarecimentos de implementação; nenhum critério muda.
 3. **Erro-padrão zero** numa verificação: reprova se a diferença passar de 10⁻⁹ em módulo.
 4. **Mutante que não toca a verificação** (por exemplo d em V1): o resultado é o da versão certa, por construção, e aparece assim na tabela.
 5. **Processos.** A máquina tem 4 núcleos, não 2. O resultado não depende disso.
+
+## 28/12/2026, depois de rodar a fase 1
+
+Nenhum critério, semente ou número de repetições mudou. O que se acrescentou depois de ver resultados:
+
+1. **Extra descritivo, fora do plano:** a suíte `tests/` rodada contra cada erro plantado (`scripts/extra_suite.py`, `resultados/extra_suite_atual.tsv`).
+2. **Confirmação da menor bateria:** 1 alarme falso em 100. O critério de alarme falso fica como não confirmado; nenhuma bateria extra foi rodada para tentar cumpri-lo.
+   O plano diz que verificação com alarme falso acima de 5% não entra na proposta. A taxa observada é 1%; é o IC (até 5,4%) que passa. A bateria entrou na proposta com semente fixa e esta ressalva.
+3. **Proposta de testes:** usa sementes próprias (bloco 10) e W próprio no gerador. A primeira versão lia W da biblioteca testada e não pegava o erro c.
+4. `scripts/comum.py` passou a se chamar `sim_comum.py`, porque já havia um módulo `comum` em `research/onda2_stx6/nota/`. O conteúdo é o mesmo.
+5. `tests/test_reprodutibilidade.py` ganhou a pasta de scripts desta simulação na lista de módulos locais.

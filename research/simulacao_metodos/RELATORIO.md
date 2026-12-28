@@ -1,0 +1,133 @@
+# Simulação de métodos: relatório da fase 1
+
+Simulação de métodos, com dados 100% sintéticos. Nada aqui diz se alguma colocalização publicada neste repositório é verdadeira, nem fala de doença, de gene ou de paciente.
+Plano congelado antes de simular: [`PLANO.md`](PLANO.md). Esclarecimentos posteriores: [`ADENDOS.md`](ADENDOS.md). Escrito com assistência de IA (Claude, Anthropic); não revisado por geneticista estatístico.
+
+## Em resumo
+
+1. **O código está coerente com a teoria e com o R.** Quando os efeitos vêm do próprio prior, o PP.H4 do `coloc.abf` é calibrado em todas as faixas com precisão para julgar. As 155 regiões conferidas no R (coloc 5.2.3, susieR 0.14.2) batem.
+2. **O critério de falsa colocalização falhou nos dois métodos.** Com duas causais distintas e r² perto de 0,5 entre elas, PP.H4 > 0,9 aparece em até 12,7% das regiões (`coloc.abf`) e 6,8% (`coloc.susie`). O limite era 5%.
+   Com r² perto de 0,95 chega a 97,7% e 93,2%: nessa situação PP.H4 alto não separa "mesma causal" de "duas causais em LD alto".
+3. **Três verificações simuladas pegam os cinco erros plantados**, mas o alarme falso não foi confirmado: 1 em 100 na versão certa, e o plano só aceitava 0.
+   A suíte atual não pega um dos cinco, o descarte das variantes com alelos trocados.
+
+## O que rodou
+
+| Bloco | Tamanho | Tempo (4 núcleos) |
+|---|---|---|
+| `coloc.abf` na grade de λ | 322 células × 2.000 regiões, 3 valores de p12 | 1 min 48 s |
+| `coloc.abf` sob o prior | 1 milhão de regiões | 2 min 22 s |
+| SuSiE-RSS + `coloc.susie` | 31 células × 650 regiões, nenhum erro de ajuste | 31 min 34 s |
+| Erros plantados: desvio | 19 células × 1.000, mais 600 regiões com SuSiE | 1 min 46 s |
+| Erros plantados: detecção e confirmação | 160 mil regiões por estrato, depois 160 mil novas nos estratos usados | 18 min 21 s |
+| Conferências (biblioteca sem atalho, R) | 62 e 155 regiões | menos de 1 min |
+
+Nenhuma célula ficou incompleta e nenhum número de repetições mudou. A rodada inteira levou 57 min.
+
+λ é o z esperado na variante causal (λ₁ no GWAS, λ₂ no eQTL) e n₂ é o tamanho do eQTL. H3 = causais distintas; H4 = a mesma causal. IC de 95%, Clopper-Pearson.
+
+## S2. Calibração
+
+### Causais distintas (H3): falsa colocalização
+
+**Critério 1 não cumprido nos dois métodos.** Ele exigia o limite superior do IC ≤ 5% em todas as células com r² 0, 0,2 e 0,5.
+
+- `coloc.abf`, p12 = 10⁻⁵: 33 de 150 células falham, todas com r² 0,5. Em 28 delas a própria estimativa passa de 5%; nas outras 5 só o IC passa.
+- `coloc.susie`, p12 = 5×10⁻⁶: 2 de 15 falham, as duas com r² 0,5 e λ (6; 6): 6,8% (IC 5,0 a 9,0) com n₂ = 2.156 e 4,0% (2,6 a 5,8) com n₂ = 4.000. Na segunda só o IC passa de 5%.
+- Com r² 0 e 0,2, todas as células passam: no máximo 1,2% no `coloc.abf` e 0,2% no `coloc.susie`. Sem sinal ou com sinal num traço só (H0, H1, H2), PP.H4 > 0,8 aparece em no máximo 0,2% das regiões do `coloc.abf`.
+
+Menor e maior P(PP.H4 > 0,9) entre as células do `coloc.abf` (50 por faixa de r²):
+
+| r² entre as causais | p12 = 10⁻⁵ | p12 = 5×10⁻⁶ | p12 = 10⁻⁶ |
+|---|---|---|---|
+| 0 | 0,0 a 0,1% | 0,0 a 0,1% | 0,0 a 0,0% |
+| 0,2 | 0,0 a 1,2% | 0,0 a 0,9% | 0,0 a 0,1% |
+| 0,5 | 0,4 a 12,7% | 0,2 a 7,7% | 0,0 a 0,9% |
+| 0,8 (fora do critério) | 1,7 a 66,0% | 1,0 a 49,5% | 0,0 a 6,7% |
+| 0,95 (fora do critério) | 3,2 a 97,7% | 2,1 a 94,1% | 0,1 a 28,7% |
+
+As taxas de r² 0,8 e 0,95 são limite do método, não erro de código: os dois sinais são quase o mesmo vetor, e o p12 padrão favorece a explicação com uma causal só.
+Com p12 = 10⁻⁶ o critério seria cumprido, com perda de poder (abaixo).
+
+![Colocalização falsa por r²](figuras/falsa_colocalizacao.png)
+
+### Mesma causal (H4): poder
+
+Poder adequado (critério 2: limite inferior do IC de P(PP.H4 > 0,8) ≥ 80%) no `coloc.abf`: 18 de 50 células com p12 = 10⁻⁵, 16 com 5×10⁻⁶ e 8 com 10⁻⁶. Com 10⁻⁵ são exatamente as células com os dois λ ≥ 5.
+Com λ (4; 4), n₂ = 2.156 e p12 = 10⁻⁵, uma causal comum só passa de 0,8 em 42,6% das regiões. **PP.H4 baixo com sinal fraco não é evidência de causais distintas.**
+
+![Poder do coloc.abf](figuras/poder_abf.png)
+
+### Os dois métodos nos mesmos dados
+
+Com o mesmo p12 (5×10⁻⁶), a diferença em P(PP.H4 > 0,8) é relevante (critério 4) em 10 das 31 células, e em todas o `coloc.susie` dá menos. Isso reduz os acertos e os erros juntos:
+
+| λ₁; λ₂; n₂ | Mesma causal: abf | Mesma causal: susie | r² 0,8: abf | r² 0,8: susie |
+|---|---|---|---|---|
+| 4; 4; 2.156 | 32,2% | 14,2% | 20,2% | 9,7% |
+| 6; 6; 2.156 | 96,0% | 84,9% | 67,2% | 62,0% |
+| 8; 8; 2.156 | 99,1% | 98,9% | 39,5% | 39,7% |
+| 6; 6; 4.000 | 96,6% | 87,2% | 67,7% | 62,0% |
+| 5,78; 14,43; 4.000 | 97,4% | 90,8% | 39,7% | 37,5% |
+
+O motivo provável é que o `coloc.susie` só responde quando os dois traços têm conjunto credível, o que com λ (4; 4) acontece em 15,7% das regiões H4. Com p12 = 10⁻⁶ nenhuma célula difere de forma relevante.
+O SuSiE não inventou segundo sinal: dois ou mais conjuntos em no máximo 0,6% das regiões de qualquer célula. Isso vale com o LD verdadeiro; o LD de painel é a fase 2.
+O conjunto credível contém a causal em 90,7% a 99,5% das vezes. As menores coberturas são de λ₂ = 4, só entre as regiões em que algum conjunto passou.
+
+### Efeitos sorteados do próprio prior (controle positivo)
+
+**Critério 3 cumprido.** Com o p12 do cálculo igual ao da mistura, a maior diferença entre PP.H4 médio e fração realmente H4 foi 0,040 (limite 0,05). Das 60 faixas (3 valores de p12, 2 de n₂), 34 têm precisão para julgar; **26 são inconclusivas**, quase todas no meio da escala.
+
+**Com o p12 errado deixa de valer.** Cálculo com 10⁻⁵ e mistura com 10⁻⁶: quando o PP.H4 médio é 0,97 a 0,98, só 82,5% (n₂ = 2.156) e 83,1% (n₂ = 4.000) das regiões têm causal comum. No meio da escala a diferença chega a 0,52.
+
+![Calibração sob o prior](figuras/calibracao_prior.png)
+
+## S1. Erros plantados
+
+Cada erro foi reposto em memória numa cópia do código real; `pipeline/` não foi tocado. "Menor n" é o menor número de regiões por estrato em que a verificação pega o erro com alarme falso aceitável, sem olhar a versão certa.
+
+| Erro | Efeito no PP.H4 com λ (8; 8): mediana em H4; em H3 com r² 0,8 | Pega sozinha (menor n) | Suíte atual (extra) |
+|---|---|---|---|
+| a: H4 com p1·p2·p12 | −0,99; −0,79 | V5 (25), V2 (100), V3 (200), V7 (400) | 56 testes falham |
+| b: √r no lugar de √(1−r) | 0,00; 0,00 | V1 (25), V4 (50), V7 (400) | 47 |
+| c: W = 0,0016 nos dois traços | 0,00; +0,12 | V1 (100), V7 (400), V2 (1.600) | 41 |
+| d: p12 = 10⁻⁵ no `coloc.susie` | +0,01; +0,07 | V3 (1.600) | 4 |
+| e: descarta alelos trocados | 0,00; +0,03 | V6 (50) | **0** |
+
+- **Sinal forte esconde erro.** Com λ (8; 8) e a mesma causal, o erro (b) não muda o PP.H4 em mais de 0,01 em nenhuma de 1.000 regiões. Conferir um PP.H4 publicado de um locus forte não prova que a fórmula está certa.
+- **(e) aumenta a falsa colocalização.** No `coloc.susie`, causais distintas com r² 0,8 passam de 0,8 em 68,7% das regiões contra 56,0% na versão certa (λ 6; 6) e em 54,7% contra 38,0% (λ 8; 8), com 150 regiões cada.
+- **(d) não é um erro que tenha ocorrido no código.** É a confusão entre os dois p12 padrão registrada em `verificacao/README.md` (pasta 04); não está em `CORRECOES.md`.
+
+**Menor bateria: V1 + V3 + V6, 1.600 regiões por estrato (9.600 no total).** Quem obriga a tantas regiões é (d), que só V3 vê. Dos 889 subconjuntos avaliados, 26 passam.
+Em regiões novas, a bateria pegou os cinco erros em 100 de 100 vezes. A versão certa reprovou **1 vez em 100** (IC até 5,4%, limite 5%), então o critério de alarme falso **não foi confirmado**.
+Com 100 baterias o plano só aceitava zero alarmes, o que exige sorte mesmo de uma bateria bem construída (o α nominal somado é 0,6%). Não rodei baterias extras depois de ver isso; seria escolher o tamanho pelo resultado.
+
+![Detecção por verificação](figuras/deteccao_erros.png)
+
+### Extra, fora do plano: a suíte atual pega esses erros?
+
+Rodei `tests/` contra cada erro, em cópias fora do repositório (`scripts/extra_suite.py`; sem os testes desta simulação e sem o que confere a contagem de testes nos READMEs). Quatro são pegos. **O erro (e) não é**: nenhum teste passa pela inversão de alelos de `no_painel`, corrigida em 23/12/2026. Os números publicados estão certos hoje; o que falta é a proteção.
+
+A proposta está em [`proposta_testes/bateria_minima.py`](proposta_testes/bateria_minima.py): dois testes instantâneos, (d) e (e), e a bateria com semente fixa (cerca de 10 s). A versão certa passa e os cinco erros reprovam.
+A primeira versão dela não pegava (c), porque o gerador lia W da mesma biblioteca com erro e os dois erravam juntos. O gerador agora tem o W próprio.
+
+## Conferências
+
+- **R:** 155 de 155 regiões com o mesmo número de conjuntos e |Δ PP| ≤ 10⁻⁶ (maior: 3×10⁻⁹).
+- **Atalho em NumPy:** 62 de 62 regiões refeitas com a biblioteca sem alteração dão os mesmos conjuntos (maior |Δ|: 4×10⁻⁹).
+- **Conferência cega:** pacote pronto em `verificacao/11-simulacao-metodos/`, ainda não rodado.
+
+## O que isto não permite concluir
+
+- Se uma colocalização real com PP.H4 alto é verdadeira. Isso depende do LD entre as causais possíveis e do p12 verdadeiro, e nenhum dos dois é observado.
+- A taxa de falsa colocalização "em geral". Ela depende de λ, r² e p12; aqui há uma região e um LD. As células não são ponderadas por quão comuns são.
+- Como os métodos se saem com LD de painel ou n errado (fase 2), com dois sinais por traço, ancestralidade misturada, amostra em comum ou causal fora das variantes analisadas.
+
+O gerador supõe z gaussiano e o LD certo, então os resultados do SuSiE são otimistas.
+
+## O que proponho
+
+1. Em PR separado: levar a proposta de testes para `tests/`, a começar pelo de `no_painel`.
+2. Ressalvas nos textos: o plano pedia propor uma se o critério 1 falhasse. O manuscrito principal (§4.6 e limitações), a nota STX6 e o artigo do sulfatídeo já dizem que LD alto e p12 pesam no PP.H4. Não vi falta nesses três; os outros textos não foram conferidos um a um.
+
+Nenhum número publicado muda por causa desta fase.

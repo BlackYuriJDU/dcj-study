@@ -18,6 +18,7 @@ A fase 2 (painel de LD diferente, n errado) está no plano e não foi rodada.
 sh research/simulacao_metodos/scripts/rodar.sh          # fase 1 inteira; retomável
 cd research/simulacao_metodos/scripts
 ../../../.venv/bin/python resumo.py && ../../../.venv/bin/python figuras.py
+../../../.venv/bin/python extra_suite.py                # extra: a suíte atual contra cada erro plantado
 ```
 
 As sementes são fixas e cada repetição tem a sua, então o resultado não depende da ordem nem do número de processos. Para refazer do zero, apague `resultados/` e `_cache/`.
