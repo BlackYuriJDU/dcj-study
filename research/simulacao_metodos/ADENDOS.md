@@ -34,3 +34,44 @@ Uma revisão automática da PR apontou falhas nos scripts. As confirmadas foram 
 4. **Célula incompleta** agora aparece no `resumo.json` e deixa o critério sem julgamento. Não há nenhuma.
 5. **Proposta de testes.** V6 usava as mesmas regiões H4 de V3 (8.000 no total). Passou a ter estrato próprio, como na bateria escolhida (9.600). A versão certa passa e os cinco erros reprovam, como antes.
 6. Número de repetições diferente do plano só roda em modo de teste (`SIM_FUMACA`).
+
+## 28/12/2026, detalhamento de S3 e S4, antes de rodar a fase 2
+
+O plano deixou o desenho fixado; aqui entram os detalhes. Só o tempo e o número de iterações de alguns ajustes foram vistos, com sementes de teste. Esta seção também é congelada por sha256.
+
+**Comum.** n₂ verdadeiro = 4.000. 650 repetições por célula. H4 e H3 com r² 0,5 ("[0,45; 0,55)"), gerador "Grade". Padrões do repositório: p12 = 5×10⁻⁶ no coloc.susie e 10⁻⁵ no coloc.abf.
+Blocos de sementes: 8 (z de S3), 12 (painéis de S3) e 9 (S4).
+**Falha de ajuste** = a biblioteca recusa (variância do prior grande demais) ou não converge em 10.000 iterações. A região fica no denominador, sem conjunto credível e sem colocalização, e a taxa de falha é relatada à parte.
+
+**S3. LD de painel**
+
+- Células: (λ₁; λ₂) = (6; 6), (8; 8) e (5,78; 14,43), em H4 e H3: 6 células. O 14,43 só existe no eQTL, por isso vem com a âncora 5,78.
+- Cada repetição ajusta os mesmos z com quatro matrizes: a verdadeira e a de painéis com 100, 503 e 2.000 pessoas. Um painel novo por repetição e tamanho, o mesmo para os dois traços. Correlação amostral pura, sem regularização, como no repositório.
+- **503 é o tamanho do painel que o repositório usa.** É a linha que responde à pergunta prática.
+- Os critérios são julgados em cada célula × traço (12 por matriz). Uma matriz só é "adequada" se as 12 passarem; o número de falhas é sempre dado.
+- **Cobertura**, medida de dois jeitos: por região (algum conjunto contém a causal, entre as regiões com conjunto) e por conjunto (fração dos conjuntos que contém a causal). O limite inferior do IC tem de ser ≥ 90% nos dois; o segundo cai quando há conjunto falso.
+- **Falso segundo sinal:** ≥ 2 conjuntos no traço. No critério, falha de ajuste conta como evento. Limite superior ≤ 5%: no máximo 21 em 650.
+- **PP.H4:** P(> 0,8) e P(> 0,9) no coloc.susie, com diferença pareada contra a matriz verdadeira. Relevante = pelo menos 5 pontos e IC que exclui 0, como no critério 4. O coloc.abf não usa LD e entra como referência.
+- Descritivo: tamanho dos conjuntos, e se o diagnóstico de discordância do repositório (`estimar_s_rss`) é maior nas regiões com falso segundo sinal.
+- **Expectativa, sem valor de critério:** o painel erra o z esperado em cerca de λ/√n_painel. Com λ = 14,43 isso dá 1,44 (100 pessoas), 0,64 (503) e 0,32 (2.000), então os sinais falsos devem se concentrar no eQTL forte.
+
+**S4. n errado**
+
+- Células: λ (6; 6) e (8; 8), em H4 e H3, com a matriz verdadeira. Extra decidido agora: λ (4; 4), onde o n deveria pesar mais. Não entra no critério, mas é relatado com o mesmo destaque.
+- **SuSiE-RSS + coloc.susie**, um n errado por vez: GWAS com 12.618 (efetivo) no lugar de 17.679; eQTL com 2.000 e com 8.000 no lugar de 4.000.
+- **coloc.abf com β e EP dados:** o n não entra na função. Não há o que simular; um teste confere a assinatura.
+- **coloc.abf com EP reconstruído** (z e frequência certos, V calculada pela fórmula com o n errado): GWAS com n efetivo e φ real (V 1,40 vez maior); GWAS com n total e φ = 0,5 (V 0,71 vez); eQTL com 2.000 e 8.000.
+  n efetivo com φ = 0,5 é o uso certo e dá a mesma V por álgebra: é o controle, |Δ PP| ≤ 10⁻⁹.
+- Métrica: fração das 650 em que a classe (PP.H4 > 0,8) muda em relação ao n certo, nos mesmos dados. **Relevante se passar de 5%**, como no plano; se o IC contiver 5%, isso é dito. Também: mediana, percentil 95 e máximo de |Δ PP.H4| e o sentido da mudança.
+
+**Conferências.** R (coloc 5.2.3, susieR 0.14.2): 3 primeiras repetições de cada célula, com as 4 matrizes em S3 (72) e com os 4 conjuntos de n em S4 (72). |Δ| ≤ 10⁻⁶ em PP.H3 e PP.H4 e o mesmo número de conjuntos, ou falha nos dois lados.
+Atalho em NumPy: 2 primeiras repetições de cada célula e matriz de S3 (48) com a biblioteca sem alteração, pela regra do plano.
+
+| Desfecho | Leitura e ação |
+|---|---|
+| Painel de 503 passa | No caso otimista, o tamanho do painel sozinho não estraga o SuSiE. Não cobre ancestralidade diferente nem vira evidência a favor de resultado publicado |
+| Painel de 503 falha | Dizer em que λ e quanto. Propor, em PR separado, ressalva nos textos que usam SuSiE com esse painel. Nenhum número publicado muda aqui |
+| Só o de 100 falha | Limite de tamanho de painel, a relatar |
+| A matriz verdadeira falha | O critério não é cumprido nem com o LD certo; relatar e olhar a diferença pareada, não culpar o painel |
+| n errado muda a classe em mais de 5% | Dizer qual n e em que λ; propor que o texto declare o n usado |
+| n errado não muda | Nesta faixa, o n não é o que decide o PP.H4; relatar com o mesmo destaque |

@@ -14,6 +14,7 @@ BASE = Path(__file__).resolve().parents[1]
 SIM = BASE / "research" / "simulacao_metodos"
 RES = SIM / "resultados"
 GABARITO = BASE / "verificacao" / "11-simulacao-metodos" / "GABARITO.md"
+SHA_FASE2 = "0b1e70430e2f50fca2f7df6b54eaf5f02d77660c059cc94ccd1851897fbd22ea"
 SHA_PLANO = "b2e6fafa1f5d8690884f0e7ed595071f5fd970762b4bd2bbb9911e8eb247f937"
 sys.path.insert(0, str(SIM / "scripts"))
 import sim_comum as K  # noqa: E402
@@ -48,6 +49,9 @@ def rel():
 def test_plano_congelado():
     """O PLANO.md não muda depois do congelamento; mudança entra como adendo datado em ADENDOS.md."""
     assert hashlib.sha256((SIM / "PLANO.md").read_bytes()).hexdigest() == SHA_PLANO
+    ad = (SIM / "ADENDOS.md").read_text(encoding="utf-8")
+    fase2 = ad.split("## 28/12/2026, detalhamento de S3 e S4, antes de rodar a fase 2\n")[1].split("\n## ")[0].strip()
+    assert hashlib.sha256(fase2.encode()).hexdigest() == SHA_FASE2
 
 
 def test_resumo_e_o_que_as_tabelas_dao(res):
