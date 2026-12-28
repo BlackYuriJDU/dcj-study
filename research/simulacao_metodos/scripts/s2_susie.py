@@ -8,6 +8,7 @@ CONFIG = ((6.0, 6.0, 0), (8.0, 8.0, 0), (4.0, 4.0, 0), (6.0, 6.0, 1), (5.78, 14.
 CHAVE = ("hip", "faixa", "cfg", "rep")
 PPS = tuple(f"{m}_{h}_{p}" for p in ("1e5", "5e6", "1e6") for m in ("susie", "abf") for h in ("h3", "h4"))
 CAMPOS = (*CHAVE, "c1", "c2", "r2", "n_cs1", "n_cs2", "causal_cs1", "causal_cs2", "niter1", "niter2", "erro", *PPS)
+CAMPOS_LIB = (*CAMPOS, "cs_iguais")
 CELULAS = [(h, f, g) for g in range(5) for h, f in ((4, -1), *((3, f) for f in range(5)))] + [(0, -1, 0)]
 
 
@@ -42,6 +43,7 @@ def repeticao(t, rapido=True):
         if f:
             r[f"susie_h3_{nome}"], r[f"susie_h4_{nome}"] = melhor(*f, p12)
     if f:
+        r["_cs"] = [fit["sets"]["cs"] for fit in f]
         for q, (fit, c) in enumerate(zip(f, (c1, c2)), 1):
             cs = fit["sets"]["cs"]
             r[f"n_cs{q}"], r[f"causal_cs{q}"], r[f"niter{q}"] = len(cs), int(any(c in s for s in cs)), fit["niter"]
@@ -49,12 +51,29 @@ def repeticao(t, rapido=True):
 
 
 def repeticao_lib(t):
-    return repeticao(t, rapido=False)
+    """A mesma repetição com a lib sem o atalho; cs_iguais compara os conjuntos variante a variante."""
+    r = repeticao(t, rapido=False)[0]
+    return [{**r, "cs_iguais": int(r.get("_cs") == repeticao(t)[0].get("_cs"))}]
+
+
+def conferir():
+    """PLANO.md: |Δ PP| ≤ 1e-6 e os mesmos conjuntos, senão o bloco B não vale com o atalho."""
+    feito = K.ler_tsv(K.executar("s2_susie_lib_pura", CAMPOS_LIB, CHAVE, [(*c, r) for c in CELULAS for r in (0, 1)],
+                                 repeticao_lib))
+    bloco = {tuple(r[c] for c in CHAVE): r for r in K.ler_tsv(K.RESULTADOS / "s2_susie.tsv")}
+    ruins = []
+    for r in feito:
+        m = bloco[tuple(r[c] for c in CHAVE)]
+        dif = [abs(float(r[c]) - float(m[c])) if r[c] and m[c] else float(r[c] != m[c]) for c in PPS]
+        if max(dif) > 1e-6 or r["cs_iguais"] != "1":
+            ruins.append([r[c] for c in CHAVE])
+    if ruins:
+        sys.exit(f"o atalho não confere em {ruins}: refaça o bloco B com rapido=False")
 
 
 if __name__ == "__main__":
-    arg = sys.argv[1] if len(sys.argv) > 1 else "650"
-    if arg == "conferir":                      # as 2 primeiras de cada célula com a lib sem o atalho
-        K.executar("s2_susie_lib_pura", CAMPOS, CHAVE, [(*c, r) for c in CELULAS for r in (0, 1)], repeticao_lib)
+    if sys.argv[1:] == ["conferir"]:           # as 2 primeiras de cada célula com a lib sem o atalho
+        conferir()
     else:
-        K.executar("s2_susie", CAMPOS, CHAVE, [(*c, r) for c in CELULAS for r in range(int(arg))], repeticao)
+        n = K.pedido(sys.argv[1] if len(sys.argv) > 1 else None, 650)
+        K.executar("s2_susie", CAMPOS, CHAVE, [(*c, r) for c in CELULAS for r in range(n)], repeticao)

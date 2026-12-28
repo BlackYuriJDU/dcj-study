@@ -3,6 +3,7 @@ e sementes que reproduzem linhas versionadas. A simulação inteira não roda aq
 import csv
 import hashlib
 import json
+import re
 import sys
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
@@ -166,6 +167,10 @@ def test_menor_bateria(rel):
     conf = {r["versao"]: r for r in tsv("s1_confirmacao.tsv") if r["verificacao"] == "V1+V3+V6"}
     assert all(conf[v]["reprovou"] == "100" for v in "abcde") and conf["certo"]["reprovou"] == "1"
     assert float(conf["certo"]["ic_sup"]) > 0.05 and "**não foi confirmado**" in rel
+    ad = " ".join((SIM / "ADENDOS.md").read_text(encoding="utf-8").split())
+    sup = pct(float(conf["certo"]["ic_sup"]))
+    assert f"{conf['certo']['reprovou']} alarme falso em {conf['certo']['baterias']}" in ad and f"(até {sup}%)" in ad
+    assert f"IC até {sup}%" in rel
 
 
 def test_conferencias_e_erro_e(res, rel):
@@ -178,11 +183,31 @@ def test_conferencias_e_erro_e(res, rel):
             f"{pct(b['mut_80']['taxa'])}% contra {pct(b['certo_80']['taxa'])}%") in rel
 
 
+def test_executor_retoma_sem_tarefa_pela_metade(tmp_path, monkeypatch):
+    """Arquivo cortado no meio de uma tarefa de duas linhas: a retomada refaz a tarefa inteira."""
+    monkeypatch.setattr(K, "RESULTADOS", tmp_path)
+    tarefas = [(k,) for k in range(4)]
+    inteiro = K.executar("t", ("k", "i"), ("k",), tarefas, _duas_linhas, 1).read_text()
+    assert len(inteiro.splitlines()) == 9
+    (tmp_path / "t.tsv").write_text("k\ti\tfim\n2\t0\t+\n2\t1\t.\n0\t0\t+\n0\t")
+    assert K.executar("t", ("k", "i"), ("k",), tarefas, _duas_linhas, 1).read_text() == inteiro
+
+
+def _duas_linhas(t):
+    return [{"k": t[0], "i": i} for i in (0, 1)]
+
+
+def secao(txt, titulo):
+    """Trecho entre um título (ou marcador) e o próximo do mesmo tipo."""
+    return re.split(r"\n(?=## |p12 = |\(a\) mistura|\(b\) mistura)", txt.split(titulo, 1)[1])[0]
+
+
 def test_gabarito_cego_vem_das_tabelas():
-    txt = GABARITO.read_text(encoding="utf-8")
+    inteiro = GABARITO.read_text(encoding="utf-8")
     g = {(float(r["p12"]), float(r["lambda1"]), r["hip"], int(r["faixa"])): r for r in tsv("s2_abf_grade.tsv")
          if r["lambda1"] == r["lambda2"] and r["n2"] == "2156"}
-    for p12 in (1e-5, 1e-6):
+    for p12, rot in ((1e-5, "p12 = 10⁻⁵\n"), (1e-6, "p12 = 10⁻⁶\n")):
+        txt = secao(inteiro, rot)
         for lam in (4, 6, 8):
             for h, f in [("3", i) for i in range(5)] + [("4", -1)]:
                 r = g[p12, lam, h, f]
@@ -193,6 +218,41 @@ def test_gabarito_cego_vem_das_tabelas():
                     cel.append(f"{pct(x / n)} ({pct(lo)}–{pct(hi)})")
                 nome = "H4" if h == "4" else "H3, r² " + FAIXAS[f].replace(".", ",")
                 assert f"| {lam} | {nome} | {cel[0]} | {cel[1]} |" in txt
+
+
+def test_gabarito_prompts_2_a_4(res):
+    txt = GABARITO.read_text(encoding="utf-8")
+
+    def ic(c):
+        return [100 * c["taxa"], 100 * c["ic"][0], 100 * c["ic"][1]]
+    p2 = secao(txt, "## Prompt 2")
+    n = 0
+    for c in res["susie"]["celulas"]:
+        if c["cfg"] in (0, 1) and c["hip"] in (3, 4) and c["faixa"] in (None, "0.5", "0.8", "0.95"):
+            m, d = c["5e6"], c["5e6"]["pareada_80"]
+            nome = "H4" if c["hip"] == 4 else "H3, r² " + c["faixa"].replace(".", ",")
+            ln = next(x for x in p2.splitlines() if x.startswith(f"| {c['l1']:.0f} | {nome} | "))
+            lidas = [float(x.replace(",", ".")) for x in re.findall(r"-?\d+,\d", ln.split(nome)[1])]
+            espera = [*ic(m["susie"]["p80"]), *ic(m["susie"]["p90"]), *ic(m["abf"]["p80"]), *ic(m["abf"]["p90"]),
+                      100 * c["ambos_cs"]["taxa"], *ic({"taxa": d["dif"], "ic": d["ic"]})]
+            assert lidas == pytest.approx(espera, abs=0.056)
+            n += 1
+    assert n == 8
+    for rot, ver in (("(a) mistura", "1e5"), ("(b) mistura", "1e6")):
+        lidas = [[float(x.replace(",", ".")) for x in ln.strip("| ").split(" | ")]
+                 for ln in secao(txt, rot).splitlines() if ln.startswith("| 0,")]
+        bins = res["abf_prior"][f"4000|metodo=1e5|verdade={ver}"]["bins"]
+        assert len(lidas) == len(bins) == 10
+        for a, b in zip(lidas, bins):
+            assert a == pytest.approx([b["previsto"], b["observado"], b["meia_ic"]], abs=0.00051)
+    des = {(r["mutante"], r["hip"], r["faixa"]): r for r in tsv("s1_desvio.tsv") if r["cfg"] == "2"}
+    p4 = secao(txt, "## Prompt 4")
+    for v in "abcde":
+        ln = next(x for x in p4.splitlines() if x.startswith(f"| {v} | "))
+        lidas = [float(x.replace(",", ".")) for x in ln.strip("| ").split(" | ")[1:]]
+        r4, r3 = des[v, "4", "-1"], des[v, "3", "3"]
+        assert lidas == pytest.approx([float(r4["delta_mediana"]), int(r4["fora_001"]) / 1000,
+                                       float(r3["delta_mediana"]), int(r3["fora_001"]) / 1000], abs=0.00051)
 
 
 def test_tabela_dos_erros_plantados(rel):

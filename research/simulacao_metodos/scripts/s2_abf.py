@@ -1,9 +1,8 @@
 """S2, bloco A: coloc.abf na grade de λ (PLANO.md). Uma linha por célula e p12. Uso: python s2_abf.py [repetições]"""
 import sys
 
+import sim_comum as K  # antes do NumPy: fixa o BLAS em 1 thread
 import numpy as np
-
-import sim_comum as K
 
 CAMPOS = ("hip", "faixa", "i1", "i2", "in2", "lambda1", "lambda2", "n2", "r2_medio", "p12", "n", "x80", "x90",
           "media_h3", "media_h4", "mediana_h4", "bins_n", "bins_soma")
@@ -44,5 +43,5 @@ def celula(t):
 
 
 if __name__ == "__main__":
-    nrep = int(sys.argv[1]) if len(sys.argv) > 1 else 2000
+    nrep = K.pedido(sys.argv[1] if len(sys.argv) > 1 else None, 2000)
     K.executar("s2_abf_grade", CAMPOS, CHAVE, [(*c, nrep) for c in celulas()], celula)

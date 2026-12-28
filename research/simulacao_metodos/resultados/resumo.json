@@ -6334,6 +6334,7 @@
     ]
    }
   },
+  "incompletas": [],
   "curva_mistura": {
    "1e5": [
     {
@@ -8572,6 +8573,7 @@
   }
  },
  "susie": {
+  "incompletas": [],
   "celulas": [
    {
     "hip": 4,

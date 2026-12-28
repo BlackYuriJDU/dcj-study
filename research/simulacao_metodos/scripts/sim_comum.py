@@ -146,43 +146,59 @@ def ler_tsv(p):
         return list(csv.DictReader(fh, delimiter="\t"))
 
 
-def executar(nome, campos, chave, tarefas, funcao, proc=PROC):
-    """Roda `funcao(tarefa)` → [linhas] em paralelo e acrescenta a resultados/<nome>.tsv.
-
-    Retomável: a tarefa cuja chave já está no arquivo não roda de novo. `chave` são as colunas que a
-    identificam; tarefa = tupla cujos primeiros elementos são esses valores. No fim o arquivo é reescrito em
-    ordem, então o conteúdo não depende da ordem nem do número de processos."""
-    destino = RESULTADOS / f"{nome}.tsv"
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    linhas = []
-    if destino.exists():
-        linhas = [r for r in ler_tsv(destino) if None not in r and None not in r.values() and r["fim"] == "."]
-    feitas = {tuple(r[c] for c in chave) for r in linhas}
-    cab = [*campos, "fim"]                     # "fim" marca linha completa (queda no meio da escrita)
-    falta = [t for t in tarefas if tuple(map(fmt, t[:len(chave)])) not in feitas]
-    print(f"{nome}: {len(tarefas)} tarefas, {len(falta)} a fazer, {proc} processos", flush=True)
-    t0 = time.time()
-    with open(destino, "w", encoding="utf-8", newline="") as fh:
-        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
-        w.writerow(cab)
-        w.writerows([r[c] for c in cab] for r in linhas)
-        fh.flush()
-        if falta:
-            with Pool(proc, initializer=_inicio) as pool:
-                for k, novas in enumerate(pool.imap_unordered(funcao, falta), 1):
-                    w.writerows([*(fmt(r[c]) for c in campos), "."] for r in novas)
-                    fh.flush()
-                    if k % max(1, len(falta) // 20) == 0:
-                        print(f"  {k}/{len(falta)} em {time.time() - t0:.0f} s", flush=True)
-    ordem = {tuple(map(fmt, t[:len(chave)])): i for i, t in enumerate(tarefas)}
-    linhas = [r for r in ler_tsv(destino) if tuple(r[c] for c in chave) in ordem]
-    linhas.sort(key=lambda r: ordem[tuple(r[c] for c in chave)])
+def _troca(destino, cab, linhas):
+    """Grava num arquivo ao lado e troca de uma vez: queda no meio não apaga o que já existia."""
     tmp = destino.with_suffix(".tmp")
     with open(tmp, "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh, delimiter="\t", lineterminator="\n")
         w.writerow(cab)
         w.writerows([r[c] for c in cab] for r in linhas)
     os.replace(tmp, destino)
+
+
+def pedido(arg, plano):
+    """Tamanho pedido na linha de comando. Fora da fumaça só vale o do plano: teste curto não vira resultado."""
+    n = int(arg) if arg else plano
+    if n != plano and not FUMACA:
+        sys.exit(f"o plano fixa {plano}; para testar com {n}, use SIM_FUMACA=<pasta>")
+    return n
+
+
+def executar(nome, campos, chave, tarefas, funcao, proc=PROC):
+    """Roda `funcao(tarefa)` → [linhas] em paralelo e acrescenta a resultados/<nome>.tsv.
+
+    Retomável: a tarefa cuja chave já está completa no arquivo não roda de novo. `chave` são as colunas que a
+    identificam; tarefa = tupla cujos primeiros elementos são esses valores. Durante a rodada só a última linha de
+    cada tarefa leva fim = "."; queda no meio da escrita descarta a tarefa inteira na retomada. No fim o arquivo é
+    reescrito em ordem, então o conteúdo não depende da ordem nem do número de processos."""
+    destino = RESULTADOS / f"{nome}.tsv"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    linhas = []
+    if destino.exists():
+        velhas = ler_tsv(destino)
+        if velhas and set(velhas[0]) - {None} != {*campos, "fim"}:
+            sys.exit(f"{destino} tem outras colunas: apague-o antes de rodar de novo")
+        linhas = [r for r in velhas if None not in r and None not in r.values() and r["fim"] in (".", "+")]
+    feitas = {tuple(r[c] for c in chave) for r in linhas if r["fim"] == "."}
+    linhas = [r for r in linhas if tuple(r[c] for c in chave) in feitas]
+    cab = [*campos, "fim"]
+    falta = [t for t in tarefas if tuple(map(fmt, t[:len(chave)])) not in feitas]
+    print(f"{nome}: {len(tarefas)} tarefas, {len(falta)} a fazer, {proc} processos", flush=True)
+    t0 = time.time()
+    _troca(destino, cab, linhas)               # o que já estava pronto nunca fica só na memória
+    with open(destino, "a", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+        if falta:
+            with Pool(proc, initializer=_inicio) as pool:
+                for k, novas in enumerate(pool.imap_unordered(funcao, falta), 1):
+                    w.writerows([*(fmt(r[c]) for c in campos), "." if r is novas[-1] else "+"] for r in novas)
+                    fh.flush()
+                    if k % max(1, len(falta) // 20) == 0:
+                        print(f"  {k}/{len(falta)} em {time.time() - t0:.0f} s", flush=True)
+    ordem = {tuple(map(fmt, t[:len(chave)])): i for i, t in enumerate(tarefas)}
+    linhas = [r for r in ler_tsv(destino) if tuple(r[c] for c in chave) in ordem]
+    linhas.sort(key=lambda r: ordem[tuple(r[c] for c in chave)])
+    _troca(destino, cab, [{**r, "fim": "."} for r in linhas])
     print(f"{nome}: pronto, {len(linhas)} linhas, {time.time() - t0:.0f} s", flush=True)
     return destino
 

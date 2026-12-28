@@ -9,7 +9,7 @@ import sim_comum as K  # noqa: E402
 
 AZUL, LARANJA, VERDE, TINTA, CINZA, GRADE = "#257de0", "#f47230", "#00b894", "#191919", "#666666", "#e6e6e6"
 FAIXAS = ["0", "0.2", "0.5", "0.8", "0.95"]
-DEST = K.RESULTADOS.parent / "figuras"
+DEST = (K.RESULTADOS if K.FUMACA else K.RESULTADOS.parent) / "figuras"
 plt.rcParams.update({"font.size": 9, "text.color": TINTA, "axes.labelcolor": CINZA, "xtick.color": CINZA,
                      "ytick.color": CINZA, "axes.edgecolor": "#bdbdbd", "axes.spines.top": False,
                      "axes.spines.right": False, "axes.grid": True, "grid.color": GRADE, "grid.linewidth": 0.7,
@@ -26,7 +26,7 @@ def salva(fig, nome, titulo, topo):
     fig.text(0.01, 0.008, "Simulação de métodos: dados 100% sintéticos. Não descreve doença, gene ou paciente.",
              color=CINZA, fontsize=7.5)
     fig.tight_layout(rect=(0, 0.03, 1, topo))
-    DEST.mkdir(exist_ok=True)
+    DEST.mkdir(parents=True, exist_ok=True)
     fig.savefig(DEST / nome, dpi=180, metadata={"Software": None})
     plt.close(fig)
 

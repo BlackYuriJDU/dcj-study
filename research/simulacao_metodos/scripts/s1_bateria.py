@@ -10,10 +10,9 @@ import json
 import sys
 from multiprocessing import Pool
 
+import sim_comum as K  # antes do NumPy: fixa o BLAS em 1 thread
 import numpy as np
 from scipy.stats import binom, norm
-
-import sim_comum as K
 import mutantes as M
 
 VERSOES = ("certo", "a", "b", "c", "d", "e", "v0.4")
@@ -185,7 +184,8 @@ def avaliar():
 def confirmar():
     esc = json.loads((K.RESULTADOS / "s1_escolha.json").read_text())["escolhida"]
     if esc is None:
-        sys.exit("nenhuma bateria aceita: nada a confirmar")
+        print("nenhuma bateria aceita: nada a confirmar")
+        return
     n, m, sub = esc["n"], esc["baterias"], esc["verificacoes"]
     est = [ESTRATOS.index(e) for e in ESTRATOS if e in {e for q in sub for e in USA[q]}]
     gerar(5, n * m, est)

@@ -31,8 +31,11 @@ def exportar():
 
 def conferir():
     meu = {tuple(r[c] for c in B.CHAVE): r for r in K.ler_tsv(K.RESULTADOS / "s2_susie.tsv")}
-    saida = []
-    for r in K.ler_tsv(PASTA / "saida_R.tsv"):
+    saida, r_ = [], K.ler_tsv(PASTA / "saida_R.tsv")
+    chaves = [tuple(r[c] for c in B.CHAVE) for r in r_]
+    if sorted(chaves) != sorted(tuple(map(str, (*c, rep))) for c in B.CELULAS for rep in range(N_REP)):
+        raise SystemExit(f"saída do R incompleta ou repetida: {len(chaves)} linhas, {len(set(chaves))} regiões")
+    for r in r_:
         m = meu[tuple(r[c] for c in B.CHAVE)]
         d_abf = max(abs(float(r[f"abf_h{h}"]) - float(m[f"abf_h{h}_1e5"])) for h in (3, 4))
         vazio = r["susie_h4"] in ("NA", "") and m["susie_h4_5e6"] == ""

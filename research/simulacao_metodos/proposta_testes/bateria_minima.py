@@ -3,7 +3,7 @@
 Para adotar, copie para tests/test_bateria_simulada.py em PR próprio. Para rodar daqui:
     python -m pytest research/simulacao_metodos/proposta_testes/bateria_minima.py -q
 Os dois primeiros são determinísticos e instantâneos. O último é a bateria V1 + V3 + V6 do PLANO.md, com 1.600 regiões
-por estrato e semente fixa (cerca de 10 segundos).
+em cada um dos seis estratos (9.600) e semente fixa (cerca de 10 segundos).
 """
 import math
 import sys
@@ -72,11 +72,15 @@ def _causal_no_conjunto(reg, rng, c, z1, z2):
 def test_bateria_simulada_v1_v3_v6():
     reg = K.Regiao()
     abf, sus, acertos = {}, {}, 0
+    for i in range(N):                         # V6 tem estrato próprio, como na bateria do PLANO.md
+        rng = K.rng_de(BLOCO, 5, i)
+        c, _, z1, z2 = reg.prior(rng, 4, N2)
+        acertos += _causal_no_conjunto(reg, rng, c, z1, z2)
     for h in range(5):
         abf[h], sus[h] = [], []
         for i in range(N):
             rng = K.rng_de(BLOCO, h, i)
-            c, _, z1, z2 = reg.prior(rng, h, N2)
+            _, _, z1, z2 = reg.prior(rng, h, N2)
             t1, t2 = reg.tracos(z1, z2, N2)
             l1, l2 = K.lbf(t1, K.C.prior_w("cc")), K.lbf(t2, K.C.prior_w("quant"))
             if h <= 2:
@@ -86,8 +90,6 @@ def test_bateria_simulada_v1_v3_v6():
                 w1, w2 = _lbf(t1, W1), _lbf(t2, W2)
                 f = [{"p": reg.p, "sets": {"cs_index": [0]}, "lbf_variable": [x]} for x in (w1, w2)]
                 sus[h].append(K.S.coloc_susie(*f)[0]["pp"])
-            if h == 4:
-                acertos += _causal_no_conjunto(reg, rng, c, z1, z2)
     pi, pis = K.pi_priori(reg.p, 1e-5), K.pi_priori(reg.p, 5e-6)
     for k in (1, 2):
         z = _simetria([x[k] for x in abf[0]], [x[0] for x in abf[k]], pi[0], pi[k])

@@ -8,11 +8,18 @@ from collections import defaultdict
 import numpy as np
 
 import sim_comum as K
-from s2_susie import CONFIG
+import s2_abf
+import s2_prior
+from s2_susie import CELULAS, CONFIG
 
 FAIXA = [f[0] for f in K.FAIXAS]
 TODOS = (1e-5, 5e-6, 1e-6)
 SUF = {1e-5: "1e5", 5e-6: "5e6", 1e-6: "1e6"}
+
+
+def incompletas(feito, esperado):
+    """Células com número de regiões diferente do plano: [chave, feitas, esperadas]. Critério nelas não é julgado."""
+    return [[*map(str, k), feito.get(k, 0), n] for k, n in esperado.items() if feito.get(k, 0) != n]
 
 
 def r4(x):
@@ -52,6 +59,8 @@ def criterio1(celulas):
 def grade():
     out = {"H0": [], "H1_H2": {}, "criterio1": {}, "poder": {}, "criterio2": {}}
     t = K.ler_tsv(K.RESULTADOS / "s2_abf_grade.tsv")
+    out["incompletas"] = incompletas({(*(int(r[c]) for c in s2_abf.CHAVE), float(r["p12"])): int(r["n"]) for r in t},
+                                     {(*c, p): 2000 for c in s2_abf.celulas() for p in TODOS})
     for p12 in TODOS:
         g = [r for r in t if float(r["p12"]) == p12]
 
@@ -68,6 +77,8 @@ def grade():
         out["H1_H2"][s] = {h: {"p80_max": max(int(r["x80"]) / int(r["n"]) for r in g if r["hip"] == h)}
                            for h in ("1", "2")}
         out["H0"] += [{"p12": s, **cel(r)} for r in g if r["hip"] == "0"]
+        if out["incompletas"]:
+            out["criterio1"][s]["calibrado"] = None
     out["curva_mistura"] = {s: curva_mistura_abf(t, p) for p, s in SUF.items()}
     return out
 
@@ -100,6 +111,9 @@ def prior():
         s[k] += np.array([float(x) for x in r["bins_soma"].split(",")])
         soma[k] += np.array([float(x) for x in r["soma_pp"].split(",")])
         tot[k] += int(r["n"])
+    falta = incompletas(tot, {(n2, p, h): s2_prior.REGIOES[h] for n2 in K.N2 for p in TODOS for h in range(5)})
+    if falta:
+        return {"incompletas": falta}
     out = {}
     for n2 in K.N2:
         for met in TODOS:
@@ -118,15 +132,17 @@ def prior():
                     ep = math.sqrt(B[b] ** 2 * vA[b] + A[b] ** 2 * vB[b]) / T ** 2
                     d = A[b] / T - prev[b] / T
                     bins.append({"faixa": b, "previsto": r4(prev[b] / T), "observado": r4(A[b] / T),
-                                 "meia_ic": r4(1.96 * ep), "dif": r4(d), "precisa": bool(1.96 * ep <= 0.05),
+                                 "meia_ic": r4(1.96 * ep), "dif": d, "precisa": bool(1.96 * ep <= 0.05),
                                  "n": int(sum(n[n2, met, h][b] for h in range(5)))})
                 prec = [b for b in bins if b["precisa"]]
                 out[f"{n2}|metodo={SUF[met]}|verdade={SUF[ver]}"] = {
                     "bins": bins, "precisas": len(prec), "inconclusivas": len(bins) - len(prec),
-                    "maior_dif": max((abs(b["dif"]) for b in prec), default=None),
+                    "maior_dif": r4(max(abs(b["dif"]) for b in prec)) if prec else None,
                     "calibrado": bool(prec) and all(abs(b["dif"]) <= 0.05 for b in prec),
                     "media_pp": [r4(sum(w[h] * soma[n2, met, h][k] for h in range(5))) for k in range(5)],
                     "pi": [r4(x) for x in pi]}
+                for b in bins:                 # arredonda só depois de aplicar o critério
+                    b["dif"] = r4(b["dif"])
     return out
 
 
@@ -134,6 +150,7 @@ def susie():
     cel = defaultdict(list)
     for r in K.ler_tsv(K.RESULTADOS / "s2_susie.tsv"):
         cel[int(r["hip"]), int(r["faixa"]), int(r["cfg"])].append(r)
+    falta = incompletas({k: len(v) for k, v in cel.items()}, dict.fromkeys(CELULAS, 650))
     linhas, erros = [], 0
     for (h, f, g), rs in cel.items():
         l1, l2, k = CONFIG[g]
@@ -158,8 +175,9 @@ def susie():
         linhas.append(d)
 
     def crit(met, s):
-        return criterio1([{"faixa": c["faixa"], "l1": c["l1"], "l2": c["l2"], "n2": c["n2"], **c[s][met]}
-                          for c in linhas if c["hip"] == 3])
+        r = criterio1([{"faixa": c["faixa"], "l1": c["l1"], "l2": c["l2"], "n2": c["n2"], **c[s][met]}
+                       for c in linhas if c["hip"] == 3])
+        return {**r, "calibrado": None} if falta else r
     curva = {}
     for met, s in (("susie", "5e6"), ("abf", "5e6")):
         ac = {3: [np.zeros(10), np.zeros(10)], 4: [np.zeros(10), np.zeros(10)]}
@@ -170,7 +188,7 @@ def susie():
                 ac[h][0] += np.bincount(b, minlength=10)
                 ac[h][1] += np.bincount(b, x, 10)
         curva[met] = _curva(*ac[4], *ac[3])
-    return {"celulas": linhas, "erros": erros, "criterio1": {f"{m}_{s}": crit(m, s) for m in ("susie", "abf")
+    return {"incompletas": falta, "celulas": linhas, "erros": erros, "criterio1": {f"{m}_{s}": crit(m, s) for m in ("susie", "abf")
                                                             for s in SUF.values()},
             "relevantes": {s: [[c["hip"], c["faixa"], c["cfg"]] for c in linhas if c[s]["pareada_80"]["relevante"]]
                            for s in SUF.values()}, "curva_mistura_com_cs": curva}
@@ -185,7 +203,7 @@ def conferencias():
         for c in r:
             if c.startswith("susie_h") and (r[c] or m[c]):
                 dmax = max(dmax, abs(float(r[c]) - float(m[c])))
-        cs += all(r[c] == m[c] for c in ("n_cs1", "n_cs2", "causal_cs1", "causal_cs2"))
+        cs += int(r["cs_iguais"])              # comparados variante a variante em s2_susie.repeticao_lib
     o = K.ler_tsv(K.RESULTADOS / "oraculo_r.tsv")
     return {"lib_pura": {"n": len(puro), "delta_max": dmax, "mesmos_cs": cs},
             "oraculo_r": {"n": len(o), "conferem": sum(int(r["confere"]) for r in o),

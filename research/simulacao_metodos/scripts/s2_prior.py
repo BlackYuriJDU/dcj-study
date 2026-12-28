@@ -2,9 +2,8 @@
 Uso: python s2_prior.py [divisor do número de regiões, para teste]"""
 import sys
 
+import sim_comum as K  # antes do NumPy: fixa o BLAS em 1 thread
 import numpy as np
-
-import sim_comum as K
 
 CAMPOS = ("in2", "hip", "lote", "n2", "p12", "n", "soma_pp", "bins_n", "bins_soma")
 CHAVE = ("in2", "hip", "lote")
@@ -32,7 +31,7 @@ def lote(t):
 
 
 if __name__ == "__main__":
-    div = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+    div = K.pedido(sys.argv[1] if len(sys.argv) > 1 else None, 1)
     tam = LOTE // div
     K.executar("s2_prior", CAMPOS, CHAVE,
                [(k, h, q, tam) for k in (0, 1) for h in range(5) for q in range(REGIOES[h] // LOTE)], lote)

@@ -2,9 +2,8 @@
 Uso: python s1_desvio.py [repetições] | python s1_desvio.py susie [repetições]"""
 import sys
 
+import sim_comum as K  # antes do NumPy: fixa o BLAS em 1 thread
 import numpy as np
-
-import sim_comum as K
 import mutantes as M
 
 N2 = 4_000
@@ -70,9 +69,9 @@ def rep_susie(t):
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["susie"]:
-        n = int(sys.argv[2]) if len(sys.argv) > 2 else 150
+        n = K.pedido(sys.argv[2] if len(sys.argv) > 2 else None, 150)
         K.executar("s1_desvio_susie", CAMPOS_S, CHAVE_S,
                    [(h, f, g, r) for g in (1, 2) for h, f in ((4, -1), (3, 3)) for r in range(n)], rep_susie)
     else:
-        n = int(sys.argv[1]) if len(sys.argv) > 1 else 1000
+        n = K.pedido(sys.argv[1] if len(sys.argv) > 1 else None, 1000)
         K.executar("s1_desvio", CAMPOS, CHAVE, [(*c, n) for c in CELS], celula)

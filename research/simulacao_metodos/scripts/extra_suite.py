@@ -28,9 +28,12 @@ def rodar(v, pasta):
         if txt.count(velho) != 1:
             raise SystemExit(f"{v}: trecho não aparece exatamente uma vez")
         p.write_text(txt.replace(velho, novo), encoding="utf-8")
-    s = subprocess.run([sys.executable, "-m", "pytest", "tests/", "-q", "-p", "no:cacheprovider", "--tb=no", "-rfE",
+    p = subprocess.run([sys.executable, "-m", "pytest", "tests/", "-q", "-p", "no:cacheprovider", "--tb=no", "-rfE",
                         "--ignore=tests/test_simulacao_metodos.py",
-                        "--ignore=tests/test_docs_i18n.py"], cwd=raiz, capture_output=True, text=True).stdout
+                        "--ignore=tests/test_docs_i18n.py"], cwd=raiz, capture_output=True, text=True)
+    s = p.stdout
+    if p.returncode not in (0, 1) or not re.search(r"\d+ passed.* in ", s):     # 1 = rodou até o fim, com falhas
+        raise SystemExit(f"{v}: pytest não terminou (código {p.returncode})\n{s[-500:]}\n{p.stderr[-500:]}")
     conta = {q: int((re.search(rf"(\d+) {q}", s.splitlines()[-1]) or [0, 0])[1]) for q in ("failed", "passed", "error")}
     return v, conta["passed"], conta["failed"] + conta["error"], re.findall(r"^(?:FAILED|ERROR) (\S+)", s, re.M)
 
