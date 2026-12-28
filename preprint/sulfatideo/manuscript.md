@@ -2,7 +2,9 @@
 
 **Arthur Araújo da Silva**: Independent Researcher, Brazil. ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
 
-*Preprint, version 1, 2026-12-25. Not peer-reviewed. Licence: CC BY 4.0.*
+Correspondence: arthur@lithofoundation.org
+
+*Preprint, version 2, 2026-12-28. Not peer-reviewed. Licence: CC BY 4.0. The only change from [version 1](https://doi.org/10.5281/zenodo.25620074) (2026-12-25) is the correspondence address.*
 
 > **Independent data-organization initiative.** This work uses only publicly deposited, anonymized
 > summary statistics. It involves no patient-identifiable data and makes no clinical claim.

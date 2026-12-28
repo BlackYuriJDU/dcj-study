@@ -11,6 +11,13 @@
 
 ---
 
+## 2026-12-28 — Artigo do sulfatídeo, versão 2: e-mail de contato
+
+- `preprint/sulfatideo/`: entra o e-mail de contato que o PCI Genomics pede no PDF. Nenhum resultado, número ou outra frase muda.
+- Zenodo: versão 2 em 10.5281/zenodo.25705923, no lugar da 1 (25620074), que continua acessível. O PDF é o versionado aqui
+  (md5 64ca14b81e93788c082cdd0e8ff17d14): mudar o texto pede outra versão lá. `REVIEW.md` e `REVISAO.md` apontam para ela.
+- Aceite: `python -m pytest tests/test_sulfatideo_cerebro.py tests/test_textos.py -q` e `make corpus`.
+
 ## 2026-12-28 — Artigo STX6 × mieloides, versão 2: a segunda sonda do microarray
 
 - O Fairfax mede STX6 com duas sondas e só uma tinha sido usada, sem aviso (`CORRECOES.md`). Plano G (`research/onda2_stx6/nota/PLANO_G.md`), scripts `g_*`, dados em
