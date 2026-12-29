@@ -28,6 +28,11 @@
 - `FINDINGS.md`, `OPEN_QUESTIONS.md` (item 10), `research/README.md` e os três READMEs. Nenhum número anterior muda.
 - Aceite: `python -m pytest tests/test_teto_herdabilidade.py -q`.
 
+## 2026-12-28 — Testes contra erros já corrigidos
+
+- `tests/test_bateria_simulada.py`: a inversão de alelos de `no_painel` (`CORRECOES.md`, 23/12), que nenhum teste cobria; os p12 padrão dos dois métodos; e a calibração em desenho equilibrado, com 1.000 regiões 100% sintéticas e semente fixa, proposta pela conferência cega da simulação de métodos. Só testes: nenhum número muda.
+- Aceite: `python -m pytest tests/test_bateria_simulada.py -q`.
+
 ## 2026-12-28 — Artigo STX6 × mieloides, versão 2: a segunda sonda do microarray
 
 - O Fairfax mede STX6 com duas sondas e só uma tinha sido usada, sem aviso (`CORRECOES.md`). Plano G (`research/onda2_stx6/nota/PLANO_G.md`), scripts `g_*`, dados em
