@@ -1,0 +1,340 @@
+{
+ "condicoes": [
+  {
+   "cenario": "E1 central",
+   "anos": 5,
+   "topo": 0.01,
+   "hr": 0.5,
+   "participantes": 824640.0855842364,
+   "genotipar": 82464008.55842364
+  },
+  {
+   "cenario": "E1 central",
+   "anos": 5,
+   "topo": 0.01,
+   "hr": 0.7,
+   "participantes": 2747973.2349005933,
+   "genotipar": 274797323.4900593
+  },
+  {
+   "cenario": "E1 central",
+   "anos": 5,
+   "topo": 0.001,
+   "hr": 0.5,
+   "participantes": 573460.1769203969,
+   "genotipar": 573460176.9203968
+  },
+  {
+   "cenario": "E1 central",
+   "anos": 5,
+   "topo": 0.001,
+   "hr": 0.7,
+   "participantes": 1910958.7867562342,
+   "genotipar": 1910958786.7562342
+  },
+  {
+   "cenario": "E1 central",
+   "anos": 10,
+   "topo": 0.01,
+   "hr": 0.5,
+   "participantes": 412320.0427921182,
+   "genotipar": 41232004.27921182
+  },
+  {
+   "cenario": "E1 central",
+   "anos": 10,
+   "topo": 0.01,
+   "hr": 0.7,
+   "participantes": 1373986.6174502966,
+   "genotipar": 137398661.74502966
+  },
+  {
+   "cenario": "E1 central",
+   "anos": 10,
+   "topo": 0.001,
+   "hr": 0.5,
+   "participantes": 286730.0884601984,
+   "genotipar": 286730088.4601984
+  },
+  {
+   "cenario": "E1 central",
+   "anos": 10,
+   "topo": 0.001,
+   "hr": 0.7,
+   "participantes": 955479.3933781171,
+   "genotipar": 955479393.3781171
+  },
+  {
+   "cenario": "E1 sup95",
+   "anos": 5,
+   "topo": 0.01,
+   "hr": 0.5,
+   "participantes": 434765.9617174349,
+   "genotipar": 43476596.17174349
+  },
+  {
+   "cenario": "E1 sup95",
+   "anos": 5,
+   "topo": 0.01,
+   "hr": 0.7,
+   "participantes": 1448783.8356764999,
+   "genotipar": 144878383.56765
+  },
+  {
+   "cenario": "E1 sup95",
+   "anos": 5,
+   "topo": 0.001,
+   "hr": 0.5,
+   "participantes": 238503.85192264078,
+   "genotipar": 238503851.92264077
+  },
+  {
+   "cenario": "E1 sup95",
+   "anos": 5,
+   "topo": 0.001,
+   "hr": 0.7,
+   "participantes": 794773.6387805786,
+   "genotipar": 794773638.7805786
+  },
+  {
+   "cenario": "E1 sup95",
+   "anos": 10,
+   "topo": 0.01,
+   "hr": 0.5,
+   "participantes": 217382.98085871746,
+   "genotipar": 21738298.085871745
+  },
+  {
+   "cenario": "E1 sup95",
+   "anos": 10,
+   "topo": 0.01,
+   "hr": 0.7,
+   "participantes": 724391.9178382499,
+   "genotipar": 72439191.783825
+  },
+  {
+   "cenario": "E1 sup95",
+   "anos": 10,
+   "topo": 0.001,
+   "hr": 0.5,
+   "participantes": 119251.92596132039,
+   "genotipar": 119251925.96132039
+  },
+  {
+   "cenario": "E1 sup95",
+   "anos": 10,
+   "topo": 0.001,
+   "hr": 0.7,
+   "participantes": 397386.8193902893,
+   "genotipar": 397386819.3902893
+  },
+  {
+   "cenario": "E4 central",
+   "anos": 5,
+   "topo": 0.01,
+   "hr": 0.5,
+   "participantes": 229276.56780782944,
+   "genotipar": 22927656.780782945
+  },
+  {
+   "cenario": "E4 central",
+   "anos": 5,
+   "topo": 0.01,
+   "hr": 0.7,
+   "participantes": 764025.2793185709,
+   "genotipar": 76402527.93185708
+  },
+  {
+   "cenario": "E4 central",
+   "anos": 5,
+   "topo": 0.001,
+   "hr": 0.5,
+   "participantes": 96868.09778653126,
+   "genotipar": 96868097.78653125
+  },
+  {
+   "cenario": "E4 central",
+   "anos": 5,
+   "topo": 0.001,
+   "hr": 0.7,
+   "participantes": 322796.50806027924,
+   "genotipar": 322796508.06027925
+  },
+  {
+   "cenario": "E4 central",
+   "anos": 10,
+   "topo": 0.01,
+   "hr": 0.5,
+   "participantes": 114638.28390391472,
+   "genotipar": 11463828.390391473
+  },
+  {
+   "cenario": "E4 central",
+   "anos": 10,
+   "topo": 0.01,
+   "hr": 0.7,
+   "participantes": 382012.6396592854,
+   "genotipar": 38201263.96592854
+  },
+  {
+   "cenario": "E4 central",
+   "anos": 10,
+   "topo": 0.001,
+   "hr": 0.5,
+   "participantes": 48434.04889326563,
+   "genotipar": 48434048.89326563
+  },
+  {
+   "cenario": "E4 central",
+   "anos": 10,
+   "topo": 0.001,
+   "hr": 0.7,
+   "participantes": 161398.25403013962,
+   "genotipar": 161398254.03013963
+  },
+  {
+   "cenario": "E4 sup95",
+   "anos": 5,
+   "topo": 0.01,
+   "hr": 0.5,
+   "participantes": 194707.06040804516,
+   "genotipar": 19470706.040804517
+  },
+  {
+   "cenario": "E4 sup95",
+   "anos": 5,
+   "topo": 0.01,
+   "hr": 0.7,
+   "participantes": 648828.2585346454,
+   "genotipar": 64882825.853464544
+  },
+  {
+   "cenario": "E4 sup95",
+   "anos": 5,
+   "topo": 0.001,
+   "hr": 0.5,
+   "participantes": 76541.84106479921,
+   "genotipar": 76541841.0647992
+  },
+  {
+   "cenario": "E4 sup95",
+   "anos": 5,
+   "topo": 0.001,
+   "hr": 0.7,
+   "participantes": 255062.7046550453,
+   "genotipar": 255062704.6550453
+  },
+  {
+   "cenario": "E4 sup95",
+   "anos": 10,
+   "topo": 0.01,
+   "hr": 0.5,
+   "participantes": 97353.53020402258,
+   "genotipar": 9735353.020402258
+  },
+  {
+   "cenario": "E4 sup95",
+   "anos": 10,
+   "topo": 0.01,
+   "hr": 0.7,
+   "participantes": 324414.1292673227,
+   "genotipar": 32441412.926732272
+  },
+  {
+   "cenario": "E4 sup95",
+   "anos": 10,
+   "topo": 0.001,
+   "hr": 0.5,
+   "participantes": 38270.92053239961,
+   "genotipar": 38270920.5323996
+  },
+  {
+   "cenario": "E4 sup95",
+   "anos": 10,
+   "topo": 0.001,
+   "hr": 0.7,
+   "participantes": 127531.35232752265,
+   "genotipar": 127531352.32752265
+  }
+ ],
+ "ldsc_018": {
+  "N total": {
+   "h2_livre": 0.04097944559673523,
+   "ep": 0.040306420249217954,
+   "intercepto": 1.0159140290806525,
+   "eps_do_estimado": 5.272517073661282,
+   "h2_acima_do_livre_em_ep": 3.4490920687991915
+  },
+  "N efetivo 4NP(1-P)": {
+   "h2_livre": 0.05741585210904595,
+   "ep": 0.056472883670698665,
+   "intercepto": 1.0330912004665953,
+   "eps_do_estimado": 3.3182381736151334,
+   "h2_acima_do_livre_em_ep": 2.1706727180032006
+  }
+ },
+ "fracao_intercepto": {
+  "valor": 0.8003142683318614,
+  "ic95": [
+   0.5788548669697565,
+   1.0217736696939663
+  ]
+ },
+ "suscetibilidade": {
+  "loci3": 0.017349827925700816,
+  "so129": 0.015874566199553065,
+  "publicado": {
+   "0.18": {
+    "1/5000": 0.07023066094244666,
+    "1/7000": 0.06725972107110167,
+    "1/10000": 0.06436570523197872
+   },
+   "0.24": {
+    "1/5000": 0.09364088125659556,
+    "1/7000": 0.08967962809480222,
+    "1/10000": 0.08582094030930497
+   },
+   "0.26": {
+    "1/5000": 0.10144428802797853,
+    "1/7000": 0.09715293043603576,
+    "1/10000": 0.0929726853350804
+   }
+  },
+  "curva": [
+   {
+    "R2": 0.02,
+    "rr1": 3.626483375452352,
+    "participantes": 958139.7276707743
+   },
+   {
+    "R2": 0.05,
+    "rr1": 6.729337696229276,
+    "participantes": 516347.6631148281
+   },
+   {
+    "R2": 0.1,
+    "rr1": 12.344351098843891,
+    "participantes": 281479.17747445864
+   },
+   {
+    "R2": 0.2,
+    "rr1": 25.44074316875742,
+    "participantes": 136579.256773662
+   },
+   {
+    "R2": 0.3,
+    "rr1": 40.37186641539141,
+    "participantes": 86066.81093232337
+   },
+   {
+    "R2": 0.5,
+    "rr1": 71.41477596373718,
+    "participantes": 48654.88614741116
+   }
+  ],
+  "R2_para_100_mil": {
+   "5": 0.263349392687455,
+   "10": 0.1405236929495398
+  }
+ }
+}

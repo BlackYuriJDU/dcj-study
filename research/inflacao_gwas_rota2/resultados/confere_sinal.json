@@ -1,0 +1,40 @@
+{
+ "europeus": 503,
+ "limiares": {
+  "r": 0.9,
+  "z": 2.0,
+  "maf_max": 0.4,
+  "janela": 200000
+ },
+ "ate_a_posicao": 47821299,
+ "arquivos": {
+  "GCST90435377": {
+   "snps": 3400,
+   "pares": 37373,
+   "pares_em_que_as_leituras_divergem": 1111,
+   "regioes_de_1Mb": 46,
+   "concordancia": {
+    "effect_allele": 0.970272656730795,
+    "alelo_menor": 1.0
+   },
+   "efeito_e_o_alelo_maior": 0.17823529411764705,
+   "frequencia_depositada_max": 0.429193,
+   "dif_mediana_da_frequencia_do_effect_allele": 0.009567736580516892,
+   "dif_mediana_da_frequencia_do_menor": 0.007799180318091466
+  },
+  "GCST90435378": {
+   "snps": 2464,
+   "pares": 18941,
+   "pares_em_que_as_leituras_divergem": 1434,
+   "regioes_de_1Mb": 45,
+   "concordancia": {
+    "effect_allele": 0.9242912201045351,
+    "alelo_menor": 1.0
+   },
+   "efeito_e_o_alelo_maior": 0.19237012987012986,
+   "frequencia_depositada_max": 0.425307,
+   "dif_mediana_da_frequencia_do_effect_allele": 0.010120276640159027,
+   "dif_mediana_da_frequencia_do_menor": 0.00851151958250497
+  }
+ }
+}

@@ -25,7 +25,7 @@ REPO = "https://github.com/BlackYuriJDU/dcj-study"
 TSV = "pipeline/data/stx6_crosscheck_input.tsv"
 FORMATO = 1  # sobe quando o site precisar mudar para ler o arquivo
 CAMPOS = ("short", "title", "plain", "number", "caveat")
-TIPOS = ("reproduction", "extension", "hypothesis", "reanalysis", "correction")
+TIPOS = ("reproduction", "extension", "hypothesis", "reanalysis", "correction", "descriptive")
 
 
 def ler(rel, base=BASE):
