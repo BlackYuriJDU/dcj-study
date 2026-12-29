@@ -139,7 +139,7 @@ def grafico_stx6(commit, base=BASE):
             "n": len(variantes), "variants": variantes}
 
 
-def gerar(commit, base=BASE):
+def gerar(commit, data, base=BASE):
     textos = json.loads(ler("site/achados.json", base))
     findings = ler("FINDINGS.md", base)
     linhas = linhas_findings(findings)
@@ -163,6 +163,7 @@ def gerar(commit, base=BASE):
     return {
         "formato": FORMATO,
         "commit": commit,
+        "data": data,
         "versao": achar(r"^version: (v[\d.]+)$", cff, "CITATION.cff").group(1),
         "data_da_versao": achar(r'^date-released: "(\d{4}-\d\d-\d\d)"$', cff, "CITATION.cff").group(1),
         "doi": achar(r"^doi: (\S+)$", cff, "CITATION.cff").group(1),
@@ -197,9 +198,9 @@ def main(argv=None):
     try:
         if args.revisei:
             marcar_revisados(args.revisei)
-        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=BASE, text=True,
-                                capture_output=True, check=True).stdout.strip()
-        dados = gerar(commit)
+        commit, data = subprocess.run(["git", "show", "-s", "--format=%H %cs", "HEAD"], cwd=BASE, text=True,
+                                      capture_output=True, check=True).stdout.split()
+        dados = gerar(commit, data)
     except ValueError as e:
         print(e, file=sys.stderr)
         return 1

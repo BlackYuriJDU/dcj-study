@@ -81,7 +81,7 @@ def test_ingles_e_portugues_tem_os_mesmos_numeros():
 
 
 def test_dados_gerados_batem_com_o_repositorio():
-    d = G.gerar("0" * 40)
+    d = G.gerar("0" * 40, "2026-12-29")
     cff = (BASE / "CITATION.cff").read_text(encoding="utf-8")
     assert f"version: {d['versao']}\n" in cff and f'date-released: "{d["data_da_versao"]}"' in cff
     assert f"NUCLEO_ESPERADO = {d['testes']}\n" in (BASE / "tests/test_docs_i18n.py").read_text(encoding="utf-8")
