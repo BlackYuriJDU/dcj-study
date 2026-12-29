@@ -11,6 +11,11 @@
 
 ---
 
+## 2026-12-29 — Verificação diária do site
+
+- `site/confere_site.sh` e `.github/workflows/confere-site.yml`: uma vez por dia, comparam o commit em lithofoundation.org/versao.json com o da branch `site-dados`. Se o site ficou para trás, pedem nova montagem e falham se não resolver. Sem o segredo `VERCEL_DEPLOY_HOOK`, só avisam.
+- Aceite: `python -m pytest tests/test_site_dados.py -q`.
+
 ## 2026-12-29 — Dados do site gerados da pesquisa
 
 - `site/`: `achados.json` traz o texto de cada linha do `FINDINGS.md` para leigos, em inglês e português; `gera_dados.py` junta esses textos com os números do repositório; o CI grava o resultado na branch `site-dados` depois dos testes verdes na `main`. Nenhum número publicado muda.

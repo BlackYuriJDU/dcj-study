@@ -9,6 +9,7 @@ A cada push na `main`, depois dos testes verdes, o CI (`dados-do-site` em `.gith
 | `achados.json` | O texto de cada linha do `FINDINGS.md`, em inglês e português, e os nomes das conferências cegas |
 | `gera_dados.py` | Junta os textos com os números do repositório |
 | `publica_dados.sh` | Grava o resultado na branch `site-dados`, sem trocar dados novos por antigos |
+| `confere_site.sh` | Uma vez por dia (`confere-site.yml`), compara o site no ar com a `site-dados`; se ficou para trás, pede nova montagem e falha se não resolver |
 
 ## Quando uma linha do `FINDINGS.md` muda
 

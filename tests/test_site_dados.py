@@ -5,6 +5,8 @@ import importlib.util
 import json
 import re
 import subprocess
+import threading
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 
 import pytest
@@ -127,3 +129,42 @@ def test_publicacao_nunca_troca_dados_novos_por_antigos(clone, tmp_path):
     assert publica(antigo) == ("publicou=nao", novo)
     assert publica(novo) == ("publicou=sim", novo)  # repetir o mesmo commit remonta o site
     assert _git(repo, "--git-dir", str(tmp_path / "origem.git"), "ls-tree", "--name-only", "site-dados") == "site.json"
+
+
+def test_conferencia_diaria_acusa_site_atrasado(tmp_path):
+    """Site em dia passa; atrasado chama o hook e falha se nada mudar; sem o segredo, só avisa."""
+    recebidos = []
+
+    class Servidor(BaseHTTPRequestHandler):
+        def do_GET(self):
+            novo = self.path == "/dados" or (self.path == "/conserta" and recebidos)
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(json.dumps({"commit": "novo" if novo else "antigo"}).encode())
+
+        def do_POST(self):
+            recebidos.append(self.path)
+            self.send_response(201)
+            self.end_headers()
+
+        def log_message(self, *args):
+            pass
+
+    srv = HTTPServer(("127.0.0.1", 0), Servidor)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    raiz = f"http://127.0.0.1:{srv.server_port}"
+
+    def confere(site, **env):
+        return subprocess.run(["sh", str(BASE / "site/confere_site.sh"), raiz + site, raiz + "/dados"],
+                              capture_output=True, text=True,
+                              env={"PATH": "/usr/local/bin:/usr/bin:/bin", "TENTATIVAS": "2", "ESPERA": "0", **env})
+
+    try:
+        assert confere("/dados", HOOK=raiz + "/hook").returncode == 0 and not recebidos
+        sem = confere("/site")
+        assert sem.returncode == 0 and "não configurado" in sem.stdout
+        assert confere("/site", HOOK=raiz + "/hook").returncode == 1 and recebidos == ["/hook"]
+        recebidos.clear()
+        assert confere("/conserta", HOOK=raiz + "/hook").returncode == 0 and recebidos == ["/hook"]
+    finally:
+        srv.shutdown()
