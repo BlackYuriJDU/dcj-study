@@ -1,6 +1,6 @@
-"""PROPOSTA, fora do `make test`: testes que pegam os cinco erros plantados da simulação de métodos (RELATORIO.md, S1).
+"""PRIMEIRA PROPOSTA, guardada como registro e fora do `make test`: testes que pegam os cinco erros plantados da simulação de métodos (RELATORIO.md, S1).
 
-Para adotar, copie para tests/test_bateria_simulada.py em PR próprio. Para rodar daqui:
+A versão adotada, com uma só verificação, é tests/test_bateria_simulada.py. Para rodar esta:
     python -m pytest research/simulacao_metodos/proposta_testes/bateria_minima.py -q
 Os dois primeiros são determinísticos e instantâneos. O último é a bateria V1 + V3 + V6 do PLANO.md, com 1.600 regiões
 em cada um dos seis estratos (9.600) e semente fixa (cerca de 10 segundos).

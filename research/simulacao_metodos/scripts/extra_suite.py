@@ -30,6 +30,7 @@ def rodar(v, pasta):
         p.write_text(txt.replace(velho, novo), encoding="utf-8")
     p = subprocess.run([sys.executable, "-m", "pytest", "tests/", "-q", "-p", "no:cacheprovider", "--tb=no", "-rfE",
                         "--ignore=tests/test_simulacao_metodos.py",
+                        "--ignore=tests/test_bateria_simulada.py",  # veio depois, por causa deste resultado
                         "--ignore=tests/test_docs_i18n.py"], cwd=raiz, capture_output=True, text=True)
     s = p.stdout
     if p.returncode not in (0, 1) or not re.search(r"\d+ passed.* in ", s):     # 1 = rodou até o fim, com falhas

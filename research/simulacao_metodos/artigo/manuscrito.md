@@ -69,7 +69,7 @@ Coverage was adequate if the lower 95% limit was at least 90%, both per region a
 
 **Planted errors (S1).** Among the seven planned checks, the smallest battery that caught all five errors had three checks and 1,600 regions per stratum: symmetry between null hypotheses and H1/H2 in `coloc.abf`, symmetry between H3 and H4 in `coloc.susie`, and coverage after allele matching. In fresh regions it caught each error in 100 of 100 runs. The false-alarm criterion was not confirmed: the correct code failed once in 100 (upper limit 5.4%, allowed 5%).
 The eighth check, alone and with 500 regions, caught each error in at least 97.8% of 320 batteries, with 2 false alarms in 320. It was chosen after seeing the proposal, so this is not a confirmatory result.
-Strong signals hid errors. With λ = (8; 8) and a shared variant, replacing √(1−r) by √r moved PP.H4 by no more than 0.01 in any of 1,000 regions. The repository's existing test suite caught four of the five errors and missed the allele error.
+Strong signals hid errors. With λ = (8; 8) and a shared variant, replacing √(1−r) by √r moved PP.H4 by no more than 0.01 in any of 1,000 regions. The repository's test suite at the time caught four of the five errors and missed the allele error; a test for it and the calibration check have since been added.
 
 **Blind re-implementation.** A second AI system (Claude Science, Anthropic) repeated the calibration and planted-error parts with its own code, given only the questions and the LD file. All 133 compared values were within the tolerance fixed beforehand. The panel-LD and sample-size parts were not repeated.
 

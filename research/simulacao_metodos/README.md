@@ -8,7 +8,7 @@ O que sai daqui descreve o método (`coloc.abf`, SuSiE-RSS, `coloc.susie`), nunc
 - [`RELATORIO.md`](RELATORIO.md) ([resumo em inglês](RELATORIO.en.md)): resultados da fase 1 (erros plantados e calibração) e da fase 2 (LD de painel e n errado).
 - [`artigo/manuscrito.md`](artigo/manuscrito.md): rascunho de artigo em inglês, não revisado por humano, não submeter.
 - [`resultados/`](resultados/): tabelas TSV, `resumo.json` e `resumo_fase2.json`, com os critérios aplicados. [`figuras/`](figuras/): PNG.
-- [`proposta_testes/`](proposta_testes/): testes sugeridos para `tests/`. Não rodam no `make test`.
+- [`proposta_testes/`](proposta_testes/): primeira proposta de testes, guardada como registro. A versão adotada é [`tests/test_bateria_simulada.py`](../../tests/test_bateria_simulada.py).
 - [`../../verificacao/11-simulacao-metodos/`](../../verificacao/11-simulacao-metodos/): conferência cega da fase 1, rodada em 28/12/2026; os 133 valores comparados ficaram dentro da tolerância.
   A mensagem que abre a conferência está em `ABERTURA.md`, na mesma pasta.
 

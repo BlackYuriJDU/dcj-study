@@ -9,8 +9,8 @@ Plano congelado antes de simular: [`PLANO.md`](PLANO.md). Esclarecimentos poster
 2. **O critério de falsa colocalização falhou nos dois métodos.** Com duas causais distintas e r² perto de 0,5 entre elas, PP.H4 > 0,9 aparece em até 12,7% das regiões (`coloc.abf`) e 6,8% (`coloc.susie`). O limite era 5%.
    Com r² perto de 0,95 chega a 97,7% e 93,2%: nessa situação PP.H4 alto não separa "mesma causal" de "duas causais em LD alto".
 3. **Três verificações simuladas pegam os cinco erros plantados**, mas o alarme falso não foi confirmado: 1 em 100 na versão certa, e o plano só aceitava 0.
-   A suíte atual não pega um dos cinco, o descarte das variantes com alelos trocados.
-   Depois, a conferência cega propôs uma verificação que pega os cinco sozinha, com 500 regiões, e ela funcionou no código do repositório.
+   A suíte de testes de então não pegava um dos cinco, o descarte das variantes com alelos trocados.
+   Depois, a conferência cega propôs uma verificação que pega os cinco sozinha, com 500 regiões, e ela funcionou no código do repositório. Hoje ela está em `tests/test_bateria_simulada.py`, com 1.000 regiões.
 4. **LD de painel (fase 2): 503 pessoas bastam aqui, 100 não.** Com 100 pessoas e eQTL forte, o SuSiE inventa um segundo sinal em 57,2% das regiões, e o total de regiões com PP.H4 > 0,8 quase não muda. É o caso otimista, com painel da mesma população.
 5. **n errado (fase 2) quase não muda a resposta.** No pior caso, 1,4% das regiões mudam de classe (PP.H4 > 0,8). O limite era 5%. Amostras de eQTL com centenas de pessoas não foram testadas.
 
@@ -125,12 +125,13 @@ Registrei a regra em `ADENDOS.md` e só então a rodei no código do repositóri
 **Com 500, 800 e 1.000 regiões, a V8 sozinha cumpre os dois critérios do plano** (detecção e alarme falso). Com 1.600 o alarme falso foi 1 em 100, que não confirma nem descarta o limite, o mesmo problema da bateria acima.
 Isso não muda o resultado de S1: a V8 foi escolhida depois de ver a proposta e não teve confirmação em regiões separadas. Mas mostra que a nossa "menor bateria" era só a menor entre as sete que imaginei. O erro mais caro para a V8 é (e), não (d).
 
-### Extra, fora do plano: a suíte atual pega esses erros?
+### Extra, fora do plano: a suíte de testes pegava esses erros?
 
-Rodei `tests/` contra cada erro, em cópias fora do repositório (`scripts/extra_suite.py`; sem os testes desta simulação e sem o que confere a contagem de testes nos READMEs). Quatro são pegos. **O erro (e) não é**: nenhum teste passa pela inversão de alelos de `no_painel`, corrigida em 23/12/2026. Os números publicados estão certos hoje; o que falta é a proteção.
+Rodei `tests/` contra cada erro, em cópias fora do repositório (`scripts/extra_suite.py`; sem os testes desta simulação e sem o que confere a contagem de testes nos READMEs). Quatro eram pegos. **O erro (e) não era**: nenhum teste passava pela inversão de alelos de `no_painel`, corrigida em 23/12/2026. Os números publicados já estavam certos; faltava a proteção.
 
-A proposta está em [`proposta_testes/bateria_minima.py`](proposta_testes/bateria_minima.py): dois testes instantâneos, (d) e (e), e a bateria com semente fixa (cerca de 10 s). A versão certa passa e os cinco erros reprovam.
-A primeira versão dela não pegava (c), porque o gerador lia W da mesma biblioteca com erro e os dois erravam juntos. O gerador agora tem o W próprio.
+**A lacuna foi fechada** por [`tests/test_bateria_simulada.py`](../../tests/test_bateria_simulada.py): dois testes instantâneos, (d) e (e), e a V8 com 1.000 regiões e semente fixa (cerca de 2 s). A versão certa passa e os cinco erros reprovam.
+A primeira proposta, com V1 + V3 + V6, fica em [`proposta_testes/bateria_minima.py`](proposta_testes/bateria_minima.py) como registro.
+O primeiro rascunho dessa proposta não pegava (c), porque o gerador lia W da mesma biblioteca com erro e os dois erravam juntos. Os geradores agora têm o W próprio.
 
 ## S3. LD de painel
 
@@ -201,9 +202,7 @@ O gerador supõe z gaussiano, então os resultados do SuSiE são otimistas.
 
 ## O que proponho
 
-1. Trocar a bateria da proposta de testes pela V8, que é mais simples e usa menos regiões, em PR separado.
-2. Em PR separado: levar a proposta de testes para `tests/`, a começar pelo de `no_painel`.
-3. Ressalvas nos textos: o plano pedia propor uma se o critério 1 falhasse. O manuscrito principal (§4.6 e limitações), a nota STX6 e o artigo do sulfatídeo já dizem que LD alto e p12 pesam no PP.H4. Não vi falta nesses três; os outros textos não foram conferidos um a um.
-4. Fase 2: nenhuma ressalva nova é obrigatória pelo plano, porque o painel de 503 passou e o n errado mudou a classe em no máximo 9 de 650 regiões, abaixo do limite de 5%. Sugiro não ler PP.H4 alto como prova de que os conjuntos credíveis estão certos quando o painel é pequeno.
+1. Ressalvas nos textos: o plano pedia propor uma se o critério 1 falhasse. O manuscrito principal (§4.6 e limitações), a nota STX6 e o artigo do sulfatídeo já dizem que LD alto e p12 pesam no PP.H4. Não vi falta nesses três; os outros textos não foram conferidos um a um.
+2. Fase 2: nenhuma ressalva nova é obrigatória pelo plano, porque o painel de 503 passou e o n errado mudou a classe em no máximo 9 de 650 regiões, abaixo do limite de 5%. Sugiro não ler PP.H4 alto como prova de que os conjuntos credíveis estão certos quando o painel é pequeno.
 
 Nenhum número publicado muda por causa destas duas fases. Não apareceu erro em `pipeline/lib/`, por isso não há `ACHADOS_PIPELINE.md`.
