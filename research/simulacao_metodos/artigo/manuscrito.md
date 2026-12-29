@@ -5,7 +5,7 @@
 
 **Arthur Araújo da Silva**: Independent Researcher, Brazil. ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
 
-*Draft of 29 December 2026. Authorship, funding and conflicts of interest are copied from the author's sulfatide preprint and must be confirmed by the author before any submission.*
+*Draft of 29 December 2026. The author confirmed sole authorship, no funding and no conflicts of interest on 29 December 2026.*
 
 ## Abstract
 

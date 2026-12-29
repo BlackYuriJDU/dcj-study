@@ -16,6 +16,7 @@
 - `research/simulacao_metodos/`: `coloc.abf` e `coloc.susie` em dados 100% sintéticos, com plano congelado por sha256 antes de simular. Fala do método, não da doença. Os detalhes da fase 2 foram congelados antes de rodá-la.
 - Nenhum número publicado muda e `pipeline/` não foi tocado. Resultados e critérios que falharam: `RELATORIO.md` da pasta.
 - `verificacao/11-simulacao-metodos/`: conferência cega da fase 1 rodada em 28/12; 133 de 133 valores dentro da tolerância. Ela propôs uma verificação melhor que a nossa bateria (V8, `scripts/extra_v8.py`), adotada em `tests/test_bateria_simulada.py`. A fase 2 não foi conferida às cegas. `tests/test_metadados_citacao.py` passa a contar só pacotes com arquivo de resultado.
+- Artigo (`artigo/manuscrito.md`): autoria única, sem financiamento e sem conflitos, confirmados pelo autor em 29/12. Segue como rascunho sem revisão humana.
 - Lacuna achada: nenhum teste cobria a inversão de alelos de `no_painel` (correção de 23/12). Fechada pela entrada seguinte.
 - Aceite: `python -m pytest tests/test_simulacao_metodos.py tests/test_metadados_citacao.py -q` e `make corpus`.
 
