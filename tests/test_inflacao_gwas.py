@@ -178,3 +178,10 @@ def test_figura_o_excesso_e_plano():
     """O que a legenda diz: sCJD perto de 6% em todas as faixas; Lewy perto de 1."""
     x, l = (np.array(ATQ['razao_sem_ajuste'][k]['razao']) for k in ('scjd', 'lewy'))
     assert x.min() > 1.03 and x.max() < 1.085 and round(100 * (x.mean() - 1)) == 6 and np.abs(l - 1).max() < .025
+
+
+def test_base_comum_quase_sem_poder():
+    c = _j('simulacao_comum.json'); o = TESTE['sensibilidade']['só base comum']['h2min']; g, d = (np.array(c[k]['h2min']) for k in ('LD baixo (g=1)', 'deriva 0,062'))
+    assert len(g) == len(d) == 100 and (d > 1).sum() == c['deriva 0,062']['rejeita'] == 1 and 'rejeita a genética em 1 de 100 réplicas' in TXT
+    assert f'{(g >= o - 6e-4).sum()}% das réplicas genéticas dão isso ou mais, e {(d <= o + 6e-4).sum()}% das de inflação plana dão isso ou menos' in TXT
+    e = (D / 'EMENDAS.md').read_text(encoding='utf-8'); assert f'mediana de {_br(np.median(d), 2)}). A conclusão' in e

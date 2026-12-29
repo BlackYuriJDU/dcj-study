@@ -82,7 +82,7 @@ Só inflação ajusta quase tão bem quanto o modelo livre. Só genética, não.
 | Só autovalor ≥ 0,1 | 1,85 | **ambos** |
 | Só SNPs com MAF ≥ 20% | 0,43 | **indeterminado** |
 
-As duas últimas acionam a regra e fazem o veredito formal ser "indeterminado". **A regra tinha um defeito meu:** exigi que toda sensibilidade repetisse o principal sem medir antes se ela tinha poder. Com inflação pura simulada, a base de MAF ≥ 20% não rejeita a genética em nenhuma de 20 réplicas, e o corte em 0,1 rejeita em 40%. A regra impediria "técnico" mesmo que fosse verdade. Não a troquei depois de ver o resultado.
+As duas últimas acionam a regra e fazem o veredito formal ser "indeterminado". **A regra tinha um defeito meu:** exigi que toda sensibilidade repetisse o principal sem medir antes se ela tinha poder. Com inflação pura simulada, a base de MAF ≥ 20% rejeita a genética em 1 de 100 réplicas (`resultados/simulacao_comum.json`), e o corte em 0,1 rejeita em 40%. O 0,43 observado não ajuda a decidir: 22% das réplicas genéticas dão isso ou mais, e 16% das de inflação plana dão isso ou menos. A regra impediria "técnico" mesmo que fosse verdade. Não a troquei depois de ver o resultado.
 
 ## 4. O que tentei para derrubar (posterior)
 
