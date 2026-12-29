@@ -1,4 +1,4 @@
-"""Protege research/inflacao_gwas/: P1 refeito das somas por bloco, regra do veredito, P3 refeito, segunda rota, validações e números do texto."""
+"""Protege research/inflacao_gwas_rota2/: P1 refeito das somas por bloco, regra do veredito, P3 refeito, segunda rota, validações e números do texto."""
 import hashlib, importlib.util, json, re, sys
 from pathlib import Path
 
@@ -6,11 +6,11 @@ import numpy as np
 import pytest
 
 R = Path(__file__).resolve().parents[1]
-D = R / 'research/inflacao_gwas'
+D = R / 'research/inflacao_gwas_rota2'
 
 
 def _mod(nome):
-    s = importlib.util.spec_from_file_location('ig_' + nome, D / 'scripts' / f'{nome}.py'); m = importlib.util.module_from_spec(s)
+    s = importlib.util.spec_from_file_location('ig2_' + nome, D / 'scripts' / f'{nome}.py'); m = importlib.util.module_from_spec(s)
     velho = sys.modules.pop('modelo', None); sys.path.insert(0, str(D / 'scripts'))
     try:
         s.loader.exec_module(m)
