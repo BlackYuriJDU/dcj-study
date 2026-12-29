@@ -459,7 +459,8 @@ def test_resumo_em_ingles_e_artigo_trazem_os_numeros_das_tabelas(res, res2):
     o = tsv("oraculo_r_fase2.tsv")
     regioes = {tuple(r["caso"].split("_")[:5]) for r in o}
     assert f"passes all {res2['s3']['criterio']['503']['julgadas']} checks" in en
-    assert f"up to {troca[100]} of 650 switch class" in en and f"among those bins {dif_prec:.3f}; {inc} of {prec + inc} bins" in en
+    painel = en.split("**Panel LD (phase 2).**")[1].split("With 100 people")[1].split("This is the optimistic case")[0]
+    assert f"up to {troca[100]} of 650 switch class" in painel and f"among those bins {dif_prec:.3f}; {inc} of {prec + inc} bins" in en
     assert max(c["delta_abs_p95"] for c in s4) < 0.06
     ad = (SIM / "ADENDOS.md").read_text(encoding="utf-8").split("## 29/12/2026, correções de texto")[1].split("\n## ")[0]
     o1, puro = res2["conferencias"], tsv("s3_lib_pura.tsv")
