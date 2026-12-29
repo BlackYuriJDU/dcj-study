@@ -5,6 +5,7 @@ import hashlib
 import inspect
 import json
 import re
+import subprocess
 import sys
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
@@ -27,6 +28,7 @@ import s2_abf  # noqa: E402
 import s2_susie  # noqa: E402
 import s3_painel  # noqa: E402
 import s4_n  # noqa: E402
+import extra_v8  # noqa: E402
 
 FAIXAS = ["0", "0.2", "0.5", "0.8", "0.95"]
 
@@ -471,3 +473,47 @@ def test_resumo_em_ingles_e_artigo_trazem_os_numeros_das_tabelas(res, res2):
                   f"up to {p(a['1e5']['por_faixa']['0.5']['p90_max'])}% of regions for `coloc.abf` and "
                   f"{p(s['por_faixa']['0.5']['p90_max'])}% for `coloc.susie`"):
         assert frase in art, frase
+
+
+def test_conferencia_cega_concorda_e_os_textos_dizem_o_que_ela_cobre(rel):
+    """CONCORDANCIA.md é o que o script gera hoje, sem falha, e as contagens citadas vêm dela."""
+    v = BASE / "verificacao"
+    r = subprocess.run([sys.executable, "-I", str(v / "scripts" / "concordancia.py")], capture_output=True, text=True,
+                       encoding="utf-8", env={"PYTHONIOENCODING": "utf-8"})
+    assert r.returncode == 0 and r.stdout == (v / "CONCORDANCIA.md").read_text(encoding="utf-8")
+    s = r.stdout.split("## 11 · ")[1].split("\n## ")[0]
+    linhas = [x for x in s.splitlines() if x.endswith(("| sim |", "| **não** |"))]
+    partes = [sum(x.startswith(i) for x in linhas) for i in ("| coloc.abf p12", "| λ ", "| p12 verdadeiro", "| erro ")]
+    assert partes == [72, 40, 1, 20] and len(linhas) == 133
+    en = (SIM / "RELATORIO.en.md").read_text(encoding="utf-8")
+    art = (SIM / "artigo" / "manuscrito.md").read_text(encoding="utf-8")
+    leia = (v / "README.md").read_text(encoding="utf-8")
+    assert "As 133 comparações ficaram" in rel and "A fase 2 não foi conferida às cegas" in rel
+    assert "all 133 compared values" in en and "All 133 compared values" in art and "were not repeated" in art
+    assert "133 values: false colocalization and power for `coloc.abf` (72) and both methods on the same data (40)" in leia
+    assert "planted errors (20)" in leia
+
+
+def test_v8_proposta_pela_conferencia_cega(rel):
+    """Extra descritivo: tabela do relatório, frases do artigo e uma bateria refeita no código real."""
+    t = {(int(r["n"]), r["versao"]): r for r in tsv("extra_v8.tsv")}
+
+    def taxa(n, v):
+        return pct(int(t[n, v]["reprovou"]) / int(t[n, v]["baterias"]))
+    for n in (200, 400, 500, 800):
+        pior = max((int(t[n, v]["reprovou"]), v) for v in ("certo_abf", "certo_susie"))[1]
+        cel = " | ".join(f"{taxa(n, v)}%" for v in (*"abcde", pior))
+        assert f"| {n} | {t[n, 'a']['baterias']} | {cel} |" in rel
+    for (n, v), r in t.items():
+        lo, hi = K.ic(int(r["reprovou"]), int(r["baterias"]))
+        assert r["cumpre"] == ("sim" if (hi <= 0.05 if v.startswith("certo") else lo >= 0.95) else "não")
+    assert [n for n in extra_v8.NS if all(t[n, v]["cumpre"] == "sim" for v in extra_v8.VERSOES)] == [500, 800, 1000]
+    assert [v for v in extra_v8.VERSOES if t[1600, v]["cumpre"] == "não"] == ["certo_abf", "certo_susie"]
+    art = (SIM / "artigo" / "manuscrito.md").read_text(encoding="utf-8")
+    minimo, falso = min(taxa(500, v) for v in "cde").replace(",", "."), t[500, "certo_abf"]["reprovou"]
+    assert (f"with 500 regions, caught each error in at least {minimo}% of {t[500, 'e']['baterias']} batteries, "
+            f"with {falso} false alarms in 320") in art
+    h, pp = zip(*(extra_v8.regiao(q) for q in range(500)))
+    pp = np.stack(pp, axis=1)
+    rep = {v: bool(extra_v8.reprova(np.array(h), pp[k], 500, 1)[0]) for k, v in enumerate(extra_v8.VERSOES)}
+    assert rep == {v: not v.startswith("certo") for v in extra_v8.VERSOES}

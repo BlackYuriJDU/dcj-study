@@ -103,3 +103,6 @@ Aqui ela se chama **V8, calibração em desenho equilibrado**. Rodo-a no código
 - **Conta:** cada PP é multiplicado por 0,2 / prior declarado e renormalizado. Para cada hipótese, z = soma(indicador − PP) / √soma(PP(1 − PP)). Reprova se algum |z| > 3,09 (α 1%, Bonferroni para cinco).
 - **Onde cada erro entra:** (a), (b) e (c) no `coloc.abf`, com p12 declarado 10⁻⁵; (d) no `coloc_susie` com um efeito por traço, p12 declarado 5×10⁻⁶; (e) na cadeia de alelos (`no_painel`) seguida do mesmo `coloc_susie`.
 - **Tamanhos:** n ∈ {100, 200, 400, 500, 800, 1.000, 1.600} regiões, em min(400, 160.000/n) baterias sem sobreposição. Sensível e aceitável pelas mesmas regras do plano (limite inferior ≥ 95%; limite superior do alarme falso ≤ 5%, nas duas versões certas). Publico todos os n.
+
+**Resultado, no mesmo dia.** A V8 pega os cinco erros com alarme falso aceitável em 500, 800 e 1.000 regiões. Com 400 não alcança o erro (e); com 1.600 o alarme falso foi 1 em 100 e o limite superior (5,4%) passa de 5%. Tabela: `resultados/extra_v8.tsv`.
+No gabarito, a leitura do prompt 4 esperava que (d) fosse o erro mais caro. Na verificação da conferência o mais caro é (e), e aqui também. A expectativa valia só para V1–V7.

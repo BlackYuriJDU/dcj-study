@@ -575,6 +575,148 @@ Compara o coloc.abf de 12 pares e o do cérebro, os conjuntos credíveis e o col
 
 Dois valores do gabarito ficaram fora da tolerância, e a comparação acima usa o que o repositório passou a dar depois. No cérebro, o gabarito dizia PP.H4 0.0061 e a conferência deu 0.0247: o erro era nosso, porque o beta do cérebro não está em desvios-padrão (o desvio-padrão implícito é 0.22). No segundo sinal do sulfatídeo, o gabarito dizia razão de Wald -0.04 e a conferência deu -0.09, porque ela ajusta um sinal pelo outro e o gabarito não ajustava; as duas contas estão certas, e o repositório agora dá as duas. Nenhuma conclusão muda (`CORRECOES.md`).
 
+## 11 · Simulação de métodos: coloc.abf e coloc.susie com verdade conhecida (fase 1)
+
+Dados 100% sintéticos; fala do método. As sementes e o código são diferentes, então a tolerância é a do gabarito: 1,96 erro-padrão da diferença mais 1 ponto nas proporções (2.000 ou 650 regiões aqui, 10.000 ou 5.000 na conferência).
+
+| Valor | Repositório | Claude Science | Diferença | Tolerância | Dentro |
+|---|---|---|---|---|---|
+| coloc.abf p12=1e-05, λ 4, H3, r² 0: PP.H4 > 0,8 | 0 | 0.0005 | 0.0005 | 0.0104 | sim |
+| coloc.abf p12=1e-05, λ 4, H3, r² 0: PP.H4 > 0,9 | 0 | 0.0002 | 0.0002 | 0.0103 | sim |
+| coloc.abf p12=1e-05, λ 4, H3, r² 0,2: PP.H4 > 0,8 | 0.015 | 0.0122 | 0.0028 | 0.0157 | sim |
+| coloc.abf p12=1e-05, λ 4, H3, r² 0,2: PP.H4 > 0,9 | 0.008 | 0.0043 | 0.0037 | 0.0141 | sim |
+| coloc.abf p12=1e-05, λ 4, H3, r² 0,5: PP.H4 > 0,8 | 0.109 | 0.1063 | 0.0027 | 0.0249 | sim |
+| coloc.abf p12=1e-05, λ 4, H3, r² 0,5: PP.H4 > 0,9 | 0.046 | 0.0516 | 0.0056 | 0.0202 | sim |
+| coloc.abf p12=1e-05, λ 4, H3, r² 0,8: PP.H4 > 0,8 | 0.309 | 0.3214 | 0.012 | 0.0322 | sim |
+| coloc.abf p12=1e-05, λ 4, H3, r² 0,8: PP.H4 > 0,9 | 0.195 | 0.2068 | 0.012 | 0.0291 | sim |
+| coloc.abf p12=1e-05, λ 4, H3, r² 0,95: PP.H4 > 0,8 | 0.429 | 0.4133 | 0.016 | 0.0337 | sim |
+| coloc.abf p12=1e-05, λ 4, H3, r² 0,95: PP.H4 > 0,9 | 0.331 | 0.3012 | 0.03 | 0.0325 | sim |
+| coloc.abf p12=1e-05, λ 4, H4: PP.H4 > 0,8 | 0.426 | 0.4255 | 0.0005 | 0.0337 | sim |
+| coloc.abf p12=1e-05, λ 4, H4: PP.H4 > 0,9 | 0.318 | 0.3198 | 0.0018 | 0.0324 | sim |
+| coloc.abf p12=1e-05, λ 6, H3, r² 0: PP.H4 > 0,8 | 0 | 0 | 0 | 0.01 | sim |
+| coloc.abf p12=1e-05, λ 6, H3, r² 0: PP.H4 > 0,9 | 0 | 0 | 0 | 0.01 | sim |
+| coloc.abf p12=1e-05, λ 6, H3, r² 0,2: PP.H4 > 0,8 | 0.012 | 0.0096 | 0.0024 | 0.0151 | sim |
+| coloc.abf p12=1e-05, λ 6, H3, r² 0,2: PP.H4 > 0,9 | 0.005 | 0.0046 | 0.0004 | 0.0134 | sim |
+| coloc.abf p12=1e-05, λ 6, H3, r² 0,5: PP.H4 > 0,8 | 0.173 | 0.1745 | 0.0015 | 0.0282 | sim |
+| coloc.abf p12=1e-05, λ 6, H3, r² 0,5: PP.H4 > 0,9 | 0.101 | 0.1061 | 0.0051 | 0.0245 | sim |
+| coloc.abf p12=1e-05, λ 6, H3, r² 0,8: PP.H4 > 0,8 | 0.796 | 0.7917 | 0.0043 | 0.0294 | sim |
+| coloc.abf p12=1e-05, λ 6, H3, r² 0,8: PP.H4 > 0,9 | 0.66 | 0.6393 | 0.021 | 0.0328 | sim |
+| coloc.abf p12=1e-05, λ 6, H3, r² 0,95: PP.H4 > 0,8 | 0.979 | 0.9772 | 0.0018 | 0.0169 | sim |
+| coloc.abf p12=1e-05, λ 6, H3, r² 0,95: PP.H4 > 0,9 | 0.957 | 0.9535 | 0.0035 | 0.0198 | sim |
+| coloc.abf p12=1e-05, λ 6, H4: PP.H4 > 0,8 | 0.98 | 0.9826 | 0.0026 | 0.0166 | sim |
+| coloc.abf p12=1e-05, λ 6, H4: PP.H4 > 0,9 | 0.958 | 0.9633 | 0.0053 | 0.0195 | sim |
+| coloc.abf p12=1e-05, λ 8, H3, r² 0: PP.H4 > 0,8 | 0 | 0 | 0 | 0.01 | sim |
+| coloc.abf p12=1e-05, λ 8, H3, r² 0: PP.H4 > 0,9 | 0 | 0 | 0 | 0.01 | sim |
+| coloc.abf p12=1e-05, λ 8, H3, r² 0,2: PP.H4 > 0,8 | 0.001 | 0.0004 | 0.0006 | 0.0114 | sim |
+| coloc.abf p12=1e-05, λ 8, H3, r² 0,2: PP.H4 > 0,9 | 0 | 0.0003 | 0.0003 | 0.0103 | sim |
+| coloc.abf p12=1e-05, λ 8, H3, r² 0,5: PP.H4 > 0,8 | 0.031 | 0.0234 | 0.0076 | 0.0182 | sim |
+| coloc.abf p12=1e-05, λ 8, H3, r² 0,5: PP.H4 > 0,9 | 0.016 | 0.0135 | 0.0025 | 0.0159 | sim |
+| coloc.abf p12=1e-05, λ 8, H3, r² 0,8: PP.H4 > 0,8 | 0.514 | 0.5012 | 0.013 | 0.034 | sim |
+| coloc.abf p12=1e-05, λ 8, H3, r² 0,8: PP.H4 > 0,9 | 0.377 | 0.3756 | 0.0014 | 0.0333 | sim |
+| coloc.abf p12=1e-05, λ 8, H3, r² 0,95: PP.H4 > 0,8 | 0.995 | 0.9927 | 0.0023 | 0.0135 | sim |
+| coloc.abf p12=1e-05, λ 8, H3, r² 0,95: PP.H4 > 0,9 | 0.977 | 0.9791 | 0.0021 | 0.0171 | sim |
+| coloc.abf p12=1e-05, λ 8, H4: PP.H4 > 0,8 | 0.998 | 0.9982 | 0.0002 | 0.0121 | sim |
+| coloc.abf p12=1e-05, λ 8, H4: PP.H4 > 0,9 | 0.996 | 0.995 | 0.001 | 0.0131 | sim |
+| coloc.abf p12=1e-06, λ 4, H3, r² 0: PP.H4 > 0,8 | 0 | 0 | 0 | 0.01 | sim |
+| coloc.abf p12=1e-06, λ 4, H3, r² 0: PP.H4 > 0,9 | 0 | 0 | 0 | 0.01 | sim |
+| coloc.abf p12=1e-06, λ 4, H3, r² 0,2: PP.H4 > 0,8 | 0.001 | 0.0006 | 0.0004 | 0.0115 | sim |
+| coloc.abf p12=1e-06, λ 4, H3, r² 0,2: PP.H4 > 0,9 | 0 | 0.0002 | 0.0002 | 0.0103 | sim |
+| coloc.abf p12=1e-06, λ 4, H3, r² 0,5: PP.H4 > 0,8 | 0.007 | 0.0055 | 0.0015 | 0.0139 | sim |
+| coloc.abf p12=1e-06, λ 4, H3, r² 0,5: PP.H4 > 0,9 | 0.002 | 0.001 | 0.001 | 0.0121 | sim |
+| coloc.abf p12=1e-06, λ 4, H3, r² 0,8: PP.H4 > 0,8 | 0.038 | 0.0455 | 0.0075 | 0.0193 | sim |
+| coloc.abf p12=1e-06, λ 4, H3, r² 0,8: PP.H4 > 0,9 | 0.006 | 0.0073 | 0.0013 | 0.0138 | sim |
+| coloc.abf p12=1e-06, λ 4, H3, r² 0,95: PP.H4 > 0,8 | 0.097 | 0.0925 | 0.0045 | 0.0242 | sim |
+| coloc.abf p12=1e-06, λ 4, H3, r² 0,95: PP.H4 > 0,9 | 0.014 | 0.0143 | 0.0003 | 0.0157 | sim |
+| coloc.abf p12=1e-06, λ 4, H4: PP.H4 > 0,8 | 0.125 | 0.12 | 0.005 | 0.0258 | sim |
+| coloc.abf p12=1e-06, λ 4, H4: PP.H4 > 0,9 | 0.039 | 0.0364 | 0.0026 | 0.0192 | sim |
+| coloc.abf p12=1e-06, λ 6, H3, r² 0: PP.H4 > 0,8 | 0 | 0 | 0 | 0.01 | sim |
+| coloc.abf p12=1e-06, λ 6, H3, r² 0: PP.H4 > 0,9 | 0 | 0 | 0 | 0.01 | sim |
+| coloc.abf p12=1e-06, λ 6, H3, r² 0,2: PP.H4 > 0,8 | 0.001 | 0.001 | 0 | 0.0115 | sim |
+| coloc.abf p12=1e-06, λ 6, H3, r² 0,2: PP.H4 > 0,9 | 0 | 0.0001 | 0.0001 | 0.0102 | sim |
+| coloc.abf p12=1e-06, λ 6, H3, r² 0,5: PP.H4 > 0,8 | 0.029 | 0.026 | 0.003 | 0.018 | sim |
+| coloc.abf p12=1e-06, λ 6, H3, r² 0,5: PP.H4 > 0,9 | 0.007 | 0.0066 | 0.0004 | 0.014 | sim |
+| coloc.abf p12=1e-06, λ 6, H3, r² 0,8: PP.H4 > 0,8 | 0.259 | 0.2599 | 0.0009 | 0.031 | sim |
+| coloc.abf p12=1e-06, λ 6, H3, r² 0,8: PP.H4 > 0,9 | 0.059 | 0.0635 | 0.0045 | 0.0214 | sim |
+| coloc.abf p12=1e-06, λ 6, H3, r² 0,95: PP.H4 > 0,8 | 0.728 | 0.7153 | 0.013 | 0.0314 | sim |
+| coloc.abf p12=1e-06, λ 6, H3, r² 0,95: PP.H4 > 0,9 | 0.214 | 0.1981 | 0.016 | 0.0296 | sim |
+| coloc.abf p12=1e-06, λ 6, H4: PP.H4 > 0,8 | 0.829 | 0.8337 | 0.0047 | 0.028 | sim |
+| coloc.abf p12=1e-06, λ 6, H4: PP.H4 > 0,9 | 0.406 | 0.3987 | 0.0073 | 0.0336 | sim |
+| coloc.abf p12=1e-06, λ 8, H3, r² 0: PP.H4 > 0,8 | 0 | 0 | 0 | 0.01 | sim |
+| coloc.abf p12=1e-06, λ 8, H3, r² 0: PP.H4 > 0,9 | 0 | 0 | 0 | 0.01 | sim |
+| coloc.abf p12=1e-06, λ 8, H3, r² 0,2: PP.H4 > 0,8 | 0 | 0 | 0 | 0.01 | sim |
+| coloc.abf p12=1e-06, λ 8, H3, r² 0,2: PP.H4 > 0,9 | 0 | 0 | 0 | 0.01 | sim |
+| coloc.abf p12=1e-06, λ 8, H3, r² 0,5: PP.H4 > 0,8 | 0.006 | 0.0033 | 0.0027 | 0.0136 | sim |
+| coloc.abf p12=1e-06, λ 8, H3, r² 0,5: PP.H4 > 0,9 | 0.001 | 0.0013 | 0.0003 | 0.0116 | sim |
+| coloc.abf p12=1e-06, λ 8, H3, r² 0,8: PP.H4 > 0,8 | 0.158 | 0.1495 | 0.0085 | 0.0274 | sim |
+| coloc.abf p12=1e-06, λ 8, H3, r² 0,8: PP.H4 > 0,9 | 0.052 | 0.0492 | 0.0028 | 0.0206 | sim |
+| coloc.abf p12=1e-06, λ 8, H3, r² 0,95: PP.H4 > 0,8 | 0.777 | 0.785 | 0.008 | 0.0299 | sim |
+| coloc.abf p12=1e-06, λ 8, H3, r² 0,95: PP.H4 > 0,9 | 0.287 | 0.2761 | 0.011 | 0.0317 | sim |
+| coloc.abf p12=1e-06, λ 8, H4: PP.H4 > 0,8 | 0.956 | 0.9552 | 0.0008 | 0.0199 | sim |
+| coloc.abf p12=1e-06, λ 8, H4: PP.H4 > 0,9 | 0.584 | 0.5954 | 0.011 | 0.0336 | sim |
+| λ 6, H3, r² 0,5: susie_08 | 0.109 | 0.0952 | 0.014 | 0.0353 | sim |
+| λ 6, H3, r² 0,5: susie_09 | 0.068 | 0.0514 | 0.017 | 0.0303 | sim |
+| λ 6, H3, r² 0,5: abf_08 | 0.139 | 0.1142 | 0.025 | 0.038 | sim |
+| λ 6, H3, r² 0,5: abf_09 | 0.085 | 0.0576 | 0.027 | 0.0324 | sim |
+| λ 6, H3, r² 0,5: conjunto_nos_dois | 0.854 | 0.8678 | 0.014 | 0.0387 | sim |
+| λ 6, H3, r² 0,8: susie_08 | 0.62 | 0.6234 | 0.0034 | 0.0497 | sim |
+| λ 6, H3, r² 0,8: susie_09 | 0.465 | 0.4674 | 0.0024 | 0.0508 | sim |
+| λ 6, H3, r² 0,8: abf_08 | 0.672 | 0.6802 | 0.0082 | 0.0483 | sim |
+| λ 6, H3, r² 0,8: abf_09 | 0.492 | 0.5002 | 0.0082 | 0.0509 | sim |
+| λ 6, H3, r² 0,8: conjunto_nos_dois | 0.871 | 0.882 | 0.011 | 0.0373 | sim |
+| λ 6, H3, r² 0,95: susie_08 | 0.875 | 0.8814 | 0.0064 | 0.037 | sim |
+| λ 6, H3, r² 0,95: susie_09 | 0.859 | 0.855 | 0.004 | 0.0385 | sim |
+| λ 6, H3, r² 0,95: abf_08 | 0.959 | 0.957 | 0.002 | 0.0262 | sim |
+| λ 6, H3, r² 0,95: abf_09 | 0.915 | 0.9098 | 0.0052 | 0.0329 | sim |
+| λ 6, H3, r² 0,95: conjunto_nos_dois | 0.897 | 0.8992 | 0.0022 | 0.0348 | sim |
+| λ 6, H4: susie_08 | 0.849 | 0.8592 | 0.01 | 0.0392 | sim |
+| λ 6, H4: susie_09 | 0.828 | 0.8472 | 0.019 | 0.0407 | sim |
+| λ 6, H4: abf_08 | 0.96 | 0.967 | 0.007 | 0.0259 | sim |
+| λ 6, H4: abf_09 | 0.922 | 0.9332 | 0.011 | 0.0317 | sim |
+| λ 6, H4: conjunto_nos_dois | 0.872 | 0.872 | 0 | 0.0373 | sim |
+| λ 8, H3, r² 0,5: susie_08 | 0.012 | 0.0156 | 0.0036 | 0.019 | sim |
+| λ 8, H3, r² 0,5: susie_09 | 0.006 | 0.0092 | 0.0032 | 0.0165 | sim |
+| λ 8, H3, r² 0,5: abf_08 | 0.017 | 0.0172 | 0.0002 | 0.0206 | sim |
+| λ 8, H3, r² 0,5: abf_09 | 0.005 | 0.0098 | 0.0048 | 0.0161 | sim |
+| λ 8, H3, r² 0,5: conjunto_nos_dois | 0.999 | 0.9976 | 0.0014 | 0.0128 | sim |
+| λ 8, H3, r² 0,8: susie_08 | 0.397 | 0.3938 | 0.0032 | 0.05 | sim |
+| λ 8, H3, r² 0,8: susie_09 | 0.274 | 0.2678 | 0.0062 | 0.0464 | sim |
+| λ 8, H3, r² 0,8: abf_08 | 0.395 | 0.3934 | 0.0016 | 0.0499 | sim |
+| λ 8, H3, r² 0,8: abf_09 | 0.275 | 0.2678 | 0.0072 | 0.0465 | sim |
+| λ 8, H3, r² 0,8: conjunto_nos_dois | 0.997 | 0.9966 | 0.0004 | 0.0145 | sim |
+| λ 8, H3, r² 0,95: susie_08 | 0.969 | 0.982 | 0.013 | 0.0238 | sim |
+| λ 8, H3, r² 0,95: susie_09 | 0.932 | 0.9472 | 0.015 | 0.0303 | sim |
+| λ 8, H3, r² 0,95: abf_08 | 0.972 | 0.9828 | 0.011 | 0.0232 | sim |
+| λ 8, H3, r² 0,95: abf_09 | 0.929 | 0.946 | 0.017 | 0.0307 | sim |
+| λ 8, H3, r² 0,95: conjunto_nos_dois | 0.999 | 0.9992 | 0.0002 | 0.0126 | sim |
+| λ 8, H4: susie_08 | 0.989 | 0.993 | 0.004 | 0.0183 | sim |
+| λ 8, H4: susie_09 | 0.98 | 0.9872 | 0.0072 | 0.0212 | sim |
+| λ 8, H4: abf_08 | 0.991 | 0.996 | 0.005 | 0.0175 | sim |
+| λ 8, H4: abf_09 | 0.985 | 0.9898 | 0.0048 | 0.0198 | sim |
+| λ 8, H4: conjunto_nos_dois | 0.997 | 0.9984 | 0.0014 | 0.0143 | sim |
+| p12 verdadeiro 10 vezes menor, última faixa: fração H4 | 0.831 | 0.8203 | 0.011 | 0.06 | sim |
+| erro a, H4: mediana de Δ PP.H4 | -0.99 | -0.9893 | 0.00068 | 0.08 | sim |
+| erro a, H4: fração com mudança > 0,01 | 0.991 | 0.9939 | 0.0029 | 0.06 | sim |
+| erro a, H3: mediana de Δ PP.H4 | -0.793 | -0.7864 | 0.0066 | 0.08 | sim |
+| erro a, H3: fração com mudança > 0,01 | 0.984 | 0.9794 | 0.0046 | 0.06 | sim |
+| erro b, H4: mediana de Δ PP.H4 | 0 | 3.179e-07 | 3.2e-07 | 0.03 | sim |
+| erro b, H4: fração com mudança > 0,01 | 0 | 0.0013 | 0.0013 | 0.06 | sim |
+| erro b, H3: mediana de Δ PP.H4 | 0 | 1.295e-05 | 1.3e-05 | 0.03 | sim |
+| erro b, H3: fração com mudança > 0,01 | 0.091 | 0.0882 | 0.0028 | 0.06 | sim |
+| erro c, H4: mediana de Δ PP.H4 | 0 | -0.0002508 | 0.00025 | 0.03 | sim |
+| erro c, H4: fração com mudança > 0,01 | 0.044 | 0.0596 | 0.016 | 0.06 | sim |
+| erro c, H3: mediana de Δ PP.H4 | 0.123 | 0.1261 | 0.0031 | 0.08 | sim |
+| erro c, H3: fração com mudança > 0,01 | 0.803 | 0.8169 | 0.014 | 0.06 | sim |
+| erro d, H4: mediana de Δ PP.H4 | 0.009 | 0.009512 | 0.00051 | 0.03 | sim |
+| erro d, H4: fração com mudança > 0,01 | 0.453 | 0.4764 | 0.023 | 0.06 | sim |
+| erro d, H3: mediana de Δ PP.H4 | 0.073 | 0.07968 | 0.0067 | 0.08 | sim |
+| erro d, H3: fração com mudança > 0,01 | 0.929 | 0.9251 | 0.0039 | 0.06 | sim |
+| erro e, H4: mediana de Δ PP.H4 | 0.003 | 0.00334 | 0.00034 | 0.03 | sim |
+| erro e, H4: fração com mudança > 0,01 | 0.055 | 0.0721 | 0.017 | 0.06 | sim |
+| erro e, H3: mediana de Δ PP.H4 | 0.028 | 0.02821 | 0.00021 | 0.03 | sim |
+| erro e, H3: fração com mudança > 0,01 | 0.713 | 0.7216 | 0.0086 | 0.06 | sim |
+
+Calibração com o p12 certo: as 10 faixas da conferência têm precisão para julgar, e a maior distância entre PP.H4 médio e fração H4 é 0.024 (tolerância 0,05). A diferença entre os métodos tem o mesmo sinal e a mesma ordem de grandeza. Os prompts 4.2 e 5 são abertos e foram julgados por leitura (`verificacao/README.md`).
+
 ## Resultado
 
 Todos os valores comparados estão dentro da tolerância declarada no gabarito.

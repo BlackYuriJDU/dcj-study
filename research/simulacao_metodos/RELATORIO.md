@@ -10,6 +10,7 @@ Plano congelado antes de simular: [`PLANO.md`](PLANO.md). Esclarecimentos poster
    Com r² perto de 0,95 chega a 97,7% e 93,2%: nessa situação PP.H4 alto não separa "mesma causal" de "duas causais em LD alto".
 3. **Três verificações simuladas pegam os cinco erros plantados**, mas o alarme falso não foi confirmado: 1 em 100 na versão certa, e o plano só aceitava 0.
    A suíte atual não pega um dos cinco, o descarte das variantes com alelos trocados.
+   Depois, a conferência cega propôs uma verificação que pega os cinco sozinha, com 500 regiões, e ela funcionou no código do repositório.
 4. **LD de painel (fase 2): 503 pessoas bastam aqui, 100 não.** Com 100 pessoas e eQTL forte, o SuSiE inventa um segundo sinal em 57,2% das regiões, e o total de regiões com PP.H4 > 0,8 quase não muda. É o caso otimista, com painel da mesma população.
 5. **n errado (fase 2) quase não muda a resposta.** No pior caso, 1,4% das regiões mudam de classe (PP.H4 > 0,8). O limite era 5%. Amostras de eQTL com centenas de pessoas não foram testadas.
 
@@ -103,11 +104,26 @@ Cada erro foi reposto em memória numa cópia do código real; `pipeline/` não 
 - **(e) aumenta a falsa colocalização.** No `coloc.susie`, causais distintas com r² 0,8 passam de 0,8 em 68,7% das regiões contra 56,0% na versão certa (λ 6; 6) e em 54,7% contra 38,0% (λ 8; 8), com 150 regiões cada.
 - **(d) não é um erro que tenha ocorrido no código.** É a confusão entre os dois p12 padrão registrada em `verificacao/README.md` (pasta 04); não está em `CORRECOES.md`.
 
-**Menor bateria: V1 + V3 + V6, 1.600 regiões por estrato (9.600 no total).** Quem obriga a tantas regiões é (d), que só V3 vê. Dos 889 subconjuntos avaliados, 26 passam.
+**Menor bateria entre V1–V7: V1 + V3 + V6, 1.600 regiões por estrato (9.600 no total).** Quem obriga a tantas regiões é (d), que só V3 vê. Dos 889 subconjuntos avaliados, 26 passam.
 Em regiões novas, a bateria pegou os cinco erros em 100 de 100 vezes. A versão certa reprovou **1 vez em 100** (IC até 5,4%, limite 5%), então o critério de alarme falso **não foi confirmado**.
 Com 100 baterias o plano só aceitava zero alarmes, o que exige sorte mesmo de uma bateria bem construída (o α nominal somado é 0,6%). Não rodei baterias extras depois de ver isso; seria escolher o tamanho pelo resultado.
 
 ![Detecção por verificação](figuras/deteccao_erros.png)
+
+### Extra, depois da conferência cega: uma verificação pega os cinco
+
+A conferência cega propôs uma verificação que não estava no plano, aqui V8: sortear H0 a H4 com 20% cada, com efeitos do próprio prior, corrigir cada PP pelo prior declarado e testar se a soma bate com a verdade em cada hipótese.
+Registrei a regra em `ADENDOS.md` e só então a rodei no código do repositório com os erros plantados (`scripts/extra_v8.py`).
+
+| Regiões | Baterias | a | b | c | d | e | Alarme falso (pior das duas versões certas) |
+|---|---|---|---|---|---|---|---|
+| 200 | 400 | 100,0% | 100,0% | 74,8% | 61,5% | 54,0% | 1,0% |
+| 400 | 400 | 100,0% | 100,0% | 98,3% | 97,3% | 93,0% | 0,3% |
+| 500 | 320 | 100,0% | 100,0% | 99,7% | 99,4% | 97,8% | 0,6% |
+| 800 | 200 | 100,0% | 100,0% | 100,0% | 100,0% | 100,0% | 0,5% |
+
+**Com 500, 800 e 1.000 regiões, a V8 sozinha cumpre os dois critérios do plano** (detecção e alarme falso). Com 1.600 o alarme falso foi 1 em 100, que não confirma nem descarta o limite, o mesmo problema da bateria acima.
+Isso não muda o resultado de S1: a V8 foi escolhida depois de ver a proposta e não teve confirmação em regiões separadas. Mas mostra que a nossa "menor bateria" era só a menor entre as sete que imaginei. O erro mais caro para a V8 é (e), não (d).
 
 ### Extra, fora do plano: a suíte atual pega esses erros?
 
@@ -172,7 +188,7 @@ Os mesmos dados foram analisados com o n certo e com um n errado por vez. A perg
 - **R, fase 1:** 155 de 155 regiões com o mesmo número de conjuntos e |Δ PP| ≤ 10⁻⁶ (maior: 3×10⁻⁹).
 - **R, fase 2:** 252 de 252 comparações pelo mesmo critério, em 36 regiões analisadas com várias matrizes ou vários n (72 em S3, 72 do SuSiE em S4 e 108 do `coloc.abf`; maior: 5×10⁻⁹).
 - **Atalho em NumPy:** 62 de 62 regiões da fase 1 e 48 de 48 comparações da fase 2, refeitas com a biblioteca sem alteração, dão os mesmos conjuntos (maior |Δ|: 4×10⁻⁹).
-- **Conferência cega:** pacote pronto em `verificacao/11-simulacao-metodos/`, ainda não rodado. Cobre só a fase 1.
+- **Conferência cega da fase 1:** rodada em 28/12/2026 no Claude Science, com código próprio e sem ver os nossos números. As 133 comparações ficaram dentro da tolerância fixada antes ([`CONCORDANCIA.md`](../../verificacao/CONCORDANCIA.md), pasta 11). Também é IA, da mesma empresa: testa a reprodução dos números, não a escolha das perguntas. A fase 2 não foi conferida às cegas.
 
 ## O que isto não permite concluir
 
@@ -185,8 +201,9 @@ O gerador supõe z gaussiano, então os resultados do SuSiE são otimistas.
 
 ## O que proponho
 
-1. Em PR separado: levar a proposta de testes para `tests/`, a começar pelo de `no_painel`.
-2. Ressalvas nos textos: o plano pedia propor uma se o critério 1 falhasse. O manuscrito principal (§4.6 e limitações), a nota STX6 e o artigo do sulfatídeo já dizem que LD alto e p12 pesam no PP.H4. Não vi falta nesses três; os outros textos não foram conferidos um a um.
-3. Fase 2: nenhuma ressalva nova é obrigatória pelo plano, porque o painel de 503 passou e o n errado mudou a classe em no máximo 9 de 650 regiões, abaixo do limite de 5%. Sugiro não ler PP.H4 alto como prova de que os conjuntos credíveis estão certos quando o painel é pequeno.
+1. Trocar a bateria da proposta de testes pela V8, que é mais simples e usa menos regiões, em PR separado.
+2. Em PR separado: levar a proposta de testes para `tests/`, a começar pelo de `no_painel`.
+3. Ressalvas nos textos: o plano pedia propor uma se o critério 1 falhasse. O manuscrito principal (§4.6 e limitações), a nota STX6 e o artigo do sulfatídeo já dizem que LD alto e p12 pesam no PP.H4. Não vi falta nesses três; os outros textos não foram conferidos um a um.
+4. Fase 2: nenhuma ressalva nova é obrigatória pelo plano, porque o painel de 503 passou e o n errado mudou a classe em no máximo 9 de 650 regiões, abaixo do limite de 5%. Sugiro não ler PP.H4 alto como prova de que os conjuntos credíveis estão certos quando o painel é pequeno.
 
 Nenhum número publicado muda por causa destas duas fases. Não apareceu erro em `pipeline/lib/`, por isso não há `ACHADOS_PIPELINE.md`.

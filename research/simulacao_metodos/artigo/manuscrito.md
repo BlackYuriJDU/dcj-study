@@ -13,7 +13,7 @@
 
 **Methods.** We simulated z-scores for two traits over 388 variants with the LD of one real region. The analysis plan was frozen before simulating. We asked whether PP.H4 is calibrated, whether simulated checks detect five planted code errors, what a finite LD panel does to SuSiE, and what a wrong sample size does to both methods.
 
-**Results.** With effects drawn from the method's own prior, `coloc.abf` was calibrated wherever precision allowed a judgement. With two distinct causal variants at r² near 0.5, PP.H4 exceeded 0.9 in up to 12.7% of regions for `coloc.abf` and 6.8% for `coloc.susie`, above the pre-specified 5% limit. At r² near 0.95 the figures were 97.7% and 93.2%. Three simulated checks caught all five planted errors, but their false-alarm criterion was not confirmed. A 503-person panel met every SuSiE criterion. A 100-person panel produced false second signals in 57.2% of regions with a strong eQTL, while the share of regions with PP.H4 > 0.8 hardly changed. A wrong sample size moved at most 1.4% of regions across PP.H4 = 0.8.
+**Results.** With effects drawn from the method's own prior, `coloc.abf` was calibrated wherever precision allowed a judgement. With two distinct causal variants at r² near 0.5, PP.H4 exceeded 0.9 in up to 12.7% of regions for `coloc.abf` and 6.8% for `coloc.susie`, above the pre-specified 5% limit. At r² near 0.95 the figures were 97.7% and 93.2%. Three simulated checks caught all five planted errors, but their false-alarm criterion was not confirmed. A single calibration check, proposed by a blind re-implementation and tested afterwards, caught all five with 500 regions. A 503-person panel met every SuSiE criterion. A 100-person panel produced false second signals in 57.2% of regions with a strong eQTL, while the share of regions with PP.H4 > 0.8 hardly changed. A wrong sample size moved at most 1.4% of regions across PP.H4 = 0.8.
 
 **Conclusions.** In this region, LD between candidate causal variants and the prior p12 decided whether a high PP.H4 could be trusted. Panels of 503 people and two-fold errors in sample size mattered little. The simulation covers one region and an idealized panel, so the rates should not be carried over to other data.
 
@@ -38,6 +38,7 @@ H4 means one shared causal variant. H3 means two distinct ones, drawn with r² n
 As a positive control, 1,000,000 regions had effects drawn from the method's own prior. There PP.H4 must match the observed fraction of H4 regions (criterion 3: within 0.05).
 
 **Planted errors (S1).** Five errors were re-introduced one at a time into an in-memory copy of the real code: (a) H4 multiplied by p1·p2·p12; (b) √r for √(1−r) in the Bayes factor; (c) a wrong prior variance; (d) the `coloc.abf` p12 used in `coloc.susie`; (e) variants with swapped alleles dropped instead of flipped. Seven checks used only the simulated truth and identities that any correct implementation satisfies.
+An eighth check, proposed later by the blind re-implementation, was run as a descriptive extra. It draws the five hypotheses with equal probability, rescales each posterior by its declared prior and tests whether the posteriors add up to the true counts (400 batteries of up to 400 regions, fewer batteries for larger sizes).
 
 **Panel LD (S3).** Each region was fitted with the true R and with sample correlation matrices from panels of 100, 503 and 2,000 draws of N(0, R). There were 650 regions in each of six cells: λ = (6; 6), (8; 8) and (5.78; 14.43), under H4 and under H3 with r² near 0.5, with n₂ = 4,000.
 Coverage was adequate if the lower 95% limit was at least 90%, both per region and per credible set. False second signals (two or more sets, or a failed fit) were acceptable if the upper limit was at most 5%. Each of the 12 cell-by-trait combinations was judged.
@@ -66,8 +67,11 @@ Coverage was adequate if the lower 95% limit was at least 90%, both per region a
 
 **Wrong prior.** When the true p12 was ten times smaller than the one used, regions with mean PP.H4 of 0.97–0.98 shared a causal variant only 82.5–83.1% of the time.
 
-**Planted errors (S1).** The smallest battery that caught all five errors had three checks and 1,600 regions per stratum: symmetry between null hypotheses and H1/H2 in `coloc.abf`, symmetry between H3 and H4 in `coloc.susie`, and coverage after allele matching. In fresh regions it caught each error in 100 of 100 runs. The false-alarm criterion was not confirmed: the correct code failed once in 100 (upper limit 5.4%, allowed 5%).
+**Planted errors (S1).** Among the seven planned checks, the smallest battery that caught all five errors had three checks and 1,600 regions per stratum: symmetry between null hypotheses and H1/H2 in `coloc.abf`, symmetry between H3 and H4 in `coloc.susie`, and coverage after allele matching. In fresh regions it caught each error in 100 of 100 runs. The false-alarm criterion was not confirmed: the correct code failed once in 100 (upper limit 5.4%, allowed 5%).
+The eighth check, alone and with 500 regions, caught each error in at least 97.8% of 320 batteries, with 2 false alarms in 320. It was chosen after seeing the proposal, so this is not a confirmatory result.
 Strong signals hid errors. With λ = (8; 8) and a shared variant, replacing √(1−r) by √r moved PP.H4 by no more than 0.01 in any of 1,000 regions. The repository's existing test suite caught four of the five errors and missed the allele error.
+
+**Blind re-implementation.** A second AI system (Claude Science, Anthropic) repeated the calibration and planted-error parts with its own code, given only the questions and the LD file. All 133 compared values were within the tolerance fixed beforehand. The panel-LD and sample-size parts were not repeated.
 
 **Panel LD (S3).** With the true LD, all 12 cell-by-trait combinations passed both criteria. The 503-person and 2,000-person panels also passed all 12. The 100-person panel failed 7 for false second signals and 8 for coverage (Table 2, Figure 1).
 The share of regions with PP.H4 > 0.8 hardly moved: the largest difference from the true LD in P(PP.H4 > 0.8) was 1.4 points. Single regions moved more. With 100 people, up to 33 of 650 regions switched class, and in that cell 5% of regions changed by about 0.22 or more. With 503 people, at most 9 of 650 switched. The susieR estimate of LD mismatch (`estimate_s_rss`) separated regions with and without a false second signal poorly (probability of a higher value 0.47–0.68, where 0.5 is chance).
@@ -95,7 +99,7 @@ Isolated exceptions exist: in 4 regions the wrong eQTL n made a credible set app
 
 **Sample size mattered little in the range tested.** `coloc.abf` does not receive n when effects and standard errors are supplied. When n does enter, a two-fold error changed few classifications. This does not cover eQTL studies with a few hundred people or sample sizes that differ between variants, which are a known problem in meta-analysis [8].
 
-**Checking code needs weak signals.** With a strong shared signal, a wrong Bayes factor still gave the right answer, so reproducing one well-known colocalization is a poor test of an implementation. Symmetry identities and a coverage check, which any correct implementation satisfies, found the errors without a reference version. One planted error, the wrong default p12, was visible to only one check and set the size of the whole battery.
+**Checking code needs weak signals.** With a strong shared signal, a wrong Bayes factor still gave the right answer, so reproducing one well-known colocalization is a poor test of an implementation. Symmetry identities and a coverage check, which any correct implementation satisfies, found the errors without a reference version. One planted error, the wrong default p12, was visible to only one of our checks and set the size of the whole battery. The calibration check that came from the blind re-implementation did better with fewer regions, so our battery was the smallest only among the checks we had thought of.
 
 ## 5. Limitations
 
@@ -106,7 +110,7 @@ Isolated exceptions exist: in 4 regions the wrong eQTL n made a credible set app
 - **There is no sample overlap and no second real signal.**
 - **Many cells were judged without adjustment for multiplicity.** Criteria 1 and S3 require every cell to pass, so with many cells a single chance excess is enough to fail. The counts of failing cells are given for that reason.
 - **The simulator and the pipeline share an origin.** Both were written with the same AI system. The R comparison covers the fits, not the choice of scenarios.
-- **No independent replication yet.** A blind re-implementation package exists and has not been run.
+- **Independent replication is partial.** The blind re-implementation covers the calibration and planted-error parts, and it was done by an AI system from the same company that produced this work, not by an independent group.
 
 Generalization is therefore limited. A PP.H4 from a real region cannot be corrected with these numbers.
 
@@ -116,7 +120,7 @@ Generalization is therefore limited. A PP.H4 from a real region cannot be correc
 
 **Pre-specification.** The plan and the S3/S4 details were fixed before the corresponding simulations. The extra run of the repository's test suite against the planted errors was added after phase 1 results were known and is descriptive.
 
-**Use of AI.** Claude (Anthropic) wrote the code and this draft under the direction of the repository owner. Automated tests recompute the numbers quoted here. References were looked up in PubMed and OpenAlex on 28 December 2026; they were read as abstracts or bibliographic records, not in full. Claude also did the critical reading of this draft, at the author's request. That is not human review, and no human has reviewed it.
+**Use of AI.** Claude (Anthropic) wrote the code and this draft under the direction of the repository owner. Claude Science (Anthropic) did the blind re-implementation. Automated tests recompute the numbers quoted here. References were looked up in PubMed and OpenAlex on 28 December 2026; they were read as abstracts or bibliographic records, not in full. Claude also did the critical reading of this draft, at the author's request. That is not human review, and no human has reviewed it.
 
 **Funding.** This work received no funding of any kind.
 

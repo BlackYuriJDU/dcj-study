@@ -9,7 +9,7 @@ O que sai daqui descreve o método (`coloc.abf`, SuSiE-RSS, `coloc.susie`), nunc
 - [`artigo/manuscrito.md`](artigo/manuscrito.md): rascunho de artigo em inglês, não revisado por humano, não submeter.
 - [`resultados/`](resultados/): tabelas TSV, `resumo.json` e `resumo_fase2.json`, com os critérios aplicados. [`figuras/`](figuras/): PNG.
 - [`proposta_testes/`](proposta_testes/): testes sugeridos para `tests/`. Não rodam no `make test`.
-- [`../../verificacao/11-simulacao-metodos/`](../../verificacao/11-simulacao-metodos/): pacote da conferência cega, preparado e ainda não rodado.
+- [`../../verificacao/11-simulacao-metodos/`](../../verificacao/11-simulacao-metodos/): conferência cega da fase 1, rodada em 28/12/2026; os 133 valores comparados ficaram dentro da tolerância.
   A mensagem que abre a conferência está em `ABERTURA.md`, na mesma pasta.
 
 ## Refazer
@@ -21,6 +21,7 @@ cd research/simulacao_metodos/scripts
 sh rodar_fase2.sh                                       # fase 2 inteira, cerca de 1 h; retomável
 ../../../.venv/bin/python resumo_fase2.py && ../../../.venv/bin/python figuras_fase2.py
 ../../../.venv/bin/python extra_suite.py                # extra: a suíte atual contra cada erro plantado
+../../../.venv/bin/python extra_v8.py                   # extra: a verificação proposta pela conferência cega
 ```
 
 As sementes são fixas e cada repetição tem a sua, então o resultado não depende da ordem nem do número de processos. Para refazer do zero, apague `resultados/` e `_cache/`.
