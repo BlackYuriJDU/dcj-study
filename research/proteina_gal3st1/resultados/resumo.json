@@ -59,6 +59,7 @@
    "5e-06": 0.2278,
    "1e-06": 0.2304
   },
+  "pp_H4_com_W_quantitativo_0_2": 0.0221,
   "h4_dado_sinal": 0.1094,
   "veredito": "indeterminado",
   "poder_na_variante_mediana_da_janela": {
@@ -300,6 +301,7 @@
    "5e-06": 0.0561,
    "1e-06": 0.0566
   },
+  "pp_H4_com_W_quantitativo_0_2": 0.0181,
   "h4_dado_sinal": 0.2973,
   "veredito": "indeterminado",
   "poder_na_variante_mediana_da_janela": {
@@ -537,6 +539,7 @@
    "5e-06": 0.0399,
    "1e-06": 0.1718
   },
+  "pp_H4_com_W_quantitativo_0_2": 0.9795,
   "h4_dado_sinal": 0.9796,
   "veredito": "compartilhado",
   "poder_na_variante_mediana_da_janela": {
@@ -712,6 +715,7 @@
    "5e-06": 0.0314,
    "1e-06": 0.0354
   },
+  "pp_H4_com_W_quantitativo_0_2": 0.2031,
   "h4_dado_sinal": 0.8999,
   "veredito": "indeterminado",
   "poder_na_variante_mediana_da_janela": {
@@ -891,6 +895,7 @@
    "5e-06": 0.0549,
    "1e-06": 0.0554
   },
+  "pp_H4_com_W_quantitativo_0_2": 0.0161,
   "h4_dado_sinal": 0.2783,
   "veredito": "indeterminado",
   "poder_na_variante_mediana_da_janela": {
@@ -1070,6 +1075,7 @@
    "5e-06": 0.0638,
    "1e-06": 0.0642
   },
+  "pp_H4_com_W_quantitativo_0_2": 0.0117,
   "h4_dado_sinal": 0.1939,
   "veredito": "indeterminado",
   "poder_na_variante_mediana_da_janela": {
@@ -1249,6 +1255,7 @@
    "5e-06": 0.0802,
    "1e-06": 0.0836
   },
+  "pp_H4_com_W_quantitativo_0_2": 0.0866,
   "h4_dado_sinal": 0.5591,
   "veredito": "indeterminado",
   "poder_na_variante_mediana_da_janela": {
@@ -1490,6 +1497,7 @@
    "5e-06": 0.1603,
    "1e-06": 0.164
   },
+  "pp_H4_com_W_quantitativo_0_2": 0.0441,
   "h4_dado_sinal": 0.2588,
   "veredito": "indeterminado",
   "poder_na_variante_mediana_da_janela": {
@@ -1678,5 +1686,21 @@
   ],
   "painel_cego": false,
   "regra": "se nenhum dos seis arquivos de fluido tiver |z| >= 4 na janela do proprio gene, todo nulo sai como indeterminado por falta de sinal (PRE_REGISTRO.md, P3)"
+ },
+ "_decode": {
+  "n": 35559,
+  "linhas_por_gene": {
+   "GAL3ST1": 14,
+   "PRNP": 3,
+   "STX6": 4
+  },
+  "cis_nos_tres_genes": 0,
+  "variantes_na_razao": 13,
+  "razao_mediana_do_ep": 1.096,
+  "z_do_limiar": 6.01,
+  "GAL3ST1_no_lider": {
+   "ep_previsto": 0.0083,
+   "efeito_com_80pc_de_poder": 0.057
+  }
  }
 }

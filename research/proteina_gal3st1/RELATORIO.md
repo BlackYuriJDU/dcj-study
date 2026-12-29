@@ -1,7 +1,8 @@
 # A camada de proteína dos três loci de risco da sCJD
 
-Rótulo: **extensão** (plano fixado e commitado antes dos dados). Colocalização não é mediação;
-nada aqui vira causalidade nem clínica.
+Rótulo: **extensão** (plano fixado antes de ler os dados das janelas, mas publicado só junto com os
+resultados, e com uma regra de exclusão que não foi seguida: `EMENDAS.md`, item 8). Colocalização não
+é mediação; nada aqui vira causalidade nem clínica.
 
 Plano: [`PRE_REGISTRO.md`](PRE_REGISTRO.md), sha256
 `71e1bf86077deb78abd0e627363960efcd0bdda4a7e283aa90f3b41e3ff7d9c6`, congelado em
@@ -19,12 +20,22 @@ arquivo de soro para chegar ao limiar frouxo deste braço (\|z\| ≥ 4) é 86% p
 desvio-padrão e 99% para um de 0,12; abaixo de 0,05 nada é excluído. O que de fato exclui 0,10 no
 soro é o intervalo no líder, −0,061 a +0,015, e não o poder.
 
+**Pela letra do plano, a primária nem teria resposta:** a conferência de build falhou nas janelas do
+GAL3ST1 e do PRNP, e a regra escrita mandava tirá-las da análise. Corrigi as coordenadas em vez disso,
+depois de ver os resultados. O que se diz delas abaixo é por regra emendada, não pela pré-registrada.
+A janela do STX6 passou na conferência como escrita.
+
 ## 2. O que foi feito
 
 Colocalização ABF entre o risco de sCJD (GCST90001389; 4.110 casos, 13.569 controles) e o nível
 medido da proteína do próprio gene, em janela de ±250 kb em torno do líder de risco de cada locus,
 em oito arquivos públicos de sumário completo. Implementação do repositório
 (`pipeline/lib/coloc_abf.py`), conferida contra o pacote `coloc` 5.2.3 em R.
+
+As 3.506 amostras de líquor **não são de pessoas saudáveis**: Western 2024 descreve 1.243 controles
+cognitivamente normais, 1.021 casos de Alzheimer de início tardio e 1.242 pessoas com outras doenças
+neurodegenerativas, ou seja, 65% têm alguma doença do cérebro. O texto deles não fala em doença priônica.
+No líder do STX6 o arquivo traz n = 3.454.
 
 O lado da sCJD não é a janela crua do GWAS: são as tabelas de pares já versionadas do braço do
 sulfatídeo (`../sulfatideo_gal3st1/dados/pares_*.tsv.gz`), que já passaram pela interseção com o
@@ -77,9 +88,9 @@ No líder de risco rs2267158, o efeito na proteína por alelo de risco é **−0
 (IC 95% −0,081 a +0,019) no líquor e **−0,023** (−0,061 a +0,015) no soro. Nos dois arquivos
 pequenos o ponto troca de sinal e o intervalo cobre tudo: +0,118 (−0,046 a +0,281) no plasma
 afro-americano e −0,089 (−0,315 a +0,137) em Shetland. Ou seja, nem o sinal do efeito é consistente
-entre as quatro coortes, o que é o que se espera quando não há efeito a ver. Enquanto isso, o mesmo
-alelo aumenta o sulfatídeo total circulante em **+0,21 desvio-padrão** — mesma escala (resíduo
-transformado por normal inversa de postos, por alelo), traços e coortes diferentes. Ou seja: o
+entre as quatro coortes, o que é o que se espera quando não há efeito a ver. Enquanto isso, o mesmo alelo aumenta o sulfatídeo total circulante em **+0,21 desvio-padrão** — todos em desvios-padrão
+por alelo, mas com transformações diferentes (normal inversa de postos no sulfatídeo, log10 com escore z
+no líquor, Box-Cox no soro), e em traços e coortes diferentes. Ou seja: o
 produto da enzima se move 0,21 desvio-padrão enquanto a quantidade medida da própria enzima fica
 dentro de ±0,09 no líquor e ±0,07 no soro, pelos limites dos intervalos. Isso é **compatível** com
 mudança de atividade e não de abundância, e também com o fluido não refletir o Golgi — não decide
@@ -124,15 +135,29 @@ de cérebro (0,4107): nem lá o sinal de risco do PRNP colocalizava bem com a pr
 |---|---|---|---|---|---|
 | STX6 (rs11586493, G) | líquor | **+0,1214** | +0,0759 a +0,1668 | +5,23 | 1,7×10⁻⁷ |
 | STX6 | soro | +0,0464 | +0,0116 a +0,0811 | +2,62 | 0,0089 |
+| STX6 (rs1044595, C; líder conjunta do par) | soro | +0,0509 | +0,0162 a +0,0856 | +2,87 | 0,0041 |
 | GAL3ST1 (rs2267158, T) | líquor | −0,0311 | −0,0812 a +0,0190 | −1,22 | 0,22 |
 | GAL3ST1 | soro | −0,0230 | −0,0614 a +0,0155 | −1,17 | 0,24 |
+| GAL3ST1 | plasma, afro-americanos | +0,1176 | −0,0461 a +0,2814 | +1,41 | 0,16 |
+| GAL3ST1 | soro, Shetland | −0,0893 | −0,3151 a +0,1365 | −0,77 | 0,44 |
+| GAL3ST1 (rs2267161, C) | líquor | −0,0341 | −0,0845 a +0,0162 | −1,33 | 0,18 |
+| GAL3ST1 (rs2267161, C) | soro | −0,0231 | −0,0619 a +0,0157 | −1,16 | 0,24 |
+| GAL3ST1 (rs2267161, C) | plasma, afro-americanos | +0,1380 | −0,0273 a +0,3032 | +1,64 | 0,10 |
+| GAL3ST1 (rs2267161, C) | soro, Shetland | −0,0295 | −0,2589 a +0,2000 | −0,25 | 0,80 |
 | PRNP (rs2093390, C) | líquor | −0,0179 | −0,0682 a +0,0324 | −0,70 | 0,49 |
 | PRNP | soro | +0,0132 | −0,0233 a +0,0497 | +0,71 | 0,48 |
 
-Com Holm dentro de cada gene, como pré-registrado: em STX6 os dois sobrevivem (1,7×10⁻⁷ < 0,025 e
-0,0089 < 0,05); em GAL3ST1 e PRNP nenhum. Atenção ao alelo: nos três líderes, o alelo de efeito do
-arquivo da sCJD é o **protetor**, então tudo nesta tabela está reorientado para o alelo que aumenta
-o risco.
+O plano pedia a líder conjunta de cada par e as duas candidatas do GAL3ST1. A primeira versão desta
+tabela trazia só o líder de risco: faltavam a líder conjunta do soro de STX6, que é outra variante, e
+rs2267161. Nos outros sete arquivos a líder conjunta é o próprio líder de risco.
+
+Com Holm dentro de cada gene, como pré-registrado, contando todas as linhas: em STX6 as três
+sobrevivem (1,7×10⁻⁷ < 0,017; 0,0041 < 0,025; 0,0089 < 0,05); em GAL3ST1 e PRNP nenhuma. Atenção ao
+alelo: nas cinco variantes, o alelo de efeito do arquivo da sCJD é o **protetor**, então tudo nesta
+tabela está reorientado para o alelo que aumenta o risco.
+
+O desvio-padrão da proteína, que o plano fixou em 1 e mandou conferir pelo estimador do `coloc`, sai
+entre 0,907 e 1,011 nos oito arquivos (0,949 no líquor de STX6 e 0,990 no do GAL3ST1).
 
 ### P5 — qual das duas variantes do GAL3ST1: sem informação
 
@@ -191,6 +216,12 @@ desvio-padrão nada é excluído em lugar nenhum.
 - **Janela** (exploratório, decidido depois dos dados). Encolher de ±250 kb para ±100 kb e ±50 kb
   não move o resultado positivo: STX6 no líquor fica em 0,9795 nas três janelas. Nos sete nulos o
   PP.H4 muda menos de 0,01. O posterior vem da vizinhança do líder, não de variantes distantes.
+- **Prior de efeito** (pós-hoc). O artigo do sulfatídeo usa W = 0,2² nos traços quantitativos, e este
+  plano fixou 0,15². Com 0,2², o PP.H4 fica em 0,9795 no líquor de STX6, 0,0221 e 0,0181 no GAL3ST1
+  (líquor e soro) e abaixo de 0,21 nos outros. Nenhum veredito muda.
+- **Uma segunda revisão independente**, por outra sessão, refez liftover, pareamento e coloc com código
+  próprio e chegou aos mesmos posteriores. O que ela derrubou está em `EMENDAS.md`, item 8, e em
+  `CORRECOES.md`.
 - **Coordenadas.** Com um deslocamento só por janela, de 19,8% a 20,9% dos pares dos quatro arquivos
   do GAL3ST1 (233 a 299 variantes) e 11,1% e 10,5% dos dois do PRNP (130 e 146) sumiam sem aviso, e
   até 2 pares por arquivo casavam a variante errada. Nos do STX6 o deslocamento único já era exato.
@@ -229,7 +260,25 @@ desvio-padrão nada é excluído em lugar nenhum.
   rs11586493 ela diz 0,4196 para o alelo A, que no arquivo de líquor tem 0,5815, e nenhuma das
   6.314.492 linhas passa de 0,5. Quem derivar a direção dessa coluna inverte o
   sinal. A análise aqui tira as frequências dos arquivos de proteína, então não depende dela.
-- **Um único resultado positivo**, numa coorte, numa plataforma, num fluido.
+- **Um único resultado positivo**, num estudo, numa plataforma, num fluido, e numa amostra em que 65%
+  das pessoas têm Alzheimer ou outra doença neurodegenerativa. Não é uma medida em gente saudável.
+- **PP.H4 não aponta a variante.** No painel europeu do 1000 Genomas, 22 outras variantes têm
+  r² ≥ 0,95 com o líder do STX6, e os conjuntos críveis têm 21 e 20. O que os dados sustentam é um sinal
+  compartilhado naquele bloco, não que rs11586493 seja a causal.
+- **Existem dados maiores, e eles não foram analisados aqui.** As versões anteriores diziam que estes
+  quatro arquivos eram todos os GWAS públicos da proteína GAL3ST1. Está errado (`CORRECOES.md`).
+  O **Fenland** (Pietzner 2021, 10.708 pessoas) tem o sumário completo dos três aptâmeros no Synapse
+  (GAL3ST1 em syn53002885), sob termos que o usuário precisa aceitar. O **deCODE** (Ferkingstad 2021,
+  [doi 10.1038/s41588-021-00978-w](https://doi.org/10.1038/s41588-021-00978-w), 35.559 islandeses)
+  entrega o sumário completo por formulário. E o **UK Biobank** mediu a sintaxina-6 por Olink, uma
+  tecnologia de anticorpos, em 32.907 europeus (syn51471422), mas não o GAL3ST1 nem a proteína priônica.
+  Os três exigem conta ou cadastro, então ficaram para um plano próprio (`BUSCA.md`, seção 4).
+- **O que a tabela do deCODE já diz.** A Tabela Suplementar 2 deles lista 28.191 associações com
+  p ≤ 1,8×10⁻⁹. Para esses três aptâmeros há 21 (14 do GAL3ST1, 4 do STX6, 3 do PRNP), **todas em trans**
+  ([`dados/decode_pqtl_st2.tsv`](dados/decode_pqtl_st2.tsv)). Numa conta aproximada e pós-hoc, a partir do
+  erro-padrão do soro, um efeito cis de 0,057 desvio-padrão no líder do GAL3ST1 teria 80% de chance de
+  entrar nessa lista. Isso aperta o nulo no sangue, com o mesmo aptâmero e portanto com a mesma dúvida, e
+  não diz nada do líquor. Os dois estudos são de islandeses e podem ter pessoas em comum.
 - **Ascendência.** Os seis arquivos que têm poder são de europeus. O arquivo afro-americano
   (466 pessoas) e o de Shetland (200) não detectariam nem um efeito de 0,12 desvio-padrão, então
   eles descrevem direção e não testam nada.
@@ -253,7 +302,9 @@ desvio-padrão nada é excluído em lugar nenhum.
   fonte dos arquivos de líquor: o texto principal, na versão do PMC, não contém "STX6", "GAL3ST1",
   "PRNP", "prion" nem "Creutzfeldt". Cita "five members of the syntaxin family" regulados em trans por
   uma região do cromossomo 3, sem dizer quais no texto. A colocalização deles é contra risco de
-  Alzheimer. As tabelas suplementares **não foram abertas**. Jiang 2024 (PMID 38996988,
+  Alzheimer. Das tabelas suplementares, abertas depois da segunda revisão (o arquivo principal, com 53
+  abas), os três aptâmeros aparecem na lista de anotação (tabela 1), e em nenhuma tabela de pQTL, de
+  análise condicional ou de colocalização. Jiang 2024 (PMID 38996988,
   [doi 10.1016/j.nbd.2024.106599](https://doi.org/10.1016/j.nbd.2024.106599)), segundo o resumo no
   PubMed, usa "expression, single-cell expression, DNA methylation, and protein quantitative trait
   locus data from blood and brain tissues" e lista STX6 entre cinco alvos de evidência mais forte;
@@ -280,6 +331,9 @@ desvio-padrão nada é excluído em lugar nenhum.
   GRCh38_to_GRCh37.chain.gz research/proteina_gal3st1/dados/liftover_b38_b37.tsv
 .venv/bin/python -I research/proteina_gal3st1/scripts/consulta_catalogo.py \
   research/proteina_gal3st1/dados/associacoes_catalogo.tsv
+#    pQTL dos três aptâmeros na Tabela Suplementar 2 do deCODE (endereço no cabeçalho do script)
+.venv/bin/python -I research/proteina_gal3st1/scripts/extrai_decode.py \
+  41588_2021_978_MOESM4_ESM.xlsx research/proteina_gal3st1/dados/decode_pqtl_st2.tsv
 
 # 2. análise (escreve resultados/resumo.json)
 .venv/bin/python -I research/proteina_gal3st1/scripts/analise.py

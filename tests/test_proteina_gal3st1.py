@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 from statistics import NormalDist
 
+import numpy as np
 import pytest
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -327,7 +328,7 @@ def test_secao_3_7_do_artigo_do_sulfatideo(novo):
     # o artigo tem de carregar a ressalva mais forte: o sinal está abaixo do limiar que a fonte usa
     assert "below the threshold its own source study used to call a cis-pQTL" in artigo
     assert "p < 5 × 10⁻⁸ within 1 Mb of the transcription start site" in artigo
-    assert "limited four ways" in artigo
+    assert "limited seven ways" in artigo
     assert "syntaxin-6, a trans-Golgi-network SNARE, is intracellular in the same way" in artigo
 
 
@@ -478,3 +479,145 @@ def test_deriva_de_build_nos_numeros_do_texto(novo):
         linha = next(l for l in emendas.splitlines() if l.startswith("|") and f"| {n} |" in l)
         certos, tol, perd, err = (int(x.replace(".", "")) for x in linha.split("|")[2:6])
         assert certos == tol - err + perd, c
+
+
+# ---------------------------------------------------------------- segunda revisão independente (emenda 8)
+def _corrido(*partes):
+    return " ".join(RAIZ.joinpath(*partes).read_text(encoding="utf-8").split())
+
+
+def _site(slug):
+    return next(a for a in json.loads((RAIZ / "site" / "achados.json").read_text(encoding="utf-8"))["achados"] if a["slug"] == slug)
+
+
+def _sinal(x, casas):
+    return ("+" if x > 0 else "−") + _br(abs(x), casas)
+
+
+def test_p4_completo_e_sdy(novo):
+    """O plano pede a líder conjunta de cada par e as duas candidatas do GAL3ST1, com Holm por gene."""
+    limpo, familias = TEXTO.replace("**", ""), {"stx6": {}, "gal3st1": {}, "prnp": {}}
+    for chave in TODOS:
+        v = novo[chave]
+        linhas = {L["rsid"]: L for L in (v["lider_scjd"], v["top_conjunto"], *v.get("candidatas", {}).values())}
+        for rs, L in linhas.items():
+            assert L["z_scjd"] < 0, (chave, rs)                 # alelo de efeito do arquivo = protetor
+            linha = (f"{_sinal(L['beta_proteina_por_alelo_de_risco'], 4)} | {_sinal(L['ic95'][0], 4)} a"
+                     f" {_sinal(L['ic95'][1], 4)} | {_sinal(L['z_proteina'], 2)} |")
+            assert linha in limpo, (chave, rs, linha)
+            familias[v["locus"]][(chave, rs)] = L["p_proteina"]
+        assert (v["top_conjunto"]["rsid"] == v["lider_scjd"]["rsid"]) == (chave != "soro_STX6"), chave
+    assert novo["soro_STX6"]["top_conjunto"]["rsid"] == "rs1044595"
+    assert {g: len(f) for g, f in familias.items()} == {"stx6": 3, "gal3st1": 8, "prnp": 2}
+    for gene, f in familias.items():
+        passa = []
+        for i, p in enumerate(sorted(f.values())):
+            if p >= 0.05 / (len(f) - i):
+                break
+            passa.append(p)
+        assert len(passa) == (3 if gene == "stx6" else 0), gene
+    sd = {c: novo[c]["sdY_estimado"] for c in TODOS}
+    assert (f"sai entre {_br(min(sd.values()), 3)} e {_br(max(sd.values()), 3)} nos oito arquivos"
+            f" ({_br(sd['liquor_STX6'], 3)} no líquor de STX6 e {_br(sd['liquor_GAL3ST1'], 3)} no do GAL3ST1)") in TEXTO
+
+
+def test_sensibilidade_ao_prior_de_efeito(novo):
+    """O artigo usa W = 0,2² nos traços quantitativos; este plano fixou 0,15². Os dois têm de estar ditos."""
+    w = {c: novo[c]["pp_H4_com_W_quantitativo_0_2"] for c in TODOS}
+    liq, soro, stx = w["liquor_GAL3ST1"], w["soro_GAL3ST1"], w["liquor_STX6"]
+    assert f"{_br(stx, 4)} no líquor de STX6, {_br(liq, 4)} e {_br(soro, 4)} no GAL3ST1" in TEXTO
+    assert all(x < 0.21 for c, x in w.items() if c != "liquor_STX6") and "abaixo de 0,21 nos outros" in TEXTO
+    artigo = _corrido("preprint", "sulfatideo", "manuscript.md")
+    assert "fixed 0.15² for the protein traits instead" in artigo
+    assert f"PP.H4 is {liq:.3f} and {soro:.3f} at *GAL3ST1* (cerebrospinal fluid and serum) and {stx:.3f} at *STX6*" in artigo
+
+
+def test_outros_gwas_da_proteina(novo):
+    """Os quatro arquivos são os do GWAS Catalog, não todos os que existem: faltavam deCODE e Fenland."""
+    linhas = _tsv(A / "dados" / "decode_pqtl_st2.tsv")
+    assert {(r["gene"], r["aptamero"]) for r in linhas} == {("GAL3ST1", "8696_15"), ("STX6", "10945_11"), ("PRNP", "6545_58")}
+    assert {r["cis_trans"] for r in linhas} == {"trans"}
+    dec, por_gene = novo["_decode"], novo["_decode"]["linhas_por_gene"]
+    assert dec["cis_nos_tres_genes"] == 0 and sum(por_gene.values()) == len(linhas) == 21
+    assert f"há 21 ({por_gene['GAL3ST1']} do GAL3ST1, {por_gene['STX6']} do STX6, {por_gene['PRNP']} do PRNP), **todas em trans**" in TEXTO
+    assert f"um efeito cis de {_br(dec['GAL3ST1_no_lider']['efeito_com_80pc_de_poder'], 3)} desvio-padrão" in TEXTO
+    assert 1.0 < dec["razao_mediana_do_ep"] < 1.25               # os betas da tabela estão mesmo em desvios-padrão
+    artigo, busca = _corrido("preprint", "sulfatideo", "manuscript.md"), _corrido("research", "proteina_gal3st1", "BUSCA.md")
+    assert f"lists {por_gene['GAL3ST1']} for this protein, all in trans" in artigo
+    assert f"lists {por_gene['GAL3ST1']} for this aptamer, all in trans" in _corrido("FINDINGS.md")
+    for syn in ("syn53002885", "syn53018665", "syn53012598", "syn51471422"):
+        assert syn in busca, syn
+    todos = {n: _corrido(*n.split("/")) for n in ("preprint/sulfatideo/manuscript.md", "FINDINGS.md", "site/achados.json", "OPEN_QUESTIONS.md")}
+    for nome, texto in todos.items():
+        assert not any(f in texto for f in ("ll four public", "every public *GAL3ST1*", "todo GWAS público dessa", "s quatro estudos públicos",
+                                            "these are the public tests there are")), nome
+        assert nome == "site/achados.json" or ("deCODE" in texto and "Fenland" in texto), nome
+
+
+def test_composicao_da_amostra_de_liquor():
+    """Western 2024, resultados: 1.243 controles, 1.021 com Alzheimer, 1.242 com outras. Não é gente saudável."""
+    assert 1243 + 1021 + 1242 == 3506 and 1021 + 1242 == 2263 and round(100 * 2263 / 3506) == 65
+    assert "1.243 controles cognitivamente normais, 1.021 casos de Alzheimer de início tardio e 1.242 pessoas" in TEXTO
+    assert "65% têm alguma doença do cérebro" in TEXTO
+    lider = next(r for r in _tsv(A / "dados" / "liquor_STX6_GCST90421275.tsv") if r["rsid"] == "rs11586493")
+    assert f"n = {int(lider['n']):,}".replace(",", ".") in TEXTO
+    assert "1,243 cognitively normal controls and 2,263 people" in _corrido("FINDINGS.md")
+    artigo = _corrido("preprint", "sulfatideo", "manuscript.md")
+    assert "1,243 of them from cognitively normal controls and 2,263 from people" in artigo and "are 65% people with Alzheimer's" in artigo
+    s = _site("stx6-csf-protein")
+    assert "1,243 with normal cognition" in s["en"]["plain"] and "1.243 com cognição normal" in s["pt"]["plain"]
+    for nome in ("FINDINGS.md", "OPEN_QUESTIONS.md", "site/achados.json"):
+        assert "people without prion disease" not in _corrido(nome) and "pessoas sem doença priônica" not in _corrido(nome), nome
+
+
+def test_ordem_do_plano_e_regra_emendada():
+    """O plano só ficou público com os resultados, e a regra de exclusão da janela não foi seguida."""
+    assert "se a conferência falhar, a janela sai da análise" in _corrido("research", "proteina_gal3st1", "PRE_REGISTRO.md")
+    emendas = _corrido("research", "proteina_gal3st1", "EMENDAS.md")
+    assert "**regra emendada**" in emendas and "16:24:31" in emendas and "18:31:35" in emendas
+    assert "**Pela letra do plano, a primária nem teria resposta:**" in TEXTO and "publicado só junto com os resultados" in TEXTO
+    artigo = _corrido("preprint", "sulfatideo", "manuscript.md")
+    assert "published in public commits before" not in artigo and "under a pre-registration of its own" not in artigo
+    assert "**The third was not.**" in artigo and "in the same push as the results" in artigo
+    assert "By the letter both windows would be out and the primary question would have no answer" in artigo
+    confirmado = artigo.split("**Pre-specified and confirmed as written:**")[1].split("- **")[0]
+    assert "only the *STX6* window" in confirmado and "P1" not in confirmado and "P2" not in confirmado
+    assert "reported under an amended rule" in _corrido("FINDINGS.md")
+
+
+def test_resumo_do_artigo_e_site_dizem_a_direcao(novo):
+    """Número, sinal e palavra de direção juntos: trocar "more" por "less", ou o sinal, tem de derrubar isto."""
+    L, v = novo["liquor_STX6"]["lider_scjd"], novo["liquor_STX6"]
+    b, (lo, hi), z = L["beta_proteina_por_alelo_de_risco"], L["ic95"], L["z_proteina"]
+    assert b > 0 and lo > 0
+    resumo = _corrido("preprint", "sulfatideo", "manuscript.md").split("## Abstract")[1].split("## 1.")[0]
+    assert (f"the sCJD risk allele goes with more syntaxin-6 in the same cerebrospinal fluid (+{b:.3f} SD, z +{z:.2f},"
+            f" p = 1.7 × 10⁻⁷) and the two signals colocalize (PP.H4 {v['pp']['H4']:.3f})") in resumo
+    assert "is indeterminate" in resumo and "is flat" not in resumo and "does not reach the 5 × 10⁻⁸ its source study required" in resumo
+    g = [novo[c]["pp"]["H4"] for c in ("liquor_GAL3ST1", "soro_GAL3ST1")]
+    assert f"cerebrospinal fluid or serum (PP.H4 {g[0]:.3f} and {g[1]:.3f})" in resumo
+    s, h, h6 = _site("stx6-csf-protein"), v["pp"]["H4"], v["pp_H4_por_p12"]["1e-06"]
+    assert s["en"]["number"] == f"+{b:.3f} standard deviations per risk allele (95% CI +{lo:.3f} to +{hi:.3f}); PP.H4 {h:.3f} ({h6:.3f} at p12 = 10⁻⁶)"
+    assert s["pt"]["number"] == f"+{_br(b, 3)} desvio-padrão por alelo de risco (IC 95% +{_br(lo, 3)} a +{_br(hi, 3)}); PP.H4 {_br(h, 3)} ({_br(h6, 3)} com p12 = 10⁻⁶)"
+    assert "goes with more syntaxin-6" in s["en"]["title"] and "have slightly more of it" in s["en"]["plain"]
+    assert "anda com mais sintaxina-6" in s["pt"]["title"] and "tem um pouco mais dela" in s["pt"]["plain"]
+    q, G = _site("gal3st1-protein"), novo["liquor_GAL3ST1"]["lider_scjd"]
+    e, (a, c) = G["beta_proteina_por_alelo_de_risco"], G["ic95"]
+    assert e < 0 and q["en"]["number"].endswith(f"−{-e:.3f} standard deviations (95% CI −{-a:.3f} to +{c:.3f})")
+    assert q["pt"]["number"].endswith(f"−{_br(-e, 3)} desvio-padrão (IC 95% −{_br(-a, 3)} a +{_br(c, 3)})")
+
+
+def test_bloco_de_ld_do_lider_do_stx6():
+    """PP.H4 não aponta a variante: quantas outras estão a r² >= 0,95 do líder no painel versionado."""
+    pos, dos = [], []
+    with gzip.open(RAIZ / "pipeline" / "data" / "ld_1000g_eur_stx6.tsv.gz", "rt") as f:
+        linhas = [ln.rstrip("\n").split("\t") for ln in f if not ln.startswith("#")]
+    cab = linhas[0]
+    for r in linhas[1:]:
+        pos.append(int(r[cab.index("pos_b37")]))
+        dos.append([int(x) for x in r[cab.index("dosagens")]])
+    r2 = np.corrcoef(np.array(dos, float))[pos.index(180_961_245)] ** 2
+    outras = int((r2 >= 0.95).sum()) - 1
+    assert f"{outras} outras variantes têm r² ≥ 0,95 com o líder do STX6" in TEXTO
+    assert f"{outras} others are at r² ≥ 0.95" in _corrido("preprint", "sulfatideo", "manuscript.md")
+    assert f"{outras} other variants are at r² ≥ 0.95 with it" in _corrido("FINDINGS.md")

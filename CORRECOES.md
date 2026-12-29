@@ -635,3 +635,39 @@ artigo, no `FINDINGS.md` e no site. Protegido por
 `tests/test_proteina_gal3st1.py::test_associacoes_curadas_no_relatorio`,
 `::test_nenhum_nulo_e_descrito_alem_da_tabela`, `::test_regiao_cis_da_fonte` e
 `::test_coordenadas_vem_da_cadeia_oficial`.
+
+## Terceira leva: o que a segunda revisão independente derrubou (29/12/2026)
+
+Outra sessão revisou o commit `c63d93f` com a tarefa de refutá-lo. Refez liftover, pareamento e coloc com
+código próprio e chegou aos mesmos posteriores. Conferi cada achado dela antes de aceitar. Nenhum veredito
+muda. Mudam estas afirmações, todas publicadas na branch e no PR #109:
+
+1. **"Três pré-registros foram escritos e publicados em commits públicos antes de os dados serem lidos"**
+   (artigo, §7; versão mais fraca no relatório, no `CHANGELOG.md` e no PR). Falso para a camada de
+   proteína: o plano foi commitado localmente às 16:24 UTC e só ficou público às 18:31, no mesmo push dos
+   resultados. O download dos arquivos tinha começado dois minutos antes do commit. Para os outros dois
+   planos a frase vale: conferi os horários de push no GitHub.
+2. **P1 e P2 "confirmados como escritos".** O plano mandava tirar da análise a janela cuja conferência de
+   build falhasse, e ela falhou no GAL3ST1 (a primária) e no PRNP. Corrigi a coordenada em vez de excluir, e
+   não disse que isso trocava a regra. Agora está em `EMENDAS.md`, item 8, no relatório e no artigo.
+3. **"Os quatro GWAS públicos da proteína GAL3ST1 são todos de aptâmero"** (artigo, `FINDINGS.md`, site,
+   `OPEN_QUESTIONS.md`, `BUSCA.md`). Não são quatro. São os quatro com sumário completo **no GWAS Catalog**.
+   O deCODE (35.559 pessoas) entrega o dele por formulário, e o Fenland (10.708), que o plano dizia não ter
+   sumário completo, tem no Synapse. Todos são de aptâmero SomaScan, então a dúvida sobre o aptâmero fica.
+   Nenhum dos dois foi analisado.
+4. **"3.506 pessoas sem doença priônica"** (site e `OPEN_QUESTIONS.md`). O artigo de origem não diz isso.
+   Diz 1.243 controles cognitivamente normais, 1.021 casos de Alzheimer e 1.242 pessoas com outras doenças
+   neurodegenerativas: 65% não são controles.
+5. **"Mesma escala (normal inversa de postos)"** ao comparar proteína e sulfatídeo (relatório). São todos
+   em desvios-padrão, com transformações diferentes: log10 com escore z no líquor, Box-Cox no soro.
+6. **P4 incompleto.** O plano prometia o efeito na líder conjunta de cada par e nas duas candidatas do
+   GAL3ST1. Faltavam rs2267161 e a líder conjunta do soro de STX6 (rs1044595). Entraram.
+7. **O resumo do artigo chamava a camada de proteína de "flat"**, quando a §3.7 diz indeterminado, e não
+   dizia que o sinal do STX6 fica abaixo do limiar da própria fonte. O artigo também não listava os oito
+   arquivos na §2.1, dava W = 0,2² para todos os traços quantitativos (aqui foi 0,15²) e punha este braço
+   na release v0.5.4, que não o tem.
+8. **`CHANGELOG.md`:** Western 2024 entrou como referência 17, não 20.
+
+Protegido por `tests/test_proteina_gal3st1.py::test_ordem_do_plano_e_regra_emendada`,
+`::test_outros_gwas_da_proteina`, `::test_composicao_da_amostra_de_liquor`, `::test_p4_completo_e_sdy`,
+`::test_resumo_do_artigo_e_site_dizem_a_direcao` e `::test_sensibilidade_ao_prior_de_efeito`.

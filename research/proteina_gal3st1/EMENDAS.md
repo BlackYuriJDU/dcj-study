@@ -137,3 +137,33 @@ A mesma releitura achou erros de texto e uma conclusão que não se sustenta, a 
 Estão em `CORRECOES.md`. Entraram também três conferências que antes eram número copiado: a região de
 ±1 Mb do TSS do STX6 (`scripts/recorte_por_indice.py`), as associações do catálogo
 (`scripts/consulta_catalogo.py`) e o ABF nas mesmas variantes do `coloc.susie` (`coloc_R.R`).
+
+## 8. Segunda revisão: uma regra que não foi seguida e uma ordem que não é pública (29/12/2026)
+
+**O que eu tinha visto:** tudo. Outra sessão, só com leitura, recebeu o commit `c63d93f` e a tarefa de
+refutá-lo. Os números aguentaram; o texto, em vários pontos, não. O que é erro está em `CORRECOES.md`. O
+que é desvio do plano está aqui.
+
+- **A regra de exclusão da janela.** A seção 3 do plano diz: "se a conferência falhar, a janela sai da
+  análise". A conferência falhou em duas janelas (item 5: rs4823089 no GAL3ST1, rs6076676 no PRNP). Pela
+  letra, sairiam as duas, e com o GAL3ST1 sairia a pergunta **primária**. Eu troquei a regra por "corrige a
+  coordenada e segue", e o item 5 contou a correção sem dizer que ela contrariava a regra. A troca foi
+  feita depois de ver os resultados dos oito arquivos. Defendo a troca, porque o erro era da minha
+  reconstrução e a coordenada certa existe na cadeia oficial, mas ela é minha e não do plano. P1, P2 e as
+  partes de GAL3ST1 e PRNP de P3, P4 e P6 passam a ser descritas como resultado por **regra emendada**. A
+  janela do STX6 passou na conferência como escrita. Nenhum veredito difere entre as três versões do
+  pareamento.
+- **A ordem plano, depois dados, só está no meu registro.** O download dos oito arquivos começou às
+  16:22:34 UTC, o plano foi commitado às 16:24:31 (`63d0590`) e o primeiro recorte de janela foi gravado
+  a partir de 16:26:10. O download só escrevia em disco, e o que ele imprimia era nome e tamanho de
+  arquivo. Mas o primeiro push da branch foi às 18:31:35, já com os resultados: ninguém de fora consegue
+  conferir a ordem por carimbo público. Nos dois planos anteriores do artigo, o push do plano veio antes do
+  push dos resultados. Daqui em diante o plano é publicado antes de baixar qualquer arquivo.
+- **O plano tem um fato errado.** A seção 2 diz que Pietzner 2021 (Fenland) "não deposita sumário
+  completo". O GWAS Catalog não tem, mas o Synapse tem (syn51824537). O plano está congelado e não foi
+  mexido; o erro está em `CORRECOES.md`.
+- **P4 estava incompleto.** Faltavam no relatório rs2267161 e a líder conjunta do soro de STX6, e a
+  conferência do desvio-padrão só estava no JSON. Entraram as linhas que faltavam. Nenhuma sobrevive a
+  Holm no GAL3ST1.
+- **Acréscimos pós-hoc:** a sensibilidade ao prior de efeito 0,2² e a conta do que a tabela do deCODE
+  deixa ver.

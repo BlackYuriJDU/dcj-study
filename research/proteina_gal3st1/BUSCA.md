@@ -7,12 +7,13 @@ onde, e o que foi **lido**. Não achar não é prova de não existir.
 
 | Onde | Consulta | Resultado |
 |---|---|---|
-| GWAS Catalog, lista completa de estudos (`gwas-catalog-download-studies-v1.0.3.1.tsv` e a de não publicados, release baixada em 29/12/2026) | `GAL3ST1`, `galactosylceramide sulfotransferase` no campo do traço | 5 estudos: GCST90427447 (líquor, Western 2024), GCST90090264 (soro, Gudjonsson 2022), GCST90238999 (plasma afro-americano, Surapaneni 2022), GCST90444010 (soro Shetland, Kuliesius 2025) e GCST90247681 (Pietzner 2021, Fenland, **sem sumário completo**) |
+| GWAS Catalog, lista completa de estudos (`gwas-catalog-download-studies-v1.0.3.1.tsv` e a de não publicados, release baixada em 29/12/2026) | `GAL3ST1`, `galactosylceramide sulfotransferase` no campo do traço | 5 estudos: GCST90427447 (líquor, Western 2024), GCST90090264 (soro, Gudjonsson 2022), GCST90238999 (plasma afro-americano, Surapaneni 2022), GCST90444010 (soro Shetland, Kuliesius 2025) e GCST90247681 (Pietzner 2021, Fenland, sem sumário completo **no catálogo**; ele está no Synapse, ver seção 4) |
 | API v2 do GWAS Catalog | `studies/GCST90090264` | 5.353 islandeses, GRCh37, CC0, sumário completo |
 | FTP do EBI | pastas dos quatro acessos | arquivos presentes, com md5 publicado; três têm versão harmonizada com índice |
 
-Conclusão: as quatro medidas com sumário completo são **todas de aptâmero (SomaScan)**. Não há GWAS
-público dessa proteína por Olink nem por espectrometria de massa.
+Conclusão, corrigida em 29/12/2026 depois da segunda revisão: as quatro medidas com sumário completo **no
+GWAS Catalog** são de aptâmero (SomaScan). A versão anterior tratava as quatro como todas as que existem, e
+não são: ver a seção 4. Não achei GWAS dessa proteína por Olink nem por espectrometria de massa.
 
 ## 2. Alguém já testou essa camada contra o risco de sCJD?
 
@@ -40,3 +41,17 @@ que torna esses dois loci úteis como calibração aqui; em **fluido** (líquor 
   oligodendrócito alteradas no líquor da sCJD. Sem sumário genético, então não entra como dado.
 - Hill 2025 (Acta Neuropathol, doi:10.1007/s00401-025-02946-8): sintaxina-6 modifica fenótipos
   priônicos in vivo. Contexto do porquê de STX6 servir de calibração.
+
+## 4. Fora do GWAS Catalog (acrescentado em 29/12/2026, depois dos resultados)
+
+A primeira busca olhou só o GWAS Catalog. A segunda revisão apontou o deCODE; os outros dois achei ao
+conferir. Nenhum resultado desses estudos nas janelas dos loci foi lido, fora a tabela do deCODE.
+
+| Estudo | O que tem | Acesso | O que foi lido |
+|---|---|---|---|
+| deCODE, Ferkingstad 2021 (PMID 34857953) | 35.559 islandeses, SomaScan; GAL3ST1 8696_15, STX6 10945_11, PRNP 6545_58 | sumário completo por formulário em decode.com/summarydata, **não pedido** | Tabela Suplementar 2: 28.191 associações com p ≤ 1,8×10⁻⁹; 21 desses três aptâmeros, todas em trans |
+| Fenland, Pietzner 2021 (PMID 34648354) | 10.708 europeus, SomaScan, os mesmos três aptâmeros | Synapse, pasta syn51824537: `G3ST1_8696_15.txt.gz` (syn53002885), `Syntaxin_6_10945_11.txt.gz` (syn53018665), `PRIO_6545_58.txt.gz` (syn53012598). Exige aceitar os termos | só os nomes dos arquivos |
+| UK Biobank PPP, Sun 2023 (PMID 37794186) | plasma por **Olink**: tem STX6, não tem GAL3ST1 nem PRNP (lista de proteínas do UK Biobank, codificação 143) | Synapse, `STX6_O43752_OID21219_v1_Oncology.tar` (syn51471422), europeus, n = 32.907 segundo o Open Targets | só o nome do arquivo e o n |
+
+Uma consulta minha ao Open Targets pela variante rs11586493 voltou sem pQTL. Ela **não vale como
+evidência**: testada com rs704, um pQTL conhecido de centenas de proteínas, devolveu um único registro.

@@ -289,6 +289,7 @@ def analisa(chave, locus, rotulo, arquivo, n_pub, papel):
            "pp": {f"H{i}": round(pp[i], 4) for i in range(5)},
            "pp_H4_por_p12": {k: round(v[4], 4) for k, v in sens.items()},
            "pp_H3_por_p12": {k: round(v[3], 4) for k, v in sens.items()},
+           "pp_H4_com_W_quantitativo_0_2": _pp_h4_w02(pares),
            "h4_dado_sinal": round(CA.h4_condicional(pp), 4),
            "veredito": veredito(pp),
            "poder_na_variante_mediana_da_janela":
@@ -310,6 +311,43 @@ def analisa(chave, locus, rotulo, arquivo, n_pub, papel):
             i = next((k for k, p in enumerate(pares) if p["pos37"] == p37), None)
             if i is not None:
                 out["candidatas"][rs] = {**retrato(i), "snp_pp_h4": round(r["snp_pp_h4"][i], 4)}
+    return out
+
+
+def _pp_h4_w02(pares):
+    """PP.H4 com o prior de efeito que o artigo do sulfatídeo usa nos traços quantitativos (0,2²), no
+    lugar do 0,15² pré-registrado aqui. Sensibilidade pós-hoc (emenda 8)."""
+    r = CA.coloc([(p["beta_scjd"], p["se_scjd"]) for p in pares], [(p["beta_prot"], p["se_prot"]) for p in pares],
+                 "cc", "quant", w2=0.2 ** 2)
+    return round(r["pp"][4], 4)
+
+
+def decode_aproximado(res):
+    """O que a ausência de cis-pQTL na Tabela Suplementar 2 do deCODE (n = 35.559) deixa dizer. Pós-hoc.
+
+    A tabela só lista o que passou p < 1,8e-9 (o menor -log10 p dela é 8,74). O erro-padrão no líder sai do
+    arquivo de soro, escalado por raiz de n e pela razão mediana entre o erro-padrão que a própria tabela
+    implica (beta/z) e o esperado para um traço de variância 1, nas variantes com MAF >= 5%."""
+    nd, n = NormalDist(), 35_559
+    linhas = tsv(AQUI / "dados" / "decode_pqtl_st2.tsv")
+    razoes = []
+    for d in linhas:
+        maf, logp = float(d["maf_pct"]) / 100, float(d["menos_log10_p"])
+        if maf >= 0.05 and logp < 300:                    # acima disso 10**-logp não cabe em ponto flutuante
+            z = -nd.inv_cdf(10 ** -logp / 2)
+            razoes.append(abs(float(d["beta"])) / z * math.sqrt(2 * maf * (1 - maf) * n))
+    razoes.sort()
+    meio = len(razoes) // 2
+    fator = razoes[meio] if len(razoes) % 2 else (razoes[meio - 1] + razoes[meio]) / 2
+    z_limiar = -nd.inv_cdf(10 ** -8.74 / 2)
+    out = {"n": n, "linhas_por_gene": {}, "cis_nos_tres_genes": sum(d["cis_trans"] == "cis" for d in linhas),
+           "variantes_na_razao": len(razoes), "razao_mediana_do_ep": round(fator, 3), "z_do_limiar": round(z_limiar, 2)}
+    for d in linhas:
+        out["linhas_por_gene"][d["gene"]] = out["linhas_por_gene"].get(d["gene"], 0) + 1
+    soro = res["soro_GAL3ST1"]
+    ep = soro["lider_scjd"]["se_proteina"] * math.sqrt(soro["n_publicado"] / n) * fator
+    out["GAL3ST1_no_lider"] = {"ep_previsto": round(ep, 4),
+                               "efeito_com_80pc_de_poder": round((z_limiar + nd.inv_cdf(0.8)) * ep, 3)}
     return out
 
 
@@ -367,6 +405,7 @@ def tudo():
         "regra": "se nenhum dos seis arquivos de fluido tiver |z| >= 4 na janela do proprio gene, "
                  "todo nulo sai como indeterminado por falta de sinal (PRE_REGISTRO.md, P3)",
     }
+    res["_decode"] = decode_aproximado(res)
     return res
 
 
