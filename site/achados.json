@@ -1,0 +1,623 @@
+{
+  "grupos": [
+    {
+      "id": "repeat",
+      "en": "Do we get the same result when we redo the maths?",
+      "pt": "Refazendo as contas, dá o mesmo resultado?"
+    },
+    {
+      "id": "stx6",
+      "en": "What is happening near the STX6 gene?",
+      "pt": "O que acontece perto do gene STX6?"
+    },
+    {
+      "id": "other-regions",
+      "en": "What about the other two risk regions?",
+      "pt": "E os outros dois pontos de risco?"
+    },
+    {
+      "id": "imaging",
+      "en": "What shows up in brain scans?",
+      "pt": "O que aparece nos exames de imagem do cérebro?"
+    },
+    {
+      "id": "blood",
+      "en": "Can blood give a sign of the disease?",
+      "pt": "O sangue pode dar um sinal da doença?"
+    },
+    {
+      "id": "prediction",
+      "en": "Can we predict who will fall ill?",
+      "pt": "Dá para prever quem vai adoecer?"
+    },
+    {
+      "id": "diseases",
+      "en": "Is there a link with other diseases?",
+      "pt": "Há ligação com outras doenças?"
+    }
+  ],
+  "conferencias": {
+    "10": {
+      "en": "Sulfatide · GAL3ST1",
+      "pt": "Sulfatídeo · GAL3ST1"
+    },
+    "11": {
+      "en": "Test of the method on made-up data",
+      "pt": "Teste do método em dados inventados"
+    },
+    "01": {
+      "en": "PRNP",
+      "pt": "PRNP"
+    },
+    "02": {
+      "en": "STX6 × 21 eQTL",
+      "pt": "STX6 × 21 eQTL"
+    },
+    "03": {
+      "en": "SuSiE · coloc.susie",
+      "pt": "SuSiE · coloc.susie"
+    },
+    "04": {
+      "en": "STX6 · stimulated cells",
+      "pt": "STX6 · células estimuladas"
+    },
+    "05": {
+      "en": "STX6 · conditional analysis",
+      "pt": "STX6 · análise condicional"
+    },
+    "07": {
+      "en": "STX6 · second monocyte study",
+      "pt": "STX6 · segundo estudo em monócitos"
+    },
+    "08": {
+      "en": "STX6 · brain cell types",
+      "pt": "STX6 · tipos de célula do cérebro"
+    },
+    "09": {
+      "en": "Cases in biobanks",
+      "pt": "Casos em biobancos"
+    }
+  },
+  "achados": [
+    {
+      "slug": "three-risk-regions",
+      "grupo": "repeat",
+      "resultado": "All three published loci (PRNP, GAL3ST1, STX6) are recovered from the deposited summary statistics",
+      "linha_revisada": "9ac165c37ddb474a",
+      "en": {
+        "short": "The three published risk regions show up again when we redo the maths.",
+        "title": "All three published sCJD risk loci (PRNP, GAL3ST1, STX6) are recovered from the deposited summary statistics.",
+        "plain": "Three spots in our DNA had been linked to the risk of this disease. We repeated the maths on the published data and found the same three.",
+        "number": "p = 1.6×10⁻¹⁵, 6.2×10⁻¹⁰, 7.5×10⁻⁹ · λGC 1.059",
+        "caveat": "Same data as the original paper, so this is not a replication."
+      },
+      "pt": {
+        "short": "Os três pontos de risco já publicados aparecem de novo quando refazemos as contas.",
+        "title": "Os três loci de risco publicados para a DCJ esporádica (PRNP, GAL3ST1, STX6) são recuperados das estatísticas depositadas.",
+        "plain": "Três pontos do nosso DNA já tinham sido ligados ao risco desta doença. Refizemos as contas com os dados publicados e achamos os mesmos três.",
+        "number": "p = 1,6×10⁻¹⁵, 6,2×10⁻¹⁰, 7,5×10⁻⁹ · λGC 1,059",
+        "caveat": "São os mesmos dados do artigo original; não é uma replicação."
+      }
+    },
+    {
+      "slug": "fine-mapping-match",
+      "grupo": "repeat",
+      "resultado": "Fine-mapping of the three loci and the STX6 colocalizations match the values published by Küçükali 2025",
+      "linha_revisada": "3c992a384f6ecab2",
+      "en": {
+        "short": "Our narrowing-down of the likely DNA culprits matches the published one.",
+        "title": "Fine-mapping of the three loci and the STX6 colocalizations match the values published by Küçükali 2025.",
+        "plain": "Another team had already listed which DNA differences are the most likely source of each risk signal. We did the same sums with our own code and got the same values wherever the two can be compared.",
+        "number": "11 of 11 comparable values agree · STX6: 22 candidate variants",
+        "caveat": "Both used the same genetic study, so this checks the arithmetic, not the biology. One brain dataset gives 0.702 in its older version and 0.978 in the newer one."
+      },
+      "pt": {
+        "short": "Nossa lista das diferenças de DNA mais suspeitas bate com a já publicada.",
+        "title": "O fine-mapping dos três loci e as colocalizações do STX6 batem com os valores publicados por Küçükali 2025.",
+        "plain": "Outra equipe já tinha listado quais diferenças no DNA são a origem mais provável de cada sinal de risco. Fizemos as mesmas contas com o nosso código e chegamos aos mesmos valores onde dá para comparar.",
+        "number": "11 de 11 valores comparáveis batem · STX6: 22 variantes candidatas",
+        "caveat": "Os dois usaram o mesmo estudo genético, então isto confere as contas, não a biologia. Um conjunto de dados de cérebro dá 0,702 na versão mais antiga e 0,978 na mais nova."
+      }
+    },
+    {
+      "slug": "stx6-brain",
+      "grupo": "stx6",
+      "resultado": "The STX6 risk signal colocalizes with brain STX6 expression (5 cohorts, 2,009 samples)",
+      "linha_revisada": "e783648d72cf5b3a",
+      "en": {
+        "short": "Near STX6, the risk and the gene’s activity in the brain very probably share one origin.",
+        "title": "The STX6 risk signal colocalizes with STX6 expression in brain (5 cohorts, about 2,009 samples).",
+        "plain": "The DNA difference linked to higher risk is very probably the same one that changes how active the STX6 gene is in the brain. That is a clue, not proof of a cause.",
+        "number": "PP.H4 0.98 (0.96 at p12 = 5×10⁻⁶; 0.83 at 10⁻⁶)",
+        "caveat": "Colocalization is not mediation. An earlier version reported the opposite because of a bug in our code."
+      },
+      "pt": {
+        "short": "Perto do STX6, o risco e a atividade do gene no cérebro têm, muito provavelmente, a mesma origem.",
+        "title": "O sinal de risco em STX6 colocaliza com a expressão de STX6 no cérebro (5 coortes, cerca de 2.009 amostras).",
+        "plain": "A diferença no DNA ligada a um risco maior é, muito provavelmente, a mesma que muda o quanto o gene STX6 fica ativo no cérebro. É uma pista, não prova de causa.",
+        "number": "PP.H4 0,98 (0,96 com p12 = 5×10⁻⁶; 0,83 com 10⁻⁶)",
+        "caveat": "Colocalização não é mediação. Uma versão anterior dizia o contrário por um erro no nosso código."
+      }
+    },
+    {
+      "slug": "stx6-cell-types",
+      "grupo": "stx6",
+      "resultado": "Within brain cell types, the STX6 risk signal colocalizes with STX6 expression only in oligodendrocytes, where the risk allele raises it",
+      "linha_revisada": "2d4d48f832d5f50f",
+      "en": {
+        "short": "Among brain cells, the match has only shown up in those that insulate nerve fibres.",
+        "title": "Among brain cell types, the STX6 risk signal colocalizes only in oligodendrocytes, where the risk allele raises STX6.",
+        "plain": "Looking at brain cells type by type, the match shows up in the cells that wrap nerve fibres in insulation. For the other types there was too little data to say.",
+        "number": "PP.H4 0.978 (0.957 with coloc.susie); 6 other types 0.04–0.59",
+        "caveat": "The other cell types are undetermined, not ruled out: power was 0–0.12. The neighbouring gene KIAA1614 is borderline in the same cells."
+      },
+      "pt": {
+        "short": "Entre as células do cérebro, a coincidência só apareceu nas que isolam os nervos.",
+        "title": "Entre os tipos de célula do cérebro, o sinal de risco em STX6 só colocaliza nos oligodendrócitos, onde o alelo de risco aumenta STX6.",
+        "plain": "Olhando as células do cérebro tipo por tipo, a coincidência aparece nas que encapam os nervos com uma camada isolante. Para os outros tipos havia dados de menos para dizer.",
+        "number": "PP.H4 0,978 (0,957 com coloc.susie); outros 6 tipos 0,04–0,59",
+        "caveat": "Os outros tipos ficam indeterminados, não descartados: o poder era de 0 a 0,12. O gene vizinho KIAA1614 fica no limite nas mesmas células."
+      }
+    },
+    {
+      "slug": "stx6-neighbour",
+      "grupo": "stx6",
+      "resultado": "The signal points to STX6, not the neighbouring KIAA1614",
+      "linha_revisada": "1b4ab6d06e440de1",
+      "en": {
+        "short": "The signal fits STX6 better than the gene next to it.",
+        "title": "The signal points to STX6, not the neighbouring gene KIAA1614.",
+        "plain": "Two genes sit side by side at this spot. In our combined brain data the signal fits STX6 better than its neighbour, but some datasets disagree.",
+        "number": "KIAA1614 PP.H3 0.9997; largest coloc.susie H4 0.01",
+        "caveat": "Reference LD (1000 Genomes EUR), not in-sample LD. Not every tissue agrees: in published results KIAA1614 has PP.H4 0.978 in Mayo temporal cortex and 0.847 in GTEx v8 cortex."
+      },
+      "pt": {
+        "short": "O sinal combina mais com o STX6 do que com o gene vizinho.",
+        "title": "O sinal aponta para STX6, e não para o gene vizinho KIAA1614.",
+        "plain": "Dois genes ficam lado a lado neste ponto. Nos nossos dados combinados de cérebro, o sinal combina mais com o STX6 do que com o vizinho, mas alguns conjuntos de dados discordam.",
+        "number": "KIAA1614 PP.H3 0,9997; maior H4 no coloc.susie 0,01",
+        "caveat": "LD de referência (1000 Genomes EUR), não da própria amostra. Nem todo tecido concorda: em resultados publicados, KIAA1614 tem PP.H4 0,978 no córtex temporal do Mayo e 0,847 no córtex do GTEx v8."
+      }
+    },
+    {
+      "slug": "stx6-second-signal",
+      "grupo": "stx6",
+      "resultado": "One signal per trait at STX6; a weak second GWAS signal could still be missed",
+      "linha_revisada": "077c9d6576fbaa5b",
+      "en": {
+        "short": "We see one clear signal at STX6. A second, weak one could have been missed.",
+        "title": "One signal per trait at STX6, but a weak second GWAS signal could still be missed.",
+        "plain": "We see one clear signal here. A second, fainter one could exist and our method would often miss it.",
+        "number": "Power to find a second signal: 34% at z = 4, 75% at z = 6",
+        "caveat": "Simulation with a 503-person reference panel."
+      },
+      "pt": {
+        "short": "Vemos um sinal claro no STX6. Um segundo, fraco, pode ter passado.",
+        "title": "Um sinal por traço em STX6, mas um segundo sinal fraco no GWAS ainda poderia passar despercebido.",
+        "plain": "Vemos um sinal claro aqui. Pode existir um segundo, mais fraco, que o nosso método muitas vezes deixaria passar.",
+        "number": "Poder para achar um segundo sinal: 34% com z = 4, 75% com z = 6",
+        "caveat": "Simulação com painel de referência de 503 pessoas."
+      }
+    },
+    {
+      "slug": "stx6-immune-cells",
+      "grupo": "stx6",
+      "resultado": "The STX6 risk allele lowers STX6 in LPS-stimulated monocytes, where in brain it raises it",
+      "linha_revisada": "870ce3a57eac3e0d",
+      "en": {
+        "short": "In activated immune cells, the effect on STX6 seems to flip.",
+        "title": "In LPS-stimulated monocytes the STX6 risk allele lowers STX6, while in brain it raises it.",
+        "plain": "In immune cells reacting to a simulated infection, the risk version of the DNA seems to turn STX6 down, while in the brain it turns it up. How firm this is depends on how the gene was measured.",
+        "number": "coloc.susie PP.H4 0.96 (Fairfax LPS 2 h); ≤ 0.14 in resting cells",
+        "caveat": "Depends on the microarray probe: with the second STX6 probe the result fails in 6 of 24 settings (PP.H4 0.73–0.96). The direction was seen again in stimulated stem-cell macrophages (188 people), but the colocalization was not confirmed. Chosen after seeing Open Targets."
+      },
+      "pt": {
+        "short": "Em células de defesa ativadas, o efeito no STX6 parece se inverter.",
+        "title": "Em monócitos estimulados com LPS, o alelo de risco de STX6 diminui STX6; no cérebro, aumenta.",
+        "plain": "Em células de defesa reagindo a uma infecção simulada, a versão de risco do DNA parece diminuir o STX6; no cérebro, ela aumenta. A firmeza disso depende de como o gene foi medido.",
+        "number": "coloc.susie PP.H4 0,96 (Fairfax LPS 2 h); ≤ 0,14 em células em repouso",
+        "caveat": "Depende da sonda do microarray: com a segunda sonda de STX6, o resultado falha em 6 de 24 configurações (PP.H4 0,73–0,96). A direção apareceu de novo em macrófagos de células-tronco estimulados (188 pessoas), mas a colocalização não foi confirmada. Escolhido depois de ver o Open Targets."
+      }
+    },
+    {
+      "slug": "stx6-lab-macrophages",
+      "grupo": "stx6",
+      "resultado": "The STX6-lowering direction of the risk allele replicates in LPS-stimulated iPSC macrophages; colocalization there is unresolved",
+      "linha_revisada": "664d5be384e88557",
+      "en": {
+        "short": "The drop in STX6 shows up again in immune cells grown in the lab, but not the shared origin.",
+        "title": "The STX6-lowering direction of the risk allele replicates in LPS-stimulated iPSC macrophages; colocalization there is unresolved.",
+        "plain": "We wrote the plan first, then looked at immune cells grown from stem cells of other people. The risk version of the DNA again went with less STX6. Whether that effect and the disease risk share one origin stayed unanswered.",
+        "number": "188 people · z −3.74 · Holm p 1.8×10⁻⁴ · PP.H4 0.77",
+        "caveat": "Not shown to be specific to stimulated cells. These lab-grown macrophages are not the monocytes of the first study, and the test had little power to confirm a shared origin."
+      },
+      "pt": {
+        "short": "A queda do STX6 aparece de novo em células de defesa criadas em laboratório, mas não a origem comum.",
+        "title": "O sentido do alelo de risco, que diminui o STX6, replica em macrófagos de iPSC estimulados com LPS; a colocalização ali fica sem resposta.",
+        "plain": "Escrevemos o plano antes e depois olhamos células de defesa criadas a partir de células-tronco de outras pessoas. A versão de risco do DNA apareceu de novo junto com menos STX6. Se esse efeito e o risco da doença têm a mesma origem, ficou sem resposta.",
+        "number": "188 pessoas · z −3,74 · p de Holm 1,8×10⁻⁴ · PP.H4 0,77",
+        "caveat": "Não está demonstrado que o efeito seja próprio das células estimuladas. Esses macrófagos de laboratório não são os monócitos do primeiro estudo, e o teste tinha pouco poder para confirmar uma origem comum."
+      }
+    },
+    {
+      "slug": "stx6-resting-monocytes",
+      "grupo": "stx6",
+      "resultado": "Resting monocytes show a separate STX6 eQTL (rs2331902) in several studies; it is neither an LD artefact nor only a probe artefact, but its size varies widely",
+      "linha_revisada": "52dddea6799dc87e",
+      "en": {
+        "short": "In resting immune cells, a different DNA difference is linked to STX6 activity.",
+        "title": "Resting monocytes show a separate STX6 eQTL (rs2331902) in several studies; it is neither an LD artefact nor only a probe artefact, but its size varies widely.",
+        "plain": "In immune cells at rest, STX6 activity goes with another DNA difference, separate from the one linked to the disease. It shows up in several studies, but they disagree on how strong it is.",
+        "number": "Six RNA-seq studies: −0.27 SD (−0.40 to −0.13) with a fixed effect; −0.32 (−0.62 to −0.01) with random effects",
+        "caveat": "The studies differ a lot from each other (I² 77%), so the average effect is not established. The microarray method may exaggerate it."
+      },
+      "pt": {
+        "short": "Em células de defesa em repouso, outra diferença no DNA está ligada à atividade do STX6.",
+        "title": "Monócitos em repouso mostram um eQTL separado de STX6 (rs2331902) em vários estudos; não é artefato de LD nem só artefato de sonda, mas o tamanho varia muito.",
+        "plain": "Nas células de defesa em repouso, a atividade do STX6 acompanha outra diferença no DNA, separada da que está ligada à doença. Ela aparece em vários estudos, mas eles discordam sobre a força do efeito.",
+        "number": "Seis estudos de RNA-seq: −0,27 DP (−0,40 a −0,13) com efeito fixo; −0,32 (−0,62 a −0,01) com efeitos aleatórios",
+        "caveat": "Os estudos diferem muito entre si (I² 77%), então o efeito médio não está estabelecido. O método de microarray pode exagerá-lo."
+      }
+    },
+    {
+      "slug": "stx6-psp",
+      "grupo": "diseases",
+      "resultado": "The STX6 risk direction is the same in sCJD and progressive supranuclear palsy",
+      "linha_revisada": "41a713abc5b1e33b",
+      "en": {
+        "short": "The risk direction at STX6 is the same in two brain diseases.",
+        "title": "The STX6 risk direction is the same in sCJD and progressive supranuclear palsy.",
+        "plain": "A public database suggested that STX6 acts in opposite directions in two brain diseases. The database had two DNA letters swapped; the direction is the same.",
+        "number": "Concordant in the 3 PSP GWAS that can be checked",
+        "caveat": "The opposite sign in a public annotation comes from swapped effect alleles."
+      },
+      "pt": {
+        "short": "A direção do risco no STX6 é a mesma em duas doenças do cérebro.",
+        "title": "A direção do risco em STX6 é a mesma na DCJ esporádica e na paralisia supranuclear progressiva.",
+        "plain": "Um banco de dados público sugeria que o STX6 age em direções opostas em duas doenças do cérebro. O banco estava com duas letras do DNA trocadas; a direção é a mesma.",
+        "number": "Concordante nos 3 GWAS de PSP verificáveis",
+        "caveat": "O sinal oposto numa anotação pública vem de alelos de efeito trocados."
+      }
+    },
+    {
+      "slug": "prnp-codon-129",
+      "grupo": "other-regions",
+      "resultado": "The PRNP locus signal is compatible with codon 129 alone",
+      "linha_revisada": "bdba191ccee03aee",
+      "en": {
+        "short": "One DNA difference in the prion gene is enough to explain the signal there.",
+        "title": "The PRNP locus signal is compatible with codon 129 alone.",
+        "plain": "One well-known DNA difference in the prion gene is enough to explain the whole signal in that region. We saw no sign of a second one.",
+        "number": "Second free SNP: empirical p = 0.78",
+        "caveat": "Limited power from a 503-person panel."
+      },
+      "pt": {
+        "short": "Uma só diferença no gene do príon basta para explicar o sinal daquela região.",
+        "title": "O sinal do locus PRNP é compatível só com o códon 129.",
+        "plain": "Uma diferença bem conhecida no gene da proteína príon basta para explicar todo o sinal daquela região. Não vimos sinal de uma segunda.",
+        "number": "Segundo SNP livre: p empírico = 0,78",
+        "caveat": "Poder limitado por um painel de 503 pessoas."
+      }
+    },
+    {
+      "slug": "prnp-cerebellum",
+      "grupo": "other-regions",
+      "resultado": "A cerebellar PRNP eQTL independent of codon 129 shows no risk increase",
+      "linha_revisada": "36a95c9867b08560",
+      "en": {
+        "short": "We saw no extra risk with a more active prion gene, but this test cannot settle it.",
+        "title": "A cerebellar PRNP eQTL independent of codon 129 shows no increase in risk.",
+        "plain": "We asked whether DNA that makes the brain produce more prion protein raises the risk. We saw no increase, but this test cannot settle the question.",
+        "number": "OR 0.93–0.94 per SD, p 0.07–0.11",
+        "caveat": "Imputed variant; nominal only; compatible with no effect. The variant also lowers neighbouring genes (SLC23A2, RASSF2, PRND), so this cannot be read as an effect of PRNP."
+      },
+      "pt": {
+        "short": "Não vimos mais risco com o gene do príon mais ativo, mas este teste não decide a questão.",
+        "title": "Um eQTL cerebelar de PRNP independente do códon 129 não mostra aumento de risco.",
+        "plain": "Perguntamos se um DNA que faz o cérebro produzir mais proteína príon aumenta o risco. Não vimos aumento, mas este teste não resolve a questão.",
+        "number": "OR 0,93–0,94 por DP, p 0,07–0,11",
+        "caveat": "Variante imputada; só nominal; compatível com efeito nulo. A variante também diminui genes vizinhos (SLC23A2, RASSF2, PRND), então isto não pode ser lido como efeito do PRNP."
+      }
+    },
+    {
+      "slug": "prnp-variant-not-specific",
+      "grupo": "other-regions",
+      "resultado": "That cerebellar variant (rs17327121) also lowers neighbouring genes, so it is not a valid PRNP-specific instrument",
+      "linha_revisada": "9b6ab19a38782bf3",
+      "en": {
+        "short": "The DNA difference we used to study the prion gene also affects its neighbours.",
+        "title": "The cerebellar variant rs17327121 also lowers neighbouring genes, so it is not a valid PRNP-specific instrument.",
+        "plain": "We had used one DNA difference as a stand-in for how active the prion gene is. It turns down nearby genes too, so it cannot tell us what the prion gene does on its own.",
+        "number": "Cerebellum: PRNP z −15.32 · SLC23A2 z −8.51 · same top variant (PP.H4 1.00)",
+        "caveat": "A single consortium (GTEx), and the two brain tissues come from the same donors."
+      },
+      "pt": {
+        "short": "A diferença de DNA que usamos para estudar o gene do príon também afeta os vizinhos.",
+        "title": "A variante cerebelar rs17327121 também diminui genes vizinhos, então não é um instrumento válido e específico do PRNP.",
+        "plain": "Tínhamos usado uma diferença no DNA como indicador da atividade do gene do príon. Ela também diminui genes próximos, então não serve para dizer o que o gene do príon faz sozinho.",
+        "number": "Cerebelo: PRNP z −15,32 · SLC23A2 z −8,51 · mesma variante principal (PP.H4 1,00)",
+        "caveat": "Um consórcio só (GTEx), e os dois tecidos do cérebro vêm dos mesmos doadores."
+      }
+    },
+    {
+      "slug": "brain-imaging-overlap",
+      "grupo": "imaging",
+      "resultado": "STX6 and GAL3ST1 credible sets colocalize with brain-imaging GWAS more often than matched disease loci",
+      "linha_revisada": "c767ae286cdf43fd",
+      "en": {
+        "short": "Two of the risk regions match brain-scan traits more often than chance would give.",
+        "title": "STX6 and GAL3ST1 credible sets colocalize with brain-imaging GWAS more often than matched disease loci.",
+        "plain": "We checked whether the risk regions also matter for how the brain looks in scans. Two of the three do, more than we saw for comparable regions from other diseases.",
+        "number": "2 of 3 observed vs 0.26 expected · P = 0.017",
+        "caveat": "The idea came from the same data used to test it, so it still needs independent data."
+      },
+      "pt": {
+        "short": "Duas das regiões de risco coincidem com medidas de imagem do cérebro mais do que o acaso daria.",
+        "title": "Os conjuntos credíveis de STX6 e GAL3ST1 colocalizam com GWAS de imagem do cérebro mais vezes que loci comparáveis de outras doenças.",
+        "plain": "Verificamos se as regiões de risco também contam para o aspecto do cérebro em exames de imagem. Duas das três contam, mais do que vimos em regiões comparáveis de outras doenças.",
+        "number": "2 de 3 observadas contra 0,26 esperada · P = 0,017",
+        "caveat": "A ideia veio dos mesmos dados usados para testá-la, então ainda precisa de dados independentes."
+      }
+    },
+    {
+      "slug": "dna-prediction",
+      "grupo": "prediction",
+      "resultado": "With the known common loci, genetics concentrates little sCJD risk, so a genotype-recruited prevention trial is not feasible",
+      "linha_revisada": "e41f658d8d2de807",
+      "en": {
+        "short": "Known common DNA differences cannot tell who will get the sporadic form.",
+        "title": "Known common variants concentrate too little risk for a prevention trial that recruits by genotype.",
+        "plain": "DNA tests based on what is known today cannot pick out who will get this disease. Even the 1% with the highest genetic score have only about twice the average risk, which is still very small.",
+        "number": "Top 1%: about 2× the average risk · AUC 0.63 · over 1 million participants needed",
+        "caveat": "A feasibility calculation, European ancestry only, not blind-checked yet. It covers only the three known loci."
+      },
+      "pt": {
+        "short": "As diferenças comuns de DNA conhecidas não apontam quem vai ter a forma esporádica.",
+        "title": "As variantes comuns conhecidas concentram risco de menos para um ensaio de prevenção que recrute por genótipo.",
+        "plain": "Testes de DNA com o que se sabe hoje não conseguem apontar quem vai ter esta doença. Mesmo o 1% com a maior pontuação genética tem só cerca de duas vezes o risco médio, que continua muito pequeno.",
+        "number": "1% mais alto: cerca de 2× o risco médio · AUC 0,63 · mais de 1 milhão de participantes",
+        "caveat": "Cálculo de viabilidade, só com ancestralidade europeia, ainda sem conferência às cegas. Cobre só os três loci conhecidos."
+      }
+    },
+    {
+      "slug": "biobanks",
+      "grupo": "blood",
+      "resultado": "UK Biobank and China Kadoorie Biobank hold too few sCJD cases sampled within 2 years before onset to meet the pre-set 20-case rule, so the preclinical-biomarker front moves to collaboration",
+      "linha_revisada": "fcd5e27e07387e0c",
+      "en": {
+        "short": "There are too few blood samples taken shortly before the disease began.",
+        "title": "Two large biobanks hold too few sCJD cases sampled shortly before onset to search for an early blood marker.",
+        "plain": "To find an early warning sign in blood, you need samples taken just before people fell ill. Two of the world’s big sample collections together should have only about six.",
+        "number": "About 6 cases within 2 years before onset (rule set in advance: at least 20)",
+        "caveat": "A model-based estimate. If a blood signal appeared 10 years before onset, there would be about 40.7 cases and the conclusion would change."
+      },
+      "pt": {
+        "short": "Faltam amostras de sangue colhidas pouco antes do início da doença.",
+        "title": "Dois grandes biobancos têm poucos casos de DCJ esporádica com sangue colhido pouco antes do início para buscar um marcador precoce.",
+        "plain": "Para achar um sinal de alerta no sangue, é preciso ter amostras colhidas pouco antes de a pessoa adoecer. Duas das grandes coleções do mundo, juntas, devem ter só cerca de seis.",
+        "number": "Cerca de 6 casos até 2 anos antes do início (regra fixada antes: pelo menos 20)",
+        "caveat": "Estimativa por modelo. Se um sinal no sangue aparecesse 10 anos antes do início, seriam cerca de 40,7 casos e a conclusão mudaria."
+      }
+    },
+    {
+      "slug": "other-diseases",
+      "grupo": "diseases",
+      "resultado": "No pleiotropy between sCJD and six other neurodegenerative diseases survives a permutation null",
+      "linha_revisada": "a497d30c746eb23c",
+      "en": {
+        "short": "No clear genetic link with six other brain diseases, but the test was weak.",
+        "title": "No shared genetic signal between sCJD and six other neurodegenerative diseases survives our chance test.",
+        "plain": "We looked for DNA differences shared with six other brain diseases. Nothing stood out from what luck alone would give, though the test was not strong enough to rule it out.",
+        "number": "Empirical p 0.11–1.0",
+        "caveat": "Underpowered rather than negative: a known link used as a control was not recovered either."
+      },
+      "pt": {
+        "short": "Nenhuma ligação genética clara com outras seis doenças do cérebro, mas o teste foi fraco.",
+        "title": "Nenhum sinal genético compartilhado entre a DCJ esporádica e outras seis doenças neurodegenerativas passa no nosso teste de acaso.",
+        "plain": "Procuramos diferenças no DNA em comum com outras seis doenças do cérebro. Nada se destacou do que a sorte sozinha daria, mas o teste não tinha força para descartar a possibilidade.",
+        "number": "p empírico 0,11–1,0",
+        "caveat": "Falta poder, então não é um resultado negativo: uma ligação já conhecida, usada como controle, também não foi recuperada."
+      }
+    },
+    {
+      "slug": "gal3st1-sulfatide",
+      "grupo": "other-regions",
+      "resultado": "The sCJD risk signal at GAL3ST1 is the same signal that raises circulating sulfatide",
+      "linha_revisada": "31822deb68bc2cc8",
+      "en": {
+        "short": "At GAL3ST1, the risk and a fat in the blood very probably share one origin.",
+        "title": "The sCJD risk signal at GAL3ST1 is the same signal that raises sulfatide in blood.",
+        "plain": "Another risk spot sits on a gene that makes a fat called sulfatide. The DNA difference linked to risk is very probably the same one that raises this fat in the blood.",
+        "number": "PP.H4 0.999 (0.990 at p12 = 10⁻⁶)",
+        "caveat": "The link between this allele and blood sulfatide was already published; the formal test is what is new. Colocalization is not mediation, and the one brain dataset is inconclusive."
+      },
+      "pt": {
+        "short": "No GAL3ST1, o risco e uma gordura do sangue têm, muito provavelmente, a mesma origem.",
+        "title": "O sinal de risco da DCJ esporádica em GAL3ST1 é o mesmo que aumenta o sulfatídeo no sangue.",
+        "plain": "Outro ponto de risco fica num gene que fabrica uma gordura chamada sulfatídeo. A diferença no DNA ligada ao risco é, muito provavelmente, a mesma que aumenta essa gordura no sangue.",
+        "number": "PP.H4 0,999 (0,990 com p12 = 10⁻⁶)",
+        "caveat": "A ligação entre este alelo e o sulfatídeo do sangue já estava publicada; o que é novo é o teste formal. Colocalização não é mediação, e o único conjunto de dados de cérebro é inconclusivo."
+      }
+    },
+    {
+      "slug": "sulfatide-other-genes",
+      "grupo": "other-regions",
+      "resultado": "Outside GAL3ST1, genetically higher blood sulfatide goes with higher sCJD risk, but the result rests on two instruments",
+      "linha_revisada": "40c4f403a474b663",
+      "en": {
+        "short": "DNA that raises sulfatide elsewhere may also go with more risk, but the evidence is fragile.",
+        "title": "Outside GAL3ST1, genetically higher blood sulfatide goes with higher sCJD risk, but the result rests on two instruments.",
+        "plain": "Leaving the GAL3ST1 region out, people whose DNA gives them more of the fat sulfatide in the blood seem to have a slightly higher risk. The hint depends on two DNA differences; without them it is no longer clear.",
+        "number": "IVW 0.240 (SE 0.077), p = 0.0020, 7 instruments",
+        "caveat": "An exploratory hypothesis. Without the UGT8 instrument p = 0.056; without it and the one on chromosome 17, p = 0.34."
+      },
+      "pt": {
+        "short": "Em outros genes, DNA que aumenta o sulfatídeo também pode acompanhar mais risco, mas a evidência é frágil.",
+        "title": "Fora do GAL3ST1, sulfatídeo no sangue geneticamente mais alto acompanha risco maior de DCJ esporádica, mas o resultado se apoia em dois instrumentos.",
+        "plain": "Deixando de fora a região do GAL3ST1, pessoas cujo DNA dá mais da gordura sulfatídeo no sangue parecem ter um risco um pouco maior. O indício depende de duas diferenças no DNA; sem elas, deixa de ser claro.",
+        "number": "IVW 0,240 (EP 0,077), p = 0,0020, 7 instrumentos",
+        "caveat": "Hipótese exploratória. Sem o instrumento do UGT8, p = 0,056; sem ele e sem o do cromossomo 17, p = 0,34."
+      }
+    },
+    {
+      "slug": "gal3st1-white-matter",
+      "grupo": "imaging",
+      "resultado": "The same GAL3ST1 signal is shared with white-matter microstructure in the living brain",
+      "linha_revisada": "f199f7f551d8fea3",
+      "en": {
+        "short": "The GAL3ST1 signal also shows up in scans of the brain’s wiring.",
+        "title": "The same GAL3ST1 signal is shared with white-matter microstructure in the living brain.",
+        "plain": "The DNA difference linked to risk at GAL3ST1 is very probably the same one linked to small differences in the brain’s white matter, the wiring between regions, in scans of UK Biobank volunteers.",
+        "number": "PP.H4 0.999 in all six imaging traits (about 20,859 people)",
+        "caveat": "Colocalization is not mediation. The six measures come from one group of people and overlap, so they are not six confirmations. These are healthy participants, not patients. Not blind-checked yet."
+      },
+      "pt": {
+        "short": "O sinal do GAL3ST1 também aparece em exames da fiação do cérebro.",
+        "title": "O mesmo sinal do GAL3ST1 é compartilhado com a microestrutura da substância branca no cérebro vivo.",
+        "plain": "A diferença no DNA ligada ao risco no GAL3ST1 é, muito provavelmente, a mesma ligada a pequenas diferenças na substância branca, a fiação entre as regiões do cérebro, em exames de voluntários do UK Biobank.",
+        "number": "PP.H4 0,999 nas seis medidas de imagem (cerca de 20.859 pessoas)",
+        "caveat": "Colocalização não é mediação. As seis medidas vêm de um só grupo de pessoas e se sobrepõem, então não são seis confirmações. São participantes saudáveis, não pacientes. Ainda sem conferência às cegas."
+      }
+    },
+    {
+      "slug": "fads-white-matter",
+      "grupo": "imaging",
+      "resultado": "The white-matter pattern of GAL3ST1 is not confirmed at FADS1/2, another locus that raises sulfatide",
+      "linha_revisada": "55227e26ce037ded",
+      "en": {
+        "short": "Another gene region that raises sulfatide did not confirm the white-matter pattern.",
+        "title": "The white-matter pattern of GAL3ST1 is not confirmed at FADS1/2, another locus that raises sulfatide.",
+        "plain": "If the fat sulfatide explained the brain-scan pattern, another DNA region that raises it should show the same pattern. We checked one, and it did not confirm it.",
+        "number": "FADS1/2: sulfatide z +6.5 · disease risk z −0.57 · PP.H4 0.60 and 0.64 in the corpus callosum",
+        "caveat": "A failure to confirm, not proof of the opposite. FADS1/2 affects many other things in the body, and all the scans come from one group of people."
+      },
+      "pt": {
+        "short": "Outra região do DNA que aumenta o sulfatídeo não confirmou o padrão na substância branca.",
+        "title": "O padrão do GAL3ST1 na substância branca não se confirma em FADS1/2, outro locus que aumenta o sulfatídeo.",
+        "plain": "Se a gordura sulfatídeo explicasse o padrão nos exames, outra região do DNA que a aumenta deveria mostrar o mesmo padrão. Olhamos uma, e ela não confirmou.",
+        "number": "FADS1/2: sulfatídeo z +6,5 · risco da doença z −0,57 · PP.H4 0,60 e 0,64 no corpo caloso",
+        "caveat": "É uma falta de confirmação, não prova do contrário. FADS1/2 afeta muitas outras coisas no corpo, e todos os exames vêm de um só grupo de pessoas."
+      }
+    },
+    {
+      "slug": "ugt8-imaging",
+      "grupo": "imaging",
+      "resultado": "In imaging, the UGT8 locus agrees in direction but does not colocalize",
+      "linha_revisada": "49b3cd9b4e6e960a",
+      "en": {
+        "short": "A second sulfatide gene points the same way in brain scans, but too weakly to count.",
+        "title": "In imaging, the UGT8 locus agrees in direction but does not colocalize.",
+        "plain": "UGT8 works one step before GAL3ST1 in making sulfatide. Its effect in brain scans goes in the expected direction in all six measures, but is too weak to say that it is the same signal.",
+        "number": "All six directions as predicted · PP.H4 0.005–0.077",
+        "caveat": "A hypothesis only: the test had too little power to decide either way."
+      },
+      "pt": {
+        "short": "Um segundo gene do sulfatídeo aponta para o mesmo lado nos exames, mas fraco demais para contar.",
+        "title": "Na imagem, o locus UGT8 concorda no sentido, mas não colocaliza.",
+        "plain": "O UGT8 atua um passo antes do GAL3ST1 na fabricação do sulfatídeo. O efeito dele nos exames do cérebro vai no sentido esperado nas seis medidas, mas é fraco demais para dizer que é o mesmo sinal.",
+        "number": "Os seis sentidos como previsto · PP.H4 0,005–0,077",
+        "caveat": "É só uma hipótese: o teste tinha pouco poder para decidir em qualquer sentido."
+      }
+    },
+    {
+      "slug": "sulfatide-cell-types",
+      "grupo": "other-regions",
+      "resultado": "Both genes of the sulfatide pathway are oligodendrocyte-lineage",
+      "linha_revisada": "21f73c35ef8dac40",
+      "en": {
+        "short": "Both sulfatide genes pass the activity filter only in the cells that insulate nerve fibres.",
+        "title": "Both genes of the sulfatide pathway are oligodendrocyte-lineage.",
+        "plain": "Of eight types of brain cell, the two genes that make sulfatide pass the activity filter only in the cells that insulate nerve fibres and in the cells that turn into them.",
+        "number": "GAL3ST1 and UGT8: two of 8 brain cell types",
+        "caveat": "Passing a filter is not a direct measure of activity. In these data, neither gene’s activity shares a signal with the disease risk (GAL3ST1 PP.H4 0.032 and 0.064)."
+      },
+      "pt": {
+        "short": "Os dois genes do sulfatídeo só passam no filtro de atividade nas células que isolam os nervos.",
+        "title": "Os dois genes da via do sulfatídeo são da linhagem dos oligodendrócitos.",
+        "plain": "De oito tipos de célula do cérebro, os dois genes que fabricam o sulfatídeo só passam no filtro de atividade nas células que isolam os nervos e nas que dão origem a elas.",
+        "number": "GAL3ST1 e UGT8: dois de 8 tipos de célula do cérebro",
+        "caveat": "Passar num filtro não é uma medida direta de atividade. Nestes dados, a atividade de nenhum dos dois genes compartilha sinal com o risco da doença (GAL3ST1 PP.H4 0,032 e 0,064)."
+      }
+    },
+    {
+      "slug": "brain-gene-count",
+      "grupo": "repeat",
+      "resultado": "The brain differential-expression count (GSE160208) is reproduced under a stated filter order",
+      "linha_revisada": "ead3d2e155bc266c",
+      "en": {
+        "short": "The count of altered genes in the brain matches the original study.",
+        "title": "The brain differential-expression count (GSE160208) is reproduced under a stated filter order.",
+        "plain": "We got the same count of genes behaving differently in patients’ brains as the original study, once we applied the filters in a stated order.",
+        "number": "441 of 742 genes at FDR < 0.05",
+        "caveat": "Depends on the filter order."
+      },
+      "pt": {
+        "short": "A contagem de genes alterados no cérebro bate com a do estudo original.",
+        "title": "A contagem de expressão diferencial no cérebro (GSE160208) é reproduzida com uma ordem de filtros declarada.",
+        "plain": "Chegamos à mesma contagem de genes com comportamento diferente no cérebro dos pacientes que o estudo original, depois de aplicar os filtros numa ordem declarada.",
+        "number": "441 de 742 genes com FDR < 0,05",
+        "caveat": "Depende da ordem dos filtros."
+      }
+    },
+    {
+      "slug": "blood-microrna",
+      "grupo": "blood",
+      "resultado": "The blood microRNA signature (GSE140069) collapses after adjustment for age, sex and RNA integrity",
+      "linha_revisada": "fd491a66e3c07ef4",
+      "en": {
+        "short": "A blood pattern almost vanishes once age, sex and sample quality are taken into account.",
+        "title": "The blood microRNA signature (GSE140069) collapses after adjusting for age, sex and RNA integrity.",
+        "plain": "A blood pattern that seemed to tell patients from healthy people almost vanished once age, sex and sample quality were taken into account.",
+        "number": "89 → 1 significant microRNAs",
+        "caveat": "Small cohort."
+      },
+      "pt": {
+        "short": "Um padrão no sangue quase some quando se leva em conta idade, sexo e qualidade da amostra.",
+        "title": "A assinatura de microRNA no sangue (GSE140069) desaparece após ajuste por idade, sexo e integridade do RNA.",
+        "plain": "Um padrão no sangue que parecia separar pacientes de pessoas saudáveis quase sumiu quando levamos em conta idade, sexo e qualidade da amostra.",
+        "number": "89 → 1 microRNA significativo",
+        "caveat": "Coorte pequena."
+      }
+    },
+    {
+      "slug": "blood-methylation",
+      "grupo": "repeat",
+      "resultado": "The blood DNA-methylation signature of sCJD is reproduced from raw IDATs",
+      "linha_revisada": "3412c8d6e32e958e",
+      "en": {
+        "short": "The chemical marks on DNA in blood show up again from the raw files.",
+        "title": "The blood DNA-methylation signature of sCJD is reproduced from raw files.",
+        "plain": "Chemical marks on DNA in patients’ blood, reported by another team, show up again when we start from the raw files.",
+        "number": "35 of 38 CpGs, all in the published direction",
+        "caveat": "Same samples as the original paper."
+      },
+      "pt": {
+        "short": "As marcas químicas no DNA do sangue aparecem de novo a partir dos arquivos brutos.",
+        "title": "A assinatura de metilação do DNA no sangue na DCJ esporádica é reproduzida a partir dos arquivos brutos.",
+        "plain": "Marcas químicas no DNA do sangue de pacientes, relatadas por outra equipe, aparecem de novo quando partimos dos arquivos brutos.",
+        "number": "35 de 38 CpGs, todos na direção publicada",
+        "caveat": "Mesmas amostras do artigo original."
+      }
+    },
+    {
+      "slug": "blood-inflammation",
+      "grupo": "blood",
+      "resultado": "That methylation signature behaves like systemic inflammation, not a prion-specific marker",
+      "linha_revisada": "a322e052f92a235c",
+      "en": {
+        "short": "Those blood marks also appear in other illnesses with inflammation.",
+        "title": "That methylation signature behaves like systemic inflammation, not a prion-specific marker.",
+        "plain": "Those blood marks also appear in other illnesses with inflammation, so they do not point to prion disease alone.",
+        "number": "Lead CpG (AIM2) also shifts in COVID-19 and adult-onset Still’s disease",
+        "caveat": "Some comparisons (sepsis, lymphoma, drug reaction) are indeterminate."
+      },
+      "pt": {
+        "short": "Essas marcas no sangue também aparecem em outras doenças com inflamação.",
+        "title": "Essa assinatura de metilação se comporta como inflamação sistêmica, não como marcador específico de príon.",
+        "plain": "Essas marcas no sangue também aparecem em outras doenças com inflamação, então não apontam só para doença por príon.",
+        "number": "O CpG principal (AIM2) também muda na COVID-19 e na doença de Still do adulto",
+        "caveat": "Algumas comparações (sepse, linfoma, reação a drogas) são indeterminadas."
+      }
+    }
+  ]
+}

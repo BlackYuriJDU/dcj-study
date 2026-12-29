@@ -11,6 +11,13 @@
 
 ---
 
+## 2026-12-29 — Dados do site gerados da pesquisa
+
+- `site/`: `achados.json` traz o texto de cada linha do `FINDINGS.md` para leigos, em inglês e português; `gera_dados.py` junta esses textos com os números do repositório; o CI grava o resultado na branch `site-dados` depois dos testes verdes na `main`. Nenhum número publicado muda.
+- `tests/test_site_dados.py`: uma linha do `FINDINGS.md` nova ou alterada barra o PR até o texto do site ser revisto (`site/README.md`).
+- Falta o site passar a ler esses dados e o autor cadastrar o segredo `VERCEL_DEPLOY_HOOK`; sem ele, o CI só grava os dados.
+- Aceite: `python -m pytest tests/test_site_dados.py -q` e `python3 -I site/gera_dados.py`.
+
 ## 2026-12-28 — Simulação de métodos, fases 1 e 2 (branch `sim/validacao-metodos`)
 
 - `research/simulacao_metodos/`: `coloc.abf` e `coloc.susie` em dados 100% sintéticos, com plano congelado por sha256 antes de simular. Fala do método, não da doença. Os detalhes da fase 2 foram congelados antes de rodá-la.
