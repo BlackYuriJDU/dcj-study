@@ -54,7 +54,12 @@ z −7.7 to −9.3) and raises mean diffusivity (z +5.8, +6.1). We could not con
 other sulfatide loci: at *UGT8* the imaging signs agree but no imaging signal can be resolved, and at
 *FADS1/2* they are reversed, weakly, with no imaging signal shared with sulfatide. Of
 eight brain cell types, *GAL3ST1* and *UGT8* are tested only in oligodendrocytes and OPCs/COPs, and
-no eQTL colocalizes with risk, as expected for a missense mechanism [2].
+no eQTL colocalizes with risk, as expected for a missense mechanism [2]. The protein layer, which earlier
+versions of this article left untested, is flat as well: there is no cis signal for *GAL3ST1* protein in
+cerebrospinal fluid or serum (PP.H4 0.028 and 0.024), and the serum file had probability 0.99 of
+showing an effect of 0.12 SD. That panel is not blind, since in the same cerebrospinal fluid the
+sCJD risk allele at *STX6* goes with more syntaxin-6 (+0.121 SD, z +5.23) and the two signals
+colocalize (PP.H4 0.980).
 
 **Conclusion.** At *GAL3ST1* one genetic signal is shared by sCJD risk, circulating sulfatide and
 white-matter microstructure in healthy adults. Colocalization is not mediation. Whether raising

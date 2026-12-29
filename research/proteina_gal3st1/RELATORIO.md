@@ -13,8 +13,9 @@ Plano: [`PRE_REGISTRO.md`](PRE_REGISTRO.md), sha256
 O alelo de risco da sCJD no STX6 anda com **mais sintaxina-6 no líquor** (+0,121 desvio-padrão,
 IC 95% +0,076 a +0,167, z +5,23, p = 1,7×10⁻⁷) e os dois sinais são compatíveis com **uma variante
 causal compartilhada** (PP.H4 0,98; 0,83 no prior mais conservador). A pergunta primária, a do
-GAL3ST1, fica **indeterminada**: não há sinal cis dessa proteína em líquor nem em soro, com poder
-para excluir efeitos de 0,10 desvio-padrão no soro mas não abaixo disso.
+GAL3ST1, fica **indeterminada**: não há sinal cis dessa proteína em líquor nem em soro, e o poder
+do arquivo de soro é 86% para um efeito de 0,10 desvio-padrão e 99% para um de 0,12; abaixo de 0,05
+nada é excluído.
 
 ## 2. O que foi feito
 
@@ -51,8 +52,8 @@ ausente. Não é PP.H3 (variantes distintas), que precisaria de sinal nos dois t
 
 PP.H4 0,028 no líquor e 0,024 no soro, longe dos dois limiares pré-registrados (0,8 para
 compartilhado, 0,8 em PP.H3 para distinto). Não existe pQTL cis de GAL3ST1 em nenhum dos quatro
-arquivos: o maior \|z\| da proteína na janela é 3,56 no líquor, em rs5997677, 20 kb a montante do
-líder de risco e sem efeito de risco ali (z da sCJD +1,40).
+arquivos: o maior \|z\| da proteína na janela é 3,56 no líquor, em rs5997677, a 20 kb do líder de
+risco e sem efeito de risco ali (z da sCJD +1,40).
 
 No líder de risco rs2267158, o efeito na proteína por alelo de risco é **−0,031 desvio-padrão**
 (IC 95% −0,081 a +0,019) no líquor e **−0,023** (−0,061 a +0,015) no soro. Nos dois arquivos
@@ -61,9 +62,10 @@ afro-americano e −0,089 (−0,315 a +0,137) em Shetland. Ou seja, nem o sinal 
 entre as quatro coortes, o que é o que se espera quando não há efeito a ver. Enquanto isso, o mesmo
 alelo aumenta o sulfatídeo total circulante em **+0,21 desvio-padrão** — mesma escala (resíduo
 transformado por normal inversa de postos, por alelo), traços e coortes diferentes. Ou seja: o
-produto da enzima se move dez vezes mais que a quantidade medida da própria enzima. Isso é
-**compatível** com mudança de atividade e não de abundância, e também com o fluido não refletir o
-Golgi — não decide entre as duas.
+produto da enzima se move 0,21 desvio-padrão enquanto a quantidade medida da própria enzima fica
+dentro de ±0,09 no líquor e ±0,07 no soro, pelos limites dos intervalos. Isso é **compatível** com
+mudança de atividade e não de abundância, e também com o fluido não refletir o Golgi — não decide
+entre as duas, e a comparação atravessa traço, tecido e coorte.
 
 ### P3 — calibração: o painel não é cego
 
@@ -73,11 +75,13 @@ sinal". **Um dos seis passou** (sintaxina-6 no líquor, \|z\| 5,23), então o pa
 cis de verdade e os nulos têm leitura — mas uma leitura limitada ao que o poder permite (P6), e o
 controle positivo é de plataforma e coorte, não do aptâmero do GAL3ST1.
 
-A colocalização de STX6 no líquor é o resultado novo deste braço. Ela concorda em direção com o
-quadro já publicado de cérebro: Küçükali 2025 depositou PP.H4 0,9917 para proteína de STX6 em
-ROSMAP DLPFC (`../comparacao_kucukali_2025/dados/deposito_loci.tsv`, versionado aqui), e o alelo de
-risco também aumenta a expressão cerebral. Aqui o mesmo sinal aparece num fluido que se coleta em
-vida. No soro, o mesmo par dá PP.H4 0,248 com \|z\| máximo 2,88: não contradiz, só não decide.
+A colocalização de STX6 no líquor é o resultado positivo deste braço. Ela concorda em direção com o
+quadro de cérebro já publicado: Küçükali 2025 depositou PP.H4 0,9917 para proteína de STX6 em
+ROSMAP DLPFC (`../comparacao_kucukali_2025/dados/deposito_loci.tsv`, versionado aqui), e no cérebro
+o alelo de risco aumenta a expressão de STX6 (linha do `FINDINGS.md` sobre monócitos com LPS, onde a
+direção é a oposta). Aqui o mesmo sinal aparece num fluido que se coleta em vida. Se alguém já
+publicou esta colocalização em líquor, não achei (`BUSCA.md`), e o texto completo de Jiang 2024 não
+abriu, então não afirmo que seja inédita. No soro, o mesmo par dá PP.H4 0,248 com \|z\| máximo 2,88: não contradiz, só não decide.
 
 PRNP é nulo nos dois fluidos (PP.H4 0,021 e 0,015), coerente com o valor intermediário do depósito
 de cérebro (0,4107): nem lá o sinal de risco do PRNP colocalizava bem com a proteína.
@@ -130,7 +134,7 @@ de 0,05 desvio-padrão nada é excluído em lugar nenhum.
 ## 4. O que aguentou ataque
 
 - **Segunda implementação.** `coloc` 5.2.3 em R, lendo o mesmo `dados/pares_proteina.tsv.gz`,
-  reproduz as cinco posteriores dos sete conjuntos até a quarta casa
+  reproduz as cinco posteriores dos oito conjuntos até a quarta casa
   ([`resultados/coloc_R.tsv`](resultados/coloc_R.tsv)).
 - **Mais de um sinal.** `coloc.susie` (susieR 0.14.2) no par do líquor de STX6, com LD de 503
   europeus do 1000 Genomas já versionado no repositório, acha **um conjunto crível por traço**
@@ -142,7 +146,7 @@ de 0,05 desvio-padrão nada é excluído em lugar nenhum.
 - **Janela** (exploratório, decidido depois dos dados). Encolher de ±250 kb para ±100 kb e ±50 kb
   não move nenhum posterior: STX6 no líquor fica em 0,9795 nas três janelas, e os nulos variam na
   terceira casa. O posterior vem da vizinhança do líder, não de variantes distantes.
-- **Escala do aptâmero no VIKING.** O arquivo de 200 pessoas passa o limiar \|z\| ≥ 4, mas no
+- **O |z| alto no VIKING não é sinal cis.** O arquivo de 200 pessoas passa o limiar \|z\| ≥ 4, mas no
   rs73392169, 70 kb do líder, com efeito de 0,70 desvio-padrão, frequência 0,93 e sem efeito de
   risco (z da sCJD −0,32). Com ~1.200 variantes correlacionadas na janela e n = 200, isso é o que o
   acaso produz; não entra como sinal cis e não entrou na regra de calibração.
