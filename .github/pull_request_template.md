@@ -9,6 +9,7 @@ Closes #
 - [ ] `make test` passes, none skipped
 - [ ] If I added or removed a test: I ran `make contagem` and committed the result
 - [ ] If I touched text that quotes a number: `make corpus` passes
+- [ ] If I changed a row in `FINDINGS.md`: the website text in `site/achados.json` is reviewed in both languages (`site/README.md`)
 - [ ] If a published number changed: before and after values are in `CORRECOES.md`
 
 ### Kind of result (only for analyses)
