@@ -3,7 +3,7 @@
 **Arthur Araújo da Silva**: Independent Researcher, Brazil. ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
 Correspondence: arthur@lithofoundation.org
 
-*Preprint, version 3, 2026-12-29. Not peer-reviewed. Licence: CC BY 4.0. Changes from [version 2](https://doi.org/10.5281/zenodo.25705923): a limitation on linkage disequilibrium between the two leading variants (§5), with matching sentences in the abstract and §3.1, and a correction in §3.7, where versions 1 and 2 said that no *GAL3ST1* protein QTL was available: a serum one is public, and it is still untested here. Two references were added. No result or number changed.*
+*Preprint, version 3, 2026-12-29. Not peer-reviewed. Licence: CC BY 4.0. Changes from [version 2](https://doi.org/10.5281/zenodo.25705923): a limitation on linkage disequilibrium between the two leading variants (§5), with matching sentences in the abstract and §3.1; and §3.7, which in versions 1 and 2 said that no *GAL3ST1* protein QTL was available, now reports a pre-registered test of that layer in cerebrospinal fluid and serum, with a new colocalization at *STX6* as its positive control, and §5 carries its limits. Three references were added. No result or number from version 2 changed.*
 
 > **Independent data-organization initiative.** This work uses only publicly deposited, anonymized
 > summary statistics. It involves no patient-identifiable data and makes no clinical claim.
@@ -293,7 +293,7 @@ At *PRNP*, the largest risk locus, no imaging trait moves (all |z| ≤ 1.0), so 
 is not a general feature of sCJD risk loci. Four loci in one imaging cohort cannot isolate a pathway, and
 *FADS1/2* is strongly pleiotropic.
 
-### 3.7 Cell types
+### 3.7 Cell types, and the protein layer
 
 Of the eight brain cell types in [8], *GAL3ST1* and *UGT8* pass the expression filter only in
 oligodendrocytes and OPCs/COPs; in the other six no cis pair is tested at all. An expression filter
@@ -305,13 +305,29 @@ expression datasets the risk signal does not colocalize with *GAL3ST1* expressio
 (maximum PP.H4 0.086, in oligodendrocytes), and of the 15 named protein-coding genes within 250 kb
 of the lead, 14 were tested and none reaches 0.8 (the highest are *MTFP1* in microglia at 0.69 and
 *RNF215* in frontal cortex at 0.53). This is what a missense mechanism predicts [2]. At *UGT8* the
-largest eQTL |z| anywhere in the window is 2.6, so that test is uninformative. We did not test the
-protein layer, so it remains untested here, and the deposit of [2] carries no *GAL3ST1* protein
-result either. Contrary to what versions 1 and 2 of this article said, a serum *GAL3ST1* protein
-GWAS is public (GCST90090264 [16]: aptamer measurement in 5,353 of 5,368 elderly Icelanders). Its
-authors note that a cis signal whose lead is a protein-altering variant may reflect aptamer binding
-rather than protein level [16]; the lead here is missense, so that test needs a pre-registration of
-its own.
+largest eQTL |z| anywhere in the window is 2.6, so that test is uninformative.
+
+The protein layer is now tested, under a pre-registration of its own (§6). Contrary to what
+versions 1 and 2 of this article said, a serum *GAL3ST1* protein GWAS is public (GCST90090264 [16]:
+aptamer measurement in 5,353 of 5,368 elderly Icelanders), and so is one in cerebrospinal fluid
+(GCST90427447 [17]: 6,361 proteins in 3,506 samples); the deposit of [2] carries no *GAL3ST1*
+protein result either, so these are the public tests there are. Against risk both are indeterminate.
+There is no cis protein signal in either fluid (largest |z| in the window 3.56 in CSF and 2.78 in
+serum), PP.H4 is 0.028 and 0.024 with the posterior mass on PP.H1 (0.76 and 0.93), and at the risk
+lead the effect per risk-raising allele is −0.031 SD (95% CI −0.081 to +0.019) in CSF and −0.023
+(−0.061 to +0.015) in serum, while the same allele raises circulating sulfatide by 0.21 SD. The
+serum file would have shown an effect of 0.10 SD with probability 0.86 and one of 0.12 SD with 0.99,
+so effects of that size are unlikely; below 0.05 SD nothing is excluded. Two readings stay open that
+these data cannot separate, because all four public *GAL3ST1* protein GWAS are aptamer measurements:
+the missense may leave the measured abundance unchanged, or the aptamer may not track this protein
+in fluid, and its authors note that a cis signal whose lead is a protein-altering variant may
+reflect aptamer binding rather than protein level [16]. The panel is not blind, however. In the same
+CSF atlas the sCJD risk allele at *STX6* goes with more syntaxin-6 (+0.121 SD, 95% CI +0.076 to
++0.167, z +5.23, p = 1.7 × 10⁻⁷), and there risk and protein colocalize (PP.H4 0.980, 0.827 at
+p12 = 10⁻⁶; one credible set per trait by `coloc.susie`, both at the risk lead), which agrees in
+direction with the brain protein result in the deposit of [2] (PP.H4 0.9917 in ROSMAP dorsolateral
+prefrontal cortex). So the same assay platform, in the same fluid and cohort, detects a cis protein
+effect of 0.12 SD at another sCJD locus; what it does not detect is one at *GAL3ST1*.
 
 ### 3.8 Secondary analysis: no pleiotropy with six neurodegenerative diseases
 
@@ -341,7 +357,7 @@ changing flux through the sulfation step. That is a hypothesis, not a result. Th
 not follow the locus is monounsaturated and non-hydroxylated, which is where we would test it first.
 
 A tension with the experimental literature deserves emphasis. In mice, adult-onset depletion of
-sulfatide produces axonal degeneration with relative myelin sparing [17]. ICVF is an axonal-density
+sulfatide produces axonal degeneration with relative myelin sparing [18]. ICVF is an axonal-density
 measure rather than a myelin measure, so the human readout is of the right kind; but the human
 allele that *raises* sulfatide is the one associated with lower ICVF. Either the relationship is
 non-monotonic, or the allele's effect in oligodendrocytes is not well summarized by the circulating
@@ -371,7 +387,7 @@ enzyme rather than the lipid. And it makes no clinical claim of any kind.
 7. **PP.H4 does not separate one shared variant from two close ones.** The two variants in the risk
    credible set, rs2267158 and rs2267161, are in high linkage disequilibrium: we recomputed
    r² = 0.92 between them in the same 503 European genomes used throughout. In a pre-specified
-   simulation of these methods [18], in which each trait was given a causal variant of its own,
+   simulation of these methods [19], in which each trait was given a causal variant of its own,
    PP.H4 still exceeded 0.9 in up to 66.0% of the 2,000 regions of a cell at r² near 0.8 and up to
    97.7% at r² near 0.95 (`coloc.abf`, p12 = 10⁻⁵, worst of 50 cells; up to 6.7% and 28.7% at
    p12 = 10⁻⁶), and in up to 46.5% and 93.2% of the 650 regions of a cell with `coloc.susie`
@@ -391,6 +407,13 @@ enzyme rather than the lipid. And it makes no clinical claim of any kind.
    nor refute the reading at *GAL3ST1*.
 10. Colocalization priors are the field's defaults; sensitivity at p12 = 10⁻⁶ is reported throughout.
 11. Everything here is European-ancestry.
+12. **The protein test in §3.7 is limited three ways.** All four public *GAL3ST1* protein GWAS are
+    aptamer measurements, so a null cannot be separated from an aptamer that does not track this
+    protein; the positive control at *STX6* holds for the platform and the cohort, not for the
+    *GAL3ST1* aptamer. Protein in cerebrospinal fluid or serum is not enzyme in brain, and *GAL3ST1*
+    is a type II Golgi membrane protein whose soluble or released form is what an assay in fluid can
+    reach. Sample overlap between the CSF cohorts, which include ADNI, and the sCJD controls was not
+    verified, and overlap pushes the posterior toward H4.
 
 ## 6. Data, scripts, code, and supplementary information availability
 
@@ -399,21 +422,28 @@ the cell-type eQTLs in Zenodo [10], and the expression and protein colocalizatio
 versioned in our archive with their checksums, so every colocalization can be recomputed offline.
 
 **Scripts and code.** All scripts, the pre-registrations, the amendment logs, the results and the per-analysis
-reports are in release v0.5.4 of the project archive on Zenodo [19], in `research/sulfatideo_gal3st1/`,
+reports are in release v0.5.4 of the project archive on Zenodo [20], in `research/sulfatideo_gal3st1/`,
 `research/sulfatideo_cerebro/` and `research/pleiotropia_neuro/`. The reports are in Portuguese; each lists the
 commands that reproduce it. Automated tests recompute the colocalizations and the Mendelian randomization from the
 versioned windows and compare the main numbers of this article with the results.
 
 ## 7. What was pre-specified, and what was not
 
-Two pre-registrations were written and published in public commits before the corresponding data
-were read: one for the sulfatide analyses and one for the brain-imaging analyses, each with a
-SHA-256 record. Within them:
+Three pre-registrations were written and published in public commits before the corresponding data
+were read: one for the sulfatide analyses, one for the brain-imaging analyses and one for the protein
+layer of §3.7, each with a SHA-256 record. Within them:
 
 - **Pre-specified and confirmed as written:** the colocalization of risk with sulfatide and species
   (H1), the lipid and locus negative controls (H5), the Mendelian randomization including the
   exclusion window (H6), the imaging panel and the predicted sign pattern (H8a, H8b), the cell-type
-  analysis (H9) and the whole secondary pleiotropy analysis with its permutation null.
+  analysis (H9) and the whole secondary pleiotropy analysis with its permutation null. In the
+  protein arm: the primary and secondary colocalizations (P1, P2), the calibration panel with its
+  reading rule (P3), the direction per risk allele (P4) and the minimum detectable effect (P6).
+- **Pre-specified and answered as description, not as a test:** P5 of the protein arm, which compares
+  the two candidate variants by posterior probability, including in the African-ancestry file where
+  their linkage disequilibrium is lower (r² 0.76 against 0.93). The plan already declared it
+  underpowered at 466 participants, and with no protein signal the comparison only mirrors the risk
+  signal (0.51 against 0.49 there).
 - **Declared post hoc at the time of pre-registration:** the *direction* of the sulfatide effect
   (H2). The marginal p-values of both traits in the region had already been published [2] and seen
   by the author, so the direction was a stated expectation, not a prediction.
@@ -445,7 +475,11 @@ SHA-256 record. Within them:
   depends on two instruments.
 - **Decided after seeing data:** the choice to interpret the *FADS1/2* result as a desaturation
   effect; the gene inventory of the *UGT8* window; the Wald ratios of the two sulfatide signals; and the
-  comparison with the mouse depletion literature.
+  comparison with the mouse depletion literature. In the protein arm: the window-size sensitivity, the
+  power at reference effects beside the pre-registered minimum detectable effect, and the choice of
+  0.12 SD as one of those reference effects, which is the effect seen at *STX6*. An allele-orientation
+  bug in the protein arm's direction table was found and fixed before its report was written; the
+  posteriors do not depend on orientation.
 
 **Blind re-analysis.** A second AI system (Claude Science, Anthropic) received the blood and brain sulfatide
 inputs and the questions, without our code, numbers or answer key, and wrote its own analysis. It reproduced
@@ -523,11 +557,16 @@ no image was generated by AI. No human with training in statistical genetics has
 16. Gudjonsson A, Gudmundsdottir V, Axelsson GT, et al. A genome-wide association study of serum
     proteins reveals shared loci with common diseases. *Nat Commun* 2022;13(1):480.
     doi:10.1038/s41467-021-27850-z (PMID 35078996). Serum *GAL3ST1*: GWAS Catalog GCST90090264.
-17. Dustin E, McQuiston AR, Honke K, et al. Adult-onset depletion of sulfatide leads to axonal
+17. Western D, Timsina J, Wang L, et al. Proteogenomic analysis of human cerebrospinal fluid identifies
+    neurologically relevant regulation and implicates causal proteins for Alzheimer's disease. *Nat Genet*
+    2024;56(12):2672–2684. doi:10.1038/s41588-024-01972-8 (PMID 39528825). CSF *GAL3ST1*: GWAS Catalog
+    GCST90427447; CSF syntaxin-6: GCST90421275.
+18. Dustin E, McQuiston AR, Honke K, et al. Adult-onset depletion of sulfatide leads to axonal
     degeneration with relative myelin sparing. *Glia* 2023;71(9):2285–2303.
     doi:10.1002/glia.24423 (PMID 37283058).
-18. Araújo da Silva A. When does a high colocalization posterior mislead? A pre-specified simulation
+19. Araújo da Silva A. When does a high colocalization posterior mislead? A pre-specified simulation
     of `coloc.abf` and `coloc.susie` in one genomic region [draft, not peer-reviewed]. 2026. In the
     dcj-study repository, `research/simulacao_metodos/`.
-19. Araújo da Silva A. Independent verification of publicly deposited prion-disease datasets (dcj-study), release
-    v0.5.4 [software and data]. *Zenodo* 2026. doi:10.5281/zenodo.25620067.
+20. Araújo da Silva A. Independent verification of publicly deposited prion-disease datasets (dcj-study), release
+    v0.5.4 [software and data]. *Zenodo* 2026. doi:10.5281/zenodo.25620067. The protein-layer arm, with its
+    pre-registration, amendments and report, is `research/proteina_gal3st1/`.

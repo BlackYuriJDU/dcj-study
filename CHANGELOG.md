@@ -11,6 +11,16 @@
 
 ---
 
+## 2026-12-29 — Camada de proteína dos três loci: sintaxina-6 no líquor colocaliza, GAL3ST1 fica indeciso
+
+- `research/proteina_gal3st1/`: braço novo, com `PRE_REGISTRO.md` congelado por sha256 e commitado **antes** de qualquer dado de locus (commit `63d0590`). Colocalização do risco de sCJD com o nível medido da proteína do próprio gene, em oito arquivos públicos de sumário completo (líquor e soro de GAL3ST1, STX6 e PRNP, mais plasma afro-americano e soro de Shetland para GAL3ST1).
+- **Resultado novo:** o alelo de risco no STX6 anda com mais sintaxina-6 no líquor (+0,121 DP, IC 95% +0,076 a +0,167, z +5,23, p = 1,7×10⁻⁷) e risco e proteína compartilham um sinal (PP.H4 0,980; 0,827 em p12 = 10⁻⁶; `coloc.susie` 0,979, um conjunto crível por traço). Concorda em direção com o pQTL de cérebro do depósito de Küçükali (0,9917 em ROSMAP DLPFC).
+- **Pergunta primária (GAL3ST1): indeterminada.** Sem sinal cis em nenhuma das quatro coortes; PP.H4 0,028 no líquor e 0,024 no soro, com a massa em PP.H1. O soro pegaria um efeito de 0,12 DP com 99% de probabilidade; abaixo de 0,05 DP nada é excluído. Os quatro arquivos são de aptâmero, então "o missense não muda a quantidade" e "o aptâmero não acompanha a proteína" não se separam aqui.
+- `preprint/sulfatideo/manuscript.md`: a seção 3.7 dizia que a camada de proteína seguia sem teste. Deixou de dizer: traz o teste, a sensibilidade, o controle positivo e o limite; §5 ganha a limitação 12, §7 passa a declarar três pré-registros, e entra a referência 20 (Western 2024, `Nat Genet` 56:2672–2684), com renumeração de 17–19. Nenhum número da versão 2 muda. A versão 3 ainda não foi depositada.
+- `FINDINGS.md` (duas linhas novas), `site/achados.json` (texto nas duas línguas, revisado), `research/README.md`, `CHANGELOG.md`.
+- Conferido duas vezes: `pipeline/lib/coloc_abf.py` e `coloc` 5.2.3 em R batem até a quarta casa nos oito conjuntos; `susieR` 0.14.2 confirma um sinal só no par do líquor de STX6.
+- Aceite: `python -m pytest tests/test_proteina_gal3st1.py tests/test_sulfatideo_cerebro.py tests/test_site_dados.py -q`.
+
 ## 2026-12-29 — Dados do site gerados da pesquisa
 
 - `site/`: `achados.json` traz o texto de cada linha do `FINDINGS.md` para leigos, em inglês e português; `gera_dados.py` junta esses textos com os números do repositório; o CI grava o resultado na branch `site-dados` depois dos testes verdes na `main`. Nenhum número publicado muda.
