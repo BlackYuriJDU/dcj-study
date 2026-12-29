@@ -1,0 +1,253 @@
+caso	metodo	delta	falha_r	falha_python	maior_cs_r	confere
+s3_4_-1_0_0_0	susie	4.902878104e-11	0	0	11	1
+s3_4_-1_0_0_1	susie	4.902878104e-11	0	0	11	1
+s3_4_-1_0_0_2	susie	4.902878104e-11	0	0	11	1
+s3_4_-1_0_0_3	susie	4.902878104e-11	0	0	11	1
+s3_4_-1_0_1_0	susie	4.666947384e-12	0	0	8	1
+s3_4_-1_0_1_1	susie	2.850408798e-11	0	0	6	1
+s3_4_-1_0_1_2	susie	6.835741174e-12	0	0	7	1
+s3_4_-1_0_1_3	susie	6.063803105e-12	0	0	8	1
+s3_4_-1_0_2_0	susie	0	0	0	16	1
+s3_4_-1_0_2_1	susie	0	0	0	16	1
+s3_4_-1_0_2_2	susie	0	0	0	16	1
+s3_4_-1_0_2_3	susie	0	0	0	16	1
+s3_3_2_0_0_0	susie	6.329861635e-11	0	0	16	1
+s3_3_2_0_0_1	susie	1.400184413e-10	0	0	15	1
+s3_3_2_0_0_2	susie	5.055356134e-11	0	0	15	1
+s3_3_2_0_0_3	susie	2.400885046e-11	0	0	16	1
+s3_3_2_0_1_0	susie	6.167066857e-11	0	0	11	1
+s3_3_2_0_1_1	susie	1.720807608e-09	0	0	11	1
+s3_3_2_0_1_2	susie	3.505434831e-11	0	0	11	1
+s3_3_2_0_1_3	susie	2.519473519e-11	0	0	11	1
+s3_3_2_0_2_0	susie	1.695088514e-11	0	0	3	1
+s3_3_2_0_2_1	susie	7.127667553e-11	0	0	3	1
+s3_3_2_0_2_2	susie	1.695088514e-11	0	0	3	1
+s3_3_2_0_2_3	susie	1.695088514e-11	0	0	3	1
+s3_4_-1_1_0_0	susie	3.57447405e-11	0	0	13	1
+s3_4_-1_1_0_1	susie	4.524558506e-11	0	0	13	1
+s3_4_-1_1_0_2	susie	2.80083734e-11	0	0	13	1
+s3_4_-1_1_0_3	susie	3.150713024e-11	0	0	13	1
+s3_4_-1_1_1_0	susie	3.424349693e-11	0	0	6	1
+s3_4_-1_1_1_1	susie	4.508238227e-11	0	0	6	1
+s3_4_-1_1_1_2	susie	3.169819962e-11	0	0	6	1
+s3_4_-1_1_1_3	susie	2.783973052e-11	0	0	6	1
+s3_4_-1_1_2_0	susie	8.332778911e-12	0	0	15	1
+s3_4_-1_1_2_1	susie	3.977307372e-11	0	0	14	1
+s3_4_-1_1_2_2	susie	8.332778911e-12	0	0	15	1
+s3_4_-1_1_2_3	susie	8.332778911e-12	0	0	15	1
+s3_3_2_1_0_0	susie	2.547417832e-11	0	0	10	1
+s3_3_2_1_0_1	susie	2.270350574e-11	0	0	10	1
+s3_3_2_1_0_2	susie	4.180378266e-11	0	0	10	1
+s3_3_2_1_0_3	susie	1.919264747e-11	0	0	10	1
+s3_3_2_1_1_0	susie	9.322137229e-10	0	0	20	1
+s3_3_2_1_1_1	susie	1.269433142e-09	0	0	20	1
+s3_3_2_1_1_2	susie	9.004494927e-10	0	0	20	1
+s3_3_2_1_1_3	susie	5.81822035e-10	0	0	20	1
+s3_3_2_1_2_0	susie	2.278588299e-10	0	0	21	1
+s3_3_2_1_2_1	susie	6.204218216e-11	0	0	20	1
+s3_3_2_1_2_2	susie	2.142094466e-11	0	0	21	1
+s3_3_2_1_2_3	susie	2.675688525e-10	0	0	21	1
+s3_4_-1_2_0_0	susie	2.739541927e-11	0	0	15	1
+s3_4_-1_2_0_1	susie	8.956058117e-12	0	0	17	1
+s3_4_-1_2_0_2	susie	3.489186717e-11	0	0	15	1
+s3_4_-1_2_0_3	susie	2.739541927e-11	0	0	15	1
+s3_4_-1_2_1_0	susie	4.972044998e-11	0	0	7	1
+s3_4_-1_2_1_1	susie	2.841671343e-11	0	0	7	1
+s3_4_-1_2_1_2	susie	5.325628827e-12	0	0	7	1
+s3_4_-1_2_1_3	susie	2.360456275e-11	0	0	7	1
+s3_4_-1_2_2_0	susie	1.162950292e-11	0	0	12	1
+s3_4_-1_2_2_1	susie	3.676725591e-11	0	0	11	1
+s3_4_-1_2_2_2	susie	5.613021159e-11	0	0	12	1
+s3_4_-1_2_2_3	susie	1.305933139e-11	0	0	12	1
+s3_3_2_2_0_0	susie	3.262912163e-11	0	0	11	1
+s3_3_2_2_0_1	susie	1.92111882e-11	0	0	11	1
+s3_3_2_2_0_2	susie	3.262912163e-11	0	0	11	1
+s3_3_2_2_0_3	susie	3.262912163e-11	0	0	11	1
+s3_3_2_2_1_0	susie	3.686873029e-11	0	0	13	1
+s3_3_2_2_1_1	susie	5.060244595e-12	0	0	13	1
+s3_3_2_2_1_2	susie	1.005096006e-11	0	0	13	1
+s3_3_2_2_1_3	susie	3.686873029e-11	0	0	13	1
+s3_3_2_2_2_0	susie	4.656336081e-13	0	0	15	1
+s3_3_2_2_2_1	susie	5.307954076e-11	0	0	15	1
+s3_3_2_2_2_2	susie	4.656336081e-13	0	0	15	1
+s3_3_2_2_2_3	susie	4.656336081e-13	0	0	15	1
+s4_4_-1_0_0_certo	susie	2.212641181e-11	0	0	13	1
+s4_4_-1_0_0_certo	abf_certo	1.329647503e-11	0	0		1
+s4_4_-1_0_0_certo	abf_gwas_ef_phi	4.585254398e-11	0	0		1
+s4_4_-1_0_0_certo	abf_gwas_total_05	2.402911203e-11	0	0		1
+s4_4_-1_0_0_certo	abf_gwas_ef_05	1.329647503e-11	0	0		1
+s4_4_-1_0_0_certo	abf_eqtl_meio	2.098854424e-11	0	0		1
+s4_4_-1_0_0_certo	abf_eqtl_dobro	4.531264253e-11	0	0		1
+s4_4_-1_0_0_gwas_ef	susie	1.048217069e-11	0	0	13	1
+s4_4_-1_0_0_eqtl_meio	susie	3.671574156e-11	0	0	13	1
+s4_4_-1_0_0_eqtl_dobro	susie	4.915412521e-11	0	0	13	1
+s4_4_-1_0_1_certo	susie	2.170774671e-11	0	0	13	1
+s4_4_-1_0_1_certo	abf_certo	3.625877376e-11	0	0		1
+s4_4_-1_0_1_certo	abf_gwas_ef_phi	3.668698678e-11	0	0		1
+s4_4_-1_0_1_certo	abf_gwas_total_05	1.702971097e-11	0	0		1
+s4_4_-1_0_1_certo	abf_gwas_ef_05	3.625877376e-11	0	0		1
+s4_4_-1_0_1_certo	abf_eqtl_meio	2.192812598e-11	0	0		1
+s4_4_-1_0_1_certo	abf_eqtl_dobro	2.195776894e-11	0	0		1
+s4_4_-1_0_1_gwas_ef	susie	4.107458818e-11	0	0	13	1
+s4_4_-1_0_1_eqtl_meio	susie	5.094202837e-11	0	0	13	1
+s4_4_-1_0_1_eqtl_dobro	susie	2.613376182e-11	0	0	13	1
+s4_4_-1_0_2_certo	susie	2.546995947e-11	0	0	13	1
+s4_4_-1_0_2_certo	abf_certo	2.237166008e-11	0	0		1
+s4_4_-1_0_2_certo	abf_gwas_ef_phi	4.897948366e-12	0	0		1
+s4_4_-1_0_2_certo	abf_gwas_total_05	3.498590306e-11	0	0		1
+s4_4_-1_0_2_certo	abf_gwas_ef_05	2.237166008e-11	0	0		1
+s4_4_-1_0_2_certo	abf_eqtl_meio	4.115041641e-12	0	0		1
+s4_4_-1_0_2_certo	abf_eqtl_dobro	8.595457679e-12	0	0		1
+s4_4_-1_0_2_gwas_ef	susie	2.260436283e-11	0	0	13	1
+s4_4_-1_0_2_eqtl_meio	susie	6.487477222e-12	0	0	13	1
+s4_4_-1_0_2_eqtl_dobro	susie	4.930933439e-11	0	0	13	1
+s4_3_2_0_0_certo	susie	1.593092325e-11	0	0	13	1
+s4_3_2_0_0_certo	abf_certo	2.927413867e-11	0	0		1
+s4_3_2_0_0_certo	abf_gwas_ef_phi	5.413114401e-12	0	0		1
+s4_3_2_0_0_certo	abf_gwas_total_05	9.655942712e-12	0	0		1
+s4_3_2_0_0_certo	abf_gwas_ef_05	2.927413867e-11	0	0		1
+s4_3_2_0_0_certo	abf_eqtl_meio	3.374567292e-11	0	0		1
+s4_3_2_0_0_certo	abf_eqtl_dobro	8.040790256e-12	0	0		1
+s4_3_2_0_0_gwas_ef	susie	3.540667759e-11	0	0	13	1
+s4_3_2_0_0_eqtl_meio	susie	4.348321703e-11	0	0	13	1
+s4_3_2_0_0_eqtl_dobro	susie	4.173739132e-11	0	0	13	1
+s4_3_2_0_1_certo	susie	3.686695893e-09	0	0	8	1
+s4_3_2_0_1_certo	abf_certo	4.358902128e-11	0	0		1
+s4_3_2_0_1_certo	abf_gwas_ef_phi	4.162745149e-11	0	0		1
+s4_3_2_0_1_certo	abf_gwas_total_05	3.714578645e-11	0	0		1
+s4_3_2_0_1_certo	abf_gwas_ef_05	4.358902128e-11	0	0		1
+s4_3_2_0_1_certo	abf_eqtl_meio	4.409889121e-11	0	0		1
+s4_3_2_0_1_certo	abf_eqtl_dobro	3.364575285e-11	0	0		1
+s4_3_2_0_1_gwas_ef	susie	2.611050265e-11	0	0	8	1
+s4_3_2_0_1_eqtl_meio	susie	4.589618907e-09	0	0	8	1
+s4_3_2_0_1_eqtl_dobro	susie	3.735445231e-09	0	0	8	1
+s4_3_2_0_2_certo	susie	7.933454102e-10	0	0	9	1
+s4_3_2_0_2_certo	abf_certo	1.458055898e-11	0	0		1
+s4_3_2_0_2_certo	abf_gwas_ef_phi	4.153799527e-11	0	0		1
+s4_3_2_0_2_certo	abf_gwas_total_05	4.966405065e-11	0	0		1
+s4_3_2_0_2_certo	abf_gwas_ef_05	1.458055898e-11	0	0		1
+s4_3_2_0_2_certo	abf_eqtl_meio	3.06960013e-11	0	0		1
+s4_3_2_0_2_certo	abf_eqtl_dobro	1.803934779e-11	0	0		1
+s4_3_2_0_2_gwas_ef	susie	7.710132255e-10	0	0	9	1
+s4_3_2_0_2_eqtl_meio	susie	2.473031849e-10	0	0	9	1
+s4_3_2_0_2_eqtl_dobro	susie	5.130269126e-10	0	0	9	1
+s4_4_-1_1_0_certo	susie	2.13069562e-11	0	0	12	1
+s4_4_-1_1_0_certo	abf_certo	4.886069327e-11	0	0		1
+s4_4_-1_1_0_certo	abf_gwas_ef_phi	2.5761282e-11	0	0		1
+s4_4_-1_1_0_certo	abf_gwas_total_05	4.228417616e-11	0	0		1
+s4_4_-1_1_0_certo	abf_gwas_ef_05	4.886069327e-11	0	0		1
+s4_4_-1_1_0_certo	abf_eqtl_meio	2.907696306e-11	0	0		1
+s4_4_-1_1_0_certo	abf_eqtl_dobro	1.235256342e-11	0	0		1
+s4_4_-1_1_0_gwas_ef	susie	2.907185603e-11	0	0	12	1
+s4_4_-1_1_0_eqtl_meio	susie	4.609645998e-11	0	0	12	1
+s4_4_-1_1_0_eqtl_dobro	susie	1.200339828e-11	0	0	12	1
+s4_4_-1_1_1_certo	susie	1.751243595e-11	0	0	11	1
+s4_4_-1_1_1_certo	abf_certo	4.856826052e-11	0	0		1
+s4_4_-1_1_1_certo	abf_gwas_ef_phi	7.21211979e-12	0	0		1
+s4_4_-1_1_1_certo	abf_gwas_total_05	4.888289773e-11	0	0		1
+s4_4_-1_1_1_certo	abf_gwas_ef_05	4.856826052e-11	0	0		1
+s4_4_-1_1_1_certo	abf_eqtl_meio	3.579692098e-11	0	0		1
+s4_4_-1_1_1_certo	abf_eqtl_dobro	4.556444111e-11	0	0		1
+s4_4_-1_1_1_gwas_ef	susie	3.696576378e-11	0	0	11	1
+s4_4_-1_1_1_eqtl_meio	susie	8.059997114e-12	0	0	11	1
+s4_4_-1_1_1_eqtl_dobro	susie	5.205086362e-12	0	0	11	1
+s4_4_-1_1_2_certo	susie	4.028255507e-11	0	0	12	1
+s4_4_-1_1_2_certo	abf_certo	2.59061661e-11	0	0		1
+s4_4_-1_1_2_certo	abf_gwas_ef_phi	2.511768571e-11	0	0		1
+s4_4_-1_1_2_certo	abf_gwas_total_05	1.853284193e-11	0	0		1
+s4_4_-1_1_2_certo	abf_gwas_ef_05	2.59061661e-11	0	0		1
+s4_4_-1_1_2_certo	abf_eqtl_meio	3.766353895e-11	0	0		1
+s4_4_-1_1_2_certo	abf_eqtl_dobro	9.467870932e-12	0	0		1
+s4_4_-1_1_2_gwas_ef	susie	2.416244982e-11	0	0	12	1
+s4_4_-1_1_2_eqtl_meio	susie	1.531896138e-12	0	0	12	1
+s4_4_-1_1_2_eqtl_dobro	susie	5.071432163e-11	0	0	12	1
+s4_3_2_1_0_certo	susie	1.431488261e-11	0	0	22	1
+s4_3_2_1_0_certo	abf_certo	3.432432116e-11	0	0		1
+s4_3_2_1_0_certo	abf_gwas_ef_phi	1.662103788e-11	0	0		1
+s4_3_2_1_0_certo	abf_gwas_total_05	3.679501148e-11	0	0		1
+s4_3_2_1_0_certo	abf_gwas_ef_05	3.432432116e-11	0	0		1
+s4_3_2_1_0_certo	abf_eqtl_meio	1.235966884e-11	0	0		1
+s4_3_2_1_0_certo	abf_eqtl_dobro	2.200506444e-11	0	0		1
+s4_3_2_1_0_gwas_ef	susie	4.758815564e-11	0	0	22	1
+s4_3_2_1_0_eqtl_meio	susie	2.533206978e-11	0	0	22	1
+s4_3_2_1_0_eqtl_dobro	susie	9.708123194e-12	0	0	22	1
+s4_3_2_1_1_certo	susie	1.735855903e-11	0	0	10	1
+s4_3_2_1_1_certo	abf_certo	4.731526282e-11	0	0		1
+s4_3_2_1_1_certo	abf_gwas_ef_phi	4.568923018e-11	0	0		1
+s4_3_2_1_1_certo	abf_gwas_total_05	1.571587305e-11	0	0		1
+s4_3_2_1_1_certo	abf_gwas_ef_05	4.731526282e-11	0	0		1
+s4_3_2_1_1_certo	abf_eqtl_meio	6.24433838e-12	0	0		1
+s4_3_2_1_1_certo	abf_eqtl_dobro	2.872546645e-11	0	0		1
+s4_3_2_1_1_gwas_ef	susie	4.234612661e-11	0	0	10	1
+s4_3_2_1_1_eqtl_meio	susie	4.048605895e-11	0	0	10	1
+s4_3_2_1_1_eqtl_dobro	susie	3.215283595e-11	0	0	10	1
+s4_3_2_1_2_certo	susie	1.387445714e-12	0	0	8	1
+s4_3_2_1_2_certo	abf_certo	1.204447653e-11	0	0		1
+s4_3_2_1_2_certo	abf_gwas_ef_phi	1.067124167e-11	0	0		1
+s4_3_2_1_2_certo	abf_gwas_total_05	1.446442965e-11	0	0		1
+s4_3_2_1_2_certo	abf_gwas_ef_05	1.204447653e-11	0	0		1
+s4_3_2_1_2_certo	abf_eqtl_meio	2.186606451e-11	0	0		1
+s4_3_2_1_2_certo	abf_eqtl_dobro	4.149192101e-11	0	0		1
+s4_3_2_1_2_gwas_ef	susie	4.555378297e-11	0	0	8	1
+s4_3_2_1_2_eqtl_meio	susie	5.15335552e-11	0	0	8	1
+s4_3_2_1_2_eqtl_dobro	susie	2.922229125e-11	0	0	8	1
+s4_4_-1_2_0_certo	susie	8.042566613e-12	0	0	23	1
+s4_4_-1_2_0_certo	abf_certo	5.717759599e-12	0	0		1
+s4_4_-1_2_0_certo	abf_gwas_ef_phi	4.654354679e-11	0	0		1
+s4_4_-1_2_0_certo	abf_gwas_total_05	4.929201491e-11	0	0		1
+s4_4_-1_2_0_certo	abf_gwas_ef_05	5.717759599e-12	0	0		1
+s4_4_-1_2_0_certo	abf_eqtl_meio	8.927303341e-12	0	0		1
+s4_4_-1_2_0_certo	abf_eqtl_dobro	2.076228078e-11	0	0		1
+s4_4_-1_2_0_gwas_ef	susie	5.972444761e-13	0	0	23	1
+s4_4_-1_2_0_eqtl_meio	susie	1.140121331e-11	0	0	24	1
+s4_4_-1_2_0_eqtl_dobro	susie	4.554334687e-11	0	0	23	1
+s4_4_-1_2_1_certo	susie	0	0	0	21	1
+s4_4_-1_2_1_certo	abf_certo	4.172451273e-11	0	0		1
+s4_4_-1_2_1_certo	abf_gwas_ef_phi	3.613820354e-11	0	0		1
+s4_4_-1_2_1_certo	abf_gwas_total_05	2.462385851e-11	0	0		1
+s4_4_-1_2_1_certo	abf_gwas_ef_05	4.172451273e-11	0	0		1
+s4_4_-1_2_1_certo	abf_eqtl_meio	5.987876861e-12	0	0		1
+s4_4_-1_2_1_certo	abf_eqtl_dobro	5.27755617e-12	0	0		1
+s4_4_-1_2_1_gwas_ef	susie	0	0	0	21	1
+s4_4_-1_2_1_eqtl_meio	susie	0	0	0	21	1
+s4_4_-1_2_1_eqtl_dobro	susie	0	0	0	21	1
+s4_4_-1_2_2_certo	susie	5.570544026e-12	0	0	16	1
+s4_4_-1_2_2_certo	abf_certo	4.259981257e-11	0	0		1
+s4_4_-1_2_2_certo	abf_gwas_ef_phi	2.104916241e-11	0	0		1
+s4_4_-1_2_2_certo	abf_gwas_total_05	1.878497358e-11	0	0		1
+s4_4_-1_2_2_certo	abf_gwas_ef_05	4.259981257e-11	0	0		1
+s4_4_-1_2_2_certo	abf_eqtl_meio	1.110123105e-11	0	0		1
+s4_4_-1_2_2_certo	abf_eqtl_dobro	1.113842352e-11	0	0		1
+s4_4_-1_2_2_gwas_ef	susie	1.768896141e-11	0	0	16	1
+s4_4_-1_2_2_eqtl_meio	susie	3.679612171e-11	0	0	16	1
+s4_4_-1_2_2_eqtl_dobro	susie	3.908218194e-11	0	0	16	1
+s4_3_2_2_0_certo	susie	0	0	0	7	1
+s4_3_2_2_0_certo	abf_certo	2.089955986e-11	0	0		1
+s4_3_2_2_0_certo	abf_gwas_ef_phi	2.314487491e-11	0	0		1
+s4_3_2_2_0_certo	abf_gwas_total_05	6.415423748e-13	0	0		1
+s4_3_2_2_0_certo	abf_gwas_ef_05	2.089955986e-11	0	0		1
+s4_3_2_2_0_certo	abf_eqtl_meio	9.245271215e-12	0	0		1
+s4_3_2_2_0_certo	abf_eqtl_dobro	3.480671307e-11	0	0		1
+s4_3_2_2_0_gwas_ef	susie	0	0	0	7	1
+s4_3_2_2_0_eqtl_meio	susie	0	0	0	7	1
+s4_3_2_2_0_eqtl_dobro	susie	0	0	0	7	1
+s4_3_2_2_1_certo	susie	0	0	0	20	1
+s4_3_2_2_1_certo	abf_certo	4.493752592e-12	0	0		1
+s4_3_2_2_1_certo	abf_gwas_ef_phi	3.60057123e-12	0	0		1
+s4_3_2_2_1_certo	abf_gwas_total_05	3.425495998e-12	0	0		1
+s4_3_2_2_1_certo	abf_gwas_ef_05	4.493752592e-12	0	0		1
+s4_3_2_2_1_certo	abf_eqtl_meio	3.928794789e-12	0	0		1
+s4_3_2_2_1_certo	abf_eqtl_dobro	2.493290296e-12	0	0		1
+s4_3_2_2_1_gwas_ef	susie	0	0	0	20	1
+s4_3_2_2_1_eqtl_meio	susie	0	0	0	20	1
+s4_3_2_2_1_eqtl_dobro	susie	0	0	0	20	1
+s4_3_2_2_2_certo	susie	0	0	0	14	1
+s4_3_2_2_2_certo	abf_certo	4.231148765e-11	0	0		1
+s4_3_2_2_2_certo	abf_gwas_ef_phi	2.906169749e-11	0	0		1
+s4_3_2_2_2_certo	abf_gwas_total_05	2.096289808e-11	0	0		1
+s4_3_2_2_2_certo	abf_gwas_ef_05	4.231148765e-11	0	0		1
+s4_3_2_2_2_certo	abf_eqtl_meio	4.652775387e-11	0	0		1
+s4_3_2_2_2_certo	abf_eqtl_dobro	4.96115371e-11	0	0		1
+s4_3_2_2_2_gwas_ef	susie	0	0	0	14	1
+s4_3_2_2_2_eqtl_meio	susie	0	0	0	14	1
+s4_3_2_2_2_eqtl_dobro	susie	0	0	0	14	1
