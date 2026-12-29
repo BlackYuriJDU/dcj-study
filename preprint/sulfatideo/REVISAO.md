@@ -105,3 +105,14 @@ A revisão acima fica como foi escrita. O que mudou depois:
   PCI Genomics pede. As referências estão na ordem em que aparecem, e as 17 foram conferidas no PubMed, no OpenAlex ou no Zenodo.
 - A seção 3.5 diz o que o estudo do cérebro consegue ver: um efeito do tamanho do sulfatídeo total no sangue fica de fora do IC; o da mesma espécie, não.
   Essa conta foi feita depois de ver o resultado.
+
+## 6. Versões 2 e 3 (28 e 29/12/2026)
+
+- **Versão 2**, publicada no Zenodo em 28/12 (10.5281/zenodo.25705923): entra o endereço do autor de
+  contato, que a seção 3.2.2 do guia do PCI Genomics exige. Nada mais muda.
+- **Versão 3**, neste repositório desde 29/12 e ainda não publicada: entra o item 7 da seção 5, sobre
+  o que o PP.H4 não separa quando as duas variantes candidatas estão em LD alto, com as frases
+  correspondentes no resumo e na seção 3.1, e a referência 18. Nenhum resultado ou número muda.
+  O r² de 0,92 entre rs2267158 e rs2267161 foi recalculado dos 503 genomas europeus do próprio painel.
+  As taxas de falsa colocalização vêm da Tabela 1 e da tabela de células do relatório da simulação de
+  métodos, que está na main desde o PR #97.
