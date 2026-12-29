@@ -41,13 +41,15 @@ def main(D, saida):
     r['ruido_por_SNP'] = dict(c=float(q[0] - 1), ep_c=float(V[0, 0] ** .5), s=float(q[1]), ep_s=float(V[1, 1] ** .5))
     # variantes raras dão perfil plano: h2 mínimo se as direções medidas captassem toda a variância delas
     c0 = A.ajusta(tot, W, N, mcl, 0.)[2]; r['raras'] = dict(direcoes=int(s[0].sum()), h2_captacao_total=float(c0 * s[2].sum() / N))
+    # uma faixa de autovalor a menos de cada vez
+    r['sem_uma_faixa'] = {str(f): float(A.h2_minimo(tuple(np.delete(a, k, 1) for a in s), N, mcl)) for k, f in enumerate(T.FAIXAS)}
     # 5. controles reais, mesmas regras
     r['controles'] = {}
     for k, (f, n, m) in CONTROLES.items():
         x = dict(np.load(f'{D}/somas_{f}.npz')); a = dict(fora=('MHC', 'inv8'), mxmax=30.)
         a |= dict(cols=4) if m == 'NW' else dict(mistura=LEWY) if m == 'lewy' else {}
         z, mc, nb = T.dados(B, x, **a); q = T.testa(z, n, mc); r['controles'][k] = q | dict(N=n, blocos=nb, perfil=T.perfil(z)); print(k, nb, {i: (round(j, 4) if isinstance(j, float) else j) for i, j in q.items()}, flush=True)
-    for k in list(r)[:5]:
+    for k in [k for k in r if k != 'controles']:
         print(k, r[k])
     json.dump(r, open(saida, 'w'), indent=1, ensure_ascii=False)
 

@@ -170,6 +170,7 @@ def test_tabelas_do_resultado_e_dos_ataques():
     assert [_br(ATQ['controles'][k]['chi2_livre'], 1) for k in ('Crohn', 'ELA')] == ['30,9', '22,5'] and 'χ² de 30,9 e 22,5' in TXT
     e = ATQ['erro_no_desajuste']; assert ' / '.join(_br(e[k]['h2min'], 2) for k in ('0.01', '0.015', '0.02')) in _lin('Erro sistemático')
     l = ATQ['lewy_como_nulo']; assert f"h²min {_br(l['h2min'], 2)}; inflação {_br(l['c_so_c'], 3)}" in _lin('Trocar o LD')
+    f = ATQ['sem_uma_faixa'].values(); assert len(f) == 11 and f'entre {_br(min(f), 2)} e {_br(max(f), 2)}' in _lin('Tirar uma faixa')
     n = ATQ['ruido_por_SNP']; assert f"s = {_br(n['s'], 4)} (ep {_br(n['ep_s'], 4)})" in _lin('Ruído próprio')
 
 

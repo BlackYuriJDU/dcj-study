@@ -1,6 +1,6 @@
 # A inflação do GWAS da sCJD é técnica ou é genética em SNPs de LD baixo?
 
-29/12/2026. Rótulo: **extensão**. As regras foram enviadas ao git antes de projetar os z da sCJD ([`PLANO.md`](PLANO.md), commit `05bb0a2`; emenda 1, `9b5894d`). A leitura da seção 3 em diante é **posterior aos dados** ([`EMENDAS.md`](EMENDAS.md), emenda 2). Sem conferência cega nem revisão humana.
+29/12/2026. Rótulo: **extensão**. As regras foram enviadas ao git antes de projetar os z da sCJD ([`PLANO.md`](PLANO.md), commit `05bb0a2`; emenda 1, `9b5894d`). O teste principal e as sensibilidades da seção 3 seguem o plano. A leitura a favor de "técnico" e a seção 4 são **posteriores aos dados** ([`EMENDAS.md`](EMENDAS.md), emenda 2). Sem conferência cega nem revisão humana.
 
 ## Resposta curta
 
@@ -18,7 +18,7 @@ O LDSC extrapola para LD score zero, onde não há SNP nenhum. Herdabilidade em 
 
 Aqui a unidade não é o SNP, e sim a **direção da matriz de LD** (autovetor). São 373.190 direções em 1.670 blocos. As duas explicações preveem formas diferentes:
 
-- **Genética:** o excesso de uma direção é proporcional à fração das variantes causais que ela capta. Nas direções de autovalor pequeno essa fração vai a zero, seja qual for a arquitetura.
+- **Genética:** o excesso de uma direção é proporcional à fração das variantes causais que ela capta. Para variantes comuns, essa fração encolhe até quase zero nas direções de autovalor pequeno. As raras são a exceção (seção 4).
 - **Inflação que age como deriva** (estratificação, parentesco, lote): o excesso é o mesmo em todas as direções.
 - **Capacidade:** inflar tantas direções custa herdabilidade, e ela tem máximo.
 
@@ -91,6 +91,7 @@ As duas últimas acionam a regra e fazem o veredito formal ser "indeterminado". 
 | Erro sistemático no LD calculado, de 1% / 1,5% / 2% por faixa | h²min cai para 3,29 / 2,37 / 1,60. Ainda acima de 1, mas deixa de ser "impossível" |
 | Trocar o LD calculado pelo perfil observado em Lewy | h²min 1,90; inflação 0,047 |
 | Composição da amostra errada na simulação | **É o ponto mais fraco.** Supor 85% noroeste, quando a amostra é 72%, rejeita genética verdadeira de 0,64 em 35% das réplicas (h²min de até 2,16) |
+| Tirar uma faixa de autovalor de cada vez | h²min entre 2,89 e 4,50: nenhuma faixa sozinha sustenta o resultado |
 | Ruído próprio de cada SNP (genotipagem ou imputação) | Não aparece: s = −0,0003 (ep 0,0004). O excesso acompanha o LD entre vizinhos |
 | Variantes raras (MAF < 1%) | A forma delas é quase plana. Mesmo com captação perfeita, exigiriam h² ≥ 1,43 (0,53 na suscetibilidade) |
 
