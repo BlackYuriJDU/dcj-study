@@ -93,3 +93,13 @@ Nenhuma tabela, critério ou conclusão de critério mudou. O que estava escrito
 - S4 dizia "n entre 2.000 e 8.000"; o n verdadeiro foi sempre 4.000.
 - O artigo atribuía o intervalo de Clopper-Pearson também às faixas de calibração, que usam o método delta (`PLANO.md`).
 - `rodar.sh` e `rodar_fase2.sh` passavam ao R a pasta padrão também no modo de fumaça.
+
+## 29/12/2026, depois da conferência cega e antes de rodar o extra "V8"
+
+A conferência cega (`verificacao/11-simulacao-metodos/`) voltou e concorda com os números. Ela também propõe uma verificação que não estava entre V1–V7 e diz que, sozinha, pega os cinco erros com 500 regiões.
+Aqui ela se chama **V8, calibração em desenho equilibrado**. Rodo-a no código real do repositório, com os mutantes de `scripts/mutantes.py`. É um **extra descritivo**, decidido depois de ver a proposta: não muda o critério, a escolha nem o resultado de S1.
+
+- **Regiões:** 160 mil, H0 a H4 sorteadas com 20% cada, efeitos do próprio prior, n₂ = 4.000, sementes novas (bloco 20).
+- **Conta:** cada PP é multiplicado por 0,2 / prior declarado e renormalizado. Para cada hipótese, z = soma(indicador − PP) / √soma(PP(1 − PP)). Reprova se algum |z| > 3,09 (α 1%, Bonferroni para cinco).
+- **Onde cada erro entra:** (a), (b) e (c) no `coloc.abf`, com p12 declarado 10⁻⁵; (d) no `coloc_susie` com um efeito por traço, p12 declarado 5×10⁻⁶; (e) na cadeia de alelos (`no_painel`) seguida do mesmo `coloc_susie`.
+- **Tamanhos:** n ∈ {100, 200, 400, 500, 800, 1.000, 1.600} regiões, em min(400, 160.000/n) baterias sem sobreposição. Sensível e aceitável pelas mesmas regras do plano (limite inferior ≥ 95%; limite superior do alarme falso ≤ 5%, nas duas versões certas). Publico todos os n.
