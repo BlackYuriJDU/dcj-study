@@ -10,6 +10,7 @@ O que sai daqui descreve o método (`coloc.abf`, SuSiE-RSS, `coloc.susie`), nunc
 - [`resultados/`](resultados/): tabelas TSV, `resumo.json` e `resumo_fase2.json`, com os critérios aplicados. [`figuras/`](figuras/): PNG.
 - [`proposta_testes/`](proposta_testes/): testes sugeridos para `tests/`. Não rodam no `make test`.
 - [`../../verificacao/11-simulacao-metodos/`](../../verificacao/11-simulacao-metodos/): pacote da conferência cega, preparado e ainda não rodado.
+  A mensagem que abre a conferência está em `ABERTURA.md`, na mesma pasta.
 
 ## Refazer
 
