@@ -547,3 +547,17 @@ palindrômicas) entraram depois da v0.5.3, e o artigo ainda era rascunho.
 - **O que muda.** A escala passa a ser chamada de inferência. O arquivo público só é compatível com a observada (χ² médio de 1,08, contra 1,20 a 1,22 na outra leitura), mas só os autores podem confirmar.
 - **"404 finlandeses".** O plano da rota 2 repetiu o texto dos autores; o painel do SumHer é de 404 europeus **não** finlandeses. O plano está congelado; a correção está na emenda 5.
 - **O que não muda.** Nenhum número, nenhum veredito. A leitura completa está em `research/inflacao_gwas/APENDICE_JONES2020.md`. Teste: `tests/test_apendice_jones2020.py`.
+## Ressalva de LD alto do artigo do sulfatídeo: três erros corrigidos antes do depósito (2026-12-29)
+
+- **O que estava errado.** O item 7 da seção 5, que entrou na main pelo PR #103, trazia as taxas de falsa colocalização da simulação de métodos de três
+  formas erradas: como porcentagem de células, quando a Tabela 1 dá o maior valor *entre* células e dentro de cada uma a taxa é de regiões; sem o prior
+  das taxas da célula âncora, que são de p12 = 5×10⁻⁶ nos dois métodos e não do p12 = 10⁻⁵ citado antes delas; e com "brackets the error rate here",
+  que afirma um limite, embora o próprio artigo da simulação diga que suas taxas não devem ser levadas para outros dados.
+- **Como foi achado.** Pela revisão automática do PR #103, conferida nas fontes (`research/simulacao_metodos/artigo/manuscrito.md`, `RELATORIO.md` e
+  `resultados/resumo.json`) antes de qualquer mudança.
+- **O que muda.** Com o p12 = 10⁻⁵ do texto principal, a célula âncora dá 52,0% no `coloc.abf` e 47,5% no `coloc.susie`, e não os 39,7% e 37,5% publicados
+  no PR #103, que são de p12 = 5×10⁻⁶: a ressalva fica mais forte. O item passa a dizer que a simulação mostra a ambiguidade e não estima nem limita a
+  taxa deste locus.
+- **O que não muda.** Nenhum resultado do artigo. A versão 3 ainda não tinha sido depositada, então nenhum DOI traz o texto errado.
+- Teste: `tests/test_sulfatideo_cerebro.py::test_ressalva_de_ld_alto_do_item_7`, que recalcula o r² do painel e lê as taxas do `resumo.json` em vez de
+  comparar frases fixas.

@@ -366,17 +366,20 @@ enzyme rather than the lipid. And it makes no clinical claim of any kind.
 7. **PP.H4 does not separate one shared variant from two close ones.** The two variants in the risk
    credible set, rs2267158 and rs2267161, are in high linkage disequilibrium: we recomputed
    r² = 0.92 between them in the same 503 European genomes used throughout. In a pre-specified
-   simulation of these methods [17] each trait was given its own causal variant, and PP.H4 still
-   exceeded 0.9 in up to 66.0% of cells at r² near 0.8 and up to 97.7% at r² near 0.95
-   (`coloc.abf`, p12 = 10⁻⁵; up to 6.7% and 28.7% at p12 = 10⁻⁶), and in up to 46.5% and 93.2%
-   with `coloc.susie` at p12 = 5 × 10⁻⁶. That simulation used the *STX6* region, but its anchor
-   cell, with expected z of 5.78 and 14.43, brackets the signals here (z −6.19 for risk and −10.5
-   for sulfatide): in that cell, at r² 0.8, two distinct causal variants gave PP.H4 > 0.8 in 39.7%
-   of regions with `coloc.abf` and 37.5% with `coloc.susie`. Our r² of 0.92 falls between the two
-   linkage-disequilibrium rows of that simulation, which therefore brackets the error rate here
-   without pinning it. The same caution applies to the sulfatide species and to the imaging traits
-   that share this pair of variants. The data support one shared signal carried by the pair; a
-   single shared causal variant is the simplest reading of it, not the only one.
+   simulation of these methods [17], in which each trait was given a causal variant of its own,
+   PP.H4 still exceeded 0.9 in up to 66.0% of the 2,000 regions of a cell at r² near 0.8 and up to
+   97.7% at r² near 0.95 (`coloc.abf`, p12 = 10⁻⁵, worst of 50 cells; up to 6.7% and 28.7% at
+   p12 = 10⁻⁶), and in up to 46.5% and 93.2% of the 650 regions of a cell with `coloc.susie`
+   (p12 = 5 × 10⁻⁶, worst of 5 cells). The cell of that simulation whose expected z of 5.78 and
+   14.43 spans the signals here (z −6.19 for risk and −10.5 for sulfatide) is the closest to this
+   locus: in it, with two distinct causal variants at r² 0.8 and the prior used here, PP.H4 passed
+   0.8 in 52.0% of 650 regions with `coloc.abf` and 47.5% with `coloc.susie` (39.7% and 37.5% at
+   p12 = 5 × 10⁻⁶). That simulation covers one region, the *STX6* one, and an idealized panel, and
+   it states that its rates should not be carried over to other data: it shows that a high PP.H4 is
+   compatible with two causal variants in high linkage disequilibrium, and it neither estimates nor
+   bounds the error rate at this locus. The same caution applies to the sulfatide species and to the
+   imaging traits that share this pair of variants. The data support one shared signal carried by
+   the pair; a single shared causal variant is the simplest reading of it, not the only one.
 8. The six imaging traits are one correlated readout from one cohort of healthy adults, and ICVF
    and MD are indirect measures.
 9. At *UGT8* and *FADS1/2* the imaging signals are too weak to resolve, so those arms neither support

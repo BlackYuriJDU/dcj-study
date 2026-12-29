@@ -54,8 +54,16 @@
   503 genomas europeus em `research/sulfatideo_gal3st1/dados/ld_1000g_eur_gal3st1.tsv.gz`: r² 0,9176.
   As taxas de falsa colocalização vêm da Tabela 1 e da tabela de células de
   `research/simulacao_metodos/RELATORIO.md`.
-- PDF refeito (md5 d7aa6cc98278929eb6f90b6ae284a927). A versão 3 **não** está no Zenodo: publicar
-  espera o sim do autor.
+- **Correção do item 7, no mesmo dia e antes do depósito.** A revisão do PR #103 apontou três erros na
+  primeira redação, confirmados nas fontes: o denominador das taxas (regiões dentro da célula, não
+  células), o prior que falta na célula âncora (os 39,7% e 37,5% são de p12 = 5×10⁻⁶; com o p12 = 10⁻⁵
+  do texto principal a mesma célula dá 52,0% e 47,5%) e a frase que afirmava limitar a taxa deste
+  locus, que o artigo da simulação proíbe levar para outros dados. Detalhes em `CORRECOES.md` e em
+  `preprint/sulfatideo/REVISAO.md`. Nenhum resultado muda, e nenhum DOI traz o texto errado.
+- O teste do item deixou de comparar frases fixas:
+  `tests/test_sulfatideo_cerebro.py::test_ressalva_de_ld_alto_do_item_7` recalcula o r² do painel e lê
+  as taxas de `research/simulacao_metodos/resultados/resumo.json`.
+- PDF refeito (md5 6b9d21a7f9dae249f5b2502efbacb62e). A versão 3 vai ao Zenodo com o item 7 já corrigido.
 - Aceite: `python -m pytest tests/test_sulfatideo.py tests/test_sulfatideo_cerebro.py tests/test_textos.py tests/test_metadados_citacao.py -q` e `make corpus`.
 
 ## 2026-12-28 — Simulação de métodos, fases 1 e 2 (branch `sim/validacao-metodos`)

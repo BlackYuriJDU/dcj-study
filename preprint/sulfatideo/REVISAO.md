@@ -112,7 +112,23 @@ A revisão acima fica como foi escrita. O que mudou depois:
   contato, que a seção 3.2.2 do guia do PCI Genomics exige. Nada mais muda.
 - **Versão 3**, neste repositório desde 29/12 e ainda não publicada: entra o item 7 da seção 5, sobre
   o que o PP.H4 não separa quando as duas variantes candidatas estão em LD alto, com as frases
-  correspondentes no resumo e na seção 3.1, e a referência 18. Nenhum resultado ou número muda.
+  correspondentes no resumo e na seção 3.1, e a referência 17. Nenhum resultado ou número muda.
   O r² de 0,92 entre rs2267158 e rs2267161 foi recalculado dos 503 genomas europeus do próprio painel.
   As taxas de falsa colocalização vêm da Tabela 1 e da tabela de células do relatório da simulação de
   métodos, que está na main desde o PR #97.
+- **Correção do item 7, ainda em 29/12, antes do depósito.** A revisão automática do PR #103 apontou
+  três erros na primeira redação do item, e os três se confirmaram nas fontes:
+  1. O denominador estava errado. A Tabela 1 dá o maior P(PP.H4 > 0,9) *entre* as células, e dentro de
+     cada célula a taxa é de regiões (2.000 no `coloc.abf`, 650 no `coloc.susie`). O texto dizia
+     "66,0% das células".
+  2. Faltava o prior das taxas da célula âncora. Os 39,7% e 37,5% são de p12 = 5×10⁻⁶ nos dois métodos
+     (tabela de `RELATORIO.md`), e não do p12 = 10⁻⁵ que o parágrafo havia acabado de citar. Com o
+     p12 = 10⁻⁵, que é o do texto principal, a mesma célula dá 52,0% no `coloc.abf` e 47,5% no
+     `coloc.susie` (`resumo.json`, célula hip 3, faixa 0,8, λ 5,78 e 14,43, n₂ 4.000, 650 regiões).
+     A ressalva certa é mais forte do que a publicada no PR #103.
+  3. "Brackets the error rate here without pinning it" afirmava um limite. O próprio artigo da
+     simulação diz que suas taxas não devem ser levadas para outros dados, então o item agora diz que
+     a simulação mostra a ambiguidade e não estima nem limita a taxa deste locus.
+  O teste do item deixou de comparar frases fixas: `test_ressalva_de_ld_alto_do_item_7` recalcula o r²
+  do painel, lê as taxas de `resumo.json` e monta as frases, como manda o CLAUDE.md. Conferido que ele
+  quebra quando qualquer um dos números do texto muda.
