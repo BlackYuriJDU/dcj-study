@@ -1,19 +1,16 @@
 """Testes contra erros que o repositório já cometeu (CORRECOES.md: G1, G3, G4 e os alelos trocados de 23/12/2026) e contra a
 troca dos p12 padrão. Simulação de métodos, com dados 100% sintéticos: fala do código, não da doença.
 
-Os dois primeiros são determinísticos. A bateria simula 1.600 regiões em cada um de seis estratos, com semente fixa, e
-confere identidades que toda implementação correta cumpre, sem comparar com uma versão de referência:
-
-- V1, coloc.abf: π₀·m₀(PP_k) = π_k·m_k(PP₀) para k = 1, 2, em que m_h é a média nas regiões simuladas sob H_h;
-- V3, coloc.susie: a mesma identidade entre H3 e H4, com π de p12 = 5e-6;
-- V6, cadeia de alelos: com REF/ALT trocados em parte do eQTL, o conjunto de 95% contém a causal em ≥ 95% das vezes.
+Os dois primeiros são determinísticos. O terceiro é a calibração em desenho equilibrado, proposta pela conferência cega da
+simulação de métodos: 1.000 regiões com semente fixa, H0 a H4 sorteadas com 20% cada e efeitos do prior do coloc. Cada PP
+é corrigido pelo prior declarado; numa implementação correta, a soma dos PP de cada hipótese bate com o número de regiões
+em que ela é verdadeira. Não há versão de referência. Reprova se algum |z| > 3,09 (α 1%, Bonferroni para cinco hipóteses).
 """
-import math
 import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import binom, norm
+from scipy.stats import norm
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(RAIZ / d) for d in ("pipeline/lib", "pipeline/scripts", "research/onda2_stx6_tipos_celulares/scripts")]
@@ -23,7 +20,7 @@ import harmoniza as H  # noqa: E402
 import susie_rss as S  # noqa: E402
 from coloc_susie_stx6 import ler_ld  # noqa: E402
 
-N = 1_600                                      # regiões por estrato: o menor n que pega o p12 trocado
+N = 1_000                                      # regiões: no #97, 160 de 160 rodadas deste tamanho pegaram cada erro
 SEMENTE = 10
 N_GWAS, N_CASOS, N_EQTL = 17_679, 4_110, 4_000
 P_TROCA = 107 / 295                            # fração de alelos trocados no Bryois (CORRECOES.md, 23/12/2026)
@@ -64,7 +61,7 @@ class Regiao:
         self.ep1, self.ep2 = 1 / np.sqrt(h * N_GWAS * phi * (1 - phi)), 1 / np.sqrt(h * N_EQTL)
 
     def sorteia(self, rng, hip):
-        """(causal do traço 1, z1, z2) sob a hipótese 0–4."""
+        """(z1, z2) sob a hipótese 0–4."""
         c1 = c2 = int(rng.integers(self.p))
         if hip == 3:
             c2 = int(rng.integers(self.p - 1))
@@ -73,7 +70,7 @@ class Regiao:
         z = []
         for c, lam in ((c1, b1 / self.ep1[c1] if hip in (1, 3, 4) else 0), (c2, b2 / self.ep2[c2] if hip in (2, 3, 4) else 0)):
             z.append(lam * self.R[:, c] + self.L @ rng.standard_normal(self.L.shape[1]))
-        return c1, *z
+        return z
 
 
 def _pi(p, p12):
@@ -98,13 +95,8 @@ def _lbf_proprio(z, ep, w):
     return (0.5 * (np.log(v / (v + w)) + z ** 2 * w / (v + w))).tolist()
 
 
-def _z_identidade(a, b, pa, pb):
-    a, b = np.array(a), np.array(b)
-    return (pa * a.mean() - pb * b.mean()) / math.sqrt((pa ** 2 * a.var(ddof=1) + pb ** 2 * b.var(ddof=1)) / N)
-
-
-def _causal_no_conjunto(reg, rng, c, z1, z2):
-    """Passa a região por casar_com_gwas → no_painel → coloc.abf, com parte do eQTL no alelo contrário."""
+def _cadeia(reg, rng, z1, z2):
+    """Passa a região por casar_com_gwas → no_painel, com parte do eQTL no alelo contrário: (índices, z1, z2)."""
     troca = rng.random(reg.p) < P_TROCA
     gwas, qtl = [], {}
     for i, (pos, ref, alt) in enumerate(reg.ld):
@@ -114,32 +106,36 @@ def _causal_no_conjunto(reg, rng, c, z1, z2):
         qtl[(pos, alt, ref) if troca[i] else (pos, ref, alt)] = {"beta": -b if troca[i] else b, "se": float(reg.ep2[i])}
     dos, x1, x2 = T.no_painel(H.casar_com_gwas(qtl, H.indexar_gwas(gwas))[0], reg.ld)
     onde = {id(d): i for i, d in enumerate(reg.ld.values())}
-    idx = [onde[id(d)] for d in dos]
-    l1 = _lbf([(z * reg.ep1[i], reg.ep1[i]) for i, z in zip(idx, x1)], "cc")
-    l2 = _lbf([(z * reg.ep2[i], reg.ep2[i]) for i, z in zip(idx, x2)], "quant")
-    return c in {idx[k] for k in C.conjunto_credivel(C.snp_pp_h4(l1, l2))}
+    return [onde[id(d)] for d in dos], np.array(x1), np.array(x2)
 
 
-def test_bateria_simulada():
+def _equilibrar(pp, p, p12):
+    """PP sob 20% para cada hipótese, a proporção em que as regiões são sorteadas."""
+    x = np.array(pp) * 0.2 / _pi(p, p12)
+    return x / x.sum()
+
+
+def _z_calibracao(hips, pp):
+    """z de cada hipótese: regiões em que ela é verdadeira menos a soma dos PP."""
+    pp = np.array(pp)
+    return (np.eye(5)[hips] - pp).sum(0) / np.sqrt((pp * (1 - pp)).sum(0))
+
+
+def test_calibracao_em_desenho_equilibrado():
+    """coloc.abf direto; coloc.susie, com um efeito por traço, depois da cadeia de alelos."""
     reg = Regiao()
-    acertos, abf, sus = 0, {}, {}
+    hips, abf, sus = [], [], []
     for i in range(N):
-        rng = np.random.default_rng([SEMENTE, 5, i])
-        acertos += _causal_no_conjunto(reg, rng, *reg.sorteia(rng, 4))
-    for h in range(5):
-        for i in range(N):
-            _, z1, z2 = reg.sorteia(np.random.default_rng([SEMENTE, h, i]), h)
-            if h <= 2:
-                l1, l2 = _lbf(_traco(z1, reg.ep1), "cc"), _lbf(_traco(z2, reg.ep2), "quant")
-                abf.setdefault(h, []).append(C.combinar(l1, l2, *C.PRIORS_PADRAO))
-            else:
-                f = [{"p": reg.p, "sets": {"cs_index": [0]}, "lbf_variable": [x]}
-                     for x in (_lbf_proprio(z1, reg.ep1, W1), _lbf_proprio(z2, reg.ep2, W2))]
-                sus.setdefault(h, []).append(S.coloc_susie(*f)[0]["pp"])
-    pi, pis = _pi(reg.p, P12_ABF), _pi(reg.p, P12_SUSIE)
-    for k in (1, 2):
-        z = _z_identidade([x[k] for x in abf[0]], [x[0] for x in abf[k]], pi[0], pi[k])
-        assert abs(z) < norm.isf(0.0005), f"V1: H0 × H{k}, z = {z:.1f}"
-    z = _z_identidade([x[4] for x in sus[3]], [x[3] for x in sus[4]], pis[3], pis[4])
-    assert abs(z) < norm.isf(0.001), f"V3: z = {z:.1f}"
-    assert binom.cdf(acertos, N, 0.95) >= 0.002, f"V6: causal no conjunto de 95% em {acertos}/{N}"
+        rng = np.random.default_rng([SEMENTE, i])
+        h = int(rng.integers(5))
+        z1, z2 = reg.sorteia(rng, h)
+        hips.append(h)
+        l1, l2 = _lbf(_traco(z1, reg.ep1), "cc"), _lbf(_traco(z2, reg.ep2), "quant")
+        abf.append(_equilibrar(C.combinar(l1, l2, *C.PRIORS_PADRAO), reg.p, P12_ABF))
+        idx, x1, x2 = _cadeia(reg, rng, z1, z2)
+        f = [{"p": len(idx), "sets": {"cs_index": [0]}, "lbf_variable": [x]}
+             for x in (_lbf_proprio(x1, reg.ep1[idx], W1), _lbf_proprio(x2, reg.ep2[idx], W2))]
+        sus.append(_equilibrar(S.coloc_susie(*f)[0]["pp"], reg.p, P12_SUSIE))
+    for nome, pp in (("coloc.abf", abf), ("coloc.susie", sus)):
+        z = _z_calibracao(hips, pp)
+        assert (abs(z) < norm.isf(0.01 / 2 / 5)).all(), f"{nome}: z de H0 a H4 = {np.round(z, 1)}"

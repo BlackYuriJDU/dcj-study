@@ -13,7 +13,7 @@
 
 ## 2026-12-28 — Testes contra erros já corrigidos
 
-- `tests/test_bateria_simulada.py`: a inversão de alelos de `no_painel` (`CORRECOES.md`, 23/12), que nenhum teste cobria; os p12 padrão dos dois métodos; e uma bateria com dados 100% sintéticos e semente fixa. Só testes: nenhum número muda.
+- `tests/test_bateria_simulada.py`: a inversão de alelos de `no_painel` (`CORRECOES.md`, 23/12), que nenhum teste cobria; os p12 padrão dos dois métodos; e a calibração em desenho equilibrado, com 1.000 regiões 100% sintéticas e semente fixa, proposta pela conferência cega da simulação de métodos. Só testes: nenhum número muda.
 - Aceite: `python -m pytest tests/test_bateria_simulada.py -q`.
 
 ## 2026-12-28 — Artigo STX6 × mieloides, versão 2: a segunda sonda do microarray
