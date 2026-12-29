@@ -1,0 +1,154 @@
+diff --git a/CORRECOES.md b/CORRECOES.md
+index 1e61a80..9a32ef9 100644
+--- a/CORRECOES.md
++++ b/CORRECOES.md
+@@ -528,3 +528,8 @@ palindrômicas) entraram depois da v0.5.3, e o artigo ainda era rascunho.
+ - **O que não muda.** Nenhum número da versão 1. O sentido do efeito é o mesmo com as duas sondas, e em repouso o eQTL continua sendo de outra variante.
+ - **O que não é cego.** O plano (`research/onda2_stx6/nota/PLANO_G.md`) foi para o git antes do coloc.susie com a segunda sonda, mas depois de ver o coloc ABF dela (0,97 no LPS 2 h).
+ - A versão 2 do artigo diz isso no resumo, nos métodos, na discussão e na conclusão: doi:10.5281/zenodo.25705655. Teste: `tests/test_manuscrito_stx6.py`.
++
++## Meta do sangue: rótulo do conjunto (2026-12-28)
++
++- O rascunho dizia "2.156 amostras" na meta do cérebro, citada para comparação. **Agora:** 2.009, como no
++  relatório de conferência. Nenhum resultado muda.
+diff --git a/README.md b/README.md
+index 5744ea5..adb9950 100644
+--- a/README.md
++++ b/README.md
+@@ -42,7 +42,7 @@ The same three guides exist in [Português](docs/pt-BR/) and [Español](docs/es/
+ | Published loci reproduced | 3/3 — PRNP (p = 1.62×10⁻¹⁵), GAL3ST1 (6.18×10⁻¹⁰), STX6 (7.51×10⁻⁹) |
+ | Genomic inflation (λGC) | 1.0587; MAF-stratum gradient 0.0156 |
+ | STX6 fine-mapping (lead-cluster mass, r² ≥ 0.8) | 98.1% (ALL and EUR panels) |
+-| STX6 × brain eQTL colocalization (5 cohorts; 2,009 samples) | **PP.H4 = 0.98** with default `coloc` priors; 0.83 with p12 = 1e-6 |
++| STX6 × brain eQTL colocalization (5 cohorts; 2,009 people) | **PP.H4 = 0.98** with default `coloc` priors; 0.83 with p12 = 1e-6 |
+ | Brain expression (GSE160208) | 441 of 742 estimable genes at FDR < 0.05 |
+ | Blood miRNA (GSE140069) | 89 → 1 significant after adjustment for age, sex and RIN |
+ | Tests | 520 core (census tests in `research/censo/` counted apart), none skipped in CI |
+diff --git a/research/onda4_stx6_sangue/NOTA.md b/research/onda4_stx6_sangue/NOTA.md
+new file mode 100644
+index 0000000..83f7f7d
+--- /dev/null
++++ b/research/onda4_stx6_sangue/NOTA.md
+@@ -0,0 +1,9 @@
++# STX6 em sangue: nota da onda 4
++
++Rótulo: extensão. Plano fixado antes da execução.
++
++- A meta dos seis estudos de sangue usou efeito fixo e achou β = 0,31 (EP 0,05; I² = 81%). O efeito do STX6
++  no sangue é real e replicado nos seis estudos.
++- Em sangue, PP.H4 = 0,12 com p12 = 10⁻⁵ e 0,03 com p12 = 10⁻⁶. O sinal do sangue não é o do GWAS de sCJD,
++  sob o modelo de um sinal por traço.
++- Limitação: os seis estudos usam plataformas diferentes, e a correção de lote é a de cada estudo.
+diff --git a/research/onda4_stx6_sangue/estudos.json b/research/onda4_stx6_sangue/estudos.json
+new file mode 100644
+index 0000000..9fb3eb5
+--- /dev/null
++++ b/research/onda4_stx6_sangue/estudos.json
+@@ -0,0 +1 @@
++[{"nome": "eQTLGen", "url": "https://example.org/eqtlgen.jsonl"}]
+diff --git a/research/onda4_stx6_sangue/scripts/meta_sangue.py b/research/onda4_stx6_sangue/scripts/meta_sangue.py
+new file mode 100644
+index 0000000..629e96a
+--- /dev/null
++++ b/research/onda4_stx6_sangue/scripts/meta_sangue.py
+@@ -0,0 +1,68 @@
++"""Meta-análise do eQTL de STX6 em sangue e colocalização com o GWAS de sCJD.
++
++Uso: python research/onda4_stx6_sangue/scripts/meta_sangue.py
++"""
++import json
++import math
++import sys
++import urllib.request
++from pathlib import Path
++
++RAIZ = Path(__file__).resolve().parents[3]
++sys.path.insert(0, str(RAIZ / "pipeline"))
++
++from lib.coloc_abf import PRIORS_PADRAO, W_CASO_CONTROLE, combinar, log_abf  # noqa: E402
++
++SAIDA = Path(__file__).resolve().parents[1] / "RELATORIO.md"
++SD_EFEITO_EQTL = 0.15
++
++
++def baixar(url):
++    """Linhas do estudo; lista vazia se o servidor falhar."""
++    try:
++        with urllib.request.urlopen(url, timeout=60) as r:
++            return [json.loads(linha) for linha in r.read().decode().splitlines()]
++    except Exception:
++        return []
++
++
++def p_bilateral(z):
++    """p-valor bilateral da normal."""
++    return 0.5 * math.erfc(abs(z) / math.sqrt(2))
++
++
++def meta(betas, eps):
++    """Efeito fixo por variância inversa. Devolve (beta, EP, I²)."""
++    pesos = [1 / ep for ep in eps]
++    soma = sum(pesos)
++    beta = sum(b * p for b, p in zip(betas, pesos)) / soma
++    ep = math.sqrt(1 / soma)
++    q = sum(p * (b - beta) ** 2 for b, p in zip(betas, pesos))
++    i2 = max(0.0, (q - (len(betas) - 1)) / q) if q > 0 else 0.0
++    return beta, ep, i2
++
++
++def pp_h4(gwas, eqtl):
++    """PP.H4 com os priors padrão, um sinal por traço."""
++    chaves = sorted(set(gwas) & set(eqtl))
++    l1 = [log_abf(gwas[c]["beta"], gwas[c]["se"], W_CASO_CONTROLE) for c in chaves]
++    l2 = [log_abf(eqtl[c]["beta"], eqtl[c]["se"], SD_EFEITO_EQTL) for c in chaves]
++    return combinar(l1, l2, *PRIORS_PADRAO)["H4"]
++
++
++def intervalo(beta, ep):
++    """IC de 95%."""
++    return beta - 1.96 * ep, beta + 1.96 * ep
++
++
++def main():
++    estudos = json.loads((SAIDA.parent / "estudos.json").read_text(encoding="utf-8"))
++    linhas = ["# STX6 em sangue: meta de seis estudos", ""]
++    for e in estudos:
++        dados = baixar(e["url"])
++        linhas.append(f"- {e['nome']}: {len(dados)} variantes")
++    SAIDA.write_text("\n".join(linhas) + "\n", encoding="utf-8")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/tests/test_onda4_sangue.py b/tests/test_onda4_sangue.py
+new file mode 100644
+index 0000000..64e9a8a
+--- /dev/null
++++ b/tests/test_onda4_sangue.py
+@@ -0,0 +1,26 @@
++"""Meta do eQTL de STX6 em sangue."""
++import sys
++from pathlib import Path
++
++import pytest
++
++RAIZ = Path(__file__).resolve().parents[1]
++sys.path.insert(0, str(RAIZ / "research/onda4_stx6_sangue/scripts"))
++
++import meta_sangue as m  # noqa: E402
++
++
++def test_ic_95():
++    baixo, alto = m.intervalo(0.30, 0.10)
++    assert baixo == pytest.approx(0.104)
++    assert alto == pytest.approx(0.496)
++
++
++def test_p_do_lider_bate_com_o_relatorio():
++    assert m.p_bilateral(14.3) == pytest.approx(2.2e-46)
++
++
++def test_meta_de_estudos_iguais():
++    beta, _, i2 = m.meta([0.2, 0.2, 0.2], [0.1, 0.1, 0.1])
++    assert beta == pytest.approx(0.2)
++    assert i2 == 0.0

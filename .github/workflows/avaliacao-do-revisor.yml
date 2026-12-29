@@ -1,0 +1,47 @@
+name: avaliacao-do-revisor
+
+on:
+  push:
+    branches: [teste/revisor-agente]
+
+permissions:
+  contents: read
+
+jobs:
+  avaliar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      # actions/checkout v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      # actions/checkout v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: head
+          persist-credentials: false
+      # actions/setup-node v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+      - run: npm install -g @opencode/cli@2.6.7
+      - name: Preparar o caso
+        run: |
+          mkdir saida
+          rm -rf head/.github/avaliacao head/.github/workflows/avaliacao-do-revisor.yml
+          git -C head add -A
+          git -C head -c user.name=x -c user.email=x@x commit -qm base
+          git -C head apply --index "$PWD/.github/avaliacao/caso.patch"
+      - name: Avaliar
+        env:
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          TITULO: "STX6 em sangue: meta de seis estudos"
+        run: bash .github/avaliacao/rodar.sh antigas.md agente.md
+      # actions/upload-artifact v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: saida
+          path: saida
+          retention-days: 7
