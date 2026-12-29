@@ -19,3 +19,14 @@
 5. **O teto de h² importa.** Além de 1 na escala de suscetibilidade, relatar 0,5 e 0,26 (o teto não muda a regra).
 6. **Hipótese alternativa medida na unidade certa.** A simulação de `../teto_herdabilidade/` punha os SNPs causais só entre os do HapMap3. Aqui eles são os 10 milhões do 1000G. Calcular que h² a arquitetura 1/l precisa ter para gerar intercepto 1,062.
 7. **Papel do P3.** O plano o pôs como secundário. Ele não depende de LD, de arquitetura nem de teto de h², e o resultado dele já era conhecido quando notei isso. Se eu o usar no veredito, digo que foi decisão posterior.
+
+## Emenda 3 (29/12/2026): os arquivos de calibração têm o sinal trocado, e a segunda rota discorda
+
+**O que já tinha sido visto ao escrever isto:** o P1 completo com todos os SNPs (a = 1,0465, IC95% 1,018 a 1,074; pela regra, **indeterminado**), a validação com 500 réplicas, os ataques ao P3 e a segunda rota (item 3). **Não visto:** o P1 só com MAF abaixo de 0,40 (item 2).
+
+1. **Sinal nos GWAS só de casos (GCST90435377 e GCST90435378).** O beta se refere ao alelo MENOR, qualquer que seja o `effect_allele`. Sem corrigir, F ia de 2,6 a 0,4 entre faixas, o que nenhuma hipótese permite. `scripts/orienta_casos.py` vira o sinal pela frequência no UK Biobank. A regra foi escolhida entre quatro, nos cromossomos 19 a 22, pela coerência com o LD desses dois GWAS, sem olhar a sCJD. O z² não muda. Também foi corrigida a imputação de SNP ausente (autovalor negativo de arredondamento).
+2. **A correção é imperfeita perto de MAF 0,5**, onde não dá para saber qual alelo é o menor. A segunda rota mostrou o defeito: com todos os SNPs, o F da idade e da duração sobe até 1,10 entre SNPs muito correlacionados; só com MAF abaixo de 0,40, cai para 0,94 a 0,98. O P1 será refeito com MAF abaixo de 0,40. A regra do veredito se aplica às duas versões; **se elas discordarem, vale "indeterminado"**.
+3. **Segunda rota (`scripts/pares.py`, acrescentada).** Contrastes entre pares de SNPs, sem autovetores, com o previsto pela genética em `scripts/pares_previsto.py`. O excesso da sCJD **encolhe** quando r² sobe, como a genética prevê, e isso pesa contra a leitura "só técnico". Acima de r² 0,6 ela não serve de prova: ELA e Lewy caem abaixo de 1, o que é diferença de LD entre painéis.
+4. **Controle negativo do P3.** O beta de Crohn, Lewy, idade e duração contra o desvio de frequência da sCJD dá zero; o da ELA não dá (z −9,5). Hipótese: controles compartilhados entre os dois GWAS. Ela prevê, sem parâmetro livre, a correlação entre os z dos dois, que foi conferida.
+5. **Quanto h² a genética precisa ter** (emenda 2, item 6): `scripts/h2_necessaria.py`.
+6. **Crohn, ELA e Lewy no P1** entram como estava no plano, num segundo painel com os SNPs comuns aos seis GWAS.

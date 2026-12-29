@@ -1,6 +1,6 @@
 """Segunda rota, sem autovetores: contrastes entre pares de SNPs. e = z_i - r z_k, com r do UK Biobank e a variância nula de e medida
 no 1000G (1 - 2 r r_1000G + r^2). Genética some quando r^2 cresce (o contraste quase não carrega SNP causal); inflação do ruído não some.
-Uso: python -I pares.py <magenpy> <plink> <painel.txt> <snps.npz> saida.npz <todos|omni> <tabela.npz> nome=gwas.npz ... """
+Uso: python -I pares.py <magenpy> <plink> <painel.txt> <snps.npz> saida.npz <todos|omni|maf40> <tabela.npz> nome=gwas.npz ... """
 import sys, pathlib
 import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -12,7 +12,7 @@ R2 = [0, .02, .2, .4, .6, .8, .95]                                        # clas
 
 def main(mag, plink, amostras, snps, saida, modo, tab, *gw):
     G = np.load(snps); G = {k: G[k] for k in ('chr', 'bp', 'a1', 'a2', 'maf')}; Z = np.stack([p1.alinha(G, g.split('=')[1]) for g in gw], 1)
-    t = np.load(tab); om = set((t['chr'][t['omni']].astype(np.int64) * 10 ** 9 + t['bp'][t['omni']]).tolist()); num, den, bid, cont = [], [], [], []
+    t = np.load(tab); om = t['chr'][t['omni']].astype(np.int64) * 10 ** 9 + t['bp'][t['omni']]; num, den, bid, cont = [], [], [], []
     for c in range(1, 23):
         rng = np.random.default_rng([5, c]); r = f'{mag}/chr_{c}'; bp = P.zarr1(r + '/metadata/bp').astype(int); a1, a2 = texto(r + '/metadata/a1'), texto(r + '/metadata/a2')
         dat, ptr = P.zarr1(r + '/matrix/data'), P.zarr1(r + '/matrix/indptr'); bim, bed, pop, n = P.genotipos(plink, c, amostras)
@@ -23,8 +23,10 @@ def main(mag, plink, amostras, snps, saida, modo, tab, *gw):
         ok = (sg != 0) & (sb != 0) & (G['maf'][kg] >= .01) & np.isfinite(Z[kg]).all(1)
         for x, a, b in p1.FORA:
             ok &= ~((x == c) & (bp >= a) & (bp <= b))
+        if modo == 'maf40':                                              # sem SNP de alelo menor ambíguo
+            ok &= G['maf'][kg] < .4
         if modo == 'omni':
-            ok &= np.array([c * 10 ** 9 + b in om for b in bp])
+            ok &= np.isin(c * 10 ** 9 + bp, om)
         X, gl = P.padroniza(P.TAB[bed[kb]].reshape(len(bp), -1)[:, :n].T, pop); X = (X * sb).T; z = Z[kg] * sg[:, None]; ii, kk, rr, cl = [], [], [], []
         for i in np.flatnonzero(ok):
             v = dat[ptr[i]:ptr[i + 1]]; k = i + 1 + np.arange(len(v)); m = ok[k]; v, k = v[m] / 127, k[m]; f = np.digitize(v ** 2, R2) - 1; ii.append(i); kk.append(i); rr.append(0.); cl.append(0)

@@ -3,13 +3,21 @@
 F_b = soma (u'z)^2/lam / soma C/lam  =  a + N * soma_c tau_c * S_bc   (+ t * T_b, artefato por SNP, só em sensibilidade)
 """
 import numpy as np
-from scipy.optimize import nnls
+from scipy.optimize import lsq_linear, nnls as _nnls
 
 FAIXAS = np.array([.3, .5, .8, 1.2, 2, 4, 8, 16, 1e9])
 N_SCJD = 4110 + 13569
 H2_MAX = 2.68                       # h2 observada que equivale a 1 na escala de suscetibilidade (K = 1/7.000, P = 0,2325)
 CLASSES = ['MAF<5% l<5', 'MAF<5% l5-10', 'MAF<5% l10-20', 'MAF<5% l20-40', 'MAF<5% l40-80', 'MAF<5% l>80',
            'MAF>5% l<5', 'MAF>5% l5-10', 'MAF>5% l10-20', 'MAF>5% l20-40', 'MAF>5% l40-80', 'MAF>5% l>80']
+
+
+def nnls(A, y):
+    try:
+        return _nnls(A, y, maxiter=2000)
+    except RuntimeError:                             # raro (colunas quase iguais): outro algoritmo, mesmo problema
+        b = lsq_linear(A, y, bounds=(0, np.inf), method='bvls', tol=1e-12).x
+        return b, np.linalg.norm(A @ b - y)
 
 
 def faixa(lam):
@@ -52,11 +60,3 @@ def perfil(F, V, X, custo, teto=H2_MAX, corte=3.841, extra=None, larg=.3):
             x, y = (m, y) if f(m) < 0 else (x, m)
         lim.append((x + y) / 2)
     return dict(a=a0, ic=lim, Q=q0, h2=float(custo @ h), h2_classes=h, t=t, Q_a1=ajusta(F, V, X, custo, teto, a=1., extra=extra)[0])
-
-
-def desenho(S, C, lam, bloco, tam, N=N_SCJD):
-    """Agrega S por faixa. S vem em soma de cov^2 por SNP causal; X devolve o F-1 previsto por unidade de h2 na classe."""
-    b = faixa(lam); ok = b >= 0; nb = len(FAIXAS) - 1
-    den = np.bincount(b[ok], C[ok] / lam[ok], nb)
-    X = np.stack([np.bincount(b[ok], S[ok, c] / lam[ok], nb) / den for c in range(S.shape[1])], 1)
-    return N * X / tam.sum(0)[None]
