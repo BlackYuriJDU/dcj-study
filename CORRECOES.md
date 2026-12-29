@@ -561,3 +561,18 @@ palindrômicas) entraram depois da v0.5.3, e o artigo ainda era rascunho.
 - **O que não muda.** Nenhum resultado do artigo. A versão 3 ainda não tinha sido depositada, então nenhum DOI traz o texto errado.
 - Teste: `tests/test_sulfatideo_cerebro.py::test_ressalva_de_ld_alto_do_item_7`, que recalcula o r² do painel e lê as taxas do `resumo.json` em vez de
   comparar frases fixas.
+
+## Artigo do sulfatídeo: a proteína do GAL3ST1 tem GWAS público (2026-12-29)
+
+- **O que estava errado.** A seção 3.7 diz "No *GAL3ST1* protein QTL is available, so that layer is untested". A primeira metade é falsa, e está assim
+  nas versões 1 (doi:10.5281/zenodo.25620074) e 2 (doi:10.5281/zenodo.25705923), já publicadas.
+- **O que é verdade.** O GWAS da proteína GAL3ST1 no soro é público: Gudjonsson 2022, Nat Commun 13:480 (doi:10.1038/s41467-021-27850-z, PMID 35078996),
+  GWAS Catalog GCST90090264, 5.353 islandeses do AGES-Reykjavik, GRCh37, medida por aptâmero (SOMAmer).
+- **Como foi achado.** Outra sessão do projeto apontou o dado ao planejar o próximo passo; conferido aqui no arquivo de metadados do próprio catálogo, no
+  FTP do EBI, e no texto do artigo em PMC.
+- **O que muda.** Só a frase. A camada da proteína continua sem teste neste trabalho, e o depósito de Küçükali 2025 continua sem proteína de GAL3ST1
+  (as únicas linhas de pQTL ali são STX6 e PRNP). A versão 3 diz isso e acrescenta que, nessa plataforma, um sinal cis cuja líder troca aminoácido pode ser
+  do aptâmero e não do nível da proteína, como os próprios autores observam.
+- **O que não muda.** Nenhum resultado, número ou conclusão do artigo.
+- Teste: `tests/test_sulfatideo_cerebro.py::test_referencias_em_ordem_e_declaracoes_do_pci`, que agora prende a frase nova e confere, no depósito, que só
+  STX6 e PRNP têm pQTL.

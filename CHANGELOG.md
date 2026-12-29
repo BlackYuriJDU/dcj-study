@@ -63,7 +63,12 @@
 - O teste do item deixou de comparar frases fixas:
   `tests/test_sulfatideo_cerebro.py::test_ressalva_de_ld_alto_do_item_7` recalcula o r² do painel e lê
   as taxas de `research/simulacao_metodos/resultados/resumo.json`.
-- PDF refeito (md5 6b9d21a7f9dae249f5b2502efbacb62e). A versão 3 vai ao Zenodo com o item 7 já corrigido.
+- **Correção da seção 3.7, também antes do depósito.** "No *GAL3ST1* protein QTL is available" é
+  falso: o GWAS da proteína GAL3ST1 no soro (Gudjonsson 2022, GWAS Catalog GCST90090264, 5.353
+  islandeses, GRCh37) é público. A camada segue sem teste aqui, e o depósito de Küçükali 2025 não
+  traz proteína de GAL3ST1. A frase errada está nas versões 1 e 2, que já estão no Zenodo; a 3
+  corrige. Entra a referência 16 e a numeração seguinte anda uma casa.
+- PDF refeito (md5 8b588f1bf830eb9b914d76ddb5becca2). A versão 3 vai ao Zenodo com as duas correções.
 - Aceite: `python -m pytest tests/test_sulfatideo.py tests/test_sulfatideo_cerebro.py tests/test_textos.py tests/test_metadados_citacao.py -q` e `make corpus`.
 
 ## 2026-12-28 — Simulação de métodos, fases 1 e 2 (branch `sim/validacao-metodos`)

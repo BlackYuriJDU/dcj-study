@@ -145,7 +145,12 @@ z, da frequência e de n. A leitura honesta é que o teste no
 cérebro ficou indeciso, não negativo.
 
 **H7 ficou pela metade.** A camada da expressão foi respondida com o depósito de Küçükali 2025 (acima): não
-acompanha o sinal. A camada da proteína no cérebro não tem dado público que cubra GAL3ST1.
+acompanha o sinal. A camada da proteína no cérebro não tem dado público que cubra GAL3ST1. No soro
+tem: o GWAS da proteína GAL3ST1 do Gudjonsson 2022 (GWAS Catalog GCST90090264, 5.353 islandeses,
+GRCh37, por aptâmero) é público e não foi testado aqui. Conferido em 29/12/2026 no arquivo de
+metadados do próprio catálogo. O teste precisa de pré-registro próprio, porque a líder é uma
+variante que troca aminoácido e, nessa plataforma, um sinal cis assim pode ser do aptâmero e não do
+nível da proteína.
 
 ## Limitações
 
