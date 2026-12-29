@@ -1,6 +1,6 @@
 """Extra descritivo (ADENDOS.md, 29/12/2026): V8, calibração em desenho equilibrado, proposta pela conferência cega.
 
-Uso: python extra_v8.py [regiões]   Escreve resultados/extra_v8.tsv."""
+Uso: python extra_v8.py   Escreve resultados/extra_v8.tsv. Para testar com menos regiões: SIM_FUMACA=<pasta> … extra_v8.py 500."""
 import csv
 import sys
 from multiprocessing import Pool
@@ -39,8 +39,8 @@ def regiao(q):
     return h, np.array([equilibrar(np.asarray(pp[v]), P12[v]) for v in VERSOES])
 
 
-def lote(q):
-    r = [regiao(i) for i in range(q * LOTE, (q + 1) * LOTE)]
+def lote(limites):
+    r = [regiao(i) for i in range(*limites)]
     return np.array([x[0] for x in r]), np.stack([x[1] for x in r], axis=1)
 
 
@@ -65,9 +65,11 @@ def tabela(h, pp):
 
 
 if __name__ == "__main__":
-    total = int(sys.argv[1]) if len(sys.argv) > 1 else 160_000
+    total = K.pedido(sys.argv[1] if len(sys.argv) > 1 else None, 160_000)
+    if total < NS[0]:
+        sys.exit(f"peça pelo menos {NS[0]} regiões")
     with Pool(K.PROC, initializer=K._inicio) as pool:
-        r = pool.map(lote, range(total // LOTE), chunksize=1)
+        r = pool.map(lote, [(i, min(i + LOTE, total)) for i in range(0, total, LOTE)], chunksize=1)
     linhas = tabela(np.concatenate([x[0] for x in r]), np.concatenate([x[1] for x in r], axis=1))
     destino = K.RESULTADOS / "extra_v8.tsv"
     destino.parent.mkdir(parents=True, exist_ok=True)

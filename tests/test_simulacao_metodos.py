@@ -367,9 +367,9 @@ def test_s3_no_relatorio(res2, rel):
                   for p in (100, 503))
     m, m503 = (c["contra_verdadeira"]["muda_classe"] for c in (pior, p503))
     assert (pior["hip"], pior["cfg"]) == (4, 2)
-    assert f"até {m['x']} de 650 regiões trocam de classe ({pct(m['taxa'])}%, eQTL forte e mesma causal)" in rel
+    assert f"Com {pior['painel']} pessoas, até {m['x']} de 650 regiões trocam de classe ({pct(m['taxa'])}%, eQTL forte e mesma causal)" in rel
     assert f"o PP.H4 muda cerca de {pior['contra_verdadeira']['delta_abs_p95']:.2f} ou mais".replace(".", ",").replace("PP,H4", "PP.H4") in rel
-    assert f"são no máximo {m503['x']} de 650 ({pct(m503['taxa'])}%)" in rel
+    assert f"Com {p503['painel']} pessoas são no máximo {m503['x']} de 650 ({pct(m503['taxa'])}%)" in rel
     dg = {(c["painel"], c["cfg"], c["hip"], q): x["diagnostico"]["prob_maior"] for c in s3["celulas"]
           for q, x in c["tracos"].items() if "diagnostico" in x}
 
@@ -461,9 +461,16 @@ def test_resumo_em_ingles_e_artigo_trazem_os_numeros_das_tabelas(res, res2):
     assert f"passes all {res2['s3']['criterio']['503']['julgadas']} checks" in en
     assert f"up to {troca[100]} of 650 switch class" in en and f"among those bins {dif_prec:.3f}; {inc} of {prec + inc} bins" in en
     assert max(c["delta_abs_p95"] for c in s4) < 0.06
+    ad = (SIM / "ADENDOS.md").read_text(encoding="utf-8").split("## 29/12/2026, correções de texto")[1].split("\n## ")[0]
+    o1, puro = res2["conferencias"], tsv("s3_lib_pura.tsv")
+    for frase in (f"com 100 pessoas, até {troca[100]} de 650 trocam de classe",
+                  f"({dif_prec:.3f}) é só das faixas com precisão para julgar; entre todas é {dif_todas:.3f}".replace(".", ","),
+                  f"As {len(o)} conferências no R são comparações em {len(regioes)} regiões",
+                  f"as {o1['lib_pura']['n']} do atalho são em {len({(r['hip'], r['cfg'], r['rep']) for r in puro})}"):
+        assert frase in ad, frase
     for frase in (f"in {len(salto)} regions the wrong eQTL n made a credible set appear or vanish, and PP.H4 changed by up to "
-                  f"{grande:.2f}", f"up to {troca[100]} of 650 regions switched class", f"changed by about {p95:.2f} or more",
-                  f"at most {troca[503]} of 650 switched", f"among the {prec} of {prec + inc} bins precise enough to judge, was "
+                  f"{grande:.2f}", f"With 100 people, up to {troca[100]} of 650 regions switched class", f"changed by about {p95:.2f} or more",
+                  f"With 503 people, at most {troca[503]} of 650 switched", f"among the {prec} of {prec + inc} bins precise enough to judge, was "
                   f"{dif_prec:.3f}. The other {inc} were inconclusive, with gaps up to {dif_todas:.3f}",
                   f"All {len(o)} comparisons with R for S3 and S4, across {len(regioes)} simulated regions", "95% of regions moved by less than 0.06",
                   f"For `coloc.susie` the largest was {sus}%", f"P(PP.H4 > 0.8) was {dif} points",
@@ -509,6 +516,11 @@ def test_v8_proposta_pela_conferencia_cega(rel):
         assert r["cumpre"] == ("sim" if (hi <= 0.05 if v.startswith("certo") else lo >= 0.95) else "não")
     assert [n for n in extra_v8.NS if all(t[n, v]["cumpre"] == "sim" for v in extra_v8.VERSOES)] == [500, 800, 1000]
     assert [v for v in extra_v8.VERSOES if t[1600, v]["cumpre"] == "não"] == ["certo_abf", "certo_susie"]
+    ad = (SIM / "ADENDOS.md").read_text(encoding="utf-8")
+    cheia = t[1600, "certo_abf"]
+    assert (f"o alarme falso foi {cheia['reprovou']} em {cheia['baterias']} e o limite superior "
+            f"({pct(K.ic(int(cheia['reprovou']), int(cheia['baterias']))[1])}%) passa de 5%") in ad and "em 500, 800 e 1.000 regiões" in ad
+    assert [v for v in "abcde" if t[400, v]["cumpre"] == "não"] == ["e"] and "Com 400 não alcança o erro (e)" in ad
     art = (SIM / "artigo" / "manuscrito.md").read_text(encoding="utf-8")
     minimo, falso = min(taxa(500, v) for v in "cde").replace(",", "."), t[500, "certo_abf"]["reprovou"]
     assert (f"with 500 regions, caught each error in at least {minimo}% of {t[500, 'e']['baterias']} batteries, "
