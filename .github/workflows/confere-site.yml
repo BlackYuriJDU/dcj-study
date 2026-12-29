@@ -1,0 +1,21 @@
+name: Site em dia
+
+# Uma vez por dia confere se lithofoundation.org mostra os dados mais novos da
+# pesquisa (site/README.md). Falha, e o GitHub avisa, se o site ficou para trás.
+on:
+  schedule:
+    - cron: "23 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  confere:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comparar o site com a pesquisa
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: sh site/confere_site.sh
