@@ -528,3 +528,11 @@ palindrômicas) entraram depois da v0.5.3, e o artigo ainda era rascunho.
 - **O que não muda.** Nenhum número da versão 1. O sentido do efeito é o mesmo com as duas sondas, e em repouso o eQTL continua sendo de outra variante.
 - **O que não é cego.** O plano (`research/onda2_stx6/nota/PLANO_G.md`) foi para o git antes do coloc.susie com a segunda sonda, mas depois de ver o coloc ABF dela (0,97 no LPS 2 h).
 - A versão 2 do artigo diz isso no resumo, nos métodos, na discussão e na conclusão: doi:10.5281/zenodo.25705655. Teste: `tests/test_manuscrito_stx6.py`.
+
+## Inflação do GWAS da sCJD: "só com dados individuais" era forte demais (2026-12-29)
+
+- **O que estava escrito.** `research/teto_herdabilidade/RELATORIO.md` dizia que a causa da inflação "não é identificável" com o sumário público, e o item 10 do `OPEN_QUESTIONS.md`, que separar as duas explicações exigia dados individuais.
+- **O que muda.** O sumário público testa herdabilidade em LD baixo contra inflação plana (`research/inflacao_gwas/`). O resultado favorece a explicação técnica, com veredito formal "indeterminado". Qual é a causa técnica continua exigindo dados individuais.
+- **O que não muda.** Nenhum número publicado.
+- **Erro próprio, declarado.** O plano novo exigia que todas as sensibilidades repetissem o principal, sem medir antes o poder delas. Duas quase não têm poder. A regra não foi trocada depois do resultado (emenda 2).
+- Teste: `tests/test_inflacao_gwas.py`.

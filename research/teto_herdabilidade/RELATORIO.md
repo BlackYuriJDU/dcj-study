@@ -2,6 +2,8 @@
 
 28/12/2026. Rótulo: a herdabilidade é **reprodução**; o intercepto, a escala e o teto são **extensão**. O plano ([`PLANO.md`](PLANO.md)) foi enviado antes do cálculo. A pergunta do intercepto é **posterior aos dados**; as regras dos testes dela foram fixadas antes de rodá-los ([`EMENDAS.md`](EMENDAS.md)). Uma revisão posterior acrescentou as condições do teto, o LDSC dos autores e a escala dos loci (emenda 3, `scripts/revisao.py`, `resultados/revisao.json`). Sem conferência cega nem revisão humana.
 
+> **Atualização de 29/12/2026.** A resposta 2 e a limitação 1 dizem que os dados públicos não identificam a causa da inflação. Um teste posterior, [`../inflacao_gwas/`](../inflacao_gwas/RELATORIO.md), favorece a explicação técnica: a genética sozinha exigiria h² de 4,4 na escala observada, e o máximo é 2,68. O veredito formal dele é "indeterminado". Ele também não encontra o padrão de erro de imputação SNP a SNP, o que enfraquece parte da hipótese da seção 2. Os números abaixo não mudam.
+
 ## Resposta curta
 
 1. **A herdabilidade publicada depende de supor zero confundimento.** Jones 2020 relata h²SNP = 0,26. O arquivo público devolve 0,260 quando o intercepto é forçado a 1. Com o intercepto livre, sobra h² = 0,041 (ep 0,040), que não se distingue de zero, e o intercepto é 1,062 (ep 0,009).

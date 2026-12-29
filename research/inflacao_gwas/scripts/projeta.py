@@ -42,8 +42,9 @@ def grava_base(D, saida):
         ix = {(int(c), int(b)): k for k, (c, b) in enumerate(zip(t['c'], t['b']))}; ix = [ix[b['c'], b['b']] for b in B]
         o[nome + '_id'] = np.array([[b['c'], b['b'], b['bp0'], b['bp1'], len(b['snp'])] for b in B], np.int32)
         o[nome + '_n'] = np.stack([np.bincount(faixa(b), minlength=K) for b in B]).astype(np.int16)
-        o[nome + '_m'] = np.stack([np.stack([np.bincount(faixa(b), weights=b['kg'][:, g] / b['w'], minlength=K) for g in range(7)], 1) for b in B]).astype(np.float32)
-        o[nome + '_T'] = t['T'][ix].astype(np.float32); o[nome + '_M'] = t['m'][ix].astype(np.int32)
+        o[nome + '_m'] = np.stack([np.stack([np.bincount(faixa(b), weights=b['kg'][:, g] / b['w'], minlength=K) for g in range(7)], 1) for b in B]).astype(np.float16)
+        o[nome + '_iw'] = np.stack([np.bincount(faixa(b), weights=1 / b['w'], minlength=K) for b in B]).astype(np.float32)
+        o[nome + '_T'] = t['T'][ix].astype(np.float16); o[nome + '_M'] = t['m'][ix].astype(np.int32)
     np.savez_compressed(saida, **o)
 
 
