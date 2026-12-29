@@ -36,3 +36,36 @@ jobs:
           if [ "$SKIPS" -ne 0 ]; then
             echo "::error::$SKIPS teste(s) pulado(s) — gate não executou"; exit 1
           fi
+
+  # Só depois dos testes verdes e só na main: grava os dados do site na branch
+  # site-dados e pede à Vercel para remontar lithofoundation.org (site/README.md).
+  dados-do-site:
+    needs: consistencia
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: dados-do-site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Gerar site.json
+        run: python -I site/gera_dados.py --saida "$RUNNER_TEMP/site"
+      - name: Gravar na branch site-dados
+        id: grava
+        run: sh site/publica_dados.sh "$GITHUB_SHA" "$RUNNER_TEMP/site/site.json"
+      - name: Pedir à Vercel para remontar o site
+        if: steps.grava.outputs.publicou == 'sim'
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::notice::VERCEL_DEPLOY_HOOK não configurado: os dados foram gravados, mas o site não foi remontado"
+            exit 0
+          fi
+          curl --fail --silent --show-error --retry 3 --output /dev/null -X POST "$HOOK"

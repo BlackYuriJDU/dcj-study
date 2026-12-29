@@ -11,6 +11,14 @@
 
 ---
 
+## 2026-12-29 — Dados do site gerados da pesquisa
+
+- `site/`: `achados.json` traz o texto de cada linha do `FINDINGS.md` para leigos, em inglês e português; `gera_dados.py` junta esses textos com os números do repositório; o CI grava o resultado na branch `site-dados` depois dos testes verdes na `main`. Nenhum número publicado muda.
+- `tests/test_site_dados.py`: uma linha do `FINDINGS.md` nova ou alterada barra o PR até o texto do site ser revisto (`site/README.md`).
+- `FINDINGS.md`: a linha do teto dos SNPs comuns dizia "same" no relatório, mas as linhas novas da inflação entraram no meio e o atalho passou a apontar para a pasta errada; agora traz o link de `research/teto_herdabilidade/`.
+- Falta o site passar a ler esses dados e o autor cadastrar o segredo `VERCEL_DEPLOY_HOOK`; sem ele, o CI só grava os dados.
+- Aceite: `python -m pytest tests/test_site_dados.py -q` e `python3 -I site/gera_dados.py`.
+
 ## 2026-12-29 — Apêndice de Jones 2020 lido e comparado com a herdabilidade e a inflação
 
 - `research/inflacao_gwas/APENDICE_JONES2020.md`: leitura do apêndice, que não abria por captcha. Nenhuma conclusão cai. Ele não informa intercepto; só 8,6% dos controles usaram o array dos casos; com a composição por país, o teste fica mais contrário à genética sozinha.
