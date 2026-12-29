@@ -158,3 +158,23 @@ def test_derivados_do_texto():
 
 def test_sha256_das_entradas():
     linhas = (D / 'dados/sha256_entradas.txt').read_text(encoding='utf-8').splitlines(); assert len(linhas) == 12 and all(re.match(r'[0-9a-f]{64}  \S', x) for x in linhas)
+
+
+# ------------------------------------------------------------------ emenda 4
+def test_sinal_trocado_nos_arquivos_so_de_casos():
+    d = _json('resultados/confere_sinal.json')['arquivos']
+    for g, n, nd, e in (('GCST90435377', '37.373', '1.111', '97,0%'), ('GCST90435378', '18.941', '1.434', '92,4%')):
+        x = d[g]; c = x['concordancia']; assert (f"{x['pares']:,}".replace(',', '.'), f"{x['pares_em_que_as_leituras_divergem']:,}".replace(',', '.'), _br(100 * c['effect_allele'], 1) + '%') == (n, nd, e)
+        assert c['alelo_menor'] == 1 and round((1 - c['effect_allele']) * x['pares']) == x['pares_em_que_as_leituras_divergem'] and x['frequencia_depositada_max'] < .43 < .5
+        assert f'| {g} | {n} | {e} | 100% | {nd}, todos' in TXT
+
+
+def test_referencia_da_inflacao_difusa_no_p3():
+    """SIMULAÇÃO: inflar só o ruído, igual nos dois grupos, devolve P = 23%, e não 0%."""
+    rng = np.random.default_rng(3); m, n1, n0 = 400_000, 4110, 13569; P = n1 / (n1 + n0); k = 1.5; e1, e0 = (rng.standard_normal(m) * np.sqrt(k / (2 * n)) for n in (n1, n0))
+    y, r = e1 - e0, P * e1 + (1 - P) * e0; V = (y ** 2).mean() - (1 / (2 * n1) + 1 / (2 * n0)); assert (P * V - (y * r).mean()) / V == pytest.approx(P, abs=.01) and round(100 * P) == 23 and '23%' in TXT
+
+
+def test_metades_dos_blocos():
+    s = _json('resultados/p1.json')['sensibilidade']; p, i = s['blocos pares'], s['blocos ímpares']
+    assert ' / '.join(f"{_br(x['a'], 3)} ({_br(x['ic'][0], 3)} a {_br(x['ic'][1], 3)})" for x in (p, i)) in TXT and i['ic'][0] < 1

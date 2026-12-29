@@ -25,3 +25,12 @@ O defeito: eu não medi o poder de cada sensibilidade antes de exigir que todas 
 **Análises posteriores** (`scripts/ataques.py`, rótulo "posterior aos dados"): erro sistemático de até 2% por faixa no desajuste de LD; o perfil observado em Lewy no lugar do desajuste calculado; ruído próprio de cada SNP; 100 réplicas por cenário, inclusive com a composição da amostra errada (85% e 55% noroeste); os loci e a replicação. Nenhuma delas muda o veredito formal.
 
 **Acréscimo do mesmo dia:** refiz a conta do poder da base comum com 100 réplicas e a gravei em `resultados/simulacao_comum.json`, porque as 20 primeiras não tinham arquivo. Com inflação plana de 0,062, ela rejeita a genética em 1 de 100 (h²min mediana de 0,52). A conclusão é a mesma.
+
+## Emenda 3 (29/12/2026, revisão das duas análises juntas)
+
+**O que já tinha sido visto ao escrever isto:** os dois relatórios completos, esta análise e a que foi feita em paralelo ([`../inflacao_gwas_rota2/`](../inflacao_gwas_rota2/RELATORIO.md)), e uma avaliação das duas por um revisor automático (outro agente de IA, não uma pessoa). Tudo abaixo é **posterior aos dados** e não muda o veredito formal.
+
+1. **Uma explicação errada da emenda 2.** As duas sensibilidades que falharam não falharam pelo mesmo motivo. A de SNPs com MAF ≥ 20% quase não tem poder. A de autovalor ≥ 0,1 **rejeitou** a genética sozinha (h²min 1,85) e falhou porque indicou genética *além* da inflação (ganho 7,7). Com inflação pura simulada e o mesmo corte, um ganho desse tamanho aparece em 5 de 100 réplicas. É sinal de mistura, não falta de poder.
+2. **De onde vem a força do teste.** `scripts/cortes.py` corta em conjunto as faixas baixas, na sCJD e em cinco réplicas de inflação pura e de genética em LD baixo.
+3. **O h² de 0,18** que os autores obtiveram com LDSC: comparar o intercepto que ele exige com a inflação medida pelas duas análises.
+4. **Rota 2:** correções no próprio relatório dela, listadas em `EMENDAS.md` daquela pasta.

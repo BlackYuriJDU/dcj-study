@@ -185,3 +185,28 @@ def test_base_comum_quase_sem_poder():
     assert len(g) == len(d) == 100 and (d > 1).sum() == c['deriva 0,062']['rejeita'] == 1 and 'rejeita a genética em 1 de 100 réplicas' in TXT
     assert f'{(g >= o - 6e-4).sum()}% das réplicas genéticas dão isso ou mais, e {(d <= o + 6e-4).sum()}% das de inflação plana dão isso ou menos' in TXT
     e = (D / 'EMENDAS.md').read_text(encoding='utf-8'); assert f'mediana de {_br(np.median(d), 2)}). A conclusão' in e
+
+
+# ------------------------------------------------------------------ emenda 3
+def test_cortes_das_faixas_baixas():
+    """A tabela de cortes sai do JSON; sCJD e uma réplica refeitas das somas; sem as faixas baixas a rejeição some."""
+    c = _j('cortes.json')
+    for l in ('0.02', '0.2'):
+        s, mcl, _ = T.dados(B, S, lmin=float(l)); assert A.h2_minimo(s, 17679, mcl) == pytest.approx(c[l]['h2min'], rel=1e-2)
+    for l, v in c.items():
+        x = _cel(f'{l.replace(".", ",")} ' if l == '0.02' else f'{l.replace(".", ",")} |')
+        assert x[1:] == [_br(v['h2min'], 2), _br(v['ganho'], 1), *(f"{_br(min(v[k]), 2)} a {_br(max(v[k]), 2)}" for k in ('deriva', 'g1'))], l
+    assert c['0.02']['h2min'] > T.H_MAX and c['0.2']['h2min'] < T.H_TETO and max(c['0.2']['deriva']) < 1
+    assert f"até {100 * c['0.02']['desajuste_max']:.0f}%" in TXT
+
+
+def test_sensibilidade_que_indica_mistura():
+    q = TESTE['sensibilidade']['só autovalor ≥ 0,1']; g = np.array(SIM['deriva 0,062 | só λ ≥ 0,1']['ganho'])
+    assert q['h2min'] > T.H_TETO and q['veredito'] == 'ambos' and int((g >= q['ganho_genetica']).sum()) == 5 and 'em 5 de 100 réplicas' in TXT
+
+
+def test_h2_dos_autores_contra_a_inflacao():
+    a = json.loads((R / 'research/teto_herdabilidade/resultados/revisao.json').read_text())['ldsc_018']['N total']['intercepto'] - 1
+    r2 = json.loads((R / 'research/inflacao_gwas_rota2/resultados/p1.json').read_text())['calibrado']['ic'][0] - 1
+    assert (_br(100 * a, 1), _br(100 * r2, 1)) == ('1,6', '1,8') and a < r2 and a < P['c_so_c'] - 1.96 * P['ep_c_so_c'] and a > P['c'] - 1.96 * P['ep_c']
+    assert f"4,3% com ep de 3,0%" in TXT and (_br(100 * P['c'], 1), _br(100 * P['ep_c'], 1)) == ('4,3', '3,0')

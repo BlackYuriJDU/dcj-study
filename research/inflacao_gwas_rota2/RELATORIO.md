@@ -1,12 +1,14 @@
-# A inflação do GWAS da sCJD é técnica ou é herdabilidade em SNPs de LD baixo?
+# Rota 2: a inflação do GWAS da sCJD é técnica ou é herdabilidade em SNPs de LD baixo?
+
+> **Leia antes** [`../inflacao_gwas/RELATORIO.md`](../inflacao_gwas/RELATORIO.md), a análise principal. Esta foi feita em paralelo, sem ver a outra, com outra calibração e testes que ela não tem. As duas dão "indeterminado" pela regra. Correções de revisão na emenda 4.
 
 29/12/2026. Rótulo: **extensão**; o que foi decidido depois de ver dados está marcado como exploratório. O plano ([`PLANO.md`](PLANO.md)) foi para o git antes do teste primário; o que mudou está em [`EMENDAS.md`](EMENDAS.md). Sem conferência cega nem revisão humana.
 
 ## Resposta curta
 
 1. **Veredito pela regra do plano: indeterminado.** Os dados não separam "só técnico" de "técnico e genético juntos".
-2. **"Só genético" não se sustenta.** A inflação do ruído, a, é 1,046 (IC95% 1,018 a 1,074), para um excesso de 0,062 no intercepto do LDSC. O valor 1, que seria genética pura, é rejeitado mesmo deixando a genética ter qualquer distribuição por LD e frequência, e herdabilidade de até 100% na escala de suscetibilidade (`resultados/p1.json`).
-3. **Uma segunda evidência, sem LD, aponta o mesmo (exploratória).** Cerca de 44% do excesso (ep 4 pontos) vem de desvios de frequência nos **controles**. Numa doença rara, a genética da doença desloca os casos, não os controles.
+2. **"Só genético" é rejeitado, sob as condições do item 4.** A inflação do ruído, a, é 1,046 (IC95% 1,018 a 1,074), para um excesso de 0,062 no intercepto do LDSC. O valor 1, que seria genética pura, é rejeitado mesmo deixando a genética ter qualquer distribuição por LD e frequência, e herdabilidade de até 100% na escala de suscetibilidade (`resultados/p1.json`).
+3. **Uma segunda evidência, sem LD, aponta o mesmo (exploratória).** Medido pela frequência dos alelos, 44% do excesso (ep 4 pontos) está do lado dos **controles**. Numa doença rara, a genética da doença desloca os casos, e a conta daria 0%. Uma inflação difusa, sem nada de próprio dos controles, daria 23%. Vale como indício de que os controles se afastam da população, não como medida da parte técnica.
 4. **Condições.** A rejeição do item 2 depende de calibrar com os GWAS só de casos e de um teto para a herdabilidade. Sem uma das duas coisas, ela some. Uma segunda rota com o mesmo LD também é compatível com genética pura (seção 3).
 5. **PRNP, STX6 e GAL3ST1 continuam abaixo de 5×10⁻⁸** com qualquer correção dentro do intervalo.
 
@@ -38,7 +40,7 @@ A primeira versão da validação **falhou** e foi refeita antes de ver a sCJD (
 
 **Figura 1.** A: excesso nas direções de autovalor 0,3 a 0,8, nos SNPs comuns aos seis GWAS. B: a sCJD calibrada, por faixa.
 
-A calibração divide a sCJD pelos dois GWAS feitos só entre os casos (idade de início e duração, Hummerich 2024): mesmos casos e mesma imputação, sem controles.
+A calibração divide a sCJD pelos dois GWAS feitos só entre os casos (idade de início e duração, Hummerich 2024): em grande parte os mesmos casos (4.110 de Jones 2020 mais 819 novos, de outro array) e o mesmo servidor de imputação, sem controles.
 
 | SNPs | a (IC95%) | Rótulo pela regra |
 |---|---|---|
@@ -52,7 +54,7 @@ O rótulo muda com o conjunto de SNPs, e a emenda 3 manda ficar com "indetermina
 
 **Outras linhas de evidência (secundárias):**
 
-- **De que lado está o desvio (P3).** 44% do excesso está nos controles. A genética prevê 0%; na simulação, a conta devolve 0% e 101% quando deve dar 0% e 100%. É um piso para a parte técnica, porque artefato nos casos não se distingue de genética.
+- **De que lado está o desvio (P3).** 44% do excesso está nos controles. A genética prevê 0%; na simulação, a conta devolve 0% e 101% quando deve dar 0% e 100%. Inflação difusa daria 23%, a fração dos casos na amostra, porque o ruído se reparte pelo tamanho dos grupos. O que os 44% mostram é um desvio nos controles acima disso. A conta supõe que a frequência depositada pesa casos e controles pelo tamanho; a tabela 1 de Jones 2020 é compatível com isso, mas num SNP só.
 - **LDSC com o modelo baselineLD (P5)**, que deixa a herdabilidade depender do LD: o intercepto não cai, 1,071 (ep 0,009).
 - **Qualidade (P2, exploratório).** O χ² cresce onde a informação é pior (inclinação −0,82, z −6,8); a genética prevê o contrário. Crohn e duração mostram o mesmo em menor grau, então a pista não é específica.
 
@@ -67,6 +69,7 @@ O rótulo muda com o conjunto de SNPs, e a emenda 3 manda ficar com "indetermina
 | Só autovalor acima de 0,8 | 1,032 (0,983 a 1,079), **não rejeita** |
 | h² de suscetibilidade até 0,5, em vez de 1 | 1,056 (1,033 a 1,075), mais forte |
 | Sem teto de h² | 0,995 (0,845 a 1,073), **não rejeita**, com h² impossível (12,6) |
+| Metade dos blocos: pares / ímpares | 1,057 (1,022 a 1,087) / 1,032 (0,993 a 1,068), **não rejeita** nos ímpares |
 | Tirar um cromossomo por vez | a entre 1,043 e 1,049 |
 | **Segunda rota: pares de SNPs, sem autovetores** | **1,006 (0,918 a 1,058): compatível com genética pura.** O excesso encolhe quando r² sobe, e "só inflação" ajusta mal |
 | P3 com 14 variações (referência, array, informação, LD, frequência) | sempre positivo, entre 41% e 63% |
@@ -86,21 +89,32 @@ O rótulo muda com o conjunto de SNPs, e a emenda 3 manda ficar com "indetermina
 | GAL3ST1 | 6,2×10⁻¹⁰ | 1,5×10⁻⁹ | 2,4×10⁻⁹ | 1,29 |
 | STX6 | 7,5×10⁻⁹ | 1,6×10⁻⁸ | 2,5×10⁻⁸ | 1,12 |
 
+Os p são do SNP de maior χ² em cada região no arquivo; os dos SNPs publicados estão na análise principal.
+
 - **Os três ficam.** Jones 2020 também os replicou em casos independentes. O STX6 é o de menor folga. A correção é média: não exclui artefato local.
 - **GAL3ST1, observação descritiva.** Em PRNP e STX6 o desvio de frequência está nos casos (os controles ficam perto da população). Em GAL3ST1, parte está nos controles: 0,011, contra um desvio típico de 0,007. É pouco mais que o ruído, mas o tamanho do efeito pode estar um pouco inflado.
 - **Sinais fracos perdem mais.** Variantes com p < 10⁻⁵ caem de 213 para 156 (125 no limite superior).
-- **Herdabilidade.** O 0,26 publicado só sai supondo zero inflação técnica, e essa suposição não se sustenta. Com o a medido aqui no lugar de 1, o LDSC dá h² observada de 0,09 (0,01 a 0,17).
+- **Herdabilidade.** O 0,26 publicado só sai supondo zero inflação técnica, e esta análise pesa contra essa suposição. Com o a medido aqui no lugar de 1, o LDSC dá h² observada de 0,09 (0,01 a 0,17).
 - **Teto da genética comum** (`../teto_herdabilidade/`): os cenários com 0,26 ficam menos prováveis, e os de h² baixa, mais. O veredito de lá não muda.
-- **"Separar exige dados individuais" era forte demais.** Mostrar que há parte técnica não exige. Medir quanto é genético, e achar a origem técnica, ainda exige.
+- **"Separar exige dados individuais" era forte demais.** Testar a genética sozinha não exige. Medir quanto é genético, e achar a origem técnica, ainda exige.
 
 ## 5. Achado à parte: sinal trocado em dois arquivos públicos
 
-Em GCST90435377 e GCST90435378, o beta se refere ao alelo menor, qualquer que seja o `effect_allele` do arquivo. Quem usar a direção do efeito precisa corrigir (`scripts/orienta_casos.py`). O valor de p não é afetado. A inferência vem da coerência com o LD; os autores não foram consultados.
+Em GCST90435377 e GCST90435378, o beta se refere ao alelo menor, qualquer que seja o `effect_allele` do arquivo. Quem usar a direção do efeito precisa corrigir (`scripts/orienta_casos.py`). O valor de p não é afetado.
+
+**Conferência por outro caminho** (`scripts/confere_sinal.py`, `resultados/confere_sinal.json`): genótipos dos 503 europeus do 1000 Genomas, sem o LD do UK Biobank, no começo do cromossomo 1. Pares de SNPs quase iguais (|r| ≥ 0,9) têm de ter z com o sinal de r.
+
+| Arquivo | Pares | Sinal certo lendo o `effect_allele` | Sinal certo lendo o alelo menor | Pares em que as leituras divergem |
+|---|---|---|---|---|
+| GCST90435377 | 37.373 | 97,0% | 100% | 1.111, todos a favor do menor |
+| GCST90435378 | 18.941 | 92,4% | 100% | 1.434, todos a favor do menor |
+
+**A regra que fixei antes não foi cumprida pela letra:** ela pedia menos de 90% sem a correção. O limiar estava mal escolhido, porque o `effect_allele` é o alelo maior em só 18% a 19% dos SNPs e as duas leituras coincidem na maioria dos pares. Mantenho o achado pela última coluna, e digo que essa leitura é posterior. A frequência depositada nunca passa de 0,43, embora parte dos `effect_allele` seja o alelo maior: ela também é a do menor. Os pares não são independentes (46 e 45 regiões de 1 Mb). Os autores não foram consultados.
 
 ## Limitações
 
 1. Só sumário público. Os cinco GWAS de controle ficam 0% a 5% abaixo de 1 nas direções baixas: o LD de referência não é o dos estudos. Esse erro é do tamanho do efeito, e o intervalo de a não o inclui por inteiro.
-2. A calibração usa os mesmos casos, mas os controles da sCJD têm LD própria, que nada aqui calibra.
+2. A calibração usa em grande parte os mesmos casos, mas os controles da sCJD têm LD própria, que nada aqui calibra.
 3. O apêndice de Jones 2020 (lista dos controles, QQ) não abriu (captcha). Os métodos foram lidos no preprint.
 4. P2, P3 e as direções baixas foram interpretados depois de vistos. O P3 não estava na regra do veredito.
 5. A busca por análise anterior desta inflação não achou nada; isso não prova que não exista.
@@ -122,4 +136,4 @@ python -I scripts/h2_com_a.py ../teto_herdabilidade/dados/blocos.json resultados
 python -I scripts/figura.py resultados/baixas.json resultados/p1.json resultados/figura1.png
 ```
 
-Da fonte: `gwas_npz.py`, `tabela_snps.py`, `orienta_casos.py`, `painel_ld.py`, `totais.py`, `p1.py`; o uso está no topo de cada um. Pede `numcodecs`, que não está no `requirements.txt`. Entradas com SHA-256 em `dados/sha256_entradas.txt`.
+Da fonte: `confere_sinal.py`, `gwas_npz.py`, `tabela_snps.py`, `orienta_casos.py`, `painel_ld.py`, `totais.py`, `p1.py`; o uso está no topo de cada um. Pede `numcodecs`, que não está no `requirements.txt`. Entradas com SHA-256 em `dados/sha256_entradas.txt`.

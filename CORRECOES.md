@@ -532,7 +532,10 @@ palindrômicas) entraram depois da v0.5.3, e o artigo ainda era rascunho.
 ## Inflação do GWAS da sCJD: "só com dados individuais" era forte demais (2026-12-29)
 
 - **O que estava escrito.** `research/teto_herdabilidade/RELATORIO.md` dizia que a causa da inflação "não é identificável" com o sumário público, e o item 10 do `OPEN_QUESTIONS.md`, que separar as duas explicações exigia dados individuais.
-- **O que muda.** O sumário público testa herdabilidade em LD baixo contra inflação plana (`research/inflacao_gwas/`). O resultado favorece a explicação técnica, com veredito formal "indeterminado". Qual é a causa técnica continua exigindo dados individuais.
+- **O que muda.** O sumário público testa herdabilidade em LD baixo contra inflação plana (`research/inflacao_gwas/`). Duas análises pesam contra a genética comum como causa única; as duas dão "indeterminado" pela regra, e uma parte genética não está excluída. O tamanho dela e a causa técnica continuam exigindo dados individuais.
 - **O que não muda.** Nenhum número publicado.
-- **Erro próprio, declarado.** O plano novo exigia que todas as sensibilidades repetissem o principal, sem medir antes o poder delas. Duas quase não têm poder. A regra não foi trocada depois do resultado (emenda 2).
-- Teste: `tests/test_inflacao_gwas.py`.
+- **Erro próprio, declarado.** O plano novo exigia que todas as sensibilidades repetissem o principal, sem medir antes o poder delas. Uma (MAF ≥ 20%) quase não tem poder. A regra não foi trocada depois do resultado (emenda 2).
+- **Corrigido na revisão conjunta (emendas 3 e 4).** A emenda 2 dizia que as duas sensibilidades falharam por falta de poder; a de autovalor ≥ 0,1 falhou por indicar genética além da inflação. Na rota 2, a calibração não usa "os mesmos casos" (há 819 novos), os 44% do lado dos controles têm 23% como referência, e não 0%, e Lee 2018 estava citado ao contrário no plano.
+- **Simulação do relatório anterior.** A arquitetura ∝ 1/LD foi simulada com SNPs causais só entre os do HapMap3, e bastava h² observada de 0,37 para imitar o intercepto. Com causais entre 10 milhões de SNPs, precisa de 1,8 (rota 2). Os números daquela simulação continuam certos para o que ela simulou.
+- **Arquivos de terceiros.** GCST90435377 e GCST90435378 trazem o beta do alelo menor, e não do `effect_allele`. Nenhum relatório anterior do repositório os usa.
+- Testes: `tests/test_inflacao_gwas.py`, `tests/test_inflacao_gwas_rota2.py`.

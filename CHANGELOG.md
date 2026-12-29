@@ -13,10 +13,12 @@
 
 ## 2026-12-29 — A inflação do GWAS da sCJD: técnica ou genética em LD baixo?
 
-- `research/inflacao_gwas/`: teste nas direções (autovetores) do LD, só com dados públicos. A genética sozinha exigiria h² de 4,4 na escala observada (máximo 2,68), o que favorece "técnico". O veredito formal é "indeterminado": duas sensibilidades exigidas pelo plano não repetiram o principal (emenda 2 explica o defeito da regra).
+- `research/inflacao_gwas/`: teste nas direções (autovetores) do LD, só com dados públicos. A genética sozinha exigiria h² de 4,4 na escala observada (máximo 2,68), se a correção do LD estiver certa. Veredito formal "indeterminado": duas sensibilidades exigidas pelo plano não repetiram o principal, e uma parte genética não está excluída.
+- `research/inflacao_gwas_rota2/`: segunda análise da mesma pergunta, em paralelo e com outra calibração: inflação de 1,046 (IC95% 1,018 a 1,074), também "indeterminado".
+- Revisão conjunta (emendas 3 e 4): de onde vem a força do teste (`scripts/cortes.py`), o h² de 0,18 dos autores e a conferência do sinal trocado em GCST90435377 e GCST90435378 (`scripts/confere_sinal.py`).
 - PRNP, GAL3ST1 e STX6 seguem abaixo de 5×10⁻⁸ corrigidos; p < 10⁻⁵ cai de 213 para 145 variantes.
 - Atualiza `research/teto_herdabilidade/RELATORIO.md` (nota datada, números intactos), `FINDINGS.md`, `OPEN_QUESTIONS.md` (item 10), `CORRECOES.md` e `research/README.md`. Nenhum número anterior muda.
-- Aceite: `python -m pytest tests/test_inflacao_gwas.py -q`.
+- Aceite: `python -m pytest tests/test_inflacao_gwas.py tests/test_inflacao_gwas_rota2.py -q`.
 
 ## 2026-12-28 — Herdabilidade da sCJD: intercepto, escala e teto dos SNPs comuns
 

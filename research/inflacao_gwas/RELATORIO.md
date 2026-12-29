@@ -5,16 +5,19 @@
 ## Resposta curta
 
 1. **Veredito formal: "indeterminado".** O teste principal deu "técnico", mas a regra que fixei exigia o mesmo resultado em todas as sensibilidades, e duas não repetiram.
-2. **O que os dados favorecem: "técnico".** Para explicar o excesso sozinha, a genética precisaria de h² = **4,4** na escala observada. O máximo possível é 2,68, e o que considerei plausível, 1,0 (`resultados/teste.json`). Esta é uma leitura posterior, não o veredito do plano.
+2. **O que os dados favorecem: pelo menos uma parte técnica.** Se a correção do LD estiver certa (seção 4), para explicar o excesso sozinha a genética precisaria de h² = **4,4** na escala observada. O máximo possível é 2,68, e o que considerei plausível, 1,0 (`resultados/teste.json`). Esta é uma leitura posterior, não o veredito do plano.
 3. **A explicação genética que o repositório deixava de pé não reproduz isto.** Herdabilidade concentrada em SNPs de LD baixo, que imitava o LDSC em 94 de 200 simulações, chega aqui a no máximo 0,68 em 100.
-4. **Uma mistura não está excluída.** Somada à inflação, h² de 0,04 quase não aparece neste teste, e 0,10 escapa em três de cada dez vezes.
-5. **PRNP, STX6 e GAL3ST1 continuam abaixo de 5×10⁻⁸** depois de corrigidos. Os sinais fracos encolhem: 213 variantes com p < 10⁻⁵ viram 145.
+4. **Uma segunda análise, feita em paralelo com outra calibração, chega ao mesmo lugar** ([`../inflacao_gwas_rota2/`](../inflacao_gwas_rota2/RELATORIO.md)): inflação de 1,046 (IC95% 1,018 a 1,074) e veredito "indeterminado".
+5. **Uma mistura não está excluída, e há sinal dela** (seção 3). Somada à inflação, h² de 0,04 quase não aparece neste teste, e 0,10 escapa em três de cada dez vezes.
+6. **PRNP, STX6 e GAL3ST1 continuam abaixo de 5×10⁻⁸** depois de corrigidos. Os sinais fracos encolhem: 213 variantes com p < 10⁻⁵ viram 145.
 
 "Técnico" aqui quer dizer que não é herdabilidade de SNPs com MAF ≥ 1%. O teste não diz se é estratificação, parentesco ou lote.
 
 ## 1. Por que este teste separa o que o LDSC não separa
 
 O LDSC extrapola para LD score zero, onde não há SNP nenhum. Herdabilidade em SNPs de LD baixo imita esse intercepto.
+
+Usar os autovalores do LD para separar herdabilidade de confundimento não é ideia nossa: é a base do LDER ([Song 2022](https://doi.org/10.1016/j.ajhg.2022.03.013)), e o HDL ([Ning 2020](https://doi.org/10.1038/s41588-020-0653-y)) também usa a matriz inteira. O que se acrescenta aqui é deixar livre a distribuição dos efeitos por LD e frequência, e medir o teste com simulações neste GWAS.
 
 Aqui a unidade não é o SNP, e sim a **direção da matriz de LD** (autovetor). São 373.190 direções em 1.670 blocos. As duas explicações preveem formas diferentes:
 
@@ -82,7 +85,10 @@ Só inflação ajusta quase tão bem quanto o modelo livre. Só genética, não.
 | Só autovalor ≥ 0,1 | 1,85 | **ambos** |
 | Só SNPs com MAF ≥ 20% | 0,43 | **indeterminado** |
 
-As duas últimas acionam a regra e fazem o veredito formal ser "indeterminado". **A regra tinha um defeito meu:** exigi que toda sensibilidade repetisse o principal sem medir antes se ela tinha poder. Com inflação pura simulada, a base de MAF ≥ 20% rejeita a genética em 1 de 100 réplicas (`resultados/simulacao_comum.json`), e o corte em 0,1 rejeita em 40%. O 0,43 observado não ajuda a decidir: 22% das réplicas genéticas dão isso ou mais, e 16% das de inflação plana dão isso ou menos. A regra impediria "técnico" mesmo que fosse verdade. Não a troquei depois de ver o resultado.
+As duas últimas acionam a regra e fazem o veredito formal ser "indeterminado". Elas falham por motivos diferentes (a emenda 3 corrige o que a emenda 2 dizia):
+
+- **MAF ≥ 20%: falta de poder.** Com inflação pura simulada, essa base rejeita a genética em 1 de 100 réplicas (`resultados/simulacao_comum.json`). O 0,43 observado não ajuda a decidir: 22% das réplicas genéticas dão isso ou mais, e 16% das de inflação plana dão isso ou menos. **Aqui a regra tinha um defeito meu:** exigi que essa checagem repetisse o principal sem medir antes se ela podia. Não troquei a regra depois de ver o resultado.
+- **Autovalor ≥ 0,1: sinal de mistura.** Com inflação pura simulada, esse corte rejeita em 40% das réplicas, então tem algum poder. Na sCJD ele rejeita a genética sozinha (h²min 1,85), mas o ajuste melhora ao somar genética à inflação (ganho de 7,7). Com inflação pura e o mesmo corte, um ganho assim aparece em 5 de 100 réplicas. Isso aponta para "técnico e genético juntos".
 
 ## 4. O que tentei para derrubar (posterior)
 
@@ -92,8 +98,28 @@ As duas últimas acionam a regra e fazem o veredito formal ser "indeterminado". 
 | Trocar o LD calculado pelo perfil observado em Lewy | h²min 1,90; inflação 0,047 |
 | Composição da amostra errada na simulação | **É o ponto mais fraco.** Supor 85% noroeste, quando a amostra é 72%, rejeita genética verdadeira de 0,64 em 35% das réplicas (h²min de até 2,16) |
 | Tirar uma faixa de autovalor de cada vez | h²min entre 2,89 e 4,50: nenhuma faixa sozinha sustenta o resultado |
+| **Tirar juntas todas as faixas baixas** | **A rejeição some.** Só com autovalor ≥ 0,2, h²min cai para 0,79 (ver abaixo) |
 | Ruído próprio de cada SNP (genotipagem ou imputação) | Não aparece: s = −0,0003 (ep 0,0004). O excesso acompanha o LD entre vizinhos |
 | Variantes raras (MAF < 1%) | A forma delas é quase plana. Mesmo com captação perfeita, exigiriam h² ≥ 1,43 (0,53 na suscetibilidade) |
+
+### De onde vem a força do teste
+
+Cortando em conjunto as faixas de autovalor baixo (`resultados/cortes.json`; simulações com só cinco réplicas):
+
+| Autovalor a partir de | h²min da sCJD | Ganho ao somar genética | h²min com inflação pura simulada | h²min com genética em LD baixo simulada |
+|---|---|---|---|---|
+| 0,02 (principal) | 4,37 | 3,9 | 1,22 a 2,15 | 0,38 a 0,62 |
+| 0,05 | 2,89 | 6,8 | 0,69 a 1,89 | 0,34 a 0,64 |
+| 0,1 | 1,85 | 7,7 | 0,57 a 1,38 | 0,35 a 0,57 |
+| 0,2 | 0,79 | 9,4 | 0,45 a 0,85 | 0,34 a 0,49 |
+| 0,35 | 0,77 | 9,3 | 0,32 a 0,75 | 0,29 a 0,55 |
+
+- **Contra a genética sozinha, o que decide são as direções baixas**, onde a correção do desajuste de LD é maior: até 43% no principal, para um excesso de 6%. Sem elas o teste perde poder, porque a simulação de inflação pura também cai abaixo de 1. É perda de poder, não refutação; mas o resultado depende de essa correção estar certa. Lewy, corrigida do mesmo jeito, fica perto de 1.
+- **O ganho ao somar genética cresce quando se cortam as faixas baixas.** É o segundo motivo para não ler o resultado como "só técnico".
+
+### E o h² de 0,18 dos autores?
+
+Hummerich 2024 obteve 0,18 com o LDSC neste GWAS, sem informar o intercepto. Nas somas de [`../teto_herdabilidade/`](../teto_herdabilidade/RELATORIO.md), 0,18 pede uma inflação de só 1,6%. A daqui, sem genética, é 5,8% (ep 0,3%); a da rota 2 tem limite inferior de 1,8%. O 0,18 fica, portanto, logo fora do que as duas medem. Mas, deixando a genética livre, a inflação daqui é 4,3% com ep de 3,0%, e isso não exclui 1,6%. **O 0,18 parece alto, e não está descartado.**
 
 ## 5. Em que condições isto vale
 
@@ -131,6 +157,7 @@ As duas últimas acionam a regra e fazem o veredito formal ser "indeterminado". 
 3. A simulação usa as mesmas 503 pessoas do 1000 Genomas que servem para calcular o desajuste. Ela não testa erro nesse painel; os controles reais testam.
 4. O apêndice de Jones 2020 não foi lido.
 5. Eu esperava "técnico" antes de começar, e isso está escrito no plano.
+6. As duas análises usam o mesmo GWAS e a mesma ideia. Concordar mostra que o resultado não depende de uma calibração; não é replicação em outros dados.
 
 ## Próximo teste
 
@@ -144,6 +171,7 @@ Sem baixar nada (o que `tests/test_inflacao_gwas.py` confere):
 cd research/inflacao_gwas
 python -I scripts/testa.py dados/base.npz dados/somas_scjd.npz 17679 resultados/teste.json
 python -I scripts/ataques.py dados resultados/ataques.json
+python -I scripts/cortes.py dados resultados/cortes.json
 python -I scripts/figura.py dados resultados resultados/figura1.png
 ```
 

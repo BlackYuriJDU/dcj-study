@@ -30,3 +30,17 @@
 4. **Controle negativo do P3.** O beta de Crohn, Lewy, idade e duração contra o desvio de frequência da sCJD dá zero; o da ELA não dá (z −9,5). Hipótese: controles compartilhados entre os dois GWAS. Ela prevê, sem parâmetro livre, a correlação entre os z dos dois, que foi conferida.
 5. **Quanto h² a genética precisa ter** (emenda 2, item 6): `scripts/h2_necessaria.py`.
 6. **Crohn, ELA e Lewy no P1** entram como estava no plano, num segundo painel com os SNPs comuns aos seis GWAS.
+
+## Emenda 4 (29/12/2026, revisão das duas análises juntas)
+
+**O que já tinha sido visto ao escrever isto:** os dois relatórios completos (esta análise e [`../inflacao_gwas/`](../inflacao_gwas/RELATORIO.md)) e uma avaliação das duas por um revisor automático (outro agente de IA, não uma pessoa). A pasta se chamava `inflacao_gwas` quando os commits do plano e das emendas 1 a 3 foram feitos. Posterior aos dados; o veredito não muda.
+
+1. **"Mesmos casos" estava errado.** Hummerich 2024 soma 819 amostras novas, de outro array (GSA), às 4.110 de Jones 2020. A calibração usa casos em grande parte iguais, não os mesmos.
+2. **O que 44% quer dizer.** A conta devolve P = 23% quando a inflação é difusa e não tem nada de próprio dos controles, porque o desvio se reparte pelo tamanho dos grupos. A referência para "há algo nos controles" é 23%, e a genética prevê 0%.
+3. **Lee 2018 foi citado ao contrário** no plano. O resumo conclui que as estimativas de confundimento do LDSC são sem viés ou conservadoras.
+4. **Blocos ímpares:** a = 1 não é rejeitado com metade dos blocos. Entra na tabela de ataques.
+5. **Sinal trocado em GCST90435377 e GCST90435378:** a evidência não tinha sido gravada. `scripts/confere_sinal.py` refaz a conferência por outro caminho (genótipos do 1000 Genomas, sem o LD do UK Biobank). Regra escrita antes de rodar: a afirmação fica se, em pares de SNPs com |r| ≥ 0,9, |z| ≥ 2 nos dois e MAF abaixo de 0,40, a concordância de sinal passar de 95% com a correção e ficar abaixo de 90% sem ela, nos dois arquivos. Senão, sai do texto.
+
+**Entradas do item 5** (só o começo de cada arquivo, por `curl -r`): `ALL.chr1.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz` do NCBI, 260000001 bytes, SHA-256 `157662f2993a33939e97f04dfd8e0943f14f958312b5527f1e668579f7aee15e`; GCST90435377.tsv, 190650299 bytes, `38988d5b760e06fb9f5c4fb8939d0e271cc2990b645b03fed5d57847d96afac3`; GCST90435378.tsv, 15000001 bytes, `be4674683de9745b48d6dac9ee5bd200d66bc8c9ed86c8643e021a378210e39d`; painel do 1000 Genomas, `b4023dc6ee2d62ee89c8d4d347db4d348e65518d66d346574cdae7a4bbd76858`.
+
+**Resultado do item 5:** a regra não foi cumprida pela letra (97,0% e 92,4% sem a correção, e ela pedia menos de 90%). O relatório diz isso e explica por que o achado foi mantido.
