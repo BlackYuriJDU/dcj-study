@@ -1,9 +1,11 @@
 > **Rascunho, não revisado por humano, não submeter.**
 > *Draft, not reviewed by a human, not for submission.* Methods simulation on fully synthetic data. Nothing here is a claim about a disease, a gene or a patient.
 
-# When does a high colocalization posterior mislead? A pre-specified simulation of `coloc.abf` and `coloc.susie` in one densely linked region
+# When does a high colocalization posterior mislead? A pre-specified simulation of `coloc.abf` and `coloc.susie` in one genomic region
 
-*Draft of 28 December 2026. Authorship to be confirmed by the repository owner.*
+**Arthur Araújo da Silva**: Independent Researcher, Brazil. ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
+
+*Draft of 29 December 2026. Authorship, funding and conflicts of interest are copied from the author's sulfatide preprint and must be confirmed by the author before any submission.*
 
 ## Abstract
 
@@ -93,7 +95,7 @@ Isolated exceptions exist: in 4 regions the wrong eQTL n made a credible set app
 
 **Sample size mattered little in the range tested.** `coloc.abf` does not receive n when effects and standard errors are supplied. When n does enter, a two-fold error changed few classifications. This does not cover eQTL studies with a few hundred people or sample sizes that differ between variants, which are a known problem in meta-analysis [8].
 
-**Checking code needs weak signals.** Strong loci gave the right answer with a wrong Bayes factor, so reproducing one well-known colocalization is a poor test of an implementation. Symmetry identities and a coverage check, which any correct implementation satisfies, found the errors without a reference version. One planted error, the wrong default p12, was visible to only one check and set the size of the whole battery.
+**Checking code needs weak signals.** With a strong shared signal, a wrong Bayes factor still gave the right answer, so reproducing one well-known colocalization is a poor test of an implementation. Symmetry identities and a coverage check, which any correct implementation satisfies, found the errors without a reference version. One planted error, the wrong default p12, was visible to only one check and set the size of the whole battery.
 
 ## 5. Limitations
 
@@ -102,6 +104,8 @@ Isolated exceptions exist: in 4 regions the wrong eQTL n made a credible set app
 - **The "true" LD is itself an estimate** from 503 people. It is the truth only inside the simulation.
 - **Rates depend on λ, r² and p12.** Cells are not weighted by how common they are, so no figure here is "the" false-colocalization rate.
 - **There is no sample overlap and no second real signal.**
+- **Many cells were judged without adjustment for multiplicity.** Criteria 1 and S3 require every cell to pass, so with many cells a single chance excess is enough to fail. The counts of failing cells are given for that reason.
+- **The simulator and the pipeline share an origin.** Both were written with the same AI system. The R comparison covers the fits, not the choice of scenarios.
 - **No independent replication yet.** A blind re-implementation package exists and has not been run.
 
 Generalization is therefore limited. A PP.H4 from a real region cannot be corrected with these numbers.
@@ -112,9 +116,11 @@ Generalization is therefore limited. A PP.H4 from a real region cannot be correc
 
 **Pre-specification.** The plan and the S3/S4 details were fixed before the corresponding simulations. The extra run of the repository's test suite against the planted errors was added after phase 1 results were known and is descriptive.
 
-**Use of AI.** Claude (Anthropic) wrote the code and this draft under the direction of the repository owner. Automated tests recompute the numbers quoted here. References were looked up in PubMed and OpenAlex on 28 December 2026; they were read as abstracts or bibliographic records, not in full. No human has reviewed the draft.
+**Use of AI.** Claude (Anthropic) wrote the code and this draft under the direction of the repository owner. Automated tests recompute the numbers quoted here. References were looked up in PubMed and OpenAlex on 28 December 2026; they were read as abstracts or bibliographic records, not in full. Claude also did the critical reading of this draft, at the author's request. That is not human review, and no human has reviewed it.
 
-**Funding and conflicts of interest.** To be completed by the author.
+**Funding.** This work received no funding of any kind.
+
+**Conflict of interest disclosure.** The author declares no financial or non-financial conflict of interest in relation to the content of the article.
 
 ## References
 
