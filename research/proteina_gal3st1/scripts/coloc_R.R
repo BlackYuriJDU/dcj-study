@@ -61,8 +61,13 @@ descreve <- function(s) if (inherits(s, "error")) paste("falhou:", conditionMess
   }), collapse = ";")
 lam1 <- estimate_s_rss(x$beta_scjd / x$se_scjd, LD, n = N_SCJD)
 lam2 <- estimate_s_rss(x$beta_prot / x$se_prot, LD, n = 3506)
+# ABF nas MESMAS variantes que o susie enxerga, para a comparação entre os dois ser justa
+a5 <- suppressWarnings(coloc.abf(D1[names(D1) != "LD"], D2[names(D2) != "LD"], p12 = 1e-5))$summary
+a6 <- suppressWarnings(coloc.abf(D1[names(D1) != "LD"], D2[names(D2) != "LD"], p12 = 1e-6))$summary
 sus <- data.frame(traco = c("scjd", "liquor_STX6"), lambda = sprintf("%.4f", c(lam1, lam2)),
-                  conjuntos = c(descreve(s1), descreve(s2)))
+                  conjuntos = c(descreve(s1), descreve(s2)), n_variantes_com_ld = length(snp),
+                  ABF.PP.H4 = sprintf("%.4f", a5[["PP.H4.abf"]]),
+                  ABF.PP.H4_p12_1e6 = sprintf("%.4f", a6[["PP.H4.abf"]]))
 if (!inherits(s1, "error") && !inherits(s2, "error") && length(s1$sets$cs) && length(s2$sets$cs)) {
   r <- coloc.susie(s1, s2, p12 = 1e-5)$summary
   r6 <- coloc.susie(s1, s2, p12 = 1e-6)$summary

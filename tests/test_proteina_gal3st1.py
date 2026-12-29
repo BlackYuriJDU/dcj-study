@@ -1,6 +1,6 @@
 """Protege research/proteina_gal3st1/: a camada de proteína dos três loci de risco da sCJD.
 
-Refaz as sete colocalizações a partir dos recortes versionados, confere cada uma contra o `coloc`
+Refaz as oito colocalizações a partir dos recortes versionados, confere cada uma contra o `coloc`
 5.2.3 do R, e compara com o texto do relatório todos os números que ele cita. Protege também a
 correção da emenda 1 (orientação pelo alelo de risco, que nos três líderes não é o alelo de efeito
 do arquivo da sCJD) e a regra de calibração de P3."""
@@ -72,7 +72,7 @@ def test_recalculo_bate_com_o_resumo_versionado(novo):
 def test_recortes_tem_a_procedencia_declarada():
     """Todo arquivo de dados está no sha256 e toda fonte do FONTES.tsv tem md5 publicado."""
     somas = dict(l.split()[::-1] for l in (A / "sha256_entradas.txt").read_text().strip().splitlines())
-    for arq in sorted((A / "dados").glob("*.tsv*")):
+    for arq in sorted((A / "dados").iterdir()):
         if arq.name == "FONTES.tsv":
             continue
         assert arq.name in somas, arq.name
@@ -101,24 +101,33 @@ def test_builds_conferidos_em_quatro_ancoras_por_janela(novo):
     assert "chr22 (GAL3ST1) −395.987, chr1 (STX6) +30.864, chr20 (PRNP) +19.354" in TEXTO
 
 
-def test_deslocamento_de_build_nao_e_constante_na_janela(novo):
-    """Emenda 5: o `pos37` reconstruído erra fora do bloco do líder. Na janela do STX6, não.
+def test_coordenadas_vem_da_cadeia_oficial(novo):
+    """Emendas 5 e 7: o deslocamento muda dentro da janela, então a posição sai dos blocos do Ensembl.
 
-    O que isto protege: se alguém voltar a parear por posição exata, os nulos perdem ~20% das
-    variantes em silêncio; e se a janela do STX6 passar a ter desvio, o resultado positivo deixa de
-    estar apoiado num pareamento exato."""
-    esperado = {"rs4823089": -2, "rs6076676": -1}      # as duas bordas que discordam, conferidas
-    for chave in TODOS:                                 # uma a uma no Ensembl GRCh37
-        v = novo[chave]
-        for rs, desvio in v["desvio_de_pos37_nas_ancoras"].items():
-            assert desvio == esperado.get(rs, 0), (chave, rs, desvio)
-        desvios = v["descartes"]["desvio_de_pos37_nos_pares"]
+    O que isto protege: se alguém voltar a parear pelo `pos37` gravado no recorte, os nulos perdem ~20%
+    das variantes em silêncio. Na janela do STX6, a do resultado positivo, um bloco só cobre tudo."""
+    blocos = _tsv(A / "dados" / "liftover_b38_b37.tsv")
+    for locus, ancoras in AN.ANCORAS.items():
+        usados = set()
+        for rs, (p37, p38) in ancoras.items():
+            d = [int(b["desloc_b37_menos_b38"]) for b in blocos
+                 if b["chr"] == AN.CROMOSSOMO[locus] and int(b["ini_b38"]) <= p38 <= int(b["fim_b38"])]
+            assert d == [p37 - p38], (locus, rs)
+            usados.add(d[0])
+        assert (len(usados) == 1) == (locus == "stx6"), locus
+    for chave in TODOS:
+        v, dados = novo[chave], AN.le_proteina(novo[chave]["locus"], dict((a[0], a[3]) for a in AN.ARQUIVOS)[chave])[0]
+        assert "sem_bloco" not in v["variantes_por_desvio_corrigido"], chave
         if v["locus"] == "stx6":
-            assert set(desvios) == {"0"}, chave         # janela do resultado positivo: exata
-        else:
-            assert int(desvios.get("-2", 0)) + int(desvios.get("-1", 0)) > 40, chave
-        assert all(abs(int(k)) <= AN.TOLERANCIA for k in desvios), chave
-    assert novo["liquor_STX6"]["descartes"]["desvio_de_pos37_nos_pares"]["0"] == 735
+            assert set(v["variantes_por_desvio_corrigido"]) == {"0"}, chave
+        por_pos = {int(d["pos37"]) for d in dados}
+        assert sum(v["descartes"]["pares_por_desvio_corrigido"].values()) == v["n_pares"], chave
+        assert v["lider_scjd"]["pos37"] in por_pos, chave
+    # uma âncora fora do lugar tem de parar a análise, não passar calada
+    ruim = [dict(d) for d in AN.le_proteina("stx6", "liquor_STX6_GCST90421275.tsv")[0]]
+    next(d for d in ruim if d["rsid"] == "rs11586493")["pos37"] = "1"
+    with pytest.raises(SystemExit):
+        AN.confere_build("stx6", ruim)
 
 
 def test_tabela_de_resultados_do_relatorio(novo):
@@ -345,17 +354,22 @@ def test_prior_nos_nulos_no_relatorio(novo):
 
 
 def test_associacoes_curadas_no_relatorio():
-    """Correção de dezembro, item 2: dois dos seis estudos de fluido têm associação curada.
-
-    Os valores são os que a API v2 devolveu em 29/12/2026 e estão citados no relatório; o teste
-    prende o texto a eles e impede a volta da frase 'zero em todos'."""
-    for trecho in ("rs528298-A em CFH, p = 3×10⁻¹⁴", "rs704-G em VTN/SARM1, p = 1×10⁻²⁵",
-                   "rs74480769-G em C7, p = 3×10⁻¹²", "GCST90090264", "GCST90086509"):
+    """O texto cita o catálogo pelo arquivo gravado, e não usa hotspots do SomaScan como controle."""
+    linhas = _tsv(A / "dados" / "associacoes_catalogo.tsv")
+    assert {r["chave"] for r in linhas} == set(TODOS)
+    achadas = {(r["acesso"], r["variante"]): r for r in linhas if r["variante"]}
+    assert {k: (r["p"], int(r["n_associacoes_da_variante_no_catalogo"])) for k, r in achadas.items()} == {
+        ("GCST90090264", "rs704-G"): ("1e-25", 2110), ("GCST90090264", "rs528298-A"): ("3e-14", 104),
+        ("GCST90086509", "rs74480769-G"): ("3e-12", 168)}
+    for trecho in ("rs528298-A em CFH (p = 3×10⁻¹⁴)", "rs704-G em SARM1/VTN (p = 1×10⁻²⁵)",
+                   "rs74480769-G em C7 (p = 3×10⁻¹²)", "GCST90090264", "GCST90086509",
+                   "rs704 aparece em 2.110 associações, rs528298 em 104 e rs74480769 em 168",
+                   "Dois dos oito estudos têm associação curada", "**595 proteínas**",
+                   "**Não provam, e retiro isso**"):
         assert trecho in TEXTO, trecho
-    assert "zero em todos" not in TEXTO.replace('dizia "zero em todos"', "")
-    assert "Os outros quatro arquivos" in TEXTO
-    cor = (RAIZ / "CORRECOES.md").read_text(encoding="utf-8")
-    assert "/gwas/rest/api/v2/studies/<ACC>/associations" in cor
+    assert "evidência direta de que o aptâmero" not in TEXTO
+    cor = " ".join((RAIZ / "CORRECOES.md").read_text(encoding="utf-8").split())
+    assert "/gwas/rest/api/v2/studies/<ACC>/associations" in cor and "HTTP 404" in cor
     assert "test_associacoes_curadas_no_relatorio" in cor
 
 
@@ -373,12 +387,11 @@ def test_poder_declara_o_limiar_e_a_variante(novo):
     assert "poder não é exclusão" in TEXTO and "o limiar frouxo deste braço" in TEXTO
     # e o limiar do estudo-fonte, que é a ressalva mais forte
     assert "We defined cis-pQTL as all variant-aptamer associations with raw P<5×10⁻⁸" in TEXTO
-    assert "Western 2024 não chamaria isto de pQTL cis" in TEXTO
+    assert "**isto não conta como pQTL cis em Western 2024**" in TEXTO
 
 
 def test_susie_declara_o_alcance_do_painel_de_ld(novo):
-    """A conferência por susie roda em 307 dos 735 pares: o relatório não pode omitir isso."""
-    import gzip
+    """A conferência por susie só vê as variantes com LD versionada: o relatório não pode omitir isso."""
     pos = []
     with gzip.open(RAIZ / "pipeline" / "data" / "ld_1000g_eur_stx6.tsv.gz", "rt") as f:
         for ln in f:
@@ -386,31 +399,82 @@ def test_susie_declara_o_alcance_do_painel_de_ld(novo):
                 pos.append(int(ln.split("\t", 1)[0]))
     largura = round((max(pos) - min(pos)) / 1000)
     assert f"{len(pos)} variantes em {largura} kb" in TEXTO
-    pares_com_ld = 307                                # do log do coloc_R.R, preso aqui
-    assert f"**{pares_com_ld} dos {novo['liquor_STX6']['n_pares']} pares**" in TEXTO
-    assert pares_com_ld < novo["liquor_STX6"]["n_pares"]
+    r = _tsv(A / "resultados" / "coloc_susie_R.tsv")[0]
+    com_ld, pares = int(r["n_variantes_com_ld"]), novo["liquor_STX6"]["n_pares"]
+    assert f"**{com_ld} dos {pares} pares** ({round(100 * com_ld / pares)}%)" in TEXTO
+    assert f"O ABF nessas mesmas {com_ld} dá PP.H4 {r['ABF.PP.H4'].replace('.', ',')}, e {r['ABF.PP.H4_p12_1e6'].replace('.', ',')}" in TEXTO
 
 
-def test_ambiguidade_do_pareamento_e_contada(novo):
-    """Par dentro da tolerância só vale sem segunda candidata; as descartadas são contadas."""
-    for chave in TODOS:
-        d = novo[chave]["descartes"]
-        assert d["ambiguo_na_tolerancia"] >= 0
-        assert d["ambiguo_na_tolerancia"] < novo[chave]["n_pares"] * 0.05, chave
-    assert "sem segunda candidata na tolerância" in TEXTO
+def test_regiao_cis_da_fonte():
+    """A ressalva mais forte: na região cis de Western 2024 (±1 Mb do TSS) nada chega a 5e-8."""
+    larga = _tsv(A / "dados" / "liquor_STX6_cis_1Mb.tsv.gz")
+    TSS = 181_023_121                                   # Ensembl GRCh38, STX6 na fita reversa
+    assert all(abs(int(r["pos38"]) - TSS) <= 1_000_000 for r in larga)
+    assert min(int(r["pos38"]) for r in larga) < TSS - 990_000 < TSS + 990_000 < max(int(r["pos38"]) for r in larga)
+    # este recorte não passou por md5; as linhas em comum com o que passou têm de ser idênticas
+    chave = {(r["pos38"], r["ea"], r["oa"]): (r["beta"], r["se"], r["p"]) for r in larga}
+    conferido = _tsv(A / "dados" / "liquor_STX6_GCST90421275.tsv")
+    for r in conferido:
+        assert chave[(r["pos38"], r["effect_allele"], r["other_allele"])] == (r["beta"], r["standard_error"], r["p_value"])
+    menor = min(larga, key=lambda r: float(r["p"]))
+    lider = next(r for r in larga if r["rsid"] == "rs11586493")
+    assert menor["rsid"] == "rs534102361" and 5e-8 < float(menor["p"]) < float(lider["p"])
+    assert f"{float(menor['p']):.1e}" == "1.4e-07" and f"{float(lider['p']):.1e}" == "1.8e-07"
+    assert abs(int(menor["pos38"]) - int(lider["pos38"])) == 1_755 and "a 1,8 kb do líder" in TEXTO
+    assert len(larga) == 5178 and "5.178 variantes a até 1 Mb do TSS do STX6 é 1,4×10⁻⁷" in TEXTO
+    assert f"0,05/{len(conferido):,} variantes = 3,9×10⁻⁵".replace("1,280", "1.280") in TEXTO
+    assert f"{0.05 / len(conferido):.1e}" == "3.9e-05"
+    artigo = " ".join((RAIZ / "preprint" / "sulfatideo" / "manuscript.md").read_text(encoding="utf-8").split())
+    assert "the smallest p among the 5,178 variants in that region of the same file is 1.4 × 10⁻⁷" in artigo
+    assert "which is why it is absent" not in artigo and "é por isso que a sintaxina-6" not in TEXTO
+
+
+def test_nenhum_nulo_e_descrito_alem_da_tabela(novo):
+    """Correção de dezembro, segunda leva: o texto dizia que nenhum dos quatro chegava perto de 4."""
+    v = novo["soro_viking_GAL3ST1"]
+    assert v["sinal_cis"]["max_abs_z_na_janela_inteira"] == 4.23 and v["sinal_cis"]["rsid_do_max"] == "rs73392169"
+    assert "o de Shetland a **4,23**" in TEXTO and "Nenhum dos quatro chega perto" not in TEXTO
+    linha = next(r for r in _tsv(A / "dados" / "soro_viking_GAL3ST1_GCST90444010.tsv") if r["rsid"] == "rs73392169")
+    n = v["poder_na_variante_mediana_da_janela"]["n_variantes"]
+    assert float(linha["p_value"]) == 3.32e-05 > 0.05 / n and n == 2164 and f"{0.05 / n:.1e}" == "2.3e-05"
+    assert "O p do próprio arquivo é 3,3×10⁻⁵" in TEXTO and "2.164 variantes da janela (2,3×10⁻⁵)" in TEXTO
+    P = v["lider_proteina"]
+    assert round(abs(P["pos37"] - AN.LIDER["gal3st1"]) / 1000) == 69 and "a 69 kb do líder" in TEXTO
+    assert P["z_scjd"] == -0.32 and "z da sCJD −0,32" in TEXTO
+    for c in TODOS[:2] + TODOS[6:]:
+        assert novo[c]["sinal_cis"]["p_do_max"] > 5e-8, c
+    assert novo["plasma_aask_GAL3ST1"]["sinal_cis"]["max_abs_z_na_janela_inteira"] == 3.20
+    pequenos = [c for c in TODOS if c not in ("liquor_STX6", "soro_STX6", "plasma_aask_GAL3ST1")]
+    assert len(pequenos) == 5 and "nos outros cinco fica abaixo de 0,06" in TEXTO
+    assert all(max(novo[c]["pp_H4_por_p12"].values()) < 0.06 for c in pequenos)
+    achado = (RAIZ / "FINDINGS.md").read_text(encoding="utf-8")
+    liq, soro = (f"{novo[c]['pp']['H4']:.3f}" for c in ("liquor_GAL3ST1", "soro_GAL3ST1"))
+    assert f"PP.H4 {liq} in CSF (n = 3,506) and {soro} in serum" in achado
+    site = (RAIZ / "site" / "achados.json").read_text(encoding="utf-8")
+    assert f"PP.H4 {liq} in spinal fluid and {soro} in blood" in site
+    assert f"PP.H4 {liq} no líquor e {soro} no sangue".replace("0.0", "0,0") in site
+    assert f"PP.H4 {liq} no líquor e {soro} no soro".replace("0.0", "0,0") in TEXTO
+    assert "in any of four cohorts (largest" not in achado and "4.23 at a variant with no risk effect" in achado
 
 
 def test_deriva_de_build_nos_numeros_do_texto(novo):
-    """Os percentuais da deriva no relatório saem dos descartes, não de uma estimativa."""
+    """Quantos pares só existem com a coordenada corrigida: os números do texto saem do resumo."""
     frac = {}
     for chave in TODOS:
-        dd = novo[chave]["descartes"]["desvio_de_pos37_nos_pares"]
+        dd = novo[chave]["descartes"]["pares_por_desvio_corrigido"]
         desl = sum(n for o, n in dd.items() if o != "0")
         frac[chave] = (desl, 100 * desl / novo[chave]["n_pares"])
     g = [frac[c] for c in TODOS if novo[c]["locus"] == "gal3st1"]
-    p = [frac[c] for c in TODOS if novo[c]["locus"] == "prnp"]
+    p = [frac[c] for c in ("liquor_PRNP", "soro_PRNP")]
     assert all(frac[c][0] == 0 for c in TODOS if novo[c]["locus"] == "stx6")
-    assert (f"**de {_br(min(x[1] for x in g), 1)}% a {_br(max(x[1] for x in g), 1)}%**" in TEXTO)
+    assert f"de {_br(min(x[1] for x in g), 1)}% a {_br(max(x[1] for x in g), 1)}% dos pares" in TEXTO
     assert f"({min(x[0] for x in g)} a {max(x[0] for x in g)} variantes)" in TEXTO
-    assert f"{_br(min(x[1] for x in p), 1)}% e {_br(max(x[1] for x in p), 1)}%" in TEXTO
-    assert f"({min(x[0] for x in p)} e {max(x[0] for x in p)})" in TEXTO
+    assert f"{_br(p[0][1], 1)}% e {_br(p[1][1], 1)}% dos dois do PRNP ({p[0][0]} e {p[1][0]})" in TEXTO
+    for c in ("liquor_GAL3ST1", "soro_GAL3ST1"):
+        assert _br(novo[c]["pp"]["H4"], 4) in TEXTO, c
+    emendas = (A / "EMENDAS.md").read_text(encoding="utf-8")
+    for c in TODOS:                                     # tabela da emenda 7: certos = usados - errados + perdidos
+        n = f"{novo[c]['n_pares']:,}".replace(",", ".")
+        linha = next(l for l in emendas.splitlines() if l.startswith("|") and f"| {n} |" in l)
+        certos, tol, perd, err = (int(x.replace(".", "")) for x in linha.split("|")[2:6])
+        assert certos == tol - err + perd, c

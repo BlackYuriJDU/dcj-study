@@ -105,3 +105,35 @@ posteriores e a aritmética do poder aguentaram. O que ele achou, e que entrou a
   entrou no relatório e no artigo como a ressalva mais forte contra o resultado positivo;
 - o poder era declarado só a \|z\| ≥ 4 e só na variante líder; o resumo passa a trazer também o poder
   a 5×10⁻⁸ e na variante mediana da janela.
+
+## 7. Coordenada exata no lugar da tolerância, e releitura do próprio texto (29/12/2026)
+
+**O que eu tinha visto:** tudo, inclusive a revisão do item 6. Esta releitura foi minha, antes de
+pedir uma segunda revisão a outra sessão.
+
+A tolerância de 2 pb do item 5 era um remendo ruim. Comparada com a cadeia oficial GRCh38 → GRCh37 do
+Ensembl (`GRCh38_to_GRCh37.chain.gz`, sha256
+`6bee5bfdd6defc0fb2bd388ef51819c32bbfae1d3e7a3345aa5ebbdc3dd492b1`), ela perdia pares bons ao
+descartar como ambíguas variantes que não eram, e aceitava alguns pares errados:
+
+| Arquivo | pares certos | com a tolerância | perdidos | errados |
+|---|---|---|---|---|
+| GAL3ST1 no líquor | 1.212 | 1.193 | 21 | 2 |
+| GAL3ST1 no soro | 1.379 | 1.361 | 19 | 1 |
+| Sintaxina-6 no líquor | 744 | 735 | 9 | 0 |
+| STX6 no soro | 906 | 900 | 6 | 0 |
+| Proteína priônica no líquor | 1.176 | 1.157 | 20 | 1 |
+| PRNP no soro | 1.390 | 1.373 | 17 | 0 |
+| GAL3ST1 no plasma, afro-americanos | 1.114 | 1.098 | 23 | 7 |
+| GAL3ST1 no soro, Shetland | 1.513 | 1.491 | 23 | 1 |
+
+Na janela do STX6 a primeira versão, de posição exata, já tinha os 744 certos: foi a tolerância que
+tirou 9 deles, e o relatório não dizia. Agora `analise.py` recalcula o `pos37` de cada variante pelos
+blocos da cadeia (`dados/liftover_b38_b37.tsv`; a cadeia da UCSC dá a mesma posição em todas as
+variantes) e o par exige posição exata. **Nenhum veredito muda**: STX6 no líquor segue em 0,9795
+(0,9598 e 0,8268 nos outros priores), GAL3ST1 no líquor em 0,0276, no soro de 0,0235 para 0,0234.
+
+A mesma releitura achou erros de texto e uma conclusão que não se sustenta, a do aptâmero do GAL3ST1.
+Estão em `CORRECOES.md`. Entraram também três conferências que antes eram número copiado: a região de
+±1 Mb do TSS do STX6 (`scripts/recorte_por_indice.py`), as associações do catálogo
+(`scripts/consulta_catalogo.py`) e o ABF nas mesmas variantes do `coloc.susie` (`coloc_R.R`).

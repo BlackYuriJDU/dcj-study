@@ -56,7 +56,7 @@ other sulfatide loci: at *UGT8* the imaging signs agree but no imaging signal ca
 eight brain cell types, *GAL3ST1* and *UGT8* are tested only in oligodendrocytes and OPCs/COPs, and
 no eQTL colocalizes with risk, as expected for a missense mechanism [2]. The protein layer, which earlier
 versions of this article left untested, is flat as well: there is no cis signal for *GAL3ST1* protein in
-cerebrospinal fluid or serum (PP.H4 0.028 and 0.024), and the serum file had probability 0.99 of
+cerebrospinal fluid or serum (PP.H4 0.028 and 0.023), and the serum file had probability 0.99 of
 reaching |z| ≥ 4 for an effect of 0.12 SD. That panel is not blind, since in the same cerebrospinal fluid the
 sCJD risk allele at *STX6* goes with more syntaxin-6 (+0.121 SD, z +5.23) and the two signals
 colocalize (PP.H4 0.980).
@@ -317,8 +317,8 @@ versions 1 and 2 of this article said, a serum *GAL3ST1* protein GWAS is public 
 aptamer measurement in 5,353 of 5,368 elderly Icelanders), and so is one in cerebrospinal fluid
 (GCST90427447 [17]: 6,361 proteins in 3,506 samples); the deposit of [2] carries no *GAL3ST1*
 protein result either, so these are the public tests there are. Against risk both are indeterminate.
-There is no cis protein signal in either fluid (largest |z| in the window 3.56 in CSF and 2.84 in
-serum), PP.H4 is 0.028 and 0.024 with the posterior mass on PP.H1 (0.75 and 0.92), and at the risk
+There is no cis protein signal in either file (largest |z| in the window 3.56 in CSF and 2.84 in
+serum), PP.H4 is 0.028 and 0.023 with the posterior mass on PP.H1 (0.75 and 0.92), and at the risk
 lead the effect per risk-raising allele is −0.031 SD (95% CI −0.081 to +0.019) in CSF and −0.023
 (−0.061 to +0.015) in serum, while the same allele raises circulating sulfatide by 0.21 SD. The
 serum file would have reached |z| ≥ 4 for an effect of 0.10 SD with probability 0.86 and for one of
@@ -332,11 +332,10 @@ reflect aptamer binding rather than protein level [16]. The panel is not blind, 
 CSF atlas the sCJD risk allele at *STX6* goes with more syntaxin-6 (+0.121 SD, 95% CI +0.076 to
 +0.167, z +5.23, p = 1.7 × 10⁻⁷), and there risk and protein colocalize (PP.H4 0.980, 0.827 at
 p12 = 10⁻⁶; one credible set per trait by `coloc.susie`, both at the risk lead), which agrees in
-direction with the brain protein result in the deposit of [2] (PP.H4 0.9917 in ROSMAP dorsolateral
-prefrontal cortex). This association is below the threshold its own source study used to call a
-cis-pQTL (p < 5 × 10⁻⁸ within 1 Mb of the transcription start site [17]); it is p = 1.8 × 10⁻⁷, and
-the strongest variant within ±1.5 Mb is 1.4 × 10⁻⁷, which is why it is absent from that study's
-text. It survives a Bonferroni correction within the window tested here, and it is what the
+direction with [2], where genetically raised syntaxin-6 in brain goes with risk (PP.H4 0.9917 in ROSMAP dorsolateral
+prefrontal cortex, from its deposit [15]). This association is below the threshold its own source study used to call a
+cis-pQTL (p < 5 × 10⁻⁸ within 1 Mb of the transcription start site [17]): it is p = 1.8 × 10⁻⁷, and
+the smallest p among the 5,178 variants in that region of the same file is 1.4 × 10⁻⁷. It survives a Bonferroni correction within the window tested here, and it is what the
 pre-registered calibration rule asked for, but it is not a genome-wide-significant pQTL. So the same
 assay platform, in the same fluid and cohort, detects a cis protein effect of 0.12 SD at another sCJD
 locus at this threshold; what it does not detect is one at *GAL3ST1*.

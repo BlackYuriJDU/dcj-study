@@ -703,7 +703,7 @@
       "slug": "stx6-csf-protein",
       "grupo": "stx6",
       "resultado": "The sCJD risk allele at STX6 goes with more syntaxin-6 in cerebrospinal fluid, and the two signals colocalize",
-      "linha_revisada": "9c9d55a75f0891f4",
+      "linha_revisada": "4db7ecdc8ed33a3f",
       "en": {
         "short": "In spinal fluid, the risk difference near STX6 and the amount of the STX6 protein very probably share one origin.",
         "title": "The sCJD risk allele at STX6 goes with more syntaxin-6 in cerebrospinal fluid (3,506 people), and risk and protein level very probably share one signal.",
@@ -723,19 +723,19 @@
       "slug": "gal3st1-protein",
       "grupo": "other-regions",
       "resultado": "The measured GAL3ST1 protein level does not carry the risk signal in cerebrospinal fluid or serum",
-      "linha_revisada": "5bba35be2287d7d4",
+      "linha_revisada": "a74860e2396c0034",
       "en": {
         "short": "The amount of the GAL3ST1 protein in spinal fluid and in blood does not follow the risk difference.",
         "title": "The measured GAL3ST1 protein level does not carry the risk signal in cerebrospinal fluid or serum; the test rules out effects above about 0.10 standard deviations, not smaller ones.",
-        "plain": "GAL3ST1 makes the enzyme that builds sulfatide. We looked for a change in how much of that enzyme is measured in spinal fluid and in blood, in four studies, and found none, while the same DNA difference clearly changes the amount of sulfatide itself. The test was good enough to catch a moderate change and not a small one, so this is undecided rather than a clean no. It fits the idea that the DNA difference changes what the enzyme does rather than how much of it there is.",
-        "number": "PP.H4 0.028 in spinal fluid and 0.024 in blood; effect at the risk variant −0.031 standard deviations (95% CI −0.081 to +0.019)",
+        "plain": "GAL3ST1 makes the enzyme that builds sulfatide. We looked for a change in how much of that enzyme is measured in spinal fluid and in blood, in four studies, and found none that goes with the risk difference, while the same DNA difference clearly changes the amount of sulfatide itself. The test was good enough to catch a moderate change and not a small one, so this is undecided rather than a clean no. It fits the idea that the DNA difference changes what the enzyme does rather than how much of it there is.",
+        "number": "PP.H4 0.028 in spinal fluid and 0.023 in blood; effect at the risk variant −0.031 standard deviations (95% CI −0.081 to +0.019)",
         "caveat": "All four public studies measure this protein with the same kind of aptamer test, so a protein that does not change and a test that cannot see it look alike here. What rules out a moderate change is the range around the measured effect, not the chance of detecting one. The enzyme works inside cells in the brain; what these studies measure is a released form in fluid."
       },
       "pt": {
         "short": "A quantidade da proteína do GAL3ST1 no líquor e no sangue não acompanha a diferença de risco.",
         "title": "O nível medido da proteína GAL3ST1 não carrega o sinal de risco no líquor nem no soro; o teste descarta efeitos acima de cerca de 0,10 desvio-padrão, não menores que isso.",
-        "plain": "O GAL3ST1 fabrica a enzima que monta o sulfatídeo. Procuramos uma mudança na quantidade dessa enzima medida no líquor e no sangue, em quatro estudos, e não achamos nenhuma — enquanto a mesma diferença no DNA muda claramente a quantidade do próprio sulfatídeo. O teste tinha tamanho para pegar uma mudança média, não uma pequena, então isso fica indeciso e não é um não limpo. Combina com a ideia de que a diferença no DNA muda o que a enzima faz, e não quanto dela existe.",
-        "number": "PP.H4 0,028 no líquor e 0,024 no sangue; efeito na variante de risco −0,031 desvio-padrão (IC 95% −0,081 a +0,019)",
+        "plain": "O GAL3ST1 fabrica a enzima que monta o sulfatídeo. Procuramos uma mudança na quantidade dessa enzima medida no líquor e no sangue, em quatro estudos, e não achamos nenhuma que acompanhe a diferença de risco, enquanto a mesma diferença no DNA muda claramente a quantidade do próprio sulfatídeo. O teste tinha tamanho para pegar uma mudança média, não uma pequena, então isso fica indeciso e não é um não limpo. Combina com a ideia de que a diferença no DNA muda o que a enzima faz, e não quanto dela existe.",
+        "number": "PP.H4 0,028 no líquor e 0,023 no sangue; efeito na variante de risco −0,031 desvio-padrão (IC 95% −0,081 a +0,019)",
         "caveat": "Os quatro estudos públicos medem essa proteína com o mesmo tipo de teste de aptâmero, então uma proteína que não muda e um teste que não a enxerga parecem a mesma coisa aqui. Quem descarta uma mudança média é a faixa em torno do efeito medido, não a chance de detectá-la. A enzima trabalha dentro das células, no cérebro; o que esses estudos medem é uma forma liberada no líquido."
       }
     }
