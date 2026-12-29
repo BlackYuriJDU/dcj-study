@@ -4,11 +4,13 @@
 
 > **Atualização de 29/12/2026.** A resposta 2 e a limitação 1 dizem que os dados públicos não identificam a causa da inflação. Um teste posterior, [`../inflacao_gwas/`](../inflacao_gwas/RELATORIO.md), pesa contra a genética comum como causa única: ela exigiria h² de 4,4 na escala observada, e o máximo é 2,68, se a correção do LD estiver certa. Uma [segunda análise](../inflacao_gwas_rota2/RELATORIO.md) concorda. O veredito formal das duas é "indeterminado", e uma parte genética não está excluída. Ele também não encontra o padrão de erro de imputação SNP a SNP, o que enfraquece parte da hipótese da seção 2. Os números abaixo não mudam.
 
+> **Apêndice de Jones 2020, lido em 29/12/2026** ([leitura](../inflacao_gwas/APENDICE_JONES2020.md)). Ele não informa o intercepto. Descreve o uso de prevalência e proporção de casos no SumHer, o que sugere escala de suscetibilidade. O arquivo público só é compatível com a escala observada, mas isso é **inferência nossa**, e não informação dos autores.
+
 ## Resposta curta
 
 1. **A herdabilidade publicada depende de supor zero confundimento.** Jones 2020 relata h²SNP = 0,26. O arquivo público devolve 0,260 quando o intercepto é forçado a 1. Com o intercepto livre, sobra h² = 0,041 (ep 0,040), que não se distingue de zero, e o intercepto é 1,062 (ep 0,009).
 2. **Os dados públicos não dizem o que é essa inflação.** Pode ser confundimento técnico, ou herdabilidade concentrada de forma extrema em SNPs de LD baixo. Gradiente geográfico não é.
-3. **O 0,26 está na escala observada**, com 23% de casos na amostra. Na escala de suscetibilidade, com risco de vida de 1 em 7.000, ele vale 0,097. Se 0,26 já fosse suscetibilidade, o χ² médio seria 1,25, e não 1,08.
+3. **O 0,26 deve estar na escala observada**, com 23% de casos na amostra (inferência pela regra D1; o apêndice sugere o contrário). Na escala de suscetibilidade, com risco de vida de 1 em 7.000, ele vale 0,097. Se 0,26 já fosse suscetibilidade, o χ² médio seria 1,25, e não 1,08.
 4. **Num ensaio de 5 anos com o 1% de maior risco, nem a genética comum perfeita leva o número a 100 mil.** No caso mais favorável do plano são 195 mil participantes, tirados de 19 milhões de pessoas genotipadas. O veredito depende dessas condições: com 10 anos, o mesmo caso cai para 97 mil (seção 4).
 5. **Um valor publicado não bate com o nosso.** Hummerich 2024 obteve h² = 0,18 com LDSC no mesmo GWAS, sem informar o intercepto. Fica em aberto (seção 1).
 6. **Os três loci conhecidos resistem.** Corrigidos pelo intercepto, PRNP, GAL3ST1 e STX6 continuam abaixo de 5×10⁻⁸.
@@ -23,7 +25,7 @@ GCST90001389, 1.032.457 SNPs do HapMap3, χ² médio 1,078, λGC 1,059 no arquiv
 | E3, LDSC, Pan-UKBB EUR | 1,064 (0,008), livre | 0,027 (0,029) |
 | E2, LDSC, 1000G EUR | 1, fixo | 0,222 (0,022) |
 | E4, modelo LDAK-Thin | 1, fixo | 0,260 (0,025) |
-| Publicado: LDAK / GCTA (Jones 2020) | não informado no texto principal | 0,26 (0,014) / 0,24 (0,023) |
+| Publicado: LDAK / GCTA (Jones 2020) | não informado, nem no apêndice | 0,26 (0,014) / 0,24 (0,023) |
 
 Em E1, 80% do excesso de χ² fica no intercepto (IC95% de 58% a 102%, com o χ² médio fixo). Tirar o PRNP, os três loci ou o MHC, subir a MAF para 5%, baixar o corte de χ² ou mudar o número de blocos deixa h² entre 0,038 e 0,052. O modelo LDAK com intercepto livre dá 0,047 (ep 0,037), então a diferença vem do intercepto, e não do modelo.
 
@@ -100,7 +102,7 @@ O veredito não resiste a mudar as condições (emenda 3, posterior). Participan
 
 Com HR 0,7, nenhuma dessas células fica abaixo de 100 mil. Duas ressalvas pesam contra as células favoráveis: o 0,1% do topo exige genotipar de 38 a 573 milhões de pessoas com 65 anos ou mais, e a conta de 10 anos não desconta mortes por outras causas, que são muitas nessa idade. Se vale o E1, o ensaio não chega a 100 mil em nenhuma condição da tabela.
 
-**A mesma conta na escala de suscetibilidade** (risco de vida de 1 em 7.000, sem o códon 129 à parte). Os três loci conhecidos explicam 0,0173 da variância, 0,0159 só do códon 129. Um ensaio de 5 anos no 1% do topo chegaria a 100 mil se um escore explicasse 0,263, e um de 10 anos, 0,141. **Esse 0,263 não se compara com o 0,26 publicado**, que está na escala observada e vale 0,097 aqui (0,18 vale 0,067).
+**A mesma conta na escala de suscetibilidade** (risco de vida de 1 em 7.000, sem o códon 129 à parte). Os três loci conhecidos explicam 0,0173 da variância, 0,0159 só do códon 129. Um ensaio de 5 anos no 1% do topo chegaria a 100 mil se um escore explicasse 0,263, e um de 10 anos, 0,141. **Esse 0,263 não se compara com o 0,26 publicado**, que lemos na escala observada e vale 0,097 aqui (0,18 vale 0,067). Se os autores confirmarem a escala de suscetibilidade, esta conta muda e o ensaio fica no limite dos 100 mil.
 
 **O que muda em relação ao relatório anterior.** O "cerca de 2 vezes" vale para os loci conhecidos. O teto dos SNPs comuns é bem maior, de 4 a 18 vezes. A conclusão sobre o ensaio de 5 anos no 1% do topo se mantém, agora sem a ressalva dos loci por descobrir.
 
@@ -112,13 +114,13 @@ Com HR 0,7, nenhuma dessas células fica abaixo de 100 mil. Duas ressalvas pesam
 2. O LDSC subestima: na simulação com herdabilidade espalhada devolve 0,22 para 0,26, e o IC95% cobre só 70%. O limite superior de E1 (0,119) é, portanto, baixo demais; o veredito de D2 não depende dele, mas a linha dele na tabela de condições, sim.
 3. Só europeus, SNPs comuns e efeitos aditivos, mais o códon 129. Variantes raras e interações ficam fora: é o teto de SNPs comuns, não da genética.
 4. O estimador LDAK foi escrito aqui, com os taggings publicados; o programa original não foi rodado. A coincidência com 0,26 é a única conferência dele.
-5. O apêndice de Jones 2020 não foi lido: a página do PMC não abriu para o programa (captcha). Ele pode informar escala, intercepto e a origem do λ de 1,026. **Leia-o antes de citar este relatório fora daqui.**
+5. O apêndice de Jones 2020 foi lido depois do resultado. Não informa intercepto nem explica o λ de 1,026, e a descrição do SumHer deixa a escala do 0,26 em dúvida. **Pergunte aos autores antes de citar a conversão de escala fora daqui.**
 6. O ensaio herda as aproximações de incidência de `../teto_prevencao/`. O escore perfeito supõe risco proporcional constante depois dos 65 anos.
 7. A comparação com três doenças é descritiva; elas diferem em tamanho, desenho e arquitetura.
 
 ## Próximo teste de maior valor
 
-Perguntar aos autores que intercepto acompanha o h² de 0,18 da tabela S6 de Hummerich 2024. Depois, o intercepto do LDSC num GWAS só de controles, por array, que separa as duas explicações.
+Perguntar aos autores em que escala está o 0,26 e que intercepto acompanha o h² de 0,18 da tabela S6 de Hummerich 2024. Depois, o intercepto do LDSC num GWAS só de controles, por array, que separa as duas explicações.
 
 ## Refazer
 

@@ -11,6 +11,12 @@
 
 ---
 
+## 2026-12-29 — Apêndice de Jones 2020 lido e comparado com a herdabilidade e a inflação
+
+- `research/inflacao_gwas/APENDICE_JONES2020.md`: leitura do apêndice, que não abria por captcha. Nenhuma conclusão cai. Ele não informa intercepto; só 8,6% dos controles usaram o array dos casos; com a composição por país, o teste fica mais contrário à genética sozinha.
+- A escala observada do h² de 0,26 passa a ser chamada de inferência (`CORRECOES.md`). Emendas novas nas três pastas; `FINDINGS.md`, `OPEN_QUESTIONS.md` e os três READMEs acompanham. Nenhum número anterior muda.
+- Aceite: `python -m pytest tests/test_apendice_jones2020.py -q`.
+
 ## 2026-12-29 — A inflação do GWAS da sCJD: técnica ou genética em LD baixo?
 
 - `research/inflacao_gwas/`: teste nas direções (autovetores) do LD, só com dados públicos. A genética sozinha exigiria h² de 4,4 na escala observada (máximo 2,68), se a correção do LD estiver certa. Veredito formal "indeterminado": duas sensibilidades exigidas pelo plano não repetiram o principal, e uma parte genética não está excluída.

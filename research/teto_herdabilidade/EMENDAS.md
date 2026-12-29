@@ -36,3 +36,7 @@
 2. **O 0,18.** Calcular que intercepto fixo daria h² = 0,18 nas nossas somas por bloco, com N total e com N efetivo, e a quantos erros-padrão ele está do estimado. Não repetimos a configuração deles, que não é informada.
 3. **Incerteza dos 80%.** IC95% da parte da inflação no intercepto, com o χ² médio fixo.
 4. **Da análise paralela** entram só a conversão dos três loci para a escala de suscetibilidade e a curva do teto contra a variância explicada. A conclusão dela ("não é estrutural") não entra: partia de não haver h² publicada, o que é falso.
+
+## Emenda 4 (29/12/2026): leitura do apêndice de Jones 2020
+
+**O que já tinha sido visto ao escrever isto:** tudo. A regra D1 do plano declarou "escala observada" e continua cumprida. O apêndice (p. 30) diz que o SumHer recebeu prevalência de 0,0002 e proporção de casos de 0,232, que é a entrada da conversão à suscetibilidade. As duas coisas não combinam. Refiz a conta com esses valores (`../inflacao_gwas/scripts/apendice.py`): a leitura de suscetibilidade exigiria χ² médio de 1,20 a 1,22, e o arquivo tem 1,08. O relatório passa a chamar a escala de inferência. Nenhum número muda.

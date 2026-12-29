@@ -2,6 +2,8 @@
 
 29/12/2026. Rótulo: **extensão**. As regras foram enviadas ao git antes de projetar os z da sCJD ([`PLANO.md`](PLANO.md), commit `05bb0a2`; emenda 1, `9b5894d`). O teste principal e as sensibilidades da seção 3 seguem o plano. A leitura a favor de "técnico" e a seção 4 são **posteriores aos dados** ([`EMENDAS.md`](EMENDAS.md), emenda 2). Sem conferência cega nem revisão humana.
 
+> **Atualização de 29/12/2026.** O apêndice de Jones 2020 foi lido depois deste relatório ([`APENDICE_JONES2020.md`](APENDICE_JONES2020.md)). Nenhuma conclusão cai. Ele não informa intercepto, mostra que só 8,6% dos controles usaram o array dos casos, e a composição por país (79% a 86% de noroeste) deixa o teste mais, e não menos, contrário à genética sozinha.
+
 ## Resposta curta
 
 1. **Veredito formal: "indeterminado".** O teste principal deu "técnico", mas a regra que fixei exigia o mesmo resultado em todas as sensibilidades, e duas não repetiram.
@@ -155,13 +157,13 @@ Hummerich 2024 obteve 0,18 com o LDSC neste GWAS, sem informar o intercepto. Nas
 1. Um só GWAS, só europeus, só sumário.
 2. O LD de referência é do UK Biobank, e a amostra é multinacional. O desajuste é calculado, não observado.
 3. A simulação usa as mesmas 503 pessoas do 1000 Genomas que servem para calcular o desajuste. Ela não testa erro nesse painel; os controles reais testam.
-4. O apêndice de Jones 2020 não foi lido.
+4. O apêndice de Jones 2020 só foi lido depois do resultado (emenda 4). Ele não informa intercepto nem diz se o array entrou como covariável.
 5. Eu esperava "técnico" antes de começar, e isso está escrito no plano.
 6. As duas análises usam o mesmo GWAS e a mesma ideia. Concordar mostra que o resultado não depende de uma calibração; não é replicação em outros dados.
 
 ## Próximo teste
 
-Um GWAS entre os conjuntos de controles, por array, com os dados individuais. Se a inflação de 5,8% aparecer sem nenhum caso, a causa está nos controles.
+Um GWAS entre os conjuntos de controles, por array, com os dados individuais. Se a inflação de 5,8% aparecer sem nenhum caso, a causa está nos controles. O apêndice indica onde: o Framingham e o eMERGE são americanos e usaram arrays diferentes, e só o eMERGE usou o dos casos.
 
 ## Refazer
 
@@ -173,6 +175,7 @@ python -I scripts/testa.py dados/base.npz dados/somas_scjd.npz 17679 resultados/
 python -I scripts/ataques.py dados resultados/ataques.json
 python -I scripts/cortes.py dados resultados/cortes.json
 python -I scripts/figura.py dados resultados resultados/figura1.png
+python -I scripts/apendice.py dados resultados/loci.json ../teto_herdabilidade/resultados/h2.json resultados/apendice.json
 ```
 
 Da fonte: `scripts/prepara.py`, `projeta.py`, `simula.py` e `loci.py`; o uso está no topo de cada um. Entradas com SHA-256 em `dados/sha256_entradas.txt`.

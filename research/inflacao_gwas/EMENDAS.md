@@ -34,3 +34,10 @@ O defeito: eu não medi o poder de cada sensibilidade antes de exigir que todas 
 2. **De onde vem a força do teste.** `scripts/cortes.py` corta em conjunto as faixas baixas, na sCJD e em cinco réplicas de inflação pura e de genética em LD baixo.
 3. **O h² de 0,18** que os autores obtiveram com LDSC: comparar o intercepto que ele exige com a inflação medida pelas duas análises.
 4. **Rota 2:** correções no próprio relatório dela, listadas em `EMENDAS.md` daquela pasta.
+
+## Emenda 4 (29/12/2026): leitura do apêndice de Jones 2020
+
+**O que já tinha sido visto ao escrever isto:** tudo. O apêndice, que não abria por captcha, abriu no site do PMC. A leitura procurou o que derrubasse as conclusões e está em [`APENDICE_JONES2020.md`](APENDICE_JONES2020.md).
+
+1. **Composição da amostra.** O teste principal foi refeito com a composição por país da tabela S1 (`scripts/apendice.py`), em dois extremos: França e Suíça contadas como norte ou como sul. É sensibilidade posterior e não muda o veredito formal.
+2. **Critério do ajuste.** Com 86% de noroeste, o χ² do ajuste livre é 17,4 e passa do limite de 16 da emenda 1. Aquela composição descreve pior os dados do que a tirada das frequências, que continua a principal.

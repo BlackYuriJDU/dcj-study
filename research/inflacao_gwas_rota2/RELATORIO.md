@@ -77,7 +77,7 @@ O rótulo muda com o conjunto de SNPs, e a emenda 3 manda ficar com "indetermina
 
 **A segunda rota discorda em parte.** Pares ainda carregam mais da metade do sinal genético, contra bem menos nas direções baixas, e por isso separam pior: o intervalo dela contém tanto 1 quanto 1,046. Acima de r² 0,6 ela não é confiável, porque a ELA cai abaixo de 1. É a principal razão para não descartar uma parte genética.
 
-**A ELA tem explicação conferida.** Se os dois GWAS compartilharem controles, o P3 cruzado dá negativo. O tamanho do efeito implica cerca de 5,2 mil controles em comum e prevê correlação de 0,045 entre os z; a medida é 0,047 (ep 0,003). Não conferi a lista de coortes.
+**A ELA tem explicação conferida.** Se os dois GWAS compartilharem controles, o P3 cruzado dá negativo. O tamanho do efeito implica cerca de 5,2 mil controles em comum e prevê correlação de 0,045 entre os z; a medida é 0,047 (ep 0,003). **Conferido depois (emenda 5):** o apêndice de Jones 2020 lista 5.020 controles do WTCCC2, e Nicolas 2018 usa 5.663 britânicos do WTCCC. O consórcio e o tamanho batem; não sei se são as mesmas pessoas.
 
 **Outra saída para o P3:** casos imputados pior que os controles. Precisaria de uma diferença de 10 pontos na qualidade, e o resultado é igual nos SNPs tipados no array dos casos.
 
@@ -115,7 +115,7 @@ Em GCST90435377 e GCST90435378, o beta se refere ao alelo menor, qualquer que se
 
 1. Só sumário público. Os cinco GWAS de controle ficam 0% a 5% abaixo de 1 nas direções baixas: o LD de referência não é o dos estudos. Esse erro é do tamanho do efeito, e o intervalo de a não o inclui por inteiro.
 2. A calibração usa em grande parte os mesmos casos, mas os controles da sCJD têm LD própria, que nada aqui calibra.
-3. O apêndice de Jones 2020 (lista dos controles, QQ) não abriu (captcha). Os métodos foram lidos no preprint.
+3. O apêndice de Jones 2020 só foi lido depois do resultado ([leitura](../inflacao_gwas/APENDICE_JONES2020.md)). Só 8,6% dos controles usaram o array dos casos, o que combina com um desvio do lado dos controles, sem prová-lo.
 4. P2, P3 e as direções baixas foram interpretados depois de vistos. O P3 não estava na regra do veredito.
 5. A busca por análise anterior desta inflação não achou nada; isso não prova que não exista.
 

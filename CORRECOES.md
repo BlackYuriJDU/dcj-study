@@ -539,3 +539,11 @@ palindrômicas) entraram depois da v0.5.3, e o artigo ainda era rascunho.
 - **Simulação do relatório anterior.** A arquitetura ∝ 1/LD foi simulada com SNPs causais só entre os do HapMap3, e bastava h² observada de 0,37 para imitar o intercepto. Com causais entre 10 milhões de SNPs, precisa de 1,8 (rota 2). Os números daquela simulação continuam certos para o que ela simulou.
 - **Arquivos de terceiros.** GCST90435377 e GCST90435378 trazem o beta do alelo menor, e não do `effect_allele`. Nenhum relatório anterior do repositório os usa.
 - Testes: `tests/test_inflacao_gwas.py`, `tests/test_inflacao_gwas_rota2.py`.
+
+## Apêndice de Jones 2020: a escala do 0,26 era inferência, e não fato (2026-12-29)
+
+- **O que estava escrito.** `research/teto_herdabilidade/RELATORIO.md` afirmava que o h² publicado de 0,26 "está na escala observada", sem ter lido o apêndice.
+- **O que o apêndice diz.** O SumHer recebeu prevalência de 0,0002 e proporção de casos de 0,232, a entrada da conversão à escala de suscetibilidade.
+- **O que muda.** A escala passa a ser chamada de inferência. O arquivo público só é compatível com a observada (χ² médio de 1,08, contra 1,20 a 1,22 na outra leitura), mas só os autores podem confirmar.
+- **"404 finlandeses".** O plano da rota 2 repetiu o texto dos autores; o painel do SumHer é de 404 europeus **não** finlandeses. O plano está congelado; a correção está na emenda 5.
+- **O que não muda.** Nenhum número, nenhum veredito. A leitura completa está em `research/inflacao_gwas/APENDICE_JONES2020.md`. Teste: `tests/test_apendice_jones2020.py`.

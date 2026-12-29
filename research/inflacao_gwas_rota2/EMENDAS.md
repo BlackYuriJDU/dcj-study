@@ -44,3 +44,10 @@
 **Entradas do item 5** (só o começo de cada arquivo, por `curl -r`): `ALL.chr1.phase3_shapeit2_mvncall_integrated_v5a.20130502.genotypes.vcf.gz` do NCBI, 260000001 bytes, SHA-256 `157662f2993a33939e97f04dfd8e0943f14f958312b5527f1e668579f7aee15e`; GCST90435377.tsv, 30000000 bytes, `8edb222627dc09ae5d955f26486d96782d9824627f9e92d937bcf1ad6101505e`; GCST90435378.tsv, 15000001 bytes, `be4674683de9745b48d6dac9ee5bd200d66bc8c9ed86c8643e021a378210e39d`; painel do 1000 Genomas, `b4023dc6ee2d62ee89c8d4d347db4d348e65518d66d346574cdae7a4bbd76858`.
 
 **Resultado do item 5:** a regra não foi cumprida pela letra (97,0% e 92,4% sem a correção, e ela pedia menos de 90%). O relatório diz isso e explica por que o achado foi mantido.
+
+## Emenda 5 (29/12/2026): leitura do apêndice de Jones 2020
+
+**O que já tinha sido visto ao escrever isto:** tudo. A leitura completa está em [`../inflacao_gwas/APENDICE_JONES2020.md`](../inflacao_gwas/APENDICE_JONES2020.md). O veredito não muda.
+
+1. **"404 finlandeses" no plano.** O plano repetiu o que os autores escrevem. O 1000 Genomas não tem tantos finlandeses, e o artigo do SumHer (Speed e Balding 2019) usa 404 europeus **não** finlandeses. O provável erro é do apêndice. O plano está congelado e não foi editado.
+2. **Controles da ELA.** A lista de coortes foi conferida e combina com a previsão desta análise (5,2 mil em comum).
