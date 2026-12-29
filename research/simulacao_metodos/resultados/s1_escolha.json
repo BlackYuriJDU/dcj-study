@@ -1,0 +1,13 @@
+{
+ "escolhida": {
+  "verificacoes": [
+   "V1",
+   "V3",
+   "V6"
+  ],
+  "n": 1600,
+  "regioes": 9600,
+  "baterias": 100
+ },
+ "aceitas": 26
+}

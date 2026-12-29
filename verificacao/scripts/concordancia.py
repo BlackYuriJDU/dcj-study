@@ -18,11 +18,13 @@ O pacote 07 lê f_kh.tsv, f_kh_diag_alelos.tsv, f_kh_interacao.tsv, f_poder_kh.t
   - verificacao/08-stx6-tipos-celulares/resultados/resultados_coloc.csv  x  research/onda2_stx6_tipos_celulares/resultado_n192.tsv (PR #63)
   - verificacao/09-poder-preclinico/resultados/*.csv  x  research/poder_preclinico/resultados/poder.json (PR #42)
   - verificacao/10-sulfatideo-gal3st1/resultados/*.csv  x  research/sulfatideo_gal3st1/resultados/{reanalise.json,coloc_susie.tsv}
+  - verificacao/11-simulacao-metodos/resultados/*.csv  x  GABARITO.md da pasta (PR #97; o gabarito vem de research/simulacao_metodos/resultados/)
 Sai com código 1 se algum valor passar da tolerância declarada no gabarito.
 """
 import csv
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -566,6 +568,84 @@ print(f"\nDois valores do gabarito ficaram fora da tolerância, e a comparação
       f"porque o beta do cérebro não está em desvios-padrão (o desvio-padrão implícito é {nosso_cer['dp_implicito']:.2f}). "
       f"No segundo sinal do sulfatídeo, o gabarito dizia razão de Wald {gab:.2f} e a conferência deu {float(w10['wald2']):.2f}, porque ela ajusta um sinal "
       "pelo outro e o gabarito não ajustava; as duas contas estão certas, e o repositório agora dá as duas. Nenhuma conclusão muda (`CORRECOES.md`).")
+
+# ---------------------------------------------------------------- pacote 11 (simulação de métodos)
+D11 = V / "11-simulacao-metodos"
+n11 = 0
+
+
+def csv11(nome):
+    with open(D11 / "resultados" / nome, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def l11(nome, nosso, deles, tol):
+    global n11
+    n11 += 1
+    print(linha(nome, nosso, deles, tol))
+
+
+def tol11(p, n, q, m):
+    """Tolerância do gabarito para proporções: 1,96 erro-padrão da diferença + 1 ponto percentual."""
+    return round(1.96 * math.sqrt(p * (1 - p) / n + q * (1 - q) / m) + 0.01, 4)
+
+
+def num11(s):
+    return float(s.split(" ")[0].replace("−", "-").replace(",", "."))
+
+
+def tab11(texto):
+    """Linhas de dados da primeira tabela Markdown do trecho."""
+    t = re.search(r"(?:^\|.*\n)+", texto, flags=re.M).group()
+    return [[c.strip() for c in x.strip("| ").split("|")] for x in t.splitlines()[2:]]
+
+
+FX11 = {"0": "[0;0.01)", "0,2": "[0.15;0.25)", "0,5": "[0.45;0.55)", "0,8": "[0.75;0.85)", "0,95": "[0.93;0.97)"}
+
+
+def caso11(c):
+    return ("H4", "") if c == "H4" else ("H3", FX11[c.split("r² ")[1]])
+
+
+g11 = dict((s[0], s) for s in re.split(r"^## Prompt ", (D11 / "GABARITO.md").read_text(encoding="utf-8"), flags=re.M)[1:])
+print("\n## 11 · Simulação de métodos: coloc.abf e coloc.susie com verdade conhecida (fase 1)\n")
+print("Dados 100% sintéticos; fala do método. As sementes e o código são diferentes, então a tolerância é a do gabarito: "
+      "1,96 erro-padrão da diferença mais 1 ponto nas proporções (2.000 ou 650 regiões aqui, 10.000 ou 5.000 na conferência).\n")
+print(CAB)
+d11 = {(float(r["p12"]), r["lambda1"], r["caso"], r["faixa_r2"]): r for r in csv11("p1_abf.csv")}
+for p12, trecho in zip((1e-5, 1e-6), g11["1"].split("\np12 = ")[1:]):
+    for c in tab11(trecho):
+        r = d11[(p12, c[0], *caso11(c[1]))]
+        for k, col in ((2, "08"), (3, "09")):
+            p, q = num11(c[k]) / 100, float(r[f"freq_{col}"])
+            l11(f"coloc.abf p12={p12:g}, λ {c[0]}, {c[1]}: PP.H4 > 0,{col[1]}", p, q, tol11(p, 2000, q, int(r["n"])))
+d11 = {(r["lambda1"], r["caso"], r["faixa_r2"]): r for r in csv11("p2_susie.csv")}
+for c in tab11(g11["2"]):
+    r = d11[(c[0], *caso11(c[1]))]
+    for k, col in enumerate(("susie_08", "susie_09", "abf_08", "abf_09", "conjunto_nos_dois"), 2):
+        p, q = num11(c[k]) / 100, float(r[col])
+        l11(f"λ {c[0]}, {c[1]}: {col}", p, q, tol11(p, 650, q, int(r["n"])))
+    nossa, dela = num11(c[7]) / 100, float(r["dif_08"])
+    if (c[0] == "6" and not (nossa < 0 and dela < 0 and 0.5 < dela / nossa < 2)) or (c[0] == "8" and abs(dela) > 0.01):
+        falhas.append(f"11: diferença entre os métodos, λ {c[0]}, {c[1]}")
+c11 = {m: [r for r in csv11("p3_calibracao.csv") if float(r["p12_mistura"]) == m] for m in (1e-5, 1e-6)}
+erro11 = [abs(float(r["fracao_h4"]) - float(r["pp_h4_medio"])) for r in c11[1e-5]
+          if (float(r["ic_sup"]) - float(r["ic_inf"])) / 2 <= 0.05]
+if len(erro11) != 10 or max(erro11) > 0.05:
+    falhas.append("11: calibração sob o próprio prior")
+ult11 = tab11(g11["3"].split("\n(b) mistura")[1])[-1]
+l11("p12 verdadeiro 10 vezes menor, última faixa: fração H4", num11(ult11[1]), float(c11[1e-6][-1]["fracao_h4"]), 0.06)
+d11 = {(r["erro"], r["caso"]): r for r in csv11("p4_erros.csv")}
+for c in tab11(g11["4"]):
+    for k, h in ((1, "H4"), (3, "H3")):
+        r, m = d11[c[0], h], num11(c[k])
+        l11(f"erro {c[0]}, {h}: mediana de Δ PP.H4", m, float(r["delta_mediana"]), 0.08 if abs(m) > 0.05 else 0.03)
+        l11(f"erro {c[0]}, {h}: fração com mudança > 0,01", num11(c[k + 1]), float(r["fracao_acima_001"]), 0.06)
+if n11 != 133:
+    falhas.append(f"11: esperava 133 comparações, houve {n11}")
+print(f"\nCalibração com o p12 certo: as {len(erro11)} faixas da conferência têm precisão para julgar, e a maior distância entre "
+      f"PP.H4 médio e fração H4 é {max(erro11):.3f} (tolerância 0,05). A diferença entre os métodos tem o mesmo sinal e a mesma ordem de grandeza. "
+      "Os prompts 4.2 e 5 são abertos e foram julgados por leitura (`verificacao/README.md`).")
 
 print("\n## Resultado\n")
 if falhas:

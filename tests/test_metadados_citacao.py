@@ -139,7 +139,9 @@ def test_zenodo_descreve_a_versao_que_sai():
 
 def test_contagem_de_conferencias_cegas():
     """READMEs, FINDINGS, REVIEW e o índice de verificacao/ dizem quantas conferências cegas já voltaram com resultado."""
-    n = sum(1 for p in (BASE / "verificacao").glob("[0-9][0-9]-*") if (p / "resultados").is_dir())
+    # pacote preparado e ainda não rodado tem resultados/ só com o .gitkeep: não conta
+    n = sum(1 for p in (BASE / "verificacao").glob("[0-9][0-9]-*")
+            if any(a.name != ".gitkeep" for a in (p / "resultados").glob("*")))
     en, pt, es = {8: ("eight", "oito", "ocho"), 9: ("nine", "nove", "nueve"), 10: ("ten", "dez", "diez")}[n]
     for arquivo, frase in (
         ("README.md", f"{en} analyses were re-implemented blind"),

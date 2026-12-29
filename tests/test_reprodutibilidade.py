@@ -125,7 +125,8 @@ def _imports_externos():
     stdlib = set(sys.stdlib_module_names)
     locais = {p.stem for d in ("pipeline/lib", "pipeline/scripts", "tests",
                                "research/onda2_stx6/nota",
-                               "research/onda2_stx6_tipos_celulares/scripts")
+                               "research/onda2_stx6_tipos_celulares/scripts",
+                               "research/simulacao_metodos/scripts")
               for p in (BASE / d).glob("*.py")}
     achados = set()
     for d in ("pipeline/lib", "pipeline/scripts", "tests"):

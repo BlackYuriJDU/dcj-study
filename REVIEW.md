@@ -4,7 +4,7 @@ Thank you for looking. Each result is meant to take 30 to 60 minutes. Partial re
 
 **Author.** Arthur Araújo da Silva, Independent Researcher, Brazil ([ORCID 0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)). No funding.
 
-**Use of AI.** Most code and text were written with AI assistance (Claude, Anthropic). The author directed the work and reviewed the outputs. Numbers are checked against R `coloc` 5.2.3, SciPy and statsmodels in the test suite (`make test`); the SuSiE-RSS code was checked once against susieR 0.14.2 outside that suite (PR #28); and nine analyses were re-implemented blind by a second AI system ([`verificacao/`](verificacao/)). No human with statistical-genetics training has reviewed this yet. That is why we are asking you.
+**Use of AI.** Most code and text were written with AI assistance (Claude, Anthropic). The author directed the work and reviewed the outputs. Numbers are checked against R `coloc` 5.2.3, SciPy and statsmodels in the test suite (`make test`); the SuSiE-RSS code was checked once against susieR 0.14.2 outside that suite (PR #28); and ten analyses were re-implemented blind by a second AI system ([`verificacao/`](verificacao/)). No human with statistical-genetics training has reviewed this yet. That is why we are asking you.
 
 ## The three results
 
