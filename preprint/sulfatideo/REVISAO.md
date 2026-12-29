@@ -132,3 +132,15 @@ A revisão acima fica como foi escrita. O que mudou depois:
   O teste do item deixou de comparar frases fixas: `test_ressalva_de_ld_alto_do_item_7` recalcula o r²
   do painel, lê as taxas de `resumo.json` e monta as frases, como manda o CLAUDE.md. Conferido que ele
   quebra quando qualquer um dos números do texto muda.
+- **Correção da seção 3.7, ainda em 29/12, antes do depósito.** A frase "No *GAL3ST1* protein QTL is
+  available, so that layer is untested" está errada na primeira metade, e está assim nas versões 1 e 2,
+  que já estão no Zenodo. Existe GWAS público da proteína GAL3ST1 no soro: Gudjonsson 2022
+  (doi:10.1038/s41467-021-27850-z, PMID 35078996), GWAS Catalog GCST90090264, 5.353 islandeses,
+  GRCh37, medida por aptâmero. Conferido no arquivo de metadados do próprio catálogo
+  (`GCST90090264_buildGRCh37.tsv-meta.yaml`, no FTP do EBI) e no texto do artigo em PMC, não só no
+  que outra sessão relatou. O que continua certo: a camada da proteína segue sem teste neste
+  trabalho, e o depósito de Küçükali 2025 não traz proteína de GAL3ST1 (só STX6 e PRNP têm linha de
+  pQTL em `research/comparacao_kucukali_2025/dados/deposito_loci.tsv`). A seção 3.7 passa a dizer
+  isso, com a ressalva de que a líder é uma variante que troca aminoácido e, nessa plataforma, um
+  sinal cis assim pode ser do aptâmero. Entram a referência 16 e um deslocamento de numeração: a
+  antiga 16 vira 17, a simulação vira 18 e o arquivo do projeto vira 19.
