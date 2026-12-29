@@ -11,6 +11,29 @@
 
 ---
 
+## 2026-12-29 — Apêndice de Jones 2020 lido e comparado com a herdabilidade e a inflação
+
+- `research/inflacao_gwas/APENDICE_JONES2020.md`: leitura do apêndice, que não abria por captcha. Nenhuma conclusão cai. Ele não informa intercepto; só 8,6% dos controles usaram o array dos casos; com a composição por país, o teste fica mais contrário à genética sozinha.
+- A escala observada do h² de 0,26 passa a ser chamada de inferência (`CORRECOES.md`). Emendas novas nas três pastas; `FINDINGS.md`, `OPEN_QUESTIONS.md` e os três READMEs acompanham. Nenhum número anterior muda.
+- Aceite: `python -m pytest tests/test_apendice_jones2020.py -q`.
+
+## 2026-12-29 — A inflação do GWAS da sCJD: técnica ou genética em LD baixo?
+
+- `research/inflacao_gwas/`: teste nas direções (autovetores) do LD, só com dados públicos. A genética sozinha exigiria h² de 4,4 na escala observada (máximo 2,68), se a correção do LD estiver certa. Veredito formal "indeterminado": duas sensibilidades exigidas pelo plano não repetiram o principal, e uma parte genética não está excluída.
+- `research/inflacao_gwas_rota2/`: segunda análise da mesma pergunta, em paralelo e com outra calibração: inflação de 1,046 (IC95% 1,018 a 1,074), também "indeterminado".
+- Revisão conjunta (emendas 3 e 4): de onde vem a força do teste (`scripts/cortes.py`), o h² de 0,18 dos autores e a conferência do sinal trocado em GCST90435377 e GCST90435378 (`scripts/confere_sinal.py`).
+- PRNP, GAL3ST1 e STX6 seguem abaixo de 5×10⁻⁸ corrigidos; p < 10⁻⁵ cai de 213 para 145 variantes.
+- Atualiza `research/teto_herdabilidade/RELATORIO.md` (nota datada, números intactos), `FINDINGS.md`, `OPEN_QUESTIONS.md` (item 10), `CORRECOES.md` e `research/README.md`. Nenhum número anterior muda.
+- Aceite: `python -m pytest tests/test_inflacao_gwas.py tests/test_inflacao_gwas_rota2.py -q`.
+
+## 2026-12-28 — Herdabilidade da sCJD: intercepto, escala e teto dos SNPs comuns
+
+- `research/teto_herdabilidade/`: LDSC próprio (igual ao pacote oficial) e modelo LDAK-Thin no GCST90001389. O h² publicado (0,26) só sai com intercepto fixo em 1; livre, é 0,041 (ep 0,040). A causa da inflação fica em aberto.
+- O teto com genética comum perfeita: 195 mil participantes no caso mais favorável do plano (5 anos, 1% do topo). O veredito depende do desenho: 97 mil com 10 anos. Trata a ressalva "não limitam" de `research/teto_prevencao/`, que recebeu a atualização nas duas línguas.
+- Revisão (emenda 3, `scripts/revisao.py`): condições do veredito, IC dos 80%, escala de suscetibilidade dos três loci e o h² de 0,18 que os autores obtiveram com LDSC (Hummerich 2024, tabela S6), que não bate com o nosso e fica em aberto.
+- `FINDINGS.md`, `OPEN_QUESTIONS.md` (item 10), `research/README.md` e os três READMEs. Nenhum número anterior muda.
+- Aceite: `python -m pytest tests/test_teto_herdabilidade.py -q`.
+
 ## 2026-12-29 — Artigo do sulfatídeo, versões 2 e 3
 
 - **Versão 2** (que estava só na branch): entra `Correspondence: arthur@lithofoundation.org`, que a

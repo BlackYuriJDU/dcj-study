@@ -1,0 +1,67 @@
+{
+ "casos": 4107,
+ "controles": 13582,
+ "controles_no_array_dos_casos": 1163,
+ "fracao_no_array_dos_casos": 0.08562803710793697,
+ "casos_sem_controle_do_pais": 154,
+ "reino_unido": {
+  "casos": 0.21816411005600195,
+  "controles": 0.36960683257252247
+ },
+ "composicao": {
+  "país = grupo": {
+   "mistura": [
+    0.8625134264232008,
+    0.0,
+    0.07891910226694555,
+    0.05856747130985358
+   ],
+   "h2min": 6.0693359375,
+   "c_so_c": 0.06570405930944673,
+   "theta": 1.25,
+   "chi2_livre": 17.447037829690743,
+   "ganho_genetica": 3.7619771013498955,
+   "veredito": "técnico"
+  },
+  "França e Suíça como sul": {
+   "mistura": [
+    0.7880603765051727,
+    0.0,
+    0.0844592684719317,
+    0.1274803550228956
+   ],
+   "h2min": 5.537109375,
+   "c_so_c": 0.06418628423804328,
+   "theta": 1.1,
+   "chi2_livre": 15.983440253320824,
+   "ganho_genetica": 3.7019795995478244,
+   "veredito": "técnico"
+  }
+ },
+ "escala": {
+  "fator": 0.3907323040382809,
+  "LDAK": {
+   "publicado": 0.26,
+   "nosso_observado": 0.260379114468656,
+   "observado_se_publicado_fosse_suscetibilidade": 0.6654172109980628,
+   "chi2_medio_exigido": 1.1996854720855896,
+   "chi2_medio_do_arquivo": 1.0781373332918687
+  },
+  "GCTA": {
+   "publicado": 0.24,
+   "nosso_observado": 0.22178881348742174,
+   "observado_se_publicado_fosse_suscetibilidade": 0.6142312716905195,
+   "chi2_medio_exigido": 1.2154365280478006,
+   "chi2_medio_do_arquivo": 1.0777905882357062
+  }
+ },
+ "qq": {
+  "arquivo": {
+   "observado 5": 4.471958813927504,
+   "observado 3": 2.7727034515886975
+  },
+  "se_lambda_1_026": {
+   "observado 3": 2.9355863776841384
+  }
+ }
+}
