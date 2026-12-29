@@ -9,10 +9,10 @@ def git(*a):
     return subprocess.run(["git", "-C", raiz, *a], capture_output=True, text=True, check=True).stdout
 
 arquivos = []
-for linha in git("diff", "--cached", "--name-status").splitlines():
+for linha in git("diff", "--cached", "--no-renames", "--name-status").splitlines():
     st, nome = linha.split("\t")
-    p = git("diff", "--cached", "--", nome)
-    a = {"filename": nome, "status": {"A": "added", "M": "modified"}[st]}
+    p = git("diff", "--cached", "--no-renames", "--", nome)
+    a = {"filename": nome, "status": {"A": "added", "M": "modified", "D": "removed"}[st]}
     i = p.find("\n@@")
     if i >= 0:
         a["patch"] = p[i + 1:].rstrip("\n")
@@ -39,5 +39,5 @@ for i, lote in enumerate(lotes, 1):
                                           {x["filename"]: x.get("patch") for x in arquivos}, "nada legivel")
     todos += a; desc += d; falhas += f
 json.dump({"achados": todos, "descartados": desc, "falhas": falhas, "bruto": bruto,
-           "contexto": sum(len(t) for l in lotes for _, t in l)}, open(saida, "w"), ensure_ascii=False)
+           "fora": sobra, "corte": corte, "contexto": sum(len(t) for l in lotes for _, t in l)}, open(saida, "w"), ensure_ascii=False)
 print(saida, "achados", len(todos), "descartados", desc, "falhas", falhas, flush=True)
