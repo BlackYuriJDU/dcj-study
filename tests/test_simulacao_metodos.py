@@ -153,7 +153,9 @@ def test_calibracao_sob_o_prior(res, rel):
     pr = res["abf_prior"]
     iguais = [pr[f"{n}|metodo={p}|verdade={p}"] for n in (2156, 4000) for p in ("1e5", "5e6", "1e6")]
     assert all(c["calibrado"] for c in iguais)
-    assert f"fração realmente H4 foi {max(c['maior_dif'] for c in iguais):.3f}".replace(".", ",") in rel
+    maior = f"{max(c['maior_dif'] for c in iguais):.3f}".replace(".", ",")
+    todas = f"{max(abs(b['previsto'] - b['observado']) for c in iguais for b in c['bins']):.3f}".replace(".", ",")
+    assert f"nas faixas com precisão para julgar, foi {maior} (limite 0,05). Contando as inconclusivas, chega a {todas}" in rel
     prec, inc = sum(c["precisas"] for c in iguais), sum(c["inconclusivas"] for c in iguais)
     assert f"Das {prec + inc} faixas" in rel and f"{prec} têm precisão para julgar; **{inc} são inconclusivas**" in rel
     err = [pr[f"{n}|metodo=1e5|verdade=1e6"] for n in (2156, 4000)]
@@ -358,7 +360,14 @@ def test_s3_no_relatorio(res2, rel):
     for c in s3["celulas"]:
         assert not c["contra_verdadeira"]["p80"]["relevante"]
         dif[c["painel"]] = max(dif[c["painel"]], abs(c["contra_verdadeira"]["p80"]["dif"]))
-    assert max(dif, key=dif.get) == 100 and f"é de {pct(dif[100]).rstrip('%')} ponto, com 100 pessoas" in rel
+    assert max(dif, key=dif.get) == 100 and f"a maior é de {pct(dif[100])} ponto, com 100 pessoas" in rel
+    pior, p503 = (max((c for c in s3["celulas"] if c["painel"] == p), key=lambda c: c["contra_verdadeira"]["muda_classe"]["x"])
+                  for p in (100, 503))
+    m, m503 = (c["contra_verdadeira"]["muda_classe"] for c in (pior, p503))
+    assert (pior["hip"], pior["cfg"]) == (4, 2)
+    assert f"até {m['x']} de 650 regiões trocam de classe ({pct(m['taxa'])}%, eQTL forte e mesma causal)" in rel
+    assert f"o PP.H4 muda cerca de {pior['contra_verdadeira']['delta_abs_p95']:.2f} ou mais".replace(".", ",").replace("PP,H4", "PP.H4") in rel
+    assert f"são no máximo {m503['x']} de 650 ({pct(m503['taxa'])}%)" in rel
     dg = {(c["painel"], c["cfg"], c["hip"], q): x["diagnostico"]["prob_maior"] for c in s3["celulas"]
           for q, x in c["tracos"].items() if "diagnostico" in x}
 
@@ -379,12 +388,17 @@ def test_s4_no_relatorio(res2, rel):
     ordem = [("susie", v) for v in ("gwas_ef", "eqtl_meio", "eqtl_dobro")]
     ordem += [("abf", v) for v in ("gwas_ef_phi", "gwas_total_05", "eqtl_meio", "eqtl_dobro")]
     assert len(linhas) == len(ordem)
+    nomes = {"susie": "`coloc.susie`", "abf": "`coloc.abf`, EP reconstruído", "gwas_ef": "GWAS: efetivo (12.618)",
+             "gwas_ef_phi": "GWAS: efetivo, com φ real", "gwas_total_05": "GWAS: total, com φ = 0,5",
+             "eqtl_meio": "eQTL: metade (2.000)", "eqtl_dobro": "eQTL: dobro (8.000)"}
     for ln, (m, v) in zip(linhas, ordem):
+        assert ln[0] == f"| {nomes[m]}" and ln[1].startswith(nomes[v])
         cs = [c for c in s4["celulas"] if (c["metodo"], c["n_errado"]) == (m, v)]
         pior = [pct(max(c["muda"]["taxa"] for c in cs if c["extra"] == e)) for e in (False, True)]
         assert ln[2:] == [f"{pior[0]}%", f"{pior[1]}% |"]
     pior = max(c["muda"]["taxa"] for c in s4["celulas"])
     assert f"No pior caso, {pct(pior)}% das regiões mudam de classe" in rel
+    assert f"no máximo {max(c['muda']['x'] for c in s4['celulas'])} de 650 regiões, abaixo do limite de 5%" in rel
     assert max(c["delta_abs_p95"] for c in s4["celulas"]) < 0.06
     salto = [r for r in tsv("s4_n.tsv") for v in ("eqtl_meio", "eqtl_dobro")
              if abs(float(r[f"susie_{v}_h4"] or 0) - float(r["susie_certo_h4"] or 0)) > 0.05]
@@ -429,10 +443,31 @@ def test_resumo_em_ingles_e_artigo_trazem_os_numeros_das_tabelas(res, res2):
     alto = p(max(cel[h, 503]["dois_ou_falha"]["ic"][1] for h in (4, 3)))
     p42 = next(c for c in res["abf_grade"]["poder"]["1e5"] if (c["l1"], c["l2"], c["n2"]) == (4, 4, 2156))["p80"]
     rele = [c for c in res["susie"]["celulas"] if c["5e6"]["pareada_80"]["relevante"]]
-    for frase in (f"For `coloc.susie` the largest was {sus}%", f"P(PP.H4 > 0.8) was {dif} points",
+    s3, s4 = res2["s3"]["celulas"], res2["s4"]["celulas"]
+    troca = {k: max(c["contra_verdadeira"]["muda_classe"]["x"] for c in s3 if c["painel"] == k) for k in (100, 503)}
+    p95 = max(c["contra_verdadeira"]["delta_abs_p95"] for c in s3 if c["painel"] == 100)
+    salto = [r for r in tsv("s4_n.tsv") for v in ("eqtl_meio", "eqtl_dobro")
+             if (r["susie_certo_cs1"], r["susie_certo_cs2"]) != (r[f"susie_{v}_cs1"], r[f"susie_{v}_cs2"])
+             and abs(float(r[f"susie_{v}_h4"] or 0) - float(r["susie_certo_h4"] or 0)) > 0.05]
+    grande = max(c["delta_abs_max"] for c in s4 if c["metodo"] == "susie")
+    iguais = [res["abf_prior"][f"{n}|metodo={q}|verdade={q}"] for n in (2156, 4000) for q in ("1e5", "5e6", "1e6")]
+    prec, inc = sum(c["precisas"] for c in iguais), sum(c["inconclusivas"] for c in iguais)
+    dif_prec = max(c["maior_dif"] for c in iguais)
+    dif_todas = max(abs(b["previsto"] - b["observado"]) for c in iguais for b in c["bins"])
+    o = tsv("oraculo_r_fase2.tsv")
+    regioes = {tuple(r["caso"].split("_")[:5]) for r in o}
+    assert f"passes all {res2['s3']['criterio']['503']['julgadas']} checks" in en
+    assert f"up to {troca[100]} of 650 switch class" in en and f"among those bins {dif_prec:.3f}; {inc} of {prec + inc} bins" in en
+    assert max(c["delta_abs_p95"] for c in s4) < 0.06
+    for frase in (f"in {len(salto)} regions the wrong eQTL n made a credible set appear or vanish, and PP.H4 changed by up to "
+                  f"{grande:.2f}", f"up to {troca[100]} of 650 regions switched class", f"changed by about {p95:.2f} or more",
+                  f"at most {troca[503]} of 650 switched", f"among the {prec} of {prec + inc} bins precise enough to judge, was "
+                  f"{dif_prec:.3f}. The other {inc} were inconclusive, with gaps up to {dif_todas:.3f}",
+                  f"All {len(o)} comparisons with R for S3 and S4, across {len(regioes)} simulated regions", "95% of regions moved by less than 0.06",
+                  f"For `coloc.susie` the largest was {sus}%", f"P(PP.H4 > 0.8) was {dif} points",
                   f"was already {alto}% against a limit of 5%", f"passed 0.8 in {p(p42['taxa'])}% of regions",
                   f"in {a['1e5']['falhas']} of {a['1e5']['celulas']} cells for `coloc.abf` and {s['falhas']} of {s['celulas']}",
-                  f"in {len(rele)} of {len(res['susie']['celulas'])} cells", "82.5–83.1%", "was 0.040", "All 155 regions",
-                  "All 252 regions", f"up to {p(a['1e5']['por_faixa']['0.5']['p90_max'])}% of regions for `coloc.abf` and "
+                  f"in {len(rele)} of {len(res['susie']['celulas'])} cells", "82.5–83.1%", "All 155 regions",
+                  f"up to {p(a['1e5']['por_faixa']['0.5']['p90_max'])}% of regions for `coloc.abf` and "
                   f"{p(s['por_faixa']['0.5']['p90_max'])}% for `coloc.susie`"):
         assert frase in art, frase

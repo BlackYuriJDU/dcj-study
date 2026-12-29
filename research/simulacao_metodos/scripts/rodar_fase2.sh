@@ -7,8 +7,9 @@ passo() { echo "== $* ($(date -u +%H:%M:%S))"; "$PY" "$@"; }
 passo s3_painel.py
 passo s3_painel.py conferir
 passo s4_n.py
-passo oraculo_fase2.py exportar
+echo "== oraculo_fase2.py exportar ($(date -u +%H:%M:%S))"
+PASTA=$("$PY" oraculo_fase2.py exportar)       # respeita SIM_FUMACA
 echo "== oraculo_fase2.R ($(date -u +%H:%M:%S))"
-Rscript oraculo_fase2.R ../_cache/oraculo_fase2
+Rscript oraculo_fase2.R "$PASTA"
 passo oraculo_fase2.py conferir
 echo "== fim ($(date -u +%H:%M:%S))"

@@ -81,4 +81,15 @@ Atalho em NumPy: 2 primeiras repetições de cada célula e matriz de S3 (48) co
 - Nada mudou no desenho nem nos critérios. As 6 células de S3 e as 6 de S4 têm as 650 repetições. O código dos critérios (`resumo_fase2.py`) foi enviado ao GitHub antes de qualquer resultado ser visto.
 - A leitura segue a tabela de desfechos: "painel de 503 passa", "só o de 100 falha" e "n errado não muda".
 - **Conferência a mais, feita depois:** a variância do erro de cada painel simulado bate com a teoria, (1 − r²)²/(n − 1), e virou teste.
-- **Limite percebido depois:** S4 só usa eQTL com 2.000 a 8.000 pessoas. Não responde pelos eQTL com centenas de pessoas que aparecem em outras análises do repositório.
+- **Limite percebido depois:** em S4 o n verdadeiro do eQTL é sempre 4.000, analisado como 2.000 ou 8.000. Não responde pelos eQTL com centenas de pessoas que aparecem em outras análises do repositório.
+
+## 29/12/2026, correções de texto depois da revisão automática
+
+Nenhuma tabela, critério ou conclusão de critério mudou. O que estava escrito errado ou de forma incompleta:
+
+- **"O PP.H4 quase não muda" com painel pequeno.** Só vale para o total de regiões acima de 0,8. Região a região, com 100 pessoas, até 33 de 650 trocam de classe. O relatório, o resumo em inglês e o artigo agora dizem as duas coisas.
+- A maior diferença de calibração (0,040) é só das faixas com precisão para julgar; entre todas é 0,061.
+- As 252 conferências no R são comparações em 36 regiões, não 252 regiões; as 48 do atalho são em 12.
+- S4 dizia "n entre 2.000 e 8.000"; o n verdadeiro foi sempre 4.000.
+- O artigo atribuía o intervalo de Clopper-Pearson também às faixas de calibração, que usam o método delta (`PLANO.md`).
+- `rodar.sh` e `rodar_fase2.sh` passavam ao R a pasta padrão também no modo de fumaça.

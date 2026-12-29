@@ -10,7 +10,7 @@ Plano congelado antes de simular: [`PLANO.md`](PLANO.md). Esclarecimentos poster
    Com r² perto de 0,95 chega a 97,7% e 93,2%: nessa situação PP.H4 alto não separa "mesma causal" de "duas causais em LD alto".
 3. **Três verificações simuladas pegam os cinco erros plantados**, mas o alarme falso não foi confirmado: 1 em 100 na versão certa, e o plano só aceitava 0.
    A suíte atual não pega um dos cinco, o descarte das variantes com alelos trocados.
-4. **LD de painel (fase 2): 503 pessoas bastam aqui, 100 não.** Com 100 pessoas e eQTL forte, o SuSiE inventa um segundo sinal em 57,2% das regiões, e o PP.H4 quase não muda. É o caso otimista, com painel da mesma população.
+4. **LD de painel (fase 2): 503 pessoas bastam aqui, 100 não.** Com 100 pessoas e eQTL forte, o SuSiE inventa um segundo sinal em 57,2% das regiões, e o total de regiões com PP.H4 > 0,8 quase não muda. É o caso otimista, com painel da mesma população.
 5. **n errado (fase 2) quase não muda a resposta.** No pior caso, 1,4% das regiões mudam de classe (PP.H4 > 0,8). O limite era 5%. Amostras de eQTL com centenas de pessoas não foram testadas.
 
 ## O que rodou
@@ -25,7 +25,7 @@ Plano congelado antes de simular: [`PLANO.md`](PLANO.md). Esclarecimentos poster
 | Conferências da fase 1 (biblioteca sem atalho, R) | 62 e 155 regiões | menos de 1 min |
 | S3: LD de painel | 6 células × 650 regiões × 4 matrizes | 38 min |
 | S4: n errado | 6 células × 650 regiões, 4 conjuntos de n no SuSiE e 6 no `coloc.abf` | 19 min |
-| Conferências da fase 2 (biblioteca sem atalho, R) | 48 e 252 regiões | 1 min |
+| Conferências da fase 2 (biblioteca sem atalho, R) | 48 e 252 comparações, em 12 e 36 regiões | 1 min |
 
 Nenhuma célula ficou incompleta e nenhum número de repetições mudou. A fase 1 levou 57 min.
 
@@ -81,7 +81,7 @@ O conjunto credível contém a causal em 90,7% a 99,5% das vezes. As menores cob
 
 ### Efeitos sorteados do próprio prior (controle positivo)
 
-**Critério 3 cumprido.** Com o p12 do cálculo igual ao da mistura, a maior diferença entre PP.H4 médio e fração realmente H4 foi 0,040 (limite 0,05). Das 60 faixas (3 valores de p12, 2 de n₂), 34 têm precisão para julgar; **26 são inconclusivas**, quase todas no meio da escala.
+**Critério 3 cumprido.** Com o p12 do cálculo igual ao da mistura, a maior diferença entre PP.H4 médio e fração realmente H4, nas faixas com precisão para julgar, foi 0,040 (limite 0,05). Contando as inconclusivas, chega a 0,061. Das 60 faixas (3 valores de p12, 2 de n₂), 34 têm precisão para julgar; **26 são inconclusivas**, quase todas no meio da escala.
 
 **Com o p12 errado deixa de valer.** Cálculo com 10⁻⁵ e mistura com 10⁻⁶: quando o PP.H4 médio é 0,97 a 0,98, só 82,5% (n₂ = 2.156) e 83,1% (n₂ = 4.000) das regiões têm causal comum. No meio da escala a diferença chega a 0,52.
 
@@ -133,7 +133,8 @@ As colunas de λ dão a fração de regiões com falso segundo sinal (dois ou ma
 
 - **O painel de 503 passa com pouca folga no eQTL forte.** Com λ₂ = 14,43 o IC do falso segundo sinal vai até 4,2%. Sinais mais fortes não foram testados.
 - **O erro cresce com o sinal e com o painel pequeno**, como o adendo previa (erro perto de λ/√n do painel).
-- **O PP.H4 quase não muda.** Nenhuma diferença contra o LD verdadeiro é relevante; a maior em P(PP.H4 > 0,8) é de 1,4 ponto, com 100 pessoas. O painel pequeno estraga os conjuntos credíveis sem dar aviso no PP.H4.
+- **O total de regiões com PP.H4 > 0,8 quase não muda.** Nenhuma diferença contra o LD verdadeiro é relevante; a maior é de 1,4 ponto, com 100 pessoas. O painel pequeno estraga os conjuntos credíveis sem dar aviso nesse total.
+- **Região a região, muda mais.** Com 100 pessoas, até 33 de 650 regiões trocam de classe (5,1%, eQTL forte e mesma causal), e em 5% das regiões dessa célula o PP.H4 muda cerca de 0,22 ou mais. As trocas nos dois sentidos quase se cancelam no total. Com 503 pessoas são no máximo 9 de 650 (1,4%).
 - **O diagnóstico de discordância não resolve.** Nas 14 combinações em que dá para comparar, a chance de `estimar_s_rss` ser maior numa região com falso segundo sinal do que numa sem fica entre 0,47 e 0,68 (0,5 é acaso). Com 503 pessoas, as duas comparações dão 0,50 e 0,47.
 - Houve uma única falha em 31.200 ajustes, com 100 pessoas.
 
@@ -162,15 +163,15 @@ Os mesmos dados foram analisados com o n certo e com um n errado por vez. A perg
 - **Há exceções isoladas.** Em 4 regiões, o n do eQTL fez um conjunto credível aparecer ou sumir, e o PP.H4 do `coloc.susie` mudou em até 0,94.
 - **O controle deu certo.** O n efetivo com φ = 0,5, que por álgebra é o uso correto, dá exatamente o mesmo PP.H4.
 
-**Alcance:** vale para n de eQTL entre 2.000 e 8.000 e erro de até duas vezes. Com centenas de pessoas o n pode pesar mais, e isso não foi testado. O n diferente de variante para variante, comum em meta-análise, também não.
+**Alcance:** o n verdadeiro do eQTL foi sempre 4.000, analisado como 2.000 ou 8.000. Estudos com centenas de pessoas, em que o n pode pesar mais, não foram testados. O n diferente de variante para variante, comum em meta-análise, também não.
 
 ![Efeito do n errado](figuras/n_errado.png)
 
 ## Conferências
 
 - **R, fase 1:** 155 de 155 regiões com o mesmo número de conjuntos e |Δ PP| ≤ 10⁻⁶ (maior: 3×10⁻⁹).
-- **R, fase 2:** 252 de 252 pelo mesmo critério (72 em S3, 72 do SuSiE em S4 e 108 do `coloc.abf`; maior: 5×10⁻⁹).
-- **Atalho em NumPy:** 62 de 62 regiões da fase 1 e 48 de 48 da fase 2, refeitas com a biblioteca sem alteração, dão os mesmos conjuntos (maior |Δ|: 4×10⁻⁹).
+- **R, fase 2:** 252 de 252 comparações pelo mesmo critério, em 36 regiões analisadas com várias matrizes ou vários n (72 em S3, 72 do SuSiE em S4 e 108 do `coloc.abf`; maior: 5×10⁻⁹).
+- **Atalho em NumPy:** 62 de 62 regiões da fase 1 e 48 de 48 comparações da fase 2, refeitas com a biblioteca sem alteração, dão os mesmos conjuntos (maior |Δ|: 4×10⁻⁹).
 - **Conferência cega:** pacote pronto em `verificacao/11-simulacao-metodos/`, ainda não rodado. Cobre só a fase 1.
 
 ## O que isto não permite concluir
@@ -186,6 +187,6 @@ O gerador supõe z gaussiano, então os resultados do SuSiE são otimistas.
 
 1. Em PR separado: levar a proposta de testes para `tests/`, a começar pelo de `no_painel`.
 2. Ressalvas nos textos: o plano pedia propor uma se o critério 1 falhasse. O manuscrito principal (§4.6 e limitações), a nota STX6 e o artigo do sulfatídeo já dizem que LD alto e p12 pesam no PP.H4. Não vi falta nesses três; os outros textos não foram conferidos um a um.
-3. Fase 2: nenhuma ressalva nova é obrigatória pelo plano, porque o painel de 503 passou e o n errado não mudou a classe. Sugiro não ler PP.H4 alto como prova de que os conjuntos credíveis estão certos quando o painel é pequeno.
+3. Fase 2: nenhuma ressalva nova é obrigatória pelo plano, porque o painel de 503 passou e o n errado mudou a classe em no máximo 9 de 650 regiões, abaixo do limite de 5%. Sugiro não ler PP.H4 alto como prova de que os conjuntos credíveis estão certos quando o painel é pequeno.
 
 Nenhum número publicado muda por causa destas duas fases. Não apareceu erro em `pipeline/lib/`, por isso não há `ACHADOS_PIPELINE.md`.

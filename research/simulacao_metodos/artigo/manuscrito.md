@@ -11,7 +11,7 @@
 
 **Methods.** We simulated z-scores for two traits over 388 variants with the LD of one real region. The analysis plan was frozen before simulating. We asked whether PP.H4 is calibrated, whether simulated checks detect five planted code errors, what a finite LD panel does to SuSiE, and what a wrong sample size does to both methods.
 
-**Results.** With effects drawn from the method's own prior, `coloc.abf` was calibrated wherever precision allowed a judgement. With two distinct causal variants at r² near 0.5, PP.H4 exceeded 0.9 in up to 12.7% of regions for `coloc.abf` and 6.8% for `coloc.susie`, above the pre-specified 5% limit. At r² near 0.95 the figures were 97.7% and 93.2%. Three simulated checks caught all five planted errors, but their false-alarm criterion was not confirmed. A 503-person panel met every SuSiE criterion. A 100-person panel produced false second signals in 57.2% of regions with a strong eQTL, while PP.H4 hardly changed. A wrong sample size moved at most 1.4% of regions across PP.H4 = 0.8.
+**Results.** With effects drawn from the method's own prior, `coloc.abf` was calibrated wherever precision allowed a judgement. With two distinct causal variants at r² near 0.5, PP.H4 exceeded 0.9 in up to 12.7% of regions for `coloc.abf` and 6.8% for `coloc.susie`, above the pre-specified 5% limit. At r² near 0.95 the figures were 97.7% and 93.2%. Three simulated checks caught all five planted errors, but their false-alarm criterion was not confirmed. A 503-person panel met every SuSiE criterion. A 100-person panel produced false second signals in 57.2% of regions with a strong eQTL, while the share of regions with PP.H4 > 0.8 hardly changed. A wrong sample size moved at most 1.4% of regions across PP.H4 = 0.8.
 
 **Conclusions.** In this region, LD between candidate causal variants and the prior p12 decided whether a high PP.H4 could be trusted. Panels of 503 people and two-fold errors in sample size mattered little. The simulation covers one region and an idealized panel, so the rates should not be carried over to other data.
 
@@ -42,11 +42,11 @@ Coverage was adequate if the lower 95% limit was at least 90%, both per region a
 
 **Wrong sample size (S4).** The same data were analysed with the right n and with one wrong n at a time: effective (12,618) for total (17,679) in the GWAS, and half or double the eQTL n. `coloc.abf` does not use n when effects and standard errors are given, so there the standard error was rebuilt from z, allele frequency and the wrong n. The effect was relevant if more than 5% of regions crossed PP.H4 = 0.8.
 
-**Intervals and checks.** Proportions have exact Clopper–Pearson 95% intervals. Seeds are fixed per repetition. Samples of regions were re-run in R (coloc 5.2.3, susieR 0.14.2).
+**Intervals and checks.** Binomial proportions have exact Clopper–Pearson 95% intervals. Calibration bins are weighted, so their 95% intervals use the delta method (±1.96 standard errors). Seeds are fixed per repetition. Samples of regions were re-run in R (coloc 5.2.3, susieR 0.14.2).
 
 ## 3. Results
 
-**Agreement with theory and with R.** With effects drawn from the method's prior, the largest gap between mean PP.H4 and the observed fraction of H4 regions was 0.040. Of 60 bins, 34 were precise enough to judge and 26 were inconclusive. All 155 regions re-run in R in this part matched, with differences below 10⁻⁶.
+**Agreement with theory and with R.** With effects drawn from the method's prior, the largest gap between mean PP.H4 and the observed fraction of H4 regions, among the 34 of 60 bins precise enough to judge, was 0.040. The other 26 were inconclusive, with gaps up to 0.061. All 155 regions re-run in R in this part matched, with differences below 10⁻⁶.
 
 **False colocalization (H3).** Criterion 1 failed for both methods, always at r² near 0.5: in 33 of 150 cells for `coloc.abf` and 2 of 15 for `coloc.susie` (Table 1). It would have been met with p12 = 10⁻⁶. At r² of 0.8 and 0.95, outside the criterion, both methods often reported a shared variant where there were two.
 
@@ -68,7 +68,7 @@ Coverage was adequate if the lower 95% limit was at least 90%, both per region a
 Strong signals hid errors. With λ = (8; 8) and a shared variant, replacing √(1−r) by √r moved PP.H4 by no more than 0.01 in any of 1,000 regions. The repository's existing test suite caught four of the five errors and missed the allele error.
 
 **Panel LD (S3).** With the true LD, all 12 cell-by-trait combinations passed both criteria. The 503-person and 2,000-person panels also passed all 12. The 100-person panel failed 7 for false second signals and 8 for coverage (Table 2, Figure 1).
-PP.H4 hardly moved: the largest difference from the true LD in P(PP.H4 > 0.8) was 1.4 points. A small panel therefore damaged credible sets without a visible change in PP.H4. The susieR estimate of LD mismatch (`estimate_s_rss`) separated regions with and without a false second signal poorly (probability of a higher value 0.47–0.68, where 0.5 is chance).
+The share of regions with PP.H4 > 0.8 hardly moved: the largest difference from the true LD in P(PP.H4 > 0.8) was 1.4 points. Single regions moved more. With 100 people, up to 33 of 650 regions switched class, and in that cell 5% of regions changed by about 0.22 or more. With 503 people, at most 9 of 650 switched. The susieR estimate of LD mismatch (`estimate_s_rss`) separated regions with and without a false second signal poorly (probability of a higher value 0.47–0.68, where 0.5 is chance).
 
 **Table 2.** Strong eQTL signal (λ₂ = 14.43), shared / distinct causal variants.
 
@@ -83,13 +83,13 @@ PP.H4 hardly moved: the largest difference from the true LD in P(PP.H4 > 0.8) wa
 **Figure 1.** Methods simulation, eQTL trait, one shared causal variant. Labels in Portuguese; dashed lines are the pre-specified limits.
 
 **Wrong sample size (S4).** No comparison reached the 5% limit. The largest share of regions crossing PP.H4 = 0.8 was 1.4%, for `coloc.abf` with a doubled eQTL n and λ = (4; 4), an extra cell declared before the run. For `coloc.susie` the largest was 0.2%. In every comparison, 95% of regions moved by less than 0.06.
-Isolated exceptions exist: in 4 regions the wrong eQTL n made a credible set appear or vanish, and PP.H4 changed by up to 0.94. All 252 regions re-run in R for S3 and S4 matched.
+Isolated exceptions exist: in 4 regions the wrong eQTL n made a credible set appear or vanish, and PP.H4 changed by up to 0.94. All 252 comparisons with R for S3 and S4, across 36 simulated regions, matched.
 
 ## 4. Discussion
 
 **What limits PP.H4 here is LD and the prior.** Two distinct variants in high LD produce nearly the same z-score profile, and the default p12 favours the explanation with one variant. This agrees with earlier warnings about priors [5,6] and is a property of the model, not a code error. A smaller p12 lowers false colocalization and also lowers power, so it moves the trade-off without removing it. Reporting PP.H4 under more than one p12, with the LD between the lead variants of the two traits, would let readers judge this.
 
-**A high PP.H4 does not validate the credible sets.** With the 100-person panel, most credible sets for the strong eQTL did not contain the causal variant, and PP.H4 looked normal. Our result for 503 people is more favourable than the advice in [7] to avoid panels of that size. The two are not in conflict: we drew the panel from the study's own distribution, tested expected z-scores only up to 14.43 and used one region. With the strong eQTL, the upper limit for false second signals was already 4.2% against a limit of 5%.
+**A high PP.H4 does not validate the credible sets.** With the 100-person panel, most credible sets for the strong eQTL did not contain the causal variant, and the share of regions with a high PP.H4 looked normal. Our result for 503 people is more favourable than the advice in [7] to avoid panels of that size. The two are not in conflict: we drew the panel from the study's own distribution, tested expected z-scores only up to 14.43 and used one region. With the strong eQTL, the upper limit for false second signals was already 4.2% against a limit of 5%.
 
 **Sample size mattered little in the range tested.** `coloc.abf` does not receive n when effects and standard errors are supplied. When n does enter, a two-fold error changed few classifications. This does not cover eQTL studies with a few hundred people or sample sizes that differ between variants, which are a known problem in meta-analysis [8].
 

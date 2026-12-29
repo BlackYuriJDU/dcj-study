@@ -14,8 +14,9 @@ passo s1_desvio.py susie
 passo s1_bateria.py gerar
 passo s1_bateria.py avaliar
 passo s1_bateria.py confirmar
-passo oraculo.py exportar
+echo "== oraculo.py exportar ($(date -u +%H:%M:%S))"
+PASTA=$("$PY" oraculo.py exportar)            # respeita SIM_FUMACA
 echo "== oraculo.R ($(date -u +%H:%M:%S))"
-Rscript oraculo.R ../_cache/oraculo
+Rscript oraculo.R "$PASTA"
 passo oraculo.py conferir
 echo "== fim ($(date -u +%H:%M:%S))"
