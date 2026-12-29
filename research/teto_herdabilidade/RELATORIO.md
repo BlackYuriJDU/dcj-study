@@ -2,6 +2,8 @@
 
 28/12/2026. Rótulo: a herdabilidade é **reprodução**; o intercepto, a escala e o teto são **extensão**. O plano ([`PLANO.md`](PLANO.md)) foi enviado antes do cálculo. A pergunta do intercepto é **posterior aos dados**; as regras dos testes dela foram fixadas antes de rodá-los ([`EMENDAS.md`](EMENDAS.md)). Uma revisão posterior acrescentou as condições do teto, o LDSC dos autores e a escala dos loci (emenda 3, `scripts/revisao.py`, `resultados/revisao.json`). Sem conferência cega nem revisão humana.
 
+> **Atualização (29/12/2026).** [`../inflacao_gwas/`](../inflacao_gwas/RELATORIO.md) testou o item 2 abaixo: pelo menos parte da inflação é técnica, e isso se vê sem dados individuais. Quanto a herdabilidade em LD baixo soma continua indeterminado. A simulação ∝ 1/l da seção 2 punha os SNPs causais só entre os do HapMap3; entre 10 milhões de SNPs ela pediria h² observada de 1,8. Nenhum número deste relatório muda.
+
 ## Resposta curta
 
 1. **A herdabilidade publicada depende de supor zero confundimento.** Jones 2020 relata h²SNP = 0,26. O arquivo público devolve 0,260 quando o intercepto é forçado a 1. Com o intercepto livre, sobra h² = 0,041 (ep 0,040), que não se distingue de zero, e o intercepto é 1,062 (ep 0,009).

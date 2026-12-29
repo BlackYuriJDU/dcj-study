@@ -11,6 +11,14 @@
 
 ---
 
+## 2026-12-29 — Inflação do GWAS da sCJD: técnica ou genética?
+
+- `research/inflacao_gwas/`: teste pelas direções de LD (arquitetura genética livre), calibrado com os GWAS só de casos. Inflação do ruído 1,046 (IC95% 1,018 a 1,074). Pela regra do plano, **indeterminado**; "só genético" é rejeitado, com as condições no relatório.
+- 44% do excesso está em desvios de frequência dos controles (exploratório). PRNP, STX6 e GAL3ST1 continuam abaixo de 5×10⁻⁸.
+- Os GWAS GCST90435377 e GCST90435378 trazem o beta do alelo menor, e não do `effect_allele`.
+- `FINDINGS.md` (linha nova), `OPEN_QUESTIONS.md` (item 10), `CORRECOES.md`, `research/README.md` e nota no topo de `research/teto_herdabilidade/RELATORIO.md`. Nenhum número anterior muda.
+- Aceite: `python -m pytest tests/test_inflacao_gwas.py -q`.
+
 ## 2026-12-28 — Herdabilidade da sCJD: intercepto, escala e teto dos SNPs comuns
 
 - `research/teto_herdabilidade/`: LDSC próprio (igual ao pacote oficial) e modelo LDAK-Thin no GCST90001389. O h² publicado (0,26) só sai com intercepto fixo em 1; livre, é 0,041 (ep 0,040). A causa da inflação fica em aberto.

@@ -40,6 +40,7 @@ def ajuste(d, tot, alvo, cal=(), fora=None, fx=None, teto=M.H2_MAX, boot=0, extr
         qa, a, h, _ = M.ajusta(F, V, X, um, teto); q1, _, h1, _ = M.ajusta(F, V, X, um, teto, a=1.); c = M.perfil(F, V, X, um, teto)
         out[nome] = dict(a=a, ic=c['ic'], h2=float(h[0]), Q=qa, Q_a1=q1, h2_a1=float(h1[0]), previsto_a1=(1 + X[:, 0] * h1[0]).tolist(), previsto=(a + X[:, 0] * h[0]).tolist())
     q1, _, h1, _ = M.ajusta(F, V, L, np.ones(12), teto, a=1.); out['genetica_livre_a1'] = dict(Q=q1, h2=float(h1.sum()), previsto=(1 + L @ h1).tolist())
+    Vi = np.linalg.inv(V); a0 = float(Vi.sum(1) @ F / Vi.sum()); out['so_inflacao'] = dict(a=a0, Q=float((F - a0) @ Vi @ (F - a0)))
     out['ganho_livre_sobre_uniforme'] = out['uniforme']['Q'] - q0
     if boot:                                                    # a genética além da uniforme é necessária? bootstrap paramétrico sob a + uniforme
         rng = np.random.default_rng(1); C = np.linalg.cholesky(V); m = np.array(out['uniforme']['previsto']); g = []
@@ -74,10 +75,10 @@ if __name__ == '__main__':
         s['h2 de suscetibilidade até 0,5'] = ajuste(d, tot, 'scjd', cal, teto=M.H2_MAX / 2); s['sem teto de h2'] = ajuste(d, tot, 'scjd', cal, teto=1e9); s['com artefato por SNP'] = ajuste(d, tot, 'scjd', cal, extra=True)
         cr = d['bloco'] // 1000; m2 = np.arange(len(cr)) % 2 == 0; s['blocos pares'] = ajuste(d, tot, 'scjd', cal, fora=~m2); s['blocos ímpares'] = ajuste(d, tot, 'scjd', cal, fora=m2)
         l = {int(c): ajuste(d, tot, 'scjd', cal, fora=cr == c)['a'] for c in range(1, 23)}; res['sem_um_cromossomo'] = l
-        cok = all(not (res['bruto'][c]['ic'][0] > 1 + EXC / 2 or res['bruto'][c]['ic'][1] < 1 - EXC / 2) for c in cal); res['controle_ok'] = cok
+        cok = all(not (res['bruto'][c]['ic'][0] > 1 + EXC / 2 or res['bruto'][c]['ic'][1] < 1 - EXC / 2) for c in cal); res['controle_ok'] = cok; res['veredito_da_regra'] = veredito(p, cok, True)
     json.dump(res, open(sys.argv[3], 'w'), indent=1, ensure_ascii=False)
     f = lambda n, r: print(f"{n:34s} a {r['a']:.4f} [{r['ic'][0]:.4f}; {r['ic'][1]:.4f}] Q {r['Q']:.1f} dQ(a=1) {r['z2_a1']:.1f} h2 {r['h2_livre']:.2f} | unif a {r['uniforme']['a']:.4f} [{r['uniforme']['ic'][0]:.4f}; {r['uniforme']['ic'][1]:.4f}] h2 {r['uniforme']['h2']:.3f} Q {r['uniforme']['Q']:.1f} | 1/l a {r['1/l']['a']:.4f} Q {r['1/l']['Q']:.1f} Q(a=1) {r['1/l']['Q_a1']:.1f}", r.get('p_alem_da_uniforme', ''))
     for g in nm:
         f(g, res['bruto'][g]); print('   F', np.round(res['bruto'][g]['F'], 3))
     if cal:
-        f('CALIBRADO', p); print('   F', np.round(p['F'], 3), 'ep', np.round(p['ep'], 3)); [f(k, v) for k, v in s.items()]; print('sem um cromossomo', min(l.values()), max(l.values()), 'controle ok', cok)
+        f('CALIBRADO', p); print('   F', np.round(p['F'], 3), 'ep', np.round(p['ep'], 3)); [f(k, v) for k, v in s.items()]; print('sem um cromossomo', min(l.values()), max(l.values()), 'controle ok', cok, '| VEREDITO DA REGRA:', res['veredito_da_regra'], '| só inflação', p['so_inflacao'])

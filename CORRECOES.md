@@ -528,3 +528,12 @@ palindrômicas) entraram depois da v0.5.3, e o artigo ainda era rascunho.
 - **O que não muda.** Nenhum número da versão 1. O sentido do efeito é o mesmo com as duas sondas, e em repouso o eQTL continua sendo de outra variante.
 - **O que não é cego.** O plano (`research/onda2_stx6/nota/PLANO_G.md`) foi para o git antes do coloc.susie com a segunda sonda, mas depois de ver o coloc ABF dela (0,97 no LPS 2 h).
 - A versão 2 do artigo diz isso no resumo, nos métodos, na discussão e na conclusão: doi:10.5281/zenodo.25705655. Teste: `tests/test_manuscrito_stx6.py`.
+
+## Inflação do GWAS da sCJD: o que os dados públicos permitem dizer (2026-12-29)
+
+- **Conclusão forte demais.** `research/teto_herdabilidade/RELATORIO.md` e o item 10 de `OPEN_QUESTIONS.md` diziam que a causa da inflação não se identifica com dados públicos.
+  **Agora:** `research/inflacao_gwas/` rejeita "só genética" (com calibração e teto de h²) e acha parte do desvio nos controles. A parte genética continua indeterminada.
+- **Simulação que favorecia a hipótese genética.** A arquitetura ∝ 1/l foi simulada com SNPs causais só entre os do HapMap3, e bastava h² observada de 0,37. Com causais entre 10 milhões de SNPs, precisa de 1,8.
+  Os números daquela simulação continuam certos para o que ela simulou; nenhum muda.
+- **Arquivos de terceiros.** Em GCST90435377 e GCST90435378 o beta é do alelo menor, e não do `effect_allele`. Nenhum relatório anterior do repositório cita esses arquivos.
+- Teste: `tests/test_inflacao_gwas.py`.
