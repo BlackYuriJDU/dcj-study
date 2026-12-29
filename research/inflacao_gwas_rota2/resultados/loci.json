@@ -1,0 +1,96 @@
+{
+ "divisores": {
+  "a_central": 1.046483268697716,
+  "a_superior": 1.0741601408617272,
+  "intercepto_ldsc": 1.062
+ },
+ "loci": {
+  "PRNP": {
+   "chr": 20,
+   "bp": 4672307,
+   "chi2": 63.48488719680214,
+   "p": 1.6160187703080066e-15,
+   "p_corrigido": {
+    "a_central": 6.7663188853283595e-15,
+    "a_superior": 1.497158923416351e-14,
+    "intercepto_ldsc": 1.0615062173970225e-14
+   },
+   "divisor_que_derruba": 2.1363309035787745,
+   "snp_da_tabela": {
+    "bp": 4680251,
+    "omni": false,
+    "chi2": 62.48648496226687,
+    "informacao": 1.009379660124394,
+    "f_uk": 0.34708601236343384,
+    "f_casos": 0.29238658385631516,
+    "f_controles": 0.3388953126501986,
+    "casos_menos_uk": -0.054699428507118675,
+    "controles_menos_uk": -0.008190699713235217,
+    "desvio_casos": -0.0549762581301897,
+    "desvio_controles": -0.008467529336306246,
+    "dp_tipico": 0.007326504682238644
+   },
+   "maior_chi2_tipado": 0.0
+  },
+  "STX6": {
+   "chr": 1,
+   "bp": 180961245,
+   "chi2": 33.39762137639074,
+   "p": 7.511577967981403e-09,
+   "p_corrigido": {
+    "a_central": 1.6113924081396164e-08,
+    "a_superior": 2.46103085734143e-08,
+    "intercepto_ldsc": 2.0486887137538252e-08
+   },
+   "divisor_que_derruba": 1.1238638643434589,
+   "snp_da_tabela": {
+    "bp": 180957962,
+    "omni": true,
+    "chi2": 33.203433943485166,
+    "informacao": 0.9754448878537239,
+    "f_uk": 0.5994060635566711,
+    "f_casos": 0.5528499623561486,
+    "f_controles": 0.5890952837877683,
+    "casos_menos_uk": -0.04655610120052256,
+    "controles_menos_uk": -0.010310779768902822,
+    "desvio_casos": -0.038392581551751945,
+    "desvio_controles": -0.002147260120132166,
+    "dp_tipico": 0.007697152500914221
+   },
+   "maior_chi2_tipado": 33.203433943485166
+  },
+  "GAL3ST1": {
+   "chr": 22,
+   "bp": 30950360,
+   "chi2": 38.26375172642546,
+   "p": 6.180001982647264e-10,
+   "p_corrigido": {
+    "a_central": 1.477251257286379e-09,
+    "a_superior": 2.3956444438139955e-09,
+    "intercepto_ldsc": 1.943130515133857e-09
+   },
+   "divisor_que_derruba": 1.2876140906830817,
+   "snp_da_tabela": {
+    "bp": 30950360,
+    "omni": false,
+    "chi2": 38.26375172642546,
+    "informacao": 0.9692892492529771,
+    "f_uk": 0.3171331286430359,
+    "f_casos": 0.29621306778474477,
+    "f_controles": 0.3332517157052619,
+    "casos_menos_uk": -0.020920060858291123,
+    "controles_menos_uk": 0.01611858706222602,
+    "desvio_casos": -0.026388733971717798,
+    "desvio_controles": 0.010649913948799352,
+    "dp_tipico": 0.007310379261642943
+   },
+   "maior_chi2_tipado": 37.61945011302296
+  }
+ },
+ "sugestivos": {
+  "arquivo": 213,
+  "a_central": 156,
+  "a_superior": 125,
+  "intercepto_ldsc": 141
+ }
+}

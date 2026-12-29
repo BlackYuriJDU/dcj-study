@@ -1,0 +1,24 @@
+{
+ "fonte": "Jones et al. 2020, Lancet Neurol 19:840-848, apêndice suplementar (PMC8220892, NIHMS1709432-supplement-Supp_Materials.pdf, 35 páginas), lido em 29/12/2026 no site do PMC; números transcritos à mão",
+ "tabela_s1_descoberta": {
+  "controles": [
+   {"pais": "USA", "fonte": "dbGaP Framingham", "n": 1499, "array": "Illumina 5M"},
+   {"pais": "USA", "fonte": "dbGaP eMERGE", "n": 1163, "array": "Illumina OmniExpress"},
+   {"pais": "Germany", "fonte": "KORA F3 e F4", "n": 2657, "array": "Illumina 660 e 2.5M"},
+   {"pais": "Spain", "fonte": "Martinón-Torres 2016", "n": 864, "array": "Illumina 660"},
+   {"pais": "France", "fonte": "Lambert 2013", "n": 984, "array": "Illumina 610"},
+   {"pais": "UK", "fonte": "EGA (WTCCC2)", "n": 5020, "array": "Illumina 1.2M"},
+   {"pais": "Italy", "fonte": "EGA", "n": 853, "array": "Illumina 660"},
+   {"pais": "Netherlands", "fonte": "EGA", "n": 542, "array": "Illumina 660"}
+  ],
+  "casos": {"UK": 896, "France": 235, "Netherlands": 152, "Germany": 1015, "Switzerland": 98, "Austria": 56, "Italy": 543, "Spain": 172, "USA": 940},
+  "array_dos_casos": "Illumina OmniExpress"
+ },
+ "n_do_artigo": {"casos": 4110, "controles": 13569},
+ "sumher": {"prevalencia": 0.0002, "proporcao_de_casos": 0.232, "h2_ldak": 0.26, "h2_gcta": 0.24},
+ "figura_s1_qq": {
+  "metodo": "posição lida nos pixels da figura S1 (p. 16), 133,5 pixels por unidade no eixo x; erro de leitura perto de 0,02",
+  "azul_todos_os_snps": {"observado": 5, "esperado": 4.47},
+  "magenta_sem_os_tres_loci": {"observado": 3, "esperado": 2.78}
+ }
+}
