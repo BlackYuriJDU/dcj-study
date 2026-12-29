@@ -1,8 +1,9 @@
 # The sporadic Creutzfeldt–Jakob disease risk signal at *GAL3ST1* is shared with circulating sulfatide and with white-matter microstructure
 
 **Arthur Araújo da Silva**: Independent Researcher, Brazil. ORCID [0009-0002-6850-5120](https://orcid.org/0009-0002-6850-5120)
+Correspondence: arthur@lithofoundation.org
 
-*Preprint, version 1, 2026-12-25. Not peer-reviewed. Licence: CC BY 4.0.*
+*Preprint, version 3, 2026-12-29. Not peer-reviewed. Licence: CC BY 4.0. Changes from [version 2](https://doi.org/10.5281/zenodo.25705923): a limitation on linkage disequilibrium between the two leading variants (§5), with matching sentences in the abstract and §3.1, and reference 17. No result or number changed.*
 
 > **Independent data-organization initiative.** This work uses only publicly deposited, anonymized
 > summary statistics. It involves no patient-identifiable data and makes no clinical claim.
@@ -36,7 +37,8 @@ brain cell types [8]. Both analyses were pre-registered and the pre-registration
 a public commit before the data were read; one hypothesis is declared post hoc (§7).
 
 **Results.** The sCJD risk signal and circulating total sulfatide are compatible with a single
-shared causal variant (PP.H4 0.999; 0.990 at p12 = 10⁻⁶), with rs2267158 the lead variant in both
+shared causal variant (PP.H4 0.999; 0.990 at p12 = 10⁻⁶), although two distinct variants in high
+linkage disequilibrium cannot be excluded (§5), with rs2267158 the lead variant in both
 traits and the risk allele raising sulfatide. Five of six sulfatide species behave the same way
 (PP.H4 0.9986–0.999); d18:1/24:1 without hydroxylation does not (0.027). The three
 hexosylceramides do not colocalize (0.0092–0.0095), nor does sulfatide with *PRNP* (0.017) or
@@ -175,7 +177,9 @@ blood sulfatide (0.21) would give |z| ≈ 4.5, while one as small as that on the
 ### 3.1 Risk and circulating sulfatide are one signal
 
 In the *GAL3ST1* window, 1,529 variants pair between the two studies. The posterior probability of
-a single shared causal variant is 0.999 (0.990 at p12 = 10⁻⁶), with PP.H3 0.001. The lead variant
+a single shared causal variant is 0.999 (0.990 at p12 = 10⁻⁶), with PP.H3 0.001. Because the two
+leading variants are in high linkage disequilibrium, this value does not by itself exclude two
+distinct causal variants, one per trait (§5). The lead variant
 is rs2267158 in both traits (z −6.19 for risk, −10.5 for sulfatide on the same allele), and the
 risk allele is the sulfatide-raising allele (Figure 1). The pre-registered multi-signal analysis agrees: the
 risk trait has one credible set, holding only rs2267158 and rs2267161, while circulating sulfatide
@@ -359,12 +363,26 @@ enzyme rather than the lipid. And it makes no clinical claim of any kind.
 6. Linkage disequilibrium comes from 503 European individuals, not from the study samples; pruning
    and the conditional analysis inherit that error, and the conditional analysis tests one secondary
    signal at a time.
-7. The six imaging traits are one correlated readout from one cohort of healthy adults, and ICVF
+7. **PP.H4 does not separate one shared variant from two close ones.** The two variants in the risk
+   credible set, rs2267158 and rs2267161, are in high linkage disequilibrium: we recomputed
+   r² = 0.92 between them in the same 503 European genomes used throughout. In a pre-specified
+   simulation of these methods [17] each trait was given its own causal variant, and PP.H4 still
+   exceeded 0.9 in up to 66.0% of cells at r² near 0.8 and up to 97.7% at r² near 0.95
+   (`coloc.abf`, p12 = 10⁻⁵; up to 6.7% and 28.7% at p12 = 10⁻⁶), and in up to 46.5% and 93.2%
+   with `coloc.susie` at p12 = 5 × 10⁻⁶. That simulation used the *STX6* region, but its anchor
+   cell, with expected z of 5.78 and 14.43, brackets the signals here (z −6.19 for risk and −10.5
+   for sulfatide): in that cell, at r² 0.8, two distinct causal variants gave PP.H4 > 0.8 in 39.7%
+   of regions with `coloc.abf` and 37.5% with `coloc.susie`. Our r² of 0.92 falls between the two
+   linkage-disequilibrium rows of that simulation, which therefore brackets the error rate here
+   without pinning it. The same caution applies to the sulfatide species and to the imaging traits
+   that share this pair of variants. The data support one shared signal carried by the pair; a
+   single shared causal variant is the simplest reading of it, not the only one.
+8. The six imaging traits are one correlated readout from one cohort of healthy adults, and ICVF
    and MD are indirect measures.
-8. At *UGT8* and *FADS1/2* the imaging signals are too weak to resolve, so those arms neither support
+9. At *UGT8* and *FADS1/2* the imaging signals are too weak to resolve, so those arms neither support
    nor refute the reading at *GAL3ST1*.
-9. Colocalization priors are the field's defaults; sensitivity at p12 = 10⁻⁶ is reported throughout.
-10. Everything here is European-ancestry.
+10. Colocalization priors are the field's defaults; sensitivity at p12 = 10⁻⁶ is reported throughout.
+11. Everything here is European-ancestry.
 
 ## 6. Data, scripts, code, and supplementary information availability
 
@@ -373,7 +391,7 @@ the cell-type eQTLs in Zenodo [10], and the expression and protein colocalizatio
 versioned in our archive with their checksums, so every colocalization can be recomputed offline.
 
 **Scripts and code.** All scripts, the pre-registrations, the amendment logs, the results and the per-analysis
-reports are in release v0.5.4 of the project archive on Zenodo [17], in `research/sulfatideo_gal3st1/`,
+reports are in release v0.5.4 of the project archive on Zenodo [18], in `research/sulfatideo_gal3st1/`,
 `research/sulfatideo_cerebro/` and `research/pleiotropia_neuro/`. The reports are in Portuguese; each lists the
 commands that reproduce it. Automated tests recompute the colocalizations and the Mendelian randomization from the
 versioned windows and compare the main numbers of this article with the results.
@@ -497,5 +515,8 @@ no image was generated by AI. No human with training in statistical genetics has
 16. Dustin E, McQuiston AR, Honke K, et al. Adult-onset depletion of sulfatide leads to axonal
     degeneration with relative myelin sparing. *Glia* 2023;71(9):2285–2303.
     doi:10.1002/glia.24423 (PMID 37283058).
-17. Araújo da Silva A. Independent verification of publicly deposited prion-disease datasets (dcj-study), release
+17. Araújo da Silva A. When does a high colocalization posterior mislead? A pre-specified simulation
+    of `coloc.abf` and `coloc.susie` in one genomic region [draft, not peer-reviewed]. 2026. In the
+    dcj-study repository, `research/simulacao_metodos/`.
+18. Araújo da Silva A. Independent verification of publicly deposited prion-disease datasets (dcj-study), release
     v0.5.4 [software and data]. *Zenodo* 2026. doi:10.5281/zenodo.25620067.
