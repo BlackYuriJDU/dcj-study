@@ -345,16 +345,16 @@
       "resultado": "STX6 and GAL3ST1 credible sets colocalize with brain-imaging GWAS more often than matched disease loci",
       "linha_revisada": "c767ae286cdf43fd",
       "en": {
-        "short": "Two of the risk regions match brain-scan traits more often than chance would give.",
+        "short": "Two of the risk regions match brain-scan traits more often than comparable regions from other diseases.",
         "title": "STX6 and GAL3ST1 credible sets colocalize with brain-imaging GWAS more often than matched disease loci.",
-        "plain": "We checked whether the risk regions also matter for how the brain looks in scans. Two of the three do, more than we saw for comparable regions from other diseases.",
+        "plain": "We checked whether the signals in the risk regions also show up in genetic studies of brain scans. Two of the three do, more than we saw for comparable regions from other diseases.",
         "number": "2 of 3 observed vs 0.26 expected · P = 0.017",
         "caveat": "The idea came from the same data used to test it, so it still needs independent data."
       },
       "pt": {
-        "short": "Duas das regiões de risco coincidem com medidas de imagem do cérebro mais do que o acaso daria.",
+        "short": "Duas das regiões de risco coincidem com medidas de imagem do cérebro mais que regiões comparáveis de outras doenças.",
         "title": "Os conjuntos credíveis de STX6 e GAL3ST1 colocalizam com GWAS de imagem do cérebro mais vezes que loci comparáveis de outras doenças.",
-        "plain": "Verificamos se as regiões de risco também contam para o aspecto do cérebro em exames de imagem. Duas das três contam, mais do que vimos em regiões comparáveis de outras doenças.",
+        "plain": "Verificamos se os sinais das regiões de risco também aparecem em estudos genéticos de exames do cérebro. Dois dos três aparecem, mais do que vimos em regiões comparáveis de outras doenças.",
         "number": "2 de 3 observadas contra 0,26 esperada · P = 0,017",
         "caveat": "A ideia veio dos mesmos dados usados para testá-la, então ainda precisa de dados independentes."
       }
@@ -429,14 +429,14 @@
         "title": "Two public sCJD GWAS files (GCST90435377, GCST90435378) report the effect of the minor allele, not of the stated effect_allele.",
         "plain": "Each line of these files says which version of a DNA difference the effect refers to. In part of the lines that label does not match, so anyone who follows it reads the effect backwards. The strength of the evidence (the p-value) does not change.",
         "number": "The two readings disagree in 1,111 and 1,434 pairs of DNA differences; the minor-allele reading is right in all of them",
-        "caveat": "A technical note on other researchers’ files; they have not been consulted. The threshold we set in advance was poorly chosen and was not strictly met."
+        "caveat": "A technical note on other researchers’ files; they have not been consulted. We checked only the start of chromosome 1. The threshold we set in advance was poorly chosen and was not strictly met."
       },
       "pt": {
         "short": "Em dois arquivos públicos de dados, parte dos efeitos aponta para o lado errado.",
         "title": "Dois arquivos públicos de GWAS da DCJ esporádica (GCST90435377, GCST90435378) trazem o efeito do alelo menor, e não do effect_allele informado.",
         "plain": "Cada linha desses arquivos diz a qual versão de uma diferença de DNA o efeito se refere. Em parte das linhas essa indicação não bate, e quem a segue lê o efeito ao contrário. A força da evidência (o valor de p) não muda.",
         "number": "As duas leituras divergem em 1.111 e 1.434 pares de diferenças de DNA; a do alelo menor está certa em todos",
-        "caveat": "Nota técnica sobre arquivos de outros pesquisadores, que não foram consultados. O limite que fixamos antes foi mal escolhido e não foi cumprido à risca."
+        "caveat": "Nota técnica sobre arquivos de outros pesquisadores, que não foram consultados. Conferimos só o começo do cromossomo 1. O limite que fixamos antes foi mal escolhido e não foi cumprido à risca."
       }
     },
     {
@@ -449,14 +449,14 @@
         "title": "Even perfect knowledge of all common SNPs would not bring a 5-year prevention trial in the top 1% of genetic risk down to 100,000 participants.",
         "plain": "Imagine we knew the effect of every common DNA difference. To test a preventive treatment for 5 years in the 1% of people at highest genetic risk, we would still need about 195,000 participants, found by testing the DNA of 19 million people. And that is the most favourable of our four planned estimates.",
         "number": "Top 1%: 17.8× the average risk · 195,000 participants · 19 million people genotyped",
-        "caveat": "It depends on the design: over 10 years the same case would need 97,000. The 100,000 limit is our own choice. Common differences in Europeans only. Not blind-checked."
+        "caveat": "It depends on the design: over 10 years the same case would need 97,000, not counting deaths from other causes. The 100,000 limit is our own choice. Common differences in Europeans only. Not blind-checked."
       },
       "pt": {
         "short": "Mesmo conhecendo todas as diferenças comuns de DNA, um ensaio de prevenção de 5 anos exigiria gente demais.",
         "title": "Nem o conhecimento perfeito de todos os SNPs comuns levaria um ensaio de prevenção de 5 anos, no 1% de maior risco genético, a 100.000 participantes.",
         "plain": "Imagine que conhecêssemos o efeito de cada diferença comum no DNA. Para testar um tratamento preventivo por 5 anos no 1% de pessoas com maior risco genético, ainda seriam precisos cerca de 195.000 participantes, achados testando o DNA de 19 milhões de pessoas. E essa é a mais favorável das quatro estimativas planejadas.",
         "number": "1% mais alto: 17,8× o risco médio · 195.000 participantes · 19 milhões de pessoas genotipadas",
-        "caveat": "Depende do desenho: em 10 anos, o mesmo caso pediria 97.000. O limite de 100.000 é escolha nossa. Só diferenças comuns, em europeus. Ainda sem conferência às cegas."
+        "caveat": "Depende do desenho: em 10 anos, o mesmo caso pediria 97.000, sem descontar mortes por outras causas. O limite de 100.000 é escolha nossa. Só diferenças comuns, em europeus. Ainda sem conferência às cegas."
       }
     },
     {
