@@ -11,6 +11,22 @@
 
 ---
 
+## 2026-12-29 — Artigo do sulfatídeo, versões 2 e 3
+
+- **Versão 2** (que estava só na branch): entra `Correspondence: arthur@lithofoundation.org`, que a
+  seção 3.2.2 do guia do PCI Genomics exige. Publicada no Zenodo em 28/12, 10.5281/zenodo.25705923.
+- **Versão 3**: entra o item 7 da seção 5, sobre o que o PP.H4 não separa quando as duas variantes
+  candidatas estão em LD alto, com as frases correspondentes no resumo e na seção 3.1, e a referência
+  17 (o artigo da simulação de métodos, que o PR #97 trouxe para a main). As referências 17 e 18
+  trocaram de lugar, porque a ordem é a de citação. Nenhum resultado ou número muda.
+- O r² de 0,92 entre rs2267158 (30.950.360) e rs2267161 (30.953.295) foi recalculado das dosagens dos
+  503 genomas europeus em `research/sulfatideo_gal3st1/dados/ld_1000g_eur_gal3st1.tsv.gz`: r² 0,9176.
+  As taxas de falsa colocalização vêm da Tabela 1 e da tabela de células de
+  `research/simulacao_metodos/RELATORIO.md`.
+- PDF refeito (md5 d7aa6cc98278929eb6f90b6ae284a927). A versão 3 **não** está no Zenodo: publicar
+  espera o sim do autor.
+- Aceite: `python -m pytest tests/test_sulfatideo.py tests/test_sulfatideo_cerebro.py tests/test_textos.py tests/test_metadados_citacao.py -q` e `make corpus`.
+
 ## 2026-12-28 — Simulação de métodos, fases 1 e 2 (branch `sim/validacao-metodos`)
 
 - `research/simulacao_metodos/`: `coloc.abf` e `coloc.susie` em dados 100% sintéticos, com plano congelado por sha256 antes de simular. Fala do método, não da doença. Os detalhes da fase 2 foram congelados antes de rodá-la.
