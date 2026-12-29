@@ -5,9 +5,13 @@
   "papel": "primaria",
   "locus": "gal3st1",
   "n_publicado": 3506,
-  "n_mediano_no_arquivo": 3406,
-  "sdY_estimado": 0.989,
+  "n_mediano_no_arquivo": 3407,
+  "sdY_estimado": 0.99,
   "ancoras_de_build_conferidas": {
+   "rs136260": [
+    31200051,
+    30804064
+   ],
    "rs2267158": [
     30950360,
     30554373
@@ -15,36 +19,63 @@
    "rs2267161": [
     30953295,
     30557308
+   ],
+   "rs4823089": [
+    30700607,
+    30304618
    ]
   },
-  "n_pares": 964,
+  "desvio_de_pos37_nas_ancoras": {
+   "rs136260": 0,
+   "rs2267158": 0,
+   "rs2267161": 0,
+   "rs4823089": -2
+  },
+  "n_pares": 1193,
   "descartes": {
-   "sem_par": 563,
-   "alelo_incompativel": 2,
+   "sem_par": 311,
+   "alelo_incompativel": 4,
    "sem_beta": 0,
-   "fora_da_janela": 0
+   "fora_da_janela": 0,
+   "ambiguo_na_tolerancia": 21,
+   "desvio_de_pos37_nos_pares": {
+    "-2": 242,
+    "-1": 4,
+    "0": 946,
+    "1": 1
+   }
   },
   "pp": {
    "H0": 0.0002,
-   "H1": 0.7579,
+   "H1": 0.7486,
    "H2": 0.0001,
-   "H3": 0.2138,
-   "H4": 0.028
+   "H3": 0.2235,
+   "H4": 0.0276
   },
   "pp_H4_por_p12": {
-   "1e-05": 0.028,
-   "5e-06": 0.0142,
-   "1e-06": 0.0029
+   "1e-05": 0.0276,
+   "5e-06": 0.014,
+   "1e-06": 0.0028
   },
   "pp_H3_por_p12": {
-   "1e-05": 0.2138,
-   "5e-06": 0.2169,
-   "1e-06": 0.2194
+   "1e-05": 0.2235,
+   "5e-06": 0.2267,
+   "1e-06": 0.2292
   },
-  "h4_dado_sinal": 0.1157,
+  "h4_dado_sinal": 0.11,
   "veredito": "indeterminado",
+  "poder_na_variante_mediana_da_janela": {
+   "se_mediano": 0.0414,
+   "n_variantes": 1606,
+   "poder_z4": {
+    "0.05": 0.003,
+    "0.1": 0.056,
+    "0.1214": 0.143
+   }
+  },
   "sinal_cis": {
    "max_abs_z_proteina": 3.56,
+   "max_abs_z_na_janela_inteira": 3.56,
    "passa_z4": false
   },
   "lider_scjd": {
@@ -67,6 +98,11 @@
     "0.05": 0.021,
     "0.1": 0.465,
     "0.1214": 0.774
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.062,
+    "0.1214": 0.242
    },
    "p_proteina": 0.223,
    "beta_sulfatideo_por_alelo_de_risco": 0.21
@@ -92,6 +128,11 @@
     "0.1": 0.528,
     "0.1214": 0.827
    },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.084,
+    "0.1214": 0.305
+   },
    "p_proteina": 0.000367,
    "beta_sulfatideo_por_alelo_de_risco": -0.011
   },
@@ -116,20 +157,25 @@
     "0.1": 0.465,
     "0.1214": 0.774
    },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.062,
+    "0.1214": 0.242
+   },
    "p_proteina": 0.223,
    "beta_sulfatideo_por_alelo_de_risco": 0.21
   },
   "tamanho_conjunto_credivel_h4": 2,
   "sensibilidade_janela": {
    "100kb": {
-    "n_pares": 586,
+    "n_pares": 574,
     "PP.H4": 0.0288,
-    "PP.H3": 0.191
+    "PP.H3": 0.1907
    },
    "50kb": {
-    "n_pares": 271,
+    "n_pares": 263,
     "PP.H4": 0.0326,
-    "PP.H3": 0.0825
+    "PP.H3": 0.0821
    }
   },
   "candidatas": {
@@ -153,6 +199,11 @@
      "0.05": 0.021,
      "0.1": 0.465,
      "0.1214": 0.774
+    },
+    "poder_z_genomico_pos_hoc": {
+     "0.05": 0.0,
+     "0.1": 0.062,
+     "0.1214": 0.242
     },
     "p_proteina": 0.223,
     "beta_sulfatideo_por_alelo_de_risco": 0.21,
@@ -179,9 +230,14 @@
      "0.1": 0.457,
      "0.1214": 0.766
     },
+    "poder_z_genomico_pos_hoc": {
+     "0.05": 0.0,
+     "0.1": 0.06,
+     "0.1214": 0.234
+    },
     "p_proteina": 0.184,
     "beta_sulfatideo_por_alelo_de_risco": 0.21,
-    "snp_pp_h4": 0.4544
+    "snp_pp_h4": 0.4543
    }
   }
  },
@@ -194,6 +250,10 @@
   "n_mediano_no_arquivo": 5353,
   "sdY_estimado": 0.931,
   "ancoras_de_build_conferidas": {
+   "rs136260": [
+    31200051,
+    30804064
+   ],
    "rs2267158": [
     30950360,
     30554373
@@ -201,36 +261,62 @@
    "rs2267161": [
     30953295,
     30557308
+   ],
+   "rs4823089": [
+    30700607,
+    30304618
    ]
   },
-  "n_pares": 1099,
+  "desvio_de_pos37_nas_ancoras": {
+   "rs136260": 0,
+   "rs2267158": 0,
+   "rs2267161": 0,
+   "rs4823089": -2
+  },
+  "n_pares": 1361,
   "descartes": {
-   "sem_par": 428,
-   "alelo_incompativel": 2,
+   "sem_par": 149,
+   "alelo_incompativel": 0,
    "sem_beta": 0,
-   "fora_da_janela": 0
+   "fora_da_janela": 0,
+   "ambiguo_na_tolerancia": 19,
+   "desvio_de_pos37_nos_pares": {
+    "-2": 273,
+    "-1": 5,
+    "0": 1083
+   }
   },
   "pp": {
    "H0": 0.0003,
-   "H1": 0.9333,
+   "H1": 0.9215,
    "H2": 0.0,
-   "H3": 0.0427,
-   "H4": 0.0238
+   "H3": 0.0547,
+   "H4": 0.0235
   },
   "pp_H4_por_p12": {
-   "1e-05": 0.0238,
-   "5e-06": 0.012,
+   "1e-05": 0.0235,
+   "5e-06": 0.0119,
    "1e-06": 0.0024
   },
   "pp_H3_por_p12": {
-   "1e-05": 0.0427,
-   "5e-06": 0.0432,
-   "1e-06": 0.0436
+   "1e-05": 0.0547,
+   "5e-06": 0.0554,
+   "1e-06": 0.0559
   },
-  "h4_dado_sinal": 0.3577,
+  "h4_dado_sinal": 0.3,
   "veredito": "indeterminado",
+  "poder_na_variante_mediana_da_janela": {
+   "se_mediano": 0.0271,
+   "n_variantes": 1592,
+   "poder_z4": {
+    "0.05": 0.016,
+    "0.1": 0.38,
+    "0.1214": 0.686
+   }
+  },
   "sinal_cis": {
    "max_abs_z_proteina": 2.78,
+   "max_abs_z_na_janela_inteira": 2.84,
    "passa_z4": false
   },
   "lider_scjd": {
@@ -253,6 +339,11 @@
     "0.05": 0.073,
     "0.1": 0.864,
     "0.1214": 0.986
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.002,
+    "0.1": 0.361,
+    "0.1214": 0.769
    },
    "p_proteina": 0.242,
    "beta_sulfatideo_por_alelo_de_risco": 0.21
@@ -278,6 +369,11 @@
     "0.1": 0.826,
     "0.1214": 0.977
    },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.001,
+    "0.1": 0.304,
+    "0.1214": 0.706
+   },
    "p_proteina": 0.00548,
    "beta_sulfatideo_por_alelo_de_risco": 0.033
   },
@@ -302,20 +398,25 @@
     "0.1": 0.864,
     "0.1214": 0.986
    },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.002,
+    "0.1": 0.361,
+    "0.1214": 0.769
+   },
    "p_proteina": 0.242,
    "beta_sulfatideo_por_alelo_de_risco": 0.21
   },
   "tamanho_conjunto_credivel_h4": 2,
   "sensibilidade_janela": {
    "100kb": {
-    "n_pares": 655,
+    "n_pares": 643,
     "PP.H4": 0.0241,
-    "PP.H3": 0.0281
+    "PP.H3": 0.0277
    },
    "50kb": {
-    "n_pares": 277,
+    "n_pares": 269,
     "PP.H4": 0.0245,
-    "PP.H3": 0.0118
+    "PP.H3": 0.0115
    }
   },
   "candidatas": {
@@ -340,9 +441,14 @@
      "0.1": 0.864,
      "0.1214": 0.986
     },
+    "poder_z_genomico_pos_hoc": {
+     "0.05": 0.002,
+     "0.1": 0.361,
+     "0.1214": 0.769
+    },
     "p_proteina": 0.242,
     "beta_sulfatideo_por_alelo_de_risco": 0.21,
-    "snp_pp_h4": 0.5774
+    "snp_pp_h4": 0.5773
    },
    "rs2267161": {
     "rsid": "rs2267161",
@@ -365,9 +471,14 @@
      "0.1": 0.853,
      "0.1214": 0.983
     },
+    "poder_z_genomico_pos_hoc": {
+     "0.05": 0.002,
+     "0.1": 0.344,
+     "0.1214": 0.751
+    },
     "p_proteina": 0.244,
     "beta_sulfatideo_por_alelo_de_risco": 0.21,
-    "snp_pp_h4": 0.4223
+    "snp_pp_h4": 0.4222
    }
   }
  },
@@ -384,23 +495,41 @@
     180961245,
     180992109
    ],
+   "rs2331753": [
+    180711938,
+    180742802
+   ],
    "rs3747957": [
     180953853,
     180984717
+   ],
+   "rs72727325": [
+    181211080,
+    181241944
    ]
   },
-  "n_pares": 744,
+  "desvio_de_pos37_nas_ancoras": {
+   "rs11586493": 0,
+   "rs2331753": 0,
+   "rs3747957": 0,
+   "rs72727325": 0
+  },
+  "n_pares": 735,
   "descartes": {
-   "sem_par": 222,
-   "alelo_incompativel": 0,
+   "sem_par": 221,
+   "alelo_incompativel": 1,
    "sem_beta": 0,
-   "fora_da_janela": 18
+   "fora_da_janela": 18,
+   "ambiguo_na_tolerancia": 9,
+   "desvio_de_pos37_nos_pares": {
+    "0": 735
+   }
   },
   "pp": {
    "H0": 0.0,
    "H1": 0.0002,
    "H2": 0.0,
-   "H3": 0.0204,
+   "H3": 0.0203,
    "H4": 0.9795
   },
   "pp_H4_por_p12": {
@@ -409,14 +538,24 @@
    "1e-06": 0.8268
   },
   "pp_H3_por_p12": {
-   "1e-05": 0.0204,
+   "1e-05": 0.0203,
    "5e-06": 0.0399,
    "1e-06": 0.1718
   },
   "h4_dado_sinal": 0.9796,
   "veredito": "compartilhado",
+  "poder_na_variante_mediana_da_janela": {
+   "se_mediano": 0.0392,
+   "n_variantes": 1280,
+   "poder_z4": {
+    "0.05": 0.003,
+    "0.1": 0.074,
+    "0.1214": 0.184
+   }
+  },
   "sinal_cis": {
    "max_abs_z_proteina": 5.23,
+   "max_abs_z_na_janela_inteira": 5.28,
    "passa_z4": true
   },
   "lider_scjd": {
@@ -439,6 +578,11 @@
     "0.05": 0.032,
     "0.1": 0.621,
     "0.1214": 0.891
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.127,
+    "0.1214": 0.413
    },
    "p_proteina": 1.71e-07,
    "beta_sulfatideo_por_alelo_de_risco": 0.027
@@ -464,6 +608,11 @@
     "0.1": 0.621,
     "0.1214": 0.891
    },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.127,
+    "0.1214": 0.413
+   },
    "p_proteina": 1.71e-07,
    "beta_sulfatideo_por_alelo_de_risco": 0.027
   },
@@ -488,18 +637,23 @@
     "0.1": 0.621,
     "0.1214": 0.891
    },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.127,
+    "0.1214": 0.413
+   },
    "p_proteina": 1.71e-07,
    "beta_sulfatideo_por_alelo_de_risco": 0.027
   },
   "tamanho_conjunto_credivel_h4": 18,
   "sensibilidade_janela": {
    "100kb": {
-    "n_pares": 332,
+    "n_pares": 330,
     "PP.H4": 0.9795,
     "PP.H3": 0.0203
    },
    "50kb": {
-    "n_pares": 130,
+    "n_pares": 129,
     "PP.H4": 0.9795,
     "PP.H3": 0.0203
    }
@@ -518,39 +672,67 @@
     180961245,
     180992109
    ],
+   "rs2331753": [
+    180711938,
+    180742802
+   ],
    "rs3747957": [
     180953853,
     180984717
+   ],
+   "rs72727325": [
+    181211080,
+    181241944
    ]
   },
-  "n_pares": 906,
+  "desvio_de_pos37_nas_ancoras": {
+   "rs11586493": 0,
+   "rs2331753": 0,
+   "rs3747957": 0,
+   "rs72727325": 0
+  },
+  "n_pares": 900,
   "descartes": {
    "sem_par": 60,
    "alelo_incompativel": 0,
    "sem_beta": 0,
-   "fora_da_janela": 18
+   "fora_da_janela": 18,
+   "ambiguo_na_tolerancia": 6,
+   "desvio_de_pos37_nos_pares": {
+    "0": 900
+   }
   },
   "pp": {
    "H0": 0.0002,
-   "H1": 0.7246,
+   "H1": 0.7248,
    "H2": 0.0,
-   "H3": 0.0275,
-   "H4": 0.2476
+   "H3": 0.0273,
+   "H4": 0.2477
   },
   "pp_H4_por_p12": {
-   "1e-05": 0.2476,
+   "1e-05": 0.2477,
    "5e-06": 0.1413,
    "1e-06": 0.0319
   },
   "pp_H3_por_p12": {
-   "1e-05": 0.0275,
-   "5e-06": 0.0314,
-   "1e-06": 0.0354
+   "1e-05": 0.0273,
+   "5e-06": 0.0312,
+   "1e-06": 0.0352
   },
-  "h4_dado_sinal": 0.8999,
+  "h4_dado_sinal": 0.9006,
   "veredito": "indeterminado",
+  "poder_na_variante_mediana_da_janela": {
+   "se_mediano": 0.0242,
+   "n_variantes": 1288,
+   "poder_z4": {
+    "0.05": 0.026,
+    "0.1": 0.55,
+    "0.1214": 0.844
+   }
+  },
   "sinal_cis": {
    "max_abs_z_proteina": 2.88,
+   "max_abs_z_na_janela_inteira": 2.88,
    "passa_z4": false
   },
   "lider_scjd": {
@@ -573,6 +755,11 @@
     "0.05": 0.12,
     "0.1": 0.95,
     "0.1214": 0.998
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.004,
+    "0.1": 0.577,
+    "0.1214": 0.92
    },
    "p_proteina": 0.00887,
    "beta_sulfatideo_por_alelo_de_risco": 0.027
@@ -598,6 +785,11 @@
     "0.1": 0.914,
     "0.1214": 0.994
    },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.003,
+    "0.1": 0.466,
+    "0.1214": 0.856
+   },
    "p_proteina": 0.00401,
    "beta_sulfatideo_por_alelo_de_risco": 0.0049
   },
@@ -621,6 +813,11 @@
     "0.05": 0.12,
     "0.1": 0.95,
     "0.1214": 0.998
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.004,
+    "0.1": 0.577,
+    "0.1214": 0.92
    },
    "p_proteina": 0.00407,
    "beta_sulfatideo_por_alelo_de_risco": 0.028
@@ -648,6 +845,10 @@
   "n_mediano_no_arquivo": 3417,
   "sdY_estimado": 0.988,
   "ancoras_de_build_conferidas": {
+   "rs13037855": [
+    4921733,
+    4941087
+   ],
    "rs1799990": [
     4680251,
     4699605
@@ -655,36 +856,63 @@
    "rs2093390": [
     4672307,
     4691661
+   ],
+   "rs6076676": [
+    4422540,
+    4441893
    ]
   },
-  "n_pares": 1046,
+  "desvio_de_pos37_nas_ancoras": {
+   "rs13037855": 0,
+   "rs1799990": 0,
+   "rs2093390": 0,
+   "rs6076676": -1
+  },
+  "n_pares": 1157,
   "descartes": {
-   "sem_par": 432,
-   "alelo_incompativel": 0,
+   "sem_par": 294,
+   "alelo_incompativel": 7,
    "sem_beta": 0,
-   "fora_da_janela": 102
+   "fora_da_janela": 102,
+   "ambiguo_na_tolerancia": 20,
+   "desvio_de_pos37_nos_pares": {
+    "-2": 41,
+    "-1": 89,
+    "0": 1026,
+    "1": 1
+   }
   },
   "pp": {
    "H0": 0.0,
-   "H1": 0.93,
+   "H1": 0.9253,
    "H2": 0.0,
-   "H3": 0.0489,
-   "H4": 0.0211
+   "H3": 0.0537,
+   "H4": 0.021
   },
   "pp_H4_por_p12": {
-   "1e-05": 0.0211,
+   "1e-05": 0.021,
    "5e-06": 0.0106,
    "1e-06": 0.0021
   },
   "pp_H3_por_p12": {
-   "1e-05": 0.0489,
-   "5e-06": 0.0494,
-   "1e-06": 0.0498
+   "1e-05": 0.0537,
+   "5e-06": 0.0543,
+   "1e-06": 0.0547
   },
-  "h4_dado_sinal": 0.3011,
+  "h4_dado_sinal": 0.2807,
   "veredito": "indeterminado",
+  "poder_na_variante_mediana_da_janela": {
+   "se_mediano": 0.0382,
+   "n_variantes": 1867,
+   "poder_z4": {
+    "0.05": 0.004,
+    "0.1": 0.084,
+    "0.1214": 0.206
+   }
+  },
   "sinal_cis": {
    "max_abs_z_proteina": 2.6,
+   "max_abs_z_na_janela_inteira": 3.0,
    "passa_z4": false
   },
   "lider_scjd": {
@@ -707,6 +935,11 @@
     "0.05": 0.02,
     "0.1": 0.459,
     "0.1214": 0.768
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.06,
+    "0.1214": 0.236
    },
    "p_proteina": 0.485,
    "beta_sulfatideo_por_alelo_de_risco": -0.024
@@ -732,6 +965,11 @@
     "0.1": 0.013,
     "0.1214": 0.033
    },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.1214": 0.0
+   },
    "p_proteina": 0.00923,
    "beta_sulfatideo_por_alelo_de_risco": -0.014
   },
@@ -756,20 +994,25 @@
     "0.1": 0.459,
     "0.1214": 0.768
    },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.06,
+    "0.1214": 0.236
+   },
    "p_proteina": 0.485,
    "beta_sulfatideo_por_alelo_de_risco": -0.024
   },
   "tamanho_conjunto_credivel_h4": 3,
   "sensibilidade_janela": {
    "100kb": {
-    "n_pares": 622,
+    "n_pares": 606,
     "PP.H4": 0.0215,
-    "PP.H3": 0.0288
+    "PP.H3": 0.0282
    },
    "50kb": {
-    "n_pares": 310,
+    "n_pares": 304,
     "PP.H4": 0.0218,
-    "PP.H3": 0.0139
+    "PP.H3": 0.0137
    }
   }
  },
@@ -780,8 +1023,12 @@
   "locus": "prnp",
   "n_publicado": 5351,
   "n_mediano_no_arquivo": 5351,
-  "sdY_estimado": 0.928,
+  "sdY_estimado": 0.929,
   "ancoras_de_build_conferidas": {
+   "rs13037855": [
+    4921733,
+    4941087
+   ],
    "rs1799990": [
     4680251,
     4699605
@@ -789,36 +1036,62 @@
    "rs2093390": [
     4672307,
     4691661
+   ],
+   "rs6076676": [
+    4422540,
+    4441893
    ]
   },
-  "n_pares": 1244,
+  "desvio_de_pos37_nas_ancoras": {
+   "rs13037855": 0,
+   "rs1799990": 0,
+   "rs2093390": 0,
+   "rs6076676": -1
+  },
+  "n_pares": 1373,
   "descartes": {
-   "sem_par": 234,
-   "alelo_incompativel": 0,
+   "sem_par": 87,
+   "alelo_incompativel": 1,
    "sem_beta": 0,
-   "fora_da_janela": 102
+   "fora_da_janela": 102,
+   "ambiguo_na_tolerancia": 17,
+   "desvio_de_pos37_nos_pares": {
+    "-2": 52,
+    "-1": 94,
+    "0": 1227
+   }
   },
   "pp": {
    "H0": 0.0,
-   "H1": 0.9255,
+   "H1": 0.9218,
    "H2": 0.0,
-   "H3": 0.0592,
-   "H4": 0.0153
+   "H3": 0.063,
+   "H4": 0.0152
   },
   "pp_H4_por_p12": {
-   "1e-05": 0.0153,
+   "1e-05": 0.0152,
    "5e-06": 0.0077,
-   "1e-06": 0.0016
+   "1e-06": 0.0015
   },
   "pp_H3_por_p12": {
-   "1e-05": 0.0592,
-   "5e-06": 0.0596,
-   "1e-06": 0.06
+   "1e-05": 0.063,
+   "5e-06": 0.0635,
+   "1e-06": 0.0639
   },
-  "h4_dado_sinal": 0.2056,
+  "h4_dado_sinal": 0.1949,
   "veredito": "indeterminado",
+  "poder_na_variante_mediana_da_janela": {
+   "se_mediano": 0.0255,
+   "n_variantes": 1820,
+   "poder_z4": {
+    "0.05": 0.021,
+    "0.1": 0.468,
+    "0.1214": 0.776
+   }
+  },
   "sinal_cis": {
    "max_abs_z_proteina": 3.15,
+   "max_abs_z_na_janela_inteira": 3.6,
    "passa_z4": false
   },
   "lider_scjd": {
@@ -841,6 +1114,11 @@
     "0.05": 0.095,
     "0.1": 0.915,
     "0.1214": 0.994
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.003,
+    "0.1": 0.469,
+    "0.1214": 0.858
    },
    "p_proteina": 0.477,
    "beta_sulfatideo_por_alelo_de_risco": -0.024
@@ -866,6 +1144,11 @@
     "0.1": 0.465,
     "0.1214": 0.773
    },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.062,
+    "0.1214": 0.241
+   },
    "p_proteina": 0.00163,
    "beta_sulfatideo_por_alelo_de_risco": -0.042
   },
@@ -890,20 +1173,25 @@
     "0.1": 0.915,
     "0.1214": 0.994
    },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.003,
+    "0.1": 0.469,
+    "0.1214": 0.858
+   },
    "p_proteina": 0.477,
    "beta_sulfatideo_por_alelo_de_risco": -0.024
   },
   "tamanho_conjunto_credivel_h4": 4,
   "sensibilidade_janela": {
    "100kb": {
-    "n_pares": 699,
-    "PP.H4": 0.0159,
-    "PP.H3": 0.0199
+    "n_pares": 688,
+    "PP.H4": 0.016,
+    "PP.H3": 0.0197
    },
    "50kb": {
-    "n_pares": 334,
+    "n_pares": 330,
     "PP.H4": 0.0161,
-    "PP.H3": 0.0083
+    "PP.H3": 0.0082
    }
   }
  },
@@ -914,8 +1202,12 @@
   "locus": "gal3st1",
   "n_publicado": 466,
   "n_mediano_no_arquivo": 466,
-  "sdY_estimado": 1.007,
+  "sdY_estimado": 1.012,
   "ancoras_de_build_conferidas": {
+   "rs136260": [
+    31200051,
+    30804064
+   ],
    "rs2267158": [
     30950360,
     30554373
@@ -923,36 +1215,64 @@
    "rs2267161": [
     30953295,
     30557308
+   ],
+   "rs4823089": [
+    30700607,
+    30304618
    ]
   },
-  "n_pares": 883,
+  "desvio_de_pos37_nas_ancoras": {
+   "rs136260": 0,
+   "rs2267158": 0,
+   "rs2267161": 0,
+   "rs4823089": -2
+  },
+  "n_pares": 1098,
   "descartes": {
-   "sem_par": 646,
-   "alelo_incompativel": 0,
+   "sem_par": 402,
+   "alelo_incompativel": 6,
    "sem_beta": 0,
-   "fora_da_janela": 0
+   "fora_da_janela": 0,
+   "ambiguo_na_tolerancia": 23,
+   "desvio_de_pos37_nos_pares": {
+    "-2": 228,
+    "-1": 5,
+    "0": 863,
+    "1": 1,
+    "2": 1
+   }
   },
   "pp": {
    "H0": 0.0002,
-   "H1": 0.8373,
+   "H1": 0.8278,
    "H2": 0.0,
-   "H3": 0.0644,
-   "H4": 0.098
+   "H3": 0.0751,
+   "H4": 0.0969
   },
   "pp_H4_por_p12": {
-   "1e-05": 0.098,
-   "5e-06": 0.0515,
-   "1e-06": 0.0108
+   "1e-05": 0.0969,
+   "5e-06": 0.0509,
+   "1e-06": 0.0106
   },
   "pp_H3_por_p12": {
-   "1e-05": 0.0644,
-   "5e-06": 0.0677,
-   "1e-06": 0.0706
+   "1e-05": 0.0751,
+   "5e-06": 0.0789,
+   "1e-06": 0.0822
   },
-  "h4_dado_sinal": 0.6037,
+  "h4_dado_sinal": 0.5636,
   "veredito": "indeterminado",
+  "poder_na_variante_mediana_da_janela": {
+   "se_mediano": 0.1401,
+   "n_variantes": 2462,
+   "poder_z4": {
+    "0.05": 0.0,
+    "0.1": 0.001,
+    "0.1214": 0.001
+   }
+  },
   "sinal_cis": {
    "max_abs_z_proteina": 3.2,
+   "max_abs_z_na_janela_inteira": 3.2,
    "passa_z4": false
   },
   "lider_scjd": {
@@ -976,16 +1296,21 @@
     "0.1": 0.003,
     "0.1214": 0.005
    },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.1214": 0.0
+   },
    "p_proteina": 0.159,
    "beta_sulfatideo_por_alelo_de_risco": 0.21
   },
   "lider_proteina": {
-   "rsid": "rs7289242",
-   "pos37": 30936618,
-   "alelo_de_risco": "A",
-   "outro": "G",
-   "alelo_de_efeito_do_arquivo_scjd": "A",
-   "z_scjd": 1.44,
+   "rsid": "rs116259794",
+   "pos37": 30937379,
+   "alelo_de_risco": "T",
+   "outro": "C",
+   "alelo_de_efeito_do_arquivo_scjd": "T",
+   "z_scjd": 1.43,
    "z_proteina": 3.2,
    "beta_proteina_por_alelo_de_risco": 0.5011,
    "ic95": [
@@ -999,6 +1324,11 @@
     "0.05": 0.0,
     "0.1": 0.0,
     "0.1214": 0.001
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.1214": 0.0
    },
    "p_proteina": 0.00136,
    "beta_sulfatideo_por_alelo_de_risco": -0.058
@@ -1024,20 +1354,25 @@
     "0.1": 0.003,
     "0.1214": 0.005
    },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.1214": 0.0
+   },
    "p_proteina": 0.159,
    "beta_sulfatideo_por_alelo_de_risco": 0.21
   },
   "tamanho_conjunto_credivel_h4": 2,
   "sensibilidade_janela": {
    "100kb": {
-    "n_pares": 533,
-    "PP.H4": 0.1003,
-    "PP.H3": 0.0429
+    "n_pares": 524,
+    "PP.H4": 0.1004,
+    "PP.H3": 0.0418
    },
    "50kb": {
-    "n_pares": 203,
-    "PP.H4": 0.1025,
-    "PP.H3": 0.0219
+    "n_pares": 195,
+    "PP.H4": 0.1026,
+    "PP.H3": 0.0208
    }
   },
   "candidatas": {
@@ -1061,6 +1396,11 @@
      "0.05": 0.0,
      "0.1": 0.003,
      "0.1214": 0.005
+    },
+    "poder_z_genomico_pos_hoc": {
+     "0.05": 0.0,
+     "0.1": 0.0,
+     "0.1214": 0.0
     },
     "p_proteina": 0.159,
     "beta_sulfatideo_por_alelo_de_risco": 0.21,
@@ -1087,6 +1427,11 @@
      "0.1": 0.002,
      "0.1214": 0.005
     },
+    "poder_z_genomico_pos_hoc": {
+     "0.05": 0.0,
+     "0.1": 0.0,
+     "0.1214": 0.0
+    },
     "p_proteina": 0.102,
     "beta_sulfatideo_por_alelo_de_risco": 0.21,
     "snp_pp_h4": 0.488
@@ -1100,8 +1445,12 @@
   "locus": "gal3st1",
   "n_publicado": 200,
   "n_mediano_no_arquivo": 200,
-  "sdY_estimado": 0.984,
+  "sdY_estimado": 0.988,
   "ancoras_de_build_conferidas": {
+   "rs136260": [
+    31200051,
+    30804064
+   ],
    "rs2267158": [
     30950360,
     30554373
@@ -1109,36 +1458,62 @@
    "rs2267161": [
     30953295,
     30557308
+   ],
+   "rs4823089": [
+    30700607,
+    30304618
    ]
   },
-  "n_pares": 1215,
+  "desvio_de_pos37_nas_ancoras": {
+   "rs136260": 0,
+   "rs2267158": 0,
+   "rs2267161": 0,
+   "rs4823089": -2
+  },
+  "n_pares": 1491,
   "descartes": {
-   "sem_par": 311,
-   "alelo_incompativel": 3,
+   "sem_par": 15,
+   "alelo_incompativel": 0,
    "sem_beta": 0,
-   "fora_da_janela": 0
+   "fora_da_janela": 0,
+   "ambiguo_na_tolerancia": 23,
+   "desvio_de_pos37_nos_pares": {
+    "-2": 290,
+    "-1": 5,
+    "0": 1196
+   }
   },
   "pp": {
    "H0": 0.0002,
-   "H1": 0.8046,
+   "H1": 0.7908,
    "H2": 0.0,
-   "H3": 0.1396,
-   "H4": 0.0555
+   "H3": 0.1544,
+   "H4": 0.0546
   },
   "pp_H4_por_p12": {
-   "1e-05": 0.0555,
-   "5e-06": 0.0286,
-   "1e-06": 0.0058
+   "1e-05": 0.0546,
+   "5e-06": 0.0281,
+   "1e-06": 0.0057
   },
   "pp_H3_por_p12": {
-   "1e-05": 0.1396,
-   "5e-06": 0.1436,
-   "1e-06": 0.147
+   "1e-05": 0.1544,
+   "5e-06": 0.1587,
+   "1e-06": 0.1624
   },
-  "h4_dado_sinal": 0.2845,
+  "h4_dado_sinal": 0.2612,
   "veredito": "indeterminado",
+  "poder_na_variante_mediana_da_janela": {
+   "se_mediano": 0.2647,
+   "n_variantes": 2164,
+   "poder_z4": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.1214": 0.0
+   }
+  },
   "sinal_cis": {
    "max_abs_z_proteina": 4.23,
+   "max_abs_z_na_janela_inteira": 4.23,
    "passa_z4": true
   },
   "lider_scjd": {
@@ -1161,6 +1536,11 @@
     "0.05": 0.0,
     "0.1": 0.001,
     "0.1214": 0.002
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.1214": 0.0
    },
    "p_proteina": 0.438,
    "beta_sulfatideo_por_alelo_de_risco": 0.21
@@ -1186,6 +1566,11 @@
     "0.1": 0.0,
     "0.1214": 0.001
    },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.1214": 0.0
+   },
    "p_proteina": 2.36e-05,
    "beta_sulfatideo_por_alelo_de_risco": 0.052
   },
@@ -1210,20 +1595,25 @@
     "0.1": 0.001,
     "0.1214": 0.002
    },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.1214": 0.0
+   },
    "p_proteina": 0.438,
    "beta_sulfatideo_por_alelo_de_risco": 0.21
   },
   "tamanho_conjunto_credivel_h4": 2,
   "sensibilidade_janela": {
    "100kb": {
-    "n_pares": 746,
-    "PP.H4": 0.0576,
-    "PP.H3": 0.1069
+    "n_pares": 731,
+    "PP.H4": 0.0577,
+    "PP.H3": 0.1056
    },
    "50kb": {
-    "n_pares": 316,
-    "PP.H4": 0.062,
-    "PP.H3": 0.0387
+    "n_pares": 306,
+    "PP.H4": 0.0621,
+    "PP.H3": 0.0376
    }
   },
   "candidatas": {
@@ -1247,6 +1637,11 @@
      "0.05": 0.0,
      "0.1": 0.001,
      "0.1214": 0.002
+    },
+    "poder_z_genomico_pos_hoc": {
+     "0.05": 0.0,
+     "0.1": 0.0,
+     "0.1214": 0.0
     },
     "p_proteina": 0.438,
     "beta_sulfatideo_por_alelo_de_risco": 0.21,
@@ -1272,6 +1667,11 @@
      "0.05": 0.0,
      "0.1": 0.001,
      "0.1214": 0.002
+    },
+    "poder_z_genomico_pos_hoc": {
+     "0.05": 0.0,
+     "0.1": 0.0,
+     "0.1214": 0.0
     },
     "p_proteina": 0.801,
     "beta_sulfatideo_por_alelo_de_risco": 0.21,

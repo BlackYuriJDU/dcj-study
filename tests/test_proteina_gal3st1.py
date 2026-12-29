@@ -86,16 +86,39 @@ def test_recortes_tem_a_procedencia_declarada():
             assert fontes[chave]["acesso"] in arquivo, chave
 
 
-def test_builds_conferidos_em_duas_ancoras_por_janela(novo):
+def test_builds_conferidos_em_quatro_ancoras_por_janela(novo):
+    """O plano pede pelo menos três âncoras por janela; a primeira rodada usou duas (emenda 5)."""
     for chave in TODOS:
         ancoras = novo[chave]["ancoras_de_build_conferidas"]
-        assert len(ancoras) == 2, chave
+        assert len(ancoras) == 4 >= 3, chave
         for rs, (p37, p38) in ancoras.items():
             assert (p37, p38) == AN.ANCORAS[novo[chave]["locus"]][rs], (chave, rs)
-    # Os deslocamentos que o relatório cita saem das próprias âncoras
-    desloc = {l: {p38 - p37 for p37, p38 in v.values()} for l, v in AN.ANCORAS.items()}
-    assert desloc == {"gal3st1": {-395_987}, "stx6": {30_864}, "prnp": {19_354}}
+    # Os deslocamentos que o relatório cita são os do líder de cada janela
+    for locus, d in (("gal3st1", -395_987), ("stx6", 30_864), ("prnp", 19_354)):
+        lider = AN.ANCORAS[locus][{"gal3st1": "rs2267158", "stx6": "rs11586493",
+                                   "prnp": "rs2093390"}[locus]]
+        assert lider[1] - lider[0] == d, locus
     assert "chr22 (GAL3ST1) −395.987, chr1 (STX6) +30.864, chr20 (PRNP) +19.354" in TEXTO
+
+
+def test_deslocamento_de_build_nao_e_constante_na_janela(novo):
+    """Emenda 5: o `pos37` reconstruído erra fora do bloco do líder. Na janela do STX6, não.
+
+    O que isto protege: se alguém voltar a parear por posição exata, os nulos perdem ~20% das
+    variantes em silêncio; e se a janela do STX6 passar a ter desvio, o resultado positivo deixa de
+    estar apoiado num pareamento exato."""
+    esperado = {"rs4823089": -2, "rs6076676": -1}      # as duas bordas que discordam, conferidas
+    for chave in TODOS:                                 # uma a uma no Ensembl GRCh37
+        v = novo[chave]
+        for rs, desvio in v["desvio_de_pos37_nas_ancoras"].items():
+            assert desvio == esperado.get(rs, 0), (chave, rs, desvio)
+        desvios = v["descartes"]["desvio_de_pos37_nos_pares"]
+        if v["locus"] == "stx6":
+            assert set(desvios) == {"0"}, chave         # janela do resultado positivo: exata
+        else:
+            assert int(desvios.get("-2", 0)) + int(desvios.get("-1", 0)) > 40, chave
+        assert all(abs(int(k)) <= AN.TOLERANCIA for k in desvios), chave
+    assert novo["liquor_STX6"]["descartes"]["desvio_de_pos37_nos_pares"]["0"] == 735
 
 
 def test_tabela_de_resultados_do_relatorio(novo):
@@ -103,7 +126,7 @@ def test_tabela_de_resultados_do_relatorio(novo):
     for chave in TODOS:
         v = novo[chave]
         linha = (f"| {v['n_publicado']:,} | {v['n_pares']:,} |".replace(",", ".")
-                 + f" {_br(v['sinal_cis']['max_abs_z_proteina'], 2)} | {_br(v['pp']['H1'], 3)} |"
+                 + f" {_br(v['sinal_cis']['max_abs_z_na_janela_inteira'], 2)} | {_br(v['pp']['H1'], 3)} |"
                  + f" {_br(v['pp']['H3'], 3)} | {_br(v['pp']['H4'], 3)} | {v['veredito']} |")
         assert linha in limpo, (chave, linha)
 
@@ -128,6 +151,11 @@ def test_calibracao_p3(novo):
     c = novo["_calibracao"]
     assert c["arquivos_de_fluido"] == len(FLUIDOS) == 6
     assert c["com_sinal_cis_z4"] == ["liquor_STX6"]
+    # a regra fala da janela inteira, não só dos pares: as duas medidas têm de dar o mesmo veredito
+    for chave in FLUIDOS:
+        sc = novo[chave]["sinal_cis"]
+        assert sc["passa_z4"] == (max(sc["max_abs_z_proteina"], sc["max_abs_z_na_janela_inteira"]) >= 4)
+        assert (chave == "liquor_STX6") == sc["passa_z4"], chave
     assert c["painel_cego"] is False
     assert "**Um dos seis passou**" in TEXTO
     # o VIKING passa o limiar numérico mas não entra na regra (emenda 4)
@@ -264,13 +292,17 @@ def test_secao_3_7_do_artigo_do_sulfatideo(novo):
     """Os números que a seção 3.7 cita saem deste braço, não de memória."""
     artigo = " ".join((RAIZ / "preprint" / "sulfatideo" / "manuscript.md").read_text(encoding="utf-8").split())
     liq, soro, stx = novo["liquor_GAL3ST1"], novo["soro_GAL3ST1"], novo["liquor_STX6"]
-    assert f"largest |z| in the window {liq['sinal_cis']['max_abs_z_proteina']:.2f} in CSF and {soro['sinal_cis']['max_abs_z_proteina']:.2f} in" in artigo
+    assert (f"largest |z| in the window {liq['sinal_cis']['max_abs_z_na_janela_inteira']:.2f} in CSF"
+            f" and {soro['sinal_cis']['max_abs_z_na_janela_inteira']:.2f} in") in artigo
     assert f"PP.H4 is {liq['pp']['H4']:.3f} and {soro['pp']['H4']:.3f} with the posterior mass on PP.H1 ({liq['pp']['H1']:.2f} and {soro['pp']['H1']:.2f})" in artigo
     L, S = liq["lider_scjd"], soro["lider_scjd"]
     assert f"{L['beta_proteina_por_alelo_de_risco']:.3f} SD (95% CI {L['ic95'][0]:.3f} to +{L['ic95'][1]:.3f}) in CSF".replace("-", "−") in artigo
     assert f"{S['beta_proteina_por_alelo_de_risco']:.3f} ({S['ic95'][0]:.3f} to +{S['ic95'][1]:.3f}) in serum".replace("-", "−") in artigo
-    pod = S["poder_z4_pos_hoc"]
-    assert f"an effect of 0.10 SD with probability {pod['0.1']:.2f} and one of 0.12 SD with {pod['0.1214']:.2f}" in artigo
+    pod, pgw = S["poder_z4_pos_hoc"], S["poder_z_genomico_pos_hoc"]
+    assert (f"reached |z| ≥ 4 for an effect of 0.10 SD with probability {pod['0.1']:.2f} and for one of"
+            f" 0.12 SD with {pod['0.1214']:.2f} ({pgw['0.1']:.2f} and {pgw['0.1214']:.2f} at"
+            " genome-wide significance)") in artigo
+    assert f"reaching |z| ≥ 4 for an effect of 0.12 SD" in artigo      # resumo
     T = stx["lider_scjd"]
     assert f"more syntaxin-6 (+{T['beta_proteina_por_alelo_de_risco']:.3f} SD, 95% CI +{T['ic95'][0]:.3f} to" in artigo
     assert f"+{T['ic95'][1]:.3f}, z +{T['z_proteina']:.2f}, p = 1.7 × 10⁻⁷)" in artigo
@@ -283,3 +315,102 @@ def test_secao_3_7_do_artigo_do_sulfatideo(novo):
     for frase in ("We did not test the protein layer", "so that test needs a pre-registration of",
                   "it is still untested here"):
         assert frase not in artigo, frase
+    # o artigo tem de carregar a ressalva mais forte: o sinal está abaixo do limiar que a fonte usa
+    assert "below the threshold its own source study used to call a cis-pQTL" in artigo
+    assert "p < 5 × 10⁻⁸ within 1 Mb of the transcription start site" in artigo
+    assert "limited four ways" in artigo
+    assert "syntaxin-6, a trans-Golgi-network SNARE, is intracellular in the same way" in artigo
+
+
+def test_prior_nos_nulos_no_relatorio(novo):
+    """Correção de dezembro, item 1: o relatório dizia que o prior não mexia em nenhum nulo.
+
+    Mexe: no soro de STX6 o PP.H4 é 0,248 no prior padrão. O texto agora dá os valores, e o que
+    vale para todos os nulos é o limiar, não a imobilidade."""
+    nulos = [c for c in TODOS if c != "liquor_STX6"]
+    for chave in nulos:
+        for p12, pp in novo[chave]["pp_H4_por_p12"].items():
+            assert pp < 0.8, (chave, p12)            # nenhum nulo chega ao limiar em prior nenhum
+    maior = max(novo[c]["pp"]["H4"] for c in nulos)
+    assert maior == novo["soro_STX6"]["pp"]["H4"] > 0.06      # a frase antiga seria falsa aqui
+    s = novo["soro_STX6"]["pp_H4_por_p12"]
+    assert (f"no soro de STX6 o PP.H4 cai de **{_br(s['1e-05'], 3)}** para {_br(s['5e-06'], 3)} e"
+            f" {_br(s['1e-06'], 3)}") in TEXTO
+    a = novo["plasma_aask_GAL3ST1"]["pp_H4_por_p12"]
+    assert f"de {_br(a['1e-05'], 3)} para {_br(a['5e-06'], 3)} e {_br(a['1e-06'], 3)}" in TEXTO
+    assert "Nos nulos, mexer no prior não muda nada" not in TEXTO
+    # e a correção está registrada, como manda o CLAUDE.md
+    cor = (RAIZ / "CORRECOES.md").read_text(encoding="utf-8")
+    assert "PP.H4 ≤ 0,06 em todos" in cor and "test_prior_nos_nulos_no_relatorio" in cor
+
+
+def test_associacoes_curadas_no_relatorio():
+    """Correção de dezembro, item 2: dois dos seis estudos de fluido têm associação curada.
+
+    Os valores são os que a API v2 devolveu em 29/12/2026 e estão citados no relatório; o teste
+    prende o texto a eles e impede a volta da frase 'zero em todos'."""
+    for trecho in ("rs528298-A em CFH, p = 3×10⁻¹⁴", "rs704-G em VTN/SARM1, p = 1×10⁻²⁵",
+                   "rs74480769-G em C7, p = 3×10⁻¹²", "GCST90090264", "GCST90086509"):
+        assert trecho in TEXTO, trecho
+    assert "zero em todos" not in TEXTO.replace('dizia "zero em todos"', "")
+    assert "Os outros quatro arquivos" in TEXTO
+    cor = (RAIZ / "CORRECOES.md").read_text(encoding="utf-8")
+    assert "/gwas/rest/api/v2/studies/<ACC>/associations" in cor
+    assert "test_associacoes_curadas_no_relatorio" in cor
+
+
+def test_poder_declara_o_limiar_e_a_variante(novo):
+    """O poder de 99% é a |z| >= 4 e na variante líder. O relatório tem de dizer as duas coisas."""
+    s = novo["soro_GAL3ST1"]
+    L, M = s["lider_scjd"], s["poder_na_variante_mediana_da_janela"]
+    assert L["poder_z4_pos_hoc"]["0.1214"] > L["poder_z_genomico_pos_hoc"]["0.1214"]
+    assert L["se_proteina"] < M["se_mediano"]        # o líder é mais bem medido que a mediana
+    assert (f"um efeito de 0,1214 chegaria a 5×10⁻⁸ com {round(L['poder_z_genomico_pos_hoc']['0.1214'] * 100)}%"
+            f" de probabilidade, e um de 0,10 com {round(L['poder_z_genomico_pos_hoc']['0.1'] * 100)}%") in TEXTO
+    assert (f"o erro-padrão dela é {_br(L['se_proteina'], 4)} contra {_br(M['se_mediano'], 4)} na mediana"
+            f" das {format(M['n_variantes'], ',').replace(',', '.')} variantes") in TEXTO
+    assert f"cai para {round(M['poder_z4']['0.1214'] * 100)}%" in TEXTO
+    assert "poder não é exclusão" in TEXTO and "o limiar frouxo deste braço" in TEXTO
+    # e o limiar do estudo-fonte, que é a ressalva mais forte
+    assert "We defined cis-pQTL as all variant-aptamer associations with raw P<5×10⁻⁸" in TEXTO
+    assert "Western 2024 não chamaria isto de pQTL cis" in TEXTO
+
+
+def test_susie_declara_o_alcance_do_painel_de_ld(novo):
+    """A conferência por susie roda em 307 dos 735 pares: o relatório não pode omitir isso."""
+    import gzip
+    pos = []
+    with gzip.open(RAIZ / "pipeline" / "data" / "ld_1000g_eur_stx6.tsv.gz", "rt") as f:
+        for ln in f:
+            if not ln.startswith("#") and not ln.startswith("pos_b37"):
+                pos.append(int(ln.split("\t", 1)[0]))
+    largura = round((max(pos) - min(pos)) / 1000)
+    assert f"{len(pos)} variantes em {largura} kb" in TEXTO
+    pares_com_ld = 307                                # do log do coloc_R.R, preso aqui
+    assert f"**{pares_com_ld} dos {novo['liquor_STX6']['n_pares']} pares**" in TEXTO
+    assert pares_com_ld < novo["liquor_STX6"]["n_pares"]
+
+
+def test_ambiguidade_do_pareamento_e_contada(novo):
+    """Par dentro da tolerância só vale sem segunda candidata; as descartadas são contadas."""
+    for chave in TODOS:
+        d = novo[chave]["descartes"]
+        assert d["ambiguo_na_tolerancia"] >= 0
+        assert d["ambiguo_na_tolerancia"] < novo[chave]["n_pares"] * 0.05, chave
+    assert "sem segunda candidata na tolerância" in TEXTO
+
+
+def test_deriva_de_build_nos_numeros_do_texto(novo):
+    """Os percentuais da deriva no relatório saem dos descartes, não de uma estimativa."""
+    frac = {}
+    for chave in TODOS:
+        dd = novo[chave]["descartes"]["desvio_de_pos37_nos_pares"]
+        desl = sum(n for o, n in dd.items() if o != "0")
+        frac[chave] = (desl, 100 * desl / novo[chave]["n_pares"])
+    g = [frac[c] for c in TODOS if novo[c]["locus"] == "gal3st1"]
+    p = [frac[c] for c in TODOS if novo[c]["locus"] == "prnp"]
+    assert all(frac[c][0] == 0 for c in TODOS if novo[c]["locus"] == "stx6")
+    assert (f"**de {_br(min(x[1] for x in g), 1)}% a {_br(max(x[1] for x in g), 1)}%**" in TEXTO)
+    assert f"({min(x[0] for x in g)} a {max(x[0] for x in g)} variantes)" in TEXTO
+    assert f"{_br(min(x[1] for x in p), 1)}% e {_br(max(x[1] for x in p), 1)}%" in TEXTO
+    assert f"({min(x[0] for x in p)} e {max(x[0] for x in p)})" in TEXTO

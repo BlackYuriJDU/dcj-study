@@ -58,3 +58,50 @@ calibração, mesmo passando o limiar numérico. A razão está no relatório �
 líder, tem efeito de 0,70 desvio-padrão com frequência 0,93 em 200 pessoas e nenhum efeito de risco.
 Registro aqui porque a decisão foi tomada depois de ver o número, e porque ela não muda o veredito de
 nenhuma hipótese: o painel já não era cego pelo líquor de STX6.
+
+## 5. O deslocamento de build não é constante dentro da janela (29/12/2026)
+
+**O que eu tinha visto:** os resultados dos oito arquivos e o relatório já escrito, antes da revisão
+independente descrita no item 6.
+
+O `PRE_REGISTRO.md` pedia conferir o deslocamento b38 − b37 "em pelo menos três rsID por janela". A
+primeira rodada usou **duas** por janela, as duas na vizinhança do líder, a 7,4 kb uma da outra numa
+janela de 500 kb: conferiam 1,5% da largura. Isso é desvio do plano, e é o desvio que escondeu o
+problema abaixo.
+
+Ao acrescentar duas âncoras de borda por janela, conferidas no Ensembl REST nas duas builds, duas
+delas discordaram: `rs4823089` (chr22) por 2 pb e `rs6076676` (chr20) por 1 pb. O deslocamento
+liftover é constante por blocos, e `obter_pqtl.py` usa **um** deslocamento por janela, então o
+`pos37` que ele reconstrói erra nos blocos que não são o do líder. Como `junta` pareava por posição
+exata, essas variantes simplesmente não pareavam: 235 a 295 nos quatro arquivos do GAL3ST1 (19,8% a
+21,4% dos pares) e 131 e 146 nos dois do PRNP (10,6% e 11,3%). Cinco delas foram conferidas uma a uma no Ensembl GRCh37 (`rs35289401`,
+`rs59731356`, `rs78278646`, `rs1382038`, `rs6116369`): em todas, a posição verdadeira é a do arquivo
+da sCJD, ou seja, era a mesma variante com a coordenada reconstruída errada, não uma vizinha.
+
+**O que mudou.** Quatro âncoras por janela (duas no centro, duas nas bordas), a conferência passa a
+exigir `pos38` (a coluna que o arquivo harmonizado traz como verdade) e a abortar se alguma âncora
+faltar, e o pareamento aceita desvio de até 2 pb, do menor para o maior, com os alelos casando e sem
+segunda candidata na tolerância (as ambíguas são descartadas e contadas).
+
+**Efeito nos vereditos: nenhum.** PP.H4 do GAL3ST1 no líquor passou de 0,0280 para 0,0276 e no soro
+de 0,0238 para 0,0235. Na janela do STX6, a do resultado positivo, as quatro âncoras e as 735
+variantes pareadas ficam todas no desvio zero: ali o deslocamento é exato de ponta a ponta, e o
+PP.H4 não mudou (0,9795).
+
+## 6. Revisão independente e o que ela mudou (29/12/2026)
+
+Depois do relatório pronto, um revisor sem acesso ao meu raciocínio recebeu só a manchete, o plano,
+os scripts e os dados, com a tarefa de refutá-la. A orientação de alelo, a build, o pareamento, as
+posteriores e a aritmética do poder aguentaram. O que ele achou, e que entrou aqui:
+
+- dois erros factuais meus no relatório, corrigidos e registrados em `CORRECOES.md`;
+- o desvio das âncoras, que virou o item 5 acima;
+- a conferência por `coloc.susie` rodava em 307 dos 735 pares, não na janela toda, porque o painel de
+  LD versionado cobre 199 kb — o relatório passa a dizer isso;
+- o maior \|z\| cis era medido só entre os pares, enquanto a regra de P3 fala da janela inteira; as
+  duas medidas passam a entrar no resumo, e o veredito de calibração não muda;
+- o limiar \|z\| ≥ 4 do plano é frouxo perto dos 5×10⁻⁸ que o próprio Western 2024 usa para chamar
+  pQTL cis, o que faz do controle positivo um sinal abaixo do limiar de descoberta da fonte. Isso
+  entrou no relatório e no artigo como a ressalva mais forte contra o resultado positivo;
+- o poder era declarado só a \|z\| ≥ 4 e só na variante líder; o resumo passa a trazer também o poder
+  a 5×10⁻⁸ e na variante mediana da janela.

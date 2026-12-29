@@ -12,10 +12,12 @@ Plano: [`PRE_REGISTRO.md`](PRE_REGISTRO.md), sha256
 
 O alelo de risco da sCJD no STX6 anda com **mais sintaxina-6 no líquor** (+0,121 desvio-padrão,
 IC 95% +0,076 a +0,167, z +5,23, p = 1,7×10⁻⁷) e os dois sinais são compatíveis com **uma variante
-causal compartilhada** (PP.H4 0,98; 0,83 no prior mais conservador). A pergunta primária, a do
-GAL3ST1, fica **indeterminada**: não há sinal cis dessa proteína em líquor nem em soro, e o poder
-do arquivo de soro é 86% para um efeito de 0,10 desvio-padrão e 99% para um de 0,12; abaixo de 0,05
-nada é excluído.
+causal compartilhada** (PP.H4 0,98; 0,83 no prior mais conservador). Esse resultado cai no locus
+que o plano declarou como **calibração** (P3), não na pergunta primária. A pergunta primária, a do
+GAL3ST1, fica **indeterminada**: não há sinal cis dessa proteína em líquor nem em soro, e o poder do
+arquivo de soro para chegar ao limiar frouxo deste braço (\|z\| ≥ 4) é 86% para um efeito de 0,10
+desvio-padrão e 99% para um de 0,12; abaixo de 0,05 nada é excluído. O que de fato exclui 0,10 no
+soro é o intervalo no líder, −0,061 a +0,015, e não o poder.
 
 ## 2. O que foi feito
 
@@ -24,9 +26,20 @@ medido da proteína do próprio gene, em janela de ±250 kb em torno do líder d
 em oito arquivos públicos de sumário completo. Implementação do repositório
 (`pipeline/lib/coloc_abf.py`), conferida contra o pacote `coloc` 5.2.3 em R.
 
-Todos os arquivos harmonizados vêm em GRCh38, inclusive os de estudos declarados em GRCh37; o
-deslocamento por janela foi conferido por duas âncoras de rsID em cada janela antes de qualquer
-cálculo, e o script aborta se alguma discordar (`ancoras_de_build_conferidas` no resumo). Os recortes
+O lado da sCJD não é a janela crua do GWAS: são as tabelas de pares já versionadas do braço do
+sulfatídeo (`../sulfatideo_gal3st1/dados/pares_*.tsv.gz`), que já passaram pela interseção com o
+GWAS de lipídeo de Cadby 2022. Por isso o número de variantes de risco disponíveis na janela é
+menor que o do arquivo original, e os descartes de cada arquivo estão em `descartes` no resumo.
+
+Todos os arquivos harmonizados vêm em GRCh38, inclusive os de estudos declarados em GRCh37. O
+deslocamento b38 − b37 foi conferido por **quatro âncoras de rsID por janela** (duas no centro e
+duas nas bordas, cobrindo a largura toda), conferidas no Ensembl REST nas duas builds; o script
+aborta se o `pos38` de alguma discordar, e também se alguma faltar no arquivo. Esse deslocamento
+**não é constante dentro da janela**: nas janelas do GAL3ST1 e do PRNP a âncora da borda esquerda
+fica 2 pb e 1 pb fora do deslocamento do líder (emenda 5). Por isso o par é procurado dentro de
+2 pb, do desvio menor para o maior, e só vale com os alelos casando e sem segunda candidata na
+tolerância. Na janela do STX6, que é a do resultado principal, as quatro âncoras e as 735 variantes
+pareadas ficam todas no desvio zero: ali o deslocamento é exato. Os recortes
 foram gravados por `scripts/obter_pqtl.py`, que calcula o md5 do fluxo descomprimido e **se recusa a
 gravar** se ele não bater com o md5 publicado pelo GWAS Catalog — as fontes e os md5 estão em
 [`dados/FONTES.tsv`](dados/FONTES.tsv), os sha256 dos recortes em
@@ -34,16 +47,19 @@ gravar** se ele não bater com o md5 publicado pelo GWAS Catalog — as fontes e
 
 ## 3. Resultados
 
+A coluna do \|z\| é o maior \|z\| da proteína **na janela inteira** do recorte, que é o que a regra
+de calibração pede, e não só entre as variantes que pareiam com a sCJD.
+
 | Arquivo | n | pares | max \|z\| cis | PP.H1 | PP.H3 | PP.H4 | Veredito |
 |---|---|---|---|---|---|---|---|
-| **GAL3ST1 no líquor** (primária) | 3.506 | 964 | 3,56 | 0,758 | 0,214 | 0,028 | indeterminado |
-| GAL3ST1 no soro | 5.353 | 1.099 | 2,78 | 0,933 | 0,043 | 0,024 | indeterminado |
-| **Sintaxina-6 no líquor** | 3.506 | 744 | **5,23** | 0,000 | 0,020 | **0,980** | **compartilhado** |
-| STX6 no soro | 5.346 | 906 | 2,88 | 0,725 | 0,028 | 0,248 | indeterminado |
-| Proteína priônica no líquor | 3.506 | 1.046 | 2,60 | 0,930 | 0,049 | 0,021 | indeterminado |
-| PRNP no soro | 5.351 | 1.244 | 3,15 | 0,925 | 0,059 | 0,015 | indeterminado |
-| GAL3ST1 no plasma, afro-americanos | 466 | 883 | 3,20 | 0,837 | 0,064 | 0,098 | indeterminado |
-| GAL3ST1 no soro, Shetland | 200 | 1.215 | 4,23 | 0,805 | 0,140 | 0,056 | indeterminado |
+| **GAL3ST1 no líquor** (primária) | 3.506 | 1.193 | 3,56 | 0,749 | 0,224 | 0,028 | indeterminado |
+| GAL3ST1 no soro | 5.353 | 1.361 | 2,84 | 0,921 | 0,055 | 0,024 | indeterminado |
+| **Sintaxina-6 no líquor** | 3.506 | 735 | **5,28** | 0,000 | 0,020 | **0,980** | **compartilhado** |
+| STX6 no soro | 5.346 | 900 | 2,88 | 0,725 | 0,027 | 0,248 | indeterminado |
+| Proteína priônica no líquor | 3.506 | 1.157 | 3,00 | 0,925 | 0,054 | 0,021 | indeterminado |
+| PRNP no soro | 5.351 | 1.373 | 3,60 | 0,922 | 0,063 | 0,015 | indeterminado |
+| GAL3ST1 no plasma, afro-americanos | 466 | 1.098 | 3,20 | 0,828 | 0,075 | 0,097 | indeterminado |
+| GAL3ST1 no soro, Shetland | 200 | 1.491 | 4,23 | 0,791 | 0,154 | 0,055 | indeterminado |
 
 Nos sete nulos, a massa posterior vai para **PP.H1**: sinal de risco presente, sinal de proteína
 ausente. Não é PP.H3 (variantes distintas), que precisaria de sinal nos dois traços.
@@ -53,7 +69,8 @@ ausente. Não é PP.H3 (variantes distintas), que precisaria de sinal nos dois t
 PP.H4 0,028 no líquor e 0,024 no soro, longe dos dois limiares pré-registrados (0,8 para
 compartilhado, 0,8 em PP.H3 para distinto). Não existe pQTL cis de GAL3ST1 em nenhum dos quatro
 arquivos: o maior \|z\| da proteína na janela é 3,56 no líquor, em rs5997677, a 20 kb do líder de
-risco e sem efeito de risco ali (z da sCJD +1,40).
+risco e sem efeito de risco ali (z da sCJD +1,40). Nenhum dos quatro chega perto de \|z\| 4, que é
+o limiar frouxo deste braço, muito menos de significância genômica.
 
 No líder de risco rs2267158, o efeito na proteína por alelo de risco é **−0,031 desvio-padrão**
 (IC 95% −0,081 a +0,019) no líquor e **−0,023** (−0,061 a +0,015) no soro. Nos dois arquivos
@@ -71,9 +88,22 @@ entre as duas, e a comparação atravessa traço, tecido e coorte.
 
 A regra pré-registrada era: se nenhum dos seis arquivos de fluido tivesse \|z\| ≥ 4 na janela do
 próprio gene, o painel seria declarado cego e todo nulo sairia como "indeterminado por falta de
-sinal". **Um dos seis passou** (sintaxina-6 no líquor, \|z\| 5,23), então o painel detecta efeito
-cis de verdade e os nulos têm leitura — mas uma leitura limitada ao que o poder permite (P6), e o
-controle positivo é de plataforma e coorte, não do aptâmero do GAL3ST1.
+sinal". **Um dos seis passou** (sintaxina-6 no líquor, \|z\| 5,28 na janela, 5,23 entre os pares), então o
+painel detecta efeito cis e os nulos têm leitura — mas uma leitura limitada ao que o poder permite
+(P6), e o controle positivo é de plataforma e coorte, não do aptâmero do GAL3ST1.
+
+O limiar \|z\| ≥ 4 do plano é frouxo: equivale a p ≈ 6,3×10⁻⁵, nem perto dos 5×10⁻⁸ usuais. **Esta é
+a ressalva mais forte contra o resultado positivo deste braço, e ela vem do artigo-fonte.** Western
+2024 define nos próprios métodos: *"We defined cis-pQTL as all variant-aptamer associations with raw
+P<5×10⁻⁸ that were within 1MB in either direction of the transcription start site (TSS) of the
+corresponding protein-coding gene"*. O sinal que passou aqui tem p = 1,8×10⁻⁷ no arquivo deles, e o
+maior \|z\| em ±1,5 Mb corresponde a p = 1,4×10⁻⁷: ou seja, **Western 2024 não chamaria isto de
+pQTL cis**, e é por isso que a sintaxina-6 não aparece no texto deles. Dentro deste desenho o par
+está bem acima do acaso — sobrevive a Bonferroni na janela (0,05/1.280 variantes = 3,9×10⁻⁵) e ainda
+com os seis arquivos no denominador — mas quem exigir significância genômica para a camada de
+proteína não tem aqui o que pedir. Tudo o que vem depois herda isso: o PP.H4 0,98 é "dois picos
+abaixo do limiar de descoberta coincidem", e os 99% de poder da tabela de P6 são 99% de alcançar o
+mesmo limiar frouxo.
 
 A colocalização de STX6 no líquor é o resultado positivo deste braço. Ela concorda em direção com o
 quadro de cérebro já publicado: Küçükali 2025 depositou PP.H4 0,9917 para proteína de STX6 em
@@ -127,9 +157,15 @@ pré-registro pediu só o MDE.
 | GAL3ST1 no plasma, afro-americanos | 0,0835 | 0,334 | 0% | 0% | 1% |
 | GAL3ST1 no soro, Shetland | 0,1152 | 0,461 | 0% | 0% | 0% |
 
-A coluna 0,1214 é o tamanho do efeito que de fato apareceu na sintaxina-6 do líquor. Um efeito
-desse tamanho no GAL3ST1 teria sido visto com 99% de probabilidade no soro e 77% no líquor. Abaixo
-de 0,05 desvio-padrão nada é excluído em lugar nenhum.
+A coluna 0,1214 é o tamanho do efeito que de fato apareceu na sintaxina-6 do líquor. Um efeito desse
+tamanho no GAL3ST1 teria chegado a \|z\| ≥ 4 com 99% de probabilidade no soro (98,6% exatos) e 77%
+no líquor. Três limites dessa tabela: o poder é para \|z\| ≥ 4, não para significância genômica (no
+soro, um efeito de 0,1214 chegaria a 5×10⁻⁸ com 77% de probabilidade, e um de 0,10 com 36%); ele é
+calculado na variante líder, que é a mais bem medida da janela (no soro o erro-padrão dela é 0,0196
+contra 0,0271 na mediana das 1.592 variantes da janela, então na variante típica o poder para 0,1214
+cai para 69%);
+e poder não é exclusão — 86% de poder em 0,10 é 14% de chance de não ver. Abaixo de 0,05
+desvio-padrão nada é excluído em lugar nenhum.
 
 ## 4. O que aguentou ataque
 
@@ -140,12 +176,27 @@ de 0,05 desvio-padrão nada é excluído em lugar nenhum.
   europeus do 1000 Genomas já versionado no repositório, acha **um conjunto crível por traço**
   (n = 21 e 20, pureza 0,98), os dois apontando a mesma variante 1:180.961.245, com PP.H4 0,9794;
   λ de `estimate_s_rss` 0,0038 e 0,0061, ou seja, sumário e LD de referência batem bem
-  ([`resultados/coloc_susie_R.tsv`](resultados/coloc_susie_R.tsv)).
+  ([`resultados/coloc_susie_R.tsv`](resultados/coloc_susie_R.tsv)). **Com um alcance menor do que
+  parece:** o painel de LD versionado tem 388 variantes em 199 kb, então essa conferência rodou em
+  **307 dos 735 pares** (42%), em 40% da largura da janela. Ela é evidência de um sinal só onde
+  enxerga, não na janela inteira. O ABF nessas mesmas 307 dá PP.H4 0,9795 e 0,8268 no prior
+  conservador, igual ao da janela toda, então a comparação entre os dois métodos é legítima.
 - **Prior.** PP.H4 do líquor de STX6 por p12: 0,980 (10⁻⁵), 0,960 (5×10⁻⁶), **0,827 (10⁻⁶)**. Acima
-  do limiar nos três. Nos nulos, mexer no prior não muda nada (PP.H4 ≤ 0,06 em todos).
+  do limiar pré-registrado nos três, e no mais conservador por pouco: 0,827 contra 0,8. Nos nulos, o
+  prior mexe pouco mas não é nada: no soro de STX6 o PP.H4 cai de **0,248** para 0,141 e 0,032, e no
+  plasma afro-americano de 0,097 para 0,051 e 0,011; nos outros seis fica abaixo de 0,06 em todos os
+  três priores. Nenhum chega perto de 0,8 em qualquer prior.
 - **Janela** (exploratório, decidido depois dos dados). Encolher de ±250 kb para ±100 kb e ±50 kb
   não move nenhum posterior: STX6 no líquor fica em 0,9795 nas três janelas, e os nulos variam na
   terceira casa. O posterior vem da vizinhança do líder, não de variantes distantes.
+- **Deriva de build.** O `pos37` dos recortes é derivado por um deslocamento por janela, e esse
+  deslocamento muda dentro da janela (emenda 5): nos quatro arquivos do GAL3ST1, **de 19,8% a 21,4%**
+  dos pares só existem com 1 ou 2 pb de tolerância (235 a 295 variantes), e nos dois do PRNP, 10,6% e
+  11,3% (131 e 146). Cinco delas foram conferidas uma a uma no Ensembl GRCh37 —
+  é a mesma variante, com a coordenada reconstruída errada, não uma vizinha. Corrigir isso recuperou
+  esses pares e **não mexeu em nenhum veredito**: PP.H4 do GAL3ST1 no líquor
+  passou de 0,0280 para 0,0276, no soro de 0,0238 para 0,0235. Na janela do STX6 não havia desvio
+  nenhum a corrigir.
 - **O |z| alto no VIKING não é sinal cis.** O arquivo de 200 pessoas passa o limiar \|z\| ≥ 4, mas no
   rs73392169, 70 kb do líder, com efeito de 0,70 desvio-padrão, frequência 0,93 e sem efeito de
   risco (z da sCJD −0,32). Com ~1.200 variantes correlacionadas na janela e n = 200, isso é o que o
@@ -159,21 +210,42 @@ de 0,05 desvio-padrão nada é excluído em lugar nenhum.
   controle positivo (sintaxina-6, z 5,23 no mesmo arquivo de líquor) vale para a plataforma e a
   coorte, **não** para o aptâmero do GAL3ST1. Em STX6 o líder é não codificante, então o artefato
   de epítopo não se aplica ao resultado principal deste braço.
-- **Fluido não é cérebro.** GAL3ST1 é proteína de membrana do Golgi, tipo II, com o domínio
-  catalítico luminal, e rs2267161 cai dentro da hélice transmembrana 15–35 (UniProt Q99999): o que
-  um ensaio pega em soro ou líquor é forma solúvel ou liberada, não a enzima na membrana.
-- **Sobreposição de amostras não conferida.** As coortes de líquor (ADNI entre elas) e os controles
-  norte-americanos do GWAS de sCJD podem ter pessoas em comum; o coloc supõe estudos independentes.
-  Não há como medir isso com dado público, e sobreposição empurra o posterior na direção de H4.
+- **Fluido não é cérebro — e isso vale para os dois lados.** GAL3ST1 é proteína de membrana do
+  Golgi, tipo II, com o domínio catalítico luminal, e rs2267161 cai dentro da hélice transmembrana
+  15–35 (UniProt Q99999): o que um ensaio pega em soro ou líquor é forma solúvel ou liberada, não a
+  enzima na membrana. **A sintaxina-6 é igualmente intracelular** — SNARE da rede trans-Golgi — então
+  a mesma objeção vale com a mesma força para o que o ensaio mede dela no líquor. A diferença entre
+  os dois resultados é que num há sinal e no outro não, não que um meça a proteína certa e o outro
+  não. O que colocaliza é a quantidade de sintaxina-6 que chega ao líquor; por que ela chega, e de
+  que célula, estes dados não dizem.
+- **Sobreposição de amostras não conferida.** As coortes de líquor (ADNI e DIAN entre as oito, pela
+  tabela 1 de Western 2024) e os controles do GWAS de sCJD podem ter pessoas em comum; o coloc supõe
+  estudos independentes. O artigo de Jones 2020 não nomeia país nem consórcio dos controles no texto
+  principal, mas o apêndice dele, lido neste repositório
+  (`../inflacao_gwas/APENDICE_JONES2020.md`), lista eMERGE (1.163 pessoas) e Framingham entre as oito
+  fontes de controle — as duas dos Estados Unidos, de onde vem o ADNI. Não há como medir a
+  sobreposição com dado público, e sobreposição empurra o posterior na direção de H4.
+- **Armadilha de quem for refazer isto.** No arquivo harmonizado da sCJD, a coluna
+  `effect_allele_frequency` traz a frequência do alelo **menor**, não a do alelo de efeito (0,4196 em
+  rs11586493, onde o alelo de efeito A está a ~0,58). Quem derivar a direção dessa coluna inverte o
+  sinal. A análise aqui tira as frequências dos arquivos de proteína, então não depende dela.
 - **Um único resultado positivo**, numa coorte, numa plataforma, num fluido.
 - **Ascendência.** Os seis arquivos que têm poder são de europeus. O arquivo afro-americano
   (466 pessoas) e o de Shetland (200) não detectariam nem um efeito de 0,12 desvio-padrão, então
   eles descrevem direção e não testam nada.
-- **Rota do catálogo indisponível.** Os seis estudos de fluido não têm associação curada no GWAS
-  Catalog (zero em todos, conferido pela API v2 em 29/12/2026), então não dá para usar "este ensaio
-  tem pQTL em outro lugar do genoma" como controle de que cada aptâmero mede algo herdável.
-- **Arte prévia.** Western 2024 (PMC11831731), fonte dos arquivos de líquor, foi lido verbatim em
-  ~119.800 de 190.889 caracteres (resumo, resultados, discussão e métodos) e **não** contém
+- **O que o catálogo diz sobre os aptâmeros, e onde ele cala.** Dois dos seis estudos de fluido têm
+  associação curada no GWAS Catalog (API v2, 29/12/2026): o GAL3ST1 em soro (GCST90090264) tem
+  **duas** em trans — rs528298-A em CFH, p = 3×10⁻¹⁴, e rs704-G em VTN/SARM1, p = 1×10⁻²⁵ — e o STX6
+  em soro (GCST90086509) tem **uma**, rs74480769-G em C7, p = 3×10⁻¹². Isso é evidência direta de que
+  o aptâmero do GAL3ST1 em soro mede algo herdável, o que enfraquece a leitura de que o nulo seja só
+  ensaio ruim. Os outros quatro arquivos, incluindo os três de líquor, não têm associação curada
+  nenhuma, então para eles esse controle continua indisponível. Uma versão anterior deste relatório
+  dizia "zero em todos": era erro meu, de ter consultado um endpoint que responde zero para todos
+  (`CORRECOES.md`).
+- **Arte prévia.** Western 2024 (PMC11831731,
+  [doi 10.1038/s41588-024-01972-8](https://doi.org/10.1038/s41588-024-01972-8), segundo o PubMed),
+  fonte dos arquivos de líquor, foi lido verbatim em ~119.800 de 190.889 caracteres (resumo,
+  resultados, discussão e métodos) e **não** contém
   "Creutzfeldt", "prion", "CJD", "STX6", "syntaxin-6" nem "GAL3ST1": a colocalização deles é contra
   risco de Alzheimer. Jiang 2024 (PMID 38996988,
   [doi 10.1016/j.nbd.2024.106599](https://doi.org/10.1016/j.nbd.2024.106599)), segundo o resumo no
@@ -201,7 +273,10 @@ de 0,05 desvio-padrão nada é excluído em lugar nenhum.
 Rscript research/proteina_gal3st1/scripts/coloc_R.R
 ```
 
-Deslocamentos b38 − b37 por janela, conferidos por duas âncoras cada: chr22 (GAL3ST1) −395.987,
-chr1 (STX6) +30.864, chr20 (PRNP) +19.354.
+Deslocamentos b38 − b37 usados no recorte: chr22 (GAL3ST1) −395.987, chr1 (STX6) +30.864, chr20
+(PRNP) +19.354. Conferidos por quatro âncoras de rsID por janela. Eles valem na vizinhança do líder,
+não na janela inteira: nas janelas do GAL3ST1 e do PRNP a borda esquerda fica 2 pb e 1 pb fora
+(emenda 5), e é o pareamento com tolerância de 2 pb que resolve isso. Na janela do STX6 o
+deslocamento é exato de ponta a ponta.
 
 Os números deste relatório são reconferidos por `tests/test_proteina_gal3st1.py` a cada `make test`.

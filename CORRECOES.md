@@ -576,3 +576,30 @@ palindrômicas) entraram depois da v0.5.3, e o artigo ainda era rascunho.
 - **O que não muda.** Nenhum resultado, número ou conclusão do artigo.
 - Teste: `tests/test_sulfatideo_cerebro.py::test_referencias_em_ordem_e_declaracoes_do_pci`, que agora prende a frase nova e confere, no depósito, que só
   STX6 e PRNP têm pQTL.
+
+# Correções de dezembro de 2026
+
+## Dois números errados no relatório da camada de proteína (29/12/2026)
+
+Os dois saíram na primeira versão de `research/proteina_gal3st1/RELATORIO.md`, commit `9cfaf16`, e
+foram achados pela revisão independente descrita em `research/proteina_gal3st1/EMENDAS.md`, item 6.
+Nenhum dos dois muda veredito de hipótese.
+
+1. **"Nos nulos, mexer no prior não muda nada (PP.H4 ≤ 0,06 em todos)."** Errado, e contradito pela
+   tabela do próprio relatório duas páginas antes: no soro de STX6 o PP.H4 é **0,248** no prior
+   padrão (0,141 e 0,032 nos dois mais conservadores) e no plasma afro-americano é 0,097. A frase só
+   valeria no prior mais conservador. O relatório agora dá os três valores de cada um. Nenhum deles
+   chega perto de 0,8 em prior nenhum, que era o ponto que a frase queria fazer e fazia mal.
+
+2. **"Os seis estudos de fluido não têm associação curada no GWAS Catalog (zero em todos)."** Errado:
+   dois têm. O GAL3ST1 em soro (GCST90090264) tem duas associações em trans (rs528298-A em CFH,
+   p = 3×10⁻¹⁴; rs704-G em VTN/SARM1, p = 1×10⁻²⁵) e o STX6 em soro (GCST90086509) tem uma
+   (rs74480769-G em C7, p = 3×10⁻¹²). Consultei `/gwas/rest/api/v2/studies/<ACC>/associations`, que
+   responde zero para todos os estudos, em vez de `/gwas/api/v2/studies/<ACC>/associations`, que é o
+   que responde. O erro tirava do relatório um controle que existe e que **favorece** a leitura dele:
+   o aptâmero do GAL3ST1 em soro tem pQTL em trans com significância genômica, então mede algo
+   herdável. Para os outros quatro arquivos, os três de líquor entre eles, o controle segue
+   indisponível.
+
+Protegido por `tests/test_proteina_gal3st1.py::test_prior_nos_nulos_no_relatorio` e
+`::test_associacoes_curadas_no_relatorio`.
