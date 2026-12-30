@@ -1,0 +1,10 @@
+chave	acesso	n_associacoes	variante	genes	p	n_associacoes_da_variante_no_catalogo
+liquor_GAL3ST1	GCST90427447	0				
+soro_GAL3ST1	GCST90090264	2	rs704-G	SARM1,VTN	1e-25	2110
+soro_GAL3ST1	GCST90090264	2	rs528298-A	CFH	3e-14	104
+liquor_STX6	GCST90421275	0				
+soro_STX6	GCST90086509	1	rs74480769-G	C7	3e-12	168
+liquor_PRNP	GCST90426756	0				
+soro_PRNP	GCST90089487	0				
+soro_viking_GAL3ST1	GCST90444010	0				
+plasma_aask_GAL3ST1	GCST90238999	0				

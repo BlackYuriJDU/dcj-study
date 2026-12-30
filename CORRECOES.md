@@ -576,3 +576,98 @@ palindrômicas) entraram depois da v0.5.3, e o artigo ainda era rascunho.
 - **O que não muda.** Nenhum resultado, número ou conclusão do artigo.
 - Teste: `tests/test_sulfatideo_cerebro.py::test_referencias_em_ordem_e_declaracoes_do_pci`, que agora prende a frase nova e confere, no depósito, que só
   STX6 e PRNP têm pQTL.
+
+# Correções de dezembro de 2026
+
+## Dois números errados no relatório da camada de proteína (29/12/2026)
+
+Os dois saíram na primeira versão de `research/proteina_gal3st1/RELATORIO.md`, commit `9cfaf16`, e
+foram achados pela revisão independente descrita em `research/proteina_gal3st1/EMENDAS.md`, item 6.
+Nenhum dos dois muda veredito de hipótese.
+
+1. **"Nos nulos, mexer no prior não muda nada (PP.H4 ≤ 0,06 em todos)."** Errado, e contradito pela
+   tabela do próprio relatório duas páginas antes: no soro de STX6 o PP.H4 é **0,248** no prior
+   padrão (0,141 e 0,032 nos dois mais conservadores) e no plasma afro-americano é 0,097. A frase só
+   valeria no prior mais conservador. O relatório agora dá os três valores de cada um. Nenhum deles
+   chega perto de 0,8 em prior nenhum, que era o ponto que a frase queria fazer e fazia mal.
+
+2. **"Os seis estudos de fluido não têm associação curada no GWAS Catalog (zero em todos)."** Errado:
+   dois têm. O GAL3ST1 em soro (GCST90090264) tem duas associações em trans (rs528298-A em CFH,
+   p = 3×10⁻¹⁴; rs704-G em VTN/SARM1, p = 1×10⁻²⁵) e o STX6 em soro (GCST90086509) tem uma
+   (rs74480769-G em C7, p = 3×10⁻¹²). Consultei `/gwas/rest/api/v2/studies/<ACC>/associations`, que
+   responde zero para todos os estudos, em vez de `/gwas/api/v2/studies/<ACC>/associations`, que é o
+   que responde. O erro tirava do relatório um controle que existe e que **favorece** a leitura dele:
+   o aptâmero do GAL3ST1 em soro tem pQTL em trans com significância genômica, então mede algo
+   herdável. Para os outros quatro arquivos, os três de líquor entre eles, o controle segue
+   indisponível. *(A parte que diz "favorece" e a do endpoint estão erradas: ver a seção seguinte.)*
+
+Protegido por `tests/test_proteina_gal3st1.py::test_prior_nos_nulos_no_relatorio` e
+`::test_associacoes_curadas_no_relatorio`.
+
+## A mesma camada de proteína, segunda leva: um controle que não vale e quatro frases erradas (29/12/2026)
+
+Achados na minha releitura, antes de pedir a segunda revisão. Estavam no commit `ededdd7`, na branch e
+no PR #109, os dois públicos. Nenhum muda veredito de hipótese; o primeiro muda o que se pode dizer do
+nulo do GAL3ST1.
+
+1. **"O aptâmero do GAL3ST1 em soro tem pQTL em trans, então mede algo herdável, o que enfraquece a
+   leitura de ensaio ruim." Retirado.** As duas associações (rs704 em VTN, rs528298 em CFH) caem em
+   pontos pleiotrópicos do SomaScan. No próprio estudo de soro o rs704 se associa a 595 proteínas
+   (Gudjonsson 2022, doi 10.1038/s41467-021-27850-z), e Pietzner 2021 (doi 10.1126/science.abj1541)
+   lista as duas regiões entre oito com 59 a 1.539 proteínas cada e avisa que trans-pQTL assim podem
+   interferir na técnica de medida. Não dizem nada sobre o aptâmero acompanhar o GAL3ST1. As duas
+   leituras do nulo seguem abertas, como o artigo já dizia.
+2. **"Nenhum dos quatro chega perto de |z| 4" e, no `FINDINGS.md`, "no cis protein signal in any of
+   four cohorts (largest |z| 3.56)".** Falso: o arquivo de Shetland chega a 4,23, na tabela do mesmo
+   relatório. É numa variante sem efeito de risco e não passa Bonferroni na janela, mas tinha de estar
+   dito.
+3. **"Nos outros seis fica abaixo de 0,06."** São sete nulos e dois estavam nomeados: cinco.
+4. **O endpoint do catálogo.** Escrevi, na seção acima, que `/gwas/rest/api/v2/studies/<ACC>/associations`
+   "responde zero para todos os estudos". Ele responde **HTTP 404**, e o meu código leu 404 como zero.
+   `scripts/consulta_catalogo.py` agora aborta em qualquer resposta que não seja 200.
+5. **"É por isso que a sintaxina-6 não aparece no texto deles."** Eu não tenho como saber o motivo.
+   Ficou só o fato: no arquivo de Western 2024, nenhuma das 5.178 variantes a até 1 Mb do TSS chega a
+   5×10⁻⁸.
+
+O pareamento com tolerância de 2 pb, também trocado, está em `EMENDAS.md`, item 7. Com ele o PP.H4 do
+GAL3ST1 no soro passa de 0,0235 para 0,0234, e o arredondado de 0,024 para **0,023** no relatório, no
+artigo, no `FINDINGS.md` e no site. Protegido por
+`tests/test_proteina_gal3st1.py::test_associacoes_curadas_no_relatorio`,
+`::test_nenhum_nulo_e_descrito_alem_da_tabela`, `::test_regiao_cis_da_fonte` e
+`::test_coordenadas_vem_da_cadeia_oficial`.
+
+## Terceira leva: o que a segunda revisão independente derrubou (29/12/2026)
+
+Outra sessão revisou o commit `c63d93f` com a tarefa de refutá-lo. Refez liftover, pareamento e coloc com
+código próprio e chegou aos mesmos posteriores. Conferi cada achado dela antes de aceitar. Nenhum veredito
+muda. Mudam estas afirmações, todas publicadas na branch e no PR #109:
+
+1. **"Três pré-registros foram escritos e publicados em commits públicos antes de os dados serem lidos"**
+   (artigo, §7; versão mais fraca no relatório, no `CHANGELOG.md` e no PR). Falso para a camada de
+   proteína: o plano foi commitado localmente às 16:24 UTC e só ficou público às 18:31, no mesmo push dos
+   resultados. O download dos arquivos tinha começado dois minutos antes do commit. Para os outros dois
+   planos a frase vale: conferi os horários de push no GitHub.
+2. **P1 e P2 "confirmados como escritos".** O plano mandava tirar da análise a janela cuja conferência de
+   build falhasse, e ela falhou no GAL3ST1 (a primária) e no PRNP. Corrigi a coordenada em vez de excluir, e
+   não disse que isso trocava a regra. Agora está em `EMENDAS.md`, item 8, no relatório e no artigo.
+3. **"Os quatro GWAS públicos da proteína GAL3ST1 são todos de aptâmero"** (artigo, `FINDINGS.md`, site,
+   `OPEN_QUESTIONS.md`, `BUSCA.md`). Não são quatro. São os quatro com sumário completo **no GWAS Catalog**.
+   O deCODE (35.559 pessoas) entrega o dele por formulário, e o Fenland (10.708), que o plano dizia não ter
+   sumário completo, tem no Synapse. Todos são de aptâmero SomaScan, então a dúvida sobre o aptâmero fica.
+   Nenhum dos dois foi analisado.
+4. **"3.506 pessoas sem doença priônica"** (site e `OPEN_QUESTIONS.md`). O artigo de origem não diz isso.
+   Diz 1.243 controles cognitivamente normais, 1.021 casos de Alzheimer e 1.242 pessoas com outras doenças
+   neurodegenerativas: 65% não são controles.
+5. **"Mesma escala (normal inversa de postos)"** ao comparar proteína e sulfatídeo (relatório). São todos
+   em desvios-padrão, com transformações diferentes: log10 com escore z no líquor, Box-Cox no soro.
+6. **P4 incompleto.** O plano prometia o efeito na líder conjunta de cada par e nas duas candidatas do
+   GAL3ST1. Faltavam rs2267161 e a líder conjunta do soro de STX6 (rs1044595). Entraram.
+7. **O resumo do artigo chamava a camada de proteína de "flat"**, quando a §3.7 diz indeterminado, e não
+   dizia que o sinal do STX6 fica abaixo do limiar da própria fonte. O artigo também não listava os oito
+   arquivos na §2.1, dava W = 0,2² para todos os traços quantitativos (aqui foi 0,15²) e punha este braço
+   na release v0.5.4, que não o tem.
+8. **`CHANGELOG.md`:** Western 2024 entrou como referência 17, não 20.
+
+Protegido por `tests/test_proteina_gal3st1.py::test_ordem_do_plano_e_regra_emendada`,
+`::test_outros_gwas_da_proteina`, `::test_composicao_da_amostra_de_liquor`, `::test_p4_completo_e_sdy`,
+`::test_resumo_do_artigo_e_site_dizem_a_direcao` e `::test_sensibilidade_ao_prior_de_efeito`.

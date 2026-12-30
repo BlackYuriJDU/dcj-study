@@ -404,8 +404,8 @@ def test_referencias_em_ordem_e_declaracoes_do_pci():
     for grupo in re.findall(r"\[(\d+(?:,\d+)*(?:, citing \d+)?)\](?!\()", corpo):
         ordem += [int(n) for n in re.findall(r"\d+", grupo) if int(n) not in ordem]
     itens = [int(n) for n in re.findall(r"(?:^| )(\d{1,2})\. (?=[A-Z1])", refs)]
-    assert ordem == sorted(ordem) == itens == list(range(1, 20))
-    assert refs.count("doi:10.") == 18  # a 18 é a simulação de métodos, ainda sem DOI
+    assert ordem == sorted(ordem) == itens == list(range(1, 26))
+    assert refs.count("doi:10.") == 24  # a 23 é a simulação de métodos, ainda sem DOI
     # A correção da seção 3.7: o GWAS público da proteína GAL3ST1 existe, e a camada segue sem teste
     # aqui. Os números são os do registro citado (GWAS Catalog GCST90090264 e Nat Commun 2022), não
     # há como recalculá-los deste repositório; o teste prende a frase e o depósito de [2].

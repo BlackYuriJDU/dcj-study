@@ -1,0 +1,1706 @@
+{
+ "liquor_GAL3ST1": {
+  "chave": "liquor_GAL3ST1",
+  "rotulo": "GAL3ST1 no líquor (Western 2024, GCST90427447)",
+  "papel": "primaria",
+  "locus": "gal3st1",
+  "n_publicado": 3506,
+  "n_mediano_no_arquivo": 3407,
+  "sdY_estimado": 0.99,
+  "ancoras_de_build_conferidas": {
+   "rs136260": [
+    31200051,
+    30804064
+   ],
+   "rs2267158": [
+    30950360,
+    30554373
+   ],
+   "rs2267161": [
+    30953295,
+    30557308
+   ],
+   "rs4823089": [
+    30700607,
+    30304618
+   ]
+  },
+  "variantes_por_desvio_corrigido": {
+   "-1": 6,
+   "-2": 307,
+   "0": 1293
+  },
+  "n_pares": 1212,
+  "descartes": {
+   "sem_par": 317,
+   "alelo_incompativel": 0,
+   "sem_beta": 0,
+   "fora_da_janela": 0,
+   "pares_por_desvio_corrigido": {
+    "-1": 3,
+    "-2": 247,
+    "0": 962
+   }
+  },
+  "pp": {
+   "H0": 0.0002,
+   "H1": 0.7475,
+   "H2": 0.0001,
+   "H3": 0.2247,
+   "H4": 0.0276
+  },
+  "pp_H4_por_p12": {
+   "1e-05": 0.0276,
+   "5e-06": 0.014,
+   "1e-06": 0.0028
+  },
+  "pp_H3_por_p12": {
+   "1e-05": 0.2247,
+   "5e-06": 0.2278,
+   "1e-06": 0.2304
+  },
+  "pp_H4_com_W_quantitativo_0_2": 0.0221,
+  "h4_dado_sinal": 0.1094,
+  "veredito": "indeterminado",
+  "poder_na_variante_mediana_da_janela": {
+   "se_mediano": 0.0414,
+   "n_variantes": 1606,
+   "poder_z4": {
+    "0.05": 0.003,
+    "0.1": 0.056,
+    "0.1214": 0.143
+   }
+  },
+  "sinal_cis": {
+   "max_abs_z_proteina": 3.56,
+   "max_abs_z_na_janela_inteira": 3.56,
+   "rsid_do_max": "rs5997677",
+   "p_do_max": 0.000367,
+   "passa_z4": false
+  },
+  "lider_scjd": {
+   "rsid": "rs2267158",
+   "pos37": 30950360,
+   "alelo_de_risco": "T",
+   "outro": "C",
+   "alelo_de_efeito_do_arquivo_scjd": "C",
+   "z_scjd": -6.19,
+   "z_proteina": -1.22,
+   "beta_proteina_por_alelo_de_risco": -0.0311,
+   "ic95": [
+    -0.0812,
+    0.019
+   ],
+   "se_proteina": 0.0256,
+   "freq_alelo_de_risco": 0.6647,
+   "mde_z4_dp": 0.1022,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.021,
+    "0.1": 0.465,
+    "0.1214": 0.774
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.062,
+    "0.1214": 0.242
+   },
+   "p_proteina": 0.223,
+   "beta_sulfatideo_por_alelo_de_risco": 0.21
+  },
+  "lider_proteina": {
+   "rsid": "rs5997677",
+   "pos37": 30930662,
+   "alelo_de_risco": "T",
+   "outro": "G",
+   "alelo_de_efeito_do_arquivo_scjd": "T",
+   "z_scjd": 1.4,
+   "z_proteina": -3.56,
+   "beta_proteina_por_alelo_de_risco": -0.0875,
+   "ic95": [
+    -0.1357,
+    -0.0394
+   ],
+   "se_proteina": 0.0246,
+   "freq_alelo_de_risco": 0.6031,
+   "mde_z4_dp": 0.0983,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.025,
+    "0.1": 0.528,
+    "0.1214": 0.827
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.084,
+    "0.1214": 0.305
+   },
+   "p_proteina": 0.000367,
+   "beta_sulfatideo_por_alelo_de_risco": -0.011
+  },
+  "top_conjunto": {
+   "rsid": "rs2267158",
+   "pos37": 30950360,
+   "alelo_de_risco": "T",
+   "outro": "C",
+   "alelo_de_efeito_do_arquivo_scjd": "C",
+   "z_scjd": -6.19,
+   "z_proteina": -1.22,
+   "beta_proteina_por_alelo_de_risco": -0.0311,
+   "ic95": [
+    -0.0812,
+    0.019
+   ],
+   "se_proteina": 0.0256,
+   "freq_alelo_de_risco": 0.6647,
+   "mde_z4_dp": 0.1022,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.021,
+    "0.1": 0.465,
+    "0.1214": 0.774
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.062,
+    "0.1214": 0.242
+   },
+   "p_proteina": 0.223,
+   "beta_sulfatideo_por_alelo_de_risco": 0.21
+  },
+  "tamanho_conjunto_credivel_h4": 2,
+  "sensibilidade_janela": {
+   "100kb": {
+    "n_pares": 586,
+    "PP.H4": 0.0288,
+    "PP.H3": 0.191
+   },
+   "50kb": {
+    "n_pares": 271,
+    "PP.H4": 0.0326,
+    "PP.H3": 0.0825
+   }
+  },
+  "candidatas": {
+   "rs2267158": {
+    "rsid": "rs2267158",
+    "pos37": 30950360,
+    "alelo_de_risco": "T",
+    "outro": "C",
+    "alelo_de_efeito_do_arquivo_scjd": "C",
+    "z_scjd": -6.19,
+    "z_proteina": -1.22,
+    "beta_proteina_por_alelo_de_risco": -0.0311,
+    "ic95": [
+     -0.0812,
+     0.019
+    ],
+    "se_proteina": 0.0256,
+    "freq_alelo_de_risco": 0.6647,
+    "mde_z4_dp": 0.1022,
+    "poder_z4_pos_hoc": {
+     "0.05": 0.021,
+     "0.1": 0.465,
+     "0.1214": 0.774
+    },
+    "poder_z_genomico_pos_hoc": {
+     "0.05": 0.0,
+     "0.1": 0.062,
+     "0.1214": 0.242
+    },
+    "p_proteina": 0.223,
+    "beta_sulfatideo_por_alelo_de_risco": 0.21,
+    "snp_pp_h4": 0.5407
+   },
+   "rs2267161": {
+    "rsid": "rs2267161",
+    "pos37": 30953295,
+    "alelo_de_risco": "C",
+    "outro": "T",
+    "alelo_de_efeito_do_arquivo_scjd": "T",
+    "z_scjd": -6.13,
+    "z_proteina": -1.33,
+    "beta_proteina_por_alelo_de_risco": -0.0341,
+    "ic95": [
+     -0.0845,
+     0.0162
+    ],
+    "se_proteina": 0.0257,
+    "freq_alelo_de_risco": 0.6742,
+    "mde_z4_dp": 0.1028,
+    "poder_z4_pos_hoc": {
+     "0.05": 0.02,
+     "0.1": 0.457,
+     "0.1214": 0.766
+    },
+    "poder_z_genomico_pos_hoc": {
+     "0.05": 0.0,
+     "0.1": 0.06,
+     "0.1214": 0.234
+    },
+    "p_proteina": 0.184,
+    "beta_sulfatideo_por_alelo_de_risco": 0.21,
+    "snp_pp_h4": 0.4543
+   }
+  }
+ },
+ "soro_GAL3ST1": {
+  "chave": "soro_GAL3ST1",
+  "rotulo": "GAL3ST1 no soro (Gudjonsson 2022, GCST90090264)",
+  "papel": "secundaria",
+  "locus": "gal3st1",
+  "n_publicado": 5353,
+  "n_mediano_no_arquivo": 5353,
+  "sdY_estimado": 0.931,
+  "ancoras_de_build_conferidas": {
+   "rs136260": [
+    31200051,
+    30804064
+   ],
+   "rs2267158": [
+    30950360,
+    30554373
+   ],
+   "rs2267161": [
+    30953295,
+    30557308
+   ],
+   "rs4823089": [
+    30700607,
+    30304618
+   ]
+  },
+  "variantes_por_desvio_corrigido": {
+   "-1": 8,
+   "-2": 309,
+   "0": 1275
+  },
+  "n_pares": 1379,
+  "descartes": {
+   "sem_par": 150,
+   "alelo_incompativel": 0,
+   "sem_beta": 0,
+   "fora_da_janela": 0,
+   "pares_por_desvio_corrigido": {
+    "-1": 4,
+    "-2": 277,
+    "0": 1098
+   }
+  },
+  "pp": {
+   "H0": 0.0003,
+   "H1": 0.9209,
+   "H2": 0.0,
+   "H3": 0.0554,
+   "H4": 0.0234
+  },
+  "pp_H4_por_p12": {
+   "1e-05": 0.0234,
+   "5e-06": 0.0119,
+   "1e-06": 0.0024
+  },
+  "pp_H3_por_p12": {
+   "1e-05": 0.0554,
+   "5e-06": 0.0561,
+   "1e-06": 0.0566
+  },
+  "pp_H4_com_W_quantitativo_0_2": 0.0181,
+  "h4_dado_sinal": 0.2973,
+  "veredito": "indeterminado",
+  "poder_na_variante_mediana_da_janela": {
+   "se_mediano": 0.0271,
+   "n_variantes": 1592,
+   "poder_z4": {
+    "0.05": 0.016,
+    "0.1": 0.38,
+    "0.1214": 0.686
+   }
+  },
+  "sinal_cis": {
+   "max_abs_z_proteina": 2.78,
+   "max_abs_z_na_janela_inteira": 2.84,
+   "rsid_do_max": "rs5994319",
+   "p_do_max": 0.00456,
+   "passa_z4": false
+  },
+  "lider_scjd": {
+   "rsid": "rs2267158",
+   "pos37": 30950360,
+   "alelo_de_risco": "T",
+   "outro": "C",
+   "alelo_de_efeito_do_arquivo_scjd": "C",
+   "z_scjd": -6.19,
+   "z_proteina": -1.17,
+   "beta_proteina_por_alelo_de_risco": -0.023,
+   "ic95": [
+    -0.0614,
+    0.0155
+   ],
+   "se_proteina": 0.0196,
+   "freq_alelo_de_risco": 0.6855,
+   "mde_z4_dp": 0.0785,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.073,
+    "0.1": 0.864,
+    "0.1214": 0.986
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.002,
+    "0.1": 0.361,
+    "0.1214": 0.769
+   },
+   "p_proteina": 0.242,
+   "beta_sulfatideo_por_alelo_de_risco": 0.21
+  },
+  "lider_proteina": {
+   "rsid": "rs2072196",
+   "pos37": 30975513,
+   "alelo_de_risco": "C",
+   "outro": "T",
+   "alelo_de_efeito_do_arquivo_scjd": "T",
+   "z_scjd": -0.83,
+   "z_proteina": -2.78,
+   "beta_proteina_por_alelo_de_risco": -0.0563,
+   "ic95": [
+    -0.0959,
+    -0.0166
+   ],
+   "se_proteina": 0.0203,
+   "freq_alelo_de_risco": 0.7253,
+   "mde_z4_dp": 0.081,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.063,
+    "0.1": 0.826,
+    "0.1214": 0.977
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.001,
+    "0.1": 0.304,
+    "0.1214": 0.706
+   },
+   "p_proteina": 0.00548,
+   "beta_sulfatideo_por_alelo_de_risco": 0.033
+  },
+  "top_conjunto": {
+   "rsid": "rs2267158",
+   "pos37": 30950360,
+   "alelo_de_risco": "T",
+   "outro": "C",
+   "alelo_de_efeito_do_arquivo_scjd": "C",
+   "z_scjd": -6.19,
+   "z_proteina": -1.17,
+   "beta_proteina_por_alelo_de_risco": -0.023,
+   "ic95": [
+    -0.0614,
+    0.0155
+   ],
+   "se_proteina": 0.0196,
+   "freq_alelo_de_risco": 0.6855,
+   "mde_z4_dp": 0.0785,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.073,
+    "0.1": 0.864,
+    "0.1214": 0.986
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.002,
+    "0.1": 0.361,
+    "0.1214": 0.769
+   },
+   "p_proteina": 0.242,
+   "beta_sulfatideo_por_alelo_de_risco": 0.21
+  },
+  "tamanho_conjunto_credivel_h4": 2,
+  "sensibilidade_janela": {
+   "100kb": {
+    "n_pares": 655,
+    "PP.H4": 0.0241,
+    "PP.H3": 0.0281
+   },
+   "50kb": {
+    "n_pares": 277,
+    "PP.H4": 0.0245,
+    "PP.H3": 0.0118
+   }
+  },
+  "candidatas": {
+   "rs2267158": {
+    "rsid": "rs2267158",
+    "pos37": 30950360,
+    "alelo_de_risco": "T",
+    "outro": "C",
+    "alelo_de_efeito_do_arquivo_scjd": "C",
+    "z_scjd": -6.19,
+    "z_proteina": -1.17,
+    "beta_proteina_por_alelo_de_risco": -0.023,
+    "ic95": [
+     -0.0614,
+     0.0155
+    ],
+    "se_proteina": 0.0196,
+    "freq_alelo_de_risco": 0.6855,
+    "mde_z4_dp": 0.0785,
+    "poder_z4_pos_hoc": {
+     "0.05": 0.073,
+     "0.1": 0.864,
+     "0.1214": 0.986
+    },
+    "poder_z_genomico_pos_hoc": {
+     "0.05": 0.002,
+     "0.1": 0.361,
+     "0.1214": 0.769
+    },
+    "p_proteina": 0.242,
+    "beta_sulfatideo_por_alelo_de_risco": 0.21,
+    "snp_pp_h4": 0.5773
+   },
+   "rs2267161": {
+    "rsid": "rs2267161",
+    "pos37": 30953295,
+    "alelo_de_risco": "C",
+    "outro": "T",
+    "alelo_de_efeito_do_arquivo_scjd": "T",
+    "z_scjd": -6.13,
+    "z_proteina": -1.16,
+    "beta_proteina_por_alelo_de_risco": -0.0231,
+    "ic95": [
+     -0.0619,
+     0.0157
+    ],
+    "se_proteina": 0.0198,
+    "freq_alelo_de_risco": 0.697,
+    "mde_z4_dp": 0.0792,
+    "poder_z4_pos_hoc": {
+     "0.05": 0.07,
+     "0.1": 0.853,
+     "0.1214": 0.983
+    },
+    "poder_z_genomico_pos_hoc": {
+     "0.05": 0.002,
+     "0.1": 0.344,
+     "0.1214": 0.751
+    },
+    "p_proteina": 0.244,
+    "beta_sulfatideo_por_alelo_de_risco": 0.21,
+    "snp_pp_h4": 0.4222
+   }
+  }
+ },
+ "liquor_STX6": {
+  "chave": "liquor_STX6",
+  "rotulo": "Sintaxina-6 no líquor (Western 2024, GCST90421275)",
+  "papel": "calibracao",
+  "locus": "stx6",
+  "n_publicado": 3506,
+  "n_mediano_no_arquivo": 3453,
+  "sdY_estimado": 0.949,
+  "ancoras_de_build_conferidas": {
+   "rs11586493": [
+    180961245,
+    180992109
+   ],
+   "rs2331753": [
+    180711938,
+    180742802
+   ],
+   "rs3747957": [
+    180953853,
+    180984717
+   ],
+   "rs72727325": [
+    181211080,
+    181241944
+   ]
+  },
+  "variantes_por_desvio_corrigido": {
+   "0": 1280
+  },
+  "n_pares": 744,
+  "descartes": {
+   "sem_par": 222,
+   "alelo_incompativel": 0,
+   "sem_beta": 0,
+   "fora_da_janela": 18,
+   "pares_por_desvio_corrigido": {
+    "0": 744
+   }
+  },
+  "pp": {
+   "H0": 0.0,
+   "H1": 0.0002,
+   "H2": 0.0,
+   "H3": 0.0204,
+   "H4": 0.9795
+  },
+  "pp_H4_por_p12": {
+   "1e-05": 0.9795,
+   "5e-06": 0.9598,
+   "1e-06": 0.8268
+  },
+  "pp_H3_por_p12": {
+   "1e-05": 0.0204,
+   "5e-06": 0.0399,
+   "1e-06": 0.1718
+  },
+  "pp_H4_com_W_quantitativo_0_2": 0.9795,
+  "h4_dado_sinal": 0.9796,
+  "veredito": "compartilhado",
+  "poder_na_variante_mediana_da_janela": {
+   "se_mediano": 0.0392,
+   "n_variantes": 1280,
+   "poder_z4": {
+    "0.05": 0.003,
+    "0.1": 0.074,
+    "0.1214": 0.184
+   }
+  },
+  "sinal_cis": {
+   "max_abs_z_proteina": 5.23,
+   "max_abs_z_na_janela_inteira": 5.28,
+   "rsid_do_max": "rs534102361",
+   "p_do_max": 1.31e-07,
+   "passa_z4": true
+  },
+  "lider_scjd": {
+   "rsid": "rs11586493",
+   "pos37": 180961245,
+   "alelo_de_risco": "G",
+   "outro": "A",
+   "alelo_de_efeito_do_arquivo_scjd": "A",
+   "z_scjd": -5.78,
+   "z_proteina": 5.23,
+   "beta_proteina_por_alelo_de_risco": 0.1214,
+   "ic95": [
+    0.0759,
+    0.1668
+   ],
+   "se_proteina": 0.0232,
+   "freq_alelo_de_risco": 0.4185,
+   "mde_z4_dp": 0.0928,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.032,
+    "0.1": 0.621,
+    "0.1214": 0.891
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.127,
+    "0.1214": 0.413
+   },
+   "p_proteina": 1.71e-07,
+   "beta_sulfatideo_por_alelo_de_risco": 0.027
+  },
+  "lider_proteina": {
+   "rsid": "rs11586493",
+   "pos37": 180961245,
+   "alelo_de_risco": "G",
+   "outro": "A",
+   "alelo_de_efeito_do_arquivo_scjd": "A",
+   "z_scjd": -5.78,
+   "z_proteina": 5.23,
+   "beta_proteina_por_alelo_de_risco": 0.1214,
+   "ic95": [
+    0.0759,
+    0.1668
+   ],
+   "se_proteina": 0.0232,
+   "freq_alelo_de_risco": 0.4185,
+   "mde_z4_dp": 0.0928,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.032,
+    "0.1": 0.621,
+    "0.1214": 0.891
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.127,
+    "0.1214": 0.413
+   },
+   "p_proteina": 1.71e-07,
+   "beta_sulfatideo_por_alelo_de_risco": 0.027
+  },
+  "top_conjunto": {
+   "rsid": "rs11586493",
+   "pos37": 180961245,
+   "alelo_de_risco": "G",
+   "outro": "A",
+   "alelo_de_efeito_do_arquivo_scjd": "A",
+   "z_scjd": -5.78,
+   "z_proteina": 5.23,
+   "beta_proteina_por_alelo_de_risco": 0.1214,
+   "ic95": [
+    0.0759,
+    0.1668
+   ],
+   "se_proteina": 0.0232,
+   "freq_alelo_de_risco": 0.4185,
+   "mde_z4_dp": 0.0928,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.032,
+    "0.1": 0.621,
+    "0.1214": 0.891
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.127,
+    "0.1214": 0.413
+   },
+   "p_proteina": 1.71e-07,
+   "beta_sulfatideo_por_alelo_de_risco": 0.027
+  },
+  "tamanho_conjunto_credivel_h4": 18,
+  "sensibilidade_janela": {
+   "100kb": {
+    "n_pares": 332,
+    "PP.H4": 0.9795,
+    "PP.H3": 0.0203
+   },
+   "50kb": {
+    "n_pares": 130,
+    "PP.H4": 0.9795,
+    "PP.H3": 0.0203
+   }
+  }
+ },
+ "soro_STX6": {
+  "chave": "soro_STX6",
+  "rotulo": "STX6 no soro (Gudjonsson 2022, GCST90086509)",
+  "papel": "calibracao",
+  "locus": "stx6",
+  "n_publicado": 5346,
+  "n_mediano_no_arquivo": 5346,
+  "sdY_estimado": 0.907,
+  "ancoras_de_build_conferidas": {
+   "rs11586493": [
+    180961245,
+    180992109
+   ],
+   "rs2331753": [
+    180711938,
+    180742802
+   ],
+   "rs3747957": [
+    180953853,
+    180984717
+   ],
+   "rs72727325": [
+    181211080,
+    181241944
+   ]
+  },
+  "variantes_por_desvio_corrigido": {
+   "0": 1288
+  },
+  "n_pares": 906,
+  "descartes": {
+   "sem_par": 60,
+   "alelo_incompativel": 0,
+   "sem_beta": 0,
+   "fora_da_janela": 18,
+   "pares_por_desvio_corrigido": {
+    "0": 906
+   }
+  },
+  "pp": {
+   "H0": 0.0002,
+   "H1": 0.7246,
+   "H2": 0.0,
+   "H3": 0.0275,
+   "H4": 0.2476
+  },
+  "pp_H4_por_p12": {
+   "1e-05": 0.2476,
+   "5e-06": 0.1413,
+   "1e-06": 0.0319
+  },
+  "pp_H3_por_p12": {
+   "1e-05": 0.0275,
+   "5e-06": 0.0314,
+   "1e-06": 0.0354
+  },
+  "pp_H4_com_W_quantitativo_0_2": 0.2031,
+  "h4_dado_sinal": 0.8999,
+  "veredito": "indeterminado",
+  "poder_na_variante_mediana_da_janela": {
+   "se_mediano": 0.0242,
+   "n_variantes": 1288,
+   "poder_z4": {
+    "0.05": 0.026,
+    "0.1": 0.55,
+    "0.1214": 0.844
+   }
+  },
+  "sinal_cis": {
+   "max_abs_z_proteina": 2.88,
+   "max_abs_z_na_janela_inteira": 2.88,
+   "rsid_do_max": "rs3761905",
+   "p_do_max": 0.00401,
+   "passa_z4": false
+  },
+  "lider_scjd": {
+   "rsid": "rs11586493",
+   "pos37": 180961245,
+   "alelo_de_risco": "G",
+   "outro": "A",
+   "alelo_de_efeito_do_arquivo_scjd": "A",
+   "z_scjd": -5.78,
+   "z_proteina": 2.62,
+   "beta_proteina_por_alelo_de_risco": 0.0464,
+   "ic95": [
+    0.0116,
+    0.0811
+   ],
+   "se_proteina": 0.0177,
+   "freq_alelo_de_risco": 0.4143,
+   "mde_z4_dp": 0.0708,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.12,
+    "0.1": 0.95,
+    "0.1214": 0.998
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.004,
+    "0.1": 0.577,
+    "0.1214": 0.92
+   },
+   "p_proteina": 0.00887,
+   "beta_sulfatideo_por_alelo_de_risco": 0.027
+  },
+  "lider_proteina": {
+   "rsid": "rs3761905",
+   "pos37": 180886810,
+   "alelo_de_risco": "G",
+   "outro": "C",
+   "alelo_de_efeito_do_arquivo_scjd": "G",
+   "z_scjd": 0.94,
+   "z_proteina": -2.88,
+   "beta_proteina_por_alelo_de_risco": -0.0536,
+   "ic95": [
+    -0.0901,
+    -0.0171
+   ],
+   "se_proteina": 0.0186,
+   "freq_alelo_de_risco": 0.3396,
+   "mde_z4_dp": 0.0745,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.094,
+    "0.1": 0.914,
+    "0.1214": 0.994
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.003,
+    "0.1": 0.466,
+    "0.1214": 0.856
+   },
+   "p_proteina": 0.00401,
+   "beta_sulfatideo_por_alelo_de_risco": 0.0049
+  },
+  "top_conjunto": {
+   "rsid": "rs1044595",
+   "pos37": 180943529,
+   "alelo_de_risco": "C",
+   "outro": "T",
+   "alelo_de_efeito_do_arquivo_scjd": "T",
+   "z_scjd": -5.66,
+   "z_proteina": 2.87,
+   "beta_proteina_por_alelo_de_risco": 0.0509,
+   "ic95": [
+    0.0162,
+    0.0856
+   ],
+   "se_proteina": 0.0177,
+   "freq_alelo_de_risco": 0.42,
+   "mde_z4_dp": 0.0708,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.12,
+    "0.1": 0.95,
+    "0.1214": 0.998
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.004,
+    "0.1": 0.577,
+    "0.1214": 0.92
+   },
+   "p_proteina": 0.00407,
+   "beta_sulfatideo_por_alelo_de_risco": 0.028
+  },
+  "tamanho_conjunto_credivel_h4": 21,
+  "sensibilidade_janela": {
+   "100kb": {
+    "n_pares": 379,
+    "PP.H4": 0.2506,
+    "PP.H3": 0.0157
+   },
+   "50kb": {
+    "n_pares": 149,
+    "PP.H4": 0.2522,
+    "PP.H3": 0.0094
+   }
+  }
+ },
+ "liquor_PRNP": {
+  "chave": "liquor_PRNP",
+  "rotulo": "Proteína priônica no líquor (Western 2024, GCST90426756)",
+  "papel": "calibracao",
+  "locus": "prnp",
+  "n_publicado": 3506,
+  "n_mediano_no_arquivo": 3417,
+  "sdY_estimado": 0.988,
+  "ancoras_de_build_conferidas": {
+   "rs13037855": [
+    4921733,
+    4941087
+   ],
+   "rs1799990": [
+    4680251,
+    4699605
+   ],
+   "rs2093390": [
+    4672307,
+    4691661
+   ],
+   "rs6076676": [
+    4422540,
+    4441893
+   ]
+  },
+  "variantes_por_desvio_corrigido": {
+   "-1": 159,
+   "-2": 72,
+   "0": 1636
+  },
+  "n_pares": 1176,
+  "descartes": {
+   "sem_par": 302,
+   "alelo_incompativel": 0,
+   "sem_beta": 0,
+   "fora_da_janela": 102,
+   "pares_por_desvio_corrigido": {
+    "-1": 89,
+    "-2": 41,
+    "0": 1046
+   }
+  },
+  "pp": {
+   "H0": 0.0,
+   "H1": 0.9247,
+   "H2": 0.0,
+   "H3": 0.0543,
+   "H4": 0.0209
+  },
+  "pp_H4_por_p12": {
+   "1e-05": 0.0209,
+   "5e-06": 0.0106,
+   "1e-06": 0.0021
+  },
+  "pp_H3_por_p12": {
+   "1e-05": 0.0543,
+   "5e-06": 0.0549,
+   "1e-06": 0.0554
+  },
+  "pp_H4_com_W_quantitativo_0_2": 0.0161,
+  "h4_dado_sinal": 0.2783,
+  "veredito": "indeterminado",
+  "poder_na_variante_mediana_da_janela": {
+   "se_mediano": 0.0382,
+   "n_variantes": 1867,
+   "poder_z4": {
+    "0.05": 0.004,
+    "0.1": 0.084,
+    "0.1214": 0.206
+   }
+  },
+  "sinal_cis": {
+   "max_abs_z_proteina": 2.6,
+   "max_abs_z_na_janela_inteira": 3.0,
+   "rsid_do_max": "rs6052919",
+   "p_do_max": 0.00274,
+   "passa_z4": false
+  },
+  "lider_scjd": {
+   "rsid": "rs2093390",
+   "pos37": 4672307,
+   "alelo_de_risco": "C",
+   "outro": "T",
+   "alelo_de_efeito_do_arquivo_scjd": "T",
+   "z_scjd": -7.97,
+   "z_proteina": -0.7,
+   "beta_proteina_por_alelo_de_risco": -0.0179,
+   "ic95": [
+    -0.0682,
+    0.0324
+   ],
+   "se_proteina": 0.0257,
+   "freq_alelo_de_risco": 0.7032,
+   "mde_z4_dp": 0.1026,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.02,
+    "0.1": 0.459,
+    "0.1214": 0.768
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.06,
+    "0.1214": 0.236
+   },
+   "p_proteina": 0.485,
+   "beta_sulfatideo_por_alelo_de_risco": -0.024
+  },
+  "lider_proteina": {
+   "rsid": "rs117259252",
+   "pos37": 4537241,
+   "alelo_de_risco": "C",
+   "outro": "T",
+   "alelo_de_efeito_do_arquivo_scjd": "C",
+   "z_scjd": 0.74,
+   "z_proteina": 2.6,
+   "beta_proteina_por_alelo_de_risco": 0.1465,
+   "ic95": [
+    0.0362,
+    0.2568
+   ],
+   "se_proteina": 0.0563,
+   "freq_alelo_de_risco": 0.0479,
+   "mde_z4_dp": 0.2251,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.001,
+    "0.1": 0.013,
+    "0.1214": 0.033
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.1214": 0.0
+   },
+   "p_proteina": 0.00923,
+   "beta_sulfatideo_por_alelo_de_risco": -0.014
+  },
+  "top_conjunto": {
+   "rsid": "rs2093390",
+   "pos37": 4672307,
+   "alelo_de_risco": "C",
+   "outro": "T",
+   "alelo_de_efeito_do_arquivo_scjd": "T",
+   "z_scjd": -7.97,
+   "z_proteina": -0.7,
+   "beta_proteina_por_alelo_de_risco": -0.0179,
+   "ic95": [
+    -0.0682,
+    0.0324
+   ],
+   "se_proteina": 0.0257,
+   "freq_alelo_de_risco": 0.7032,
+   "mde_z4_dp": 0.1026,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.02,
+    "0.1": 0.459,
+    "0.1214": 0.768
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.06,
+    "0.1214": 0.236
+   },
+   "p_proteina": 0.485,
+   "beta_sulfatideo_por_alelo_de_risco": -0.024
+  },
+  "tamanho_conjunto_credivel_h4": 3,
+  "sensibilidade_janela": {
+   "100kb": {
+    "n_pares": 622,
+    "PP.H4": 0.0215,
+    "PP.H3": 0.0288
+   },
+   "50kb": {
+    "n_pares": 310,
+    "PP.H4": 0.0218,
+    "PP.H3": 0.0139
+   }
+  }
+ },
+ "soro_PRNP": {
+  "chave": "soro_PRNP",
+  "rotulo": "PRNP no soro (Gudjonsson 2022, GCST90089487)",
+  "papel": "calibracao",
+  "locus": "prnp",
+  "n_publicado": 5351,
+  "n_mediano_no_arquivo": 5351,
+  "sdY_estimado": 0.929,
+  "ancoras_de_build_conferidas": {
+   "rs13037855": [
+    4921733,
+    4941087
+   ],
+   "rs1799990": [
+    4680251,
+    4699605
+   ],
+   "rs2093390": [
+    4672307,
+    4691661
+   ],
+   "rs6076676": [
+    4422540,
+    4441893
+   ]
+  },
+  "variantes_por_desvio_corrigido": {
+   "-1": 131,
+   "-2": 71,
+   "0": 1618
+  },
+  "n_pares": 1390,
+  "descartes": {
+   "sem_par": 88,
+   "alelo_incompativel": 0,
+   "sem_beta": 0,
+   "fora_da_janela": 102,
+   "pares_por_desvio_corrigido": {
+    "-1": 94,
+    "-2": 52,
+    "0": 1244
+   }
+  },
+  "pp": {
+   "H0": 0.0,
+   "H1": 0.9214,
+   "H2": 0.0,
+   "H3": 0.0634,
+   "H4": 0.0152
+  },
+  "pp_H4_por_p12": {
+   "1e-05": 0.0152,
+   "5e-06": 0.0077,
+   "1e-06": 0.0015
+  },
+  "pp_H3_por_p12": {
+   "1e-05": 0.0634,
+   "5e-06": 0.0638,
+   "1e-06": 0.0642
+  },
+  "pp_H4_com_W_quantitativo_0_2": 0.0117,
+  "h4_dado_sinal": 0.1939,
+  "veredito": "indeterminado",
+  "poder_na_variante_mediana_da_janela": {
+   "se_mediano": 0.0255,
+   "n_variantes": 1820,
+   "poder_z4": {
+    "0.05": 0.021,
+    "0.1": 0.468,
+    "0.1214": 0.776
+   }
+  },
+  "sinal_cis": {
+   "max_abs_z_proteina": 3.15,
+   "max_abs_z_na_janela_inteira": 3.6,
+   "rsid_do_max": "rs1776962",
+   "p_do_max": 0.000316,
+   "passa_z4": false
+  },
+  "lider_scjd": {
+   "rsid": "rs2093390",
+   "pos37": 4672307,
+   "alelo_de_risco": "C",
+   "outro": "T",
+   "alelo_de_efeito_do_arquivo_scjd": "T",
+   "z_scjd": -7.97,
+   "z_proteina": 0.71,
+   "beta_proteina_por_alelo_de_risco": 0.0132,
+   "ic95": [
+    -0.0233,
+    0.0497
+   ],
+   "se_proteina": 0.0186,
+   "freq_alelo_de_risco": 0.6487,
+   "mde_z4_dp": 0.0744,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.095,
+    "0.1": 0.915,
+    "0.1214": 0.994
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.003,
+    "0.1": 0.469,
+    "0.1214": 0.858
+   },
+   "p_proteina": 0.477,
+   "beta_sulfatideo_por_alelo_de_risco": -0.024
+  },
+  "lider_proteina": {
+   "rsid": "rs1776961",
+   "pos37": 4873965,
+   "alelo_de_risco": "A",
+   "outro": "C",
+   "alelo_de_efeito_do_arquivo_scjd": "C",
+   "z_scjd": -0.29,
+   "z_proteina": -3.15,
+   "beta_proteina_por_alelo_de_risco": -0.0805,
+   "ic95": [
+    -0.1306,
+    -0.0304
+   ],
+   "se_proteina": 0.0256,
+   "freq_alelo_de_risco": 0.8554,
+   "mde_z4_dp": 0.1022,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.02,
+    "0.1": 0.465,
+    "0.1214": 0.773
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.062,
+    "0.1214": 0.241
+   },
+   "p_proteina": 0.00163,
+   "beta_sulfatideo_por_alelo_de_risco": -0.042
+  },
+  "top_conjunto": {
+   "rsid": "rs2093390",
+   "pos37": 4672307,
+   "alelo_de_risco": "C",
+   "outro": "T",
+   "alelo_de_efeito_do_arquivo_scjd": "T",
+   "z_scjd": -7.97,
+   "z_proteina": 0.71,
+   "beta_proteina_por_alelo_de_risco": 0.0132,
+   "ic95": [
+    -0.0233,
+    0.0497
+   ],
+   "se_proteina": 0.0186,
+   "freq_alelo_de_risco": 0.6487,
+   "mde_z4_dp": 0.0744,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.095,
+    "0.1": 0.915,
+    "0.1214": 0.994
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.003,
+    "0.1": 0.469,
+    "0.1214": 0.858
+   },
+   "p_proteina": 0.477,
+   "beta_sulfatideo_por_alelo_de_risco": -0.024
+  },
+  "tamanho_conjunto_credivel_h4": 4,
+  "sensibilidade_janela": {
+   "100kb": {
+    "n_pares": 699,
+    "PP.H4": 0.0159,
+    "PP.H3": 0.0199
+   },
+   "50kb": {
+    "n_pares": 334,
+    "PP.H4": 0.0161,
+    "PP.H3": 0.0083
+   }
+  }
+ },
+ "plasma_aask_GAL3ST1": {
+  "chave": "plasma_aask_GAL3ST1",
+  "rotulo": "GAL3ST1 no plasma, afro-americanos (Surapaneni 2022, GCST90238999)",
+  "papel": "direcao",
+  "locus": "gal3st1",
+  "n_publicado": 466,
+  "n_mediano_no_arquivo": 466,
+  "sdY_estimado": 1.011,
+  "ancoras_de_build_conferidas": {
+   "rs136260": [
+    31200051,
+    30804064
+   ],
+   "rs2267158": [
+    30950360,
+    30554373
+   ],
+   "rs2267161": [
+    30953295,
+    30557308
+   ],
+   "rs4823089": [
+    30700607,
+    30304618
+   ]
+  },
+  "variantes_por_desvio_corrigido": {
+   "-1": 13,
+   "-2": 444,
+   "0": 2005
+  },
+  "n_pares": 1114,
+  "descartes": {
+   "sem_par": 415,
+   "alelo_incompativel": 0,
+   "sem_beta": 0,
+   "fora_da_janela": 0,
+   "pares_por_desvio_corrigido": {
+    "-1": 2,
+    "-2": 231,
+    "0": 881
+   }
+  },
+  "pp": {
+   "H0": 0.0002,
+   "H1": 0.8266,
+   "H2": 0.0,
+   "H3": 0.0763,
+   "H4": 0.0968
+  },
+  "pp_H4_por_p12": {
+   "1e-05": 0.0968,
+   "5e-06": 0.0509,
+   "1e-06": 0.0106
+  },
+  "pp_H3_por_p12": {
+   "1e-05": 0.0763,
+   "5e-06": 0.0802,
+   "1e-06": 0.0836
+  },
+  "pp_H4_com_W_quantitativo_0_2": 0.0866,
+  "h4_dado_sinal": 0.5591,
+  "veredito": "indeterminado",
+  "poder_na_variante_mediana_da_janela": {
+   "se_mediano": 0.1401,
+   "n_variantes": 2462,
+   "poder_z4": {
+    "0.05": 0.0,
+    "0.1": 0.001,
+    "0.1214": 0.001
+   }
+  },
+  "sinal_cis": {
+   "max_abs_z_proteina": 3.2,
+   "max_abs_z_na_janela_inteira": 3.2,
+   "rsid_do_max": "rs115004360",
+   "p_do_max": 0.00136,
+   "passa_z4": false
+  },
+  "lider_scjd": {
+   "rsid": "rs2267158",
+   "pos37": 30950360,
+   "alelo_de_risco": "T",
+   "outro": "C",
+   "alelo_de_efeito_do_arquivo_scjd": "C",
+   "z_scjd": -6.19,
+   "z_proteina": 1.41,
+   "beta_proteina_por_alelo_de_risco": 0.1176,
+   "ic95": [
+    -0.0461,
+    0.2814
+   ],
+   "se_proteina": 0.0835,
+   "freq_alelo_de_risco": 0.7,
+   "mde_z4_dp": 0.3342,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.003,
+    "0.1214": 0.005
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.1214": 0.0
+   },
+   "p_proteina": 0.159,
+   "beta_sulfatideo_por_alelo_de_risco": 0.21
+  },
+  "lider_proteina": {
+   "rsid": "rs7289242",
+   "pos37": 30936618,
+   "alelo_de_risco": "A",
+   "outro": "G",
+   "alelo_de_efeito_do_arquivo_scjd": "A",
+   "z_scjd": 1.44,
+   "z_proteina": 3.2,
+   "beta_proteina_por_alelo_de_risco": 0.5011,
+   "ic95": [
+    0.1944,
+    0.8078
+   ],
+   "se_proteina": 0.1565,
+   "freq_alelo_de_risco": 0.05,
+   "mde_z4_dp": 0.626,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.1214": 0.001
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.1214": 0.0
+   },
+   "p_proteina": 0.00136,
+   "beta_sulfatideo_por_alelo_de_risco": -0.058
+  },
+  "top_conjunto": {
+   "rsid": "rs2267158",
+   "pos37": 30950360,
+   "alelo_de_risco": "T",
+   "outro": "C",
+   "alelo_de_efeito_do_arquivo_scjd": "C",
+   "z_scjd": -6.19,
+   "z_proteina": 1.41,
+   "beta_proteina_por_alelo_de_risco": 0.1176,
+   "ic95": [
+    -0.0461,
+    0.2814
+   ],
+   "se_proteina": 0.0835,
+   "freq_alelo_de_risco": 0.7,
+   "mde_z4_dp": 0.3342,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.003,
+    "0.1214": 0.005
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.1214": 0.0
+   },
+   "p_proteina": 0.159,
+   "beta_sulfatideo_por_alelo_de_risco": 0.21
+  },
+  "tamanho_conjunto_credivel_h4": 2,
+  "sensibilidade_janela": {
+   "100kb": {
+    "n_pares": 533,
+    "PP.H4": 0.1003,
+    "PP.H3": 0.0429
+   },
+   "50kb": {
+    "n_pares": 203,
+    "PP.H4": 0.1025,
+    "PP.H3": 0.0219
+   }
+  },
+  "candidatas": {
+   "rs2267158": {
+    "rsid": "rs2267158",
+    "pos37": 30950360,
+    "alelo_de_risco": "T",
+    "outro": "C",
+    "alelo_de_efeito_do_arquivo_scjd": "C",
+    "z_scjd": -6.19,
+    "z_proteina": 1.41,
+    "beta_proteina_por_alelo_de_risco": 0.1176,
+    "ic95": [
+     -0.0461,
+     0.2814
+    ],
+    "se_proteina": 0.0835,
+    "freq_alelo_de_risco": 0.7,
+    "mde_z4_dp": 0.3342,
+    "poder_z4_pos_hoc": {
+     "0.05": 0.0,
+     "0.1": 0.003,
+     "0.1214": 0.005
+    },
+    "poder_z_genomico_pos_hoc": {
+     "0.05": 0.0,
+     "0.1": 0.0,
+     "0.1214": 0.0
+    },
+    "p_proteina": 0.159,
+    "beta_sulfatideo_por_alelo_de_risco": 0.21,
+    "snp_pp_h4": 0.5116
+   },
+   "rs2267161": {
+    "rsid": "rs2267161",
+    "pos37": 30953295,
+    "alelo_de_risco": "C",
+    "outro": "T",
+    "alelo_de_efeito_do_arquivo_scjd": "T",
+    "z_scjd": -6.13,
+    "z_proteina": 1.64,
+    "beta_proteina_por_alelo_de_risco": 0.138,
+    "ic95": [
+     -0.0273,
+     0.3032
+    ],
+    "se_proteina": 0.0843,
+    "freq_alelo_de_risco": 0.75,
+    "mde_z4_dp": 0.3372,
+    "poder_z4_pos_hoc": {
+     "0.05": 0.0,
+     "0.1": 0.002,
+     "0.1214": 0.005
+    },
+    "poder_z_genomico_pos_hoc": {
+     "0.05": 0.0,
+     "0.1": 0.0,
+     "0.1214": 0.0
+    },
+    "p_proteina": 0.102,
+    "beta_sulfatideo_por_alelo_de_risco": 0.21,
+    "snp_pp_h4": 0.488
+   }
+  }
+ },
+ "soro_viking_GAL3ST1": {
+  "chave": "soro_viking_GAL3ST1",
+  "rotulo": "GAL3ST1 no soro, Shetland (Kuliesius 2025, GCST90444010)",
+  "papel": "direcao",
+  "locus": "gal3st1",
+  "n_publicado": 200,
+  "n_mediano_no_arquivo": 200,
+  "sdY_estimado": 0.988,
+  "ancoras_de_build_conferidas": {
+   "rs136260": [
+    31200051,
+    30804064
+   ],
+   "rs2267158": [
+    30950360,
+    30554373
+   ],
+   "rs2267161": [
+    30953295,
+    30557308
+   ],
+   "rs4823089": [
+    30700607,
+    30304618
+   ]
+  },
+  "variantes_por_desvio_corrigido": {
+   "-1": 8,
+   "-2": 420,
+   "0": 1736
+  },
+  "n_pares": 1513,
+  "descartes": {
+   "sem_par": 16,
+   "alelo_incompativel": 0,
+   "sem_beta": 0,
+   "fora_da_janela": 0,
+   "pares_por_desvio_corrigido": {
+    "-1": 4,
+    "-2": 295,
+    "0": 1214
+   }
+  },
+  "pp": {
+   "H0": 0.0002,
+   "H1": 0.7893,
+   "H2": 0.0,
+   "H3": 0.156,
+   "H4": 0.0545
+  },
+  "pp_H4_por_p12": {
+   "1e-05": 0.0545,
+   "5e-06": 0.028,
+   "1e-06": 0.0057
+  },
+  "pp_H3_por_p12": {
+   "1e-05": 0.156,
+   "5e-06": 0.1603,
+   "1e-06": 0.164
+  },
+  "pp_H4_com_W_quantitativo_0_2": 0.0441,
+  "h4_dado_sinal": 0.2588,
+  "veredito": "indeterminado",
+  "poder_na_variante_mediana_da_janela": {
+   "se_mediano": 0.2647,
+   "n_variantes": 2164,
+   "poder_z4": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.1214": 0.0
+   }
+  },
+  "sinal_cis": {
+   "max_abs_z_proteina": 4.23,
+   "max_abs_z_na_janela_inteira": 4.23,
+   "rsid_do_max": "rs73392169",
+   "p_do_max": 2.36e-05,
+   "passa_z4": true
+  },
+  "lider_scjd": {
+   "rsid": "rs2267158",
+   "pos37": 30950360,
+   "alelo_de_risco": "T",
+   "outro": "C",
+   "alelo_de_efeito_do_arquivo_scjd": "C",
+   "z_scjd": -6.19,
+   "z_proteina": -0.77,
+   "beta_proteina_por_alelo_de_risco": -0.0893,
+   "ic95": [
+    -0.3151,
+    0.1365
+   ],
+   "se_proteina": 0.1152,
+   "freq_alelo_de_risco": 0.7136,
+   "mde_z4_dp": 0.4608,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.001,
+    "0.1214": 0.002
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.1214": 0.0
+   },
+   "p_proteina": 0.438,
+   "beta_sulfatideo_por_alelo_de_risco": 0.21
+  },
+  "lider_proteina": {
+   "rsid": "rs73392169",
+   "pos37": 30880980,
+   "alelo_de_risco": "A",
+   "outro": "G",
+   "alelo_de_efeito_do_arquivo_scjd": "G",
+   "z_scjd": -0.32,
+   "z_proteina": 4.23,
+   "beta_proteina_por_alelo_de_risco": 0.6992,
+   "ic95": [
+    0.3751,
+    1.0233
+   ],
+   "se_proteina": 0.1654,
+   "freq_alelo_de_risco": 0.93,
+   "mde_z4_dp": 0.6615,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.1214": 0.001
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.1214": 0.0
+   },
+   "p_proteina": 2.36e-05,
+   "beta_sulfatideo_por_alelo_de_risco": 0.052
+  },
+  "top_conjunto": {
+   "rsid": "rs2267158",
+   "pos37": 30950360,
+   "alelo_de_risco": "T",
+   "outro": "C",
+   "alelo_de_efeito_do_arquivo_scjd": "C",
+   "z_scjd": -6.19,
+   "z_proteina": -0.77,
+   "beta_proteina_por_alelo_de_risco": -0.0893,
+   "ic95": [
+    -0.3151,
+    0.1365
+   ],
+   "se_proteina": 0.1152,
+   "freq_alelo_de_risco": 0.7136,
+   "mde_z4_dp": 0.4608,
+   "poder_z4_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.001,
+    "0.1214": 0.002
+   },
+   "poder_z_genomico_pos_hoc": {
+    "0.05": 0.0,
+    "0.1": 0.0,
+    "0.1214": 0.0
+   },
+   "p_proteina": 0.438,
+   "beta_sulfatideo_por_alelo_de_risco": 0.21
+  },
+  "tamanho_conjunto_credivel_h4": 2,
+  "sensibilidade_janela": {
+   "100kb": {
+    "n_pares": 746,
+    "PP.H4": 0.0576,
+    "PP.H3": 0.1069
+   },
+   "50kb": {
+    "n_pares": 316,
+    "PP.H4": 0.062,
+    "PP.H3": 0.0387
+   }
+  },
+  "candidatas": {
+   "rs2267158": {
+    "rsid": "rs2267158",
+    "pos37": 30950360,
+    "alelo_de_risco": "T",
+    "outro": "C",
+    "alelo_de_efeito_do_arquivo_scjd": "C",
+    "z_scjd": -6.19,
+    "z_proteina": -0.77,
+    "beta_proteina_por_alelo_de_risco": -0.0893,
+    "ic95": [
+     -0.3151,
+     0.1365
+    ],
+    "se_proteina": 0.1152,
+    "freq_alelo_de_risco": 0.7136,
+    "mde_z4_dp": 0.4608,
+    "poder_z4_pos_hoc": {
+     "0.05": 0.0,
+     "0.1": 0.001,
+     "0.1214": 0.002
+    },
+    "poder_z_genomico_pos_hoc": {
+     "0.05": 0.0,
+     "0.1": 0.0,
+     "0.1214": 0.0
+    },
+    "p_proteina": 0.438,
+    "beta_sulfatideo_por_alelo_de_risco": 0.21,
+    "snp_pp_h4": 0.6161
+   },
+   "rs2267161": {
+    "rsid": "rs2267161",
+    "pos37": 30953295,
+    "alelo_de_risco": "C",
+    "outro": "T",
+    "alelo_de_efeito_do_arquivo_scjd": "T",
+    "z_scjd": -6.13,
+    "z_proteina": -0.25,
+    "beta_proteina_por_alelo_de_risco": -0.0295,
+    "ic95": [
+     -0.2589,
+     0.2
+    ],
+    "se_proteina": 0.1171,
+    "freq_alelo_de_risco": 0.7241,
+    "mde_z4_dp": 0.4682,
+    "poder_z4_pos_hoc": {
+     "0.05": 0.0,
+     "0.1": 0.001,
+     "0.1214": 0.002
+    },
+    "poder_z_genomico_pos_hoc": {
+     "0.05": 0.0,
+     "0.1": 0.0,
+     "0.1214": 0.0
+    },
+    "p_proteina": 0.801,
+    "beta_sulfatideo_por_alelo_de_risco": 0.21,
+    "snp_pp_h4": 0.3833
+   }
+  }
+ },
+ "_calibracao": {
+  "arquivos_de_fluido": 6,
+  "com_sinal_cis_z4": [
+   "liquor_STX6"
+  ],
+  "painel_cego": false,
+  "regra": "se nenhum dos seis arquivos de fluido tiver |z| >= 4 na janela do proprio gene, todo nulo sai como indeterminado por falta de sinal (PRE_REGISTRO.md, P3)"
+ },
+ "_decode": {
+  "n": 35559,
+  "linhas_por_gene": {
+   "GAL3ST1": 14,
+   "PRNP": 3,
+   "STX6": 4
+  },
+  "cis_nos_tres_genes": 0,
+  "variantes_na_razao": 13,
+  "razao_mediana_do_ep": 1.096,
+  "z_do_limiar": 6.01,
+  "GAL3ST1_no_lider": {
+   "ep_previsto": 0.0083,
+   "efeito_com_80pc_de_poder": 0.057
+  }
+ }
+}
