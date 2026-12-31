@@ -11,6 +11,11 @@
 Os números de viabilidade deste arquivo saem de [`scripts/poder.py`](scripts/poder.py) e estão
 protegidos por `tests/test_programa.py`. Nenhum resultado novo sobre a sCJD é afirmado aqui.
 
+O portão de arte prévia exigido abaixo **já foi rodado** e está em
+[`ARTE_PREVIA.md`](ARTE_PREVIA.md), com o que foi buscado, em que índice, o que foi lido em texto
+completo e o estado de cegueira de cada braço. Ele corrigiu três afirmações deste arquivo antes do
+merge; a versão anterior está em [`CORRECOES.md`](../../CORRECOES.md).
+
 ---
 
 ## 1. Onde o projeto está, sem autoindulgência
@@ -38,10 +43,19 @@ como horizonte. A Parte II é a tentativa de chegar ao nível 4.
 **Pergunta.** O nosso resultado mostra que *o alelo de risco* move a sintaxina-6 no líquor de
 pessoas sem príon (+0,121 DP; PP.H4 0,980). Nunca se perguntou se *a doença* a move.
 
-**Dado.** Mammana 2025, [doi:10.1186/s40478-025-02168-9](https://doi.org/10.1186/s40478-025-02168-9):
+**Dado.** Mammana 2025 — citação convencional Bentivenga 2026, com três primeiros autores de
+contribuição igual —, [doi:10.1186/s40478-025-02168-9](https://doi.org/10.1186/s40478-025-02168-9):
 797 proteínas por Olink no líquor de 42 MM(V)1, 42 VV2, 42 MV2K e 42 controles. Sete comparações na
 tabela suplementar 3, pública. **A sintaxina-6 está no painel** (Cell Regulation), com uma linha em
 cada comparação. Conferi só isso; nenhum valor dela foi lido.
+
+A presença no painel foi confirmada por **fonte independente que não mede sCJD** (Mravinacová 2020,
+[doi:10.3390/ijms21249425](https://doi.org/10.3390/ijms21249425), que lista "STX6 and STX16" no painel
+Cell Regulation), e a busca literal por `STX6`, `Syntaxin` e `syntaxin` no texto completo de Mammana
+2025 não retorna nenhuma ocorrência — por isso o braço é extensão e **continua cego**. Dois detalhes da
+plataforma entram declarados no plano: 27 proteínas são medidas em mais de um painel e **só uma
+réplica é mantida**, os ausentes são imputados por KNN (k = 3), e **NPX é log2**, de modo que a
+conversão para desvio-padrão é um passo explícito.
 
 **Por que não é a mesma pergunta de antes.** Efeito de genótipo e efeito de estado da doença são
 coisas diferentes. Se houver diferença, ela tanto pode ser causa quanto consequência. O produto desta
@@ -77,9 +91,12 @@ Hoje o resultado está em 3.506 pessoas e num aptâmero só.
 
 | Fonte | n | Tecnologia | O que resolve | Bloqueio |
 |---|---|---|---|---|
-| Fenland (Synapse, pasta syn51824537) | 10.708 | SomaScan | Poder | Conta e aceite de termos do usuário |
-| deCODE (Ferkingstad 2021) | 35.559 | SomaScan | Poder | Formulário, preenchido pelo usuário |
-| UK Biobank PPP (syn51471422, sintaxina-6) | ~33.000 | **Olink** | **Aptâmero contra outra tecnologia** | Termos |
+| Fenland (Synapse, pasta syn51824537) | 10.708 | SomaScan | Poder | Conta gratuita e aceite do próprio usuário: a restrição é de autoassinatura, sem certificação nem perfil validado |
+| deCODE (Ferkingstad 2021) | 35.559 | SomaScan | Poder | Aceite de termos na própria página do deCODE; o servidor de download está em manutenção anunciada até 2027-01-04 |
+| UK Biobank PPP (syn51471422, sintaxina-6) | ~33.000 | **Olink** | **Aptâmero contra outra tecnologia** | Nenhuma restrição de acesso no arquivo nem na pasta; basta a conta |
+
+Os três bloqueios acima foram conferidos na fonte em 2026-12-31 (API pública do Synapse e página de
+dados do deCODE), não supostos.
 
 O UK Biobank é o mais valioso: é a única rota pública que separa "a proteína não muda" de "o
 aptâmero não enxerga esta proteína", que é a dúvida central do GAL3ST1.
@@ -95,17 +112,55 @@ entre nós e eles: está **dentro do mesmo artigo**.
 - **Em célula:** menos sintaxina-6 → **mais** infectividade associada à célula. Contraria a genética humana.
 - **Em camundongo:** os sem o gene adoecem **menos**. Concorda com a genética humana.
 
-Refiz a tabela 1 deles ([`dados/hill2025_tabela1.tsv`](dados/hill2025_tabela1.tsv), transcrita do
-texto completo). Agregando as quatro diluições, **27/51 contra 19/56**; razão de chances de
-Mantel-Haenszel **3,0**, estratificada por dose. Mas o teste de Mantel-Haenszel dá **p = 0,085**,
-contra o **p = 0,050** que o artigo reporta pela regressão logística. A direção é a mesma; a força da
-evidência depende do método, e ela já estava na fronteira.
+Refiz a tabela 1 deles ([`dados/hill2025_tabela1.tsv`](dados/hill2025_tabela1.tsv), transcrita e
+reconferida na tabela publicada), por seis rotas estatísticas em vez de uma. Agregando as quatro
+diluições, **27/51 contra 19/56**; razão de chances de Mantel-Haenszel **3,0**, estratificada por
+dose. Mas o teste de Mantel-Haenszel dá **p = 0,085**, contra o **p = 0,050** que o artigo reporta
+pela regressão logística. A direção é a mesma; a força da evidência depende do método, e ela já estava
+na fronteira.
+
+**De quanto depende, com número.** O p do genótipo vai de **0,042 a 0,085** conforme a rota, e a
+direção não muda em nenhuma delas:
+
+| Rota | p |
+|---|---|
+| logística genótipo + dose como fator, razão de verossimilhanças | 0,042 |
+| qui-quadrado na tabela colapsada, sem correção | 0,047 |
+| logística genótipo + dose como fator, Wald | 0,049 |
+| logística com a dose linear em log10, Wald | 0,050 |
+| Fisher exato na tabela colapsada | 0,053 |
+| qui-quadrado na tabela colapsada, com correção | 0,074 |
+| exato condicional estratificado por dose | 0,083 |
+| Mantel-Haenszel com correção de continuidade | 0,085 |
+
+**Duas coisas que a tabela publicada mostra sem dizer.** A razão de chances da linha "Combined",
+**2,19 (1,01–4,56)**, é a **bruta**: sai de 27·37 ÷ 24·19 e ignora a dose, enquanto o P = 0,0500 vem,
+pelos próprios métodos do artigo, de uma logística "with genotype and dose as factors". Ajustar por
+dose **afasta** a estimativa do nulo — 3,01 pela logística com a dose como fator, 3,0 por
+Mantel-Haenszel — e ao mesmo tempo alarga o intervalo até incluir o 1 (0,996 a 9,009 por
+Robins-Breslow-Greenland). E o intervalo publicado não se reproduz por nenhuma das três rotas
+tentadas na tabela bruta: Wald 1,004–4,779, perfil de verossimilhança 1,011–4,839, exato condicional
+0,937–5,149. O limite inferior coincide com o do perfil; o superior, com nenhum. O artigo não declara
+o método do intervalo, então isso fica como **não reproduzido**, não como erro.
 
 **Isso importa muito.** Essa é a única evidência *in vivo* que sustenta a direção que concorda com a
-genética humana, e ela é frágil. Dizer isso em público, com a conta aberta, já é uma contribuição.
+genética humana, e ela é frágil por três lados ao mesmo tempo: o intervalo publicado encosta em 1, o
+intervalo da estimativa ajustada por dose contém 1, e o p atravessa 0,05 conforme o método. Dizer isso
+em público, com a conta aberta, já é uma contribuição.
 
-Pendência honesta: a atribuição dos valores de dose letal mediana (10^5,82 e 10^6,61; diferença 0,79
-log10) a cada genótipo precisa ser conferida no texto completo antes de qualquer uso.
+**A dose letal mediana, resolvida como ambiguidade do artigo.** A frase publicada é: *"reduced in
+Stx6−/− mice by a log order of magnitude relative to Stx6+/+ mice (10^5.82 LD50/mL and 10^6.61
+LD50/mL, respectively)"*. O "respectively" atribui 5,82 ao Stx6+/+; a oração anterior, ao dizer que a
+dose efetiva **caiu** no Stx6−/−, exige o contrário. As duas leituras não cabem na mesma frase. A
+leitura coerente com a direção da taxa de ataque é **5,82 no Stx6−/− e 6,61 no Stx6+/+**, e fica
+declarada como leitura. A diferença também depende do método: 0,79 log10 por Spearman-Kärber, cerca de
+0,5 log por Reed e Muench.
+
+**O lado animal da predição da Subida 1 já está publicado, com número.** No mesmo artigo o tempo de
+incubação não muda: mediana 139 dias (IC95% 134–141) no Stx6−/− contra 140,5 (139–144) no Stx6+/+, sem
+diferença em cinética de propagação, PrPSc, NfL sérico, neurotoxicidade ou regulação compensatória de
+outras sintaxinas. O camundongo diz "age na instalação, não no curso" **com estimativa**; o humano diz
+o mesmo **sem estimativa nenhuma**. É exatamente aí que a Subida 1 entra.
 
 **Declaração de cegueira.** Eu **já li** essa tabela. Esta camada não pode ser cega: a parte de
 refazer a conta publicada é reprodução; qualquer leitura adicional é declarada como pensada depois de
@@ -124,21 +179,39 @@ ver o dado.
 associação genética para a intervenção é justamente o que não se sabe fazer com STX6 e GAL3ST1.
 Ninguém juntou as evidências numa decisão.
 
-**A peça nova, e é ela que eleva tudo.** Existe GWAS público de **duração da doença** e de **idade de
+**A peça nova, e o que ela não é.** Existe GWAS público de **duração da doença** e de **idade de
 início**, só entre casos de sCJD (Hummerich 2024; depositados como GCST90435377 e GCST90435378). O
-projeto usou esses arquivos apenas para calibrar a análise de inflação, no agregado do genoma: **os
-nossos loci nunca foram olhados neles**.
+projeto usou esses arquivos apenas para calibrar a análise de inflação, no agregado do genoma: os
+nossos loci nunca foram olhados neles **por nós**. Mas a literatura já olhou, e disse que não há nada.
+O próprio Hummerich 2024 escreve, nos resultados, que *"there was no evidence that the sCJD genetic
+susceptibility genes, STX6 or GAL3ST1 ... modify clinical phenotypes"*, e na discussão que *"The only
+locus common to both GWAS studies is PRNP, with no evidence that SNPs at the STX6 or GAL3ST1 loci have
+any effect on clinical phenotypes in lead SNP association, gene-based or pathway analyses."*
 
-O experimento em camundongo afirma algo testável em humano: a sintaxina-6 age no **começo** — em
-pegar a doença — e não na velocidade depois de instalada. Logo:
+Então o braço não descobre um buraco: ele **mede** um. O que está publicado é um negativo narrativo —
+sem estimativa, sem intervalo, sem efeito mínimo detectável e sem teste de equivalência. Pelas regras
+deste repositório, "sem evidência" não vira "sem efeito" enquanto não houver margem declarada antes e
+teste de equivalência. O produto é o **limite**: de quanto o alelo de risco poderia mover a duração
+sem que este GWAS percebesse.
 
-> **Predição:** o alelo de risco do STX6 tem efeito sobre o **risco** e **nenhum** sobre a **duração**.
-> O códon 129, que se sabe afetar o curso, é o controle positivo: deve aparecer nos dois.
+O experimento em camundongo afirma a mesma coisa pelo lado animal, e com estimativa (tempos de
+incubação na Camada C): a sintaxina-6 age no **começo** — em pegar a doença — e não na velocidade
+depois de instalada. Logo:
 
-É um teste de *em que etapa da doença o gene age*, feito só com estatísticas públicas, com controle
-positivo embutido e direção prevista. Se a predição falhar, a leitura do camundongo não se sustenta
-em humanos. Se passar, a genética humana e o animal passam a contar a mesma história, e a célula vira
-a peça fora do lugar.
+> **Predição, reescrita:** o alelo de risco do STX6 tem efeito sobre o **risco** e um efeito sobre a
+> **duração** contido numa margem declarada antes de abrir o arquivo. O códon 129, que se sabe afetar
+> o curso, é o controle positivo embutido: tem de aparecer, e o artigo mostra que aparece — se não
+> aparecer na nossa conta, o erro é nosso e o braço para.
+
+Dois detalhes técnicos decidem se a conta sai certa. Primeiro: nesses dois arquivos **o beta se refere
+ao alelo menor, qualquer que seja o `effect_allele`**; o repositório já mostrou isso
+([`../inflacao_gwas_rota2/`](../inflacao_gwas_rota2/RELATORIO.md)) e quem consultar a direção sem
+corrigir publica o sinal trocado. Segundo: a duração foi modelada depois de uma transformação Box-Cox,
+então converter desvio-padrão em meses é aproximação, declarada como tal.
+
+Se o limite sair estreito, a genética humana e o animal passam a contar a mesma história com número, e
+a célula vira a peça fora do lugar. Se sair largo, o que se publica é o tamanho do que esse GWAS não
+consegue ver — que também não existe em lugar nenhum.
 
 **Segunda peça: pedir poder emprestado à doença grande.** A sintaxina-6 está implicada em paralisia
 supranuclear progressiva e em Alzheimer, que têm GWAS dezenas de vezes maiores que o da sCJD. Se o
@@ -214,9 +287,11 @@ metodologia, não clínica. Nenhuma recomendação de tratamento sai daqui.
 o intercepto do LDSC que os autores originais usaram. Isso é contato externo, e não acontece sem
 pedido explícito do usuário.
 
-**Depende do usuário, não de mim:** conta no Synapse com aceite dos termos (Fenland, UK Biobank),
-formulário do deCODE, o segredo `OPENCODE_API_KEY` para o revisor automático já mergeado, e o segredo
-`VERCEL_DEPLOY_HOOK` para o site se atualizar sozinho.
+**Depende do usuário, não de mim** (conferido na fonte em 2026-12-31): conta gratuita no Synapse,
+com um aceite de autoassinatura para o Fenland e nenhuma restrição no arquivo do UK Biobank PPP; o
+aceite de termos na página do deCODE, cujo servidor de download volta em 2027-01-04; o segredo
+`OPENCODE_API_KEY` para o revisor automático já mergeado; e o segredo `VERCEL_DEPLOY_HOOK` para o site
+se atualizar sozinho.
 
 ## 5. Regras que valem para todo braço
 

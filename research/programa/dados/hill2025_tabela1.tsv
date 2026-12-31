@@ -1,9 +1,12 @@
 # Tabela 1 de Hill E, Patel MM, Ribes JM, et al. Acta Neuropathol 2025;150(1):48.
 # doi:10.1007/s00401-025-02946-8 (PMC12586215). Taxa de ataque em camundongos
 # Stx6+/+ e Stx6-/- inoculados com diluições de homogenato RML com ataque parcial.
-# Transcrito do texto completo em 2026-12-31; valores conferidos duas vezes contra o artigo.
-diluicao	casos_wt	n_wt	casos_ko	n_ko	or_publicada
-1e-5	13	15	11	14	1.77
-1e-6	10	13	7	13	2.86
-1e-7	3	12	1	14	4.33
-1e-8	1	11	0	15	inf
+# Transcrito em 2026-12-31 e reconferido na tabela publicada em 2026-12-31:
+# https://link.springer.com/article/10.1007/s00401-025-02946-8/tables/1
+# A linha "Combined" do artigo traz 27/51 (52,9%) contra 19/56 (33,9%),
+# OR 2,19 (1,01-4,56) e P(genótipo) = 0,0500; essa OR é a bruta (27*37/24*19).
+diluicao	casos_wt	n_wt	casos_ko	n_ko	or_publicada	ic_publicado
+1e-5	13	15	11	14	1.77	0.309-11.2
+1e-6	10	13	7	13	2.86	0.509-12.7
+1e-7	3	12	1	14	4.33	0.537-59.9
+1e-8	1	11	0	15	inf	0.152-inf

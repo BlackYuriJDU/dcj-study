@@ -47,44 +47,139 @@
         "wt": "13/15",
         "ko": "11/14",
         "or_nossa": 1.77,
-        "or_publicada": "1.77"
+        "or_publicada": "1.77",
+        "ic_publicado": "0.309-11.2"
       },
       {
         "diluicao": "1e-6",
         "wt": "10/13",
         "ko": "7/13",
         "or_nossa": 2.86,
-        "or_publicada": "2.86"
+        "or_publicada": "2.86",
+        "ic_publicado": "0.509-12.7"
       },
       {
         "diluicao": "1e-7",
         "wt": "3/12",
         "ko": "1/14",
         "or_nossa": 4.33,
-        "or_publicada": "4.33"
+        "or_publicada": "4.33",
+        "ic_publicado": "0.537-59.9"
       },
       {
         "diluicao": "1e-8",
         "wt": "1/11",
         "ko": "0/15",
         "or_nossa": null,
-        "or_publicada": "inf"
+        "or_publicada": "inf",
+        "ic_publicado": "0.152-inf"
       }
     ],
     "agregado_wt": "27/51",
     "agregado_ko": "19/56",
     "or_mantel_haenszel": 3.0,
+    "ic95_mantel_haenszel_rbg": [
+      0.996,
+      9.009
+    ],
     "or_agregada": 2.19,
+    "ic95_bruta_woolf": [
+      1.004,
+      4.779
+    ],
+    "ic95_bruta_perfil": [
+      1.011,
+      4.839
+    ],
     "qui2_mantel_haenszel": 2.96,
     "p_mantel_haenszel": 0.085,
     "p_publicado_do_genotipo": 0.05,
+    "publicado": {
+      "or_combinada": 2.19,
+      "ic_combinada": [
+        1.01,
+        4.56
+      ],
+      "p_genotipo": 0.05,
+      "modelo_do_p": "regressão logística binária com genótipo e dose como fatores",
+      "metodo_do_ic": "não declarado no artigo"
+    },
+    "logistica_dose_fator": {
+      "dose": "fator",
+      "or": 3.013,
+      "ic95_wald": [
+        1.003,
+        9.051
+      ],
+      "p_wald": 0.0493,
+      "qui2_razao_verossimilhancas": 4.1272,
+      "p_razao_verossimilhancas": 0.0422
+    },
+    "logistica_dose_linear": {
+      "dose": "linear",
+      "or": 2.924,
+      "ic95_wald": [
+        1.0,
+        8.553
+      ],
+      "p_wald": 0.05,
+      "qui2_razao_verossimilhancas": 4.0569,
+      "p_razao_verossimilhancas": 0.044
+    },
+    "exato_condicional": {
+      "soma_observada": 27,
+      "p_unilateral": 0.0415,
+      "p_bilateral": 0.0829,
+      "convencao": "duas vezes a cauda menor"
+    },
+    "pearson_colapsada": {
+      "qui2": 3.9367,
+      "qui2_com_correcao": 3.1992
+    },
+    "faixa_de_p": [
+      0.0422,
+      0.085
+    ],
+    "p_por_rota": {
+      "logistica_dose_fator_razao_verossimilhancas": 0.0422,
+      "pearson_colapsada_sem_correcao": 0.0472,
+      "logistica_dose_fator_wald": 0.0493,
+      "logistica_dose_linear_wald": 0.05,
+      "fisher_colapsada": 0.0533,
+      "exato_condicional_estratificado": 0.0829,
+      "pearson_colapsada_com_correcao": 0.0737,
+      "mantel_haenszel_com_correcao": 0.085
+    },
+    "or_publicada_e_a_bruta": true,
+    "ajuste_por_dose_afasta_do_nulo": true,
+    "ic_publicado_reproduzido": false,
     "ld50_log10_publicada": {
-      "a_conferir": true,
+      "a_conferir": false,
       "valores": [
         5.82,
         6.61
       ],
-      "diferenca": 0.79
+      "diferenca": 0.79,
+      "diferenca_reed_muench": 0.5,
+      "frase_do_artigo": "reduced in Stx6-/- mice by a log order of magnitude relative to Stx6+/+ mice (10^5.82 LD50/mL and 10^6.61 LD50/mL, respectively)",
+      "ambiguidade": "o 'respectively' atribui 5,82 ao Stx6+/+, mas a oração anterior diz que a dose efetiva caiu no Stx6-/-, o que exige 5,82 no Stx6-/-",
+      "leitura_coerente_com_a_taxa_de_ataque": {
+        "Stx6-/-": 5.82,
+        "Stx6+/+": 6.61
+      }
+    },
+    "sem_efeito_no_curso": {
+      "incubacao_ko_dias": [
+        139,
+        134,
+        141
+      ],
+      "incubacao_wt_dias": [
+        140.5,
+        139,
+        144
+      ],
+      "fonte": "Hill 2025, texto; medianas com IC95%"
     }
   }
 }

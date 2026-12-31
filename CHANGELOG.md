@@ -18,20 +18,39 @@
   discordância célula-animal) e três subidas de meses (dossiê de alvo da sintaxina-6, julgamento do
   eixo sulfatídeo, atlas aberto da história natural da sCJD com simulador de ensaio). **Não é
   pré-registro:** cada braço ainda congela e publica o seu plano antes de ler o dado.
-- **Peça nova encontrada na literatura:** Mammana 2025 (doi:10.1186/s40478-025-02168-9) mediu 797
-  proteínas no líquor de 126 pacientes de sCJD e 42 controles, e a sintaxina-6 está no painel. Só a
-  presença foi conferida; nenhum valor dela foi lido, para o plano poder ser publicado antes.
+- `research/programa/ARTE_PREVIA.md`: o portão de arte prévia que o programa exige, **rodado antes do
+  merge**, com o que foi buscado, em que índice, o que foi lido em texto completo, as citações literais
+  e o estado de cegueira braço a braço. Ele corrigiu cinco afirmações deste PR (`CORRECOES.md`).
+- **Peça nova encontrada na literatura:** Mammana 2025 — citação convencional Bentivenga 2026,
+  doi:10.1186/s40478-025-02168-9 — mediu 797 proteínas no líquor de 126 pacientes de sCJD e 42
+  controles, e a sintaxina-6 está no painel. Só a presença foi conferida, e por **fonte independente
+  que não mede sCJD** (Mravinacová 2020, doi:10.3390/ijms21249425); a busca literal por `STX6`,
+  `Syntaxin` e `syntaxin` no texto completo não retorna nada. Nenhum valor dela foi lido e nenhum anexo
+  `.xlsx` foi aberto, para o plano poder ser publicado antes.
 - **Resultado de reprodução, já nesta entrada:** refazendo a tabela 1 de Hill 2025
-  (doi:10.1007/s00401-025-02946-8), a taxa de ataque agregada é 27/51 em Stx6+/+ contra 19/56 em
-  Stx6-/-, razão de chances de Mantel-Haenszel 3,0, mas p = 0,085 pelo teste estratificado, contra o
-  p = 0,050 que o artigo reporta pela regressão logística. Mesma direção, evidência mais fraca. Não
-  entra no `FINDINGS.md`: é insumo de plano, não achado do projeto.
+  (doi:10.1007/s00401-025-02946-8) por **oito rotas**, a taxa de ataque agregada é 27/51 em Stx6+/+
+  contra 19/56 em Stx6-/-, razão de chances de Mantel-Haenszel 3,0, e o p do genótipo **vai de 0,042 a
+  0,085** conforme o método, sempre na mesma direção. A OR de 2,19 que o artigo mostra na linha
+  "Combined" é a **bruta**, sem ajuste por dose, enquanto o P = 0,0500 dele vem de uma logística com
+  genótipo e dose; ajustar por dose afasta a estimativa do nulo e alarga o intervalo até incluir 1
+  (0,996 a 9,009). O intervalo publicado não se reproduz por Wald, perfil nem exato condicional, e o
+  artigo não declara o método: fica como não reproduzido. No mesmo artigo, o tempo de incubação não
+  muda (139 dias contra 140,5), que é o lado animal da predição da subida 1, com estimativa. Não entra
+  no `FINDINGS.md`: é insumo de plano, não achado do projeto.
 - **GWAS de duração e idade de início da sCJD (GCST90435377 e GCST90435378)** só tinham sido usados
-  no agregado do genoma, em `research/inflacao_gwas_rota2/`. Os nossos loci nunca foram olhados
-  neles: é o teste central da subida 1.
+  no agregado do genoma, em `research/inflacao_gwas_rota2/`. Os nossos loci nunca foram olhados neles
+  **por nós** — mas Hummerich 2024, que depositou os arquivos, já diz em texto que STX6 e GAL3ST1 não
+  modificam os fenótipos clínicos, sem estimativa, intervalo, MDE ou equivalência. A subida 1 passa a
+  medir esse limite em vez de reivindicar ineditismo (`CORRECOES.md`, 31/12/2026).
+- **Acesso externo conferido na fonte, não suposto:** Fenland no Synapse exige conta e autoassinatura
+  (sem certificação nem perfil validado), o arquivo da sintaxina-6 do UK Biobank PPP não tem restrição
+  nenhuma, e o deCODE é aceite de termos na página, com o servidor de download em manutenção anunciada
+  até 2027-01-04.
 - PR #104 mergeado: revisor automático de PR. **Precisa do segredo `OPENCODE_API_KEY`**, senão falha
   em todo PR novo.
 - Aceite: `python -m pytest tests/test_programa.py -q` e `python3 -I research/programa/scripts/poder.py`.
+  As oito rotas do camundongo saem do script só com a biblioteca padrão e são reconferidas no teste por
+  `statsmodels` e `scipy` (segunda rota).
 
 ## 2026-12-29 — Camada de proteína dos três loci: sintaxina-6 no líquor colocaliza, GAL3ST1 fica indeciso
 

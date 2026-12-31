@@ -671,3 +671,53 @@ muda. Mudam estas afirmações, todas publicadas na branch e no PR #109:
 Protegido por `tests/test_proteina_gal3st1.py::test_ordem_do_plano_e_regra_emendada`,
 `::test_outros_gwas_da_proteina`, `::test_composicao_da_amostra_de_liquor`, `::test_p4_completo_e_sdy`,
 `::test_resumo_do_artigo_e_site_dizem_a_direcao` e `::test_sensibilidade_ao_prior_de_efeito`.
+## O programa de pesquisa afirmava novidade onde havia negativo publicado (31/12/2026)
+
+Achados pelo portão de arte prévia do próprio programa
+([`research/programa/ARTE_PREVIA.md`](research/programa/ARTE_PREVIA.md)), rodado **antes** do merge do
+PR #110 e **antes** de qualquer plano congelado. Nenhum número publicado muda, porque o programa não
+afirma resultado sobre a sCJD; o que muda é o que ele diz que é inédito.
+
+1. **"Os nossos loci nunca foram olhados neles"**, sobre os GWAS de duração e idade de início
+   (GCST90435377 e GCST90435378). Verdadeiro sobre este repositório, enganoso sobre a literatura:
+   Hummerich 2024, o artigo que depositou esses arquivos, escreve nos resultados que *"there was no
+   evidence that the sCJD genetic susceptibility genes, STX6 or GAL3ST1 ... modify clinical
+   phenotypes"* e, na discussão, que *"no evidence that SNPs at the STX6 or GAL3ST1 loci have any
+   effect on clinical phenotypes in lead SNP association, gene-based or pathway analyses"*. O que está
+   publicado é um negativo **narrativo**: sem estimativa, sem intervalo, sem efeito mínimo detectável e
+   sem teste de equivalência. A Subida 1 passa a ser medir esse limite, não achar o buraco, e a
+   predição deixa de ser "nenhum efeito" para ser "efeito contido numa margem declarada antes".
+
+2. **A razão de chances de 2,19 da tabela 1 de Hill 2025 estava sendo lida como se fosse a estimativa
+   ajustada do artigo.** É a **bruta**: sai de 27·37 ÷ 24·19 e ignora a dose, enquanto o P = 0,0500 que
+   o artigo reporta vem, pelos próprios métodos dele, de uma logística com genótipo e dose. Ajustar por
+   dose afasta a estimativa do nulo (3,01 pela logística com dose como fator, 3,0 por Mantel-Haenszel) e
+   alarga o intervalo até incluir 1 (0,996 a 9,009). O p do genótipo atravessa 0,05 conforme a rota:
+   vai de 0,042 a 0,085 em oito rotas. O intervalo publicado (1,01–4,56) não se reproduz por Wald,
+   perfil de verossimilhança nem exato condicional, e o artigo não declara o método dele: fica
+   registrado como **não reproduzido**, não como erro.
+
+3. **A pendência da dose letal mediana não era pendência de leitura, e sim ambiguidade do artigo.** A
+   frase pareia 10^5,82 com Stx6+/+ pelo "respectively" e, na oração anterior, diz que a dose efetiva
+   caiu no Stx6−/−, o que exige o contrário. A leitura coerente com a direção da taxa de ataque é 5,82
+   no Stx6−/−. A diferença é 0,79 log10 por Spearman-Kärber e cerca de 0,5 por Reed e Muench; o
+   programa só citava a primeira.
+
+4. **Citação errada de autoria.** O artigo do líquor é de Bentivenga GM, Mammana A, Gogishvili D e col.
+   (Acta Neuropathol Commun 2026;14:14, online em 15/12/2025), com os três primeiros de contribuição
+   igual. O programa o chama de "Mammana 2025", o que é defensável por co-primeira autoria, mas a
+   citação convencional é Bentivenga. Declarado no próprio texto.
+
+5. **Os bloqueios da Camada B estavam supostos, não conferidos.** Na API pública do Synapse, o Fenland
+   (syn51824537) exige apenas conta e **autoassinatura** dos termos — sem certificação e sem perfil
+   validado — e o arquivo da sintaxina-6 do UK Biobank PPP (syn51471422) **não tem restrição de acesso
+   nenhuma**, nem ele nem a pasta. O deCODE não pede formulário institucional: é aceite de termos na
+   própria página, e o servidor de download está em manutenção anunciada até 2027-01-04.
+
+Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cita_as_fontes`,
+`::test_o_programa_nao_se_diz_mais_inedito_onde_ha_negativo_publicado`,
+`::test_a_or_publicada_da_linha_combinada_e_a_bruta`, `::test_intervalos_da_or_bruta_por_tres_rotas`,
+`::test_logistica_genotipo_mais_dose_bate_com_statsmodels`, `::test_exato_condicional_e_fisher`,
+`::test_a_faixa_de_p_esta_na_tabela_do_programa`, `::test_ic_da_or_estratificada_contem_o_nulo`,
+`::test_o_curso_da_doenca_no_camundongo_entra_com_numero` e
+`::test_bloqueios_da_camada_b_conferidos_na_fonte`.
