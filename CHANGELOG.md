@@ -21,6 +21,29 @@
 - `research/programa/ARTE_PREVIA.md`: o portão de arte prévia que o programa exige, **rodado antes do
   merge**, com o que foi buscado, em que índice, o que foi lido em texto completo, as citações literais
   e o estado de cegueira braço a braço. Ele corrigiu cinco afirmações deste PR (`CORRECOES.md`).
+- **Segunda passada do portão, com outras redações e outro índice** (`ARTE_PREVIA.md` §5): achou um
+  segundo camundongo de sintaxina-6 (Hill e col. 2026, Acta Neuropathol 151:44,
+  doi:10.1007/s00401-026-03009-2), em que a mesma deleção **muda** o curso de uma tauopatia, o que dá
+  escopo à frase "age na instalação, não no curso"; o primeiro GWAS de sCJD em população chinesa (A R e
+  col. 2026, doi:10.1002/alz.71999), que reporta p = 0,58 nos nossos dois loci; um preprint com
+  randomização mendeliana de STX6 para sCJD a partir de líquor (doi:10.64898/2026.02.12.26345733, **só
+  o resumo**); e a S11 Fig de Hummerich 2024, uma grade de poder que existe mas nunca foi apontada para
+  STX6 nem GAL3ST1.
+- **Camada D, com a conta pronta:** os `p = 0,58` do GWAS chinês **não são falha de replicação**. Com
+  143 casos e 301 controles, no limiar de replicação de um locus declarado de antemão (α 0,05), a
+  coorte veria com 80% de poder apenas OR ≥ 1,50 (STX6) e ≥ 1,54 (GAL3ST1); contra os efeitos europeus
+  de 1,16 e 1,18 o poder é de 18% e 19%. Controle positivo: a mesma rotina reproduz o MDE de
+  descoberta que o próprio artigo publica (2,469 contra 2,40, erro de 2,9%).
+- **INV da Camada A rodado antes de congelar o plano:** os anexos de Bentivenga 2026 trazem as 797
+  proteínas em todas as 7 comparações (5.579 linhas), nada filtrado por FDR, com log2FC bruto e beta
+  ajustado por idade e sexo. A sintaxina-6 está num painel só, então o caveat da réplica não se aplica
+  a ela, e o painel traz a **sintaxina-16** como controle de especificidade da mesma família SNARE.
+  Nenhuma célula de log2FC, beta, P ou Q foi lida.
+- **Revisão fria independente deste PR**, por subagente sem o contexto do trabalho e com a tarefa de
+  refutar as seis alegações de manchete: confirmou quatro, refutou parcialmente uma e qualificou outra.
+  Os oito erros que ela achou estão corrigidos no mesmo PR (`CORRECOES.md`), inclusive um referente
+  invertido na ponte de escala (apagar o gene dá OR 0,33, não 3,0), uma citação errada no `FONTES.tsv`
+  e quatro testes que passavam com o número errado.
 - **Peça nova encontrada na literatura:** Mammana 2025 — citação convencional Bentivenga 2026,
   doi:10.1186/s40478-025-02168-9 — mediu 797 proteínas no líquor de 126 pacientes de sCJD e 42
   controles, e a sintaxina-6 está no painel. Só a presença foi conferida, e por **fonte independente

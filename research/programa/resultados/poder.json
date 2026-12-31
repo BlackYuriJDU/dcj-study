@@ -92,7 +92,7 @@
       4.839
     ],
     "qui2_mantel_haenszel": 2.96,
-    "p_mantel_haenszel": 0.085,
+    "p_mantel_haenszel": 0.0854,
     "p_publicado_do_genotipo": 0.05,
     "publicado": {
       "or_combinada": 2.19,
@@ -108,8 +108,8 @@
       "dose": "fator",
       "or": 3.013,
       "ic95_wald": [
-        1.003,
-        9.051
+        1.0033,
+        9.0505
       ],
       "p_wald": 0.0493,
       "qui2_razao_verossimilhancas": 4.1272,
@@ -119,8 +119,8 @@
       "dose": "linear",
       "or": 2.924,
       "ic95_wald": [
-        1.0,
-        8.553
+        0.9998,
+        8.5528
       ],
       "p_wald": 0.05,
       "qui2_razao_verossimilhancas": 4.0569,
@@ -138,21 +138,38 @@
     },
     "faixa_de_p": [
       0.0422,
-      0.085
+      0.0854
     ],
+    "faixa_de_p_e_bilateral": true,
+    "p_unilateral_fora_da_faixa": 0.0415,
     "p_por_rota": {
       "logistica_dose_fator_razao_verossimilhancas": 0.0422,
       "pearson_colapsada_sem_correcao": 0.0472,
       "logistica_dose_fator_wald": 0.0493,
       "logistica_dose_linear_wald": 0.05,
       "fisher_colapsada": 0.0533,
-      "exato_condicional_estratificado": 0.0829,
       "pearson_colapsada_com_correcao": 0.0737,
-      "mantel_haenszel_com_correcao": 0.085
+      "exato_condicional_estratificado": 0.0829,
+      "mantel_haenszel_com_correcao": 0.0854
     },
     "or_publicada_e_a_bruta": true,
     "ajuste_por_dose_afasta_do_nulo": true,
     "ic_publicado_reproduzido": false,
+    "rotas_do_ic_publicado": {
+      "woolf": [
+        1.0043,
+        4.779
+      ],
+      "perfil": [
+        1.011,
+        4.839
+      ],
+      "exato_condicional": [
+        0.9367,
+        5.1486
+      ],
+      "nota": "o limite inferior 1,01 sai do perfil, do escore e do teste-baseado; nenhuma rota devolve o limite superior 4,56, e o ponto médio em log do intervalo publicado não cai sobre 2,19"
+    },
     "ld50_log10_publicada": {
       "a_conferir": false,
       "valores": [
@@ -162,11 +179,25 @@
       "diferenca": 0.79,
       "diferenca_reed_muench": 0.5,
       "frase_do_artigo": "reduced in Stx6-/- mice by a log order of magnitude relative to Stx6+/+ mice (10^5.82 LD50/mL and 10^6.61 LD50/mL, respectively)",
-      "ambiguidade": "o 'respectively' atribui 5,82 ao Stx6+/+, mas a oração anterior diz que a dose efetiva caiu no Stx6-/-, o que exige 5,82 no Stx6-/-",
+      "ambiguidade": "a frase tem dois antecedentes possiveis para 'respectively': o par mais proximo ('reduced in Stx6-/- ... relative to Stx6+/+') da 5,82 ao Stx6-/-, e o par mais distante ('Stx6+/+ and Stx6-/- mice') daria 5,82 ao Stx6+/+ e contradiria a oracao. Pelo antecedente mais proximo ha uma leitura consistente; a atribuicao abaixo e essa leitura, declarada.",
       "leitura_coerente_com_a_taxa_de_ataque": {
         "Stx6-/-": 5.82,
         "Stx6+/+": 6.61
       }
+    },
+    "nao_colapsabilidade": {
+      "o_que": "OR colapsada que uma OR constante por estrato produziria, sem confundimento algum",
+      "colapsada_simulada": {
+        "condicional_3.0": 2.128,
+        "condicional_2.19": 1.826
+      },
+      "leitura": "o vão de 2,19 para 3,0 é da ordem do que a não-colapsabilidade da razão de chances produz sozinha; não é prova de confundimento por dose"
+    },
+    "sensibilidade_ao_estrato_zero": {
+      "or_mh_todos_os_estratos": 2.996,
+      "or_mh_sem_a_diluicao_mais_alta": 2.694,
+      "or_mh_so_nas_duas_menores": 2.332,
+      "direcao_sobrevive": true
     },
     "sem_efeito_no_curso": {
       "incubacao_ko_dias": [
@@ -181,5 +212,57 @@
       ],
       "fonte": "Hill 2025, texto; medianas com IC95%"
     }
+  },
+  "replicacao_leste_asiatico": {
+    "coorte": {
+      "casos": 143,
+      "controles": 301
+    },
+    "publicado": {
+      "p_nos_lideres_europeus": {
+        "STX6": 0.58,
+        "GAL3ST1": 0.58
+      },
+      "p_rs1799990": 0.078,
+      "codon_129_MM": "140 de 143 casos",
+      "lambda_gc": 0.976,
+      "intercepto_ldsc": 0.987,
+      "ep_do_intercepto": 0.007,
+      "frase_do_poder": "Power calculations indicated >=80% power only for variants with OR >= 2.40 at MAF = 0.50, leaving variants with modest effects undetectable.",
+      "or_mde_declarada": 2.4,
+      "maf_da_declaracao": 0.5,
+      "metodo_do_poder": "não declarado no artigo"
+    },
+    "controle_positivo": {
+      "o_que": "reproduzir o MDE que o próprio artigo declara, no limiar de descoberta",
+      "or_publicada": 2.4,
+      "or_recalculada": 2.469,
+      "erro_relativo": 0.0288
+    },
+    "linhas": [
+      {
+        "gene": "STX6",
+        "lider_europeu": "rs3747957",
+        "or_europeia": 1.16,
+        "beta_europeu_por_alelo": 0.149,
+        "freq_do_alelo_de_risco": 0.42,
+        "p_na_coorte_chinesa": 0.58,
+        "or_detectavel_alfa_0_05": 1.503,
+        "or_detectavel_descoberta": 2.498,
+        "poder_para_o_efeito_europeu": 0.175
+      },
+      {
+        "gene": "GAL3ST1",
+        "lider_europeu": "rs2267161",
+        "or_europeia": 1.18,
+        "beta_europeu_por_alelo": 0.169,
+        "freq_do_alelo_de_risco": 0.68,
+        "p_na_coorte_chinesa": 0.58,
+        "or_detectavel_alfa_0_05": 1.539,
+        "or_detectavel_descoberta": 2.635,
+        "poder_para_o_efeito_europeu": 0.194
+      }
+    ],
+    "leitura": "no limiar de replicação de um locus declarado de antemão (alfa 0,05 bilateral), a coorte veria com 80% de poder apenas razões de chances a partir de cerca de 1,5 por alelo; contra os efeitos europeus de 1,16 e 1,18 o poder é de 17% a 20%, então p = 0,58 nos dois loci não é evidência de falha de replicação: é o resultado esperado."
   }
 }

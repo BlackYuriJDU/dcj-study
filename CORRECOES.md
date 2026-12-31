@@ -671,6 +671,70 @@ muda. Mudam estas afirmações, todas publicadas na branch e no PR #109:
 Protegido por `tests/test_proteina_gal3st1.py::test_ordem_do_plano_e_regra_emendada`,
 `::test_outros_gwas_da_proteina`, `::test_composicao_da_amostra_de_liquor`, `::test_p4_completo_e_sdy`,
 `::test_resumo_do_artigo_e_site_dizem_a_direcao` e `::test_sensibilidade_ao_prior_de_efeito`.
+## Oito erros do próprio PR do programa, achados por revisão fria antes do merge (31/12/2026)
+
+Um subagente sem o contexto do trabalho recebeu as seis alegações de manchete do PR, com o plano, os
+scripts e os caminhos, e a tarefa de **refutá-las**. Ele recalculou tudo com código próprio
+(numpy/scipy/statsmodels, sem usar `poder.py`), reconferiu as citações palavra por palavra e baixou
+todas as tabelas suplementares de Hummerich 2024. Confirmou quatro alegações, refutou parcialmente uma
+e qualificou outra. O que ele achou está corrigido aqui, no mesmo PR, antes de qualquer merge.
+
+1. **Referente invertido na ponte de escala.** `PROGRAMA.md` dizia *"apagar o gene inteiro no
+   camundongo dá razão de chances 3,0"*. Em todo o resto do repositório a razão é WT ÷ KO, isto é, a
+   chance de adoecer de **quem tem** o gene. Apagar o gene dá **1 ÷ 3,0 = 0,33**. O erro estava
+   exatamente na frase cuja função é comparar magnitudes entre espécies. Corrigido com uma tabela que
+   escreve a unidade de cada número antes da comparação (teste
+   `test_a_ponte_de_escala_declara_a_unidade_de_cada_numero`).
+
+2. **Intervalo escolhido sem dizer que foi escolhido.** *"O intervalo da estimativa ajustada por dose
+   contém 1"* é verdade por Mantel-Haenszel/Robins-Breslow-Greenland (0,996–9,009) e **falso** pela
+   logística com a dose como fator (1,003–9,050), que é a rota do próprio artigo. As duas rotas agora
+   aparecem na mesma frase.
+
+3. **Confundimento atribuído onde há aritmética.** *"Duas coisas que a tabela publicada mostra sem
+   dizer"* sugeria ocultação. O vão entre a razão de chances bruta (2,19) e a estratificada (3,0) é da
+   ordem do que a **não-colapsabilidade** da razão de chances produz sozinha: `poder.py` mostra que uma
+   razão condicional constante de 3,0 nestas margens produz uma colapsada de 2,13, com zero
+   confundimento. Acrescentado ao texto e ao JSON.
+
+4. **Acusação forte demais contra Hill 2025.** Chamar a frase da dose letal de autocontraditória não se
+   sustenta: pelo antecedente mais próximo do "respectively" existe uma leitura consistente, que é a
+   que o repositório já usava. Ambiguidade declarada, acusação retirada.
+
+5. **Citação errada na tabela de fontes, contradizendo o próprio PR.** `dados/FONTES.tsv` trazia
+   *"Mammana A et al., Acta Neuropathol Commun 2025;13:213"* enquanto o `ARTE_PREVIA.md` trazia a
+   citação certa. O Crossref do doi `10.1186/s40478-025-02168-9` dá **Bentivenga GM, Mammana A,
+   Gogishvili D e col., Acta Neuropathol Commun 2026;14(1):14**, online 2025-12-15. Corrigido, e o
+   `FONTES.tsv` entrou no `sha256_entradas.txt`, de onde estava fora.
+
+6. **Linha de cegueira falsa sobre o próprio repositório.** O `ARTE_PREVIA.md` dizia, da Camada A,
+   *"nenhum valor de sintaxina-6, em nenhuma comparação"*. O repositório **tem** sintaxina-6 em líquor:
+   +0,1214 DP por alelo de risco, PP.H4 0,9795, em `research/proteina_gal3st1/`. São doadores sem
+   príon e efeito de genótipo, não de doença — o escopo da alegação estava certo, a sentença não. A
+   célula agora diz "cego quanto ao estado de doença" e declara essa exposição prévia, inclusive que a
+   direção prevista da Camada A é a mesma daquele +0,121.
+
+7. **Hummerich 2024 tem análise de poder, e o portão não a tinha visto.** A frase imediatamente
+   anterior à citação-chave descreve uma grade de poder × tamanho de efeito × MAF a n = 3.773 (S11
+   Fig), aplicada ao rs1799990 e a três líderes sugestivos, **nunca a STX6 nem a GAL3ST1**. A
+   afirmação de §2.1 continua verdadeira na letra, mas dizer que o limite "não existe em lugar nenhum"
+   era forte demais: a máquina existe, apontada para outros loci. Registrado em `ARTE_PREVIA.md` §5.5.
+
+8. **Quatro testes passavam com o número errado.** `ic_publicado_reproduzido` e `ld50.a_conferir` eram
+   literais escritos à mão, nunca calculados; `faixa_de_p == (min, max)` reafirmava a definição da
+   própria chave; e um teste afirmava que o P = 0,0500 publicado era reproduzido pela rota da **dose
+   linear** (0,050037), quando o artigo declara dose **como fator** (0,0493). Além disso o
+   qui-quadrado de Mantel-Haenszel e o intervalo de Robins-Breslow-Greenland — o número-manchete do
+   braço — não tinham segunda rota. Todos refeitos: o intervalo publicado passou a ser **calculado**
+   contra três rotas nos dois limites, o Mantel-Haenszel é conferido contra
+   `statsmodels.stats.StratifiedTable`, o intervalo exato condicional contra a hipergeométrica
+   não-central do scipy, e cada p tem de estar na linha que nomeia a sua própria rota.
+
+Também ajustado o que o revisor apontou como imprecisão de redação, não como erro: "seis rotas" virou
+**oito** (era o número de linhas da tabela desde o começo), a faixa de p passou a declarar-se
+**bilateral** com o unilateral em campo separado, o p de Mantel-Haenszel ganhou a mesma precisão das
+outras rotas (0,0854, não 0,085) e o limite inferior 0,9998 deixou de ser impresso como `1.0`.
+
 ## O programa de pesquisa afirmava novidade onde havia negativo publicado (31/12/2026)
 
 Achados pelo portão de arte prévia do próprio programa
@@ -691,16 +755,20 @@ afirma resultado sobre a sCJD; o que muda é o que ele diz que é inédito.
 2. **A razão de chances de 2,19 da tabela 1 de Hill 2025 estava sendo lida como se fosse a estimativa
    ajustada do artigo.** É a **bruta**: sai de 27·37 ÷ 24·19 e ignora a dose, enquanto o P = 0,0500 que
    o artigo reporta vem, pelos próprios métodos dele, de uma logística com genótipo e dose. Ajustar por
-   dose afasta a estimativa do nulo (3,01 pela logística com dose como fator, 3,0 por Mantel-Haenszel) e
-   alarga o intervalo até incluir 1 (0,996 a 9,009). O p do genótipo atravessa 0,05 conforme a rota:
+   dose afasta a estimativa do nulo (3,01 pela logística com dose como fator, 3,0 por Mantel-Haenszel); o
+   intervalo da estimativa ajustada **contém 1 por Mantel-Haenszel/Robins-Breslow-Greenland
+   (0,996–9,009) e exclui 1 pela logística (1,003–9,050)** — dizer só a primeira metade era escolher o
+   estimador que sustenta a tese, e está corrigido (item 6 abaixo). O p do genótipo atravessa 0,05 conforme a rota:
    vai de 0,042 a 0,085 em oito rotas. O intervalo publicado (1,01–4,56) não se reproduz por Wald,
    perfil de verossimilhança nem exato condicional, e o artigo não declara o método dele: fica
    registrado como **não reproduzido**, não como erro.
 
 3. **A pendência da dose letal mediana não era pendência de leitura, e sim ambiguidade do artigo.** A
-   frase pareia 10^5,82 com Stx6+/+ pelo "respectively" e, na oração anterior, diz que a dose efetiva
-   caiu no Stx6−/−, o que exige o contrário. A leitura coerente com a direção da taxa de ataque é 5,82
-   no Stx6−/−. A diferença é 0,79 log10 por Spearman-Kärber e cerca de 0,5 por Reed e Muench; o
+   frase tem dois antecedentes possíveis para o "respectively": pelo mais próximo
+   (*"reduced in Stx6−/− … relative to Stx6+/+"*) 5,82 é do Stx6−/−, que é a leitura coerente com a
+   direção da taxa de ataque; pelo mais distante, 5,82 seria do Stx6+/+ e contradiria a própria oração.
+   **Pelo uso normal do inglês há uma leitura consistente, então o artigo não é autocontraditório** —
+   a primeira redação desta correção dizia que era, e isso também está corrigido (item 6 abaixo). A diferença é 0,79 log10 por Spearman-Kärber e cerca de 0,5 por Reed e Muench; o
    programa só citava a primeira.
 
 4. **Citação errada de autoria.** O artigo do líquor é de Bentivenga GM, Mammana A, Gogishvili D e col.

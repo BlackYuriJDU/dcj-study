@@ -25,7 +25,7 @@ que são as tabelas de resultado — a Camada A depende de não os abrir antes d
 
 "Não encontrei" não é "não existe": as consultas acima são as que foram feitas, nas datas acima.
 
-## 2. Os cinco achados
+## 2. Os cinco achados da primeira passada
 
 ### 2.1 A predição central da Subida 1 já está publicada, como negativo narrativo
 
@@ -58,7 +58,9 @@ Hill E, Patel MM, Ribes JM, et al. Acta Neuropathol 2025;150(1):48,
 > with the Reed and Muench method"
 
 O "respectively" pareia 5,82 com Stx6+/+. A oração anterior, ao dizer que a dose efetiva **caiu** no
-Stx6−/−, exige o contrário. As duas leituras não cabem na mesma frase. A leitura coerente com a
+Stx6−/−, exigiria o contrário. **Mas o antecedente mais próximo do "respectively" é justamente
+*"reduced in Stx6−/− … relative to Stx6+/+"*, e por ele há uma leitura consistente**: pelo uso normal
+do inglês a frase é ambígua, não autocontraditória, e a acusação mais forte fica retirada. A leitura coerente com a
 direção da taxa de ataque (o Stx6+/+ adoece mais) é **5,82 no Stx6−/− e 6,61 no Stx6+/+**. Fica
 declarada como leitura, não como dado do artigo. Métodos: Spearman-Kärber dá 0,79 log10; Reed e
 Muench, cerca de 0,5.
@@ -115,10 +117,10 @@ de modo que a conversão para desvio-padrão é um passo explícito, com a fórm
 
 | Braço | Cegueira | Exposição prévia declarada |
 |---|---|---|
-| Camada A — sintaxina-6 no líquor | **cego** | Desenho, tamanhos de grupo, nome dos painéis e a presença da proteína no painel (por fonte independente). Nenhum valor de sintaxina-6, em nenhuma comparação. Nenhum anexo `.xlsx` aberto. |
+| Camada A — sintaxina-6 no líquor | **cego quanto ao estado de doença** | Desenho, tamanhos de grupo, nome dos painéis e, depois do INV de §5.1, a estrutura dos três anexos: cabeçalho, número de linhas por comparação, rodapé e a linha de metadado de plataforma da sintaxina-6 no anexo 3 (`STX6 · Syntaxin-6 · O43752 · STX6 · Cell Regulation`), que não contém desfecho. **Nenhum valor de sintaxina-6 deste artigo**: nenhuma célula de log2FC, beta, P ou Q foi lida. **Exposição prévia que precisa ser dita:** o repositório já tem sintaxina-6 em líquor por outra rota e com direção conhecida — pQTL de Western 2024, +0,1214 DP por alelo de risco (IC +0,0759 a +0,1668), PP.H4 0,9795 (`../proteina_gal3st1/`), e `../proteina_gal3st1/EMENDAS.md` já registra que "o painel já não era cego pelo líquor de STX6". São doadores **sem** príon e efeito de **genótipo**, não de doença, mas a direção prevista desta camada ("mais em doentes") é a mesma daquele +0,121, e quem avalia o pré-registro tem de saber disso. |
 | Camada B — pQTL maior | cego | Só identificadores e tamanhos de amostra. |
 | Camada C — camundongo | **não cego** | A tabela 1 inteira, os intervalos por diluição, o P publicado e os tempos de incubação. Tudo o que esta camada faz sobre ela é reprodução ou nota técnica. |
-| Subida 1 — dossiê | **parcial** | O negativo narrativo de §2.1 e o lado animal de §2.4 foram lidos. Os arquivos GCST90435377 e GCST90435378 **não** foram abertos nos nossos loci. |
+| Subida 1 — dossiê | **parcial** | O negativo narrativo de §2.1, o lado animal de §2.4 e os três achados de §5 foram lidos. Os arquivos GCST90435377 e GCST90435378 **não** foram abertos nos nossos loci. |
 | Subida 2 — sulfatídeo | cego | — |
 | Subida 3 — atlas | cego | — |
 
@@ -133,6 +135,150 @@ de modo que a conversão para desvio-padrão é um passo explícito, com a fórm
 - O artigo de Mammana 2025 também faz análise de sobrevida por subtipo ("predict patient survival" no
   título). Isso é entrada do piloto do atlas (Subida 3), e não muda a Camada A: a busca literal por
   `STX6` continua sem nenhuma ocorrência, inclusive na parte de sobrevida.
-- Se os anexos de Mammana 2025 trouxerem só proteínas filtradas por FDR, e não as 797, a Camada A
-  perde o dado. Isso se confere pelo cabeçalho, sem ler a linha da sintaxina-6, e é o primeiro passo
-  do plano dela.
+- ~~Se os anexos de Mammana 2025 trouxerem só proteínas filtradas por FDR, a Camada A perde o
+  dado.~~ **Conferido em §5.1: trazem as 797.**
+
+## 5. Segunda passada do portão (31/12/2026)
+
+A primeira passada usou as redações do próprio programa. Esta usou outras, e em outro índice
+(Europe PMC, consultas `(STX6 OR "syntaxin-6") AND (CSF OR "cerebrospinal fluid")`,
+`("syntaxin-6" OR STX6) AND (Creutzfeldt OR "prion disease")`, mais Crossref para conferir autoria).
+Achou quatro coisas que mudam o programa. **A regra de "não achei não é não existe" vale aqui também:
+esta seção diz o que foi aberto, não o que o campo tem.**
+
+### 5.1 INV da Camada A: os anexos trazem as 797 proteínas, e o braço vive
+
+Baixados os três anexos `.xlsx` de Mammana 2025 e lida **só a estrutura**
+(`scripts/` do braço, em `../../research/liquor_stx6/`):
+
+| Anexo | Título publicado | Forma |
+|---|---|---|
+| 3 | *Supplementary Table 1. List of proteins measured in each sample* | 797 IDs distintos, com UniProt, gene e painel; **sem nenhum valor** |
+| 4 | *Supplementary Table 3. Differential expression analysis results* | **797 × 7 comparações = 5.579 linhas**, com log2FC (NPX), beta, P e Q |
+| 7 | *Supplementary Table 6. Biological...* | 82 proteínas anotadas; a sintaxina-6 **não** está entre elas |
+
+Os dois conjuntos de 797 identificadores são idênticos (nenhum sobra de um lado nem do outro).
+As sete comparações são `CJD vs CTRL`, `MM(V)1 vs CTRL`, `VV2 vs CTRL`, `MV2K vs CTRL`,
+`VV2 vs MM(V)1`, `MV2K vs MM(V)1` e `MV2K vs VV2`, com 797 linhas cada. **Nada é filtrado por FDR**:
+o risco que mataria a Camada A não se realizou. O rodapé declara o modelo, literalmente:
+
+> *a Beta coefficients from the linear model including age, sex, and diagnostic group as covariates are shown*
+
+Ou seja: a tabela traz o efeito **bruto** (log2FC) e o **ajustado** por idade e sexo, lado a lado.
+Três consequências para o plano, todas registradas antes de ler qualquer valor: (i) o desfecho
+primário usa o beta ajustado, não o log2FC; (ii) a sintaxina-6 está em **um** painel só
+(*Cell Regulation*), então o caveat da réplica de painel **não se aplica a ela** — a única proteína
+com dois ensaios no painel inteiro é a NPPB; (iii) há, no mesmo arquivo e no mesmo painel, a
+**sintaxina-16** (`STX16 · O14662`), que é da mesma família SNARE e não tem sinal de GWAS na sCJD:
+vira controle de especificidade pré-declarado. Nenhuma célula de log2FC, beta, P ou Q foi lida.
+
+### 5.2 Há um segundo camundongo, e ele diz o contrário sobre o curso
+
+**Hill E, Linehan J, Farmer M, Jakubcova T, Hamdan S, Tomlinson A, Purro S, Argentina F, Jones E,
+Kaye N, Fitzhugh C, de Silva R, Brandner S, Collinge J, Cunningham TJ, Mead S.** *Modification of
+early behavioural, physiological and neuropathological endpoints by syntaxin-6 knockout in a
+humanised P301S transgenic model of tauopathy.* **Acta Neuropathol 2026;151:44**
+([doi:10.1007/s00401-026-03009-2](https://doi.org/10.1007/s00401-026-03009-2), PMC13102793,
+aberto; texto completo lido pela página do editor). Mesmo grupo do experimento em príon.
+
+O artigo repete, com as palavras dos autores, a leitura que §2.4 montou para o príon:
+
+> *mice with knockout of murine syntaxin-6 showed reduced risk of developing disease after a low dose
+> prion inoculation suggesting syntaxin-6 influences early stages of prion disease in line with the
+> human genetic studies. **Conversely, syntaxin-6 did not affect prion propagation kinetics or
+> toxicity during established disease.***
+
+E acrescenta o que o programa não tinha: num modelo de **tauopatia**, a mesma deleção **muda** o
+curso — resgate parcial do déficit motor dos meses 1 a 4, proteção da marcha aos 5,5 meses, efeito
+sobre peso e fragilidade, menos neurodegeneração no córtex superficial aos 3 meses e mais cobertura
+sináptica aos 5, com *aumento* localizado de patologia tau no mesmo animal. Os autores resumem como
+*"modulating predominantly early stages of the disease"*.
+
+> **Efeito no programa:** a frase "o camundongo diz que age na instalação, não no curso" continua
+> verdadeira **em príon**, e passa a ser uma frase com escopo: em tau, a mesma perda muda desfecho de
+> curso. A Subida 1 ganha uma coluna, não perde a pergunta: o que falta continua sendo o lado
+> **humano** da duração, com estimativa.
+
+Nota de citação: a lista de referências desse artigo atribui o DOI `10.1093/brain/awaf032` a
+"Hill E, Watzeels T, Hummerich H, …". O Crossref desse DOI dá **Küçükali F, Hill E, Watzeels T,
+Hummerich H, Campbell T, Darwent L e col. (43 autores), Brain 2025;148:3350–3363**. Quem está certo é
+este repositório, que já o cita como Küçükali 2025. Fica registrado porque a conferência foi feita.
+
+### 5.3 Há um GWAS novo de sCJD, e ele "não replica" os nossos dois loci
+
+**A R, Liang DL, Cao RD, Gao LP, Zhou W, Xiao K, Xu B, Xu R, Zhang WW, Shi Q, Chen C, Dong XP.**
+*Genome-wide association and multi-omics analysis of sporadic Creutzfeldt-Jakob disease in a Chinese
+population.* **Alzheimers Dement 2026;:e71999** ([doi:10.1002/alz.71999](https://doi.org/10.1002/alz.71999),
+PMC13774030, aberto; texto completo lido pelo E-utilities do PMC). 143 casos contra 301 controles de
+ascendência chinesa do 1000 Genomas. Texto literal:
+
+> *The three loci reported by the European sCJD GWAS were also examined here: rs1799990 (PRNP codon
+> 129) gave p = 0.078 and the variant carrying the European PRNP signal p = 0.14, while the European
+> lead variants at STX6 and GAL3ST1 gave p = 0.58 in both cases. At PRNP this reflects the near
+> absence of codon 129 variation in this cohort, 140 of the 143 patients being MM, whereas at STX6
+> and GAL3ST1 the European lead variants are of similar frequency here and in Europeans.*
+
+O artigo **declara o próprio poder**, mas no limiar de descoberta:
+
+> *Power calculations indicated ≥80% power only for variants with OR ≥ 2.40 at MAF = 0.50, leaving
+> variants with modest effects undetectable.*
+
+`scripts/poder.py` reproduz esse número como **controle positivo** (2,469 contra 2,40 publicada, erro
+de 2,9%; o método do artigo não é declarado) e então faz a conta que falta — a do limiar de
+**replicação** de um locus declarado de antemão, α 0,05 bilateral, com os efeitos europeus
+conferidos no próprio arquivo GCST90001389 por este repositório:
+
+| Locus | OR europeia | p na coorte chinesa | OR detectável a 80% de poder, α 0,05 | Poder para a OR europeia |
+|---|---|---|---|---|
+| STX6 (rs3747957) | 1,16 | 0,58 | **1,50** | **18%** |
+| GAL3ST1 (rs2267161) | 1,18 | 0,58 | **1,54** | **19%** |
+
+> **Portanto: p = 0,58 nos dois loci não é falha de replicação. É o resultado esperado de um teste
+> com 18% de poder.** O artigo é cuidadoso onde importa — reporta λ_GC 0,976 e intercepto do LDSC
+> 0,987 (EP 0,007), sem sinal de inflação, apesar dos controles do 1000 Genomas — e a lacuna é só
+> esta: o poder publicado é o da descoberta, e o parágrafo da replicação não traz o dele.
+
+### 5.4 Há um MR de sintaxina-6 no líquor para a sCJD, em preprint
+
+**Puerta R, Garcia-Gonzalez P, de Rojas I e col.** *Human CSF proteogenomics links genetic variation
+to neurodegenerative disease proteins.* Preprint, [doi:10.64898/2026.02.12.26345733](https://doi.org/10.64898/2026.02.12.26345733).
+7.092 proteínas SomaScan em 1.259 pessoas. **Só o resumo foi aberto**; o texto completo não estava
+disponível na página do preprint. O resumo diz: *"Mendelian randomization prioritised causal
+proteins: … STX6 (Creutzfeldt Jacobs disease)"*.
+
+> **Efeito no programa:** é a mesma direção do que este repositório já mediu por outra rota — o alelo
+> de risco anda com **mais** sintaxina-6 no líquor, +0,121 DP, PP.H4 0,980
+> (`../proteina_gal3st1/RELATORIO.md`). Não é a pergunta da Camada A, que é o **nível da proteína em
+> quem tem a doença**, não o instrumento genético. Entra no pré-registro da Camada A como arte prévia
+> adjacente e, no dossiê, como terceira rota sobre o mesmo elo. Como só o resumo foi lido, nada aqui
+> se apoia num número dele.
+
+### 5.5 Hummerich 2024 tem análise de poder — só não a aplica aos nossos loci
+
+Relido o artigo inteiro, incluindo as tabelas suplementares s015–s023, na segunda passada. A frase
+**imediatamente anterior** à citação-chave de §2.1 é:
+
+> *We also calculated the power of the study based on 3773 samples and a genome-wide significance
+> level of 5x10-8 using the additive model with a range of effect sizes and minor allele frequencies.
+> Plotting the most significant SNP (PRNP; rs1799990) and the lead SNPs of the suggestive association
+> signals (HDHD5, rs4819962; FHIT, rs2366847; EREG, rs11727991) resulted in rs1799990 achieving full
+> power and the three lead SNPs being borderline achieving a power value of ~0.7–0.8 (S11 Fig).*
+
+Ou seja: existe uma grade de poder × tamanho de efeito × MAF a n = 3.773, que é exatamente a máquina
+de um efeito mínimo detectável em qualquer frequência — **inclusive a 0,42 do líder do STX6** — e ela
+nunca é aplicada a STX6 nem a GAL3ST1. As S7 e S8 Tables, de genes por MAGMA em vias de esfingolipídeo
+e de tráfego intracelular, também **não** listam nenhum dos dois.
+
+> **Efeito no programa:** a afirmação de §2.1 continua verdadeira na letra — não há estimativa, IC,
+> MDE nem equivalência **para STX6 e GAL3ST1** em Hummerich 2024. Mas dizer que "o tamanho do que esse
+> GWAS não consegue ver não existe em lugar nenhum" é forte demais: a figura que produziria esse
+> tamanho está publicada, só não foi apontada para os nossos loci. O `PROGRAMA.md` foi corrigido para
+> dizer isso. Achado da revisão fria independente deste PR; registro aqui porque o portão não o tinha
+> visto na primeira passada.
+
+### 5.6 Nota de plataforma que entra no plano da Camada A
+
+No mesmo artigo de Mravinacová 2020 que confirma a presença de STX6 no painel *Cell Regulation*, o
+painel detecta cerca de **49 das 92 proteínas** no líquor total. Não é o mesmo lote nem o mesmo
+estudo, então não é um número sobre Bentivenga 2026 — mas dá peso concreto à ressalva de limite de
+detecção que o pré-registro da Camada A já tinha de declarar, e por isso entra escrita nele.

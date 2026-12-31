@@ -36,7 +36,7 @@ como horizonte. A Parte II é a tentativa de chegar ao nível 4.
 
 ---
 
-## 2. Parte I — três camadas imediatas
+## 2. Parte I — quatro camadas imediatas
 
 ### Camada A — a sintaxina-6 no líquor de quem tem a doença
 
@@ -49,13 +49,26 @@ contribuição igual —, [doi:10.1186/s40478-025-02168-9](https://doi.org/10.11
 tabela suplementar 3, pública. **A sintaxina-6 está no painel** (Cell Regulation), com uma linha em
 cada comparação. Conferi só isso; nenhum valor dela foi lido.
 
+**O INV foi rodado antes de congelar o plano** (`ARTE_PREVIA.md` §5.1): a tabela suplementar 3 traz
+**797 × 7 = 5.579 linhas, nenhuma filtrada por FDR**, com log2FC bruto e beta ajustado por idade e
+sexo lado a lado. O risco que matava esta camada não se realizou.
+
 A presença no painel foi confirmada por **fonte independente que não mede sCJD** (Mravinacová 2020,
 [doi:10.3390/ijms21249425](https://doi.org/10.3390/ijms21249425), que lista "STX6 and STX16" no painel
 Cell Regulation), e a busca literal por `STX6`, `Syntaxin` e `syntaxin` no texto completo de Mammana
 2025 não retorna nenhuma ocorrência — por isso o braço é extensão e **continua cego**. Dois detalhes da
-plataforma entram declarados no plano: 27 proteínas são medidas em mais de um painel e **só uma
-réplica é mantida**, os ausentes são imputados por KNN (k = 3), e **NPX é log2**, de modo que a
-conversão para desvio-padrão é um passo explícito.
+plataforma entram declarados no plano: os ausentes são imputados por KNN (k = 3) e **NPX é log2**, de
+modo que a conversão para desvio-padrão é um passo explícito. O caveat da réplica de painel, por outro
+lado, **não se aplica à sintaxina-6**: o INV mostrou que ela está em um painel só, e a única proteína
+do painel inteiro com dois ensaios é a NPPB. E o mesmo arquivo traz a **sintaxina-16** (`STX16`), da
+mesma família SNARE, no mesmo painel e sem sinal de GWAS na sCJD — controle de especificidade
+pré-declarado que só existe porque a tabela não é filtrada.
+
+**Arte prévia adjacente.** Um preprint de 2026 (Puerta e col.,
+[doi:10.64898/2026.02.12.26345733](https://doi.org/10.64898/2026.02.12.26345733), **só o resumo
+aberto**) reporta randomização mendeliana priorizando STX6 para a sCJD a partir de proteoma de líquor.
+É a mesma direção do nosso +0,121 DP e **não é esta pergunta**: lá o instrumento é genético, aqui o
+desfecho é o nível em quem tem a doença.
 
 **Por que não é a mesma pergunta de antes.** Efeito de genótipo e efeito de estado da doença são
 coisas diferentes. Se houver diferença, ela tanto pode ser causa quanto consequência. O produto desta
@@ -113,7 +126,7 @@ entre nós e eles: está **dentro do mesmo artigo**.
 - **Em camundongo:** os sem o gene adoecem **menos**. Concorda com a genética humana.
 
 Refiz a tabela 1 deles ([`dados/hill2025_tabela1.tsv`](dados/hill2025_tabela1.tsv), transcrita e
-reconferida na tabela publicada), por seis rotas estatísticas em vez de uma. Agregando as quatro
+reconferida na tabela publicada), por oito rotas estatísticas bilaterais em vez de uma. Agregando as quatro
 diluições, **27/51 contra 19/56**; razão de chances de Mantel-Haenszel **3,0**, estratificada por
 dose. Mas o teste de Mantel-Haenszel dá **p = 0,085**, contra o **p = 0,050** que o artigo reporta
 pela regressão logística. A direção é a mesma; a força da evidência depende do método, e ela já estava
@@ -133,40 +146,107 @@ direção não muda em nenhuma delas:
 | exato condicional estratificado por dose | 0,083 |
 | Mantel-Haenszel com correção de continuidade | 0,085 |
 
+Todos os oito são **bilaterais**. O exato condicional também devolve o unilateral, 0,0415, que por
+construção fica abaixo do piso: a faixa acima é só dos bilaterais, e `resultados/poder.json` guarda o
+unilateral em campo separado para que ninguém o leia como nona rota.
+
 **Duas coisas que a tabela publicada mostra sem dizer.** A razão de chances da linha "Combined",
 **2,19 (1,01–4,56)**, é a **bruta**: sai de 27·37 ÷ 24·19 e ignora a dose, enquanto o P = 0,0500 vem,
 pelos próprios métodos do artigo, de uma logística "with genotype and dose as factors". Ajustar por
 dose **afasta** a estimativa do nulo — 3,01 pela logística com a dose como fator, 3,0 por
-Mantel-Haenszel — e ao mesmo tempo alarga o intervalo até incluir o 1 (0,996 a 9,009 por
-Robins-Breslow-Greenland). E o intervalo publicado não se reproduz por nenhuma das três rotas
+Mantel-Haenszel. O que o intervalo da estimativa ajustada faz depende da rota, e isso tem de ser dito
+na mesma frase: **contém o 1 por Mantel-Haenszel/Robins-Breslow-Greenland (0,996–9,009) e exclui o 1
+pela logística com a dose como fator (1,003–9,050)**. E o intervalo publicado não se reproduz por nenhuma das três rotas
 tentadas na tabela bruta: Wald 1,004–4,779, perfil de verossimilhança 1,011–4,839, exato condicional
 0,937–5,149. O limite inferior coincide com o do perfil; o superior, com nenhum. O artigo não declara
-o método do intervalo, então isso fica como **não reproduzido**, não como erro.
+o método do intervalo, então isso fica como **não reproduzido**, não como erro. O limite inferior 1,01
+sai do perfil, e também do escore e do teste-baseado; o superior 4,56 não sai de nenhuma, e o ponto
+médio em log do intervalo publicado não cai sobre 2,19, então ele não é log-simétrico em torno da
+estimativa sob erro-padrão nenhum.
+
+**E o vão de 2,19 para 3,0 não é confundimento escondido: é não-colapsabilidade.** A razão de chances
+não é colapsável, então mesmo que o efeito fosse idêntico em todas as diluições, a estimativa
+agrupada ficaria mais perto de 1 do que a de cada estrato. `scripts/poder.py` mede isso: uma OR
+condicional constante de 3,0 nestas margens produz uma colapsada de **2,13**, sem nenhum
+confundimento por dose. Dizer "a tabela mostra sem dizer" sugeriria ocultação, e não é o caso — é a
+aritmética do estimador.
+
+**A direção não depende da célula com zero.** Sem a diluição mais alta (a que tem 1/11 contra 0/15), a
+OR de Mantel-Haenszel cai de 2,996 para **2,694**; só com as duas diluições menores, **2,332**. Fica
+acima de 1 nas três leituras.
 
 **Isso importa muito.** Essa é a única evidência *in vivo* que sustenta a direção que concorda com a
-genética humana, e ela é frágil por três lados ao mesmo tempo: o intervalo publicado encosta em 1, o
-intervalo da estimativa ajustada por dose contém 1, e o p atravessa 0,05 conforme o método. Dizer isso
+genética humana, e ela é frágil por três lados ao mesmo tempo: o intervalo publicado encosta em 1
+(1,01–4,56), o intervalo da estimativa ajustada por dose contém 1 por uma das duas rotas
+(0,996–9,009 por Mantel-Haenszel), e o p atravessa 0,05 conforme o método. Dizer isso
 em público, com a conta aberta, já é uma contribuição.
 
 **A dose letal mediana, resolvida como ambiguidade do artigo.** A frase publicada é: *"reduced in
 Stx6−/− mice by a log order of magnitude relative to Stx6+/+ mice (10^5.82 LD50/mL and 10^6.61
-LD50/mL, respectively)"*. O "respectively" atribui 5,82 ao Stx6+/+; a oração anterior, ao dizer que a
-dose efetiva **caiu** no Stx6−/−, exige o contrário. As duas leituras não cabem na mesma frase. A
-leitura coerente com a direção da taxa de ataque é **5,82 no Stx6−/− e 6,61 no Stx6+/+**, e fica
-declarada como leitura. A diferença também depende do método: 0,79 log10 por Spearman-Kärber, cerca de
+LD50/mL, respectively)"*. Há dois antecedentes possíveis para o "respectively": o par mais próximo
+(*"reduced in Stx6−/− … relative to Stx6+/+"*) dá 5,82 ao Stx6−/−, e o par mais distante
+(*"Stx6+/+ and Stx6−/− mice"*) daria 5,82 ao Stx6+/+ e contradiria a própria oração. Pelo antecedente
+mais próximo, que é a leitura normal, há **uma** leitura consistente: **5,82 no Stx6−/− e 6,61 no
+Stx6+/+**, que é também a coerente com a direção da taxa de ataque. Fica declarada como leitura, e o
+artigo **não** é acusado de se contradizer: é uma frase ambígua com uma saída. A diferença também depende do método: 0,79 log10 por Spearman-Kärber, cerca de
 0,5 log por Reed e Muench.
 
 **O lado animal da predição da Subida 1 já está publicado, com número.** No mesmo artigo o tempo de
 incubação não muda: mediana 139 dias (IC95% 134–141) no Stx6−/− contra 140,5 (139–144) no Stx6+/+, sem
 diferença em cinética de propagação, PrPSc, NfL sérico, neurotoxicidade ou regulação compensatória de
-outras sintaxinas. O camundongo diz "age na instalação, não no curso" **com estimativa**; o humano diz
-o mesmo **sem estimativa nenhuma**. É exatamente aí que a Subida 1 entra.
+outras sintaxinas. Em príon, o camundongo diz "age na instalação, não no curso" **com estimativa**; o
+humano diz o mesmo **sem estimativa nenhuma**. É exatamente aí que a Subida 1 entra.
+
+**Mas a frase tem escopo, e o escopo é príon.** O mesmo grupo publicou um segundo camundongo, agora em
+tauopatia (Hill e col. 2026, Acta Neuropathol 151:44,
+[doi:10.1007/s00401-026-03009-2](https://doi.org/10.1007/s00401-026-03009-2)): nele a deleção da
+sintaxina-6 **muda** desfecho de curso — resgate parcial do déficit motor dos meses 1 a 4, proteção da
+marcha aos 5,5 meses, efeito sobre peso e fragilidade, menos neurodegeneração cortical aos 3 meses,
+mais cobertura sináptica aos 5, e *aumento* localizado de patologia tau no mesmo animal. Os próprios
+autores reafirmam o contraste: *"syntaxin-6 did not affect prion propagation kinetics or toxicity
+during established disease"*. Quer dizer: a mesma perda que não mexe no curso do príon mexe no curso da
+tauopatia. Isso não enfraquece a Subida 1 — reforça a pergunta de que ninguém mediu o lado **humano**
+da duração, e acrescenta uma coluna ao dossiê (`ARTE_PREVIA.md` §5.2).
 
 **Declaração de cegueira.** Eu **já li** essa tabela. Esta camada não pode ser cega: a parte de
 refazer a conta publicada é reprodução; qualquer leitura adicional é declarada como pensada depois de
 ver o dado.
 
 **Custo.** Dias. **Nível 2**, isolada. Dentro da Subida 1, nível 4.
+
+---
+
+### Camada D — o limite do "não replicou" no Leste Asiático
+
+**Pergunta.** Saiu o primeiro GWAS de sCJD em população chinesa (A R e col. 2026, Alzheimers Dement
+e71999, [doi:10.1002/alz.71999](https://doi.org/10.1002/alz.71999); 143 casos, 301 controles de
+ascendência chinesa do 1000 Genomas). Ele examina os três loci europeus e reporta **p = 0,58 em STX6 e
+em GAL3ST1**, observando que a frequência do alelo líder é parecida com a europeia. Um leitor
+apressado conclui que os nossos dois loci não replicam fora da Europa. **Quanto dessa conclusão o
+desenho sustenta?**
+
+**O que já está calculado** (`scripts/poder.py`, saída em `resultados/poder.json`):
+
+| Locus | OR europeia conferida no arquivo | p na coorte chinesa | OR detectável a 80% de poder (α 0,05) | Poder para a OR europeia |
+|---|---|---|---|---|
+| STX6 (rs3747957) | 1,16 | 0,58 | **1,50** | **18%** |
+| GAL3ST1 (rs2267161) | 1,18 | 0,58 | **1,54** | **19%** |
+
+**Controle positivo.** O artigo declara o próprio poder, mas no limiar de **descoberta**:
+*"≥80% power only for variants with OR ≥ 2.40 at MAF = 0.50"*. A mesma rotina reproduz 2,469 contra os
+2,40 publicados (erro de 2,9%; o método do artigo não é declarado). Reproduzido o número deles, a
+extensão é só trocar o limiar: um locus declarado de antemão testa-se a α 0,05, não a 5×10⁻⁸.
+
+**Conclusão.** `p = 0,58` nos dois loci **não é falha de replicação**: é o resultado esperado de um
+teste com 18% de poder. O artigo é cuidadoso onde importa — λ_GC 0,976 e intercepto do LDSC 0,987
+(EP 0,007), sem sinal de inflação apesar dos controles do 1000 Genomas. A única lacuna é que o poder
+publicado é o da descoberta e o parágrafo da replicação não traz o dele.
+
+**Rótulos.** **reprodução** (o MDE de descoberta do próprio artigo) + **descritivo** (o limite do teste
+de replicação). Nada aqui diz que os loci replicam no Leste Asiático: diz que esse estudo não tinha
+como saber. **Declaração de cegueira:** não cego, p e λ já lidos; só há conta sobre número publicado.
+
+**Custo.** Horas, e a conta já está feita. Falta o relatório próprio e a linha de `FINDINGS.md`.
 
 ---
 
@@ -211,7 +291,11 @@ então converter desvio-padrão em meses é aproximação, declarada como tal.
 
 Se o limite sair estreito, a genética humana e o animal passam a contar a mesma história com número, e
 a célula vira a peça fora do lugar. Se sair largo, o que se publica é o tamanho do que esse GWAS não
-consegue ver — que também não existe em lugar nenhum.
+consegue ver **nos nossos loci**. Isso ainda não existe publicado: a S11 Fig de Hummerich 2024 traz
+uma grade de poder × tamanho de efeito × MAF a n = 3.773, mas ela é aplicada ao rs1799990 e aos três
+líderes sugestivos (HDHD5, FHIT, EREG), **nunca a STX6 nem a GAL3ST1** (`ARTE_PREVIA.md` §5.5). A
+máquina existe; o número para os nossos loci, não. É esse número que falta, e dizê-lo assim é mais
+honesto do que dizer que nada existe.
 
 **Segunda peça: pedir poder emprestado à doença grande.** A sintaxina-6 está implicada em paralisia
 supranuclear progressiva e em Alzheimer, que têm GWAS dezenas de vezes maiores que o da sCJD. Se o
@@ -221,10 +305,21 @@ concorda entre sCJD e PSP.
 
 **O que o dossiê entrega.** Não um número: uma **decisão falsificável**. O que precisaria ser verdade
 para que baixar a sintaxina-6 ajude; qual evidência sustenta cada elo; onde está a contradição; e
-**qual é o único experimento que resolve**. Mais a ponte de escala: apagar o gene inteiro no
-camundongo dá razão de chances 3,0; o alelo humano move a proteína 0,12 DP e o risco cerca de 1,16
-por alelo. Essas duas magnitudes são compatíveis? Se um knockout total rende tão pouco quanto um
-alelo comum, alguma das leituras está errada.
+**qual é o único experimento que resolve**. Mais a ponte de escala, e ela só funciona com a unidade de
+cada número escrita antes da comparação:
+
+| Elo | Número | Unidade, por extenso | Referência |
+|---|---|---|---|
+| Camundongo | OR 3,0 | chance de adoecer de **quem tem** o gene contra quem não tem, em dose limitante | ter Stx6 ÷ não ter |
+| Camundongo, invertido | OR **0,33** | o que **apagar** o gene faz com a chance de adoecer | 1 ÷ 3,0 |
+| Risco humano | OR ≈ 1,16 | por **alelo** de risco, no risco de sCJD ao longo da vida | alelo G ÷ alelo A |
+| Proteína | +0,121 DP | por **alelo** de risco, no nível de sintaxina-6 no líquor | alelo de risco |
+
+Escrito assim, a pergunta fica em pé: apagar o gene inteiro no camundongo multiplica a chance de
+adoecer por **0,33**, enquanto um alelo comum move o risco humano por cerca de 1,16 e a proteína por
+0,121 DP. O passo que falta não é comparar 3,0 com 1,16 — é saber quanto de proteína um knockout total
+tira em relação a um alelo, e esse fator de conversão ainda não existe em lugar nenhum. É isso que o
+dossiê tem de imprimir, etapa por etapa, com a unidade em cada uma.
 
 **Custo.** 1 a 2 meses. **Nível 4:** direciona dinheiro de bancada de outras pessoas.
 
@@ -280,6 +375,8 @@ metodologia, não clínica. Nenhuma recomendação de tratamento sai daqui.
 1. **Camada A** agora: horas, fecha uma pergunta aberta. Portão: arte prévia antes do plano congelado.
 2. **Subida 1** em seguida, absorvendo a Camada C: é a continuação natural e é onde está o salto de nível.
 3. **Camada B** quando as contas existirem; ela é insumo da Subida 1 e do GAL3ST1.
+3b. **Camada D** a qualquer momento: a conta está feita, não depende de dado novo e protege o programa
+   de uma leitura errada que já está publicada.
 4. **Subida 3** como projeto de fundo, começando pela reconstrução de sobrevida de duas coortes como piloto.
 5. **Subida 2** quando houver GWAS de sulfatídeo maior.
 

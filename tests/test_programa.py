@@ -94,11 +94,17 @@ def test_taxa_de_ataque_do_camundongo(saida):
             in CORRIDO)
     # A pendência da dose letal foi resolvida pelo portão de arte prévia: vira ambiguidade declarada.
     ld50 = c["ld50_log10_publicada"]
-    assert ld50["a_conferir"] is False
+    # A atribuição é a leitura pelo antecedente mais próximo, e a diferença bate com o artigo.
+    assert ld50["leitura_coerente_com_a_taxa_de_ataque"] == {"Stx6-/-": 5.82, "Stx6+/+": 6.61}
+    assert ld50["diferenca"] == pytest.approx(0.79, abs=1e-9)
+    assert "antecedente" in ld50["ambiguidade"]
+    # E o texto não acusa mais o artigo de se contradizer.
+    assert "não cabem na mesma frase" not in CORRIDO
+    assert "uma** leitura consistente" in CORRIDO or "uma leitura consistente" in CORRIDO
     assert ld50["leitura_coerente_com_a_taxa_de_ataque"] == {"Stx6-/-": 5.82, "Stx6+/+": 6.61}
     assert ld50["diferenca"] == 0.79 and ld50["diferenca_reed_muench"] == 0.5
     assert "respectively" in ld50["frase_do_artigo"]
-    assert "As duas leituras não cabem na mesma frase." in CORRIDO
+    assert "Há dois antecedentes possíveis para o" in CORRIDO
     assert "**5,82 no Stx6−/− e 6,61 no Stx6+/+**" in CORRIDO
     assert "0,5 log por Reed e Muench" in CORRIDO
 
@@ -186,12 +192,22 @@ def test_intervalos_da_or_bruta_por_tres_rotas(saida, tabela):
     lo = optimize.brentq(lambda x: perfil(x) - alvo, ponto - 6, ponto - 1e-9)
     hi = optimize.brentq(lambda x: perfil(x) - alvo, ponto + 1e-9, ponto + 6)
     assert c["ic95_bruta_perfil"] == pytest.approx([exp(lo), exp(hi)], abs=5e-3)
-    # O IC publicado fica de fora das três rotas, e o texto diz isso sem chamar de erro.
+    import statsmodels.api as sm
+    t2x2 = sm.stats.Table2x2([[a, b], [ck, d]])
+    # O IC publicado fica de fora das três rotas, nos DOIS limites, e isso é calculado.
     pub = c["publicado"]["ic_combinada"]
+    rotas = c["rotas_do_ic_publicado"]
+    for nome in ("woolf", "perfil", "exato_condicional"):
+        lo, hi = rotas[nome]
+        assert not (abs(lo - pub[0]) < 0.05 and abs(hi - pub[1]) < 0.05), nome
+        assert not abs(hi - pub[1]) < 0.05, nome
     assert c["ic_publicado_reproduzido"] is False
-    assert not (abs(pub[1] - c["ic95_bruta_woolf"][1]) < 0.05
-                or abs(pub[1] - c["ic95_bruta_perfil"][1]) < 0.05)
+    # E o Woolf do script é o mesmo intervalo que o statsmodels dá para a mesma tabela.
+    assert list(t2x2.oddsratio_confint()) == pytest.approx(rotas["woolf"], abs=5e-3)
+    # O ponto médio em log do IC publicado não cai sobre a estimativa: não é log-simétrico.
+    assert abs(sqrt(pub[0] * pub[1]) - c["or_agregada"]) > 0.03
     assert "não reproduzido" in CORRIDO and "não declara" in CORRIDO
+    assert "não é log-simétrico" in CORRIDO
 
 
 def test_logistica_genotipo_mais_dose_bate_com_statsmodels(saida, tabela):
@@ -219,7 +235,11 @@ def test_logistica_genotipo_mais_dose_bate_com_statsmodels(saida, tabela):
         m0 = sm.GLM(endog, np.delete(X, 1, axis=1), family=sm.families.Binomial()).fit()
         assert d["qui2_razao_verossimilhancas"] == pytest.approx(2 * (m.llf - m0.llf), abs=5e-3)
     # O P = 0,0500 publicado é reproduzido pela rota com a dose linear.
+    # O p da rota linear é 0,050037: arredonda para 0,0500, mas NÃO é a rota do artigo,
+    # que declara "genotype and dose as factors" e dá 0,0493. O texto não pode inverter isso.
     assert c["logistica_dose_linear"]["p_wald"] == 0.05
+    assert c["logistica_dose_fator"]["p_wald"] == 0.0493
+    assert "with genotype and dose as factors" in CORRIDO
     assert c["logistica_dose_fator"]["or"] == pytest.approx(3.013, abs=5e-3)
 
 
@@ -259,10 +279,29 @@ def test_a_faixa_de_p_esta_na_tabela_do_programa(saida):
     """Toda rota entra no PROGRAMA.md com o mesmo valor que o script imprimiu."""
     c = saida["camada_c_camundongo"]
     baixo, alto = c["faixa_de_p"]
-    assert (baixo, alto) == (min(c["p_por_rota"].values()), max(c["p_por_rota"].values()))
+    assert len(c["p_por_rota"]) == 8, "a tabela e o texto dizem oito rotas"
+    assert "oito rotas" in CORRIDO and "seis rotas" not in CORRIDO
     assert f"vai de **{_br(baixo, 3)} a {_br(alto, 3)}**" in CORRIDO
+    # Cada p tem de estar na linha que nomeia a sua própria rota, não em qualquer célula.
+    rotulos = {
+        "logistica_dose_fator_razao_verossimilhancas": "razão de verossimilhanças",
+        "pearson_colapsada_sem_correcao": "sem correção",
+        "logistica_dose_fator_wald": "dose como fator, Wald",
+        "logistica_dose_linear_wald": "dose linear em log10, Wald",
+        "fisher_colapsada": "Fisher exato",
+        "pearson_colapsada_com_correcao": "com correção |",
+        "exato_condicional_estratificado": "exato condicional estratificado",
+        "mantel_haenszel_com_correcao": "Mantel-Haenszel com correção",
+    }
+    linhas = [l for l in TEXTO.splitlines() if l.startswith("| ")]
     for nome, valor in c["p_por_rota"].items():
-        assert f"| {_br(valor, 3)} |" in CORRIDO, nome
+        marca = rotulos[nome]
+        casando = [l for l in linhas if marca in l and f"| {_br(valor, 3)} |" in l]
+        assert len(casando) == 1, (nome, marca, _br(valor, 3))
+    # A faixa é de p bilaterais, e o unilateral fica fora dela, declarado.
+    assert c["faixa_de_p_e_bilateral"] is True
+    assert c["p_unilateral_fora_da_faixa"] < baixo
+    assert "Todos os oito são **bilaterais**" in CORRIDO
     # A direção é a mesma em todas, e o texto não pode dizer que uma delas decide a questão.
     assert "a direção não muda em nenhuma delas" in CORRIDO
     assert c["or_mantel_haenszel"] > 1 and c["or_agregada"] > 1
@@ -273,7 +312,12 @@ def test_ic_da_or_estratificada_contem_o_nulo(saida):
     c = saida["camada_c_camundongo"]
     lo, hi = c["ic95_mantel_haenszel_rbg"]
     assert lo < 1 < hi
-    assert f"({_br(lo, 3)} a {_br(hi, 3)} por" in CORRIDO
+    # O texto tem de nomear a rota junto do intervalo, porque a outra rota exclui o 1.
+    assert f"({_br(lo, 3)}–{_br(hi, 3)})" in CORRIDO
+    fator = c["logistica_dose_fator"]["ic95_wald"]
+    assert fator[0] > 1, "a logística ajustada exclui o 1, e o texto diz isso"
+    assert f"({_br(fator[0], 3)}–{_br(fator[1], 3)})" in CORRIDO
+    assert "contém o 1 por Mantel-Haenszel" in CORRIDO and "exclui o 1" in CORRIDO
 
 
 def test_o_curso_da_doenca_no_camundongo_entra_com_numero(saida):
@@ -302,7 +346,7 @@ def test_o_portao_de_arte_previa_existe_e_cita_as_fontes():
         assert ident in arte, ident
     # Estado de cegueira declarado braço a braço, e a Camada A ainda cega.
     assert "Estado de cegueira e exposição prévia, por braço" in corrido
-    assert "Nenhum anexo `.xlsx` aberto." in corrido
+    assert "nenhuma célula de log2FC, beta, P ou Q foi lida" in corrido
     assert "| Camada C — camundongo | **não cego** |" in corrido
     # E o PROGRAMA.md aponta para ele.
     assert "ARTE_PREVIA.md" in TEXTO
@@ -327,3 +371,189 @@ def test_bloqueios_da_camada_b_conferidos_na_fonte():
     assert "manutenção anunciada até 2027-01-04" in CORRIDO
     assert "Nenhuma restrição de acesso no arquivo nem na pasta" in CORRIDO
     assert "conferidos na fonte em 2026-12-31" in CORRIDO
+
+
+def test_o_limite_do_nao_replicou_no_leste_asiatico(saida):
+    """A conta do GWAS chinês, por simulação independente da fórmula do script.
+
+    O script usa a aproximação normal do teste alélico. Aqui o poder é medido por
+    simulação do próprio teste qui-quadrado sobre contagens de alelos, que é outra rota.
+    """
+    import numpy as np
+    from math import exp, log
+
+    r = saida["replicacao_leste_asiatico"]
+    n_casos, n_ctrl = r["coorte"]["casos"], r["coorte"]["controles"]
+    assert (n_casos, n_ctrl) == (143, 301)
+
+    # Controle positivo: a rotina reproduz o MDE que o próprio artigo publica.
+    pc = r["controle_positivo"]
+    assert pc["or_publicada"] == 2.40
+    assert pc["erro_relativo"] < 0.05, pc
+
+    rng = np.random.default_rng(20261231)
+    repeticoes = 20000
+    for linha in r["linhas"]:
+        f = linha["freq_do_alelo_de_risco"]
+        razao = exp(linha["beta_europeu_por_alelo"])
+        # Frequência nos casos a partir da razão de chances por alelo.
+        chance = f / (1 - f) * razao
+        f_casos = chance / (1 + chance)
+        a = rng.binomial(2 * n_casos, f_casos, repeticoes)
+        b = rng.binomial(2 * n_ctrl, f, repeticoes)
+        na, nb = 2 * n_casos, 2 * n_ctrl
+        # Qui-quadrado 2x2 sem correção, em forma fechada, vetorizado.
+        total = na + nb
+        linha1, col1 = a + b, na
+        esperado = linha1 * col1 / total
+        var = linha1 * (total - linha1) * col1 * (total - col1) / (total**3)
+        x2 = (a - esperado) ** 2 / var
+        poder_simulado = float((x2 > 3.841458820694124).mean())
+        assert abs(poder_simulado - linha["poder_para_o_efeito_europeu"]) < 0.025, (
+            linha["gene"], poder_simulado, linha["poder_para_o_efeito_europeu"])
+        # E o efeito europeu está muito abaixo do detectável: por isso p = 0,58 não diz nada.
+        assert razao < linha["or_detectavel_alfa_0_05"]
+        assert linha["p_na_coorte_chinesa"] == 0.58
+
+    # A tabela do programa imprime os mesmos números que o script calcula.
+    for pedaco in ("1,50", "1,54", "18%", "19%", "10.1002/alz.71999"):
+        assert pedaco in TEXTO, pedaco
+
+
+def test_a_segunda_passada_do_portao_esta_registrada():
+    """Os quatro achados de §5 ficam travados pelas citações literais e pelos DOIs."""
+    arte = (A / "ARTE_PREVIA.md").read_text(encoding="utf-8")
+    corrido = " ".join(re.sub(r"(?m)^>[ \t]?", "", arte).split())
+    for trecho in (
+        "Beta coefficients from the linear model including age, sex, and diagnostic group",
+        "Conversely, syntaxin-6 did not affect prion propagation kinetics or toxicity",
+        "the European lead variants at STX6 and GAL3ST1 gave p = 0.58 in both cases",
+        "80% power only for variants with OR",
+        "Mendelian randomization prioritised causal proteins",
+    ):
+        assert trecho in corrido, trecho
+    for ident in ("10.1007/s00401-026-03009-2", "10.1002/alz.71999",
+                  "10.64898/2026.02.12.26345733", "10.1093/brain/awaf032"):
+        assert ident in arte, ident
+    # O INV da Camada A: estrutura conferida, e o número que ela produz.
+    assert "797 × 7 comparações = 5.579 linhas" in corrido
+    assert "Nada é filtrado por FDR" in corrido
+    # O preprint entrou como resumo, e isso fica dito.
+    assert "Só o resumo foi aberto" in corrido
+
+
+def test_o_curso_do_camundongo_e_uma_frase_com_escopo():
+    """Depois de Hill 2026, dizer "não mexe no curso" sem dizer "em príon" é falso."""
+    corrido = " ".join(TEXTO.split())
+    assert "Em príon, o camundongo diz" in corrido
+    assert "a frase tem escopo, e o escopo é príon" in corrido
+    assert "tauopatia" in corrido
+    # E a Camada A não finge mais que o caveat da réplica de painel vale para ela.
+    assert "não se aplica à sintaxina-6" in corrido
+    assert "STX16" in corrido
+
+
+def test_mantel_haenszel_tem_segunda_rota(saida, tabela):
+    """O número-manchete da camada C recalculado pelo statsmodels, não só pelo script."""
+    import numpy as np
+    import statsmodels.api as sm
+
+    c = saida["camada_c_camundongo"]
+    # statsmodels quer a pilha de tabelas 2x2 no eixo 2.
+    pilha = np.dstack([
+        [[int(r["casos_wt"]), int(r["n_wt"]) - int(r["casos_wt"])],
+         [int(r["casos_ko"]), int(r["n_ko"]) - int(r["casos_ko"])]]
+        for r in tabela
+    ])
+    st = sm.stats.StratifiedTable(pilha)
+    assert c["or_mantel_haenszel"] == pytest.approx(st.oddsratio_pooled, abs=5e-3)
+    # O qui-quadrado com correção e o p: a rota que o braço usa como manchete.
+    prova = st.test_null_odds(correction=True)
+    assert c["qui2_mantel_haenszel"] == pytest.approx(float(prova.statistic), abs=5e-3)
+    assert c["p_por_rota"]["mantel_haenszel_com_correcao"] == pytest.approx(
+        float(prova.pvalue), abs=5e-4)
+    # E o intervalo de Robins-Breslow-Greenland pela implementação deles.
+    assert list(st.oddsratio_pooled_confint()) == pytest.approx(
+        c["ic95_mantel_haenszel_rbg"], abs=5e-3)
+    assert c["ic95_mantel_haenszel_rbg"][0] < 1 < c["ic95_mantel_haenszel_rbg"][1]
+
+
+def test_o_ic_exato_condicional_bate_com_a_hipergeometrica_nao_central(saida, tabela):
+    """O IC de Cornfield do script contra a distribuição do scipy, limite a limite."""
+    from scipy.stats import nchypergeom_fisher
+    from scipy.optimize import brentq
+
+    c = saida["camada_c_camundongo"]
+    a, b, ck, d = _colapsada(tabela)
+    n1, n2, m1 = a + b, ck + d, a + ck
+
+    def cauda(psi, acima):
+        dist = nchypergeom_fisher(n1 + n2, n1, m1, psi)
+        return float(dist.sf(a - 1)) if acima else float(dist.cdf(a))
+
+    lo = brentq(lambda x: cauda(x, True) - 0.025, 1e-4, 50)
+    hi = brentq(lambda x: cauda(x, False) - 0.025, 1e-4, 200)
+    assert c["rotas_do_ic_publicado"]["exato_condicional"] == pytest.approx([lo, hi], abs=5e-3)
+
+
+def test_nao_colapsabilidade_e_sensibilidade_ao_estrato_com_zero(saida, tabela):
+    """O vão 2,19 -> 3,0 não é confundimento, e a direção não vem da célula com zero."""
+    nc = saida["camada_c_camundongo"]["nao_colapsabilidade"]
+    simulada = nc["colapsada_simulada"]
+    # Uma OR condicional constante de 3,0 produz colapsada entre 1 e 3: é o efeito do estimador.
+    for chave, valor in simulada.items():
+        condicional = float(chave.rsplit("_", 1)[1])
+        assert 1 < valor < condicional, (chave, valor)
+    assert "não-colapsabilidade" in CORRIDO
+
+    s = saida["camada_c_camundongo"]["sensibilidade_ao_estrato_zero"]
+    # Recalculado aqui, por fora do script, a partir do TSV.
+    def mh(linhas):
+        num = den = 0.0
+        for r in linhas:
+            aw, nw = int(r["casos_wt"]), int(r["n_wt"])
+            ak, nk = int(r["casos_ko"]), int(r["n_ko"])
+            n = nw + nk
+            num += aw * (nk - ak) / n
+            den += (nw - aw) * ak / n
+        return num / den
+    assert s["or_mh_todos_os_estratos"] == pytest.approx(mh(tabela), abs=5e-3)
+    assert s["or_mh_sem_a_diluicao_mais_alta"] == pytest.approx(mh(tabela[:-1]), abs=5e-3)
+    assert s["or_mh_so_nas_duas_menores"] == pytest.approx(mh(tabela[:2]), abs=5e-3)
+    assert s["direcao_sobrevive"] is True
+    assert "2,694" in CORRIDO and "2,332" in CORRIDO
+
+
+def test_as_fontes_do_programa_estao_no_sha256_e_a_citacao_confere():
+    """O FONTES.tsv entra no selo, e a citação de Bentivenga 2026 é a conferida no Crossref."""
+    import hashlib
+
+    selo = dict(
+        reversed(linha.split(maxsplit=1)[::-1])
+        for linha in (A / "sha256_entradas.txt").read_text(encoding="utf-8").split("\n") if linha.strip()
+    )
+    selo = {}
+    for linha in (A / "sha256_entradas.txt").read_text(encoding="utf-8").splitlines():
+        if linha.strip():
+            h, nome = linha.split()
+            selo[nome] = h
+    assert set(selo) == {"hill2025_tabela1.tsv", "FONTES.tsv"}
+    for nome, h in selo.items():
+        bruto = (A / "dados" / nome).read_bytes()
+        assert hashlib.sha256(bruto).hexdigest() == h, nome
+    fontes = (A / "dados" / "FONTES.tsv").read_text(encoding="utf-8")
+    assert "Bentivenga GM" in fontes and "2026;14(1):14" in fontes
+    assert "Mammana A et al., Acta Neuropathol Commun 2025;13:213" not in fontes
+    # Os três artigos da segunda passada também entram na tabela de fontes.
+    for doi in ("10.1007/s00401-026-03009-2", "10.1002/alz.71999", "10.64898/2026.02.12.26345733"):
+        assert doi in fontes, doi
+
+
+def test_a_ponte_de_escala_declara_a_unidade_de_cada_numero():
+    """O 3,0 do camundongo é 'ter o gene'; apagar dá 0,33. Sem unidade, a comparação é falsa."""
+    corrido = CORRIDO
+    assert "chance de adoecer de **quem tem** o gene" in corrido
+    assert "OR **0,33**" in corrido
+    assert "por **alelo** de risco" in corrido
+    # E a pergunta antiga, que comparava 3,0 com 1,16 sem unidade, não pode ter sobrado.
+    assert "apagar o gene inteiro no camundongo dá razão de chances 3,0" not in corrido
