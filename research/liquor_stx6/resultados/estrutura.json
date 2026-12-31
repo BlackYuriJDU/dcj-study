@@ -1,0 +1,159 @@
+{
+  "regra": "este script lê só estrutura e colunas de identificação; as colunas de valor (log2FC, beta, P, Q) entram em RECUSADAS e nunca são impressas",
+  "colunas_recusadas": [
+    "beta_coefficienta",
+    "log2_fold_change (npx)",
+    "p-value",
+    "q-valueb"
+  ],
+  "anexos": [
+    {
+      "chave": "anexo3_painel",
+      "arquivo": "40478_2025_2168_MOESM3_ESM.xlsx",
+      "abas": [
+        "Sheet1"
+      ],
+      "titulo_publicado": "Supplementary Table 1. List of proteins measured in each sample",
+      "linhas_na_planilha": 800,
+      "colunas": 5,
+      "cabecalho": [
+        "Olink protein ID",
+        "Extended Olink protein name",
+        "UniProt",
+        "Gene",
+        "Panel"
+      ],
+      "colunas_de_valor_presentes_e_nao_lidas": [],
+      "linhas_de_rodape": [],
+      "linhas_de_dado": 797,
+      "identificadores_distintos": 797,
+      "ensaios_por_painel": {
+        "Cardiovascular II": 80,
+        "Cardiovascular II, Cell Regulation": 3,
+        "Cardiovascular II, Cell Regulation, Inflammation": 1,
+        "Cardiovascular II, Immune Response, Inflammation, Oncology II": 1,
+        "Cardiovascular II, Inflammation": 4,
+        "Cardiovascular II, Inflammation, Oncology II": 1,
+        "Cardiovascular II, Organ Damage": 2,
+        "Cell Regulation": 84,
+        "Cell Regulation, Immune Response": 3,
+        "Cell Regulation, Organ Damage": 1,
+        "Immune Response": 84,
+        "Immune Response, Inflammation": 3,
+        "Immune Response, Oncology II": 1,
+        "Inflammation": 76,
+        "Inflammation, Neurology": 2,
+        "Inflammation, Oncology II": 4,
+        "Metabolism": 92,
+        "Neuro Exploratory": 91,
+        "Neuro Exploratory, Oncology II": 1,
+        "Neurology": 90,
+        "Oncology II": 84,
+        "Organ Damage": 89
+      },
+      "genes_com_mais_de_um_ensaio": {
+        "NPPB": 2
+      },
+      "metadado_de_plataforma": {
+        "ENO2": {
+          "uniprot": "P09104",
+          "gene": "ENO2",
+          "painel": "Metabolism"
+        },
+        "MAPT": {
+          "uniprot": "P10636",
+          "gene": "MAPT",
+          "painel": "Neurology"
+        },
+        "NEFL": {
+          "uniprot": "P07196",
+          "gene": "NEFL",
+          "painel": "Neuro Exploratory"
+        },
+        "STX16": {
+          "uniprot": "O14662",
+          "gene": "STX16",
+          "painel": "Cell Regulation"
+        },
+        "STX6": {
+          "uniprot": "O43752",
+          "gene": "STX6",
+          "painel": "Cell Regulation"
+        }
+      }
+    },
+    {
+      "chave": "anexo4_diferencial",
+      "arquivo": "40478_2025_2168_MOESM4_ESM.xlsx",
+      "abas": [
+        "Sheet1"
+      ],
+      "titulo_publicado": "Supplementary Table 3. Differential expression analysis results",
+      "linhas_na_planilha": 5586,
+      "colunas": 8,
+      "cabecalho": [
+        "Olink protein ID",
+        "UniProt",
+        "Gene",
+        "Group comparison",
+        "Log2_Fold_Change (NPX)",
+        "Beta_Coefficienta",
+        "P-value",
+        "Q-valueb"
+      ],
+      "colunas_de_valor_presentes_e_nao_lidas": [
+        "beta_coefficienta",
+        "log2_fold_change (npx)",
+        "p-value",
+        "q-valueb"
+      ],
+      "linhas_de_rodape": [
+        "Abbreviations: CJD, Creutzfeldt-Jakob disease; CTRL, non-neurodegenerative controls; NPX, normalized protein expression values",
+        "a Beta coefficients from the linear model including age, sex, and diagnostic group as covariates are shown",
+        "b False discovery rate adjusted P-values"
+      ],
+      "linhas_de_dado": 5579,
+      "identificadores_distintos": 797,
+      "linhas_por_comparacao": {
+        "CJD vs CTRL": 797,
+        "MV2K vs VV2": 797,
+        "MV2K vs MM(V)1": 797,
+        "MV2K vs CTRL": 797,
+        "VV2 vs MM(V)1": 797,
+        "VV2 vs CTRL": 797,
+        "MM(V)1 vs CTRL": 797
+      },
+      "comparacoes": 7,
+      "alvo_presente": true
+    },
+    {
+      "chave": "anexo7_anotacao",
+      "arquivo": "40478_2025_2168_MOESM7_ESM.xlsx",
+      "abas": [
+        "Sheet1"
+      ],
+      "titulo_publicado": "Supplementary Table 6. Biological role, subcellular location and tissue and cell-type specificity of most promising biomarker candidates",
+      "linhas_na_planilha": 85,
+      "colunas": 12,
+      "cabecalho": [
+        "Protein",
+        "UniProt",
+        "Extended name",
+        "NCBI Gene Summary [1,2] a",
+        "Tissue specificity [3,4] b",
+        "Brain regional specificity [3,4] c",
+        "Single cell type specificity [3,4] d",
+        "Single cell type specificity (brain cluster) [3,4] e",
+        "Predicted location [3,4] f",
+        "Subcellular location [3,4] g",
+        "Extracellular location [3,4] h",
+        "Role in prion disease"
+      ],
+      "colunas_de_valor_presentes_e_nao_lidas": [],
+      "linhas_de_rodape": [],
+      "linhas_de_dado": 80,
+      "identificadores_distintos": 80,
+      "alvo_presente": false
+    }
+  ]
+}

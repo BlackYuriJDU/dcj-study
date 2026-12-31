@@ -1,0 +1,113 @@
+{
+  "grupos": {
+    "MM(V)1": 42,
+    "VV2": 42,
+    "MV2K": 42,
+    "CTRL": 42
+  },
+  "casos": 126,
+  "proteinas_no_painel": 797,
+  "comparacoes_na_tabela": 7,
+  "poder_alvo": 0.8,
+  "alfa_primario_unilateral": 0.05,
+  "covariaveis_do_modelo": [
+    "grupo diagnóstico",
+    "idade",
+    "sexo"
+  ],
+  "linhas": [
+    {
+      "comparacao": "sCJD vs CTRL (primário)",
+      "n1": 126,
+      "n2": 42,
+      "graus_de_liberdade": 164,
+      "mde_unilateral_0_05": 0.443,
+      "mde_bilateral_0_05": 0.499,
+      "mde_bonferroni_797": 0.863,
+      "margem_de_equivalencia": 0.443
+    },
+    {
+      "comparacao": "MM(V)1 vs CTRL",
+      "n1": 42,
+      "n2": 42,
+      "graus_de_liberdade": 80,
+      "mde_unilateral_0_05": 0.543,
+      "mde_bilateral_0_05": 0.611,
+      "mde_bonferroni_797": 1.057,
+      "margem_de_equivalencia": 0.543
+    },
+    {
+      "comparacao": "VV2 vs CTRL",
+      "n1": 42,
+      "n2": 42,
+      "graus_de_liberdade": 80,
+      "mde_unilateral_0_05": 0.543,
+      "mde_bilateral_0_05": 0.611,
+      "mde_bonferroni_797": 1.057,
+      "margem_de_equivalencia": 0.543
+    },
+    {
+      "comparacao": "MV2K vs CTRL",
+      "n1": 42,
+      "n2": 42,
+      "graus_de_liberdade": 80,
+      "mde_unilateral_0_05": 0.543,
+      "mde_bilateral_0_05": 0.611,
+      "mde_bonferroni_797": 1.057,
+      "margem_de_equivalencia": 0.543
+    },
+    {
+      "comparacao": "VV2 vs MM(V)1",
+      "n1": 42,
+      "n2": 42,
+      "graus_de_liberdade": 80,
+      "mde_unilateral_0_05": 0.543,
+      "mde_bilateral_0_05": 0.611,
+      "mde_bonferroni_797": 1.057,
+      "margem_de_equivalencia": 0.543
+    },
+    {
+      "comparacao": "MV2K vs MM(V)1",
+      "n1": 42,
+      "n2": 42,
+      "graus_de_liberdade": 80,
+      "mde_unilateral_0_05": 0.543,
+      "mde_bilateral_0_05": 0.611,
+      "mde_bonferroni_797": 1.057,
+      "margem_de_equivalencia": 0.543
+    },
+    {
+      "comparacao": "MV2K vs VV2",
+      "n1": 42,
+      "n2": 42,
+      "graus_de_liberdade": 80,
+      "mde_unilateral_0_05": 0.543,
+      "mde_bilateral_0_05": 0.611,
+      "mde_bonferroni_797": 1.057,
+      "margem_de_equivalencia": 0.543
+    }
+  ],
+  "poder_no_primario_se_o_efeito_for": {
+    "0.2": 0.301,
+    "0.3": 0.516,
+    "0.4": 0.726,
+    "0.5": 0.877,
+    "0.6": 0.958
+  },
+  "conversao_npx_para_desvio_padrao": {
+    "formula": "d = Phi^-1(1 - P/2) * sqrt(1/n1 + 1/n2), com o sinal do beta",
+    "o_desvio_padrao_e": "residual do modelo com idade, sexo e grupo, não o bruto da amostra",
+    "exemplos_de_p_no_primario": {
+      "0.05": 0.349,
+      "0.01": 0.459,
+      "0.001": 0.586,
+      "1e-05": 0.787
+    }
+  },
+  "equivalencia": {
+    "delta_declarado": 0.443,
+    "de_onde_vem": "é o próprio MDE do primário: o que o desenho consegue excluir",
+    "procedimento": "TOST com dois testes unilaterais a 0,05, equivalente ao IC90",
+    "regra": "sem este teste, a palavra 'nulo forte' não pode ser escrita no relatório"
+  }
+}
