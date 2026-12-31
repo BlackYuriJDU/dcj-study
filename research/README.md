@@ -6,6 +6,8 @@ Each folder below is one analysis, with its own scripts, data and report. Almost
 
 This page only points to the reports. It quotes no result: the numbers live in each report, where tests check them.
 
+What comes next, and why each arm is worth it: [`programa/PROGRAMA.md`](programa/PROGRAMA.md). It is a work order, not a pre-registration; each arm still freezes its own plan before the data.
+
 ## Analyses
 
 | Folder | Question | Start with | Blind re-run |
@@ -60,5 +62,7 @@ Write five lines before downloading any data:
 Open an issue first with the question, the data and the rule that will decide the answer, before looking at the result. Then create a folder here with `scripts/`, the data or the script that downloads it with checksums, and a report that labels each result as reproduction, extension or hypothesis ([`FINDINGS.md`](../FINDINGS.md)). Every number in the report needs a test in [`tests/`](../tests/).
 
 ## Português
+
+O que vem a seguir, e por que cada braço vale a pena: [`programa/PROGRAMA.md`](programa/PROGRAMA.md). É ordem de trabalho, não pré-registro; cada braço ainda congela o seu plano antes dos dados.
 
 Cada pasta acima é uma análise, com scripts, dados e relatório próprios; quase todos os relatórios estão em português. Esta página só aponta para eles e não cita resultado: os números ficam nos relatórios, onde os testes os conferem. Os arquivos da segunda tabela são notas de literatura e de datasets, escritas nas datas indicadas e não atualizadas. Para propor uma análise nova, abra antes uma issue com a pergunta, os dados e a regra que vai decidir a resposta. Escreva também, antes de baixar dados: o que cada resposta mudaria; o efeito plausível contra o menor efeito detectável (se este passar de 1,5 vez aquele, não rode); o que já foi publicado; o destino, exploratório ou publicação; e no máximo duas rodadas de qualificação depois do resultado.

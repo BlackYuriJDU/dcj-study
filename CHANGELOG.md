@@ -11,6 +11,28 @@
 
 ---
 
+## 2026-12-31 — Programa de pesquisa, e o revisor automático na main
+
+- `research/programa/`: ordem de trabalho do que vem depois da camada de proteína. Três camadas
+  imediatas (sintaxina-6 no líquor de pacientes, replicação do pQTL em amostras maiores, a
+  discordância célula-animal) e três subidas de meses (dossiê de alvo da sintaxina-6, julgamento do
+  eixo sulfatídeo, atlas aberto da história natural da sCJD com simulador de ensaio). **Não é
+  pré-registro:** cada braço ainda congela e publica o seu plano antes de ler o dado.
+- **Peça nova encontrada na literatura:** Mammana 2025 (doi:10.1186/s40478-025-02168-9) mediu 797
+  proteínas no líquor de 126 pacientes de sCJD e 42 controles, e a sintaxina-6 está no painel. Só a
+  presença foi conferida; nenhum valor dela foi lido, para o plano poder ser publicado antes.
+- **Resultado de reprodução, já nesta entrada:** refazendo a tabela 1 de Hill 2025
+  (doi:10.1007/s00401-025-02946-8), a taxa de ataque agregada é 27/51 em Stx6+/+ contra 19/56 em
+  Stx6-/-, razão de chances de Mantel-Haenszel 3,0, mas p = 0,085 pelo teste estratificado, contra o
+  p = 0,050 que o artigo reporta pela regressão logística. Mesma direção, evidência mais fraca. Não
+  entra no `FINDINGS.md`: é insumo de plano, não achado do projeto.
+- **GWAS de duração e idade de início da sCJD (GCST90435377 e GCST90435378)** só tinham sido usados
+  no agregado do genoma, em `research/inflacao_gwas_rota2/`. Os nossos loci nunca foram olhados
+  neles: é o teste central da subida 1.
+- PR #104 mergeado: revisor automático de PR. **Precisa do segredo `OPENCODE_API_KEY`**, senão falha
+  em todo PR novo.
+- Aceite: `python -m pytest tests/test_programa.py -q` e `python3 -I research/programa/scripts/poder.py`.
+
 ## 2026-12-29 — Camada de proteína dos três loci: sintaxina-6 no líquor colocaliza, GAL3ST1 fica indeciso
 
 - `research/proteina_gal3st1/`: braço novo, com `PRE_REGISTRO.md` congelado por sha256 e commitado antes de ler qualquer dado de locus (commit `63d0590`), mas só publicado no mesmo push dos resultados. Colocalização do risco de sCJD com o nível medido da proteína do próprio gene, em oito arquivos públicos de sumário completo (líquor e soro de GAL3ST1, STX6 e PRNP, mais plasma afro-americano e soro de Shetland para GAL3ST1).
