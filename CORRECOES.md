@@ -851,6 +851,13 @@ cada IC90 escrito entre colchetes no plano e no `poder.py`.
 origem `0,445`. Agora a comparação é entre **grafias**, na precisão em que o número foi escrito, e os
 valores conhecidos não são mais arredondados antes. Com a régua certa, o plano continua sem órfão.
 
+### 58. (E7) A citação do braço de proteína aceitava o intervalo invertido
+
+O guarda do erro 53 só perguntava se as quatro strings existiam no artefato e no plano, e
+`IC +0,1668 a +0,0759` contém as mesmas quatro. Agora beta, limites e PP.H4 vêm dos campos nomeados de
+`resumo.json` (`liquor_STX6`), a frase inteira é casada na ordem, e o intervalo invertido, o ponto
+trocado por um limite, o campo trocado e o sinal trocado ficam plantados como mutações permanentes.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

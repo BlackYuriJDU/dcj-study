@@ -245,20 +245,44 @@ def test_nenhum_numero_do_plano_fica_sem_origem_no_codigo():
     assert registro["isentos_declarados"] == NSO.ISENTOS
 
 
+def _citacao_do_pqtl():
+    """Beta, intervalo e PP.H4 do pQTL, lidos dos campos NOMEADOS do outro braço."""
+    resumo = json.loads((A.parent / "proteina_gal3st1" / "resultados" / "resumo.json")
+                        .read_text(encoding="utf-8"))["liquor_STX6"]
+    lider = resumo["lider_scjd"]
+    baixo, alto = lider["ic95"]
+    return lider["beta_proteina_por_alelo_de_risco"], baixo, alto, resumo["pp"]["H4"]
+
+
+def _confere_citacao_do_pqtl(texto, citacao):
+    beta, baixo, alto, h4 = citacao
+    assert 0 < baixo < beta < alto, "o intervalo do artefato não contém o próprio ponto"
+    frase = (f"+{_br(beta, 4)} DP por alelo (IC +{_br(baixo, 4)} a +{_br(alto, 4)}), "
+             f"PP.H4 {_br(h4, 4)}")
+    assert frase in texto, f"o plano não traz a citação como o outro braço a publica: {frase!r}"
+    # E nenhum dos quatro aparece uma segunda vez, solto, com outro papel.
+    for valor in (beta, baixo, alto, h4):
+        assert texto.count(_br(valor, 4)) == 1, f"{_br(valor, 4)} aparece fora da citação"
+    assert f"(+{_br(beta, 3)} DP)" in texto, "a tabela do §2 cita o mesmo efeito, arredondado"
+
+
 def test_a_citacao_do_braco_de_proteina_bate_com_o_artefato_daquele_braco():
     """Número citado de outro braço é cópia: se lá mudar, aqui tem de quebrar.
 
-    Os quatro valores do pQTL vinham de `proteina_gal3st1` e estavam travados só no
-    teste daquele braço. O plano os cita em prosa, então mudar lá deixava este texto
-    desatualizado em silêncio — a mesma classe do erro 50, atravessando diretórios.
+    Erro 58 (E7): a versão anterior só perguntava se as quatro strings existiam, e um
+    intervalo invertido contém as mesmas quatro. Agora cada valor vem do campo que o
+    nomeia e a frase inteira é casada, na ordem; as trocas ficam plantadas abaixo.
     """
-    resumo = json.loads(
-        (A.parent / "proteina_gal3st1" / "resultados" / "resumo.json").read_text(encoding="utf-8")
-    )
-    achatado = json.dumps(resumo, ensure_ascii=False)
-    for valor in ("0.1214", "0.0759", "0.1668", "0.9795"):
-        assert valor in achatado, f"{valor} sumiu do artefato do braço de proteína"
-        assert valor.replace(".", ",") in CORRIDO, f"o plano não cita mais {valor}"
+    citacao = _citacao_do_pqtl()
+    _confere_citacao_do_pqtl(CORRIDO, citacao)
+    beta, baixo, alto, h4 = (_br(v, 4) for v in citacao)
+    for de, para in ((f"+{baixo} a +{alto}", f"+{alto} a +{baixo}"),      # intervalo invertido
+                     (f"+{beta} DP", f"+{alto} DP"),                      # ponto pelo limite
+                     (f"PP.H4 {h4}", f"PP.H4 {beta}"),                    # campo trocado
+                     (f"+{beta} DP", f"−{beta} DP")):                     # sinal trocado
+        assert de in CORRIDO, de
+        with pytest.raises(AssertionError):
+            _confere_citacao_do_pqtl(CORRIDO.replace(de, para), citacao)
 
 
 def test_o_plano_esta_congelado_por_sha256():
