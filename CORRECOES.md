@@ -790,6 +790,65 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 `::test_o_curso_da_doenca_no_camundongo_entra_com_numero` e
 `::test_bloqueios_da_camada_b_conferidos_na_fonte`.
 
+## Vigésimo ao vigésimo quarto erro da Camada A: os guardas também tinham buraco (01/01/2027)
+
+Cinco achados do CodeRabbit sobre a 5ª redação, todos confirmados por código. **Dois deles são falhas
+dos guardas que a 5ª redação acrescentou justamente para impedir essa classe de erro** — o que obriga a
+corrigir a afirmação que fiz ali ("a defesa deixou de ser atenção"). Deixou em parte; metade dos guardas
+era atenção disfarçada de teste.
+
+### 20. O varredor de cópias buscava a frase, não a fórmula
+
+`test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto` procurava `"o veredito vira t_obs + t_crit"` e
+passou verde sobre um docstring de `limiar_tost` que dizia *"equivalência passa a ser
+`t_obs + t_crit < limiar_tost`"*: a mesma regra errada, outra redação. Agora o teste casa a **fórmula**
+por expressão regular — qualquer `t_obs + t_crit <` sem valor absoluto reprova, venha com a palavra que
+vier — e exige a forma certa presente, para não passar por ausência.
+
+### 21. O teste de cegueira só olhava o JSON devolvido
+
+Um `print(r[4])` antes da projeção exporia o valor de desfecho sem reprovar nada. O guarda passou a ler
+`capsys` (saída padrão e erro padrão) além do JSON. **Conferido por injeção:** com um `print` plantado
+no script, o teste falha; com o arquivo restaurado, passa. O guarda não foi afirmado, foi testado.
+
+### 22. `veredito()` prometia mais que o plano congelado
+
+§10 exige três condições para o estado positivo — p unilateral < 0,05 **e** percentil ≥ 90 entre as 797
+**e** controle positivo passando. O código exigia só a primeira: com `t_obs = 3` e percentil 55 devolvia
+"efeito na direcao prevista" onde a tabela manda "indeterminado". A função passou a receber `percentil`
+e `controle_positivo`, e **devolve "indeterminado" enquanto não forem fornecidos** — é o código
+recusando prometer o que o plano não autoriza.
+
+### 23. "Fora da margem" era forte demais
+
+O §10 dizia que o estado "efeito na direção contrária" põe o efeito fora da margem. Não põe: com
+`t_obs = −2` o IC90 é [−0,651; −0,062] DP, que ainda **cruza** a margem. TOST que não passa é ausência
+de demonstração, não demonstração de ausência — a mesma distinção que o §7 já fazia para o outro lado, e
+que o §10 tinha perdido. Corrigido, e travado por
+`test_a_direcao_contraria_nao_afirma_efeito_fora_da_margem`.
+
+### 24. A aritmética escrita dizia 770 + 31, que dá 801
+
+O teste calculava `797 + 31 = 828`, certo, e a prosa ao lado escrevia "770 ensaios de painel único mais
+31 fatias extras dá os 828" — 801. **Teste certo, texto errado, lado a lado**, na mesma redação em que
+eu escrevi que esse era o modo de falha a vencer. Agora o plano traz os dois passos separados
+(770 + 27 = 797 linhas; 797 + 31 = 828 ensaios) e um teste exige as duas frases.
+
+### E a atribuição causal, que saiu de um lugar e ficou no outro
+
+A 5ª redação removeu a atribuição "o erro está na extração ou no sinal" do §8 e deixou a **mesma frase**
+no critério do controle positivo, 12 linhas abaixo. Terceira ocorrência da divergência de cópia na mesma
+sessão. `test_nenhuma_copia_atribui_causa_a_falha_do_controle_positivo` fecha.
+
+### A lição corrigida
+
+Vinte e quatro erros em seis redações, **nenhum depois de ler dado**. A lição da 5ª redação estava certa
+no diagnóstico e ingênua na cura: não basta escrever um guarda, é preciso **furar o guarda de propósito
+e ver o teste reprovar**. Dos quatro guardas da 5ª redação, dois passavam sobre o erro que deveriam
+pegar. Os desta redação foram injetados antes de serem aceitos.
+
+Sexta redação congelada, sha256 `bdfff7092b4dc5ac9d93fad9e1d7e0e794443ec9a0caff574a048401ffa89a74`.
+
 ## Décimo segundo ao décimo nono erro da Camada A: a mesma correção, em cópias esquecidas (01/01/2027)
 
 Oito achados do revisor do repositório sobre a **correção anterior**, todos confirmados por código. O

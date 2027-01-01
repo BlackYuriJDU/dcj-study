@@ -104,8 +104,10 @@ conferência de contagem; o selo pega a troca.
 - **Réplica de painel:** não há ambiguidade para esta proteína. A sintaxina-6 está em **um** painel só;
   a única proteína do painel com **duas linhas** é a NPPB (`resultados/estrutura.json`). Isso não
   contradiz as 27 repetidas do §3: as 27 têm **uma** linha cada, cujo campo de painel lista mais de um
-  painel, e a aritmética fecha — 770 ensaios de painel único mais 31 fatias extras vindas dessas 27
-  proteínas dá os 828 dos métodos, com 797 linhas. Conferido em
+  painel, e a aritmética fecha em dois passos: **770 linhas de painel único + 27 linhas multi-painel =
+  797 linhas**, e **797 linhas + 31 fatias extras = 828 ensaios**, que é o número dos métodos. (A
+  redação anterior escrevia "770 + 31", que dá 801 — o texto errado ao lado do teste certo, de novo.)
+  Conferido em
   `test_a_aritmetica_dos_828_ensaios_fecha`, que é uma reprodução independente dos métodos do artigo.
 
 ## 5. Escala e unidade, declaradas antes — e o fator que não é publicado
@@ -235,8 +237,9 @@ estabelecidos de sCJD no líquor e **têm** de aparecer aumentadas em `CJD vs CT
 | ENO2 (enolase gama, a NSE) | P09104 | Metabolism |
 
 Critério: as três com beta > 0 e **q < 0,05**, e as três no **decil superior** dos 797 betas. Se isso
-não acontecer, o que está errado é a minha extração ou o sinal do beta, não a biologia — e nada mais é
-interpretado.
+não acontecer, **nada mais é interpretado** — e o critério, sozinho, não diz por quê: segue-se o
+procedimento de investigação declarado no começo desta seção (extração, sinal do beta, detectabilidade,
+poder), sem presumir a causa.
 
 **Controle negativo de especificidade — a peça que só existe porque a tabela não é filtrada.** A
 **sintaxina-16** (`STX16`, O14662) está **no mesmo painel** *Cell Regulation*, é da mesma família
@@ -279,7 +282,7 @@ neurodegenerativa rapidamente fatal, muita proteína sobe. Um p pequeno sozinho 
 |---|---|
 | **efeito na direção prevista** | p unilateral < 0,05 **e** percentil ≥ 90 entre os 797 **e** controle positivo passou |
 | **limite estreito** | `\|t_obs\| + t_crit < 2,4968`: o efeito é menor que **o que este desenho detecta a 80% de poder** — 0,445 DP se `R2g = 0`, e mais que isso se `R2g > 0`. **Não** autoriza escrever "menor que 0,445 DP" |
-| **efeito na direção contrária** | `−t_obs > t_crit` e o TOST não passa: sintaxina-6 **menor** nos doentes, fora da margem. Estado próprio porque a hipótese é direcional, e "indeterminado" o subdeclararia |
+| **efeito na direção contrária** | `−t_obs > t_crit` e o TOST não passa: sintaxina-6 **menor** nos doentes, e **equivalência não demonstrada**. Note que isto *não* diz que o efeito está fora da margem — com `t_obs = −2` o IC90 é [−0,651; −0,062] DP, que ainda cruza a margem. TOST que não passa é ausência de demonstração, não demonstração de ausência. Estado próprio porque a hipótese é direcional, e "indeterminado" o subdeclararia |
 | **indeterminado** | nenhum dos três — e é o desfecho mais provável, dito desde já |
 
 Os quatro estados são impressos por `veredito()` em `scripts/poder.py`. Três não bastam: com três, um

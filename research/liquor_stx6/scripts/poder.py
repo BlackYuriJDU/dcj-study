@@ -112,9 +112,10 @@ def limiar_tost(alfa, lados, gl, poder=PODER_ALVO):
 
     É esta a quantidade que torna o TOST imune ao fator desconhecido. O limite
     superior do IC de `d` é `(t_obs + t_crit) * fator`, a margem declarada é
-    `limiar_tost * fator`, e o veredito compara os dois: o fator cancela, e
-    equivalência passa a ser `t_obs + t_crit < limiar_tost`, que só depende de
-    graus de liberdade, alfa e poder.
+    `limiar_tost * fator`, e o veredito compara os dois nas DUAS caudas: o fator
+    cancela em ambas, e equivalência passa a ser `abs(t_obs) + t_crit < limiar_tost`,
+    que só depende de graus de liberdade, alfa e poder. Sem o valor absoluto, efeito
+    grande na direção oposta passaria como equivalência.
     """
     def falta(ncp):
         return _poder_do_ncp(ncp, alfa, lados, gl) - poder
@@ -190,19 +191,31 @@ def equivalencia_invariante(t_obs, n1, n2, alfa=ALFA_PRIMARIO, poder=PODER_ALVO)
     return bool(abs(t_obs) + tc < limiar_tost(alfa, 1, gl, poder))
 
 
-def veredito(t_obs, n1, n2, alfa=ALFA_PRIMARIO, poder=PODER_ALVO):
+def veredito(t_obs, n1, n2, alfa=ALFA_PRIMARIO, poder=PODER_ALVO,
+             percentil=None, controle_positivo=None):
     """Os quatro estados possíveis. Três não bastam, por causa da direção.
 
     A hipótese primária é direcional, então um efeito grande no sentido contrário
     não é "efeito detectado" (o p unilateral na direção prevista não passa) nem
-    "limite estreito" (o IC não cabe na margem). Com três estados ele cairia em
+    "limite estreito" (o TOST não passa). Com três estados ele cairia em
     "indeterminado", que o subdeclara. Por isso existe o quarto.
+
+    `percentil` e `controle_positivo` são as outras duas condições que o §10 exige
+    para o estado positivo. Enquanto não forem fornecidas (o que só acontece depois
+    de ler a tabela), a função devolve "indeterminado" no lugar dele: é o código
+    recusando prometer mais do que o plano congelado autoriza.
     """
     gl = _gl(n1, n2)
     tc = _t_critico(alfa, 1, gl)
     lim = limiar_tost(alfa, 1, gl, poder)
     if t_obs > tc:
-        return "efeito na direcao prevista"
+        # §10 exige TRÊS condições para este estado, não só significância:
+        # p unilateral < 0,05 E percentil >= 90 entre as 797 E controle positivo
+        # passou. Enquanto as duas últimas não forem fornecidas, o estado não pode
+        # ser devolvido — senão o código prometeria mais que o plano congelado.
+        if percentil is not None and percentil >= 90 and controle_positivo is True:
+            return "efeito na direcao prevista"
+        return "indeterminado"
     if abs(t_obs) + tc < lim:
         return "limite estreito"
     if -t_obs > tc:

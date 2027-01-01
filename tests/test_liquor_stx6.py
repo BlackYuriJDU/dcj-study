@@ -202,6 +202,64 @@ def test_a_conversao_de_npx_para_dp_e_cota_inferior(poder):
     assert "cota inferior" in CORRIDO
 
 
+def test_o_veredito_positivo_exige_as_tres_condicoes_do_plano(poder):
+    """§10 exige p, percentil e controle positivo. O código exigia só o p.
+
+    Com `t_obs = 3`, controle passando e percentil 55, a função devolvia
+    "efeito na direcao prevista" enquanto a tabela congelada manda
+    "indeterminado". O código prometia mais que o plano.
+    """
+    n1, n2 = 126, 42
+    assert PD.veredito(3.0, n1, n2) == "indeterminado", (
+        "sem percentil nem controle, o estado positivo não pode ser devolvido"
+    )
+    assert PD.veredito(3.0, n1, n2, percentil=55, controle_positivo=True) == "indeterminado"
+    assert PD.veredito(3.0, n1, n2, percentil=95, controle_positivo=False) == "indeterminado"
+    assert PD.veredito(3.0, n1, n2, percentil=90, controle_positivo=True) == "efeito na direcao prevista"
+    assert PD.veredito(3.0, n1, n2, percentil=95, controle_positivo=True) == "efeito na direcao prevista"
+    # Os outros estados não dependem dessas condições.
+    assert PD.veredito(-2.0, n1, n2) == "efeito na direcao contraria"
+    assert PD.veredito(0.0, n1, n2) == "limite estreito"
+
+
+def test_a_direcao_contraria_nao_afirma_efeito_fora_da_margem(poder):
+    """TOST que não passa é ausência de demonstração, não demonstração de ausência.
+
+    O §10 dizia que a direção contrária põe o efeito "fora da margem". Com
+    `t_obs = -2` o IC90 é [-0,651; -0,062] DP, que ainda CRUZA a margem: o estado
+    diz que equivalência não foi demonstrada, e nada além disso.
+    """
+    n1, n2 = 126, 42
+    gl = PD._gl(n1, n2)
+    tc = PD._t_critico(PD.ALFA_PRIMARIO, 1, gl)
+    f = PD.fator(n1, n2, 0.0)
+    baixo, alto = (-2.0 - tc) * f, (-2.0 + tc) * f
+    assert baixo < -0.445 < alto or -0.445 < alto, "o IC90 deste caso cruza a margem"
+    assert PD.veredito(-2.0, n1, n2) == "efeito na direcao contraria"
+    assert "equivalência não demonstrada" in CORRIDO
+    assert "diz que o efeito está fora da margem" in CORRIDO
+    assert "ausência de demonstração, não demonstração de ausência" in CORRIDO
+
+
+def test_a_aritmetica_escrita_no_plano_fecha_em_dois_passos():
+    """O teste calculava 797+31 e o texto escrevia 770+31, que dá 801.
+
+    A mesma divergência de cópia de sempre, agora entre um teste certo e a prosa
+    ao lado dele. O plano tem de trazer os dois passos separados.
+    """
+    assert "770 linhas de painel único + 27 linhas multi-painel =" in CORRIDO
+    assert "797 linhas + 31 fatias extras = 828 ensaios" in CORRIDO
+    assert "770 + 31" not in CORRIDO or '"770 + 31"' in CORRIDO
+
+
+def test_nenhuma_copia_atribui_causa_a_falha_do_controle_positivo():
+    """A atribuição saiu de um lugar e ficou no outro. De novo."""
+    for errada in ("o que está errado é a minha extração ou o sinal do beta",
+                   "está errado é a minha extração"):
+        assert errada not in CORRIDO, f"o plano voltou a presumir a causa: {errada}"
+    assert "sem presumir a causa" in CORRIDO
+
+
 def test_a_margem_fixa_exclui_nos_dois_lados(poder):
     """A correção da cauda única não tinha alcançado esta função.
 
@@ -233,11 +291,20 @@ def test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto(poder):
         "poder.py": (A / "scripts" / "poder.py").read_text(encoding="utf-8"),
         "CONGELAMENTO.md": (A / "CONGELAMENTO.md").read_text(encoding="utf-8"),
     }
+    # Casar a FÓRMULA, não a frase. A 1ª versão deste teste buscava "o veredito
+    # vira t_obs + t_crit" e passou verde sobre um docstring que dizia
+    # "equivalência passa a ser `t_obs + t_crit < limiar_tost`" — a mesma regra
+    # errada, outra redação. Agora qualquer `t_obs + t_crit <` sem valor absoluto
+    # reprova, venha com a palavra que vier.
+    sem_abs = re.compile(r"(?<!abs\()(?<!\|)t_obs\s*\+\s*t_crit\s*<")
     for nome, texto in textos.items():
         corrido = " ".join(texto.split())
-        for errada in ("o veredito vira t_obs + t_crit", "veredito vira t_obs + t_crit <"):
-            assert errada not in corrido, f"{nome} ensina o TOST de uma cauda só"
+        for achado in sem_abs.finditer(corrido):
+            trecho = corrido[max(0, achado.start() - 60):achado.end() + 20]
+            assert False, f"{nome} ensina o TOST de uma cauda só: ...{trecho}..."
+    # E a forma certa tem de estar presente, para o teste não passar por ausência.
     assert "abs(t_obs) + t_crit" in textos["poder.json"]
+    assert "abs(t_obs) + t_crit" in textos["poder.py"]
     assert "|t_obs| + t_crit" in CORRIDO
 
 
@@ -340,8 +407,11 @@ def test_a_regra_de_equivalencia_tem_as_duas_caudas(poder):
 def test_o_veredito_tem_quatro_estados_e_separa_a_direcao_contraria(poder):
     """Três estados subdeclaram a queda. O quarto existe por isso."""
     n1, n2 = 126, 42
+    # O estado positivo exige as três condições do §10; os outros não dependem delas.
+    assert PD.veredito(3.0, n1, n2, percentil=95,
+                       controle_positivo=True) == "efeito na direcao prevista"
     esperado = {
-        3.0: "efeito na direcao prevista",
+        3.0: "indeterminado",   # significante, mas sem percentil nem controle declarados
         1.2: "indeterminado",
         0.0: "limite estreito",
         -0.8: "limite estreito",
@@ -350,7 +420,11 @@ def test_o_veredito_tem_quatro_estados_e_separa_a_direcao_contraria(poder):
     }
     for t_obs, estado in esperado.items():
         assert PD.veredito(t_obs, n1, n2) == estado, t_obs
-    assert set(poder["equivalencia"]["estados_do_veredito"]) == set(esperado.values())
+    # O JSON declara os quatro; o dicionário acima só exercita três, porque o
+    # positivo precisa das condições do §10, conferidas logo acima.
+    assert set(poder["equivalencia"]["estados_do_veredito"]) == (
+        set(esperado.values()) | {"efeito na direcao prevista"})
+    assert len(poder["equivalencia"]["estados_do_veredito"]) == 4
     # O plano tem de trazer os quatro, e a proibição de escrever 0,445 no estreito.
     for estado in ("efeito na direção prevista", "limite estreito",
                    "efeito na direção contrária", "indeterminado"):
@@ -612,7 +686,7 @@ def _planilha_sentinela(destino):
     return destino
 
 
-def test_nenhum_valor_de_desfecho_sai_na_estrutura(tmp_path):
+def test_nenhum_valor_de_desfecho_sai_na_estrutura(tmp_path, capsys):
     """Teste comportamental: sentinela nas quatro colunas de valor não pode vazar.
 
     A versão anterior deste teste só procurava a string 'RECUSADAS' no fonte, o
@@ -623,6 +697,12 @@ def test_nenhum_valor_de_desfecho_sai_na_estrutura(tmp_path):
     saida = ES.estrutura(alvo, "sentinela")
     texto = json.dumps(saida, ensure_ascii=False)
     assert "SENTINELA" not in texto, "um valor de desfecho vazou para a saída"
+    # O JSON devolvido não é a única saída: um `print(r[4])` antes da projeção
+    # exporia o valor sem reprovar nada. A 1ª versão deste teste só olhava o JSON,
+    # e um `print` injetado passava verde. Agora o console conta como vazamento.
+    console = capsys.readouterr()
+    assert "SENTINELA" not in console.out, "um valor de desfecho foi impresso na saída padrão"
+    assert "SENTINELA" not in console.err, "um valor de desfecho foi impresso no erro padrão"
     # A estrutura em si continua sendo lida.
     assert saida["linhas_de_dado"] == 6 and saida["comparacoes"] == 2
     assert saida["linhas_por_comparacao"] == {"CJD vs CTRL": 3, "VV2 vs CTRL": 3}
