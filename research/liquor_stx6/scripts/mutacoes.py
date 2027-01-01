@@ -107,7 +107,7 @@ MUTACOES = [
      "| 0,3 DP | 51,3% | **44,2%** |\n| 0,4 DP | 72,3% | **63,9%** |",
      "| 0,3 DP | 51,3% | **63,9%** |\n| 0,4 DP | 72,3% | **44,2%** |"),
     ("test_a_inflacao_desconhecida_esta_declarada_no_plano", PODER,
-     "cai de 0,513 para 0,442", "cai de 0,513 para 0,639"),
+     "{_poder_br(0.3, 0.20)} e em 0,4", "{_poder_br(0.3, 0.10)} e em 0,4"),
     # --- equivalência e veredito
     ("test_a_decisao_do_tost_e_a_regra_certa_pela_arvore_e_pelo_comportamento", PODER,
      "if abs(t_obs) + tc < lim:", "if abs(t_obs) + tc <= lim:"),

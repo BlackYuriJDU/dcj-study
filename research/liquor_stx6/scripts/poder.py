@@ -289,6 +289,12 @@ def comparacoes():
     return linhas
 
 
+def _poder_br(d, r2g):
+    """Poder do primário com vírgula decimal, para as frases que vão no JSON."""
+    p = poder_para(CASOS, GRUPOS["CTRL"], d, ALFA_PRIMARIO, 1, r2g=r2g)
+    return f"{p:.3f}".replace(".", ",")
+
+
 def main(destino=None):
     primario = (CASOS, GRUPOS["CTRL"])
     gl_primario = _gl(*primario)
@@ -314,8 +320,10 @@ def main(destino=None):
             "atencao_o_poder_vai_na_direcao_oposta": (
                 "a tabela de poder em um efeito VERDADEIRO fixo é cota SUPERIOR, não valor "
                 "exato: a não-centralidade é d/(fator(0)*inflacao(R2g)) e CAI com R2g. Com "
-                "R2g = 0,20 o poder em 0,3 DP cai de 0,513 para 0,442 e em 0,4 DP de 0,723 "
-                "para 0,639, e o desenho deixa de ver 0,445 DP a 80% (0,719). Estender a "
+                f"R2g = 0,20 o poder em 0,3 DP cai de {_poder_br(0.3, 0.0)} para "
+                f"{_poder_br(0.3, 0.20)} e em 0,4 DP de {_poder_br(0.4, 0.0)} "
+                f"para {_poder_br(0.4, 0.20)}, e o desenho deixa de ver 0,445 DP a 80% "
+                f"({_poder_br(0.445, 0.20)}). Estender a "
                 "frase 'cota inferior' a esta tabela conclui o OPOSTO do verdadeiro."
             ),
             "poder_sob_esses_r2g": {

@@ -1187,6 +1187,18 @@ def test_a_inflacao_desconhecida_esta_declarada_no_plano(poder):
             assert valor == pytest.approx(
                 PD.poder_para(126, 42, float(d), 0.05, 1, r2g=float(r)), abs=5e-4)
         assert linha["0.2"] < linha["0.0"], f"o poder tem de CAIR com R2g, em {d} DP"
+    # Erro 63: só o 71,9% era conferido no texto, e as outras linhas podiam trocar o poder
+    # entre si. A linha inteira, e a frase do JSON, que tinha os números à mão.
+    tab = inf["poder_sob_esses_r2g"]
+    for d in ("0.3", "0.4", "0.445"):
+        pct = [f"{PD.poder_para(126, 42, float(d), 0.05, 1, r2g=r) * 100:.1f}".replace(".", ",")
+               for r in (0.0, 0.20)]
+        linha = f"| {d.replace('.', ',')} DP | {pct[0]}% | **{pct[1]}%** |"
+        assert linha in PLANO, f"a linha do poder sob R2g não bate: {linha!r}"
+    frase = inf["atencao_o_poder_vai_na_direcao_oposta"]
+    assert re.findall(r"0,\d{3}(?! DP)", frase) == [
+        _br(tab[d][r], 3) for d, r in (("0.3", "0.0"), ("0.3", "0.2"), ("0.4", "0.0"),
+                                       ("0.4", "0.2"), ("0.445", "0.2"))], frase
     assert inf["poder_sob_esses_r2g"]["0.445"]["0.2"] < 0.80, (
         "com R2g = 0,20 o desenho não vê 0,445 DP a 80%, e isso tem de estar declarado"
     )

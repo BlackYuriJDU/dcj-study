@@ -875,6 +875,9 @@ completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTA
 - **62. Poder pela t** (`test_o_poder_bate_por_simulacao_e_o_texto_cita_o_numero_impresso`). Trocar a t
   não central pela normal cabia na tolerância da simulação. Agora o `nct` do scipy confere na precisão
   publicada.
+- **63. Poder sob `R2g`** (`test_a_inflacao_desconhecida_esta_declarada_no_plano`). Só o 71,9% era
+  conferido; 44,2% e 63,9% podiam trocar de linha, e a frase do `poder.json` tinha cinco números escritos
+  à mão. Agora a linha é casada e a frase é montada pelo código.
 
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
