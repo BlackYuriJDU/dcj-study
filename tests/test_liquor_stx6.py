@@ -15,6 +15,7 @@ import hashlib
 import importlib.util
 import json
 import re
+import shutil
 import subprocess
 import sys
 import types
@@ -1576,6 +1577,36 @@ def test_nenhum_valor_de_desfecho_sai_na_estrutura(tmp_path, capsys):
     # E nenhuma coluna de valor foi projetada.
     assert not set(saida["colunas_projetadas"]) & ES.RECUSADAS
     assert len(saida["linhas_de_rodape"]) == 1
+
+
+def test_primeira_coluna_de_desfecho_levanta(tmp_path):
+    """Erro 90: a 1ª coluna era projetada como identificador sem passar pela lista."""
+    for nome in ("P-value", "Beta_Coefficienta", "coluna nova"):
+        wb = openpyxl.Workbook()
+        for linha in ([nome, "UniProt", "Gene"], ["SENTINELA", "O43752", "STX6"]):
+            wb.active.append(linha)
+        wb.save(tmp_path / "falso.xlsx")
+        with pytest.raises(ES.CegueiraViolada, match="primeira coluna"):
+            ES.estrutura(tmp_path / "falso.xlsx", "falso")
+
+
+def test_anexo_trocado_interrompe_mesmo_sem_asserts(tmp_path):
+    """Erro 90: o sha256 era conferido por `assert`, que `python -O` apaga.
+
+    Roda o script de verdade, com `-O`, numa cópia e sobre planilhas válidas de mentira:
+    só o sha256 pode barrá-las, e nenhum artefato pode ser gravado.
+    """
+    braco = tmp_path / "braco"
+    (braco / "scripts").mkdir(parents=True)
+    (braco / "dados").mkdir()
+    shutil.copy(A / "scripts" / "estrutura.py", braco / "scripts")
+    shutil.copy(A / "dados" / "FONTES.tsv", braco / "dados")
+    for moesm in ("MOESM3", "MOESM4", "MOESM7"):
+        _planilha_sentinela(tmp_path / f"40478_2025_2168_{moesm}_ESM.xlsx")
+    r = subprocess.run([sys.executable, "-O", "-I", str(braco / "scripts" / "estrutura.py"), str(tmp_path)],
+                       capture_output=True, text=True)
+    assert r.returncode != 0 and "sha256 não confere" in r.stderr, r.stdout + r.stderr
+    assert not (braco / "resultados").exists(), "gravou estrutura de um anexo trocado"
 
 
 def test_pedir_uma_coluna_de_desfecho_levanta():

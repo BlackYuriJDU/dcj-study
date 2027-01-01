@@ -99,8 +99,10 @@ def estrutura(caminho, chave):
     proibidas = sorted(set(col) & RECUSADAS)
     # 2) Daqui em diante, só estes índices são projetados. Os outros nunca são lidos.
     permitidas = {nome: i for nome, i in col.items() if nome in IDENTIFICACAO}
-    nome_id = cab[0].lower() if cab[0] else "_identificador"
-    permitidas.setdefault(nome_id, 0)
+    # A 1ª coluna vira identificador: ela também passa pela lista, sem exceção de posição.
+    nome_id = cab[0].lower()
+    if nome_id not in IDENTIFICACAO:
+        raise CegueiraViolada(f"a primeira coluna não é de identificação: {cab[0]!r}")
     nome_grupo = "group comparison" if "group comparison" in permitidas else None
 
     # 3) Varre o corpo projetando cada linha para as colunas permitidas.
@@ -186,7 +188,9 @@ def main(pasta):
     for fonte in fontes:
         caminho = pasta / fonte["arquivo_publicado"]
         bruto = caminho.read_bytes()
-        assert hashlib.sha256(bruto).hexdigest() == fonte["sha256"], caminho
+        # `raise`, e não `assert`: com `python -O` o assert some e o anexo trocado passaria.
+        if hashlib.sha256(bruto).hexdigest() != fonte["sha256"]:
+            raise SystemExit(f"sha256 não confere: {caminho.name}")
         resultado["anexos"].append(estrutura(caminho, fonte["chave"]))
     resultado["painel_e_diferencial_tem_o_mesmo_conjunto"] = _painel_e_diferencial(resultado["anexos"])
     SAIDA.parent.mkdir(parents=True, exist_ok=True)

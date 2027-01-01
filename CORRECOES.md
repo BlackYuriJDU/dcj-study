@@ -1007,6 +1007,14 @@ declararia equivalência para `t_obs = 2`, passava desde que a regra certa estiv
 toda comparação com um dos dois nomes é lida, ou reprova. Achado do revisor de modelos em `07d5995`, um
 de severidade alta e um baixa.
 
+### 90. Duas garantias do INV com exceção não dita
+
+(a) O sha256 de cada anexo era conferido por `assert`, que `python -O` apaga: um anexo trocado geraria um
+artefato com cara de certo. (b) A primeira coluna da planilha era projetada como identificador sem passar
+pela lista de colunas permitidas. Nos três anexos ela é de identificação, e o INV publicado foi rodado sem
+`-O`, então o artefato não muda; mas a garantia estava escrita sem a exceção. Agora as duas situações
+interrompem. Achados do revisor de modelos em `07d5995`.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio
