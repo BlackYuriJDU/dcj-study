@@ -207,7 +207,7 @@ em prosa, porque em prosa os rótulos podem trocar de lugar sem que nada quebre:
 
 Impressos por `scripts/poder.py` (saída em `resultados/poder.json`), poder-alvo 0,80, com quantis da
 **t** e poder pela **t não central** nos graus de liberdade do modelo — não pela normal, que na cauda
-de Bonferroni subestima o MDE em mais de 0,02 DP:
+de Bonferroni subestima o MDE em 0,019 DP no unilateral (0,833 contra 0,852):
 
 | Comparação | n | gl | MDE unilateral α 0,05 | Bonferroni 797 **unilateral** | Bonferroni 797 **bilateral** |
 |---|---|---|---|---|---|

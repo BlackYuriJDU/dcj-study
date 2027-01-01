@@ -8,7 +8,7 @@ si não está no artefato** — dela fica o selo, e é por ele que se confere. O
 diz o mesmo; se as duas cópias divergirem, `test_as_duas_copias_concordam_sobre_o_artefato` falha.
 
 ```
-sha256  5bd61b8d3bc401133d3a64683e6db22166cd5c3ecc03defb6bda8ece7c700b66  PRE_REGISTRO.md
+sha256  e5e5992bcdbb74a6df6bce6475fa4214b294f681f01a65d008d71e82ebc6df06  PRE_REGISTRO.md
 ```
 
 Qualquer desvio posterior vai para `EMENDAS.md`, datado, dizendo o que eu já sabia na hora.
@@ -16,7 +16,7 @@ Qualquer desvio posterior vai para `EMENDAS.md`, datado, dizendo o que eu já sa
 A ordem dos commits é a prova, não a disciplina: as ferramentas e o INV entraram primeiro (`5c42c73`),
 o plano em seguida (`5c5d2a8`), e só depois de ele estar na `main` a tabela pode ser lida.
 
-## Esta é a décima primeira redação
+## Esta é a décima segunda redação
 
 O plano foi congelado, empurrado e **revisado por dois revisores automáticos independentes antes do
 merge**. Cada redação anterior caiu por achado de revisão, e nenhuma por leitura de dado:
@@ -33,7 +33,8 @@ merge**. Cada redação anterior caiu por achado de revisão, e nenhuma por leit
 | 8ª | `c8be7bca7a9816af5cdbc70c4a5f92a7958b00fdb6664125115248cabced8af1` | a tabela de poder era **cota superior** apresentada como valor exato, na direção oposta à cota inferior declarada para `\|d\|` e o MDE; a regra de exclusão em DP tinha **uma cauda só**, divergindo do código; e a parada do §8 não precedia os outros três estados do veredito |
 | 9ª | `79cb89375cca5c2ec65d88c25b6df7f8bfe9d0b97c9eff0a82cbda2ae823ca40` | a glosa da regra de exclusão dizia "o IC90 inteiro acima da margem", o que é falso: a desigualdade prova que **uma ponta** cruza, e com `t_obs = 1,5` o IC90 [−0,027; 0,562] exclui equivalência cobrindo o zero |
 | 10ª | `77c52892301279c526955600b22d73385c2f752c3e0d40fe2faa72ca7d43fe36` | o exemplo novo do §5 dizia que o IC90 [0,062; 0,651] cobre o zero, e 0,062 > 0: era uma frase contradizendo os próprios números, no parágrafo escrito para corrigir uma frase contradizendo os próprios números |
-| 11ª | a de cima | — |
+| 11ª | `5bd61b8d3bc401133d3a64683e6db22166cd5c3ecc03defb6bda8ece7c700b66` | a varredura de todo decimal da prosa contra o código achou que "subestima o MDE em mais de 0,02 DP" era falso — a diferença é 0,0191 — e que três números do texto não tinham teste nenhum |
+| 12ª | a de cima | — |
 
 Tudo está registrado em [`../../CORRECOES.md`](../../CORRECOES.md).
 
@@ -42,6 +43,6 @@ fazê-la — o que muda são as contas de desenho e as declarações, não nada 
 isso cada correção entra como nova redação congelada, e não como emenda: o plano ainda não está na
 `main`. O `EMENDAS.md` passa a valer no instante em que estiver.
 
-Que o portão tenha disparado nas onze vezes é o resultado esperado: `test_o_plano_esta_congelado_por_sha256`
+Que o portão tenha disparado nas doze vezes é o resultado esperado: `test_o_plano_esta_congelado_por_sha256`
 falha a cada edição do plano, e é essa falha que obriga a decidir entre redação e emenda em vez de
 deixar a mudança passar.

@@ -790,6 +790,42 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 `::test_o_curso_da_doenca_no_camundongo_entra_com_numero` e
 `::test_bloqueios_da_camada_b_conferidos_na_fonte`.
 
+## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
+
+O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio
+comentário dele. Em vez de esperar, fiz a varredura que o erro 50 mostrou faltar: **todo número
+decimal da prosa do plano conferido contra o código e o artefato**. São 55; onze não tinham origem,
+dois por falso-positivo da varredura (sinal tipográfico e produto em vez de soma), e três eram reais.
+
+### 51. "Mais de 0,02 DP" era falso
+
+O §6 dizia que a aproximação normal "subestima o MDE em mais de 0,02 DP" na cauda de Bonferroni. A
+diferença real é **0,0191 DP** (0,833 pela normal contra 0,852 pelo t), que é **menos** de 0,02.
+Sobreafirmação por arredondamento para cima, do tipo que ninguém confere porque parece aproximação
+inocente. Agora o plano traz os três números e o teste recalcula a diferença.
+
+### 52. O `−8,35` do §10 vinha de cabeça
+
+Confere (`−10 + 1,6542 = −8,3458`), mas nenhum teste olhava para ele. Travado.
+
+### 53. A citação cruzada estava travada no braço de origem, não aqui
+
+O plano cita quatro números do braço de proteína — `+0,1214 DP` por alelo, IC `+0,0759` a `+0,1668`,
+PP.H4 `0,9795`. Eles estão protegidos por `tests/test_proteina_gal3st1.py`, **lá**. Aqui eram prosa:
+se aquele braço recalculasse, este texto ficaria desatualizado em silêncio. É o erro 50 atravessando
+diretórios. Agora um teste lê `proteina_gal3st1/resultados/resumo.json` e exige que os quatro ainda
+existam lá **e** apareçam aqui.
+
+### O que a varredura ensina
+
+Os guardas que eu vinha escrevendo protegiam os números que eu *sabia* que existiam. A varredura
+pergunta o contrário: quais números estão publicados sem que nada olhe para eles. Era a pergunta certa
+— achou um erro de conteúdo em dez minutos, depois de onze rodadas de revisão não o acharem. Ela fica
+como rotina deste braço, e o mesmo vale para qualquer relatório futuro: **a lista de números sem
+origem é um artefato, não um passo manual.**
+
+Décima segunda redação congelada, sha256 `e5e5992bcdbb74a6df6bce6475fa4214b294f681f01a65d008d71e82ebc6df06`.
+
 ## Quinquagésimo erro: o exemplo contradizia os próprios números (01/01/2027)
 
 O erro 43 reescreveu a glosa da regra de exclusão e acrescentou um exemplo: "com `t_obs = 2` o IC90 é

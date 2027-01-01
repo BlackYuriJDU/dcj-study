@@ -81,6 +81,22 @@ def _poder_simulado(tc, gl, ncp, lados, n=200_000, semente=20270101):
 
 # ---------------------------------------------------------------- congelamento
 
+def test_a_citacao_do_braco_de_proteina_bate_com_o_artefato_daquele_braco():
+    """Número citado de outro braço é cópia: se lá mudar, aqui tem de quebrar.
+
+    Os quatro valores do pQTL vinham de `proteina_gal3st1` e estavam travados só no
+    teste daquele braço. O plano os cita em prosa, então mudar lá deixava este texto
+    desatualizado em silêncio — a mesma classe do erro 50, atravessando diretórios.
+    """
+    resumo = json.loads(
+        (A.parent / "proteina_gal3st1" / "resultados" / "resumo.json").read_text(encoding="utf-8")
+    )
+    achatado = json.dumps(resumo, ensure_ascii=False)
+    for valor in ("0.1214", "0.0759", "0.1668", "0.9795"):
+        assert valor in achatado, f"{valor} sumiu do artefato do braço de proteína"
+        assert valor.replace(".", ",") in CORRIDO, f"o plano não cita mais {valor}"
+
+
 def test_o_plano_esta_congelado_por_sha256():
     """Plano antes do dado: o selo é o que prova, e ele tem de bater."""
     congelamento = (A / "CONGELAMENTO.md").read_text(encoding="utf-8")
@@ -362,6 +378,23 @@ def test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto(poder):
         r"(?:abs\(|\|)\s*t_obs\s*\+\s*t_cri\w*\s*(?:\)|\|)"
         r"|(?:abs\(|\|)\s*t_cri\w*\s*\+\s*t_obs\s*(?:\)|\|)"
     )
+    # A varredura de todo decimal da prosa contra o código achou três buracos. Primeiro:
+    # "subestima o MDE em mais de 0,02 DP" — a diferença real é 0,0191, que é MENOS de 0,02.
+    from scipy import stats as _st
+    normal = (_st.norm.isf(0.05 / PD.ENSAIOS) + _st.norm.isf(0.20)) * PD.fator(126, 42)
+    exato = PD.mde(126, 42, 0.05 / PD.ENSAIOS, 1)
+    assert (f"subestima o MDE em {_br(exato - normal, 3)} DP no unilateral "
+            f"({_br(normal, 3)} contra {_br(exato, 3)})") in CORRIDO, (
+        f"a diferença normal×t é {exato - normal:.4f}, não o que o plano diz"
+    )
+
+    # Segundo: o `−8,35` do §10 vinha de cabeça.
+    tc_10 = PD._t_critico(0.05, 1, PD._gl(126, 42))
+    menos = chr(8722)   # o plano usa o sinal tipográfico, não o hífen do _br
+    esperado = (f"`t_obs = {menos}10` dá `{_br(-10 + tc_10, 2).replace('-', menos)} < "
+                f"{_br(PD.limiar_tost(0.05, 1, PD._gl(126, 42)), 2)}`")
+    assert esperado in CORRIDO, f"o plano não traz o recalculado: {esperado!r}"
+
     # O exemplo em prosa do §5 não era calculado por código, e eu publiquei um IC90 que
     # não cobria o zero dizendo que cobria. Agora o par é recalculado e casado no texto.
     t_ex = 1.5
