@@ -128,9 +128,9 @@ efeito, IC, MDE, TOST), `RELATORIO.md`, segunda rota no teste a partir de log2FC
 do plano → `EMENDAS.md` datado.
 
 ### Passo 2 — PR D, auditoria do in vivo *(dias · independente dos outros, pode ir a qualquer momento)*
-`research/camundongo_stx6/`: quatro rotas sobre a Tabela 1 de Hill 2025 — OR bruta (reproduz
+`research/camundongo_stx6/`: cinco rotas sobre a Tabela 1 de Hill 2025 — OR bruta (reproduz
 2,19), logística binária genótipo+dose (reproduz P = 0,0500), Mantel-Haenszel (3,0), exato
-condicional e Firth — mais a nota da ambiguidade da DL50. Rótulos **reprodução** +
+condicional, e Firth — mais a nota da ambiguidade da DL50. Rótulos **reprodução** +
 **descritivo**. Não cego, e isso se declara.
 
 ### Passo 3 — PR E, o limite humano da duração *(1–2 semanas · maior valor)*

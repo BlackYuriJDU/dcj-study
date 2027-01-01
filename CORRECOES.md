@@ -982,6 +982,11 @@ anexos estavam lá e o teste confere as contagens. Achado do revisor de modelos.
 A entrada "Não procede: a regra de exclusão em DP" dava 2,4968 (o do TOST invariante) como limiar da
 exclusão em DP, que é 2,4976. A correção está anotada lá, sem apagar o texto. Achado do revisor de modelos.
 
+### 86. "Quatro rotas" e cinco na lista
+
+O Passo 2 da `ESCADA.md` anunciava quatro rotas e enumerava cinco (bruta, logística, Mantel-Haenszel, exato
+condicional e Firth). Achado do revisor de modelos.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

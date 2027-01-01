@@ -77,6 +77,13 @@ def test_mde_da_camada_a_bate_por_outro_caminho(saida):
     assert "Os MDE são **cota inferior**" in CORRIDO
 
 
+def test_o_passo_2_da_escada_conta_as_rotas_que_lista():
+    escada = " ".join((A / "ESCADA.md").read_text(encoding="utf-8").split())
+    lista = re.search(r"(\w+) rotas sobre a Tabela 1 de Hill 2025 — (.*?) —", escada)
+    rotas = [r for r in re.split(r", (?:e )?(?=[A-Zl]|exato)", re.sub(r"\([^)]*\)", "", lista[2])) if r]
+    assert (lista[1], len(rotas)) == ("cinco", 5), rotas
+
+
 def test_797_sao_ensaios_e_nao_proteinas():
     """Erro 82: a unidade corrigida no plano não tinha chegado às outras cópias."""
     for arquivo in (A / "PROGRAMA.md", A / "ARTE_PREVIA.md", A / "ESCADA.md", RAIZ / "CHANGELOG.md"):
