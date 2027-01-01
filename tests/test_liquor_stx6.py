@@ -1393,6 +1393,17 @@ CLAUSULAS_DE_DECISAO = (
 )
 
 
+def test_os_dois_limiares_nao_se_confundem():
+    """Erro 85: 2,4968 é o do TOST invariante; 2,4976 é o da margem fixa publicada, 0,445 DP."""
+    invariante = PD.limiar_tost(0.05, 1, 164)
+    fixo = 0.445 / PD.fator(126, 42)
+    assert (_br(invariante, 4), _br(fixo, 4), _br(fixo - invariante, 4)) == ("2,4968", "2,4976", "0,0008")
+    assert _br(PD.mde(126, 42, 0.05, 1), 4) == "0,4449"
+    correcoes = " ".join((RAIZ / "CORRECOES.md").read_text(encoding="utf-8").replace("\n>", " ").split())
+    assert ("2,4968 é o do TOST invariante; o da exclusão contra a margem fixa publicada, 0,445 DP, "
+            "é 2,4976. Diferem em 0,0008 porque 0,445 é 0,4449 arredondado") in correcoes
+
+
 def test_as_clausulas_de_decisao_do_plano_estao_inteiras():
     """O que o PR de execução vai obedecer tem de estar escrito como foi decidido."""
     limpo = " ".join(re.sub(r"(?m)^>\s?", "", PLANO).replace("*", "").split()).lower()

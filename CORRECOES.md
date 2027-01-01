@@ -977,6 +977,11 @@ Se o `FONTES.tsv` perdesse o painel e o diferencial, `estrutura.py` comparava `N
 os dois conjuntos coincidem. Agora a falta de um anexo interrompe. O artefato publicado não muda: os três
 anexos estavam lá e o teste confere as contagens. Achado do revisor de modelos.
 
+### 85. Uma entrada deste arquivo confundia dois limiares
+
+A entrada "Não procede: a regra de exclusão em DP" dava 2,4968 (o do TOST invariante) como limiar da
+exclusão em DP, que é 2,4976. A correção está anotada lá, sem apagar o texto. Achado do revisor de modelos.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio
@@ -1325,6 +1330,10 @@ contradição entre os parágrafos. A correção sugerida pelo revisor,
 `(t_obs + t_crit) · sqrt(1/n1+1/n2) · fator(0)`, contaria o fator **duas vezes** (daria 0,0525). A
 segunda metade da sugestão dele, porém, concorda com o texto: o limiar de exclusão é
 `t_obs + t_crit ≥ 2,4968`, e `0,445 / fator(0) = 2,4976`.
+
+> **Correção desta entrada (erro 85):** são **dois** limiares, e aqui um passou pelo outro. 2,4968 é o do
+> TOST invariante; o da exclusão contra a margem fixa publicada, 0,445 DP, é 2,4976. Diferem em 0,0008 porque
+> 0,445 é 0,4449 arredondado. A conclusão da entrada não muda: o texto não mistura unidades.
 
 Sétima redação congelada, sha256 `0462d544f0ecb1da7182de384f0adbb38abe112fcfac195b61c923fe00eaf9ea`.
 

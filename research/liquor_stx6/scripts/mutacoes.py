@@ -198,6 +198,8 @@ MUTACOES = [
     ("test_nenhuma_copia_atribui_causa_a_falha_do_controle_positivo", PLANO,
      "**nada mais é interpretado** — e o critério, sozinho, não diz por quê:",
      "**nada mais é interpretado**, porque a extração está errada:"),
+    ("test_os_dois_limiares_nao_se_confundem", "CORRECOES.md",
+     "2,4968 é o do\n> TOST invariante", "2,4976 é o do\n> TOST invariante"),
     # --- estrutura dos anexos e cegueira do código
     ("test_a_aritmetica_dos_828_ensaios_fecha", ARTEFATO, '"Neurology": 90', '"Neurology": 91'),
     ("test_o_inv_confere_a_estrutura_dos_anexos", ARTEFATO, '"VV2 vs CTRL": 797', '"VV2 vs CTRL": 796'),
