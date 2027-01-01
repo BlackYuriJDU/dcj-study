@@ -1129,6 +1129,13 @@ função ignorava a reprovação e lia o desfecho: `t_obs = −2` saía "efeito 
 nenhum ela também lia, contra o §8. Agora `np.False_` para o braço e qualquer coisa que não seja verdadeiro ou
 falso levanta. O plano não mudou; o código é que não o cumpria. Achado do revisor sem contexto em `54d26f8`.
 
+### 107. Cinco contas erradas passavam pelos testes do veredito
+
+Os testes usavam `t_obs` longe dos cortes. Trocar o `t` unilateral pelo bilateral nos estados positivo e contrário,
+usar IC95 ou IC80 na margem fixa, ou elevar a inflação ao quadrado em `d_de_p` não reprovava nada que testasse a
+conta. As contas publicadas estavam certas. Agora cada decisão é testada a 0,001 do corte, calculado pelo scipy, e
+`d_de_p` por igualdade. Achado do revisor sem contexto em `54d26f8`.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

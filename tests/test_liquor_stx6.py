@@ -673,6 +673,28 @@ def test_a_margem_fixa_exclui_nos_dois_lados(poder):
     assert PD.equivalencia_a_margem_fixa(0.0, n1, n2, 0.445) == "indeterminada"
 
 
+def test_as_decisoes_mudam_exatamente_na_fronteira():
+    """Erro 107: os testes só olhavam longe da fronteira, e cinco contas erradas passavam.
+
+    `t` bilateral no veredito, IC95 ou IC80 na margem fixa e inflação ao quadrado em `d_de_p` não
+    mudam nada em t_obs = ±2, ±3 e ±10. Aqui os cortes vêm do scipy, não do script.
+    """
+    n1, n2, gl = 126, 42, 164
+    tc, f0 = float(stats.t.isf(0.05, gl)), sqrt(1 / n1 + 1 / n2)
+    previsto, contrario = "efeito na direcao prevista", "efeito na direcao contraria"
+    for t_obs, estado in ((tc + 1e-3, previsto), (tc - 1e-3, "indeterminado"),
+                          (-tc - 1e-3, contrario), (-tc + 1e-3, "indeterminado")):
+        assert PD.veredito(t_obs, n1, n2, percentil=95, controle_positivo=True) == estado, t_obs
+    corte = 0.445 / f0 - tc
+    for t_obs, estado in ((corte + 1e-3, "excluida"), (corte - 1e-3, "indeterminada")):
+        for sinal in (1, -1):
+            assert PD.equivalencia_a_margem_fixa(sinal * t_obs, n1, n2, 0.445) == estado, sinal * t_obs
+    for p in (0.5, 0.05, 0.01, 1e-5):
+        for r2g in (0.0, 0.05, 0.10, 0.20, 0.50):
+            esperado = float(stats.t.isf(p / 2, gl)) * f0 / sqrt(1 - r2g)
+            assert PD.d_de_p(p, n1, n2, r2g) == pytest.approx(esperado, rel=1e-9), (p, r2g)
+
+
 # ------------------------------------------------ a regra do TOST, lida como expressão
 #
 # Erro 55 (E1): o guarda anterior apagava parênteses e casava texto, e com isso
