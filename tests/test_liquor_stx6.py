@@ -599,16 +599,22 @@ def test_nenhuma_copia_atribui_causa_a_falha_do_controle_positivo():
                    "está errado é a minha extração"):
         assert errada not in CORRIDO, f"o plano voltou a presumir a causa: {errada}"
     assert "sem presumir a causa" in CORRIDO
-    # Erro 69: a atribuição voltava com outras palavras. A frase certa é exigida inteira, e
-    # nenhuma conjunção causal pode ligar a parada à extração ou ao sinal do beta.
     assert ("**nada mais é interpretado** — e o critério, sozinho, não diz por quê: segue-se o "
             "procedimento de investigação") in CORRIDO
-    # Erro 97: e isto só olhava o plano, apesar do nome do teste.
+    # Erros 69, 97 e 101: procurar o conectivo ("porque", "deve-se a", "explica") deixa sempre um de
+    # fora. Fecha-se pelo objeto: só estas três frases, todas do plano, falam da extração ou do sinal.
+    aprovadas = (
+        "falha sem que extração, sinal ou biologia estejam errados, porque q e percentil também dependem de poder",
+        "até investigar extração, sinal do beta, detectabilidade e poder — nesta ordem, e sem presumir a causa",
+        "(extração, sinal do beta, detectabilidade, poder), sem presumir a causa")
     for arquivo in COPIAS_DA_CEGUEIRA:
         texto = " ".join((RAIZ / arquivo).read_text(encoding="utf-8").split())
-        causal = re.search(r"(?:porque|pois|já que|significa que|sinal de que|quer dizer que)"
-                           r"[^.]{0,60}(?:extração|sinal do beta)", texto, re.I)
-        assert causal is None, f"{arquivo} presume a causa: {causal.group(0)!r}"
+        if arquivo.endswith("PRE_REGISTRO.md"):
+            for frase in aprovadas:
+                assert texto.count(frase) == 1, frase
+                texto = texto.replace(frase, " ")
+        fora = re.search(r".{0,60}(?:\bextraç(?:ão|ões)\b|\bsinal do beta\b).{0,60}", texto, re.I)
+        assert fora is None, f"{arquivo} fala da extração ou do sinal fora das frases aprovadas: {fora.group(0)!r}"
 
 
 def test_a_margem_fixa_exclui_nos_dois_lados(poder):

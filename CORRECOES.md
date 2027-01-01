@@ -1092,6 +1092,12 @@ porque os argumentos eram apagados. Testando variantes, a falha era maior: `… 
 passavam. Agora só duas chamadas com argumento são aceitas, e qualquer sobra que não seja pontuação reprova.
 Nenhuma cópia trazia regra errada. Achado do revisor de modelos em `c182d0a`.
 
+### 101. A atribuição causal era procurada por seis conectivos
+
+"A falha deve-se à extração" e "a extração errada explica a parada" passavam. Agora o guarda fecha pelo objeto:
+nas cinco cópias, só as três frases aprovadas do plano podem falar da extração ou do sinal do beta. Achado do
+revisor de modelos em `c182d0a`.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio
