@@ -1098,6 +1098,12 @@ Nenhuma cópia trazia regra errada. Achado do revisor de modelos em `c182d0a`.
 nas cinco cópias, só as três frases aprovadas do plano podem falar da extração ou do sinal do beta. Achado do
 revisor de modelos em `c182d0a`.
 
+### 102. O selo da exposição não alcançava o `CHANGELOG.md`
+
+O erro 96 achou ali uma das frases falsas, e o selo do erro 98 cobria só as cinco cópias. Agora cobre também as
+entradas do `CHANGELOG.md` que falam deste dado. Não cobre o arquivo inteiro, que muda em todo PR: uma entrada
+que não cite a camada, o artigo, os anexos nem o desfecho fica de fora. Achado do revisor de modelos em `c182d0a`.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

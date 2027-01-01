@@ -100,6 +100,9 @@ MUTACOES = [
      "O risco que matava esta camada não se realizou. Nenhuma célula de desfecho foi extraída."),
     ("test_a_exposicao_parcial_esta_declarada_em_todas_as_copias", ARTE,
      "Nenhum valor da sintaxina-16 foi lido.", "Nenhum dos números de resultado chegou até nós."),
+    ("test_a_exposicao_parcial_esta_declarada_em_todas_as_copias", "CHANGELOG.md",
+     "- **INV da Camada A rodado antes", "- Nenhum anexo de desfecho foi aberto antes do plano.\n"
+     "- **INV da Camada A rodado antes"),
     ("test_a_exposicao_parcial_esta_declarada_em_todas_as_copias", SELO,
      "Tudo está registrado em", "Nenhuma célula de desfecho foi vista. Tudo está registrado em"),
     ("test_a_exposicao_parcial_esta_declarada_em_todas_as_copias", ARTE,

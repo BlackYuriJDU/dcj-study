@@ -355,7 +355,8 @@ def test_a_exposicao_parcial_esta_declarada_em_todas_as_copias():
     # Erro 98: toda lista de palavras deixa passar uma ("nenhuma célula foi extraída"). A garantia
     # fechada é o selo de cada cópia; os testes acima só dizem melhor o que está errado.
     atual = EX.retrato()
-    assert len(COPIAS_DA_CEGUEIRA) == len(atual["sha256"]) == 5
+    assert set(atual["sha256"]) == {*COPIAS_DA_CEGUEIRA, "CHANGELOG.md"} and len(COPIAS_DA_CEGUEIRA) == 5
+    assert "Nenhum valor dela foi lido" in " ".join(atual["frases"]["CHANGELOG.md"])
     assert aprovadas == atual, ("releia contra o §2 do plano e rode scripts/exposicao.py --aprova:\n"
                                 + "\n".join(EX.mudancas(aprovadas, atual)))
 
