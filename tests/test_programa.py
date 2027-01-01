@@ -39,27 +39,42 @@ def test_entradas_do_camundongo_conferem_com_o_sha256():
 
 
 def test_mde_da_camada_a_bate_por_outro_caminho(saida):
-    """Menor efeito detectável com poder 80%, recalculado com scipy."""
+    """Os números da Camada A são os do plano congelado, e fecham pela t não central.
+
+    Erro 81: este teste recalculava pela NORMAL e exigia 0,44 e 0,86 DP no texto, enquanto o
+    plano, no mesmo repositório, publicava 0,445 e 0,885. Travava o valor já corrigido.
+    """
     a = saida["camada_a_liquor"]
-    assert a["proteinas_no_painel"] == 797
+    plano = json.loads((RAIZ / a["fonte"]).read_text(encoding="utf-8"))
+    assert a["ensaios_no_painel"] == plano["ensaios_no_painel"] == 797
+    assert a["proteinas_distintas_no_painel"] == plano["proteinas_distintas_no_painel"] == 796
     assert sum(a["grupos"].values()) == 168 and a["casos"] == 126 and a["grupos"]["CTRL"] == 42
     assert set(a["grupos"]) == {"MM(V)1", "VV2", "MV2K", "CTRL"}
+    assert len(a["linhas"]) == 3
     for L in a["linhas"]:
-        base = sqrt(1 / L["n1"] + 1 / L["n2"])
-        uni = (stats.norm.ppf(0.95) + stats.norm.ppf(0.8)) * base
-        bonf = (stats.norm.ppf(1 - 0.05 / 797 / 2) + stats.norm.ppf(0.8)) * base
-        assert L["mde_unilateral_0_05"] == pytest.approx(uni, abs=5e-4)
-        assert L["mde_bonferroni_797"] == pytest.approx(bonf, abs=5e-4)
-        # A tabela do PROGRAMA.md traz os dois valores, com duas casas e vírgula.
-        assert f"| **{_br(uni, 2)} DP** | {_br(bonf, 2)} DP |" in CORRIDO, L["comparacao"]
+        gl, base = L["n1"] + L["n2"] - 4, sqrt(1 / L["n1"] + 1 / L["n2"])
+        assert L["graus_de_liberdade"] == gl
+        # No MDE publicado, a t não central tem de dar 80% de poder (três casas de arredondamento).
+        for campo, alfa in (("mde_unilateral_0_05", 0.05),
+                            ("mde_bonferroni_797_unilateral", 0.05 / 797),
+                            ("mde_bonferroni_797_bilateral", 0.05 / 797 / 2)):
+            tc = stats.t.isf(alfa, gl)
+            abaixo, acima = (stats.nct.sf(tc, gl, (L[campo] + e) / base) for e in (-6e-4, 6e-4))
+            assert abaixo < 0.80 < acima, (L["comparacao"], campo)
+        linha = (f"| {L['n1']} + {L['n2']} | **{_br(L['mde_unilateral_0_05'], 3)} DP** | "
+                 f"{_br(L['mde_bonferroni_797_unilateral'], 3)} DP | "
+                 f"{_br(L['mde_bonferroni_797_bilateral'], 3)} DP |")
+        assert f"| {L['comparacao']} {linha}".lower() in CORRIDO.lower(), linha
     poder = a["poder_se_o_efeito_for"]
     for d, p in poder.items():
-        esperado = 1 - stats.norm.cdf(stats.norm.ppf(0.95) - float(d) / sqrt(1 / 126 + 1 / 42))
-        assert p == pytest.approx(esperado, abs=5e-3)
-    assert (f"{_br(poder['0.2'], 2)} para 0,2 DP; **{_br(poder['0.3'], 2)} para 0,3 DP**;"
-            f" {_br(poder['0.4'], 2)} para 0,4 DP; {_br(poder['0.5'], 2)} para 0,5 DP") in CORRIDO
+        esperado = stats.nct.sf(stats.t.isf(0.05, 164), 164, float(d) / sqrt(1 / 126 + 1 / 42))
+        assert p == pytest.approx(esperado, abs=6e-4), d
+    pct = {d: f"{p * 100:.0f}%" for d, p in poder.items()}
+    assert (f"{pct['0.2']} para 0,2 DP; **{pct['0.3']} para 0,3 DP**; {pct['0.4']} para 0,4 DP; "
+            f"{pct['0.5']} para 0,5 DP") in CORRIDO
     # Um nulo com esse poder não exclui nada, e o texto tem de dizer isso.
     assert poder["0.3"] < 0.6 and "não exclui nada" in CORRIDO
+    assert "Os MDE são **cota inferior**" in CORRIDO
 
 
 def test_taxa_de_ataque_do_camundongo(saida):

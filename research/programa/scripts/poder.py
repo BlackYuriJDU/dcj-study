@@ -23,10 +23,8 @@ DADOS = AQUI.parent / "dados"
 SAIDA = AQUI.parent / "resultados" / "poder.json"
 N = NormalDist()
 
-# Desenho de Mammana 2025 (doi:10.1186/s40478-025-02168-9): 42 MM(V)1, 42 VV2,
-# 42 MV2K e 42 controles; 797 proteínas por amostra, 7 comparações na tabela S3.
-PROTEINAS = 797
-GRUPOS = {"MM(V)1": 42, "VV2": 42, "MV2K": 42, "CTRL": 42}
+# Camada A: o desenho e o poder são os do plano congelado, lidos e não recalculados.
+PLANO_A = AQUI.parents[1] / "liquor_stx6" / "resultados" / "poder.json"
 PODER_ALVO = 0.80
 
 # O que Hill 2025 publica na própria tabela 1 e no texto, para comparar rota a rota.
@@ -39,38 +37,29 @@ PUBLICADO = {
 }
 
 
-def mde(n1, n2, alfa, lados, poder=PODER_ALVO):
-    """Menor diferença de médias, em desvios-padrão, detectável com o poder pedido."""
-    z = N.inv_cdf(1 - alfa / lados) + N.inv_cdf(poder)
-    return z * (1 / n1 + 1 / n2) ** 0.5
-
-
-def poder_para(n1, n2, d, alfa, lados):
-    """Poder de ver uma diferença de d desvios-padrão com esses tamanhos."""
-    return 1 - N.cdf(N.inv_cdf(1 - alfa / lados) - d / (1 / n1 + 1 / n2) ** 0.5)
-
-
 def camada_a():
-    """O que a proteômica de líquor de Mammana 2025 conseguiria ver na sintaxina-6."""
-    casos = GRUPOS["MM(V)1"] + GRUPOS["VV2"] + GRUPOS["MV2K"]
-    ctrl = GRUPOS["CTRL"]
-    linhas = []
-    for nome, n1, n2 in (("sCJD vs controles", casos, ctrl),
-                         ("um subtipo vs controles", GRUPOS["VV2"], ctrl),
-                         ("subtipo vs subtipo", GRUPOS["VV2"], GRUPOS["MV2K"])):
-        linhas.append({
-            "comparacao": nome, "n1": n1, "n2": n2,
-            # Uma proteína declarada de antemão, com direção prevista: unilateral, sem correção.
-            "mde_unilateral_0_05": round(mde(n1, n2, 0.05, 1), 3),
-            # Se alguém exigir a correção pelas 797 do painel, bilateral.
-            "mde_bonferroni_797": round(mde(n1, n2, 0.05 / PROTEINAS, 2), 3),
-        })
+    """O que a proteômica de líquor de Mammana 2025 conseguiria ver na sintaxina-6.
+
+    Os números vêm do artefato do plano congelado, `../../liquor_stx6/resultados/poder.json`.
+    Este script os recalculava pela normal, e as duas cópias públicas do mesmo desenho
+    divergiam (erro 81 do `CORRECOES.md`): agora há uma conta só.
+    """
+    plano = json.loads(PLANO_A.read_text(encoding="utf-8"))
+    campos = ("n1", "n2", "graus_de_liberdade", "mde_unilateral_0_05",
+              "mde_bonferroni_797_unilateral", "mde_bonferroni_797_bilateral")
+    por_nome = {L["comparacao"]: L for L in plano["linhas"]}
     return {
-        "proteinas_no_painel": PROTEINAS, "grupos": GRUPOS, "casos": casos,
-        "comparacoes_na_tabela": 7, "poder_alvo": PODER_ALVO, "linhas": linhas,
-        "poder_se_o_efeito_for": {
-            str(d): round(poder_para(casos, ctrl, d, 0.05, 1), 2) for d in (0.2, 0.3, 0.4, 0.5)
-        },
+        "fonte": "research/liquor_stx6/resultados/poder.json",
+        "ensaios_no_painel": plano["ensaios_no_painel"],
+        "proteinas_distintas_no_painel": plano["proteinas_distintas_no_painel"],
+        "grupos": plano["grupos"], "casos": plano["casos"],
+        "comparacoes_na_tabela": plano["comparacoes_na_tabela"], "poder_alvo": plano["poder_alvo"],
+        "linhas": [{"comparacao": nome} | {c: por_nome[no_plano][c] for c in campos}
+                   for nome, no_plano in (("sCJD vs controles", "sCJD vs CTRL (primário)"),
+                                          ("um subtipo vs controles", "VV2 vs CTRL"),
+                                          ("subtipo vs subtipo", "MV2K vs VV2"))],
+        "poder_se_o_efeito_for": {d: plano["poder_no_primario_se_o_efeito_for"][d]
+                                  for d in ("0.2", "0.3", "0.4", "0.5")},
     }
 
 
@@ -547,8 +536,8 @@ def main():
     SAIDA.write_text(json.dumps(saida, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     a, c = saida["camada_a_liquor"], saida["camada_c_camundongo"]
     for L in a["linhas"]:
-        print(f"{L['comparacao']:24s} n={L['n1']}+{L['n2']}  MDE {L['mde_unilateral_0_05']:.2f} DP"
-              f"  (Bonferroni 797: {L['mde_bonferroni_797']:.2f})")
+        print(f"{L['comparacao']:24s} n={L['n1']}+{L['n2']}  MDE {L['mde_unilateral_0_05']:.3f} DP"
+              f"  (Bonferroni 797 bilateral: {L['mde_bonferroni_797_bilateral']:.3f})")
     print("poder por tamanho de efeito:", a["poder_se_o_efeito_for"])
     print(f"camundongo: {c['agregado_wt']} contra {c['agregado_ko']}")
     print(f"  OR bruta {c['or_agregada']} IC Woolf {c['ic95_bruta_woolf']} perfil {c['ic95_bruta_perfil']}"

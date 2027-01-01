@@ -79,16 +79,18 @@ camada é dizer isso com número, não encontrar um sinal.
 em doentes), α = 0,05 unilateral, sem correção por 797 testes. O contraste primário é sCJD contra
 controles; os subtipos são secundários e declarados como tal.
 
-**O que o desenho enxerga** (`poder.py`, poder de 80%):
+**O que o desenho enxerga** (os números são os do plano congelado,
+[`../liquor_stx6/PRE_REGISTRO.md`](../liquor_stx6/PRE_REGISTRO.md) §6; poder de 80%). Os MDE são **cota
+inferior**, porque o artigo não publica o quanto idade e sexo diferem entre os grupos:
 
-| Comparação | n | MDE, unilateral 0,05 | MDE se exigirem Bonferroni 797 |
-|---|---|---|---|
-| sCJD vs controles | 126 + 42 | **0,44 DP** | 0,86 DP |
-| Um subtipo vs controles | 42 + 42 | **0,54 DP** | 1,06 DP |
-| Subtipo vs subtipo | 42 + 42 | **0,54 DP** | 1,06 DP |
+| Comparação | n | MDE, unilateral 0,05 | Bonferroni 797 unilateral | Bonferroni 797 bilateral |
+|---|---|---|---|---|
+| sCJD vs controles | 126 + 42 | **0,445 DP** | 0,852 DP | 0,885 DP |
+| Um subtipo vs controles | 42 + 42 | **0,547 DP** | 1,070 DP | 1,113 DP |
+| Subtipo vs subtipo | 42 + 42 | **0,547 DP** | 1,070 DP | 1,113 DP |
 
-Poder para efeitos menores, no contraste primário: 0,30 para 0,2 DP; **0,52 para 0,3 DP**; 0,73 para
-0,4 DP; 0,88 para 0,5 DP. **Um nulo aqui não exclui nada**, e isso entra no plano antes do resultado.
+Poder para efeitos menores, no contraste primário, no melhor caso: 30% para 0,2 DP; **51% para 0,3 DP**;
+72% para 0,4 DP; 88% para 0,5 DP. **Um nulo aqui não exclui nada**, e isso entra no plano antes do resultado.
 
 **O confundidor que pode anular a leitura de subtipo.** O tempo entre o início dos sintomas e a
 punção difere muito entre os grupos (mediana 1,1 mês no MM(V)1 contra 8,0 no MV2K). Qualquer proteína

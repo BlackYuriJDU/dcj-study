@@ -950,6 +950,14 @@ Casava os resultados pela posição: reordenar a lista trocaria os rótulos sem 
 "não se aplica" três linhas que dava para medir, com uma legenda que não explicava por quê. Agora cada
 resultado leva a identidade da mutação, e as três são medidas. Achado pelo CodeRabbit.
 
+### 81. Duas cópias públicas do mesmo desenho com números diferentes
+
+O `PROGRAMA.md` ainda publicava os efeitos mínimos e o poder pela aproximação **normal** (0,44 e 0,86 DP no
+primário; 1,06 nos subtipos; poder 0,52 para 0,3 DP), que o erro dos quantis já tinha derrubado no plano
+(0,445, 0,885 e 1,113; 51%). `tests/test_programa.py` exigia os valores velhos, então as duas suítes ficavam
+verdes juntas. Agora o programa **lê** o artefato do plano, e o teste confere pela t não central. Achado de
+severidade alta do revisor de modelos, apontado pelos dois.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

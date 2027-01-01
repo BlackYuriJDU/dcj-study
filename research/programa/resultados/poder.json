@@ -1,6 +1,8 @@
 {
   "camada_a_liquor": {
-    "proteinas_no_painel": 797,
+    "fonte": "research/liquor_stx6/resultados/poder.json",
+    "ensaios_no_painel": 797,
+    "proteinas_distintas_no_painel": 796,
     "grupos": {
       "MM(V)1": 42,
       "VV2": 42,
@@ -15,29 +17,35 @@
         "comparacao": "sCJD vs controles",
         "n1": 126,
         "n2": 42,
-        "mde_unilateral_0_05": 0.443,
-        "mde_bonferroni_797": 0.863
+        "graus_de_liberdade": 164,
+        "mde_unilateral_0_05": 0.445,
+        "mde_bonferroni_797_unilateral": 0.852,
+        "mde_bonferroni_797_bilateral": 0.885
       },
       {
         "comparacao": "um subtipo vs controles",
         "n1": 42,
         "n2": 42,
-        "mde_unilateral_0_05": 0.543,
-        "mde_bonferroni_797": 1.057
+        "graus_de_liberdade": 80,
+        "mde_unilateral_0_05": 0.547,
+        "mde_bonferroni_797_unilateral": 1.07,
+        "mde_bonferroni_797_bilateral": 1.113
       },
       {
         "comparacao": "subtipo vs subtipo",
         "n1": 42,
         "n2": 42,
-        "mde_unilateral_0_05": 0.543,
-        "mde_bonferroni_797": 1.057
+        "graus_de_liberdade": 80,
+        "mde_unilateral_0_05": 0.547,
+        "mde_bonferroni_797_unilateral": 1.07,
+        "mde_bonferroni_797_bilateral": 1.113
       }
     ],
     "poder_se_o_efeito_for": {
-      "0.2": 0.3,
-      "0.3": 0.52,
-      "0.4": 0.73,
-      "0.5": 0.88
+      "0.2": 0.299,
+      "0.3": 0.513,
+      "0.4": 0.723,
+      "0.5": 0.875
     }
   },
   "camada_c_camundongo": {
