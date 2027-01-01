@@ -987,6 +987,12 @@ exclusão em DP, que é 2,4976. A correção está anotada lá, sem apagar o tex
 O Passo 2 da `ESCADA.md` anunciava quatro rotas e enumerava cinco (bruta, logística, Mantel-Haenszel, exato
 condicional e Firth). Achado do revisor de modelos.
 
+### 87. "Nenhum valor dela foi lido", sem dizer de quem
+
+No `PROGRAMA.md` a frase se referia à sintaxina-6, mas lia-se como "da tabela", que é falso desde o erro 54; e
+um teste a exigia, com o comentário "Camada A continua cega". A frase agora nomeia a proteína. Achado do
+revisor de modelos.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

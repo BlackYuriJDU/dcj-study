@@ -47,7 +47,7 @@ pessoas sem príon (+0,121 DP; PP.H4 0,980). Nunca se perguntou se *a doença* a
 contribuição igual —, [doi:10.1186/s40478-025-02168-9](https://doi.org/10.1186/s40478-025-02168-9):
 797 ensaios (796 proteínas distintas) por Olink no líquor de 42 MM(V)1, 42 VV2, 42 MV2K e 42 controles. Sete comparações na
 tabela suplementar 3, pública. **A sintaxina-6 está no painel** (Cell Regulation), com uma linha em
-cada comparação, e nenhum valor dela foi lido. De três outras proteínas,
+cada comparação, e nenhum valor da sintaxina-6 foi lido. De três outras proteínas,
 12 células de desfecho foram vistas por acidente, e isso está declarado no plano (`CORRECOES.md`, erro 54).
 
 **O INV foi rodado antes de congelar o plano** (`ARTE_PREVIA.md` §5.1): a tabela suplementar 3 traz

@@ -142,8 +142,11 @@ def test_taxa_de_ataque_do_camundongo(saida):
 def test_o_programa_nao_se_passa_por_pre_registro():
     assert "**Isto não é um pré-registro.**" in CORRIDO
     assert "publicado na `main` antes** de o dado ser lido" in CORRIDO
-    # Camada A continua cega; camada C não, e o texto declara as duas coisas.
-    assert "nenhum valor dela foi lido" in CORRIDO
+    # Camada A: exposição parcial declarada (erros 54 e 87). "Nenhum valor dela", sem dizer de
+    # quem, lê-se como "da tabela", que é falso. Camada C não é cega.
+    assert "nenhum valor da sintaxina-6 foi lido" in CORRIDO
+    assert "nenhum valor dela foi lido" not in CORRIDO.lower()
+    assert "12 células de desfecho foram vistas por acidente" in CORRIDO
     assert "Declaração de cegueira" in CORRIDO and "Eu **já li** essa tabela" in CORRIDO
 
 
