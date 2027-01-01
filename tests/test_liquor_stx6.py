@@ -320,9 +320,19 @@ def test_a_exposicao_parcial_esta_declarada_em_todas_as_copias():
                    "06:02 UTC", "exposição parcial declarada", "era falso"):
         assert pedaco in sec2, f"o §2 não declara a exposição: falta {pedaco!r}"
     exposicao = sec2.split("**Li por acidente")[1].split("**O que o código garante")[0]
-    assert not re.search(r"\d+[.,]\d{2,}", exposicao.replace("0,05", "")), (
-        "o §2 transcreveu um valor: a declaração diz o que foi visto, não quanto"
-    )
+    # Erro 83: só decimal com duas casas era barrado, e "0,05" era liberado em qualquer lugar.
+    # Agora sai só o que está nesta lista, literal; qualquer outro algarismo reprova, e
+    # também a direção do que foi visto, escrita em palavra.
+    for fixo in ("12 células de desfecho", "31/12/2026", "06:02 UTC", "MOESM4", "4E-BP1, 5'-NT e AARSD1",
+                 "01/01/2027", "(erro 54 do", "percentil 90", "30% com q < 0,05", "log2FC",
+                 "sintaxina-16", "sintaxina-6", "ENO2", "nas outras 6 comparações"):
+        assert fixo in exposicao, f"a declaração perdeu {fixo!r}"
+        exposicao = exposicao.replace(fixo, " ")
+    sobra = re.search(r"\d", exposicao)
+    assert sobra is None, f"o §2 transcreveu um valor: …{exposicao[max(0, sobra.start() - 40):][:60]!r}"
+    direcao = re.search(r"\b(?:subi\w+|ca[ií]\w+|aument\w+|diminu\w+|reduzid\w+|positiv\w+|negativ\w+|"
+                        r"elevad\w+|menor\w*|maior\w*)\b", exposicao, re.I)
+    assert direcao is None, f"o §2 conta a direção do que foi visto: {direcao.group(0)!r}"
     for arquivo in COPIAS_DA_CEGUEIRA:
         texto = (RAIZ / arquivo).read_text(encoding="utf-8")
         achado = NEGA_A_EXPOSICAO.search(_sem_citacoes(texto))

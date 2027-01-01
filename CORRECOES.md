@@ -964,6 +964,13 @@ O plano já distinguia 797 **ensaios** de 796 **proteínas** (a NPPB tem dois). 
 `ARTE_PREVIA.md`, o artefato do programa e o `CHANGELOG.md` continuavam chamando ensaio de proteína. Achado
 do revisor de modelos.
 
+### 83. O guarda contra transcrever desfecho liberava "P = 0,05"
+
+O teste que impede o §2 de repetir um valor visto por acidente apagava `0,05` antes de procurar, e só
+procurava decimais de duas casas. "Uma célula tinha P = 0,05" ou "beta 1,2" passava. Agora só um conjunto
+literal de números pode aparecer ali, e a direção escrita em palavra também reprova. Achado do revisor de
+modelos.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio
