@@ -937,6 +937,19 @@ def test_o_plano_nao_declara_o_proprio_numero_de_redacao():
         r"(?:primeira|segunda|terceira|quarta|quinta|sexta|sétima|oitava|nona|décima|"
         r"\d+ª?)\s+redação,?\s+congelad", CORRIDO, re.I
     ), "o plano declarou qual redação está congelada; isso fica só no CONGELAMENTO"
+    # Erro 60: "a 13ª redação" e "redação 13" escapavam, porque só o ordinal por extenso
+    # era derivado do CONGELAMENTO. O número sai da contagem de linhas da tabela, e o
+    # ordinal por extenso tem de concordar com ela.
+    numeros = [int(n) for n in re.findall(r"(?m)^\| (\d+)ª \|", congelado)]
+    assert numeros == list(range(1, len(numeros) + 1)), "a tabela de redações tem buraco"
+    n = numeros[-1]
+    unidades = ["", "primeira", "segunda", "terceira", "quarta", "quinta", "sexta",
+                "sétima", "oitava", "nona"]
+    dezenas = ["", "décima", "vigésima", "trigésima"]
+    assert atual == f"{dezenas[n // 10]} {unidades[n % 10]}".strip(), (
+        f"o CONGELAMENTO se diz a '{atual}' redação e tabela {n}")
+    assert not re.search(rf"\b{n}\s*[ªa]\s+redação|redação\s+(?:n[.º°]*\s*)?{n}\b", CORRIDO, re.I), (
+        "o plano nomeia a redação vigente em algarismo; esse número fica só no CONGELAMENTO")
     assert "CONGELAMENTO.md" in CORRIDO, "o plano tem de apontar para onde o número mora"
     congelamento = " ".join((A / "CONGELAMENTO.md").read_text(encoding="utf-8").split())
     assert "redação" in congelamento
