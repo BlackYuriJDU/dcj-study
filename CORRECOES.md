@@ -1039,6 +1039,14 @@ A introdução deste bloco dava como achados pelo próprio autor os erros 78 a 8
 do erro 87 no `REVISAO.md` não dizia que a frase era a do `PROGRAMA.md`. Os dois foram corrigidos no lugar, e
 esta entrada guarda o que diziam. Achados do revisor de modelos em `07d5995`.
 
+### 94. O varredor do TOST ainda pulava fórmula com operador desconhecido
+
+O conserto do erro 89 não fechou a classe: `(t_obs + t_crit) × fator(0) < 0,445` e `max(t_obs, 0) < 2,4968`
+quebravam a leitura antes do sinal e passavam. Em vez de ensinar mais dois símbolos ao varredor, a conta agora é
+fechada pelo outro lado: todo sinal de comparação perto de `t_obs` ou `t_crit` tem de ter sido lido, ou o
+guarda reprova. Limite que continua: regra escrita só em palavras não é fórmula, e contra ela o que protege o
+plano é o sha256. Achado dos dois modelos em `1475487`, severidade alta.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

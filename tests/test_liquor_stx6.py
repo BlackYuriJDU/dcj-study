@@ -693,6 +693,9 @@ _PECA = re.compile(
     r"\s*(t_obs|t_crit(?:ico)?|limiar(?:_tost)?|margem(?:_dp)?|fator|lim|tc|abs|"
     r"\d+\.\d+|\d+|<=|>=|[<>()+*-])(?![\w])|\s*([<>()+*-])")
 _COMPARA = {"<", ">", "<=", ">="}
+# As únicas comparações vizinhas de `t_obs` que não o trazem: o exemplo numérico do §5 e a decisão
+# em DP do script, que `test_a_margem_fixa_exclui_nos_dois_lados` confere pelo comportamento.
+_SEM_T_OBS = ("-8.35 < 2.50", "fora = superior >= margem_dp or inferior <= -margem_dp")
 
 
 def _para_ascii(texto):
@@ -704,7 +707,8 @@ def _para_ascii(texto):
     texto = "\n".join(linhas).replace("`", " ").replace("**", " ").replace("‖", "¦")
     # Barra dupla colada na fórmula é módulo; solta entre espaços é o "ou" (erro 89).
     texto = re.sub(r"¦¦(?=\S)|(?<=\S)¦¦", "¦", texto)
-    for de, para in (("≤", "<="), ("≥", ">="), ("−", "-"), ("·", "*")):
+    for de, para in (("≤", "<="), ("≥", ">="), ("⩽", "<="), ("⩾", ">="), ("&lt;", "<"), ("&gt;", ">"),
+                     ("−", "-"), ("·", "*"), ("×", "*"), ("⋅", "*")):
         texto = texto.replace(de, para)
     texto = re.sub(r"¦([^¦\n]{1,60})¦", r"abs(\1)", texto)
     texto = re.sub(r"(\d),(\d)", r"\1.\2", texto)
@@ -721,7 +725,7 @@ def _comparacoes_em_texto(texto):
     expressão conhecida levanta, em vez de ser ignorado.
     """
     texto = _para_ascii(texto)
-    achadas, feito, anterior = [], 0, 0
+    achadas, lidos, feito, anterior = [], [], 0, 0
     for m in re.finditer(r"t_obs|t_crit", texto):
         if m.start() < feito:
             continue
@@ -740,6 +744,7 @@ def _comparacoes_em_texto(texto):
             pecas.append(peca.group(0).strip())
             fim = peca.end()
         feito = max(fim, m.end())
+        lidos.append((ini, fim))
         if not _COMPARA & set(pecas):
             continue
         # Erro 89: a comparação sem `t_crit` (`|t_obs| < 2,4968`) ou com `t_obs` escrito de outro
@@ -762,6 +767,16 @@ def _comparacoes_em_texto(texto):
                 break
         else:
             raise ValueError(f"comparação com t_obs e t_crit ilegível: {' '.join(pecas)!r}")
+    # Erro 94: um operador fora do vocabulário (`×`, a vírgula de `max(t_obs, 0)`) quebrava a
+    # leitura antes do sinal, e a comparação era pulada. Agora a conta é fechada pelo outro lado:
+    # todo `<` ou `>` a até 60 caracteres de `t_obs` ou `t_crit` tem de ter sido lido acima.
+    conhecidos = [f.span() for frase in _SEM_T_OBS for f in re.finditer(re.escape(frase), texto)]
+    for m in re.finditer(r"[<>]", texto):
+        if any(a <= m.start() < b for a, b in lidos + conhecidos):
+            continue
+        perto = texto[max(0, m.start() - 60):m.start() + 61]
+        if re.search(r"t_obs|t_crit", perto):
+            raise ValueError(f"comparação perto de t_obs ou t_crit que o varredor não leu: {perto!r}")
     return achadas
 
 
@@ -894,9 +909,12 @@ def test_toda_regra_errada_do_tost_reprova(regra, monkeypatch):
 @pytest.mark.parametrize("grafia", [
     "|t_obs| < 2,4968", "abs(t_obs) < limiar", "t_obs < 2,4968", "2,4968 > |t_obs|",
     "||t_obs + t_crit|| < 2,4968", "‖t_obs + t_crit‖ < limiar", "|t| + t_crit < 2,4968",
-    "t + t_crit < limiar", "max(t_obs, 0) + t_crit < limiar"])
+    "t + t_crit < limiar", "max(t_obs, 0) + t_crit < limiar",
+    # Erro 94: as que ainda escapavam, por um operador que o varredor não conhece.
+    "(t_obs + t_crit) × fator(0) < 0,445", "max(t_obs, 0) < 2,4968", "t_obs² < 6,23",
+    "(t_obs + t_crit) ∗ fator(0) < 0,445", "t_obs / 1 < 2,4968", "2,4968 > max(t_obs, 0)"])
 def test_regra_do_tost_incompleta_ou_em_outra_grafia_reprova(grafia):
-    """Erro 89: estas nove passavam ao lado da regra certa, porque o varredor as pulava."""
+    """Erros 89 e 94: todas passavam ao lado da regra certa, porque o varredor as pulava."""
     certa = "`|t_obs| + t_crit < 2,4968`"
     _confere_regras("controle", f"a regra é {certa} e pronto")
     with pytest.raises((AssertionError, ValueError)):
