@@ -11,7 +11,6 @@ conferido por selo e não por contagem; (f) o plano está congelado por sha256.
 
 import ast
 import csv
-import functools
 import hashlib
 import importlib.util
 import json
@@ -41,8 +40,6 @@ def _modulo(nome):
 
 
 PD = _modulo("poder")
-# Função pura e cara (raiz de uma integral): a suíte a chama centenas de vezes.
-PD.limiar_tost = functools.lru_cache(maxsize=None)(PD.limiar_tost)
 ES = _modulo("estrutura")
 
 
@@ -786,7 +783,6 @@ def _poder_com(regra):
     mod = types.ModuleType("poder_mutado")
     mod.__file__ = str(A / "scripts" / "poder.py")
     exec(compile(fonte, "poder_mutado.py", "exec"), mod.__dict__)
-    mod.limiar_tost = PD.limiar_tost      # a mesma conta, já em memória
     return fonte, mod
 
 

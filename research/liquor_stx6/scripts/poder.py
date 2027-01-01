@@ -35,6 +35,7 @@ Grava `../resultados/poder.json` (ou o caminho dado) e imprime o resumo.
 
 import json
 import sys
+from functools import lru_cache
 from pathlib import Path
 
 from scipy import integrate, optimize, stats
@@ -108,6 +109,7 @@ def _poder_do_ncp(ncp, alfa, lados, gl):
     return p
 
 
+@lru_cache(maxsize=None)      # função pura e cara: a raiz de uma integral
 def limiar_tost(alfa, lados, gl, poder=PODER_ALVO):
     """Não-centralidade que dá o poder pedido: número puro, sem escala.
 
