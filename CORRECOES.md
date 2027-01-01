@@ -1104,6 +1104,13 @@ O erro 96 achou ali uma das frases falsas, e o selo do erro 98 cobria só as cin
 entradas do `CHANGELOG.md` que falam deste dado. Não cobre o arquivo inteiro, que muda em todo PR: uma entrada
 que não cite a camada, o artigo, os anexos nem o desfecho fica de fora. Achado do revisor de modelos em `c182d0a`.
 
+### 103. "Impossível publicar um número solto" era promessa demais
+
+O guarda da prosa só via decimal com vírgula: "o efeito foi 2" e "p = 0.04" entravam sem origem, e um decimal já
+declarado podia ser repetido com outro papel. Agora todo número da prosa está num inventário com a contagem
+(`dados/numeros_da_prosa.json`), e o comentário diz o que isso vale: pega número novo ou repetido, não diz se
+está certo. Achado do revisor de modelos em `c182d0a`.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

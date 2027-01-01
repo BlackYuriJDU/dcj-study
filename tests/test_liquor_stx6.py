@@ -88,9 +88,9 @@ def _poder_simulado(tc, gl, ncp, lados, n=200_000, semente=20270101):
 # Cada decimal da PROSA do plano (fora de tabela e de bloco de código), com a origem
 # declarada. A varredura prova que existe origem calculável; isto prova que alguém
 # escolheu a origem e a escreveu. Número novo na prosa quebra a suíte até entrar aqui.
-# É a forma forte de "encolher a superfície": em vez de mover a prosa para tabela, que
-# destruiria as frases que explicam as regras, torna-se impossível publicar um número
-# solto. Os erros 50 e 51 foram exatamente isso — prosa que ninguém conferia.
+# Os erros 50 e 51 foram exatamente isso — prosa que ninguém conferia. A origem vale para decimal
+# com vírgula. Inteiro, data, versão e DOI não têm origem declarada aqui: são só inventariados
+# (erro 103), o que pega número novo ou repetido, mas não diz se ele está certo.
 #
 # Erro 56 (E2): a origem era uma frase, e duas frases estavam trocadas entre si (o 1,49 e
 # o 2,08 do mesmo IC90) sem que nada quebrasse. Agora o que é calculável traz a EXPRESSÃO,
@@ -175,6 +175,24 @@ def test_todo_numero_da_prosa_tem_origem_declarada():
         valor = _valor_da_prosa(expressao)
         assert _br(valor, len(num.split(",")[1])) == num, (
             f"{num} não sai de {expressao!r}, que vale {valor:.5f}")
+
+
+INVENTARIO = A / "dados" / "numeros_da_prosa.json"
+
+
+def _numeros_da_prosa():
+    """Quantas vezes cada número aparece na prosa, com o sinal e o % que o acompanham."""
+    achados = re.findall(r"(?<![\w.,/])[+−-]?\d(?:[\w.,:/-]*\w)?%?", _prosa_do_plano())
+    return {n: achados.count(n) for n in sorted(set(achados))}
+
+
+def test_nenhum_numero_entra_na_prosa_sem_passar_pelo_inventario():
+    """Erro 103: só o decimal com vírgula era conferido; "era 2" e "p = 0.04" entravam livres."""
+    agora, aprovado = _numeros_da_prosa(), json.loads(INVENTARIO.read_text(encoding="utf-8"))
+    mudou = {n: (aprovado.get(n, 0), agora.get(n, 0)) for n in {*agora, *aprovado}
+             if aprovado.get(n, 0) != agora.get(n, 0)}
+    assert not mudou, f"número da prosa fora do inventário (aprovado, agora): {mudou}"
+    assert len(agora) > 60, "o inventário parou de ler os números"
 
 
 def test_todo_ic90_escrito_bate_ponta_a_ponta_com_o_recalculado():
