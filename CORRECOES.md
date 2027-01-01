@@ -790,6 +790,49 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 `::test_o_curso_da_doenca_no_camundongo_entra_com_numero` e
 `::test_bloqueios_da_camada_b_conferidos_na_fonte`.
 
+## Sétimo erro da Camada A: a margem de equivalência em duas unidades (01/01/2027)
+
+Achado por um **segundo** revisor automático, depois de corrigidos os seis anteriores, e confirmado
+por código antes de aceito. É o mesmo tipo de erro que os outros: unidade.
+
+**O que estava escrito.** O §7 declarava `Δ = 0,445 DP`, um número fixo em desvios-padrão. O §5
+afirmava, duas seções antes, que o veredito de equivalência é **invariante** ao fator desconhecido
+`fator(R2g)`, porque efeito e margem o carregam e ele cancela.
+
+**Por que as duas coisas não podem ser verdadeiras juntas.** O que cancela é `limiar_tost · fator(R2g)`,
+e esse produto **cresce** com `R2g`: 0,445 DP em `R2g = 0`, 0,497 DP em `R2g = 0,20`, 0,574 DP em
+`R2g = 0,40`. Ou seja, a margem que a regra invariante usa não é 0,445 DP, é um número desconhecido
+maior ou igual a isso. Passar no teste invariante **não** demonstrava o que o §7 prometia.
+
+**Direção do erro: anti-conservador de novo.** A 0,20 a regra invariante é 11,8% mais permissiva que a
+margem declarada. Verificado com um contraexemplo explícito: `t_obs = 0,8326` passa na regra
+invariante (`t_obs + t_crit = 2,4868 < 2,4968`) e, com `R2g = 0,20`, deixa o IC em 0,4954 DP — acima
+da margem que o plano prometia excluir.
+
+**O que mudou.** Três coisas, e a terceira é a que importa:
+
+1. A margem passou a ser declarada em unidades do desenho — "o MDE a 80% de poder", que em DP vale
+   `0,445 · inflação(R2g)` — e não como o número fixo 0,445 DP.
+2. O §7 passou a dizer explicitamente o que um "passa" autoriza escrever no relatório e o que não.
+3. **Equivalência contra margem fixa em DP foi declarada não executável** com o que o artigo publica,
+   porque exigiria `R2g` ou o erro-padrão do coeficiente, e nenhum dos dois é publicado. Como
+   `fator(R2g) ≥ fator(0)`, só uma direção é afirmável em DP: a **exclusão**. `equivalencia_a_margem_fixa`
+   devolve `excluida` ou `indeterminada`, nunca `equivalente`.
+
+**O que protege.** `test_a_margem_invariante_nao_e_a_margem_fixa_em_dp` exige que a margem cresça com
+`R2g` e reconstrói o contraexemplo; `test_o_veredito_em_dp_so_exclui_nunca_demonstra` exige que os dois
+estados ocorram e que nenhum terceiro apareça. Terceira redação congelada, sha256
+`bce8ab359c67d148f8a7d87dabdf3a6ed94e3029a23f462c0ca509f70c202c4a`.
+
+**Nota sobre o mesmo revisor.** No mesmo comentário ele afirmou que um desnível de 4 anos de idade
+entre os grupos dobrava o efeito verdadeiro (0,122474 contra 0,061237). Isso **não** procede: um fator
+exatamente 2 é assinatura de codificação de contraste, não de inflação por covariável, e exigiria
+`R2g = 0,75`. Conferido contra um OLS real: 4 anos dão `R2g ≈ 0,03` e inflação de 1,5%. A conferência
+confirmou, porém, que a fórmula da correção anterior é **exata** e não aproximada — `√((1/n₁+1/n₂)/(1−R2g))`
+bate com `√([(XᵀX)⁻¹]gg)` até 1,35e-15 —, e isso virou
+`test_o_fator_ajustado_bate_com_a_matriz_de_desenho` em vez de nota de rodapé. Registrado aqui porque
+achado descartado também é achado.
+
 ## Seis erros do PR da Camada A, achados por revisão automática antes do merge (01/01/2027)
 
 O plano da Camada A (`research/liquor_stx6/PRE_REGISTRO.md`) foi congelado, empurrado

@@ -200,6 +200,55 @@ def test_a_conversao_de_npx_para_dp_e_cota_inferior(poder):
     assert "cota inferior" in CORRIDO
 
 
+def test_a_margem_invariante_nao_e_a_margem_fixa_em_dp(poder):
+    """A regra invariante e a margem fixa em DP não são a mesma regra.
+
+    O erro que este teste fecha: declarar Δ = 0,445 DP e ao mesmo tempo afirmar
+    que o TOST é invariante. As duas coisas só coincidem em `R2g = 0`. Para
+    `R2g > 0` a margem que cancela é maior, e passar no teste invariante deixa de
+    demonstrar "efeito abaixo de 0,445 DP".
+    """
+    n1, n2 = 126, 42
+    fixa = PD.margem_de_equivalencia(n1, n2, r2g=0.0)
+    for r2g in (0.05, 0.10, 0.20, 0.40):
+        escalada = PD.margem_de_equivalencia(n1, n2, r2g=r2g)
+        assert escalada > fixa, "a margem que cancela tem de crescer com R2g"
+    # A 0,20 a regra invariante é mais de 10% mais permissiva que a margem fixa.
+    assert PD.margem_de_equivalencia(n1, n2, r2g=0.20) / fixa > 1.10
+
+    # Um t_obs que passa na regra invariante mas NÃO demonstra 0,445 DP se R2g>0.
+    gl = PD._gl(n1, n2)
+    tc = PD._t_critico(PD.ALFA_PRIMARIO, 1, gl)
+    t_obs = PD.limiar_tost(PD.ALFA_PRIMARIO, 1, gl) - tc - 0.01
+    assert PD.equivalencia_invariante(t_obs, n1, n2), "este t_obs passa na regra executável"
+    assert (t_obs + tc) * PD.fator(n1, n2, 0.20) > fixa, (
+        "e ainda assim o IC em DP estoura 0,445 quando R2g = 0,20"
+    )
+
+    # O plano tem de declarar isso, e não o contrário.
+    assert "NAO que e menor que 0,445 DP" in poder["equivalencia"]["o_que_um_passa_autoriza"]
+    assert poder["equivalencia"]["margem_fixa_em_dp_e_executavel"] is False
+
+
+def test_o_veredito_em_dp_so_exclui_nunca_demonstra(poder):
+    """Com `R2g` desconhecido, a margem fixa em DP só pode ser refutada.
+
+    `fator(R2g) >= fator(0)`, então a cota `(t_obs+t_crit)*fator(0)` é o MENOR
+    valor possível do IC em DP. Se ela já estoura a margem, a exclusão vale para
+    qualquer `R2g`; se não estoura, nada se conclui. Nunca devolve "equivalente".
+    """
+    n1, n2 = 126, 42
+    vistos = set()
+    for t_obs in (0.0, 0.5, 0.8326, 1.5, 3.0, 10.0):
+        v = PD.equivalencia_a_margem_fixa(t_obs, n1, n2, 0.445)
+        assert v in {"excluida", "indeterminada"}
+        vistos.add(v)
+    assert vistos == {"excluida", "indeterminada"}, "os dois estados têm de ocorrer"
+    # Monotonia: uma vez excluída, t maior continua excluída.
+    assert PD.equivalencia_a_margem_fixa(10.0, n1, n2, 0.445) == "excluida"
+    assert PD.equivalencia_a_margem_fixa(0.0, n1, n2, 0.445) == "indeterminada"
+
+
 def test_o_fator_ajustado_bate_com_a_matriz_de_desenho(poder):
     """Segunda rota da correção central: `fator` contra `[(XtX)^-1]gg` de um OLS real.
 

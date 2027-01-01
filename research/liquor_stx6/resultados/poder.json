@@ -140,7 +140,17 @@
   },
   "equivalencia": {
     "delta_declarado": 0.445,
-    "de_onde_vem": "é o próprio MDE do primário: o que o desenho consegue excluir",
+    "delta_e_uma_cota_inferior": true,
+    "delta_por_r2g": {
+      "0.0": 0.445,
+      "0.05": 0.456,
+      "0.1": 0.469,
+      "0.2": 0.497
+    },
+    "de_onde_vem": "é o MDE do desenho a 80% de poder, em DP, e cresce com r2g",
+    "o_que_um_passa_autoriza": "o efeito e menor que o que este desenho detecta a 80% de poder, numero >= 0,445 DP; NAO que e menor que 0,445 DP",
+    "margem_fixa_em_dp_e_executavel": false,
+    "por_que_nao": "exigiria fator(r2g), e nem r2g nem o erro-padrao do coeficiente sao publicados; so a exclusao e afirmavel em DP, nunca a equivalencia",
     "procedimento": "TOST com dois testes unilaterais a 0,05, equivalente ao IC90",
     "regra": "sem este teste, a palavra 'nulo forte' não pode ser escrita no relatório",
     "limiar_invariante": 2.4968,

@@ -152,8 +152,42 @@ def d_de_p(p_bilateral, n1, n2, r2g=0.0):
 
 
 def margem_de_equivalencia(n1, n2, r2g=0.0):
-    """Delta declarado: o próprio MDE do desfecho primário."""
+    """Delta declarado: o MDE do desenho, expresso em desvios-padrão.
+
+    Atenção à unidade, que é onde mora o erro fácil. A margem que cancela no
+    TOST é `limiar_tost * fator(r2g)`, e esse produto CRESCE com `r2g`: vale
+    0,445 DP em `r2g = 0` e 0,497 DP em `r2g = 0,20`. Então passar no teste
+    invariante demonstra que o efeito é menor que o que o desenho detecta a 80%
+    de poder — um número >= 0,445 DP —, e não que é menor que 0,445 DP.
+
+    Equivalência contra uma margem fixa em DP não é executável com o que o artigo
+    publica, porque exigiria `fator(r2g)`. Como `fator(r2g) >= fator(0)`, só uma
+    direção é afirmável em DP: se `(t_obs + t_crit) * fator(0) >= 0,445`, então
+    equivalência a 0,445 DP está excluída para qualquer `r2g`. O inverso não vale.
+    `equivalencia_a_margem_fixa` implementa exatamente essa assimetria.
+    """
     return mde(n1, n2, ALFA_PRIMARIO, 1, r2g=r2g)
+
+
+def equivalencia_invariante(t_obs, n1, n2, alfa=ALFA_PRIMARIO, poder=PODER_ALVO):
+    """A regra executável: `t_obs + t_crit < limiar`. Não precisa de `r2g`."""
+    gl = _gl(n1, n2)
+    tc = _t_critico(alfa, 1, gl)
+    return bool(t_obs + tc < limiar_tost(alfa, 1, gl, poder))
+
+
+def equivalencia_a_margem_fixa(t_obs, n1, n2, margem_dp, alfa=ALFA_PRIMARIO):
+    """Veredito em DP com `r2g` desconhecido. Três estados, nunca dois.
+
+    Devolve "excluida" quando nem no melhor caso (`r2g = 0`) o IC cabe na margem:
+    aí a conclusão vale para qualquer `r2g`. Devolve "indeterminada" quando cabe
+    em `r2g = 0` mas deixaria de caber para algum `r2g` plausível — que é o caso
+    geral, e o motivo de este braço não prometer um limite fixo em DP.
+    """
+    gl = _gl(n1, n2)
+    tc = _t_critico(alfa, 1, gl)
+    cota = (t_obs + tc) * fator(n1, n2, 0.0)
+    return "excluida" if cota >= margem_dp else "indeterminada"
 
 
 def comparacoes():
@@ -217,7 +251,17 @@ def main(destino=None):
         },
         "equivalencia": {
             "delta_declarado": round(margem_de_equivalencia(*primario), 3),
-            "de_onde_vem": "é o próprio MDE do primário: o que o desenho consegue excluir",
+            "delta_e_uma_cota_inferior": True,
+            "delta_por_r2g": {
+                str(r): round(margem_de_equivalencia(*primario, r2g=r), 3)
+                for r in R2G_ILUSTRATIVOS
+            },
+            "de_onde_vem": "é o MDE do desenho a 80% de poder, em DP, e cresce com r2g",
+            "o_que_um_passa_autoriza": ("o efeito e menor que o que este desenho detecta a 80% "
+                                        "de poder, numero >= 0,445 DP; NAO que e menor que 0,445 DP"),
+            "margem_fixa_em_dp_e_executavel": False,
+            "por_que_nao": ("exigiria fator(r2g), e nem r2g nem o erro-padrao do coeficiente sao "
+                            "publicados; so a exclusao e afirmavel em DP, nunca a equivalencia"),
             "procedimento": "TOST com dois testes unilaterais a 0,05, equivalente ao IC90",
             "regra": "sem este teste, a palavra 'nulo forte' não pode ser escrita no relatório",
             "limiar_invariante": round(limiar_tost(ALFA_PRIMARIO, 1, gl_primario), 4),

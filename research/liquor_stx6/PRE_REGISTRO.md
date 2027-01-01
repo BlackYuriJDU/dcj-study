@@ -118,11 +118,23 @@ O `s` desta conta é o **desvio-padrão residual do modelo ajustado** por idade,
 desvio-padrão bruto da amostra. Quem comparar este `d` com um `d` de outra plataforma tem de comparar
 com o mesmo `s` **e** carregar esta cota. É esta a exposição da ponte de escala da Subida 1.
 
-**O que o fator desconhecido não estraga, e é o que salva o braço:** o veredito de equivalência. O
-limite superior do IC de `d` é `(t_obs + t_crit) · fator` e a margem declarada é `limiar · fator`; o
-fator **cancela**, e o TOST vira `t_obs + t_crit < limiar`, que depende só de graus de liberdade, alfa
-e poder. No primário esse limiar é **2,4968**. A conta está em `limiar_tost` e o cancelamento é
-testado em `test_o_veredito_de_equivalencia_e_invariante_ao_fator_desconhecido`.
+**O que o fator desconhecido não estraga, e o que ele estraga.** O veredito de equivalência é
+executável sem conhecer `R2g`: o limite superior do IC de `d` é `(t_obs + t_crit) · fator` e a margem
+é `limiar · fator`; o fator **cancela**, e o TOST vira `t_obs + t_crit < limiar`, que depende só de
+graus de liberdade, alfa e poder. No primário esse limiar é **2,4968**. A conta está em `limiar_tost`
+e o cancelamento é testado em `test_o_veredito_de_equivalencia_e_invariante_ao_fator_desconhecido`.
+
+O que ele estraga é a **unidade da margem**. O que cancela é `limiar · fator`, e esse produto cresce
+com `R2g`: é 0,445 DP só quando `R2g = 0`, e 0,497 DP quando `R2g = 0,20`. Ou seja, passar no teste
+invariante demonstra que o efeito é menor que **o que este desenho detecta a 80% de poder**, e esse
+número é ≥ 0,445 DP, não = 0,445 DP.
+
+**Consequência, declarada antes do dado:** equivalência contra uma margem **fixa em DP** não é
+executável a partir do beta e do P publicados, porque exigiria `fator(R2g)`, e nem `R2g` nem o
+erro-padrão do coeficiente são publicados. Como `fator(R2g) ≥ fator(0)`, o que se pode afirmar em DP é
+só num sentido: se `(t_obs + t_crit) · fator(0) ≥ 0,445`, então equivalência a 0,445 DP está
+**excluída** — com certeza, para qualquer `R2g`. O inverso não vale. Essa assimetria é o motivo de a
+margem do §7 ser declarada em unidades do desenho, e não em DP.
 
 Exemplos no primário, com `R2g = 0` (ou seja, o menor `|d|` compatível com cada P): p = 0,05 equivale
 a **0,352 DP**; p = 0,01 a **0,464**; p = 0,001 a **0,597**; p = 10⁻⁵ a **0,812**.
@@ -152,9 +164,16 @@ contradição dentro do próprio documento, corrigida em `CORRECOES.md`.)*
 
 ## 7. Equivalência, com a margem declarada agora
 
-- **Δ = 0,445 DP**, que é o próprio MDE do primário: é o que este desenho consegue excluir.
+- **Δ = o MDE do próprio desenho a 80% de poder**, que em DP vale `0,445 · inflação(R2g)`:
+  **0,445 DP se `R2g = 0`, e mais que isso se `R2g > 0`** (0,497 DP a `R2g = 0,20`). A margem é
+  declarada nesta forma, e não como o número fixo 0,445 DP, porque o número fixo não é testável com o
+  que o artigo publica — ver o fim do §5.
 - **Procedimento:** TOST, dois testes unilaterais a 0,05, equivalente a checar se o IC90 inteiro cabe
-  em (−Δ, +Δ) — ou, na forma invariante, `t_obs + t_crit < 2,4968`.
+  em (−Δ, +Δ). Na forma executável: **`t_obs + t_crit < 2,4968`**. As duas são a mesma regra, porque
+  `Δ` carrega o mesmo fator que o IC.
+- **O que um "passa" autoriza dizer, e o que não autoriza:** autoriza "o efeito é menor que o que este
+  desenho detecta a 80% de poder". **Não** autoriza "o efeito é menor que 0,445 DP", que exigiria
+  `R2g`. A frase do relatório tem de ser a primeira.
 - **Regra dura:** sem este teste, a expressão **"nulo forte" não pode aparecer no relatório**. Um p
   grande sem TOST é "indeterminado", e só.
 
