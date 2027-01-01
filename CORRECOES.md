@@ -883,6 +883,8 @@ completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTA
   Agora compara o IC90 e a margem do script, em DP, com o veredito invariante, para seis valores de `R2g`.
 - **65. Estado positivo no código** (`test_o_veredito_positivo_exige_as_tres_condicoes_do_plano`). O corte
   de percentil 90 podia cair para 80, e o controle positivo **não conferido** podia valer como aprovado.
+- **66. Estado positivo no plano** (`test_o_veredito_tem_tres_estados_e_uma_regra_de_parada`). O §10 podia
+  trazer percentil 80 sem reprovar: só os nomes dos estados eram conferidos, não as condições.
 
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 

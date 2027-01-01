@@ -1327,6 +1327,10 @@ def test_o_veredito_tem_tres_estados_e_uma_regra_de_parada():
     for estado in ("efeito na direção prevista", "limite estreito",
                    "efeito na direção contrária", "indeterminado"):
         assert f"**{estado}**" in CORRIDO, estado
+    # Erro 66: as condições do §10 não eram conferidas, só os nomes dos estados.
+    assert ("p unilateral < 0,05 **e** percentil ≥ 90 entre os 797 **e** controle positivo "
+            "passou") in CORRIDO
+    assert "mais de 30% do painel com q < 0,05" in CORRIDO
     assert "O que mata a ideia:" in CORRIDO
     assert "controle positivo falhando" in CORRIDO
     assert "por último** a linha da sintaxina-6" in CORRIDO
