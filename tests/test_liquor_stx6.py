@@ -402,6 +402,9 @@ def test_o_poder_bate_por_simulacao_e_o_texto_cita_o_numero_impresso(poder):
     tc = float(stats.t.isf(0.05, gl))
     for d_txt, valor in poder["poder_no_primario_se_o_efeito_for"].items():
         assert _poder_simulado(tc, gl, float(d_txt) / f, 1) == pytest.approx(valor, abs=5e-3), d_txt
+        # Erro 62: a simulação tem erro de milésimos, e trocar a t pela normal na conta
+        # do poder cabia nele. O `nct` é finito aqui e fecha na precisão publicada.
+        assert float(stats.nct.sf(tc, gl, float(d_txt) / f)) == pytest.approx(valor, abs=5.1e-4), d_txt
         # Procurar o percentual solto não liga nada: "30%" já aparece no §8 e no §10 por
         # outro motivo, então trocar entre si os percentuais de 0,2 e 0,6 DP passava.
         # O par tem de aparecer JUNTO, efeito e percentual na mesma frase.

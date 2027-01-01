@@ -872,6 +872,9 @@ completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTA
   do `CONGELAMENTO.md`, e o ordinal por extenso tem de concordar com ela.
 - **61. Tabela do MDE** (`test_o_mde_bate_com_a_t_nao_central_do_scipy`). As colunas uni e bilateral do
   Bonferroni podiam trocar de lugar numa linha. Agora a linha inteira é casada.
+- **62. Poder pela t** (`test_o_poder_bate_por_simulacao_e_o_texto_cita_o_numero_impresso`). Trocar a t
+  não central pela normal cabia na tolerância da simulação. Agora o `nct` do scipy confere na precisão
+  publicada.
 
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
