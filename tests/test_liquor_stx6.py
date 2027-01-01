@@ -627,9 +627,12 @@ def test_nenhuma_copia_atribui_causa_a_falha_do_controle_positivo():
     # nenhuma conjunção causal pode ligar a parada à extração ou ao sinal do beta.
     assert ("**nada mais é interpretado** — e o critério, sozinho, não diz por quê: segue-se o "
             "procedimento de investigação") in CORRIDO
-    causal = re.search(r"(?:porque|pois|já que|significa que|sinal de que|quer dizer que)"
-                       r"[^.]{0,60}(?:extração|sinal do beta)", CORRIDO, re.I)
-    assert causal is None, f"o plano voltou a presumir a causa: {causal.group(0)!r}"
+    # Erro 97: e isto só olhava o plano, apesar do nome do teste.
+    for arquivo in COPIAS_DA_CEGUEIRA:
+        texto = " ".join((RAIZ / arquivo).read_text(encoding="utf-8").split())
+        causal = re.search(r"(?:porque|pois|já que|significa que|sinal de que|quer dizer que)"
+                           r"[^.]{0,60}(?:extração|sinal do beta)", texto, re.I)
+        assert causal is None, f"{arquivo} presume a causa: {causal.group(0)!r}"
 
 
 def test_a_margem_fixa_exclui_nos_dois_lados(poder):

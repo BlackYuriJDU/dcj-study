@@ -1064,6 +1064,10 @@ que "nenhum anexo `.xlsx` foi aberto". Foram escritas às 05:58 UTC de 31/12/202
 anexos foram abertos, e ninguém voltou a elas. Pior: a segunda passada (§5), commitada às 06:23 (`ec80384`),
 entrou sob o mesmo cabeçalho. As três foram corrigidas com a data, e estavam na `main` desde o PR #110.
 
+### 97. "Nenhuma cópia atribui causa" só olhava o plano
+
+O teste com esse nome lia apenas o `PRE_REGISTRO.md`. Agora lê as cinco cópias; nenhuma trazia a atribuição.
+Achado do revisor de modelos em `983a0a7`.
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio
