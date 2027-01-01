@@ -47,7 +47,8 @@ pessoas sem príon (+0,121 DP; PP.H4 0,980). Nunca se perguntou se *a doença* a
 contribuição igual —, [doi:10.1186/s40478-025-02168-9](https://doi.org/10.1186/s40478-025-02168-9):
 797 proteínas por Olink no líquor de 42 MM(V)1, 42 VV2, 42 MV2K e 42 controles. Sete comparações na
 tabela suplementar 3, pública. **A sintaxina-6 está no painel** (Cell Regulation), com uma linha em
-cada comparação. Conferi só isso; nenhum valor dela foi lido.
+cada comparação, e nenhum valor dela foi lido. De três outras proteínas,
+12 células de desfecho foram vistas por acidente, e isso está declarado no plano (`CORRECOES.md`, erro 54).
 
 **O INV foi rodado antes de congelar o plano** (`ARTE_PREVIA.md` §5.1): a tabela suplementar 3 traz
 **797 × 7 = 5.579 linhas, nenhuma filtrada por FDR**, com log2FC bruto e beta ajustado por idade e
@@ -56,7 +57,7 @@ sexo lado a lado. O risco que matava esta camada não se realizou.
 A presença no painel foi confirmada por **fonte independente que não mede sCJD** (Mravinacová 2020,
 [doi:10.3390/ijms21249425](https://doi.org/10.3390/ijms21249425), que lista "STX6 and STX16" no painel
 Cell Regulation), e a busca literal por `STX6`, `Syntaxin` e `syntaxin` no texto completo de Mammana
-2025 não retorna nenhuma ocorrência — por isso o braço é extensão e **continua cego**. Dois detalhes da
+2025 não retorna nenhuma ocorrência — por isso o braço é extensão, com **exposição parcial declarada**. Dois detalhes da
 plataforma entram declarados no plano: os ausentes são imputados por KNN (k = 3) e **NPX é log2**, de
 modo que a conversão para desvio-padrão é um passo explícito. O caveat da réplica de painel, por outro
 lado, **não se aplica à sintaxina-6**: o INV mostrou que ela está em um painel só, e a única proteína

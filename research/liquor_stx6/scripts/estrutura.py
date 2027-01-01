@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Confere a ESTRUTURA dos anexos sem ler nenhum valor de desfecho (o INV da Camada A).
 
-Esta é a rotina que rodou **antes** de o plano ser congelado.
+Esta é a rotina que gerou `estrutura.json` **antes** de o plano ser congelado. Não foi
+a primeira a abrir os anexos: um rascunho nunca versionado imprimiu 12 células de
+desfecho de três outras proteínas, e isso está declarado no §2 do plano.
 
 O que a primeira versão prometia e não cumpria, achado por revisão antes do merge
 e registrado em `CORRECOES.md`: ela lia a planilha inteira para uma lista de

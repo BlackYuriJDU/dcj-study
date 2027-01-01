@@ -231,6 +231,44 @@ def test_o_plano_esta_congelado_por_sha256():
     assert achado.group(1) == real, "o plano mudou depois de congelado: isso vai para EMENDAS.md"
 
 
+# "Nenhuma célula … foi lida" e parentes: a afirmação que era falsa (erro 54).
+NEGA_A_EXPOSICAO = re.compile(
+    r"nenhum(?:a)?\s+(?:valor|dado|célula)\s+de\s+(?:desfecho|log2FC)[^.]{0,60}\blid[oa]\b"
+    r"|antes de (?:ler )?qualquer (?:valor|dado) de desfecho"
+    r"|cegueira\W{1,6}intacta|continua cega?\b"
+    r"|não li\W{1,6}nenhuma célula", re.I)
+COPIAS_DA_CEGUEIRA = (
+    "research/liquor_stx6/PRE_REGISTRO.md", "research/liquor_stx6/CONGELAMENTO.md",
+    "research/programa/ARTE_PREVIA.md", "research/programa/PROGRAMA.md",
+)
+
+
+def _sem_citacoes(texto):
+    """Tira o que está entre aspas: é como os textos relatam a frase que era falsa."""
+    return re.sub(r'"[^"]{0,200}"', " ", " ".join(texto.replace("*", "").split()))
+
+
+def test_a_exposicao_parcial_esta_declarada_em_todas_as_copias():
+    """Doze células de desfecho foram vistas antes da 1ª redação, e o plano negava.
+
+    Duas metades: a declaração exata está no §2 (o que, quando, quais proteínas), sem
+    transcrever valor nenhum; e nenhuma cópia volta a afirmar cegueira total.
+    """
+    sec2 = " ".join(PLANO.split("## 2. ")[1].split("\n## 3. ")[0].split())
+    for pedaco in ("12 células de desfecho", "4E-BP1, 5'-NT e AARSD1", "`CJD vs CTRL`",
+                   "06:02 UTC", "exposição parcial declarada", "era falso"):
+        assert pedaco in sec2, f"o §2 não declara a exposição: falta {pedaco!r}"
+    exposicao = sec2.split("**Li por acidente")[1].split("**O que o código garante")[0]
+    assert not re.search(r"\d+[.,]\d{2,}", exposicao.replace("0,05", "")), (
+        "o §2 transcreveu um valor: a declaração diz o que foi visto, não quanto"
+    )
+    for arquivo in COPIAS_DA_CEGUEIRA:
+        texto = (RAIZ / arquivo).read_text(encoding="utf-8")
+        achado = NEGA_A_EXPOSICAO.search(_sem_citacoes(texto))
+        assert achado is None, f"{arquivo} volta a negar a exposição: {achado.group(0)!r}"
+    assert "4E-BP1" in (A / "CONGELAMENTO.md").read_text(encoding="utf-8")
+
+
 def test_os_grupos_sao_os_publicados(poder):
     """126 casos e 42 controles: é daqui que sai todo o resto."""
     assert poder["grupos"] == {"MM(V)1": 42, "VV2": 42, "MV2K": 42, "CTRL": 42}

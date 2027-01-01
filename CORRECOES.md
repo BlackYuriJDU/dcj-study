@@ -790,6 +790,38 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 `::test_o_curso_da_doenca_no_camundongo_entra_com_numero` e
 `::test_bloqueios_da_camada_b_conferidos_na_fonte`.
 
+## Do quinquagésimo quarto erro em diante: a exposição que o plano negava, e guardas que não mordiam (01/01/2027)
+
+Achados antes do merge do PR #111: o 54 por auditoria do registro da sessão que baixou os anexos; os
+erros E1 a E8 pelo CodeRabbit no commit `9bf3199`; os demais plantando mutações nos próprios guardas.
+
+### 54. O plano dizia que nenhuma célula de desfecho tinha sido lida. Doze tinham
+
+Em 31/12/2026, às 06:02 UTC, um script de rascunho nunca versionado (`inv_estrutura.py`), cujo
+docstring prometia não imprimir célula numérica, imprimiu as seis primeiras linhas do MOESM4. Três são
+de dado: **4E-BP1, 5'-NT e AARSD1**, em `CJD vs CTRL`, a comparação primária, com log2FC, beta, P e Q.
+A primeira redação do plano foi commitada cerca de onze horas depois, e ela e as onze seguintes
+declaravam, no §2, não ter lido "nenhuma célula de log2FC, beta, P ou Q, de nenhuma proteína".
+
+- **Onde a afirmação falsa estava:** `PRE_REGISTRO.md`, `CONGELAMENTO.md`, a descrição do PR #111 e,
+  **já na `main`**, `ARTE_PREVIA.md` (§3 e §5.1) e `CHANGELOG.md`. Um teste (`test_programa.py`) exigia
+  a frase falsa. A entrada "Seis erros do PR da Camada A", mais abaixo neste arquivo, também a repete;
+  fica como foi escrita, com a correção aqui.
+- **O que não foi exposto:** a sintaxina-6, a sintaxina-16, NEFL, MAPT e ENO2, e nenhuma das outras
+  seis comparações. Nenhum número do plano depende dos 12 valores: `poder.py` só recebe tamanhos de
+  grupo. Não dá para provar que não influenciaram os limiares escolhidos por juízo depois deles.
+- **O que a auditoria não cobre:** o registro interno de um subagente daquela sessão. A auditoria leu a
+  saída com os decimais mascarados, mas os sinais de log2FC e beta das três proteínas ficaram visíveis.
+- **O que muda:** o braço deixa de se declarar cego e passa a declarar **exposição parcial**, decisão do
+  responsável pelo projeto em 01/01/2027. A correção veio antes de qualquer valor da sintaxina-6 ou dos
+  controles ser lido, e **não** antes de qualquer dado de desfecho.
+- **A lição:** a ordem dos commits não prova cegueira, porque o que vazou nunca entrou num commit.
+- **Junto, na mesma seção do `ARTE_PREVIA.md`:** o anexo 7 tem **80** proteínas, e não 82; o 82 contava o
+  título e o cabeçalho da planilha.
+
+Protegido por `tests/test_liquor_stx6.py::test_a_exposicao_parcial_esta_declarada_em_todas_as_copias`.
+Décima terceira redação congelada, sha256 `6e0090ea31f3f4ba4e08e071409ae63bdd7bfe41e0034edaa8b69d5f7b11b131`.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

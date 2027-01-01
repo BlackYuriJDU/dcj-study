@@ -38,7 +38,9 @@
   proteínas em todas as 7 comparações (5.579 linhas), nada filtrado por FDR, com log2FC bruto e beta
   ajustado por idade e sexo. A sintaxina-6 está num painel só, então o caveat da réplica não se aplica
   a ela, e o painel traz a **sintaxina-16** como controle de especificidade da mesma família SNARE.
-  Nenhuma célula de log2FC, beta, P ou Q foi lida.
+  *(Corrigido em 01/01/2027: aqui dizia "Nenhuma célula de log2FC, beta, P ou Q foi lida". Falso: 12
+  células de três proteínas, nenhuma delas a sintaxina-6, foram impressas por acidente. Ver
+  `CORRECOES.md`, erro 54.)*
 - **Revisão fria independente deste PR**, por subagente sem o contexto do trabalho e com a tarefa de
   refutar as seis alegações de manchete: confirmou quatro, refutou parcialmente uma e qualificou outra.
   Os oito erros que ela achou estão corrigidos no mesmo PR (`CORRECOES.md`), inclusive um referente

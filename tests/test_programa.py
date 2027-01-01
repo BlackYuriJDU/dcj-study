@@ -344,9 +344,12 @@ def test_o_portao_de_arte_previa_existe_e_cita_as_fontes():
     for ident in ("10.1371/journal.pone.0304528", "10.3390/ijms21249425",
                   "10.1007/s00401-025-02946-8", "10.1186/s40478-025-02168-9"):
         assert ident in arte, ident
-    # Estado de cegueira declarado braço a braço, e a Camada A ainda cega.
+    # Estado de cegueira declarado braço a braço. Este teste exigia a frase "nenhuma
+    # célula … foi lida", que era falsa: travava o erro em vez de impedi-lo (erro 54).
     assert "Estado de cegueira e exposição prévia, por braço" in corrido
-    assert "nenhuma célula de log2FC, beta, P ou Q foi lida" in corrido
+    assert "nenhuma célula de log2FC, beta, P ou Q foi lida" not in corrido.lower()
+    assert "| Camada A — sintaxina-6 no líquor | **parcial, com exposição declarada** |" in corrido
+    assert "4E-BP1, 5'-NT e AARSD1" in corrido
     assert "| Camada C — camundongo | **não cego** |" in corrido
     # E o PROGRAMA.md aponta para ele.
     assert "ARTE_PREVIA.md" in TEXTO

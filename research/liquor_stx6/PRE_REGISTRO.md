@@ -1,7 +1,9 @@
 # Pré-registro: a sintaxina-6 no líquor de quem tem sCJD
 
-Escrito em 31/12/2026, **antes** de ler qualquer valor de desfecho dos anexos. Congelado por sha256 em
-`CONGELAMENTO.md` e publicado na `main` antes de o dado ser aberto.
+Escrito a partir de 31/12/2026, **antes** de ler o desfecho da sintaxina-6, dos controles ou a
+distribuição do painel, mas **depois** de ver por acidente 12 células de desfecho de outras três
+proteínas: a cegueira é **parcial**, e o §2 diz exatamente o que foi visto. Congelado por sha256 em
+`CONGELAMENTO.md` e publicado na `main` antes de a tabela ser analisada.
 
 > **Qual redação é esta está em [`CONGELAMENTO.md`](CONGELAMENTO.md), não aqui.** Este documento não
 > declara o próprio número de redação, de propósito: cada correção mudava o número num arquivo e
@@ -9,8 +11,8 @@ Escrito em 31/12/2026, **antes** de ler qualquer valor de desfecho dos anexos. C
 > A tabela de redações, com o sha256 e o motivo de cada uma ter caído, é a única cópia. A primeira
 > redação foi congelada e revisada antes do merge, e a revisão achou
 > seis problemas — dois deles afirmações deste documento que o código não sustentava (§2 e §5).
-> Estão todos corrigidos aqui e registrados em [`../../CORRECOES.md`](../../CORRECOES.md). Nenhum valor
-> de desfecho tinha sido lido quando a correção foi feita, e nenhum foi lido para fazê-la.
+> Estão todos corrigidos aqui e registrados em [`../../CORRECOES.md`](../../CORRECOES.md). Nenhuma
+> correção se apoiou em valor de desfecho, mas todas vieram depois da exposição declarada no §2.
 
 Rótulo: **extensão**. Nada aqui é causalidade nem clínica. Se houver diferença, ela tanto pode ser
 causa quanto consequência da doença, e o produto deste braço é dizer isso com número — não achar sinal.
@@ -44,7 +46,27 @@ autores tivessem visto a sintaxina-6 subir ela provavelmente estaria entre os ca
 declarado aqui porque a função desta seção é superdeclarar e porque §3 usa esse conteúdo. Não muda
 nenhum número do plano; muda a honestidade do rótulo, e é contra mim, não a favor.
 
-**Não li:** nenhuma célula de log2FC, beta, P ou Q, de nenhuma proteína, em nenhuma das 7 comparações.
+**Li por acidente, e não devia: 12 células de desfecho.** Em 31/12/2026, às 06:02 UTC, cerca de onze
+horas antes do commit da primeira redação, um script de rascunho que nunca foi versionado
+(`inv_estrutura.py`) imprimiu as seis primeiras linhas do MOESM4. Três delas são de dado: **4E-BP1,
+5'-NT e AARSD1**, na comparação `CJD vs CTRL`, que é a primária, com log2FC, beta, P e Q. São as três
+primeiras linhas da planilha, não três escolhidas pelo resultado. Os valores não são transcritos aqui,
+de propósito. As doze redações anteriores declaravam não ter lido "nenhuma célula", "de nenhuma
+proteína": **era falso**, e só foi percebido na auditoria de 01/01/2027 (erro 54 do
+[`../../CORRECOES.md`](../../CORRECOES.md)), que leu o registro da sessão com os decimais mascarados,
+mas com os sinais de log2FC e beta dessas três proteínas ainda visíveis.
+
+**O que essa exposição pode ter afetado, e o que não pôde.** Nenhum número do plano vem dela:
+`poder.py` só recebe tamanhos de grupo, e a proteína, a comparação e a direção vêm das fontes da tabela
+abaixo. O que não dá para provar é influência sobre os limiares escolhidos por juízo **depois** dela
+(percentil 90, decil superior, 30% com q < 0,05). Por isso este pré-registro não se apresenta como
+cego, e sim como de **exposição parcial declarada**, e o relatório tem de repetir isso.
+
+**Não li, até onde a auditoria alcança:** nenhum valor de desfecho da sintaxina-6, da sintaxina-16, de
+NEFL, MAPT ou ENO2; nenhum de qualquer outro ensaio em `CJD vs CTRL`; e nenhum, de nenhuma proteína,
+nas outras 6 comparações. A auditoria cobriu o registro da sessão que baixou os anexos, do primeiro
+download ao último commit dela; não alcança o registro interno de um subagente que aquela sessão usou
+para revisar outro PR.
 
 **O que o código garante, exatamente.** Depois de achar o cabeçalho, `estrutura.py` projeta cada linha
 de dado só para as colunas de identificação: uma `Linha` contém apenas essas colunas, e **pedir uma
@@ -57,7 +79,8 @@ e sentinelas nas quatro colunas de valor, e falha se o sentinela aparecer na sa�
 é sobre o que estes dados contêm, não sobre o futuro do arquivo. A primeira redação deste documento
 dizia que "a cegueira é propriedade do código, não da minha disciplina" enquanto o script lia a
 planilha inteira para memória e usava a lista de recusa só para *relatar* quais colunas de desfecho
-existiam. Era falso, e é o erro mais sério que a revisão achou.
+existiam. Era falso. E a garantia também não cobre o que rodou **fora** do script: foi um rascunho, e
+não o `estrutura.py`, que imprimiu as 12 células acima.
 
 **Exposição prévia que precisa ser dita, porque enviesa a direção prevista:**
 
@@ -224,13 +247,13 @@ e a razão está no §4.
 
 Poder no primário por tamanho de efeito, com `R2g = 0` (ou seja, o **teto**):
 
-| efeito verdadeiro | poder |
-|---|---|
-| 0,2 DP → **30%** |  |
-| 0,3 DP → **51%** |  |
-| 0,4 DP → **72%** |  |
-| 0,5 DP → **88%** |  |
-| 0,6 DP → **96%** |  |
+| efeito verdadeiro → poder |
+|---|
+| 0,2 DP → **30%** |
+| 0,3 DP → **51%** |
+| 0,4 DP → **72%** |
+| 0,5 DP → **88%** |
+| 0,6 DP → **96%** |
 
 > **Frase obrigatória no relatório, qualquer que seja o resultado:** um nulo aqui **não exclui** um
 > efeito de 0,2 ou 0,3 DP. Com 126 contra 42, o desenho vê um efeito de 0,3 DP
