@@ -889,9 +889,12 @@ def test_as_duas_copias_concordam_sobre_o_artefato(poder, estrutura):
     )
     assert not tem_a_lista, "se a lista passar a estar no artefato, as duas cópias mudam juntas"
     for copia, nome in ((congelamento, "CONGELAMENTO.md"), (CORRIDO, "PRE_REGISTRO.md")):
-        assert "não está no artefato" in copia or "não é versionada" in copia, (
-            f"{nome} tem de dizer que a lista dos 797 não está no artefato"
-        )
+        limpa = copia.replace("*", "")
+        assert "não está no artefato" in limpa, (
+            f"{nome} tem de dizer que a lista dos 797 não está no artefato")
+        # Erro 59: bastava UMA das frases certas, e a errada podia conviver com ela.
+        assert not re.search(r"(?<!não )está no artefato", limpa), (
+            f"{nome} diz também que a lista está no artefato")
 
 
 def test_o_plano_nao_declara_o_proprio_numero_de_redacao():

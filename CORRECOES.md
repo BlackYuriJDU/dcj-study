@@ -858,6 +858,16 @@ O guarda do erro 53 só perguntava se as quatro strings existiam no artefato e n
 `resumo.json` (`liquor_STX6`), a frase inteira é casada na ordem, e o intervalo invertido, o ponto
 trocado por um limite, o campo trocado e o sinal trocado ficam plantados como mutações permanentes.
 
+### 59 a 70. Doze guardas que passavam com um erro plausível dentro
+
+`research/liquor_stx6/scripts/mutacoes.py` planta, numa cópia do repositório, um ou mais erros plausíveis
+por guarda e roda só o guarda que devia pegá-los. Na primeira rodada, 15 das 67 mutações passaram verdes,
+em 12 guardas. Nenhuma corresponde a um erro que estivesse publicado: são furos de proteção. A tabela
+completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTACOES.md).
+
+- **59. Lista no artefato** (`test_as_duas_copias_concordam_sobre_o_artefato`). O §2 podia dizer que a
+  lista dos 797 **está** no artefato, porque bastava uma frase certa em outro lugar.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio
