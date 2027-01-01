@@ -49,6 +49,8 @@ contribuição igual —, [doi:10.1186/s40478-025-02168-9](https://doi.org/10.11
 tabela suplementar 3, pública. **A sintaxina-6 está no painel** (Cell Regulation), com uma linha em
 cada comparação, e nenhum valor da sintaxina-6 foi lido. De três outras proteínas,
 12 células de desfecho foram vistas por acidente, e isso está declarado no plano (`CORRECOES.md`, erro 54).
+Também foi lida, de propósito, a identificação das 80 proteínas candidatas do MOESM7: a sintaxina-6 **não está**
+nessa lista, o que é informação derivada dos resultados e enviesa contra a direção prevista.
 
 **O INV foi rodado antes de congelar o plano** (`ARTE_PREVIA.md` §5.1): a tabela suplementar 3 traz
 **797 × 7 = 5.579 linhas, nenhuma filtrada por FDR**, com log2FC bruto e beta ajustado por idade e

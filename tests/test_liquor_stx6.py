@@ -341,6 +341,12 @@ def test_a_exposicao_parcial_esta_declarada_em_todas_as_copias():
         # Erro 72: não negar não basta; cada cópia tem de afirmar.
         assert "12 células de" in " ".join(texto.replace("*", "").split()), (
             f"{arquivo} deixou de declarar as 12 células")
+        # Erro 91: a lista das 80 candidatas é a outra exposição, e faltava em duas cópias.
+        plano_ = " ".join(texto.replace("*", "").split())
+        for parte in ("80 proteínas", "MOESM7", r"sintaxina-6 não est[áa]", r"derivada dos resultados"):
+            assert re.search(parte, plano_), f"{arquivo} não declara a lista do MOESM7: falta {parte!r}"
+        # Erro 87: "nenhum valor dela" não diz de quem, e lê-se como "da tabela".
+        assert "nenhum valor dela foi lido" not in _sem_citacoes(texto).lower(), arquivo
     # O cabeçalho do CONGELAMENTO é o que se lê primeiro: a declaração tem de estar nele.
     selo = " ".join((A / "CONGELAMENTO.md").read_text(encoding="utf-8").split())
     assert ("e **depois** de 12 células de desfecho de três outras proteínas (4E-BP1, 5'-NT e "

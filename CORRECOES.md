@@ -1015,6 +1015,15 @@ pela lista de colunas permitidas. Nos três anexos ela é de identificação, e 
 `-O`, então o artefato não muda; mas a garantia estava escrita sem a exceção. Agora as duas situações
 interrompem. Achados do revisor de modelos em `07d5995`.
 
+### 91. Duas cópias da exposição omitiam a lista do MOESM7
+
+O plano, o `CONGELAMENTO.md` e a `ESCADA.md` declaram que a identificação das 80 proteínas candidatas do
+MOESM7 foi lida de propósito, e que a ausência da sintaxina-6 ali é informação derivada dos resultados. A
+`ARTE_PREVIA.md` citava a lista só como estrutura, e o `PROGRAMA.md` não a citava: a mesma omissão do erro
+79, em outras duas cópias. O teste agora exige a declaração nas cinco. Junto, a `ARTE_PREVIA.md` ainda trazia
+"nenhum valor dela foi lido", a frase do erro 87, a respeito da sintaxina-16; agora a nomeia. Achado do
+revisor de modelos em `07d5995`; o `PROGRAMA.md` apareceu ao estender o guarda.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio
