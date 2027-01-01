@@ -307,12 +307,11 @@ COPIAS_DA_CEGUEIRA = (
 
 # Erro 95: lista de grafias proibidas sempre tem uma a menos ("continua cego", "a cegueira
 # permanece intacta", "nenhuma célula foi vista"). Aqui é o contrário: toda frase das cópias que
-# fale de cegueira, ou de ter visto dado, tem de estar na lista aprovada, palavra por palavra.
+# fale de cegueira, ou de ver, ler ou abrir o que for, tem de estar na lista aprovada, palavra por
+# palavra. Sem exigir o objeto: "Não foram abertos;", de sujeito oculto, escapava.
 _VER = (r"(?:li|ler|lê\w*|leu|lid[oa]s?|leitura|vi|viu|vist[oa]s?|visto|abr\w+|abert[oa]s?|olh\w+|"
         r"impress[oa]s?|conhec\w+|examin\w+|inspecion\w+)")
-_DADO = (r"(?:valor(?:es)?|dados?|células?|desfechos?|anexos?|\.?xlsx|tabelas?|planilhas?|resultados?|"
-         r"log2FC|MOESM\d)")
-_TEMA = re.compile(rf"\bceg(?:[oa]s?|ueira)\b|\bintact\w+|\b{_VER}\b.*{_DADO}\b|{_DADO}\b.*\b{_VER}\b", re.I)
+_TEMA = re.compile(rf"\bceg(?:[oa]s?|ueira)\b|\bintact\w+|\b{_VER}\b", re.I)
 FRASES = A / "dados" / "frases_de_exposicao.json"
 
 
@@ -943,9 +942,10 @@ def test_toda_regra_errada_do_tost_reprova(regra, monkeypatch):
 def test_regra_do_tost_incompleta_ou_em_outra_grafia_reprova(grafia):
     """Erros 89 e 94: todas passavam ao lado da regra certa, porque o varredor as pulava."""
     certa = "`|t_obs| + t_crit < 2,4968`"
+    longe = "palavras que só afastam uma fórmula da outra, " * 2
     _confere_regras("controle", f"a regra é {certa} e pronto")
     with pytest.raises((AssertionError, ValueError)):
-        _confere_regras("mutação", f"a regra é {certa}; em resumo, `{grafia}` basta.")
+        _confere_regras("mutação", f"a regra é {certa}; {longe} `{grafia}` basta.")
 
 
 @pytest.mark.parametrize("regra", REGRAS_EQUIVALENTES)

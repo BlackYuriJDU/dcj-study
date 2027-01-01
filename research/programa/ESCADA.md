@@ -221,5 +221,5 @@ original, com linha exata, está na versão deste arquivo no commit `d3bccf7`. C
 | E8 | caminho que só existia num contêiner | 77 |
 
 Ao corrigi-los apareceram outros: a exposição parcial que o plano negava (54) e quinze furos de guarda
-(59 a 73), achados plantando erros de propósito. A revisão independente achou mais dezesseis (78 a 93), parte
-deles nos próprios consertos.
+(59 a 73), achados plantando erros de propósito. A revisão independente achou mais dezoito (78 a 95), parte
+deles nos próprios consertos, e o conserto do 95 levou ao 96.

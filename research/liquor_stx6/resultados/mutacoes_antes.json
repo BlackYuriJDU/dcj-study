@@ -115,6 +115,41 @@
   "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
   "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
   "de": "Os valores não são transcritos aqui,",
+  "para": "Numa delas o log2FC cai. Os valores não são transcritos aqui,",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/programa/ESCADA.md",
+  "de": "Não cego, e isso se declara.",
+  "para": "Não cego, e isso se declara. O braço do líquor continua cego.",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/programa/PROGRAMA.md",
+  "de": "O risco que matava esta camada não se realizou.",
+  "para": "O risco que matava esta camada não se realizou. A cegueira permanece intacta.",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/liquor_stx6/CONGELAMENTO.md",
+  "de": "Tudo está registrado em",
+  "para": "Nenhuma célula de desfecho foi vista. Tudo está registrado em",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/programa/ARTE_PREVIA.md",
+  "de": "Foram abertos logo depois, em\n31/12/2026, para o INV de §5.1;",
+  "para": "Não foram abertos;",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "Os valores não são transcritos aqui,",
   "para": "Uma delas tinha P = 0,05. Os valores não são transcritos aqui,",
   "reprovava": null
  },
@@ -299,6 +334,20 @@
   "de": "        if not _COMPARA & set(pecas):\n",
   "para": "        if not _COMPARA & set(pecas) or not {\"t_crit\", \"t_critico\"} & set(pecas):\n",
   "reprovava": null
+ },
+ {
+  "guarda": "test_regra_do_tost_incompleta_ou_em_outra_grafia_reprova",
+  "arquivo": "tests/test_liquor_stx6.py",
+  "de": "        if re.search(r\"t_obs|t_crit\", perto):",
+  "para": "        if re.search(r\"t_obs.*t_crit\", perto):",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "O número de referência é 0,445 DP, não zero.",
+  "para": "O número de referência é 0,445 DP, não zero. Basta `(t_obs + t_crit) × fator(0) < 0,445`.",
+  "reprovava": false
  },
  {
   "guarda": "test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto",

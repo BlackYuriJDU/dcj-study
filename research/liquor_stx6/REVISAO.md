@@ -8,10 +8,11 @@ achado foi conferido no código antes de virar mudança.
 | CodeRabbit | `aba4012` | o que mudou desde `9bf3199` | 5, todos procediam |
 | `analisar` (OpenCode Go) | `d9415a3` | os arquivos mudados desde `e917dc4` | 8, todos procediam, e 1 ressalva no resumo |
 | `analisar` (OpenCode Go) | `07d5995` | os arquivos mudados desde `d9415a3` | 10: 8 procediam, 2 não |
+| `analisar` (OpenCode Go) | `1475487` | os arquivos mudados desde `07d5995` | 3, todos procediam |
 
-O `analisar` é a revisão por dois modelos com conferência cruzada. Nas duas vezes ele rodou inteiro (42 e 35
-minutos; quando a cota bloqueia, sai em segundos). Um dos modelos, `glm-5.3`, não respondeu em nenhuma delas:
-os achados são de `kimi-k3.1-pro` e `qwen4-max`.
+O `analisar` é a revisão por dois modelos com conferência cruzada. Nas três vezes ele rodou inteiro (42, 35 e 25
+minutos; quando a cota bloqueia, sai em segundos). Nas duas primeiras `glm-5.3` não respondeu e os achados são de
+`kimi-k3.1-pro` e `qwen4-max`; na terceira, de `kimi-k3.1-pro` e `glm-5.3`.
 
 ## O que foi refutado, e o destino
 
@@ -39,6 +40,9 @@ os achados são de `kimi-k3.1-pro` e `qwen4-max`.
 | a tabela de mutações escondia um espaço duplicado | baixa | 92 |
 | a introdução do bloco no `CORRECOES.md` trocava quem achou o quê | baixa | 93 |
 | a linha do erro 87, acima, era ambígua | média | 93 |
+| o varredor do TOST pulava fórmula com `×` ou com `max(…, 0)` | **alta** | 94 |
+| "continua cego" passava pelo guarda da exposição | média | 95 |
+| "o log2FC cai" passava pelo guarda da exposição | média | 95 |
 
 ## O que não procede, e por quê
 
@@ -57,4 +61,7 @@ Nenhum achado mudou o texto do plano, o desfecho, a margem, a regra de equivalê
   pelos testes (t não central do scipy, simulação e `statsmodels`).
 - Revisor que não achou erro num ponto não atesta que o ponto está certo.
 - Nenhum deles é especialista humano em proteômica de líquor ou em sCJD.
-- Os consertos dos erros 89 a 93 são posteriores ao último commit listado acima.
+- Os consertos dos erros 94 a 96 são posteriores ao último commit listado acima.
+- Alguns guardas do texto do plano procuram frases proibidas (a causa da falha do controle positivo, o número da
+  redação). Guarda assim sempre deixa passar uma redação em que ninguém pensou. Para o plano, a garantia fechada
+  é o sha256: nenhuma frase muda nele sem quebrar o selo.

@@ -794,8 +794,8 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 
 Achados antes do merge do PR #111: o 54 por auditoria do registro da sessão que baixou os anexos; os
 erros E1 a E8 (55 a 58 e 74 a 77) pelo CodeRabbit no commit `9bf3199`; os 59 a 73 plantando mutações nos
-próprios guardas; os 78 a 80 pelo CodeRabbit em `aba4012`; os 81 a 88 e os 89 a 93 pelo revisor de modelos, em
-`d9415a3` e em `07d5995`.
+próprios guardas; os 78 a 80 pelo CodeRabbit em `aba4012`; os 81 a 88, 89 a 93, 94 e 95 pelo revisor de
+modelos, em `d9415a3`, `07d5995` e `1475487`; o 96 ao reler as frases que o conserto do 95 obrigou a aprovar.
 
 ### 54. O plano dizia que nenhuma célula de desfecho tinha sido lida. Doze tinham
 
@@ -1051,9 +1051,10 @@ plano é o sha256. Achado dos dois modelos em `1475487`, severidade alta.
 
 "O braço continua cego", "a cegueira permanece intacta", "nenhuma célula de desfecho foi vista" e "o log2FC cai"
 passavam: a cada revisão faltava uma grafia (erros 54, 72, 83, 87 e 91). O guarda foi invertido. Toda frase das
-cinco cópias que toque em cegueira ou em ter visto dado, e o parágrafo do acidente inteiro, têm de estar,
+cinco cópias que fale de cegueira, ou de ver, ler ou abrir algo, e o parágrafo do acidente inteiro, têm de estar,
 palavra por palavra, em `research/liquor_stx6/dados/frases_de_exposicao.json`; frase nova ou sumida reprova até
-alguém reler e aprovar. Achado dos dois modelos em `1475487`.
+alguém reler e aprovar. Achado dos dois modelos em `1475487`. A tabela de mutações pegou um furo na primeira
+versão do conserto, antes do push: "Não foram abertos;", de sujeito oculto.
 
 ### 96. Três frases antigas ainda diziam que os anexos não tinham sido abertos
 

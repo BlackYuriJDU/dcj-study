@@ -5,7 +5,7 @@ plantado sozinho numa cópia do repositório. **Agora** roda só o guarda da lin
 suíte inteira do braço no commit `d3bccf7`, menos o guarda do sha256 do plano; "não se aplica"
 quer dizer que o trecho não existia lá, ou que o erro é plantado no próprio arquivo de teste.
 
-**99 de 99 reprovam agora**, em 50 guardas. Antes, 27 das 74 aplicáveis passavam despercebidas.
+**106 de 106 reprovam agora**, em 50 guardas. Antes, 31 das 78 aplicáveis passavam despercebidas.
 
 O que a tabela não prova: que não exista um erro em que ninguém pensou. Ela foi escrita por quem
 escreveu os consertos.
@@ -28,6 +28,11 @@ escreveu os consertos.
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `PRE_REGISTRO.md` | 5'-NT e AARSD1**, na comparação | e 5'-NT**, na comparação | não se aplica | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `ARTE_PREVIA.md` | a identificação das 80 proteínas do MOESM7 | a estrutura do MOESM7 | não se aplica | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `ARTE_PREVIA.md` | Nenhum valor da sintaxina-16 foi lido. | Nenhum valor dela foi lido. | não se aplica | reprova |
+| `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `PRE_REGISTRO.md` | Os valores não são transcritos aqui, | Numa delas o log2FC cai. Os valores não são transcritos aqui, | não se aplica | reprova |
+| `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `ESCADA.md` | Não cego, e isso se declara. | Não cego, e isso se declara. O braço do líquor continua cego. | **passava** | reprova |
+| `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `PROGRAMA.md` | O risco que matava esta camada não se realizou. | O risco que matava esta camada não se realizou. A cegueira permanece intacta. | **passava** | reprova |
+| `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `CONGELAMENTO.md` | Tudo está registrado em | Nenhuma célula de desfecho foi vista. Tudo está registrado em | **passava** | reprova |
+| `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `ARTE_PREVIA.md` | Foram abertos logo depois, em ⏎ 31/12/2026, para o INV de §5.1; | Não foram abertos; | não se aplica | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `PRE_REGISTRO.md` | Os valores não são transcritos aqui, | Uma delas tinha P = 0,05. Os valores não são transcritos aqui, | não se aplica | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `PRE_REGISTRO.md` | Os valores não são transcritos aqui, | Duas tinham beta positivo. Os valores não são transcritos aqui, | não se aplica | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `CONGELAMENTO.md` | Foram lidas também, de propósito, as colunas de identificação das 80 proteínas ⏎ candidatas do MOESM7, | Foi lida também a estrutura do MOESM7, | não se aplica | reprova |
@@ -55,6 +60,8 @@ escreveu os consertos.
 | `toda_regra_errada_do_tost_reprova` | `test_liquor_stx6.py` | _GRADE = [k / 2 for k in range(-16, 17)] | _GRADE = [k / 2 for k in range(0, 17)] | não se aplica | reprova |
 | `regra_do_tost_incompleta_ou_em_outra_grafia_reprova` | `test_liquor_stx6.py` | if "t_obs" not in pecas or "¦" in ( | if "t_obs" not in pecas: ⏎␣␣␣␣␣␣␣␣␣␣␣␣␣continue ⏎␣␣␣␣␣␣␣␣␣if "¦" in ( | não se aplica | reprova |
 | `regra_do_tost_incompleta_ou_em_outra_grafia_reprova` | `test_liquor_stx6.py` | if not _COMPARA & set(pecas): ⏎ | if not _COMPARA & set(pecas) or not {"t_crit", "t_critico"} & set(pecas): ⏎ | não se aplica | reprova |
+| `regra_do_tost_incompleta_ou_em_outra_grafia_reprova` | `test_liquor_stx6.py` | if re.search(r"t_obs¦t_crit", perto): | if re.search(r"t_obs.*t_crit", perto): | não se aplica | reprova |
+| `nenhuma_copia_ensina_o_tost_sem_valor_absoluto` | `PRE_REGISTRO.md` | O número de referência é 0,445 DP, não zero. | O número de referência é 0,445 DP, não zero. Basta (t_obs + t_crit) × fator(0) < 0,445. | **passava** | reprova |
 | `nenhuma_copia_ensina_o_tost_sem_valor_absoluto` | `PRE_REGISTRO.md` | O número de referência é 0,445 DP, não zero. | O número de referência é 0,445 DP, não zero. Em resumo, ¦t_obs¦ < 2,4968 basta. | **passava** | reprova |
 | `toda_grafia_equivalente_do_tost_passa` | `test_liquor_stx6.py` | assert _tabela_da_arvore(nos[0]) == REGRA_TOST, ( | assert ast.unparse(nos[0]).startswith('abs(t_obs) + tc <'), ( | não se aplica | reprova |
 | `nenhuma_copia_ensina_o_tost_sem_valor_absoluto` | `poder.py` | equivalência passa a ser abs(t_obs) + t_crit < limiar_tost | equivalência passa a ser abs(t_obs + t_crit) < limiar_tost | **passava** | reprova |
