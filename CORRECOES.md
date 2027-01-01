@@ -824,6 +824,16 @@ pergunta o contrário: quais números estão publicados sem que nada olhe para e
 como rotina deste braço, e o mesmo vale para qualquer relatório futuro: **a lista de números sem
 origem é um artefato, não um passo manual.**
 
+> **Cumprido no mesmo PR.** A varredura virou
+> `research/liquor_stx6/scripts/numeros_sem_origem.py`, com saída em
+> `resultados/numeros_sem_origem.json` — 58 decimais, 9 isenções **declaradas com o motivo de cada
+> uma** (níveis de significância, medianas publicadas por Mammana 2025, versão de software), zero sem
+> origem. O teste exige zero órfãos e, mais importante, **exige que a varredura morda**: planta um
+> número positivo, um negativo e um percentual e reprova se ela não os achar. Uma varredura que
+> devolve zero por estar quebrada é pior que nenhuma. A primeira versão dela, aliás, pulava números
+> com sinal negativo pelo lookbehind — o mesmo buraco do erro 41, agora na ferramenta que existe para
+> achar buracos.
+
 Décima segunda redação congelada, sha256 `e5e5992bcdbb74a6df6bce6475fa4214b294f681f01a65d008d71e82ebc6df06`.
 
 ## Quinquagésimo erro: o exemplo contradizia os próprios números (01/01/2027)

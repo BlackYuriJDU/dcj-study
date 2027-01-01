@@ -81,6 +81,50 @@ def _poder_simulado(tc, gl, ncp, lados, n=200_000, semente=20270101):
 
 # ---------------------------------------------------------------- congelamento
 
+def test_nenhum_numero_do_plano_fica_sem_origem_no_codigo():
+    """A pergunta invertida: que número está publicado sem nada olhar para ele?
+
+    Os guardas deste arquivo protegem os números que eu sabia que existiam. Foi esta
+    varredura que achou o erro 51 — "subestima o MDE em mais de 0,02 DP", quando a
+    diferença é 0,0191 — depois de onze rodadas de revisão não o acharem. Ela não diz
+    que um número está certo, diz que existe origem calculável para ele; estar no lugar
+    certo do texto é o que os guardas de associação cobrem.
+
+    A segunda metade deste teste é a que importa: uma varredura que devolve zero porque
+    está quebrada é pior que nenhuma, então ela tem de achar um número plantado.
+    """
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location(
+        "numeros_sem_origem", A / "scripts" / "numeros_sem_origem.py")
+    NSO = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(NSO)
+
+    texto = (A / "PRE_REGISTRO.md").read_text(encoding="utf-8")
+    conhecidos = NSO.origens()
+    achados, orfaos = NSO.varrer(texto, conhecidos)
+    assert not orfaos, "números publicados sem origem no código: " + ", ".join(
+        f"{o['numero']} (…{o['contexto'][:60]}…)" for o in orfaos)
+    assert len(achados) > 40, "a varredura parou de achar os decimais do plano"
+
+    # Isenção é declarada, não silenciosa: cada uma traz o motivo por escrito.
+    assert NSO.ISENTOS and all(len(v) > 15 for v in NSO.ISENTOS.values())
+
+    # E ela tem de morder. Três formas: positivo, negativo e percentual.
+    for plantado in ("o MDE é 7,777 DP", "o IC vai a −6,661 DP", "o poder é 3,339%"):
+        _, pegos = NSO.varrer(texto + "\n" + plantado, conhecidos)
+        assert any(p["numero"].lstrip("+-\u2212") in plantado for p in pegos), (
+            f"a varredura não pegou o número plantado: {plantado!r}"
+        )
+
+    # O artefato publicado tem de bater com o que a varredura diz agora.
+    registro = json.loads(
+        (A / "resultados" / "numeros_sem_origem.json").read_text(encoding="utf-8"))
+    assert registro["sem_origem"] == []
+    assert registro["decimais_no_plano"] == len(achados)
+    assert registro["isentos_declarados"] == NSO.ISENTOS
+
+
 def test_a_citacao_do_braco_de_proteina_bate_com_o_artefato_daquele_braco():
     """Número citado de outro braço é cópia: se lá mudar, aqui tem de quebrar.
 
