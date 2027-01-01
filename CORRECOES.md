@@ -888,6 +888,8 @@ completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTA
 - **67. Linguagem causal** (`test_um_desfecho_primario_com_direcao_e_alfa_declarados`). "Demonstra
   causalidade" passava: a lista tinha três verbos. Tem onze agora, e continua sendo uma lista; frase causal
   escrita de outro jeito depende de leitura humana.
+- **68. Controles positivos** (`test_os_controles_estao_declarados_antes`). O UniProt de NEFL e MAPT podia
+  trocar entre si, e o critério podia virar "duas das três".
 
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 

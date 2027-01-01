@@ -1306,10 +1306,15 @@ def test_os_controles_estao_declarados_antes(estrutura):
     """PC, NC e calibração do painel: todos nomeados no plano e presentes no painel."""
     painel = [a for a in estrutura["anexos"] if a["chave"] == "anexo3_painel"][0]
     meta = painel["metadado_de_plataforma"]
-    for pc in ("NEFL", "MAPT", "ENO2"):
+    # Erro 68: o UniProt de cada um só precisava existir no texto, e dois trocados entre si
+    # passavam; o critério "as três" também. A linha é casada inteira, com o painel.
+    for pc, nome in (("NEFL", "neurofilamento leve"), ("MAPT", "tau"),
+                     ("ENO2", "enolase gama, a NSE")):
         assert pc in meta, f"controle positivo {pc} tem de estar no painel"
-        assert pc in CORRIDO, f"controle positivo {pc} tem de estar declarado no plano"
-        assert meta[pc]["uniprot"] in CORRIDO, pc
+        linha = f"| {pc} ({nome}) | {meta[pc]['uniprot']} | {meta[pc]['painel']} |"
+        assert linha in PLANO, f"a linha do controle positivo não bate com o anexo: {linha!r}"
+    assert ("Critério: as três com beta > 0 e **q < 0,05**, e as três no **decil superior** "
+            "dos 797 betas") in CORRIDO
     assert meta["STX16"]["painel"] == meta["STX6"]["painel"] == "Cell Regulation"
     assert "STX16" in CORRIDO and "O14662" in CORRIDO
     for pedaco in ("percentil", "p empírico", "decil superior", "30% dos 797"):
