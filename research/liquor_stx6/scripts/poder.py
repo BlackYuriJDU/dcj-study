@@ -45,7 +45,8 @@ SAIDA = AQUI.parent / "resultados" / "poder.json"
 # Bentivenga 2026 (doi:10.1186/s40478-025-02168-9): 42 por subtipo e 42 controles.
 GRUPOS = {"MM(V)1": 42, "VV2": 42, "MV2K": 42, "CTRL": 42}
 CASOS = GRUPOS["MM(V)1"] + GRUPOS["VV2"] + GRUPOS["MV2K"]
-PROTEINAS = 797
+ENSAIOS = 797          # linhas do painel; é este o universo de testes do Bonferroni
+PROTEINAS_DISTINTAS = 796   # 797 menos a NPPB, que tem dois ensaios
 PODER_ALVO = 0.80
 ALFA_PRIMARIO = 0.05          # unilateral: a direção é prevista antes
 COVARIAVEIS = 3               # grupo, idade, sexo (mais o intercepto)
@@ -267,8 +268,8 @@ def comparacoes():
             # Bonferroni comparável é o unilateral; o bilateral fica porque uma
             # varredura das 797 convencionalmente o usaria. Uma coluna só,
             # chamada "Bonferroni 797", trocava de lado sem dizer.
-            "mde_bonferroni_797_unilateral": round(mde(n1, n2, 0.05 / PROTEINAS, 1), 3),
-            "mde_bonferroni_797_bilateral": round(mde(n1, n2, 0.05 / PROTEINAS, 2), 3),
+            "mde_bonferroni_797_unilateral": round(mde(n1, n2, 0.05 / ENSAIOS, 1), 3),
+            "mde_bonferroni_797_bilateral": round(mde(n1, n2, 0.05 / ENSAIOS, 2), 3),
             "margem_de_equivalencia": round(margem_de_equivalencia(n1, n2), 3),
         })
     return linhas
@@ -278,7 +279,9 @@ def main(destino=None):
     primario = (CASOS, GRUPOS["CTRL"])
     gl_primario = _gl(*primario)
     saida = {
-        "grupos": GRUPOS, "casos": CASOS, "proteinas_no_painel": PROTEINAS,
+        "grupos": GRUPOS, "casos": CASOS,
+        "ensaios_no_painel": ENSAIOS,
+        "proteinas_distintas_no_painel": PROTEINAS_DISTINTAS,
         "comparacoes_na_tabela": 7, "poder_alvo": PODER_ALVO,
         "alfa_primario_unilateral": ALFA_PRIMARIO,
         "covariaveis_do_modelo": ["grupo diagnóstico", "idade", "sexo"],

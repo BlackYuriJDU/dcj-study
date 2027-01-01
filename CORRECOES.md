@@ -790,6 +790,61 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 `::test_o_curso_da_doenca_no_camundongo_entra_com_numero` e
 `::test_bloqueios_da_camada_b_conferidos_na_fonte`.
 
+## Trigésimo primeiro ao trigésimo quarto erro: a unidade, e guardas que prometiam mais (01/01/2027)
+
+### 31. 797 é contagem de ensaios, não de proteínas
+
+O artefato congela `linhas_de_dado == 797`, `identificadores_distintos == 797` e
+`genes_com_mais_de_um_ensaio == {"NPPB": 2}`. Os dois primeiros serem iguais **prova** que o
+identificador é do ensaio, não do gene: logo são **797 ensaios e 796 proteínas distintas**, porque a
+NPPB ocupa duas linhas. O campo chamava-se `proteinas_no_painel` com valor 797, e o §2 dizia
+"797 distintas". Nenhum número derivado muda — Bonferroni, percentil e as 5.579 linhas contam
+ensaios, e o universo de 797 testes está certo — mas a unidade biológica estava errada em uma
+proteína, que é exatamente a classe de erro que este repositório existe para não cometer. O script
+agora emite `ensaios_no_painel` (797) e `proteinas_distintas_no_painel` (796), separados.
+
+### 32. O varredor do TOST casava só a grafia literal, e deixava passar a regra disfarçada
+
+Duas brechas, a segunda grave. (a) `t_obs + t_critico` — a grafia natural, já que a função do script
+se chama `_t_critico` — não casava, porque o padrão exigia `t_crit` colado ao `<`. (b)
+`abs(t_obs + t_crit) < limiar` escapava pelo *lookbehind* `abs(`, e **essa é a regra errada
+disfarçada**: módulo da **soma**, não de `t_obs`, aprova `t_obs ≈ −2·t_crit` — efeito grande na
+direção contrária — como "limite estreito". É a reincidência que derrubou as redações 3 e 4,
+escapando pelo guarda criado para impedi-la. Conferido: das seis grafias possíveis, as quatro erradas
+(incluindo `|t_obs + t_crit|`) reprovam e as duas certas passam.
+
+### 33. A guarda da aritmética proibia a soma errada só em símbolos
+
+O erro 24 foi em **prosa**: "770 ensaios de painel único mais 31 fatias extras dá os 828". Essa frase
+não contém a string `770 + 31`, então o guarda que eu escrevi para fechá-lo deixava passar
+exatamente o jeito como o erro aconteceu. Agora qualquer `770` fora do passo declarado reprova,
+simbólico ou verbal.
+
+### 34. "Por forma e não envelhece" era uma forma só
+
+A proibição de o plano declarar a própria redação cobria `Esta é a X redação` e nada mais:
+"redação atual: a oitava", "Segunda redação, congelada em…" e "na sétima redação este § mudou"
+passavam. As duas injeções com que eu a aceitei usaram a mesma construção — **o guarda nunca foi
+furado noutra forma**, contra a regra que eu mesmo adotei na 6ª redação. A entrada 30 está corrigida
+acima.
+
+A 2ª tentativa listava verbos de relato à mão e reprovava um relato legítimo ("a regra da 3ª redação,
+**aceitaria** efeito grande na direção oposta"), porque `aceitaria` não estava na lista — o mesmo
+vício de listar. A 3ª é **derivada**: o plano não pode nomear o ordinal que o `CONGELAMENTO` declara
+vigente (lido do arquivo, então não envelhece), nem se identificar como uma redação, nem dizer qual
+está congelada; relatar o que uma redação **anterior** fez continua livre, que é como os erros ficam
+registrados. Conferido: as quatro auto-declarações reprovam e as oito menções históricas do plano
+passam.
+
+### O fio que liga 32, 33 e 34
+
+Os três são guardas meus, escritos para fechar um erro, que fechavam **a grafia daquele erro** e não a
+classe. Fechar uma grafia é o que dá a sensação de ter resolvido. A regra da 6ª redação — furar o
+guarda antes de aceitá-lo — não basta se a injeção usa a mesma grafia que o guarda casa: **a injeção
+tem de ser de outra forma do mesmo erro**. É essa a regra daqui em diante.
+
+Oitava redação congelada, sha256 `c8be7bca7a9816af5cdbc70c4a5f92a7958b00fdb6664125115248cabced8af1`.
+
 ## Vigésimo sétimo ao trigésimo erro: a descrição do PR, e três guardas frouxos (01/01/2027)
 
 Sete achados sobre a 7ª redação. O padrão mudou: **três são sobre a descrição do PR, que nenhum teste
@@ -832,7 +887,11 @@ acima da margem (−0,065 a −0,006) passava. Conferido: a forma correta devolv
 
 E a guarda que proibia o plano de declarar a própria redação enumerava da primeira à quinta, à mão,
 enquanto o plano já está na sétima: escrever "Esta é a sétima redação" passava livre. Agora a proibição
-é por forma e não envelhece com a contagem. Conferido por injeção na sétima e na segunda.
+é por forma e não envelhece com a contagem.
+
+> **Correção desta entrada (mesmo dia):** "por forma" era generoso — a forma era **uma só**,
+> `Esta é a X redação`, e as duas injeções usaram essa mesma construção, então o guarda nunca foi
+> furado noutra. Ver o erro 34.
 
 ### O que estes quatro têm em comum
 

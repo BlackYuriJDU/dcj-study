@@ -94,7 +94,11 @@ def test_os_grupos_sao_os_publicados(poder):
     """126 casos e 42 controles: é daqui que sai todo o resto."""
     assert poder["grupos"] == {"MM(V)1": 42, "VV2": 42, "MV2K": 42, "CTRL": 42}
     assert poder["casos"] == 126
-    assert poder["proteinas_no_painel"] == 797 and poder["comparacoes_na_tabela"] == 7
+    # 797 é contagem de ENSAIOS, não de proteínas: a NPPB tem dois ensaios, então as
+    # proteínas distintas são 796. O universo de testes do Bonferroni é 797 porque são
+    # 797 testes. Congelar 797 como "proteínas" errava a unidade em uma proteína.
+    assert poder["ensaios_no_painel"] == 797 and poder["comparacoes_na_tabela"] == 7
+    assert poder["proteinas_distintas_no_painel"] == 796
     assert poder["alfa_primario_unilateral"] == 0.05
     assert "126 casos" in CORRIDO and "42 controles" in CORRIDO
 
@@ -258,7 +262,16 @@ def test_a_aritmetica_escrita_no_plano_fecha_em_dois_passos():
     """
     assert "770 linhas de painel único + 27 linhas multi-painel =" in CORRIDO
     assert "797 linhas + 31 fatias extras = 828 ensaios" in CORRIDO
-    assert "770 + 31" not in CORRIDO or '"770 + 31"' in CORRIDO
+    # O erro 24 foi em PROSA — "770 ensaios de painel único mais 31 fatias extras dá os
+    # 828" — e não contém a string "770 + 31". Proibir só a forma simbólica deixava
+    # passar exatamente o jeito como o erro aconteceu. Agora qualquer 770 fora do passo
+    # correto reprova, simbólico ou verbal.
+    restante = CORRIDO.replace("770 linhas de painel único + 27 linhas multi-painel =", " ")
+    restante = restante.replace('"770 + 31"', " ")
+    assert "770" not in restante, (
+        "o plano traz um 770 fora do passo declarado: a soma de dois passos é a única "
+        "forma permitida, porque 770 + 31 = 801 e não 828"
+    )
 
 
 def test_nenhuma_copia_atribui_causa_a_falha_do_controle_positivo():
@@ -305,12 +318,25 @@ def test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto(poder):
     # "equivalência passa a ser `t_obs + t_crit < limiar_tost`" — a mesma regra
     # errada, outra redação. Agora qualquer `t_obs + t_crit <` sem valor absoluto
     # reprova, venha com a palavra que vier.
-    sem_abs = re.compile(r"(?<!abs\()(?<!\|)t_obs\s*\+\s*t_crit\s*<")
+    # Duas brechas fechadas: (a) a grafia `t_critico`, que é como a função do script se
+    # chama, escapava porque o padrão exigia `t_crit` colado ao `<`; (b) `abs(t_obs +
+    # t_crit) <` escapava pelo lookbehind `abs(` — e essa é a regra errada DISFARÇADA,
+    # porque o módulo da SOMA aprova t_obs ≈ −2·t_crit, efeito grande na direção
+    # contrária, como "limite estreito". Agora casa qualquer `t_obs + t_cri…  <` e só o
+    # módulo sobre t_obs SOZINHO (fechado antes do `+`) é aceito.
+    sem_abs = re.compile(r"(?<!abs\()(?<!\|)t_obs\s*\+\s*t_cri\w*\s*<")
+    modulo_da_soma = re.compile(r"(?:abs\(|\|)\s*t_obs\s*\+\s*t_cri\w*\s*(?:\)|\|)")
     for nome, texto in textos.items():
         corrido = " ".join(texto.split())
         for achado in sem_abs.finditer(corrido):
             trecho = corrido[max(0, achado.start() - 60):achado.end() + 20]
             assert False, f"{nome} ensina o TOST de uma cauda só: ...{trecho}..."
+        achado = modulo_da_soma.search(corrido)
+        assert achado is None, (
+            f"{nome} põe o módulo sobre a SOMA, não sobre t_obs: "
+            f"...{corrido[max(0, achado.start() - 40):achado.end() + 20]}... — "
+            "isso aprova efeito grande na direção contrária"
+        )
     # E a forma certa tem de estar presente, para o teste não passar por ausência.
     assert "abs(t_obs) + t_crit" in textos["poder.json"]
     assert "abs(t_obs) + t_crit" in textos["poder.py"]
@@ -346,11 +372,35 @@ def test_o_plano_nao_declara_o_proprio_numero_de_redacao():
     # Enumerar ordinais à mão deixava a porta aberta no número vigente: a lista ia
     # da primeira à quinta, e o plano já está na sétima. Agora a proibição é por
     # forma, não por lista, e não envelhece com a contagem.
-    achado = re.search(r"Esta é a (\w+) redação", CORRIDO)
-    assert achado is None, (
-        f"o plano voltou a declarar a própria redação (a {achado.group(1)}); "
-        "isso fica só no CONGELAMENTO"
+    # Uma construção só ("Esta é a X redação") deixava passar "redação atual: a oitava",
+    # "na sétima redação este § mudou" e "Segunda redação, congelada em…". As injeções
+    # tinham usado a mesma construção, então o guarda nunca foi furado em outra forma —
+    # contra a própria regra da 6ª redação. Um padrão largo só de forma foi a 1ª
+    # tentativa e proibia junto os relatos legítimos do que redações anteriores diziam,
+    # que é como os erros corrigidos ficam registrados. Listar verbos de relato à mão
+    # foi a 2ª e tinha o mesmo vício de sempre:
+    # "a regra da 3ª redação, aceitaria…" é relato legítimo com um verbo fora da lista.
+    # A regra certa é DERIVADA do CONGELAMENTO, e por isso não envelhece: o plano não
+    # pode nomear o ordinal que o CONGELAMENTO declara vigente, nem se identificar como
+    # uma redação, nem dizer que uma redação é a congelada. Relatar o que uma redação
+    # ANTERIOR fez continua livre, que é como os erros corrigidos ficam registrados.
+    congelado = (A / "CONGELAMENTO.md").read_text(encoding="utf-8")
+    vigente = re.search(r"Esta é a (\w+) redação", congelado, re.I)
+    assert vigente, "o CONGELAMENTO tem de declarar qual redação é a vigente"
+    atual = vigente.group(1)
+    assert not re.search(rf"{atual}\s+redação", CORRIDO, re.I), (
+        f"o plano nomeia a redação vigente ('{atual}'); esse número fica só no CONGELAMENTO"
     )
+    assert not re.search(r"redação\s+(?:atual|vigente)", CORRIDO, re.I), (
+        "o plano declarou a redação atual; isso fica só no CONGELAMENTO"
+    )
+    assert not re.search(r"est[ae]\s+(?:é\s+a\s+)?\w*\s*redação", CORRIDO, re.I), (
+        "o plano se identificou como uma redação; isso fica só no CONGELAMENTO"
+    )
+    assert not re.search(
+        r"(?:primeira|segunda|terceira|quarta|quinta|sexta|sétima|oitava|nona|décima|"
+        r"\d+ª?)\s+redação,?\s+congelad", CORRIDO, re.I
+    ), "o plano declarou qual redação está congelada; isso fica só no CONGELAMENTO"
     assert "CONGELAMENTO.md" in CORRIDO, "o plano tem de apontar para onde o número mora"
     congelamento = " ".join((A / "CONGELAMENTO.md").read_text(encoding="utf-8").split())
     assert "redação" in congelamento
@@ -665,7 +715,7 @@ def test_o_veredito_tem_tres_estados_e_uma_regra_de_parada():
 # ------------------------------------------------------------------- o INV e a cegueira
 
 def test_o_inv_confere_a_estrutura_dos_anexos(estrutura):
-    """O que o INV achou, registrado: 797 proteínas nas 7 comparações, nada filtrado."""
+    """O que o INV achou: 797 ensaios (796 proteínas) nas 7 comparações, nada filtrado."""
     anexos = {a["chave"]: a for a in estrutura["anexos"]}
     assert set(anexos) == {"anexo3_painel", "anexo4_diferencial", "anexo7_anotacao"}
 

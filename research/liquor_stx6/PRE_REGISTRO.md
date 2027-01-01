@@ -73,8 +73,11 @@ existiam. Era falso, e é o erro mais sério que a revisão achou.
 Bentivenga GM, Mammana A, Gogishvili D e col., **Acta Neuropathol Commun 2026;14(1):14**
 ([doi:10.1186/s40478-025-02168-9](https://doi.org/10.1186/s40478-025-02168-9), online 15/12/2025,
 CC-BY; autoria conferida no Crossref). Olink PEA, 9 painéis Target 96 (828 ensaios, 27 proteínas
-repetidas → **797 distintas**), normalização por amostras-ponte com `OlinkAnalyze` 4.2.0, imputação
-KNN (k = 3), **NPX em log2**. Grupos: 42 MM(V)1 + 42 VV2 + 42 MV2K = **126 casos** e **42 controles**
+repetidas → **797 linhas de ensaio**), normalização por amostras-ponte com `OlinkAnalyze` 4.2.0,
+imputação KNN (k = 3), **NPX em log2**. Atenção à unidade: as 797 linhas são **ensaios**, e o universo
+de testes é 797; as **proteínas distintas são 796**, porque a NPPB tem dois ensaios no painel
+(`identificadores_distintos == linhas_de_dado == 797` prova que o identificador é do ensaio, não do
+gene). Nenhum número derivado muda — Bonferroni, percentil e as 5.579 linhas contam ensaios. Grupos: 42 MM(V)1 + 42 VV2 + 42 MV2K = **126 casos** e **42 controles**
 não neurodegenerativos.
 
 | Anexo | Papel | sha256 (em `dados/FONTES.tsv`) |

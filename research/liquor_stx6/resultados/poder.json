@@ -6,7 +6,8 @@
     "CTRL": 42
   },
   "casos": 126,
-  "proteinas_no_painel": 797,
+  "ensaios_no_painel": 797,
+  "proteinas_distintas_no_painel": 796,
   "comparacoes_na_tabela": 7,
   "poder_alvo": 0.8,
   "alfa_primario_unilateral": 0.05,
