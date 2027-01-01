@@ -867,6 +867,10 @@ def _folhas(o):
 
 def test_os_exemplos_numericos_da_prosa_sao_recalculados():
     """Os exemplos escritos em frase (−8,35, o IC90 de t_obs = 1,5, a diferença 0,019)."""
+    # A faixa em que excluir equivalência convive com um IC90 que cobre o zero, na ordem.
+    t_crit = PD._t_critico(0.05, 1, 164)
+    faixa = (_br(0.445 / PD.fator(126, 42) - t_crit, 3), _br(t_crit, 3))
+    assert f"em todo `t_obs` entre {faixa[0]} e {faixa[1]}" in CORRIDO, faixa
     # A varredura de todo decimal da prosa contra o código achou três buracos. Primeiro:
     # "subestima o MDE em mais de 0,02 DP" — a diferença real é 0,0191, que é MENOS de 0,02.
     from scipy import stats as _st
@@ -1307,6 +1311,40 @@ def test_um_desfecho_primario_com_direcao_e_alfa_declarados():
             assert nua in sem_negar(CORRIDO + f" {reforco} {nua}, como a quantifica"), (
                 f"'{reforco} {nua}' afirma e passou pela retirada de negações"
             )
+
+
+# As frases que DECIDEM alguma coisa na execução: desfecho, teste, margem, parada, ordem.
+# Erro 71: os guardas procuravam palavras soltas delas, e uma cláusula podia dizer o
+# contrário com as mesmas palavras. Aqui cada uma é exigida inteira, ênfase à parte.
+CLAUSULAS_DE_DECISAO = (
+    "Proteína: sintaxina-6 (`STX6`, UniProt O43752, painel Cell Regulation).",
+    "Comparação: `CJD vs CTRL` — 126 contra 42.",
+    "Estimativa: o beta ajustado, que o rodapé do próprio anexo declara:",
+    "O log2FC bruto entra como secundário, nunca como primário.",
+    "Teste: unilateral, α = 0,05, sem correção pelas 797,",
+    "Direção prevista: maior nos doentes.",
+    "todo valor em desvios-padrão calculado aqui é uma cota inferior de `|d|`, não uma igualdade",
+    "0,445 DP se `R2g = 0`, e mais que isso se `R2g > 0` (0,497 DP a `R2g = 0,20`).",
+    "TOST, dois testes unilaterais a 0,05, equivalente a checar se o IC90 inteiro cabe em (−Δ, +Δ).",
+    'autoriza "o efeito é menor que o que este desenho detecta a 80% de poder". '
+    'Não autoriza "o efeito é menor que 0,445 DP"',
+    'sem este teste, a expressão "nulo forte" não pode aparecer no relatório.',
+    "Controle positivo — se falhar, o braço para e vira nota.",
+    "Se a sintaxina-6 subir e a 16 não, isso é especificidade; se as duas subirem junto, "
+    "é efeito de compartimento ou de painel",
+    "um p empírico: a fração dos 797 com beta ≥ beta(STX6).",
+    "Se mais de 30% dos 797 saírem com q < 0,05, o primário passa a ser lido só pelo percentil",
+    "Só então ler a tabela, e nesta ordem: primeiro os três controles positivos, depois a "
+    "distribuição dos 797, depois a sintaxina-16, e por último a linha da sintaxina-6.",
+    "Qualquer desvio deste plano vai para `EMENDAS.md`, datado",
+)
+
+
+def test_as_clausulas_de_decisao_do_plano_estao_inteiras():
+    """O que o PR de execução vai obedecer tem de estar escrito como foi decidido."""
+    limpo = " ".join(re.sub(r"(?m)^>\s?", "", PLANO).replace("*", "").split()).lower()
+    for clausula in CLAUSULAS_DE_DECISAO:
+        assert limpo.count(clausula.lower()) == 1, f"cláusula alterada ou repetida: {clausula!r}"
 
 
 def test_os_controles_estao_declarados_antes(estrutura):

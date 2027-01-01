@@ -858,11 +858,12 @@ O guarda do erro 53 só perguntava se as quatro strings existiam no artefato e n
 `resumo.json` (`liquor_STX6`), a frase inteira é casada na ordem, e o intervalo invertido, o ponto
 trocado por um limite, o campo trocado e o sinal trocado ficam plantados como mutações permanentes.
 
-### 59 a 70. Doze guardas que passavam com um erro plausível dentro
+### 59 a 73. Guardas que passavam com um erro plausível dentro
 
 `research/liquor_stx6/scripts/mutacoes.py` planta, numa cópia do repositório, um ou mais erros plausíveis
 por guarda e roda só o guarda que devia pegá-los. Na primeira rodada, 15 das 67 mutações passaram verdes,
-em 12 guardas. Nenhuma corresponde a um erro que estivesse publicado: são furos de proteção. A tabela
+em 12 guardas (erros 59 a 70); uma segunda leva de 13, plantada depois dos consertos, achou
+mais nove furos (71 a 73). Nenhum corresponde a um erro que estivesse publicado: são furos de proteção. A tabela
 completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTACOES.md).
 
 - **59. Lista no artefato** (`test_as_duas_copias_concordam_sobre_o_artefato`). O §2 podia dizer que a
@@ -894,6 +895,10 @@ completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTA
   atribuição voltava com outras palavras ("porque a extração está errada").
 - **70. Selo dos ensaios** (`test_uma_troca_de_ensaio_muda_o_selo`). Um selo de conjunto, cego a ensaio
   duplicado, passava. O docstring também dava o motivo errado para usar lista.
+- **71. Cláusulas de decisão** (sete furos). A comparação primária, o papel do log2FC, a cota de `|d|`, a
+  margem, o que um "passa" autoriza e a ordem de leitura podiam dizer o contrário com as mesmas palavras, e a
+  faixa de `t_obs` do §5 podia vir invertida. As frases que decidem algo na execução são agora exigidas
+  inteiras (`test_as_clausulas_de_decisao_do_plano_estao_inteiras`), e a faixa é recalculada.
 
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
