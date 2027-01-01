@@ -1084,6 +1084,14 @@ publicadas vieram mesmo desse commit, com uma linha de cache acrescentada para i
 dita. Agora o script extrai o commit do git sozinho e declara essa linha. Achado do revisor de modelos em
 `983a0a7`.
 
+### 100. O varredor do TOST jogava fora parte da fórmula
+
+`|t_obs| + t_crit < limiar_tost(0,05, 2, 164)`, que é o limiar **bilateral**, era lida como a regra congelada,
+porque os argumentos eram apagados. Testando variantes, a falha era maior: `… < limiar / 2`, `… < 2,4968 ÷ 2` e
+`√|t_obs| + …` também passavam, porque o que sobrava da fórmula era descartado. De 11 formas erradas, 8
+passavam. Agora só duas chamadas com argumento são aceitas, e qualquer sobra que não seja pontuação reprova.
+Nenhuma cópia trazia regra errada. Achado do revisor de modelos em `c182d0a`.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

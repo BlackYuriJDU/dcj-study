@@ -642,6 +642,11 @@ _TC, _LIM, _F = 1, 3, 2                       # t_crit, limiar e fator, em intei
 _GRADE = [k / 2 for k in range(-16, 17)]      # contém ±2, a fronteira, e valores além dela
 _LIMIAR_EM_NUMERO = {2.4968, 2.5}
 _MARGEM_EM_NUMERO = {0.445}
+# As únicas chamadas com argumento que uma regra pode trazer: o fator do melhor caso e o limiar do
+# primário, unilateral. Qualquer outro argumento é outro desenho, e levanta.
+_CHAMADAS_APROVADAS = {"fator(0)": "F", "limiar_tost(alfa,1,gl,poder)": "LIM"}
+# O que pode encostar numa fórmula sem mudar a conta: letra, pontuação e marca de tabela.
+_VIZINHO = set(".,;:!?()[]{}'\"“”—–§¦⟹_#\\")
 
 
 def _tabela(regra):
@@ -663,7 +668,6 @@ class _Canonico(ast.NodeTransformer):
     NOMES = {"t_obs": "T", "tc": "TC", "t_crit": "TC", "t_critico": "TC", "lim": "LIM",
              "limiar": "LIM", "limiar_tost": "LIM", "fator": "F", "f0": "F", "f": "F",
              "margem": "MARGEM", "margem_dp": "MARGEM"}
-    CHAMADAS = {"limiar_tost": "LIM", "_t_critico": "TC", "fator": "F"}
 
     def visit_Name(self, no):
         if no.id not in self.NOMES:
@@ -672,8 +676,9 @@ class _Canonico(ast.NodeTransformer):
 
     def visit_Call(self, no):
         nome = getattr(no.func, "id", None)
-        if nome in self.CHAMADAS:
-            return ast.Name(self.CHAMADAS[nome], ast.Load())
+        # Erro 100: os argumentos eram jogados fora, e `limiar_tost(0,05, 2, 164)` virava o limiar.
+        if ast.unparse(no).replace(" ", "") in _CHAMADAS_APROVADAS:
+            return ast.Name(_CHAMADAS_APROVADAS[ast.unparse(no).replace(" ", "")], ast.Load())
         if nome != "abs" or len(no.args) != 1:
             raise ValueError(f"chamada desconhecida na regra: {nome}")
         return ast.Call(ast.Name("abs", ast.Load()), [self.visit(no.args[0])], [])
@@ -717,7 +722,23 @@ def _para_ascii(texto):
         texto = texto.replace(de, para)
     texto = re.sub(r"¦([^¦\n]{1,60})¦", r"abs(\1)", texto)
     texto = re.sub(r"(\d),(\d)", r"\1.\2", texto)
-    return re.sub(r"(limiar_tost|fator)\s*\((?:[\w., =]*)\)", r"\1", texto)
+    for chamada in _CHAMADAS_APROVADAS:
+        nome, dentro = chamada[:-1].split("(")
+        texto = re.sub(rf"\b{nome}\s*\(\s*" + r"\s*,\s*".join(map(re.escape, dentro.split(","))) + r"\s*\)",
+                       nome, texto)
+    return texto
+
+
+def _confere_sobras(antes, depois, texto_antes, texto_depois, trecho):
+    """Erro 100: o que fica de fora da fórmula lida não pode ser parte da conta.
+
+    `… < limiar / 2` era lida como `… < limiar`, e `… < limiar(0,05, 2)` também.
+    """
+    # Algarismo à esquerda só sobra quando é fim de palavra ("IC90"): número solto já é peça.
+    vizinhos = (re.sub(r"\d$", "", texto_antes.rstrip()[-1:]), texto_depois.lstrip()[:1])
+    if (set(antes + depois) - {"(", ")"} or (depois[:1] == ["("] and not trecho[-1][0].isdigit())
+            or any(v and not (v.isalpha() or v in _VIZINHO) for v in vizinhos)):
+        raise ValueError(f"fórmula do TOST lida só em parte: {antes} {trecho} {depois} entre {vizinhos}")
 
 
 def _comparacoes_em_texto(texto):
@@ -737,6 +758,8 @@ def _comparacoes_em_texto(texto):
         # Recua até o começo da sequência de peças de fórmula que contém esta ocorrência.
         ini = m.start()
         for k in range(m.start(), max(-1, m.start() - 80), -1):
+            if k and texto[k - 1].isalnum() and texto[k].isalnum():
+                continue                        # o 90 de "IC90" não é peça da fórmula
             pos, vivo = k, True
             while vivo and pos < m.start():
                 peca = _PECA.match(texto, pos)
@@ -767,6 +790,7 @@ def _comparacoes_em_texto(texto):
             except SyntaxError:
                 continue
             if isinstance(no, ast.Compare):
+                _confere_sobras(pecas[:a], pecas[b:], texto[:ini], texto[fim:], trecho)
                 achadas.append((_tabela_da_arvore(no), " ".join(trecho), texto[anterior:ini]))
                 anterior = fim
                 break
@@ -917,9 +941,14 @@ def test_toda_regra_errada_do_tost_reprova(regra, monkeypatch):
     "t + t_crit < limiar", "max(t_obs, 0) + t_crit < limiar",
     # Erro 94: as que ainda escapavam, por um operador que o varredor não conhece.
     "(t_obs + t_crit) × fator(0) < 0,445", "max(t_obs, 0) < 2,4968", "t_obs² < 6,23",
-    "(t_obs + t_crit) ∗ fator(0) < 0,445", "t_obs / 1 < 2,4968", "2,4968 > max(t_obs, 0)"])
+    "(t_obs + t_crit) ∗ fator(0) < 0,445", "t_obs / 1 < 2,4968", "2,4968 > max(t_obs, 0)",
+    # Erro 100: lidas como a regra certa, porque o que sobrava da fórmula era jogado fora.
+    "|t_obs| + t_crit < limiar_tost(0,05, 2, 164)", "|t_obs| + t_crit < limiar(0,05, 2)",
+    "|t_obs| + t_crit < limiar / 2", "|t_obs| + t_crit < 2,4968 ÷ 2", "|t_obs| + t_crit < limiar % 2",
+    "|t_obs| + t_crit < limiar * (1", "2 / |t_obs| + t_crit < limiar", "√|t_obs| + t_crit < limiar",
+    "(t_obs + t_crit) · fator(0,20) ≥ +0,445 OU (t_obs − t_crit) · fator(0,20) ≤ −0,445"])
 def test_regra_do_tost_incompleta_ou_em_outra_grafia_reprova(grafia):
-    """Erros 89 e 94: todas passavam ao lado da regra certa, porque o varredor as pulava."""
+    """Erros 89, 94 e 100: todas passavam ao lado da regra certa, porque o varredor as pulava."""
     certa = "`|t_obs| + t_crit < 2,4968`"
     longe = "palavras que só afastam uma fórmula da outra, " * 2
     _confere_regras("controle", f"a regra é {certa} e pronto")
