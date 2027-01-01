@@ -129,7 +129,8 @@ def test_o_mde_bate_com_a_t_nao_central_do_scipy(poder):
     assert primario[0]["graus_de_liberdade"] == 126 + 42 - 1 - 3
     # E os números do plano são exatamente os que o script imprimiu.
     assert f"**{_br(primario[0]['mde_unilateral_0_05'], 3)} DP**" in CORRIDO
-    assert _br(primario[0]["mde_bonferroni_797"], 3) in CORRIDO
+    assert _br(primario[0]["mde_bonferroni_797_bilateral"], 3) in CORRIDO
+    assert _br(primario[0]["mde_bonferroni_797_unilateral"], 3) in CORRIDO
     subtipo = [L for L in poder["linhas"] if L["n1"] == 42 and L["n2"] == 42][0]
     assert _br(subtipo["mde_unilateral_0_05"], 3) in CORRIDO
 
@@ -139,9 +140,9 @@ def test_o_mde_de_bonferroni_bate_por_simulacao(poder):
     for L in poder["linhas"]:
         gl, f = L["graus_de_liberdade"], sqrt(1 / L["n1"] + 1 / L["n2"])
         tc = float(stats.t.isf(0.05 / 797 / 2, gl))
-        assert np.isnan(stats.nct.cdf(-tc, gl, L["mde_bonferroni_797"] / f)), (
+        assert np.isnan(stats.nct.cdf(-tc, gl, L["mde_bonferroni_797_bilateral"] / f)), (
             "se o scipy passou a calcular esta cauda, simplifique o script")
-        simulado = _poder_simulado(tc, gl, L["mde_bonferroni_797"] / f, 2)
+        simulado = _poder_simulado(tc, gl, L["mde_bonferroni_797_bilateral"] / f, 2)
         assert simulado == pytest.approx(0.80, abs=6e-3), L["comparacao"]
 
 
@@ -166,13 +167,14 @@ def test_os_quantis_sao_da_t_e_nao_da_normal(poder):
     """A aproximação normal subestima o MDE; o teste impede a volta dela."""
     gl, f = 164, sqrt(1 / 126 + 1 / 42)
     for chave, alfa, lados in (("mde_unilateral_0_05", 0.05, 1),
-                               ("mde_bonferroni_797", 0.05 / 797, 2)):
+                               ("mde_bonferroni_797_bilateral", 0.05 / 797, 2),
+                               ("mde_bonferroni_797_unilateral", 0.05 / 797, 1)):
         normal = (stats.norm.isf(alfa / lados) + stats.norm.isf(0.20)) * f
         do_script = [L for L in poder["linhas"] if "primário" in L["comparacao"]][0][chave]
         assert do_script > normal, f"{chave}: a t tem de dar mais que a normal"
     # Na cauda de Bonferroni a diferença é material, não decorativa.
     normal_bonf = (stats.norm.isf(0.05 / 797 / 2) + stats.norm.isf(0.20)) * f
-    do_script = [L for L in poder["linhas"] if "primário" in L["comparacao"]][0]["mde_bonferroni_797"]
+    do_script = [L for L in poder["linhas"] if "primário" in L["comparacao"]][0]["mde_bonferroni_797_bilateral"]
     assert do_script - normal_bonf > 0.02
     assert poder["distribuicao"].startswith("t e t não central")
 
@@ -198,6 +200,108 @@ def test_a_conversao_de_npx_para_dp_e_cota_inferior(poder):
     assert "1 - R2g" in CORRIDO or "1 − R²" in CORRIDO
     assert "desvio-padrão residual do modelo ajustado" in CORRIDO
     assert "cota inferior" in CORRIDO
+
+
+def test_a_margem_fixa_exclui_nos_dois_lados(poder):
+    """A correção da cauda única não tinha alcançado esta função.
+
+    `equivalencia_a_margem_fixa` foi escrita no mesmo commit que corrigiu
+    `equivalencia_invariante`, e repetiu o erro: `cota` é distância com sinal, não
+    módulo, então `t_obs = -10` devolvia "indeterminada" para um IC90 de
+    [-2,08; -1,49] DP, fora da margem por qualquer R2g.
+    """
+    n1, n2 = 126, 42
+    for t_obs in (-10.0, -3.0, -2.0):
+        assert PD.equivalencia_a_margem_fixa(t_obs, n1, n2, 0.445) == "excluida", t_obs
+    # Simetria com o lado positivo, que já funcionava.
+    for t_obs in (0.0, 0.5, 2.0, 10.0):
+        assert (PD.equivalencia_a_margem_fixa(t_obs, n1, n2, 0.445)
+                == PD.equivalencia_a_margem_fixa(-t_obs, n1, n2, 0.445)), t_obs
+    assert PD.equivalencia_a_margem_fixa(0.0, n1, n2, 0.445) == "indeterminada"
+
+
+def test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto(poder):
+    """A regra aparece em quatro lugares; nenhum pode trazer a versão de uma cauda.
+
+    O `poder.json` trazia `regra_executavel` com `abs(...)` e, no campo ao lado,
+    `por_que_invariante` ainda ensinando `t_obs + t_crit < limiar_tost`. Quem
+    consumisse a explicação em vez da regra reproduziria o erro.
+    """
+    textos = {
+        "poder.json": json.dumps(poder, ensure_ascii=False),
+        "PRE_REGISTRO.md": PLANO,
+        "poder.py": (A / "scripts" / "poder.py").read_text(encoding="utf-8"),
+        "CONGELAMENTO.md": (A / "CONGELAMENTO.md").read_text(encoding="utf-8"),
+    }
+    for nome, texto in textos.items():
+        corrido = " ".join(texto.split())
+        for errada in ("o veredito vira t_obs + t_crit", "veredito vira t_obs + t_crit <"):
+            assert errada not in corrido, f"{nome} ensina o TOST de uma cauda só"
+    assert "abs(t_obs) + t_crit" in textos["poder.json"]
+    assert "|t_obs| + t_crit" in CORRIDO
+
+
+def test_as_duas_copias_concordam_sobre_o_artefato(poder, estrutura):
+    """CONGELAMENTO e §2 descreviam `estrutura.json` de formas incompatíveis.
+
+    Um dizia que as colunas de identificação dos 797 estão no artefato, o outro
+    que não estão. Uma das duas é necessariamente falsa, e as duas estão seladas.
+    A verdade é conferível: basta olhar o artefato.
+    """
+    congelamento = " ".join((A / "CONGELAMENTO.md").read_text(encoding="utf-8").split())
+    tem_a_lista = any(
+        isinstance(a.get("identificadores"), list) and len(a.get("identificadores", [])) > 100
+        for a in estrutura["anexos"]
+    )
+    assert not tem_a_lista, "se a lista passar a estar no artefato, as duas cópias mudam juntas"
+    for copia, nome in ((congelamento, "CONGELAMENTO.md"), (CORRIDO, "PRE_REGISTRO.md")):
+        assert "não está no artefato" in copia or "não é versionada" in copia, (
+            f"{nome} tem de dizer que a lista dos 797 não está no artefato"
+        )
+
+
+def test_o_plano_nao_declara_o_proprio_numero_de_redacao():
+    """A causa-raiz de três dos oito achados, travada.
+
+    O plano dizia "Esta é a segunda redação" enquanto o CONGELAMENTO tabelava
+    quatro. O portão do sha256 não pega: o sha muda de qualquer jeito. A correção
+    estrutural é o plano não guardar cópia desse número — só o CONGELAMENTO.
+    """
+    for errado in ("Esta é a primeira redação", "Esta é a segunda redação",
+                   "Esta é a terceira redação", "Esta é a quarta redação",
+                   "Esta é a quinta redação"):
+        assert errado not in CORRIDO, (
+            f"o plano voltou a declarar a própria redação ({errado}); isso fica só no CONGELAMENTO"
+        )
+    assert "CONGELAMENTO.md" in CORRIDO, "o plano tem de apontar para onde o número mora"
+    congelamento = " ".join((A / "CONGELAMENTO.md").read_text(encoding="utf-8").split())
+    assert "redação" in congelamento
+
+
+def test_a_aritmetica_dos_828_ensaios_fecha(estrutura):
+    """Reprodução independente dos métodos: 828 fatias, 27 repetidas, 797 linhas.
+
+    O plano afirmava as duas coisas em seções vizinhas ("27 proteínas repetidas" e
+    "a NPPB é a única com dois ensaios") como se fossem sobre o mesmo objeto. São
+    sobre objetos diferentes, e a conta prova: as proteínas cujo campo de painel
+    lista mais de um painel são exatamente 27, as fatias extras que elas geram são
+    31, e 797 + 31 = 828 — o número dos métodos, reproduzido da tabela.
+    """
+    painel = [a for a in estrutura["anexos"] if a["chave"] == "anexo3_painel"][0]
+    por_painel = painel["ensaios_por_painel"]
+    unicos = {k: v for k, v in por_painel.items() if "," not in k}
+    multiplos = {k: v for k, v in por_painel.items() if "," in k}
+
+    assert len(unicos) == 9, "são 9 painéis Target 96, como dizem os métodos"
+    repetidas = sum(multiplos.values())
+    assert repetidas == 27, f"as proteínas em mais de um painel têm de ser 27, deu {repetidas}"
+    fatias_extras = sum(v * (k.count(",")) for k, v in multiplos.items())
+    assert fatias_extras == 31, fatias_extras
+    total_linhas = sum(por_painel.values())
+    assert total_linhas == 797, total_linhas
+    assert total_linhas + fatias_extras == 828, "a aritmética dos métodos tem de fechar"
+    # E a NPPB, que é sobre linhas e não sobre painéis, continua sendo a única.
+    assert painel["genes_com_mais_de_um_ensaio"] == {"NPPB": 2}
 
 
 def test_a_regra_de_equivalencia_tem_as_duas_caudas(poder):

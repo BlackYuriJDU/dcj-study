@@ -220,8 +220,16 @@ def equivalencia_a_margem_fixa(t_obs, n1, n2, margem_dp, alfa=ALFA_PRIMARIO):
     """
     gl = _gl(n1, n2)
     tc = _t_critico(alfa, 1, gl)
-    cota = (t_obs + tc) * fator(n1, n2, 0.0)
-    return "excluida" if cota >= margem_dp else "indeterminada"
+    f0 = fator(n1, n2, 0.0)
+    # As DUAS caudas, de novo. A 1ª versão desta função tinha só a superior, e foi
+    # escrita no mesmo commit que corrigiu a cauda única em `equivalencia_invariante`:
+    # com t_obs = -10 devolvia "indeterminada" para um IC90 de [-2,08; -1,49] DP,
+    # que está fora da margem por qualquer R2g. O erro é "cota" ser uma distância
+    # com sinal, e não um módulo.
+    superior = (t_obs + tc) * f0
+    inferior = (t_obs - tc) * f0
+    fora = superior >= margem_dp or inferior <= -margem_dp
+    return "excluida" if fora else "indeterminada"
 
 
 def comparacoes():
@@ -242,7 +250,12 @@ def comparacoes():
             "limiar_tost_unilateral_0_05": round(limiar_tost(ALFA_PRIMARIO, 1, gl), 4),
             "mde_unilateral_0_05": round(mde(n1, n2, ALFA_PRIMARIO, 1), 3),
             "mde_bilateral_0_05": round(mde(n1, n2, 0.05, 2), 3),
-            "mde_bonferroni_797": round(mde(n1, n2, 0.05 / PROTEINAS, 2), 3),
+            # Os dois lados, rotulados. §4 declara o primário UNILATERAL, então o
+            # Bonferroni comparável é o unilateral; o bilateral fica porque uma
+            # varredura das 797 convencionalmente o usaria. Uma coluna só,
+            # chamada "Bonferroni 797", trocava de lado sem dizer.
+            "mde_bonferroni_797_unilateral": round(mde(n1, n2, 0.05 / PROTEINAS, 1), 3),
+            "mde_bonferroni_797_bilateral": round(mde(n1, n2, 0.05 / PROTEINAS, 2), 3),
             "margem_de_equivalencia": round(margem_de_equivalencia(n1, n2), 3),
         })
     return linhas
@@ -305,7 +318,8 @@ def main(destino=None):
             "regra": "sem este teste, a palavra 'nulo forte' não pode ser escrita no relatório",
             "limiar_invariante": round(limiar_tost(ALFA_PRIMARIO, 1, gl_primario), 4),
             "por_que_invariante": ("efeito e margem carregam o mesmo fator desconhecido, ele "
-                                   "cancela, e o veredito vira t_obs + t_crit < limiar_tost"),
+                                   "cancela nas duas caudas, e o veredito vira "
+                                   "abs(t_obs) + t_crit < limiar_tost"),
         },
     }
     alvo = Path(destino) if destino else SAIDA
@@ -314,7 +328,8 @@ def main(destino=None):
     for L in saida["linhas"]:
         print(f"{L['comparacao']:24s} n={L['n1']}+{L['n2']:<3d} gl={L['graus_de_liberdade']:<3d}"
               f" MDE >= {L['mde_unilateral_0_05']:.3f} DP (unilateral)"
-              f"  Bonferroni 797: >= {L['mde_bonferroni_797']:.2f}")
+              f"  Bonferroni 797: >= {L['mde_bonferroni_797_unilateral']:.2f} uni /"
+              f" {L['mde_bonferroni_797_bilateral']:.2f} bi")
     print("poder no primário por tamanho de efeito (teto, R2g=0):",
           saida["poder_no_primario_se_o_efeito_for"])
     print("margem de equivalência no primário: >=",

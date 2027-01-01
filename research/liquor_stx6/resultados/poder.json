@@ -26,7 +26,8 @@
       "limiar_tost_unilateral_0_05": 2.4968,
       "mde_unilateral_0_05": 0.445,
       "mde_bilateral_0_05": 0.502,
-      "mde_bonferroni_797": 0.885,
+      "mde_bonferroni_797_unilateral": 0.852,
+      "mde_bonferroni_797_bilateral": 0.885,
       "margem_de_equivalencia": 0.445
     },
     {
@@ -38,7 +39,8 @@
       "limiar_tost_unilateral_0_05": 2.5078,
       "mde_unilateral_0_05": 0.547,
       "mde_bilateral_0_05": 0.619,
-      "mde_bonferroni_797": 1.113,
+      "mde_bonferroni_797_unilateral": 1.07,
+      "mde_bonferroni_797_bilateral": 1.113,
       "margem_de_equivalencia": 0.547
     },
     {
@@ -50,7 +52,8 @@
       "limiar_tost_unilateral_0_05": 2.5078,
       "mde_unilateral_0_05": 0.547,
       "mde_bilateral_0_05": 0.619,
-      "mde_bonferroni_797": 1.113,
+      "mde_bonferroni_797_unilateral": 1.07,
+      "mde_bonferroni_797_bilateral": 1.113,
       "margem_de_equivalencia": 0.547
     },
     {
@@ -62,7 +65,8 @@
       "limiar_tost_unilateral_0_05": 2.5078,
       "mde_unilateral_0_05": 0.547,
       "mde_bilateral_0_05": 0.619,
-      "mde_bonferroni_797": 1.113,
+      "mde_bonferroni_797_unilateral": 1.07,
+      "mde_bonferroni_797_bilateral": 1.113,
       "margem_de_equivalencia": 0.547
     },
     {
@@ -74,7 +78,8 @@
       "limiar_tost_unilateral_0_05": 2.5078,
       "mde_unilateral_0_05": 0.547,
       "mde_bilateral_0_05": 0.619,
-      "mde_bonferroni_797": 1.113,
+      "mde_bonferroni_797_unilateral": 1.07,
+      "mde_bonferroni_797_bilateral": 1.113,
       "margem_de_equivalencia": 0.547
     },
     {
@@ -86,7 +91,8 @@
       "limiar_tost_unilateral_0_05": 2.5078,
       "mde_unilateral_0_05": 0.547,
       "mde_bilateral_0_05": 0.619,
-      "mde_bonferroni_797": 1.113,
+      "mde_bonferroni_797_unilateral": 1.07,
+      "mde_bonferroni_797_bilateral": 1.113,
       "margem_de_equivalencia": 0.547
     },
     {
@@ -98,7 +104,8 @@
       "limiar_tost_unilateral_0_05": 2.5078,
       "mde_unilateral_0_05": 0.547,
       "mde_bilateral_0_05": 0.619,
-      "mde_bonferroni_797": 1.113,
+      "mde_bonferroni_797_unilateral": 1.07,
+      "mde_bonferroni_797_bilateral": 1.113,
       "margem_de_equivalencia": 0.547
     }
   ],
@@ -162,6 +169,6 @@
     ],
     "regra": "sem este teste, a palavra 'nulo forte' não pode ser escrita no relatório",
     "limiar_invariante": 2.4968,
-    "por_que_invariante": "efeito e margem carregam o mesmo fator desconhecido, ele cancela, e o veredito vira t_obs + t_crit < limiar_tost"
+    "por_que_invariante": "efeito e margem carregam o mesmo fator desconhecido, ele cancela nas duas caudas, e o veredito vira abs(t_obs) + t_crit < limiar_tost"
   }
 }

@@ -3,7 +3,11 @@
 Escrito em 31/12/2026, **antes** de ler qualquer valor de desfecho dos anexos. Congelado por sha256 em
 `CONGELAMENTO.md` e publicado na `main` antes de o dado ser aberto.
 
-> **Esta é a segunda redação.** A primeira foi congelada e revisada antes do merge, e a revisão achou
+> **Qual redação é esta está em [`CONGELAMENTO.md`](CONGELAMENTO.md), não aqui.** Este documento não
+> declara o próprio número de redação, de propósito: cada correção mudava o número num arquivo e
+> deixava o outro para trás, e o portão do sha256 não pega isso, porque o sha muda de qualquer jeito.
+> A tabela de redações, com o sha256 e o motivo de cada uma ter caído, é a única cópia. A primeira
+> redação foi congelada e revisada antes do merge, e a revisão achou
 > seis problemas — dois deles afirmações deste documento que o código não sustentava (§2 e §5).
 > Estão todos corrigidos aqui e registrados em [`../../CORRECOES.md`](../../CORRECOES.md). Nenhum valor
 > de desfecho tinha sido lido quando a correção foi feita, e nenhum foi lido para fazê-la.
@@ -98,7 +102,11 @@ conferência de contagem; o selo pega a troca.
 - **Direção prevista:** **maior nos doentes**. Vem da exposição prévia de §2, não de um raciocínio
   independente, e isso fica dito.
 - **Réplica de painel:** não há ambiguidade para esta proteína. A sintaxina-6 está em **um** painel só;
-  a única proteína do painel inteiro com dois ensaios é a NPPB (`resultados/estrutura.json`).
+  a única proteína do painel com **duas linhas** é a NPPB (`resultados/estrutura.json`). Isso não
+  contradiz as 27 repetidas do §3: as 27 têm **uma** linha cada, cujo campo de painel lista mais de um
+  painel, e a aritmética fecha — 770 ensaios de painel único mais 31 fatias extras vindas dessas 27
+  proteínas dá os 828 dos métodos, com 797 linhas. Conferido em
+  `test_a_aritmetica_dos_828_ensaios_fecha`, que é uma reprodução independente dos métodos do artigo.
 
 ## 5. Escala e unidade, declaradas antes — e o fator que não é publicado
 
@@ -172,11 +180,18 @@ Impressos por `scripts/poder.py` (saída em `resultados/poder.json`), poder-alvo
 **t** e poder pela **t não central** nos graus de liberdade do modelo — não pela normal, que na cauda
 de Bonferroni subestima o MDE em mais de 0,02 DP:
 
-| Comparação | n | gl | MDE unilateral α 0,05 | MDE com Bonferroni 797 |
-|---|---|---|---|---|
-| **sCJD vs CTRL (primário)** | 126 + 42 | 164 | **0,445 DP** | 0,885 DP |
-| cada subtipo vs CTRL | 42 + 42 | 80 | 0,547 DP | 1,113 DP |
-| subtipo vs subtipo | 42 + 42 | 80 | 0,547 DP | 1,113 DP |
+| Comparação | n | gl | MDE unilateral α 0,05 | Bonferroni 797 **unilateral** | Bonferroni 797 **bilateral** |
+|---|---|---|---|---|---|
+| **sCJD vs CTRL (primário)** | 126 + 42 | 164 | **0,445 DP** | 0,852 DP | 0,885 DP |
+| cada subtipo vs CTRL | 42 + 42 | 80 | 0,547 DP | 1,070 DP | 1,113 DP |
+| subtipo vs subtipo | 42 + 42 | 80 | 0,547 DP | 1,070 DP | 1,113 DP |
+
+**O lado do Bonferroni está declarado porque ele muda o número.** Como §4 declara o primário
+**unilateral**, o Bonferroni comparável é o unilateral (0,852 DP). O bilateral (0,885 DP) fica na
+tabela porque uma varredura das 797 convencionalmente o usaria, e porque uma coluna só, rotulada
+"Bonferroni 797", trocava de lado sem dizer — quem reproduzisse com α = 0,05/797 numa cauda obteria
+0,852 e acharia que errou. Nenhum dos dois é o teste primário: o primário não é corrigido pelas 797,
+e a razão está no §4.
 
 Poder no primário por tamanho de efeito, com `R2g = 0` (ou seja, o **teto**): 0,2 DP → **30%**;
 0,3 DP → **51%**; 0,4 DP → **72%**; 0,5 DP → **88%**; 0,6 DP → **96%**.
@@ -206,7 +221,11 @@ contradição dentro do próprio documento, corrigida em `CORRECOES.md`.)*
 
 ## 8. Controles, declarados antes de olhar
 
-**Controle positivo — se falhar, o braço para e vira nota.** Três proteínas do painel são marcadores
+**Controle positivo — se falhar, o braço para e vira nota.** A parada é conservadora de propósito,
+mas o critério **não** diz onde está o erro: um NEFL com beta positivo, q < 0,05 e percentil 89 falha
+sem que extração, sinal ou biologia estejam errados, porque q e percentil também dependem de poder,
+detectabilidade e da distribuição das outras 796. Se falhar, nada mais é interpretado até investigar
+extração, sinal do beta, detectabilidade e poder — nesta ordem, e sem presumir a causa. Três proteínas do painel são marcadores
 estabelecidos de sCJD no líquor e **têm** de aparecer aumentadas em `CJD vs CTRL`:
 
 | Proteína | UniProt | Painel |

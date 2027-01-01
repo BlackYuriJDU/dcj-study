@@ -790,6 +790,74 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 `::test_o_curso_da_doenca_no_camundongo_entra_com_numero` e
 `::test_bloqueios_da_camada_b_conferidos_na_fonte`.
 
+## Décimo segundo ao décimo nono erro da Camada A: a mesma correção, em cópias esquecidas (01/01/2027)
+
+Oito achados do revisor do repositório sobre a **correção anterior**, todos confirmados por código. O
+padrão é um só e vale mais que a lista: **o número certo numa cópia e o errado na outra.** Três dos
+oito são exatamente isso, e o portão do sha256 não pega nenhum, porque o sha muda de qualquer jeito.
+
+### 12. A cauda única sobreviveu na função escrita para corrigi-la
+
+`equivalencia_a_margem_fixa` nasceu no mesmo commit que consertou `equivalencia_invariante` — e
+repetiu o erro. `cota = (t_obs + t_crit)·fator` é distância **com sinal**, não módulo, então
+`t_obs = −10` devolvia `"indeterminada"` para um IC90 de [−2,08; −1,49] DP, fora da margem por qualquer
+`R2g`. O docstring prometia `"excluida"` nesse caso. Corrigido com as duas condições; travado por
+`test_a_margem_fixa_exclui_nos_dois_lados`, que exercita `t_obs` negativo — o teste anterior só usava
+valores não negativos, que é como o erro passou verde.
+
+### 13. O artefato oficial ainda ensinava a regra de uma cauda
+
+No `poder.json`, `regra_executavel` trazia `abs(t_obs) + t_crit` e o campo vizinho
+`por_que_invariante` ainda dizia *"o veredito vira t_obs + t_crit < limiar_tost"*. Quem consumisse a
+explicação em vez da regra reproduziria o erro. Agora `test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto`
+varre os quatro arquivos onde a regra aparece e falha se qualquer um trouxer a versão de uma cauda.
+
+### 14. O plano se dizia "segunda redação" enquanto o congelamento tabelava quatro
+
+A prova de proveniência que esta camada vende estava, ela própria, subdeclarando o histórico — e o §5
+do mesmo documento já falava em "3ª redação". **A correção é estrutural, não textual:** o plano deixou
+de guardar cópia desse número. Ele mora só em `CONGELAMENTO.md`, e
+`test_o_plano_nao_declara_o_proprio_numero_de_redacao` proíbe que volte.
+
+### 15 e 16. A coluna do Bonferroni trocava de lado sem declarar
+
+§4 declara o primário **unilateral**, mas o MDE "com Bonferroni 797" era calculado bilateral. Quem
+reproduzisse com α = 0,05/797 numa cauda obteria **0,852 DP** e não os 0,885 congelados, e acharia que
+errou. Agora a tabela traz as **duas** colunas rotuladas (0,852 unilateral, 0,885 bilateral), com a
+nota de que nenhuma é o teste primário.
+
+### 17. `CONGELAMENTO` e §2 discordavam sobre o que o artefato contém
+
+Um dizia que as colunas de identificação dos 797 estão em `estrutura.json`; o outro, corrigido na 4ª
+redação, dizia que não estão. Uma das duas era necessariamente falsa, e as duas estavam seladas.
+`test_as_duas_copias_concordam_sobre_o_artefato` confere contra o artefato, não contra o texto.
+
+### 18. "27 proteínas repetidas" contra "a NPPB é a única com dois ensaios"
+
+Este **não era erro**, era ambiguidade — e resolvê-lo rendeu uma reprodução independente dos métodos.
+As 27 têm **uma** linha cada, com o campo de painel listando vários painéis; a NPPB é a única com
+**duas linhas**. A conta fecha na vírgula: 9 painéis, 770 ensaios de painel único, 27 proteínas
+multi-painel gerando 31 fatias extras, 797 linhas, e 797 + 31 = **828** — o número dos métodos,
+recalculado da tabela. Virou `test_a_aritmetica_dos_828_ensaios_fecha`.
+
+### 19. A falha do controle positivo vinha com atribuição causal indevida
+
+O plano mandava parar o braço *e* dizia onde estava o erro ("extração ou sinal"). Mas um NEFL com beta
+positivo, q < 0,05 e percentil 89 falha o critério sem que extração, sinal ou biologia estejam errados,
+porque q e percentil dependem também de poder, detectabilidade e da distribuição das outras 796. A
+parada continua conservadora; a atribuição saiu.
+
+### A lição, que vale mais que os oito
+
+Dezenove erros em cinco redações, e **nenhum depois de ler dado**. Mas a curva não está caindo pela
+razão que eu gostaria: cada redação corrige a afirmação onde ela foi apontada e deixa a cópia vizinha
+intacta. A defesa não é mais atenção — é **não duplicar**. Desta redação em diante, número publicado em
+prosa tem de ter um teste que o compare com a fonte, e afirmação que aparece em dois arquivos tem de ter
+um teste que compare os dois. Quatro dos testes novos são exatamente isso, e não checam ciência nenhuma:
+checam que as cópias não divergiram.
+
+Quinta redação congelada, sha256 `349c62fd4bf5c9049642f49b1a07b49b1d12f0a82cf2082800e228e59674aef4`.
+
 ## Oitavo ao décimo primeiro erro da Camada A: o TOST tinha só uma cauda (01/01/2027)
 
 Achados pelo revisor automático do repositório (dois modelos, concordando entre si) depois de
