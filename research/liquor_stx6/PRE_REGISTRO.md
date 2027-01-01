@@ -25,8 +25,20 @@ doença* a move.
 
 **Li, e está em `resultados/estrutura.json`, impresso por `scripts/estrutura.py`:** nome das abas,
 dimensões, cabeçalho, as três linhas de rodapé, a contagem de linhas por comparação, o **selo do
-conjunto de ensaios** de cada comparação, a lista dos 797 ensaios com UniProt, gene e painel, e o
-metadado de plataforma da sintaxina-6 e dos controles.
+conjunto de ensaios** de cada comparação e o metadado de plataforma da sintaxina-6 e dos controles.
+
+**Li, mas não está no artefato:** a lista dos 797 ensaios com UniProt, gene e painel. Dela o artefato
+guarda o **selo** (`sha256` da lista ordenada de identificadores), e é por ele que um auditor confere:
+recalcula o selo a partir do anexo e compara. A lista em si não é versionada, pela mesma regra que
+mantém os anexos fora do repositório.
+
+**Li, e é exposição que precisa ser superdeclarada:** o MOESM7 se intitula *"…of most promising
+biomarker candidates"*, e eu li dessa lista as colunas de identificação das 80 proteínas — o bastante
+para saber que **a sintaxina-6 não está nela**. Essa ausência não é estrutura: é informação **derivada
+dos resultados do artigo**, em baixa resolução, e **enviesa contra a direção prevista**, porque se os
+autores tivessem visto a sintaxina-6 subir ela provavelmente estaria entre os candidatos. Fica
+declarado aqui porque a função desta seção é superdeclarar e porque §3 usa esse conteúdo. Não muda
+nenhum número do plano; muda a honestidade do rótulo, e é contra mim, não a favor.
 
 **Não li:** nenhuma célula de log2FC, beta, P ou Q, de nenhuma proteína, em nenhuma das 7 comparações.
 
@@ -119,10 +131,25 @@ desvio-padrão bruto da amostra. Quem comparar este `d` com um `d` de outra plat
 com o mesmo `s` **e** carregar esta cota. É esta a exposição da ponte de escala da Subida 1.
 
 **O que o fator desconhecido não estraga, e o que ele estraga.** O veredito de equivalência é
-executável sem conhecer `R2g`: o limite superior do IC de `d` é `(t_obs + t_crit) · fator` e a margem
-é `limiar · fator`; o fator **cancela**, e o TOST vira `t_obs + t_crit < limiar`, que depende só de
-graus de liberdade, alfa e poder. No primário esse limiar é **2,4968**. A conta está em `limiar_tost`
-e o cancelamento é testado em `test_o_veredito_de_equivalencia_e_invariante_ao_fator_desconhecido`.
+executável sem conhecer `R2g`. Equivalência exige que o IC90 inteiro caiba dentro de (−margem,
++margem), o que são **duas** condições, uma por cauda:
+
+```
+superior:  (t_obs + t_crit) · fator  <   limiar · fator
+inferior:  (t_obs - t_crit) · fator  >  -limiar · fator
+```
+
+O `fator` cancela nas duas, e juntas elas viram **`|t_obs| + t_crit < limiar`**, que depende só de
+graus de liberdade, alfa e poder. No primário esse limiar é **2,4968**. A conta está em `limiar_tost`,
+o cancelamento é testado em `test_o_veredito_de_equivalencia_e_invariante_ao_fator_desconhecido` e a
+cauda inferior em `test_a_regra_de_equivalencia_tem_as_duas_caudas`.
+
+**O valor absoluto é o TOST inteiro, não um detalhe.** Só a condição superior, que é como esta regra
+esteve congelada até a 3ª redação, aceitaria efeito grande na direção **oposta** como equivalência:
+`t_obs = −10` dá `−8,35 < 2,50` para um IC90 de [−2,08; −1,49] DP, inteiramente fora da margem. Como a
+hipótese primária é direcional (mais sintaxina-6 em doentes), a queda é justamente o desfecho contrário
+interessante, e a regra sem valor absoluto a apagaria como "nulo forte". É por isso que §10 tem quatro
+estados, e não três.
 
 O que ele estraga é a **unidade da margem**. O que cancela é `limiar · fator`, e esse produto cresce
 com `R2g`: é 0,445 DP só quando `R2g = 0`, e 0,497 DP quando `R2g = 0,20`. Ou seja, passar no teste
@@ -169,8 +196,8 @@ contradição dentro do próprio documento, corrigida em `CORRECOES.md`.)*
   declarada nesta forma, e não como o número fixo 0,445 DP, porque o número fixo não é testável com o
   que o artigo publica — ver o fim do §5.
 - **Procedimento:** TOST, dois testes unilaterais a 0,05, equivalente a checar se o IC90 inteiro cabe
-  em (−Δ, +Δ). Na forma executável: **`t_obs + t_crit < 2,4968`**. As duas são a mesma regra, porque
-  `Δ` carrega o mesmo fator que o IC.
+  em (−Δ, +Δ). Na forma executável: **`|t_obs| + t_crit < 2,4968`**. As duas são a mesma regra, porque
+  `Δ` carrega o mesmo fator que o IC, e ambas exigem as duas caudas — ver o fim do §5.
 - **O que um "passa" autoriza dizer, e o que não autoriza:** autoriza "o efeito é menor que o que este
   desenho detecta a 80% de poder". **Não** autoriza "o efeito é menor que 0,445 DP", que exigiria
   `R2g`. A frase do relatório tem de ser a primeira.
@@ -231,9 +258,13 @@ neurodegenerativa rapidamente fatal, muita proteína sobe. Um p pequeno sozinho 
 
 | Estado | Condição |
 |---|---|
-| **efeito detectado** | p unilateral < 0,05 **e** percentil ≥ 90 entre os 797 **e** controle positivo passou |
-| **limite estreito** | TOST rejeita Δ = 0,445 DP: o efeito, se existe, é menor que isso |
-| **indeterminado** | nem um nem outro — e é o desfecho mais provável, dito desde já |
+| **efeito na direção prevista** | p unilateral < 0,05 **e** percentil ≥ 90 entre os 797 **e** controle positivo passou |
+| **limite estreito** | `\|t_obs\| + t_crit < 2,4968`: o efeito é menor que **o que este desenho detecta a 80% de poder** — 0,445 DP se `R2g = 0`, e mais que isso se `R2g > 0`. **Não** autoriza escrever "menor que 0,445 DP" |
+| **efeito na direção contrária** | `−t_obs > t_crit` e o TOST não passa: sintaxina-6 **menor** nos doentes, fora da margem. Estado próprio porque a hipótese é direcional, e "indeterminado" o subdeclararia |
+| **indeterminado** | nenhum dos três — e é o desfecho mais provável, dito desde já |
+
+Os quatro estados são impressos por `veredito()` em `scripts/poder.py`. Três não bastam: com três, um
+efeito grande no sentido contrário cairia em "indeterminado".
 
 **O que mata a ideia:** controle positivo falhando. **O que a enfraquece sem matar:** sintaxina-6 e
 sintaxina-16 subindo igual; ou mais de 30% do painel com q < 0,05.

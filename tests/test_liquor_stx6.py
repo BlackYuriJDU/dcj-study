@@ -200,6 +200,59 @@ def test_a_conversao_de_npx_para_dp_e_cota_inferior(poder):
     assert "cota inferior" in CORRIDO
 
 
+def test_a_regra_de_equivalencia_tem_as_duas_caudas(poder):
+    """O TOST são duas condições. Só a superior aceita efeito oposto como nulo.
+
+    Este é o erro mais grave dos oito, porque a hipótese primária é direcional:
+    uma QUEDA grande da sintaxina-6 é o desfecho contrário interessante, e a regra
+    congelada até a 3ª redação a teria reportado como "nulo forte".
+    """
+    n1, n2 = 126, 42
+    gl = PD._gl(n1, n2)
+    tc = PD._t_critico(PD.ALFA_PRIMARIO, 1, gl)
+    lim = PD.limiar_tost(PD.ALFA_PRIMARIO, 1, gl)
+    f = PD.fator(n1, n2, 0.0)
+
+    for t_obs in (-2.0, -3.0, -10.0):
+        # A regra antiga, só com a cauda superior, aprovaria.
+        assert t_obs + tc < lim, "o contraexemplo exige que a regra antiga aprovasse"
+        # A regra correta recusa, e o IC90 de d confirma que tem de recusar.
+        assert not PD.equivalencia_invariante(t_obs, n1, n2)
+        baixo, alto = (t_obs - tc) * f, (t_obs + tc) * f
+        assert not (baixo > -0.445 and alto < 0.445), (
+            f"o IC90 [{baixo:.3f}; {alto:.3f}] não cabe na margem, logo não é equivalência"
+        )
+
+    # Simetria: a regra tem de tratar +t e -t igual.
+    for t_obs in (0.0, 0.3, 0.8, 1.2, 2.0, 5.0):
+        assert (PD.equivalencia_invariante(t_obs, n1, n2)
+                == PD.equivalencia_invariante(-t_obs, n1, n2)), t_obs
+
+    # E tem de continuar aprovando o caso genuinamente nulo.
+    assert PD.equivalencia_invariante(0.0, n1, n2)
+    assert poder["equivalencia"]["regra_executavel"] == "abs(t_obs) + t_crit < limiar_tost"
+
+
+def test_o_veredito_tem_quatro_estados_e_separa_a_direcao_contraria(poder):
+    """Três estados subdeclaram a queda. O quarto existe por isso."""
+    n1, n2 = 126, 42
+    esperado = {
+        3.0: "efeito na direcao prevista",
+        1.2: "indeterminado",
+        0.0: "limite estreito",
+        -0.8: "limite estreito",
+        -2.0: "efeito na direcao contraria",
+        -10.0: "efeito na direcao contraria",
+    }
+    for t_obs, estado in esperado.items():
+        assert PD.veredito(t_obs, n1, n2) == estado, t_obs
+    assert set(poder["equivalencia"]["estados_do_veredito"]) == set(esperado.values())
+    # O plano tem de trazer os quatro, e a proibição de escrever 0,445 no estreito.
+    for estado in ("efeito na direção prevista", "limite estreito",
+                   "efeito na direção contrária", "indeterminado"):
+        assert estado in CORRIDO, estado
+
+
 def test_a_margem_invariante_nao_e_a_margem_fixa_em_dp(poder):
     """A regra invariante e a margem fixa em DP não são a mesma regra.
 
@@ -332,8 +385,24 @@ def test_um_desfecho_primario_com_direcao_e_alfa_declarados():
     assert "**maior nos doentes**" in CORRIDO
     assert "não é uma previsão independente" in CORRIDO
     assert "age, sex, and diagnostic group as covariates" in CORRIDO
-    for proibido in ("causalidade", "biomarcador", "diagnóstico"):
-        assert proibido in CORRIDO, f"o plano tem de negar explicitamente: {proibido}"
+    # Conferir que a palavra existe não protege nada: um plano que AFIRMASSE
+    # "confirma causalidade e valida um biomarcador diagnóstico" passaria igual.
+    # Então cada palavra proibida tem de aparecer junto de uma negação, e nenhuma
+    # das afirmações correspondentes pode aparecer em lugar nenhum.
+    negacoes = {
+        "causalidade": ("não é causalidade", "nada de causalidade", "não prova causalidade"),
+        "biomarcador": ("não é biomarcador", "não valida biomarcador", "nada de biomarcador"),
+        "diagnóstico": ("não é diagnóstico", "nada de diagnóstico", "não é uso diagnóstico"),
+    }
+    for proibido, formas in negacoes.items():
+        assert proibido in CORRIDO, f"o plano tem de falar de {proibido} para negá-lo"
+        assert any(f in CORRIDO for f in formas), (
+            f"o plano cita '{proibido}' sem negar: uma destas formas tem de aparecer: {formas}"
+        )
+    for afirmacao in ("confirma causalidade", "prova causalidade", "estabelece causalidade",
+                      "valida um biomarcador", "é um biomarcador", "uso diagnóstico",
+                      "serve para diagnóstico", "valor diagnóstico"):
+        assert afirmacao not in CORRIDO, f"o plano não pode afirmar: {afirmacao}"
 
 
 def test_os_controles_estao_declarados_antes(estrutura):
@@ -352,8 +421,17 @@ def test_os_controles_estao_declarados_antes(estrutura):
 
 
 def test_o_veredito_tem_tres_estados_e_uma_regra_de_parada():
-    """Efeito detectado, limite estreito, indeterminado — e o que mata a ideia."""
-    for estado in ("efeito detectado", "limite estreito", "indeterminado"):
+    """Os quatro estados do veredito — e o que mata a ideia.
+
+    Eram três até a 4ª redação. O quarto, "efeito na direção contrária", entrou
+    junto com a correção da cauda inferior do TOST: sem ele uma queda grande cairia
+    em "indeterminado", que a subdeclara. O nome do teste fica como está para não
+    quebrar o rastro do plano congelado; a cobertura dos quatro estados, com os
+    valores de `t_obs` que levam a cada um, está em
+    `test_o_veredito_tem_quatro_estados_e_separa_a_direcao_contraria`.
+    """
+    for estado in ("efeito na direção prevista", "limite estreito",
+                   "efeito na direção contrária", "indeterminado"):
         assert f"**{estado}**" in CORRIDO, estado
     assert "O que mata a ideia:" in CORRIDO
     assert "controle positivo falhando" in CORRIDO

@@ -790,6 +790,70 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 `::test_o_curso_da_doenca_no_camundongo_entra_com_numero` e
 `::test_bloqueios_da_camada_b_conferidos_na_fonte`.
 
+## Oitavo ao décimo primeiro erro da Camada A: o TOST tinha só uma cauda (01/01/2027)
+
+Achados pelo revisor automático do repositório (dois modelos, concordando entre si) depois de
+corrigidos os sete anteriores, e confirmados por código antes de aceitos. O oitavo é o mais grave dos
+onze, e não é sobre unidade: é sobre **direção**.
+
+### 8. A regra de equivalência só tinha a cauda superior
+
+**O que estava congelado.** `|t_obs| + t_crit < limiar`, mas sem o valor absoluto: `t_obs + t_crit < limiar`.
+
+**Por que está errado.** Equivalência exige que o IC90 caiba dentro de (−Δ, +Δ), o que são **duas**
+condições, uma por cauda. O fator desconhecido cancela nas duas, e juntas elas dão o valor absoluto. Só
+com a superior, `t_obs = −10` dá `−8,35 < 2,50` e **declara equivalência** para um IC90 de
+[−2,08; −1,49] DP, inteiramente fora da margem.
+
+**Por que importa mais que os outros sete.** A hipótese primária é direcional — mais sintaxina-6 em
+doentes. Uma **queda** grande é justamente o desfecho contrário interessante, aquele que falsificaria a
+ponte de escala da Subida 1, e a regra o teria reportado como **"nulo forte"**. Era o erro capaz de
+transformar a refutação da própria tese num falso apoio a ela.
+
+**O que protege.** `test_a_regra_de_equivalencia_tem_as_duas_caudas` reconstrói os contraexemplos
+(`t_obs` = −2, −3, −10), exige que a regra antiga os aprovasse e que a nova os recuse, confere o IC90
+correspondente e trava a simetria `f(+t) == f(−t)`.
+
+### 9. Três estados de veredito não bastam
+
+Consequência do oitavo. Um efeito grande no sentido contrário não é "efeito detectado" (o p unilateral
+na direção prevista não passa) nem "limite estreito" (o IC não cabe na margem): com três estados cairia
+em "indeterminado", que o **subdeclara**. O §10 passou a ter quatro, com **"efeito na direção
+contrária"** próprio, impressos por `veredito()` e travados por
+`test_o_veredito_tem_quatro_estados_e_separa_a_direcao_contraria`.
+
+### 10. Exposição não declarada: a lista dos 80 candidatos mais promissores
+
+O anexo MOESM7 se intitula *"…of most promising biomarker candidates"*. Os 80 foram escolhidos **pelos
+resultados do próprio artigo**, e o §3 usava o conteúdo ("a sintaxina-6 não está nela") antes do
+congelamento, sem que o §2 declarasse essa leitura. Saber que a sintaxina-6 está ausente de uma lista
+derivada dos resultados é informação de desfecho em baixa resolução, e **enviesa contra a direção
+prevista**. Declarado agora no §2, onde a regra é superdeclarar. Não muda número nenhum; muda a
+honestidade do rótulo, e é contra o braço, não a favor.
+
+### 11. O §2 prometia no artefato uma lista que o artefato não tem
+
+O §2 dizia que a lista dos 797 ensaios com UniProt, gene e painel está em `resultados/estrutura.json`.
+Não está: o artefato guarda os agregados, o selo do conjunto e o metadado de 5 proteínas. Um auditor
+que seguisse o §2 não acharia o que ele prometia. Corrigido: o §2 passa a dizer que da lista o artefato
+guarda o **selo**, e que a conferência é recalculá-lo a partir do anexo.
+
+### Resíduo da sétima correção, apontado por um revisor e confirmado
+
+O §10 ainda trazia *"TOST rejeita Δ = 0,445 DP: o efeito, se existe, é menor que isso"* — exatamente a
+frase que a sétima correção proibiu no §7, deixada para trás na mesma edição que a proibiu. Corrigido
+junto. Registro porque a lição é específica: **corrigir uma afirmação em duas seções e esquecer a
+terceira** é o modo de falha mais provável deste repositório, e o portão do congelamento não o pega,
+porque o sha muda de qualquer jeito.
+
+### O que não procedeu
+
+Um dos seis achados sugeria que o teste de negação fosse mantido como estava. O teste **era** fraco:
+`assert proibido in CORRIDO` aprova tanto "não é causalidade" quanto "confirma causalidade". Reescrito
+para exigir uma forma de negação e **proibir** oito formas de afirmação.
+
+Quarta redação congelada, sha256 `4e24deece68bcdd09f1aca7cba0dd6c91670e9ff2317163e351dc10ebff635a3`.
+
 ## Sétimo erro da Camada A: a margem de equivalência em duas unidades (01/01/2027)
 
 Achado por um **segundo** revisor automático, depois de corrigidos os seis anteriores, e confirmado

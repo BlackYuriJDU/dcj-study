@@ -170,10 +170,44 @@ def margem_de_equivalencia(n1, n2, r2g=0.0):
 
 
 def equivalencia_invariante(t_obs, n1, n2, alfa=ALFA_PRIMARIO, poder=PODER_ALVO):
-    """A regra executável: `t_obs + t_crit < limiar`. Não precisa de `r2g`."""
+    """A regra executável: `|t_obs| + t_crit < limiar`. Não precisa de `r2g`.
+
+    O valor absoluto é o TOST inteiro, e não um detalhe. Equivalência exige que o
+    IC90 caiba dentro de (-margem, +margem), o que são DUAS condições:
+
+        superior:  (t_obs + t_crit) * fator <  limiar * fator
+        inferior:  (t_obs - t_crit) * fator > -limiar * fator
+
+    O fator cancela nas duas, e juntas viram `|t_obs| + t_crit < limiar`. Só a
+    primeira, que é como esta regra foi congelada na 3ª redação, aceita efeito
+    grande na direção OPOSTA: com `t_obs = -10` dá `-8,35 < 2,50` e declararia
+    equivalência para um IC90 de [-2,08; -1,49] DP, inteiramente fora da margem.
+    Como a hipótese primária é direcional (mais sintaxina-6 em doentes), a queda é
+    justamente o desfecho contrário interessante, e o erro o apagaria.
+    """
     gl = _gl(n1, n2)
     tc = _t_critico(alfa, 1, gl)
-    return bool(t_obs + tc < limiar_tost(alfa, 1, gl, poder))
+    return bool(abs(t_obs) + tc < limiar_tost(alfa, 1, gl, poder))
+
+
+def veredito(t_obs, n1, n2, alfa=ALFA_PRIMARIO, poder=PODER_ALVO):
+    """Os quatro estados possíveis. Três não bastam, por causa da direção.
+
+    A hipótese primária é direcional, então um efeito grande no sentido contrário
+    não é "efeito detectado" (o p unilateral na direção prevista não passa) nem
+    "limite estreito" (o IC não cabe na margem). Com três estados ele cairia em
+    "indeterminado", que o subdeclara. Por isso existe o quarto.
+    """
+    gl = _gl(n1, n2)
+    tc = _t_critico(alfa, 1, gl)
+    lim = limiar_tost(alfa, 1, gl, poder)
+    if t_obs > tc:
+        return "efeito na direcao prevista"
+    if abs(t_obs) + tc < lim:
+        return "limite estreito"
+    if -t_obs > tc:
+        return "efeito na direcao contraria"
+    return "indeterminado"
 
 
 def equivalencia_a_margem_fixa(t_obs, n1, n2, margem_dp, alfa=ALFA_PRIMARIO):
@@ -263,6 +297,11 @@ def main(destino=None):
             "por_que_nao": ("exigiria fator(r2g), e nem r2g nem o erro-padrao do coeficiente sao "
                             "publicados; so a exclusao e afirmavel em DP, nunca a equivalencia"),
             "procedimento": "TOST com dois testes unilaterais a 0,05, equivalente ao IC90",
+            "regra_executavel": "abs(t_obs) + t_crit < limiar_tost",
+            "por_que_o_valor_absoluto": ("o TOST sao DUAS condicoes, uma por cauda; so a superior "
+                                         "aceitaria efeito grande na direcao oposta como equivalencia"),
+            "estados_do_veredito": ["efeito na direcao prevista", "limite estreito",
+                                    "efeito na direcao contraria", "indeterminado"],
             "regra": "sem este teste, a palavra 'nulo forte' não pode ser escrita no relatório",
             "limiar_invariante": round(limiar_tost(ALFA_PRIMARIO, 1, gl_primario), 4),
             "por_que_invariante": ("efeito e margem carregam o mesmo fator desconhecido, ele "

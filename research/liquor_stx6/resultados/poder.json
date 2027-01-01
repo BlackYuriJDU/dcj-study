@@ -152,6 +152,14 @@
     "margem_fixa_em_dp_e_executavel": false,
     "por_que_nao": "exigiria fator(r2g), e nem r2g nem o erro-padrao do coeficiente sao publicados; so a exclusao e afirmavel em DP, nunca a equivalencia",
     "procedimento": "TOST com dois testes unilaterais a 0,05, equivalente ao IC90",
+    "regra_executavel": "abs(t_obs) + t_crit < limiar_tost",
+    "por_que_o_valor_absoluto": "o TOST sao DUAS condicoes, uma por cauda; so a superior aceitaria efeito grande na direcao oposta como equivalencia",
+    "estados_do_veredito": [
+      "efeito na direcao prevista",
+      "limite estreito",
+      "efeito na direcao contraria",
+      "indeterminado"
+    ],
     "regra": "sem este teste, a palavra 'nulo forte' não pode ser escrita no relatório",
     "limiar_invariante": 2.4968,
     "por_que_invariante": "efeito e margem carregam o mesmo fator desconhecido, ele cancela, e o veredito vira t_obs + t_crit < limiar_tost"
