@@ -993,6 +993,12 @@ No `PROGRAMA.md` a frase se referia à sintaxina-6, mas lia-se como "da tabela",
 um teste a exigia, com o comentário "Camada A continua cega". A frase agora nomeia a proteína. Achado do
 revisor de modelos.
 
+### 88. A coluna "antes" não conferia se a suíte antiga passava sem erro
+
+`mutacoes.py --antes` atribuía cada reprovação ao erro plantado sem confirmar que a suíte de `d3bccf7` passava
+sem ele. Ela passa (eu tinha conferido à mão, fora do script); agora o script confere e se recusa a seguir
+se não passar. Apontado no resumo do revisor de modelos.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

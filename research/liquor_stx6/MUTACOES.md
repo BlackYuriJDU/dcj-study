@@ -5,7 +5,7 @@ plantado sozinho numa cópia do repositório. **Agora** roda só o guarda da lin
 suíte inteira do braço no commit `d3bccf7`, menos o guarda do sha256 do plano; "não se aplica"
 quer dizer que o trecho não existia lá, ou que o erro é plantado no próprio arquivo de teste.
 
-**87 de 87 reprovam agora**, em 45 guardas. Antes, 26 das 73 aplicáveis passavam despercebidas.
+**92 de 92 reprovam agora**, em 47 guardas. Antes, 26 das 73 aplicáveis passavam despercebidas.
 
 O que a tabela não prova: que não exista um erro em que ninguém pensou. Ela foi escrita por quem
 escreveu os consertos.
@@ -26,6 +26,8 @@ escreveu os consertos.
 | `o_plano_esta_congelado_por_sha256` | `PRE_REGISTRO.md` | Regra dura: | Regra dura: | reprovava | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `ARTE_PREVIA.md` | vira controle de especificidade pré-declarado. Nenhum valor dela foi lido. | vira controle de especificidade pré-declarado. Nenhuma célula de log2FC, beta, P ou Q foi lida. | não se aplica | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `PRE_REGISTRO.md` | 5'-NT e AARSD1**, na comparação | e 5'-NT**, na comparação | não se aplica | reprova |
+| `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `PRE_REGISTRO.md` | Os valores não são transcritos aqui, | Uma delas tinha P = 0,05. Os valores não são transcritos aqui, | não se aplica | reprova |
+| `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `PRE_REGISTRO.md` | Os valores não são transcritos aqui, | Duas tinham beta positivo. Os valores não são transcritos aqui, | não se aplica | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `CONGELAMENTO.md` | Foram lidas também, de propósito, as colunas de identificação das 80 proteínas candidatas do MOESM7, | Foi lida também a estrutura do MOESM7, | não se aplica | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `CONGELAMENTO.md` | prova só a sequência do que foi **versionado** | prova que o plano é anterior à **análise** | não se aplica | reprova |
 | `as_duas_copias_concordam_sobre_o_artefato` | `PRE_REGISTRO.md` | **Li, mas não está no artefato:** | **Li, e está no artefato:** | **passava** | reprova |
@@ -75,10 +77,13 @@ escreveu os consertos.
 | `os_controles_estao_declarados_antes` | `PRE_REGISTRO.md` | ¦ P07196 ¦ Neuro Exploratory ¦ ¦ MAPT (tau) ¦ P10636 ¦ Neurology ¦ | ¦ P10636 ¦ Neuro Exploratory ¦ ¦ MAPT (tau) ¦ P07196 ¦ Neurology ¦ | **passava** | reprova |
 | `os_controles_estao_declarados_antes` | `PRE_REGISTRO.md` | as três com beta > 0 e **q < 0,05** | duas das três com beta > 0 e **q < 0,05** | **passava** | reprova |
 | `nenhuma_copia_atribui_causa_a_falha_do_controle_positivo` | `PRE_REGISTRO.md` | **nada mais é interpretado** — e o critério, sozinho, não diz por quê: | **nada mais é interpretado**, porque a extração está errada: | **passava** | reprova |
+| `os_dois_limiares_nao_se_confundem` | `CORRECOES.md` | 2,4968 é o do > TOST invariante | 2,4976 é o do > TOST invariante | não se aplica | reprova |
 | `a_aritmetica_dos_828_ensaios_fecha` | `estrutura.json` | "Neurology": 90 | "Neurology": 91 | reprovava | reprova |
 | `o_inv_confere_a_estrutura_dos_anexos` | `estrutura.json` | "VV2 vs CTRL": 797 | "VV2 vs CTRL": 796 | reprovava | reprova |
 | `o_conjunto_de_ensaios_e_conferido_por_selo_e_nao_por_contagem` | `estrutura.json` | o selo sha256 de CJD vs CTRL | outro selo, com a contagem ainda em 797 | reprovava | reprova |
 | `uma_troca_de_ensaio_muda_o_selo` | `estrutura.py` | .join(sorted(identificadores)) | .join(sorted(set(identificadores))) | **passava** | reprova |
+| `anexo_ausente_nao_vira_confirmacao` | `estrutura.py` | return selos["anexo3_painel"] == selos["anexo4_diferencial"] | return selos["anexo3_painel"] == selos["anexo3_painel"] | não se aplica | reprova |
+| `anexo_ausente_nao_vira_confirmacao` | `estrutura.py` | if faltam: | if len(faltam) == 1: | não se aplica | reprova |
 | `nenhum_valor_de_desfecho_sai_na_estrutura` | `estrutura.py` | ident = t(r[0]) | ident = t(r[0]); print(r[4:5]) | reprovava | reprova |
 | `nenhum_valor_de_desfecho_sai_na_estrutura` | `estrutura.py` | for nome, i in col.items() if nome in IDENTIFICACAO} | for nome, i in col.items()} | reprovava | reprova |
 | `pedir_uma_coluna_de_desfecho_levanta` | `estrutura.py` | "p-value", "q-valueb"} | "p-value"} | reprovava | reprova |

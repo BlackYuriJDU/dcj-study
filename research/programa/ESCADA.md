@@ -168,7 +168,9 @@ UK Biobank PPP `syn51471422` não tem restrição e não foi baixado.
 ## 8. Dívidas e o que está menos verificado
 
 - **O `success` do check `analisar` significa que o job rodou, não que revisou.** Nas redações 10, 11 e
-  12 ele só reportou "cota do Go (rolling) em 82%". Leia a saída antes de contar como revisão.
+  12 ele só reportou "cota do Go (rolling) em 82%". Leia a saída antes de contar como revisão. Na 13ª ele
+  revisou de fato: os achados e o destino de cada um estão em
+  [`../liquor_stx6/REVISAO.md`](../liquor_stx6/REVISAO.md).
 - **Exposição parcial (§2):** quem planejou viu 12 células de outras proteínas. O plano declara; não há
   como desfazer.
 - **Não auditado:** a transcrição interna do subagente que revisou o PR A, e qualquer sessão anterior a
@@ -219,5 +221,5 @@ original, com linha exata, está na versão deste arquivo no commit `d3bccf7`. C
 | E8 | caminho que só existia num contêiner | 77 |
 
 Ao corrigi-los apareceram outros: a exposição parcial que o plano negava (54) e quinze furos de guarda
-(59 a 73), achados plantando erros de propósito. A revisão seguinte achou mais três nos próprios consertos
-(78 a 80).
+(59 a 73), achados plantando erros de propósito. A revisão independente achou mais onze (78 a 88), parte deles
+nos próprios consertos.

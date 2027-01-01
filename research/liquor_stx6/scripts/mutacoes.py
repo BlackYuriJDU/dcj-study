@@ -208,7 +208,7 @@ MUTACOES = [
      '.join(sorted(identificadores))', '.join(sorted(set(identificadores)))'),
     ("test_anexo_ausente_nao_vira_confirmacao", ESTRUTURA,
      'return selos["anexo3_painel"] == selos["anexo4_diferencial"]',
-     'return selos.get("anexo3_painel") == selos.get("anexo4_diferencial")'),
+     'return selos["anexo3_painel"] == selos["anexo3_painel"]'),
     ("test_anexo_ausente_nao_vira_confirmacao", ESTRUTURA, "    if faltam:\n", "    if len(faltam) == 1:\n"),
     ("test_nenhum_valor_de_desfecho_sai_na_estrutura", ESTRUTURA,
      "        ident = t(r[0])\n", "        ident = t(r[0]); print(r[4:5])\n"),
@@ -325,10 +325,10 @@ def roda_antes(base, mutacao):
         return _pytest(pasta, TESTE, *sem_selo)
 
 
-def sem_erro_passa():
+def sem_erro_passa(base=RAIZ):
     """Controle: sem erro plantado a suíte do braço passa. Sem isto, 'reprovou' não diz nada."""
     with tempfile.TemporaryDirectory() as tmp:
-        return not _pytest(_copia(RAIZ, tmp), TESTE, "--deselect", f"{TESTE}::{DA_TABELA}")
+        return not _pytest(_copia(base, tmp), TESTE, "--deselect", f"{TESTE}::{DA_TABELA}")
 
 
 def linhas_da_lista(reprovou):
@@ -382,6 +382,8 @@ def main(argumentos):
     with ThreadPoolExecutor(4) as grupo:
         if argumentos[:1] == ["--antes"]:
             base = Path(argumentos[1]).resolve()
+            if not sem_erro_passa(base):
+                raise SystemExit("a suíte antiga já falha sem erro plantado: a coluna 'antes' não diria nada")
             antes = list(grupo.map(lambda m: roda_antes(base, m), MUTACOES))
             _grava("mutacoes_antes.json", [
                 {k: v for k, v in linha.items() if k != "reprovou"} | {"reprovava": a}
