@@ -694,7 +694,9 @@ def _para_ascii(texto):
     for linha in texto.replace("\\|", "¦").split("\n"):
         # Em linha de tabela o pipe sem barra separa células; fora dela, é módulo.
         linhas.append(linha.replace("|", " § " if linha.strip().startswith("|") else "¦"))
-    texto = "\n".join(linhas).replace("`", " ").replace("**", " ")
+    texto = "\n".join(linhas).replace("`", " ").replace("**", " ").replace("‖", "¦")
+    # Barra dupla colada na fórmula é módulo; solta entre espaços é o "ou" (erro 89).
+    texto = re.sub(r"¦¦(?=\S)|(?<=\S)¦¦", "¦", texto)
     for de, para in (("≤", "<="), ("≥", ">="), ("−", "-"), ("·", "*")):
         texto = texto.replace(de, para)
     texto = re.sub(r"¦([^¦\n]{1,60})¦", r"abs(\1)", texto)
@@ -708,8 +710,8 @@ def _comparacoes_em_texto(texto):
     Cada item traz também o texto que vem entre ela e a comparação anterior: é ali que mora
     o "ou" ou o "e" que liga uma cauda à outra.
 
-    Falha fechada: soma ou diferença de `t_obs` com `t_crit` ao lado de um sinal de
-    comparação que não vire expressão conhecida levanta, em vez de ser ignorada.
+    Falha fechada: `t_obs` ou `t_crit` ao lado de um sinal de comparação que não vire
+    expressão conhecida levanta, em vez de ser ignorado.
     """
     texto = _para_ascii(texto)
     achadas, feito, anterior = [], 0, 0
@@ -731,9 +733,12 @@ def _comparacoes_em_texto(texto):
             pecas.append(peca.group(0).strip())
             fim = peca.end()
         feito = max(fim, m.end())
-        if not (_COMPARA & set(pecas)) or not ({"t_obs"} <= set(pecas)) or not (
-                {"t_crit", "t_critico", "tc"} & set(pecas)):
+        if not _COMPARA & set(pecas):
             continue
+        # Erro 89: a comparação sem `t_crit` (`|t_obs| < 2,4968`) ou com `t_obs` escrito de outro
+        # jeito (`|t| + t_crit < …`) era pulada em silêncio. Agora é lida, ou levanta.
+        if "t_obs" not in pecas or "¦" in (texto[:ini].rstrip(" ")[-1:], texto[fim:].lstrip(" ")[:1]):
+            raise ValueError(f"fórmula do TOST pela metade: {texto[max(0, ini - 20):fim + 5]!r}")
         # Sobra de pontuação nas pontas ("… ≥ 0,445 (a ponta…") sai por tentativa.
         tentativas = [(a, b) for a in range(len(pecas)) for b in range(len(pecas), a, -1)]
         for a, b in sorted(tentativas, key=lambda ab: ab[0] - ab[1]):
@@ -877,6 +882,18 @@ def test_toda_regra_errada_do_tost_reprova(regra, monkeypatch):
                        "| x | `" + re.sub(r"abs\(([^)]*)\)", r"\\|\1\\|", prosa) + "`: y |"):
             with pytest.raises(AssertionError):
                 _confere_regras("mutação", f"a regra é `{grafia}` e pronto", exige_regra=False)
+
+
+@pytest.mark.parametrize("grafia", [
+    "|t_obs| < 2,4968", "abs(t_obs) < limiar", "t_obs < 2,4968", "2,4968 > |t_obs|",
+    "||t_obs + t_crit|| < 2,4968", "‖t_obs + t_crit‖ < limiar", "|t| + t_crit < 2,4968",
+    "t + t_crit < limiar", "max(t_obs, 0) + t_crit < limiar"])
+def test_regra_do_tost_incompleta_ou_em_outra_grafia_reprova(grafia):
+    """Erro 89: estas nove passavam ao lado da regra certa, porque o varredor as pulava."""
+    certa = "`|t_obs| + t_crit < 2,4968`"
+    _confere_regras("controle", f"a regra é {certa} e pronto")
+    with pytest.raises((AssertionError, ValueError)):
+        _confere_regras("mutação", f"a regra é {certa}; em resumo, `{grafia}` basta.")
 
 
 @pytest.mark.parametrize("regra", REGRAS_EQUIVALENTES)

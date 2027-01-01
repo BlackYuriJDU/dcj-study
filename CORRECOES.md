@@ -999,6 +999,14 @@ revisor de modelos.
 sem ele. Ela passa (eu tinha conferido à mão, fora do script); agora o script confere e se recusa a seguir
 se não passar. Apontado no resumo do revisor de modelos.
 
+### 89. O varredor do TOST pulava a regra escrita pela metade
+
+O guarda que lê as fórmulas do plano só olhava comparações com `t_obs` **e** `t_crit`. `|t_obs| < 2,4968`, que
+declararia equivalência para `t_obs = 2`, passava desde que a regra certa estivesse em outro lugar; também
+`||t_obs + t_crit|| < 2,4968` e `|t| + t_crit < 2,4968`. As cópias estavam certas; o furo era no guarda. Agora
+toda comparação com um dos dois nomes é lida, ou reprova. Achado do revisor de modelos em `07d5995`, um
+de severidade alta e um baixa.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio
