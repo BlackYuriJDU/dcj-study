@@ -1,0 +1,209 @@
+{
+  "grupos": {
+    "MM(V)1": 42,
+    "VV2": 42,
+    "MV2K": 42,
+    "CTRL": 42
+  },
+  "casos": 126,
+  "ensaios_no_painel": 797,
+  "proteinas_distintas_no_painel": 796,
+  "comparacoes_na_tabela": 7,
+  "poder_alvo": 0.8,
+  "alfa_primario_unilateral": 0.05,
+  "covariaveis_do_modelo": [
+    "grupo diagnóstico",
+    "idade",
+    "sexo"
+  ],
+  "distribuicao": "t e t não central com os graus de liberdade do modelo",
+  "linhas": [
+    {
+      "comparacao": "sCJD vs CTRL (primário)",
+      "n1": 126,
+      "n2": 42,
+      "graus_de_liberdade": 164,
+      "fator_se_sobre_s_sem_ajuste": 0.178174,
+      "limiar_tost_unilateral_0_05": 2.4968,
+      "mde_unilateral_0_05": 0.445,
+      "mde_bilateral_0_05": 0.502,
+      "mde_bonferroni_797_unilateral": 0.852,
+      "mde_bonferroni_797_bilateral": 0.885,
+      "margem_de_equivalencia": 0.445
+    },
+    {
+      "comparacao": "MM(V)1 vs CTRL",
+      "n1": 42,
+      "n2": 42,
+      "graus_de_liberdade": 80,
+      "fator_se_sobre_s_sem_ajuste": 0.218218,
+      "limiar_tost_unilateral_0_05": 2.5078,
+      "mde_unilateral_0_05": 0.547,
+      "mde_bilateral_0_05": 0.619,
+      "mde_bonferroni_797_unilateral": 1.07,
+      "mde_bonferroni_797_bilateral": 1.113,
+      "margem_de_equivalencia": 0.547
+    },
+    {
+      "comparacao": "VV2 vs CTRL",
+      "n1": 42,
+      "n2": 42,
+      "graus_de_liberdade": 80,
+      "fator_se_sobre_s_sem_ajuste": 0.218218,
+      "limiar_tost_unilateral_0_05": 2.5078,
+      "mde_unilateral_0_05": 0.547,
+      "mde_bilateral_0_05": 0.619,
+      "mde_bonferroni_797_unilateral": 1.07,
+      "mde_bonferroni_797_bilateral": 1.113,
+      "margem_de_equivalencia": 0.547
+    },
+    {
+      "comparacao": "MV2K vs CTRL",
+      "n1": 42,
+      "n2": 42,
+      "graus_de_liberdade": 80,
+      "fator_se_sobre_s_sem_ajuste": 0.218218,
+      "limiar_tost_unilateral_0_05": 2.5078,
+      "mde_unilateral_0_05": 0.547,
+      "mde_bilateral_0_05": 0.619,
+      "mde_bonferroni_797_unilateral": 1.07,
+      "mde_bonferroni_797_bilateral": 1.113,
+      "margem_de_equivalencia": 0.547
+    },
+    {
+      "comparacao": "VV2 vs MM(V)1",
+      "n1": 42,
+      "n2": 42,
+      "graus_de_liberdade": 80,
+      "fator_se_sobre_s_sem_ajuste": 0.218218,
+      "limiar_tost_unilateral_0_05": 2.5078,
+      "mde_unilateral_0_05": 0.547,
+      "mde_bilateral_0_05": 0.619,
+      "mde_bonferroni_797_unilateral": 1.07,
+      "mde_bonferroni_797_bilateral": 1.113,
+      "margem_de_equivalencia": 0.547
+    },
+    {
+      "comparacao": "MV2K vs MM(V)1",
+      "n1": 42,
+      "n2": 42,
+      "graus_de_liberdade": 80,
+      "fator_se_sobre_s_sem_ajuste": 0.218218,
+      "limiar_tost_unilateral_0_05": 2.5078,
+      "mde_unilateral_0_05": 0.547,
+      "mde_bilateral_0_05": 0.619,
+      "mde_bonferroni_797_unilateral": 1.07,
+      "mde_bonferroni_797_bilateral": 1.113,
+      "margem_de_equivalencia": 0.547
+    },
+    {
+      "comparacao": "MV2K vs VV2",
+      "n1": 42,
+      "n2": 42,
+      "graus_de_liberdade": 80,
+      "fator_se_sobre_s_sem_ajuste": 0.218218,
+      "limiar_tost_unilateral_0_05": 2.5078,
+      "mde_unilateral_0_05": 0.547,
+      "mde_bilateral_0_05": 0.619,
+      "mde_bonferroni_797_unilateral": 1.07,
+      "mde_bonferroni_797_bilateral": 1.113,
+      "margem_de_equivalencia": 0.547
+    }
+  ],
+  "poder_no_primario_se_o_efeito_for": {
+    "0.2": 0.299,
+    "0.3": 0.513,
+    "0.4": 0.723,
+    "0.5": 0.875,
+    "0.6": 0.956
+  },
+  "fator_de_inflacao_desconhecido": {
+    "o_que_e": "1/sqrt(1 - R2g), com R2g o R² de regredir o indicador de grupo sobre idade e sexo; mede o quanto a covariável aumenta o erro-padrão",
+    "publicado": false,
+    "efeito": "multiplica MDE, margem e qualquer |d| derivado do P; por isso os valores aqui, calculados com R2g = 0, são cota inferior de |d| e do MDE",
+    "atencao_o_poder_vai_na_direcao_oposta": "a tabela de poder em um efeito VERDADEIRO fixo é cota SUPERIOR, não valor exato: a não-centralidade é d/(fator(0)*inflacao(R2g)) e CAI com R2g. Com R2g = 0,20 o poder em 0,3 DP cai de 0,513 para 0,442 e em 0,4 DP de 0,723 para 0,639, e o desenho deixa de ver 0,445 DP a 80% (0,719). Estender a frase 'cota inferior' a esta tabela conclui o OPOSTO do verdadeiro.",
+    "poder_sob_esses_r2g": {
+      "0.2": {
+        "0.0": 0.299,
+        "0.05": 0.289,
+        "0.1": 0.279,
+        "0.2": 0.259
+      },
+      "0.3": {
+        "0.0": 0.513,
+        "0.05": 0.496,
+        "0.1": 0.478,
+        "0.2": 0.442
+      },
+      "0.4": {
+        "0.0": 0.723,
+        "0.05": 0.703,
+        "0.1": 0.683,
+        "0.2": 0.639
+      },
+      "0.445": {
+        "0.0": 0.8,
+        "0.05": 0.782,
+        "0.1": 0.763,
+        "0.2": 0.719
+      },
+      "0.5": {
+        "0.0": 0.875,
+        "0.05": 0.86,
+        "0.1": 0.843,
+        "0.2": 0.804
+      }
+    },
+    "ilustracao": {
+      "0.0": 1.0,
+      "0.05": 1.026,
+      "0.1": 1.054,
+      "0.2": 1.118
+    },
+    "mde_primario_sob_esses_r2g": {
+      "0.0": 0.445,
+      "0.05": 0.456,
+      "0.1": 0.469,
+      "0.2": 0.497
+    }
+  },
+  "conversao_npx_para_desvio_padrao": {
+    "formula": "|d| = t^-1(1 - P/2) * sqrt((1/n1 + 1/n2) / (1 - R2g)), com o sinal do beta e os graus de liberdade do modelo",
+    "o_desvio_padrao_e": "residual do modelo com idade, sexo e grupo, não o bruto da amostra",
+    "e_cota_inferior": true,
+    "por_que": "R2g não é publicado e 1/sqrt(1 - R2g) >= 1",
+    "exemplos_de_p_no_primario": {
+      "0.05": 0.352,
+      "0.01": 0.464,
+      "0.001": 0.597,
+      "1e-05": 0.812
+    }
+  },
+  "equivalencia": {
+    "delta_declarado": 0.445,
+    "delta_e_uma_cota_inferior": true,
+    "delta_por_r2g": {
+      "0.0": 0.445,
+      "0.05": 0.456,
+      "0.1": 0.469,
+      "0.2": 0.497
+    },
+    "de_onde_vem": "é o MDE do desenho a 80% de poder, em DP, e cresce com r2g",
+    "o_que_um_passa_autoriza": "o efeito e menor que o que este desenho detecta a 80% de poder, numero >= 0,445 DP; NAO que e menor que 0,445 DP",
+    "margem_fixa_em_dp_e_executavel": false,
+    "por_que_nao": "exigiria fator(r2g), e nem r2g nem o erro-padrao do coeficiente sao publicados; so a exclusao e afirmavel em DP, nunca a equivalencia",
+    "procedimento": "TOST com dois testes unilaterais a 0,05, equivalente ao IC90",
+    "regra_executavel": "abs(t_obs) + t_crit < limiar_tost",
+    "por_que_o_valor_absoluto": "o TOST sao DUAS condicoes, uma por cauda; so a superior aceitaria efeito grande na direcao oposta como equivalencia",
+    "estados_do_veredito": [
+      "parado pelo controle positivo",
+      "efeito na direcao prevista",
+      "limite estreito",
+      "efeito na direcao contraria",
+      "indeterminado"
+    ],
+    "regra": "sem este teste, a palavra 'nulo forte' não pode ser escrita no relatório",
+    "limiar_invariante": 2.4968,
+    "por_que_invariante": "efeito e margem carregam o mesmo fator desconhecido, ele cancela nas duas caudas, e o veredito vira abs(t_obs) + t_crit < limiar_tost"
+  }
+}

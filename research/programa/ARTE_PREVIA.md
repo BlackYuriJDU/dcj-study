@@ -1,7 +1,9 @@
 # Portão de arte prévia do programa
 
-*Rodado em 2026-12-31, antes de qualquer plano congelado e antes de qualquer dado de análise ser
-lido. Exigido por [`PROGRAMA.md`](PROGRAMA.md) §2 e §5.*
+*A primeira passada (§§1 a 4) foi rodada em 2026-12-31, antes de qualquer plano congelado e antes de os
+anexos da Camada A serem abertos. A segunda (§5), do mesmo dia, foi registrada depois de eles serem abertos e
+de 12 células de desfecho terem sido vistas por acidente (`CORRECOES.md`, erros 54 e 96). Exigido por
+[`PROGRAMA.md`](PROGRAMA.md) §2 e §5.*
 
 Este arquivo registra **o que foi buscado, em que índice, e o que foi lido em texto completo** —
 não um resumo do que se lembra. A regra que o criou está em `ultrathinkb` e vem de uma falha real:
@@ -20,8 +22,10 @@ principal de um artigo citado a reportava.
 
 Lidos em texto completo: Hummerich 2024 (PLOS ONE, manuscrito XML), Hill 2025 (Acta Neuropathol,
 página do editor e tabela 1), Mammana 2025 (Acta Neuropathol Commun, página do editor e o anexo 2,
-que é índice de métodos e figuras). **Não lido:** os anexos `.xlsx` de Mammana 2025 (anexos 3, 4 e 7),
-que são as tabelas de resultado — a Camada A depende de não os abrir antes do plano.
+que é índice de métodos e figuras). Os anexos `.xlsx` de Mammana 2025 (3, 4 e 7), que são as
+tabelas de resultado, não tinham sido abertos quando este parágrafo foi escrito. Foram abertos logo depois, em
+31/12/2026, para o INV de §5.1; o que se viu neles está na tabela de exposição, mais abaixo. *(Corrigido em
+01/01/2027: aqui ainda dizia "Não lido"; `CORRECOES.md`, erro 96.)*
 
 "Não encontrei" não é "não existe": as consultas acima são as que foram feitas, nas datas acima.
 
@@ -85,7 +89,7 @@ com ausência de diferença em cinética de propagação, PrPSc, NfL sérico, ne
 compensatória de outras sintaxinas. Ou seja: **o camundongo diz "age na instalação, não no curso" com
 estimativa; o humano diz o mesmo sem estimativa nenhuma.**
 
-### 2.5 A Camada A continua cega, e a cegueira foi conferida sem abrir a tabela
+### 2.5 O artigo da Camada A não reporta a sintaxina-6, e isso foi conferido sem abrir a tabela
 
 Bentivenga GM, Mammana A, Gogishvili D, Baiardi S, Vittoriosi E, Mastrangelo A, et al. *Distinct
 cerebrospinal fluid proteomic signatures define clinicopathological subtypes of sporadic
@@ -105,7 +109,7 @@ o painel assim:
 Desenho de Mammana 2025, copiado da fonte e não da memória: PEA, nove painéis Target 96
 (Cardiovascular II, Cell Regulation, Immune Response, Inflammation, Metabolism, Neuro Exploratory,
 Neurology, Oncology II, Organ Damage), 828 ensaios com 27 proteínas repetidas em mais de um painel,
-**797 distintas por amostra**; 42 MM(V)1, 42 VV2, 42 MV2K e 42 controles; normalização por
+**797 distintas por amostra**, na conta do artigo (são 797 ensaios e 796 proteínas: a NPPB tem dois, §5.1); 42 MM(V)1, 42 VV2, 42 MV2K e 42 controles; normalização por
 amostras-ponte com `OlinkAnalyze` 4.2.0; **imputação KNN (k = 3)**; **só uma réplica mantida** quando
 a proteína aparece em mais de um painel.
 
@@ -117,7 +121,7 @@ de modo que a conversão para desvio-padrão é um passo explícito, com a fórm
 
 | Braço | Cegueira | Exposição prévia declarada |
 |---|---|---|
-| Camada A — sintaxina-6 no líquor | **cego quanto ao estado de doença** | Desenho, tamanhos de grupo, nome dos painéis e, depois do INV de §5.1, a estrutura dos três anexos: cabeçalho, número de linhas por comparação, rodapé e a linha de metadado de plataforma da sintaxina-6 no anexo 3 (`STX6 · Syntaxin-6 · O43752 · STX6 · Cell Regulation`), que não contém desfecho. **Nenhum valor de sintaxina-6 deste artigo**: nenhuma célula de log2FC, beta, P ou Q foi lida. **Exposição prévia que precisa ser dita:** o repositório já tem sintaxina-6 em líquor por outra rota e com direção conhecida — pQTL de Western 2024, +0,1214 DP por alelo de risco (IC +0,0759 a +0,1668), PP.H4 0,9795 (`../proteina_gal3st1/`), e `../proteina_gal3st1/EMENDAS.md` já registra que "o painel já não era cego pelo líquor de STX6". São doadores **sem** príon e efeito de **genótipo**, não de doença, mas a direção prevista desta camada ("mais em doentes") é a mesma daquele +0,121, e quem avalia o pré-registro tem de saber disso. |
+| Camada A — sintaxina-6 no líquor | **parcial, com exposição declarada** | Desenho, tamanhos de grupo, nome dos painéis e, depois do INV de §5.1, a estrutura dos três anexos: cabeçalho, número de linhas por comparação, rodapé e a linha de metadado de plataforma da sintaxina-6 no anexo 3 (`STX6 · Syntaxin-6 · O43752 · STX6 · Cell Regulation`), que não contém desfecho. **Nenhum valor de sintaxina-6 deste artigo foi lido.** Mas 12 células de log2FC, beta, P e Q de **três outras proteínas** (4E-BP1, 5'-NT e AARSD1, em `CJD vs CTRL`) foram impressas por acidente em 31/12/2026, e esta linha dizia o contrário até 01/01/2027 (`CORRECOES.md`, erro 54; `../liquor_stx6/PRE_REGISTRO.md` §2). **E, lida de propósito, a identificação das 80 proteínas do MOESM7** (*“of most promising biomarker candidates”*): a sintaxina-6 **não está** nessa lista, o que é informação derivada dos resultados e enviesa contra a direção prevista (erro 91). **Exposição prévia que precisa ser dita:** o repositório já tem sintaxina-6 em líquor por outra rota e com direção conhecida — pQTL de Western 2024, +0,1214 DP por alelo de risco (IC +0,0759 a +0,1668), PP.H4 0,9795 (`../proteina_gal3st1/`), e `../proteina_gal3st1/EMENDAS.md` já registra que "o painel já não era cego pelo líquor de STX6". São doadores **sem** príon e efeito de **genótipo**, não de doença, mas a direção prevista desta camada ("mais em doentes") é a mesma daquele +0,121, e quem avalia o pré-registro tem de saber disso. |
 | Camada B — pQTL maior | cego | Só identificadores e tamanhos de amostra. |
 | Camada C — camundongo | **não cego** | A tabela 1 inteira, os intervalos por diluição, o P publicado e os tempos de incubação. Tudo o que esta camada faz sobre ela é reprodução ou nota técnica. |
 | Subida 1 — dossiê | **parcial** | O negativo narrativo de §2.1, o lado animal de §2.4 e os três achados de §5 foram lidos. Os arquivos GCST90435377 e GCST90435378 **não** foram abertos nos nossos loci. |
@@ -146,16 +150,18 @@ A primeira passada usou as redações do próprio programa. Esta usou outras, e 
 Achou quatro coisas que mudam o programa. **A regra de "não achei não é não existe" vale aqui também:
 esta seção diz o que foi aberto, não o que o campo tem.**
 
-### 5.1 INV da Camada A: os anexos trazem as 797 proteínas, e o braço vive
+### 5.1 INV da Camada A: os anexos trazem os 797 ensaios, e o braço vive
 
-Baixados os três anexos `.xlsx` de Mammana 2025 e lida **só a estrutura**
-(`scripts/` do braço, em `../../research/liquor_stx6/`):
+Baixados os três anexos `.xlsx` de Mammana 2025 para ler **só a estrutura**
+(`scripts/` do braço, em `../../research/liquor_stx6/`). Não foi só ela: o primeiro rascunho do script
+imprimiu também 12 células de desfecho de três proteínas, nenhuma delas a sintaxina-6 nem controle
+(`CORRECOES.md`, erro 54).
 
 | Anexo | Título publicado | Forma |
 |---|---|---|
 | 3 | *Supplementary Table 1. List of proteins measured in each sample* | 797 IDs distintos, com UniProt, gene e painel; **sem nenhum valor** |
 | 4 | *Supplementary Table 3. Differential expression analysis results* | **797 × 7 comparações = 5.579 linhas**, com log2FC (NPX), beta, P e Q |
-| 7 | *Supplementary Table 6. Biological...* | 82 proteínas anotadas; a sintaxina-6 **não** está entre elas |
+| 7 | *Supplementary Table 6. Biological...* | 80 proteínas anotadas; a sintaxina-6 **não** está entre elas |
 
 Os dois conjuntos de 797 identificadores são idênticos (nenhum sobra de um lado nem do outro).
 As sete comparações são `CJD vs CTRL`, `MM(V)1 vs CTRL`, `VV2 vs CTRL`, `MV2K vs CTRL`,
@@ -165,12 +171,12 @@ o risco que mataria a Camada A não se realizou. O rodapé declara o modelo, lit
 > *a Beta coefficients from the linear model including age, sex, and diagnostic group as covariates are shown*
 
 Ou seja: a tabela traz o efeito **bruto** (log2FC) e o **ajustado** por idade e sexo, lado a lado.
-Três consequências para o plano, todas registradas antes de ler qualquer valor: (i) o desfecho
+Três consequências para o plano, todas registradas antes de ler qualquer valor da sintaxina-6: (i) o desfecho
 primário usa o beta ajustado, não o log2FC; (ii) a sintaxina-6 está em **um** painel só
 (*Cell Regulation*), então o caveat da réplica de painel **não se aplica a ela** — a única proteína
 com dois ensaios no painel inteiro é a NPPB; (iii) há, no mesmo arquivo e no mesmo painel, a
 **sintaxina-16** (`STX16 · O14662`), que é da mesma família SNARE e não tem sinal de GWAS na sCJD:
-vira controle de especificidade pré-declarado. Nenhuma célula de log2FC, beta, P ou Q foi lida.
+vira controle de especificidade pré-declarado. Nenhum valor da sintaxina-16 foi lido.
 
 ### 5.2 Há um segundo camundongo, e ele diz o contrário sobre o curso
 

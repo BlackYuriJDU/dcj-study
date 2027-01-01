@@ -39,27 +39,57 @@ def test_entradas_do_camundongo_conferem_com_o_sha256():
 
 
 def test_mde_da_camada_a_bate_por_outro_caminho(saida):
-    """Menor efeito detectável com poder 80%, recalculado com scipy."""
+    """Os números da Camada A são os do plano congelado, e fecham pela t não central.
+
+    Erro 81: este teste recalculava pela NORMAL e exigia 0,44 e 0,86 DP no texto, enquanto o
+    plano, no mesmo repositório, publicava 0,445 e 0,885. Travava o valor já corrigido.
+    """
     a = saida["camada_a_liquor"]
-    assert a["proteinas_no_painel"] == 797
+    plano = json.loads((RAIZ / a["fonte"]).read_text(encoding="utf-8"))
+    assert a["ensaios_no_painel"] == plano["ensaios_no_painel"] == 797
+    assert a["proteinas_distintas_no_painel"] == plano["proteinas_distintas_no_painel"] == 796
     assert sum(a["grupos"].values()) == 168 and a["casos"] == 126 and a["grupos"]["CTRL"] == 42
     assert set(a["grupos"]) == {"MM(V)1", "VV2", "MV2K", "CTRL"}
+    assert len(a["linhas"]) == 3
     for L in a["linhas"]:
-        base = sqrt(1 / L["n1"] + 1 / L["n2"])
-        uni = (stats.norm.ppf(0.95) + stats.norm.ppf(0.8)) * base
-        bonf = (stats.norm.ppf(1 - 0.05 / 797 / 2) + stats.norm.ppf(0.8)) * base
-        assert L["mde_unilateral_0_05"] == pytest.approx(uni, abs=5e-4)
-        assert L["mde_bonferroni_797"] == pytest.approx(bonf, abs=5e-4)
-        # A tabela do PROGRAMA.md traz os dois valores, com duas casas e vírgula.
-        assert f"| **{_br(uni, 2)} DP** | {_br(bonf, 2)} DP |" in CORRIDO, L["comparacao"]
+        gl, base = L["n1"] + L["n2"] - 4, sqrt(1 / L["n1"] + 1 / L["n2"])
+        assert L["graus_de_liberdade"] == gl
+        # No MDE publicado, a t não central tem de dar 80% de poder (três casas de arredondamento).
+        for campo, alfa in (("mde_unilateral_0_05", 0.05),
+                            ("mde_bonferroni_797_unilateral", 0.05 / 797),
+                            ("mde_bonferroni_797_bilateral", 0.05 / 797 / 2)):
+            tc = stats.t.isf(alfa, gl)
+            abaixo, acima = (stats.nct.sf(tc, gl, (L[campo] + e) / base) for e in (-6e-4, 6e-4))
+            assert abaixo < 0.80 < acima, (L["comparacao"], campo)
+        linha = (f"| {L['n1']} + {L['n2']} | **{_br(L['mde_unilateral_0_05'], 3)} DP** | "
+                 f"{_br(L['mde_bonferroni_797_unilateral'], 3)} DP | "
+                 f"{_br(L['mde_bonferroni_797_bilateral'], 3)} DP |")
+        assert f"| {L['comparacao']} {linha}".lower() in CORRIDO.lower(), linha
     poder = a["poder_se_o_efeito_for"]
     for d, p in poder.items():
-        esperado = 1 - stats.norm.cdf(stats.norm.ppf(0.95) - float(d) / sqrt(1 / 126 + 1 / 42))
-        assert p == pytest.approx(esperado, abs=5e-3)
-    assert (f"{_br(poder['0.2'], 2)} para 0,2 DP; **{_br(poder['0.3'], 2)} para 0,3 DP**;"
-            f" {_br(poder['0.4'], 2)} para 0,4 DP; {_br(poder['0.5'], 2)} para 0,5 DP") in CORRIDO
+        esperado = stats.nct.sf(stats.t.isf(0.05, 164), 164, float(d) / sqrt(1 / 126 + 1 / 42))
+        assert p == pytest.approx(esperado, abs=6e-4), d
+    pct = {d: f"{p * 100:.0f}%" for d, p in poder.items()}
+    assert (f"{pct['0.2']} para 0,2 DP; **{pct['0.3']} para 0,3 DP**; {pct['0.4']} para 0,4 DP; "
+            f"{pct['0.5']} para 0,5 DP") in CORRIDO
     # Um nulo com esse poder não exclui nada, e o texto tem de dizer isso.
     assert poder["0.3"] < 0.6 and "não exclui nada" in CORRIDO
+    assert "Os MDE são **cota inferior**" in CORRIDO
+
+
+def test_o_passo_2_da_escada_conta_as_rotas_que_lista():
+    escada = " ".join((A / "ESCADA.md").read_text(encoding="utf-8").split())
+    lista = re.search(r"(\w+) rotas sobre a Tabela 1 de Hill 2025 — (.*?) —", escada)
+    rotas = [r for r in re.split(r", (?:e )?(?=[A-Zl]|exato)", re.sub(r"\([^)]*\)", "", lista[2])) if r]
+    assert (lista[1], len(rotas)) == ("cinco", 5), rotas
+
+
+def test_797_sao_ensaios_e_nao_proteinas():
+    """Erro 82: a unidade corrigida no plano não tinha chegado às outras cópias."""
+    for arquivo in (A / "PROGRAMA.md", A / "ARTE_PREVIA.md", A / "ESCADA.md", RAIZ / "CHANGELOG.md"):
+        texto = " ".join(arquivo.read_text(encoding="utf-8").split())
+        assert not re.search(r"797 proteínas", texto), f"{arquivo.name} chama ensaio de proteína"
+    assert "797 ensaios (796 proteínas distintas)" in CORRIDO
 
 
 def test_taxa_de_ataque_do_camundongo(saida):
@@ -112,8 +142,11 @@ def test_taxa_de_ataque_do_camundongo(saida):
 def test_o_programa_nao_se_passa_por_pre_registro():
     assert "**Isto não é um pré-registro.**" in CORRIDO
     assert "publicado na `main` antes** de o dado ser lido" in CORRIDO
-    # Camada A continua cega; camada C não, e o texto declara as duas coisas.
-    assert "nenhum valor dela foi lido" in CORRIDO
+    # Camada A: exposição parcial declarada (erros 54 e 87). "Nenhum valor dela", sem dizer de
+    # quem, lê-se como "da tabela", que é falso. Camada C não é cega.
+    assert "nenhum valor da sintaxina-6 foi lido" in CORRIDO
+    assert "nenhum valor dela foi lido" not in CORRIDO.lower()
+    assert "12 células de desfecho foram vistas por acidente" in CORRIDO
     assert "Declaração de cegueira" in CORRIDO and "Eu **já li** essa tabela" in CORRIDO
 
 
@@ -344,9 +377,12 @@ def test_o_portao_de_arte_previa_existe_e_cita_as_fontes():
     for ident in ("10.1371/journal.pone.0304528", "10.3390/ijms21249425",
                   "10.1007/s00401-025-02946-8", "10.1186/s40478-025-02168-9"):
         assert ident in arte, ident
-    # Estado de cegueira declarado braço a braço, e a Camada A ainda cega.
+    # Estado de cegueira declarado braço a braço. Este teste exigia a frase "nenhuma
+    # célula … foi lida", que era falsa: travava o erro em vez de impedi-lo (erro 54).
     assert "Estado de cegueira e exposição prévia, por braço" in corrido
-    assert "nenhuma célula de log2FC, beta, P ou Q foi lida" in corrido
+    assert "nenhuma célula de log2FC, beta, P ou Q foi lida" not in corrido.lower()
+    assert "| Camada A — sintaxina-6 no líquor | **parcial, com exposição declarada** |" in corrido
+    assert "4E-BP1, 5'-NT e AARSD1" in corrido
     assert "| Camada C — camundongo | **não cego** |" in corrido
     # E o PROGRAMA.md aponta para ele.
     assert "ARTE_PREVIA.md" in TEXTO

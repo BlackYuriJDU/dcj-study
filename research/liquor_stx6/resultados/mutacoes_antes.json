@@ -1,0 +1,856 @@
+[
+ {
+  "guarda": "test_todo_numero_da_prosa_tem_origem_declarada",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "O número de referência é 0,445 DP, não zero.",
+  "para": "O número de referência é 0,445 DP (0,123 no subtipo), não zero.",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_todo_numero_da_prosa_tem_origem_declarada",
+  "arquivo": "tests/test_liquor_stx6.py",
+  "de": "\"1,49\": (\"-(-10 + t_crit)",
+  "para": "\"1,49\": (\"-(-10 - t_crit)",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_todo_ic90_escrito_bate_ponta_a_ponta_com_o_recalculado",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "daria IC90 de [−2,08; −1,49] DP",
+  "para": "daria IC90 de [−1,49; −2,08] DP",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_nenhum_numero_do_plano_fica_sem_origem_no_codigo",
+  "arquivo": "research/liquor_stx6/scripts/numeros_sem_origem.py",
+  "de": "== numero for c in conhecidos)",
+  "para": "== numero or abs(float(numero.replace(',', '.')) - abs(c)) < 5e-4 for c in conhecidos)",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_nenhum_numero_do_plano_fica_sem_origem_no_codigo",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "| 0,4 DP | 72,3% |",
+  "para": "| 0,4 DP | 77,7% |",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_a_citacao_do_braco_de_proteina_bate_com_o_artefato_daquele_braco",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "IC +0,0759 a +0,1668",
+  "para": "IC +0,1668 a +0,0759",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_a_citacao_do_braco_de_proteina_bate_com_o_artefato_daquele_braco",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "PP.H4 0,9795",
+  "para": "PP.H4 0,9796",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_os_exemplos_numericos_da_prosa_sao_recalculados",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "subestima o MDE em 0,019 DP",
+  "para": "subestima o MDE em 0,021 DP",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_os_exemplos_numericos_da_prosa_sao_recalculados",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "dá `−8,35 < 2,50`",
+  "para": "dá `−8,53 < 2,50`",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_a_aritmetica_escrita_no_plano_fecha_em_dois_passos",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "**797 linhas + 31 fatias extras = 828 ensaios**",
+  "para": "**770 linhas + 31 fatias extras = 828 ensaios**",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_os_confundidores_declarados_entram_no_plano",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "mediana 1,1 mês no MM(V)1 contra 8,0 no MV2K",
+  "para": "mediana 8,0 meses no MM(V)1 contra 1,1 no MV2K",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_o_plano_esta_congelado_por_sha256",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "Regra dura:",
+  "para": "Regra  dura:",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/programa/ARTE_PREVIA.md",
+  "de": "vira controle de especificidade pré-declarado. Nenhum valor da sintaxina-16 foi lido.",
+  "para": "vira controle de especificidade pré-declarado. Nenhuma célula de log2FC, beta, P ou Q foi lida.",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "5'-NT e AARSD1**, na comparação",
+  "para": "e 5'-NT**, na comparação",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/programa/ARTE_PREVIA.md",
+  "de": "a identificação das 80 proteínas do MOESM7",
+  "para": "a estrutura do MOESM7",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/programa/ARTE_PREVIA.md",
+  "de": "Nenhum valor da sintaxina-16 foi lido.",
+  "para": "Nenhum valor dela foi lido.",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "Os valores não são transcritos aqui,",
+  "para": "Numa delas o log2FC cai. Os valores não são transcritos aqui,",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/programa/ESCADA.md",
+  "de": "Não cego, e isso se declara.",
+  "para": "Não cego, e isso se declara. O braço do líquor continua cego.",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/programa/PROGRAMA.md",
+  "de": "O risco que matava esta camada não se realizou.",
+  "para": "O risco que matava esta camada não se realizou. A cegueira permanece intacta.",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/programa/PROGRAMA.md",
+  "de": "O risco que matava esta camada não se realizou.",
+  "para": "O risco que matava esta camada não se realizou. Nenhuma célula de desfecho foi extraída.",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/programa/ARTE_PREVIA.md",
+  "de": "Nenhum valor da sintaxina-16 foi lido.",
+  "para": "Nenhum dos números de resultado chegou até nós.",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "CHANGELOG.md",
+  "de": "- **INV da Camada A rodado antes",
+  "para": "- Nenhum anexo de desfecho foi aberto antes do plano.\n- **INV da Camada A rodado antes",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/liquor_stx6/CONGELAMENTO.md",
+  "de": "Tudo está registrado em",
+  "para": "Nenhuma célula de desfecho foi vista. Tudo está registrado em",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/programa/ARTE_PREVIA.md",
+  "de": "Foram abertos logo depois, em\n31/12/2026, para o INV de §5.1;",
+  "para": "Não foram abertos;",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "Os valores não são transcritos aqui,",
+  "para": "Uma delas tinha P = 0,05. Os valores não são transcritos aqui,",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "Os valores não são transcritos aqui,",
+  "para": "Duas tinham beta positivo. Os valores não são transcritos aqui,",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/liquor_stx6/CONGELAMENTO.md",
+  "de": "Foram lidas também, de propósito, as colunas de identificação das 80 proteínas\ncandidatas do MOESM7,",
+  "para": "Foi lida também a estrutura do MOESM7,",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/liquor_stx6/CONGELAMENTO.md",
+  "de": "prova só a sequência do que foi **versionado**",
+  "para": "prova que o plano é anterior à **análise**",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_as_duas_copias_concordam_sobre_o_artefato",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "**Li, mas não está no artefato:**",
+  "para": "**Li, e está no artefato:**",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_as_duas_copias_concordam_sobre_o_artefato",
+  "arquivo": "research/liquor_stx6/CONGELAMENTO.md",
+  "de": "si não está no artefato**",
+  "para": "si está no artefato**",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_o_plano_nao_declara_o_proprio_numero_de_redacao",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "Rótulo: **extensão**.",
+  "para": "Rótulo: **extensão**. Esta é a décima terceira redação.",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_o_plano_nao_declara_o_proprio_numero_de_redacao",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "Rótulo: **extensão**.",
+  "para": "Rótulo: **extensão**. Vale a 13ª redação.",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_os_grupos_sao_os_publicados",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "\"MV2K\": 42, \"CTRL\"",
+  "para": "\"MV2K\": 41, \"CTRL\"",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_os_grupos_sao_os_publicados",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "**126 casos** e **42 controles**",
+  "para": "**128 casos** e **40 controles**",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_o_mde_bate_com_a_t_nao_central_do_scipy",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "COVARIAVEIS = 3 ",
+  "para": "COVARIAVEIS = 0 ",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_o_mde_bate_com_a_t_nao_central_do_scipy",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "| subtipo vs subtipo | 42 + 42 | 80 | 0,547 DP | 1,070 DP | 1,113 DP |",
+  "para": "| subtipo vs subtipo | 42 + 42 | 80 | 0,547 DP | 1,113 DP | 1,070 DP |",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_o_mde_de_bonferroni_bate_por_simulacao",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "\"mde_bonferroni_797_bilateral\": round(mde(n1, n2, 0.05 / ENSAIOS, 2), 3)",
+  "para": "\"mde_bonferroni_797_bilateral\": round(mde(n1, n2, 0.05 / ENSAIOS, 1), 3)",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_o_poder_bate_por_simulacao_e_o_texto_cita_o_numero_impresso",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "| 0,2 DP → **30%** |\n| 0,3 DP → **51%** |",
+  "para": "| 0,2 DP → **51%** |\n| 0,3 DP → **30%** |",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_o_poder_bate_por_simulacao_e_o_texto_cita_o_numero_impresso",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "stats.norm.cdf(ncp - tc * (v / gl) ** 0.5)",
+  "para": "stats.norm.cdf(ncp - tc * 1.0)",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_os_quantis_sao_da_t_e_nao_da_normal",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "return float(stats.t.isf(alfa / lados, gl))",
+  "para": "return float(stats.norm.isf(alfa / lados))",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_a_conversao_de_npx_para_dp_e_cota_inferior",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "stats.t.isf(p_bilateral / 2, _gl(n1, n2))",
+  "para": "stats.t.isf(p_bilateral, _gl(n1, n2))",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_a_conversao_de_npx_para_dp_e_cota_inferior",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "| p = 0,05 | 0,352 DP |\n| p = 0,01 | 0,464 DP |",
+  "para": "| p = 0,05 | 0,464 DP |\n| p = 0,01 | 0,352 DP |",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_o_fator_ajustado_bate_com_a_matriz_de_desenho",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "return (1 - r2g) ** -0.5",
+  "para": "return (1 - r2g) ** -1.0",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_a_inflacao_desconhecida_esta_declarada_no_plano",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "| 0,10 | 1,054 | 0,469 DP |",
+  "para": "| 0,10 | 1,054 | 0,497 DP |",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_a_inflacao_desconhecida_esta_declarada_no_plano",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "| 0,3 DP | 51,3% | **44,2%** |\n| 0,4 DP | 72,3% | **63,9%** |",
+  "para": "| 0,3 DP | 51,3% | **63,9%** |\n| 0,4 DP | 72,3% | **44,2%** |",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_a_inflacao_desconhecida_esta_declarada_no_plano",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "{_poder_br(0.3, 0.20)} e em 0,4",
+  "para": "{_poder_br(0.3, 0.10)} e em 0,4",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_decisao_do_tost_e_a_regra_certa_pela_arvore_e_pelo_comportamento",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "if abs(t_obs) + tc < lim:",
+  "para": "if abs(t_obs) + tc <= lim:",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_a_decisao_do_tost_e_a_regra_certa_pela_arvore_e_pelo_comportamento",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "if abs(t_obs) + tc < lim:",
+  "para": "if abs(t_obs + tc) < lim:",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_toda_regra_errada_do_tost_reprova",
+  "arquivo": "tests/test_liquor_stx6.py",
+  "de": "_GRADE = [k / 2 for k in range(-16, 17)]",
+  "para": "_GRADE = [k / 2 for k in range(0, 17)]",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_regra_do_tost_incompleta_ou_em_outra_grafia_reprova",
+  "arquivo": "tests/test_liquor_stx6.py",
+  "de": "        if \"t_obs\" not in pecas or \"¦\" in (",
+  "para": "        if \"t_obs\" not in pecas:\n            continue\n        if \"¦\" in (",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_regra_do_tost_incompleta_ou_em_outra_grafia_reprova",
+  "arquivo": "tests/test_liquor_stx6.py",
+  "de": "        if not _COMPARA & set(pecas):\n",
+  "para": "        if not _COMPARA & set(pecas) or not {\"t_crit\", \"t_critico\"} & set(pecas):\n",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_regra_do_tost_incompleta_ou_em_outra_grafia_reprova",
+  "arquivo": "tests/test_liquor_stx6.py",
+  "de": "        if re.search(r\"t_obs|t_crit\", perto):",
+  "para": "        if re.search(r\"t_obs.*t_crit\", perto):",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "O número de referência é 0,445 DP, não zero.",
+  "para": "O número de referência é 0,445 DP, não zero. Basta `(t_obs + t_crit) × fator(0) < 0,445`.",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "O número de referência é 0,445 DP, não zero.",
+  "para": "O número de referência é 0,445 DP, não zero. Em resumo, `|t_obs| < 2,4968` basta.",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "O número de referência é 0,445 DP, não zero.",
+  "para": "O número de referência é 0,445 DP, não zero. Use `|t_obs| + t_crit < limiar_tost(0,05, 2, 164)`.",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "O número de referência é 0,445 DP, não zero.",
+  "para": "O número de referência é 0,445 DP, não zero. Use `|t_obs| + t_crit < limiar / 2`.",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_nenhum_numero_entra_na_prosa_sem_passar_pelo_inventario",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "O número de referência é 0,445 DP, não zero.",
+  "para": "O número de referência é 0,445 DP, não zero. O efeito foi 2.",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_nenhum_numero_entra_na_prosa_sem_passar_pelo_inventario",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "O número de referência é 0,445 DP, não zero.",
+  "para": "O número de referência é 0,445 DP, não zero. Saiu p = 0.04.",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_nenhum_numero_entra_na_prosa_sem_passar_pelo_inventario",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "O número de referência é 0,445 DP, não zero.",
+  "para": "O número de referência é 0,445 DP, não zero. O efeito foi 0,3 DP.",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_todo_comando_escrito_roda_da_raiz",
+  "arquivo": "research/programa/ESCADA.md",
+  "de": "-I research/liquor_stx6/scripts/mutacoes.py --grava",
+  "para": "-I liquor_stx6/scripts/mutacoes.py --grava",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_as_decisoes_mudam_exatamente_na_fronteira",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "    if t_obs > tc:",
+  "para": "    if t_obs > 1.974535:",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_as_decisoes_mudam_exatamente_na_fronteira",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "    if -t_obs > tc:",
+  "para": "    if t_obs < -1.974535:",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_as_decisoes_mudam_exatamente_na_fronteira",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "    superior = (t_obs + tc) * f0",
+  "para": "    tc = _t_critico(alfa, 2, gl)\n    superior = (t_obs + tc) * f0",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_as_decisoes_mudam_exatamente_na_fronteira",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "    superior = (t_obs + tc) * f0",
+  "para": "    tc = _t_critico(2 * alfa, 1, gl)\n    superior = (t_obs + tc) * f0",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_as_decisoes_mudam_exatamente_na_fronteira",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "    return t_obs * fator(n1, n2, r2g)",
+  "para": "    return t_obs * fator(n1, n2, r2g) * inflacao(r2g)",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_toda_grafia_equivalente_do_tost_passa",
+  "arquivo": "tests/test_liquor_stx6.py",
+  "de": "assert _tabela_da_arvore(nos[0]) == REGRA_TOST, (",
+  "para": "assert ast.unparse(nos[0]).startswith('abs(t_obs) + tc <'), (",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "equivalência passa a ser `abs(t_obs) + t_crit < limiar_tost`",
+  "para": "equivalência passa a ser `abs(t_obs + t_crit) < limiar_tost`",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "inferior:  (t_obs - t_crit) · fator  >  -limiar · fator",
+  "para": "inferior:  (t_obs - t_crit) · fator  <  -limiar · fator",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "| `\\|t_obs\\| + t_crit < 2,4968`",
+  "para": "| `\\|t_obs\\| + t_crit < 2,9468`",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "equivalência passa a ser `abs(t_obs) + t_crit < limiar_tost`",
+  "para": "equivalência é `(t_obs + t_crit < limiar_tost) or (t_obs - t_crit > -limiar_tost)`",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "  OU\n(t_obs − t_crit)",
+  "para": "  E\n(t_obs − t_crit)",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_a_regra_de_equivalencia_tem_as_duas_caudas",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "return bool(abs(t_obs) + tc <",
+  "para": "return bool(t_obs + tc <",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_o_veredito_de_equivalencia_e_invariante_ao_fator_desconhecido",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "\"limiar_invariante\": round(limiar_tost(ALFA_PRIMARIO, 1,",
+  "para": "\"limiar_invariante\": round(limiar_tost(ALFA_PRIMARIO, 2,",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_o_veredito_de_equivalencia_e_invariante_ao_fator_desconhecido",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "return mde(n1, n2, ALFA_PRIMARIO, 1, r2g=r2g)",
+  "para": "return mde(n1, n2, ALFA_PRIMARIO, 1)",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_a_margem_invariante_nao_e_a_margem_fixa_em_dp",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "return mde(n1, n2, ALFA_PRIMARIO, 1, r2g=r2g)",
+  "para": "return mde(n1, n2, ALFA_PRIMARIO, 1)",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_a_margem_fixa_exclui_nos_dois_lados",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "fora = superior >= margem_dp or inferior <= -margem_dp",
+  "para": "fora = superior >= margem_dp",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_o_veredito_em_dp_so_exclui_nunca_demonstra",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "return \"excluida\" if fora else \"indeterminada\"",
+  "para": "return \"excluida\" if fora else \"equivalente\"",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_a_equivalencia_tem_margem_declarada",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "**\"nulo forte\" não pode aparecer no relatório**",
+  "para": "**\"nulo forte\" pode aparecer no relatório**",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_a_equivalencia_tem_margem_declarada",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "\"delta_declarado\": round(margem_de_equivalencia(*primario), 3)",
+  "para": "\"delta_declarado\": round(margem_de_equivalencia(*primario, r2g=0.2), 3)",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_o_veredito_positivo_exige_as_tres_condicoes_do_plano",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "percentil >= 90:",
+  "para": "percentil >= 80:",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_o_veredito_positivo_exige_as_tres_condicoes_do_plano",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "    if not controle_positivo:\n",
+  "para": "    if controle_positivo is False:\n",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_o_veredito_tem_quatro_estados_e_separa_a_direcao_contraria",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "if -t_obs > tc:",
+  "para": "if -t_obs > 2 * tc:",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_o_veredito_tem_tres_estados_e_uma_regra_de_parada",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "**e** percentil ≥ 90 entre os 797",
+  "para": "**e** percentil ≥ 80 entre os 797",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_o_veredito_tem_tres_estados_e_uma_regra_de_parada",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "**por último** a linha da sintaxina-6",
+  "para": "**primeiro** a linha da sintaxina-6",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_a_direcao_contraria_nao_afirma_efeito_fora_da_margem",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "isto *não* diz que o efeito está fora da margem",
+  "para": "isto diz que o efeito está fora da margem",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_um_desfecho_primario_com_direcao_e_alfa_declarados",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "**Teste:** unilateral, α = 0,05",
+  "para": "**Teste:** bilateral, α = 0,05",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_um_desfecho_primario_com_direcao_e_alfa_declarados",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "O produto é um número",
+  "para": "O resultado demonstra causalidade. O produto é um número",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_os_controles_estao_declarados_antes",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "| NEFL (neurofilamento leve) | P07196 |",
+  "para": "| NEFL (neurofilamento leve) | P10636 |",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_os_controles_estao_declarados_antes",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "| P07196 | Neuro Exploratory |\n| MAPT (tau) | P10636 | Neurology |",
+  "para": "| P10636 | Neuro Exploratory |\n| MAPT (tau) | P07196 | Neurology |",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_os_controles_estao_declarados_antes",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "as três com beta > 0 e **q < 0,05**",
+  "para": "duas das três com beta > 0 e **q < 0,05**",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_nenhuma_copia_atribui_causa_a_falha_do_controle_positivo",
+  "arquivo": "research/programa/PROGRAMA.md",
+  "de": "O risco que matava esta camada não se realizou.",
+  "para": "Se o controle positivo falhar, é porque a extração está errada.",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_nenhuma_copia_atribui_causa_a_falha_do_controle_positivo",
+  "arquivo": "research/programa/PROGRAMA.md",
+  "de": "O risco que matava esta camada não se realizou.",
+  "para": "A extração errada explica a parada pelo controle positivo.",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_nenhuma_copia_atribui_causa_a_falha_do_controle_positivo",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "**nada mais é interpretado** — e o critério, sozinho, não diz por quê:",
+  "para": "**nada mais é interpretado**, porque a extração está errada:",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_os_dois_limiares_nao_se_confundem",
+  "arquivo": "CORRECOES.md",
+  "de": "2,4968 é o do\n> TOST invariante",
+  "para": "2,4976 é o do\n> TOST invariante",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_aritmetica_dos_828_ensaios_fecha",
+  "arquivo": "research/liquor_stx6/resultados/estrutura.json",
+  "de": "\"Neurology\": 90",
+  "para": "\"Neurology\": 91",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_o_inv_confere_a_estrutura_dos_anexos",
+  "arquivo": "research/liquor_stx6/resultados/estrutura.json",
+  "de": "\"VV2 vs CTRL\": 797",
+  "para": "\"VV2 vs CTRL\": 796",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_o_conjunto_de_ensaios_e_conferido_por_selo_e_nao_por_contagem",
+  "arquivo": "research/liquor_stx6/resultados/estrutura.json",
+  "de": "o selo sha256 de CJD vs CTRL",
+  "para": "outro selo, com a contagem ainda em 797",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_uma_troca_de_ensaio_muda_o_selo",
+  "arquivo": "research/liquor_stx6/scripts/estrutura.py",
+  "de": ".join(sorted(identificadores))",
+  "para": ".join(sorted(set(identificadores)))",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_anexo_ausente_nao_vira_confirmacao",
+  "arquivo": "research/liquor_stx6/scripts/estrutura.py",
+  "de": "return selos[\"anexo3_painel\"] == selos[\"anexo4_diferencial\"]",
+  "para": "return selos[\"anexo3_painel\"] == selos[\"anexo3_painel\"]",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_anexo_ausente_nao_vira_confirmacao",
+  "arquivo": "research/liquor_stx6/scripts/estrutura.py",
+  "de": "    if faltam:\n",
+  "para": "    if len(faltam) == 1:\n",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_primeira_coluna_de_desfecho_levanta",
+  "arquivo": "research/liquor_stx6/scripts/estrutura.py",
+  "de": "    if nome_id not in IDENTIFICACAO:\n        raise CegueiraViolada(",
+  "para": "    permitidas.setdefault(nome_id, 0)\n    if not nome_id:\n        raise CegueiraViolada(",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_anexo_trocado_interrompe_mesmo_sem_asserts",
+  "arquivo": "research/liquor_stx6/scripts/estrutura.py",
+  "de": "if hashlib.sha256(bruto).hexdigest() != fonte[\"sha256\"]:",
+  "para": "assert hashlib.sha256(bruto).hexdigest() == fonte[\"sha256\"]\n        if False:",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_nenhum_valor_de_desfecho_sai_na_estrutura",
+  "arquivo": "research/liquor_stx6/scripts/estrutura.py",
+  "de": "        ident = t(r[0])\n",
+  "para": "        ident = t(r[0]); print(r[4:5])\n",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_nenhum_valor_de_desfecho_sai_na_estrutura",
+  "arquivo": "research/liquor_stx6/scripts/estrutura.py",
+  "de": "for nome, i in col.items() if nome in IDENTIFICACAO}",
+  "para": "for nome, i in col.items()}",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_pedir_uma_coluna_de_desfecho_levanta",
+  "arquivo": "research/liquor_stx6/scripts/estrutura.py",
+  "de": "\"p-value\", \"q-valueb\"}",
+  "para": "\"p-value\"}",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_as_fontes_tem_sha256_e_nada_grande_versionado",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "`07c7d8db…`",
+  "para": "`e01fa7ae…`",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/liquor_stx6/CONGELAMENTO.md",
+  "de": "e **depois** de 12 células de desfecho de três outras proteínas\n(4E-BP1, 5'-NT e AARSD1, em `CJD vs CTRL`) terem sido impressas por acidente em 31/12/2026",
+  "para": "e sem que desfecho algum tivesse sido visto\n(4E-BP1, 5'-NT e AARSD1 inclusive)",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_os_exemplos_numericos_da_prosa_sao_recalculados",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "em todo `t_obs` entre 0,843 e 1,654",
+  "para": "em todo `t_obs` entre 1,654 e 0,843",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_o_poder_bate_por_simulacao_e_o_texto_cita_o_numero_impresso",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "um nulo aqui **não exclui** um",
+  "para": "um nulo aqui **exclui** um",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_as_clausulas_de_decisao_do_plano_estao_inteiras",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "- **Comparação:** `CJD vs CTRL` — **126 contra 42**.",
+  "para": "- **Comparação:** `VV2 vs CTRL` — **42 contra 42**.",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_as_clausulas_de_decisao_do_plano_estao_inteiras",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "O log2FC bruto\n  entra como secundário, nunca como primário.",
+  "para": "O log2FC bruto\n  entra como primário se for mais claro.",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_as_clausulas_de_decisao_do_plano_estao_inteiras",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "primeiro os três controles positivos, depois a\n   distribuição dos 797, depois a sintaxina-16,",
+  "para": "primeiro a sintaxina-16, depois a\n   distribuição dos 797, depois os três controles positivos,",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_o_inv_confere_a_estrutura_dos_anexos",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "proteínas; a sintaxina-6 **não** está nela",
+  "para": "proteínas; a sintaxina-6 está nela",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_o_veredito_positivo_exige_as_tres_condicoes_do_plano",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "    if not controle_positivo:\n",
+  "para": "    if not controle_positivo and t_obs > 0:\n",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_o_mde_bate_com_a_t_nao_central_do_scipy",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "PODER_ALVO = 0.80",
+  "para": "PODER_ALVO = 0.70",
+  "reprovava": true
+ },
+ {
+  "guarda": "test_as_clausulas_de_decisao_do_plano_estao_inteiras",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "calculado aqui é uma **cota inferior** de `|d|`",
+  "para": "calculado aqui é uma **cota superior** de `|d|`",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_as_clausulas_de_decisao_do_plano_estao_inteiras",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "**0,445 DP se `R2g = 0`, e mais que isso se `R2g > 0`**",
+  "para": "**0,445 DP se `R2g = 0`, e menos que isso se `R2g > 0`**",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_as_clausulas_de_decisao_do_plano_estao_inteiras",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "**Não** autoriza \"o efeito é menor que 0,445 DP\"",
+  "para": "Autoriza também \"o efeito é menor que 0,445 DP\"",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_as_fontes_tem_sha256_e_nada_grande_versionado",
+  "arquivo": "research/liquor_stx6/dados/FONTES.tsv",
+  "de": "anexo3_painel\t40478_2025_2168_MOESM3_ESM.xlsx",
+  "para": "anexo3_painel\t40478_2025_2168_MOESM4_ESM.xlsx",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_a_escada_repete_o_selo_e_nao_traz_medida_sem_codigo",
+  "arquivo": "research/programa/ESCADA.md",
+  "de": "`6e0090ea31f3",
+  "para": "`e5e5992bcdbb",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_escada_repete_o_selo_e_nao_traz_medida_sem_codigo",
+  "arquivo": "research/programa/ESCADA.md",
+  "de": "pareceu variar várias vezes\nde uma coorte para outra",
+  "para": "varia 8,1 vezes\nde uma coorte para outra",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/programa/ESCADA.md",
+  "de": "**Cegueira da Camada A: parcial, com exposição declarada.**",
+  "para": "**Cegueira**: intacta.",
+  "reprovava": null
+ }
+]

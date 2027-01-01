@@ -1,0 +1,16 @@
+{
+  "o_que_e": "todo número decimal da prosa do PRE_REGISTRO conferido contra o que o código deste braço calcula; não diz que o número está certo, diz que tem origem",
+  "decimais_no_plano": 58,
+  "isentos_declarados": {
+    "0,05": "nível de significância declarado, não um resultado",
+    "0,01": "rótulo de P nos exemplos de conversão",
+    "0,001": "rótulo de P nos exemplos de conversão",
+    "1,1": "mediana publicada por Mammana 2025 (atraso início→punção no MM(V)1)",
+    "8,0": "mediana publicada por Mammana 2025 (atraso início→punção no MV2K)",
+    "4,2": "versão do OlinkAnalyze usada pelos autores",
+    "0,80": "poder-alvo declarado",
+    "0,20": "valor ilustrativo de R2g, escolhido e declarado",
+    "0,10": "valor ilustrativo de R2g, escolhido e declarado"
+  },
+  "sem_origem": []
+}

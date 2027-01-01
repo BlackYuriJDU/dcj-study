@@ -789,3 +789,1110 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 `::test_a_faixa_de_p_esta_na_tabela_do_programa`, `::test_ic_da_or_estratificada_contem_o_nulo`,
 `::test_o_curso_da_doenca_no_camundongo_entra_com_numero` e
 `::test_bloqueios_da_camada_b_conferidos_na_fonte`.
+
+## Do quinquagésimo quarto erro em diante: a exposição que o plano negava, e guardas que não mordiam (01/01/2027)
+
+Achados antes do merge do PR #111: o 54 por auditoria do registro da sessão que baixou os anexos; os
+erros E1 a E8 (55 a 58 e 74 a 77) pelo CodeRabbit no commit `9bf3199`; os 59 a 73 plantando mutações nos
+próprios guardas; os 78 a 80 pelo CodeRabbit em `aba4012`; os 81 a 88, 89 a 93, 94 e 95, e 97 a 105 pelo
+revisor de modelos, em `d9415a3`, `07d5995`, `1475487`, `983a0a7` e `c182d0a`; o 96 ao reler as
+frases que o conserto do 95 obrigou a aprovar; os 106 a 122 por um revisor sem contexto, em `54d26f8`. **Os 108 a
+122 estão abertos.**
+
+### 54. O plano dizia que nenhuma célula de desfecho tinha sido lida. Doze tinham
+
+Em 31/12/2026, às 06:02 UTC, um script de rascunho nunca versionado (`inv_estrutura.py`), cujo
+docstring prometia não imprimir célula numérica, imprimiu as seis primeiras linhas do MOESM4. Três são
+de dado: **4E-BP1, 5'-NT e AARSD1**, em `CJD vs CTRL`, a comparação primária, com log2FC, beta, P e Q.
+A primeira redação do plano foi commitada cerca de onze horas depois, e ela e as onze seguintes
+declaravam, no §2, não ter lido "nenhuma célula de log2FC, beta, P ou Q, de nenhuma proteína".
+
+- **Onde a afirmação falsa estava:** `PRE_REGISTRO.md`, `CONGELAMENTO.md`, a descrição do PR #111 e,
+  **já na `main`**, `ARTE_PREVIA.md` (§3 e §5.1) e `CHANGELOG.md`. Um teste (`test_programa.py`) exigia
+  a frase falsa. A entrada "Seis erros do PR da Camada A", mais abaixo neste arquivo, também a repete;
+  fica como foi escrita, com a correção aqui.
+- **O que não foi exposto:** a sintaxina-6, a sintaxina-16, NEFL, MAPT e ENO2, e nenhuma das outras
+  seis comparações. Nenhum número do plano depende dos 12 valores: `poder.py` só recebe tamanhos de
+  grupo. Não dá para provar que não influenciaram os limiares escolhidos por juízo depois deles.
+- **O que a auditoria não cobre:** o registro interno de um subagente daquela sessão. A auditoria leu a
+  saída com os decimais mascarados, mas os sinais de log2FC e beta das três proteínas ficaram visíveis.
+- **O que muda:** o braço deixa de se declarar cego e passa a declarar **exposição parcial**, decisão do
+  responsável pelo projeto em 01/01/2027. A correção veio antes de qualquer valor da sintaxina-6 ou dos
+  controles ser lido, e **não** antes de qualquer dado de desfecho.
+- **A lição:** a ordem dos commits não prova cegueira, porque o que vazou nunca entrou num commit.
+- **Junto, na mesma seção do `ARTE_PREVIA.md`:** o anexo 7 tem **80** proteínas, e não 82; o 82 contava o
+  título e o cabeçalho da planilha.
+
+Protegido por `tests/test_liquor_stx6.py::test_a_exposicao_parcial_esta_declarada_em_todas_as_copias`.
+Décima terceira redação congelada, sha256 `6e0090ea31f3f4ba4e08e071409ae63bdd7bfe41e0034edaa8b69d5f7b11b131`.
+
+### 55. (E1) O guarda do TOST não distinguia a regra certa da errada
+
+`test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto` apagava os parênteses antes de casar o texto, e
+`abs(t_obs + t_crit) < limiar` (errada: aprova efeito grande na direção contrária) virava a mesma string
+que `abs(t_obs) + t_crit < limiar` (certa). Plantada com `abs(` no `poder.json`, no docstring do
+`poder.py` ou no §10 do plano, a regra errada passava verde; com barras (`|t_obs + t_crit|`), era pega. Era a quinta versão do guarda por grafia, e cada uma fechou um furo abrindo
+outro.
+
+Agora nenhuma grafia é comparada com grafia. Cada comparação, no código e na prosa, vira árvore (`ast`) e
+é avaliada numa grade de `t_obs` que contém a fronteira: o que se confere é a tabela-verdade, e fórmula
+ilegível reprova em vez de ser pulada. As duas decisões de `poder.py` são conferidas ainda por
+comportamento contra `statsmodels.stats.weightstats.ttost_ind`, em amostras com os mesmos graus de
+liberdade, e na igualdade exata, que separa `<` de `<=`. Nove regras erradas ficam plantadas como teste
+permanente, em três grafias cada, e três grafias equivalentes têm de passar.
+
+### 56. (E2) As duas pontas do IC90 estavam trocadas na tabela que diz de onde cada número vem
+
+`PROSA_LIGADA` declarava `1,49` como `(-10 - t_crit) * fator(0)`, que vale −2,08, e `2,08` como
+`(-10 + t_crit) * fator(0)`, que vale −1,49. O plano estava certo; a tabela de origens, não, e nada a
+conferia porque a origem era uma frase. Agora todo número calculável da prosa traz a **expressão**, e é
+ela que o teste avalia (15 números; antes, 4). Um segundo teste recalcula ponta a ponta, e na ordem,
+cada IC90 escrito entre colchetes no plano e no `poder.py`.
+
+### 57. (E6) Uma origem grosseira validava um número mais preciso
+
+`numeros_sem_origem.py` aceitava qualquer valor a menos de `5e-4` do escrito: `0,4454 DP` passava com a
+origem `0,445`. Agora a comparação é entre **grafias**, na precisão em que o número foi escrito, e os
+valores conhecidos não são mais arredondados antes. Com a régua certa, o plano continua sem órfão.
+
+### 58. (E7) A citação do braço de proteína aceitava o intervalo invertido
+
+O guarda do erro 53 só perguntava se as quatro strings existiam no artefato e no plano, e
+`IC +0,1668 a +0,0759` contém as mesmas quatro. Agora beta, limites e PP.H4 vêm dos campos nomeados de
+`resumo.json` (`liquor_STX6`), a frase inteira é casada na ordem, e o intervalo invertido, o ponto
+trocado por um limite, o campo trocado e o sinal trocado ficam plantados como mutações permanentes.
+
+### 59 a 73. Guardas que passavam com um erro plausível dentro
+
+`research/liquor_stx6/scripts/mutacoes.py` planta, numa cópia do repositório, um ou mais erros plausíveis
+por guarda e roda só o guarda que devia pegá-los. Na primeira rodada, 15 das 67 mutações passaram verdes,
+em 12 guardas (erros 59 a 70); uma segunda leva de 13, plantada depois dos consertos, achou
+mais nove furos (71 a 73). Nenhum corresponde a um erro que estivesse publicado: são furos de proteção. A tabela
+completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTACOES.md), com o que a suíte
+de antes desta sessão deixava passar.
+
+- **59. Lista no artefato** (`test_as_duas_copias_concordam_sobre_o_artefato`). O §2 podia dizer que a
+  lista dos 797 **está** no artefato, porque bastava uma frase certa em outro lugar.
+- **60. Número da redação** (`test_o_plano_nao_declara_o_proprio_numero_de_redacao`). "A 13ª redação",
+  em algarismo, escapava: só o ordinal por extenso era proibido. Agora o número sai da contagem de linhas
+  do `CONGELAMENTO.md`, e o ordinal por extenso tem de concordar com ela.
+- **61. Tabela do MDE** (`test_o_mde_bate_com_a_t_nao_central_do_scipy`). As colunas uni e bilateral do
+  Bonferroni podiam trocar de lugar numa linha. Agora a linha inteira é casada.
+- **62. Poder pela t** (`test_o_poder_bate_por_simulacao_e_o_texto_cita_o_numero_impresso`). Trocar a t
+  não central pela normal cabia na tolerância da simulação. Agora o `nct` do scipy confere na precisão
+  publicada.
+- **63. Poder sob `R2g`** (`test_a_inflacao_desconhecida_esta_declarada_no_plano`). Só o 71,9% era
+  conferido; 44,2% e 63,9% podiam trocar de linha, e a frase do `poder.json` tinha cinco números escritos
+  à mão. Agora a linha é casada e a frase é montada pelo código.
+- **64. Invariância do TOST** (`test_o_veredito_de_equivalencia_e_invariante_ao_fator_desconhecido`). O
+  teste multiplicava e dividia pelo mesmo fator dentro dele mesmo, então passava com qualquer margem.
+  Agora compara o IC90 e a margem do script, em DP, com o veredito invariante, para seis valores de `R2g`.
+- **65. Estado positivo no código** (`test_o_veredito_positivo_exige_as_tres_condicoes_do_plano`). O corte
+  de percentil 90 podia cair para 80, e o controle positivo **não conferido** podia valer como aprovado.
+- **66. Estado positivo no plano** (`test_o_veredito_tem_tres_estados_e_uma_regra_de_parada`). O §10 podia
+  trazer percentil 80 sem reprovar: só os nomes dos estados eram conferidos, não as condições.
+- **67. Linguagem causal** (`test_um_desfecho_primario_com_direcao_e_alfa_declarados`). "Demonstra
+  causalidade" passava: a lista tinha três verbos. Tem onze agora, e continua sendo uma lista; frase causal
+  escrita de outro jeito depende de leitura humana.
+- **68. Controles positivos** (`test_os_controles_estao_declarados_antes`). O UniProt de NEFL e MAPT podia
+  trocar entre si, e o critério podia virar "duas das três".
+- **69. Causa da falha do controle** (`test_nenhuma_copia_atribui_causa_a_falha_do_controle_positivo`). A
+  atribuição voltava com outras palavras ("porque a extração está errada").
+- **70. Selo dos ensaios** (`test_uma_troca_de_ensaio_muda_o_selo`). Um selo de conjunto, cego a ensaio
+  duplicado, passava. O docstring também dava o motivo errado para usar lista.
+- **71. Cláusulas de decisão** (sete furos). A comparação primária, o papel do log2FC, a cota de `|d|`, a
+  margem, o que um "passa" autoriza e a ordem de leitura podiam dizer o contrário com as mesmas palavras, e a
+  faixa de `t_obs` do §5 podia vir invertida. As frases que decidem algo na execução são agora exigidas
+  inteiras (`test_as_clausulas_de_decisao_do_plano_estao_inteiras`), e a faixa é recalculada.
+- **72. Declaração de exposição** (o guarda do próprio erro 54). Uma cópia podia deixar de declarar as 12
+  células com palavras que a lista de negações não previa. Agora cada cópia tem de afirmar.
+- **73. Fontes** (`test_as_fontes_tem_sha256_e_nada_grande_versionado`). Chave, arquivo, URL e sha256 de
+  cada anexo não eram ligados entre si: o de um podia estar na linha de outro.
+
+### 74. (E3) A `ESCADA.md` apagava a superdeclaração do plano que resumia
+
+Dizia que a cegueira estava "intacta" e que "nenhum `.xlsx` de desfecho" tinha sido aberto. O próprio plano
+já declarava a leitura das 80 proteínas do MOESM7, e o erro 54 mostrou que o MOESM4, a tabela de desfecho,
+também foi aberto. O §2 repete agora o limite exato, e o guarda do erro 54 passa a cobrir o arquivo.
+
+### 75. (E4) "Não é unidade válida" era falso
+
+A `ESCADA.md` dizia que o desvio-padrão "não é unidade válida de uma grandeza cuja média menos um desvio
+encosta no zero". Uma exponencial tem exatamente essa propriedade e um desvio-padrão perfeitamente válido. A
+conclusão (não ancorar a escala num DP só) fica, com o argumento que a sustenta: o DP varia entre coortes.
+
+### 76. (E5) Uma tabela de medidas sem código versionado
+
+O §4 da `ESCADA.md` trazia desvios-padrão, IQR, medianas e razões por coorte medidos por scripts que ficaram
+no rascunho de uma sessão, além de uma nota de mérito sem origem para cada achado. A regra do `CLAUDE.md`
+("cada número em texto tem de ser recalculado por código e protegido por teste") vale também em
+`research/programa/`. Os números saíram; fica a conclusão qualitativa, marcada "a recalcular no início do
+PR E". Saíram também, pelo mesmo motivo, a contagem de publicações do atlas e o tamanho de um arquivo.
+
+### 77. (E8) Um caminho que só existia num contêiner
+
+O "como retomar" da `ESCADA.md` mandava entrar em `/home/user/dcj-study`. Agora manda entrar no próprio
+checkout.
+
+### 78. O guarda novo do TOST (erro 55) não lia o que liga as duas caudas
+
+Conferia que as duas caudas estavam escritas, mas não se por "e" ou por "ou":
+`(t_obs + t_crit < limiar) or (t_obs - t_crit > -limiar)` passava, e aceita `t_obs = −10` como equivalência.
+O guarda anterior pegava essa grafia, então foi um furo que eu abri ao fechar outro. Achado pelo CodeRabbit.
+Agora equivalência exige conjunção e exclusão exige disjunção.
+
+### 79. O resumo do congelamento ainda declarava de menos
+
+O `CONGELAMENTO.md` dizia que, fora as 12 células, "o resto do que foi lido é estrutura", omitindo a lista de
+candidatas do MOESM7, que o próprio plano chama de informação derivada dos resultados. E dizia que a ordem
+dos commits "prova que o plano é anterior à análise": ela prova só a ordem do que foi versionado. Achado
+pelo CodeRabbit.
+
+### 80. A coluna "antes" da tabela de mutações errava de dois jeitos
+
+Casava os resultados pela posição: reordenar a lista trocaria os rótulos sem nada falhar. E marcava como
+"não se aplica" três linhas que dava para medir, com uma legenda que não explicava por quê. Agora cada
+resultado leva a identidade da mutação, e as três são medidas. Achado pelo CodeRabbit.
+
+### 81. Duas cópias públicas do mesmo desenho com números diferentes
+
+O `PROGRAMA.md` ainda publicava os efeitos mínimos e o poder pela aproximação **normal** (0,44 e 0,86 DP no
+primário; 1,06 nos subtipos; poder 0,52 para 0,3 DP), que o erro dos quantis já tinha derrubado no plano
+(0,445, 0,885 e 1,113; 51%). `tests/test_programa.py` exigia os valores velhos, então as duas suítes ficavam
+verdes juntas. Agora o programa **lê** o artefato do plano, e o teste confere pela t não central. Achado de
+severidade alta do revisor de modelos, apontado pelos dois.
+
+### 82. "797 proteínas" fora do plano
+
+O plano já distinguia 797 **ensaios** de 796 **proteínas** (a NPPB tem dois). O `PROGRAMA.md`, a
+`ARTE_PREVIA.md`, o artefato do programa e o `CHANGELOG.md` continuavam chamando ensaio de proteína. Achado
+do revisor de modelos.
+
+### 83. O guarda contra transcrever desfecho liberava "P = 0,05"
+
+O teste que impede o §2 de repetir um valor visto por acidente apagava `0,05` antes de procurar, e só
+procurava decimais de duas casas. "Uma célula tinha P = 0,05" ou "beta 1,2" passava. Agora só um conjunto
+literal de números pode aparecer ali, e a direção escrita em palavra também reprova. Achado do revisor de
+modelos.
+
+### 84. Anexo ausente virava confirmação
+
+Se o `FONTES.tsv` perdesse o painel e o diferencial, `estrutura.py` comparava `None` com `None` e gravava que
+os dois conjuntos coincidem. Agora a falta de um anexo interrompe. O artefato publicado não muda: os três
+anexos estavam lá e o teste confere as contagens. Achado do revisor de modelos.
+
+### 85. Uma entrada deste arquivo confundia dois limiares
+
+A entrada "Não procede: a regra de exclusão em DP" dava 2,4968 (o do TOST invariante) como limiar da
+exclusão em DP, que é 2,4976. A correção está anotada lá, sem apagar o texto. Achado do revisor de modelos.
+
+### 86. "Quatro rotas" e cinco na lista
+
+O Passo 2 da `ESCADA.md` anunciava quatro rotas e enumerava cinco (bruta, logística, Mantel-Haenszel, exato
+condicional e Firth). Achado do revisor de modelos.
+
+### 87. "Nenhum valor dela foi lido", sem dizer de quem
+
+No `PROGRAMA.md` a frase se referia à sintaxina-6, mas lia-se como "da tabela", que é falso desde o erro 54; e
+um teste a exigia, com o comentário "Camada A continua cega". A frase agora nomeia a proteína. Achado do
+revisor de modelos.
+
+### 88. A coluna "antes" não conferia se a suíte antiga passava sem erro
+
+`mutacoes.py --antes` atribuía cada reprovação ao erro plantado sem confirmar que a suíte de `d3bccf7` passava
+sem ele. Ela passa (eu tinha conferido à mão, fora do script); agora o script confere e se recusa a seguir
+se não passar. Apontado no resumo do revisor de modelos.
+
+### 89. O varredor do TOST pulava a regra escrita pela metade
+
+O guarda que lê as fórmulas do plano só olhava comparações com `t_obs` **e** `t_crit`. `|t_obs| < 2,4968`, que
+declararia equivalência para `t_obs = 2`, passava desde que a regra certa estivesse em outro lugar; também
+`||t_obs + t_crit|| < 2,4968` e `|t| + t_crit < 2,4968`. As cópias estavam certas; o furo era no guarda. Agora
+toda comparação com um dos dois nomes é lida, ou reprova. Achado do revisor de modelos em `07d5995`, um
+de severidade alta e um baixa.
+
+### 90. Duas garantias do INV com exceção não dita
+
+(a) O sha256 de cada anexo era conferido por `assert`, que `python -O` apaga: um anexo trocado geraria um
+artefato com cara de certo. (b) A primeira coluna da planilha era projetada como identificador sem passar
+pela lista de colunas permitidas. Nos três anexos ela é de identificação, e o INV publicado foi rodado sem
+`-O`, então o artefato não muda; mas a garantia estava escrita sem a exceção. Agora as duas situações
+interrompem. Achados do revisor de modelos em `07d5995`.
+
+### 91. Duas cópias da exposição omitiam a lista do MOESM7
+
+O plano, o `CONGELAMENTO.md` e a `ESCADA.md` declaram que a identificação das 80 proteínas candidatas do
+MOESM7 foi lida de propósito, e que a ausência da sintaxina-6 ali é informação derivada dos resultados. A
+`ARTE_PREVIA.md` citava a lista só como estrutura, e o `PROGRAMA.md` não a citava: a mesma omissão do erro
+79, em outras duas cópias. O teste agora exige a declaração nas cinco. Junto, a `ARTE_PREVIA.md` ainda trazia
+"nenhum valor dela foi lido", a frase do erro 87, a respeito da sintaxina-16; agora a nomeia. Achado do
+revisor de modelos em `07d5995`; o `PROGRAMA.md` apareceu ao estender o guarda. A primeira versão do guarda
+passava com a declaração apagada, e a tabela de mutações a pegou antes do push.
+
+### 92. A tabela de mutações escondia o erro plantado
+
+Na linha do sha256 o erro é um espaço duplicado, que o gerador apagava: "trecho certo" e "erro plantado" saíam
+iguais. Agora o espaço repetido aparece como "␣", o corte das linhas longas é feito em volta da diferença, e o
+gerador se recusa a escrever duas células iguais. Achado do revisor de modelos em `07d5995`.
+
+### 93. Dois registros desta revisão estavam imprecisos
+
+A introdução deste bloco dava como achados pelo próprio autor os erros 78 a 88, que são dos revisores; e a linha
+do erro 87 no `REVISAO.md` não dizia que a frase era a do `PROGRAMA.md`. Os dois foram corrigidos no lugar, e
+esta entrada guarda o que diziam. Achados do revisor de modelos em `07d5995`.
+
+### 94. O varredor do TOST ainda pulava fórmula com operador desconhecido
+
+O conserto do erro 89 não fechou a classe: `(t_obs + t_crit) × fator(0) < 0,445` e `max(t_obs, 0) < 2,4968`
+quebravam a leitura antes do sinal e passavam. Em vez de ensinar mais dois símbolos ao varredor, a conta agora é
+fechada pelo outro lado: todo sinal de comparação perto de `t_obs` ou `t_crit` tem de ter sido lido, ou o
+guarda reprova. Limite que continua: regra escrita só em palavras não é fórmula, e contra ela o que protege o
+plano é o sha256. Achado dos dois modelos em `1475487`, severidade alta.
+
+### 95. O guarda da exposição era uma lista de grafias proibidas
+
+"O braço continua cego", "a cegueira permanece intacta", "nenhuma célula de desfecho foi vista" e "o log2FC cai"
+passavam: a cada revisão faltava uma grafia (erros 54, 72, 83, 87 e 91). O guarda foi invertido. Toda frase das
+cinco cópias que fale de cegueira, ou de ver, ler ou abrir algo, e o parágrafo do acidente inteiro, têm de estar,
+palavra por palavra, em `research/liquor_stx6/dados/frases_de_exposicao.json`; frase nova ou sumida reprova até
+alguém reler e aprovar. Achado dos dois modelos em `1475487`. A tabela de mutações pegou um furo na primeira
+versão do conserto, antes do push: "Não foram abertos;", de sujeito oculto.
+
+### 96. Três frases antigas ainda diziam que os anexos não tinham sido abertos
+
+Achadas ao reler, para aprovar, cada frase da lista do erro 95. A `ARTE_PREVIA.md` dizia "**Não lido:** os anexos
+`.xlsx` de Mammana 2025" e, no cabeçalho, "rodado antes de qualquer dado de análise ser lido"; o `CHANGELOG.md`,
+que "nenhum anexo `.xlsx` foi aberto". Foram escritas às 05:58 UTC de 31/12/2026 (`b4d7fca`) e valiam; às 06:02 os
+anexos foram abertos, e ninguém voltou a elas. Pior: a segunda passada (§5), commitada às 06:23 (`ec80384`),
+entrou sob o mesmo cabeçalho. As três foram corrigidas com a data, e estavam na `main` desde o PR #110.
+
+### 97. "Nenhuma cópia atribui causa" só olhava o plano
+
+O teste com esse nome lia apenas o `PRE_REGISTRO.md`. Agora lê as cinco cópias; nenhuma trazia a atribuição.
+Achado do revisor de modelos em `983a0a7`.
+
+### 98. A lista aprovada do erro 95 ainda dependia de um vocabulário
+
+"Nenhuma célula de desfecho foi extraída" passava, porque "extraída" não estava entre os verbos que levavam uma
+frase à lista. Acrescentar o verbo só adiaria o próximo. A garantia agora é a mesma do plano: um sha256 por
+cópia, em `dados/frases_de_exposicao.json`. Qualquer mudança em uma das cinco reprova até alguém reler contra o
+§2 e rodar `scripts/exposicao.py --aprova`. O preço é esse passo a mais a cada edição; e o selo prova que o
+texto é o aprovado, não que quem aprovou leu com atenção. Achado do revisor de modelos em `983a0a7`.
+
+### 99. A coluna "antes" aceitava qualquer pasta
+
+`mutacoes.py --antes DIR` media a pasta que recebesse, e a tabela dizia `d3bccf7` do mesmo jeito. As medições
+publicadas vieram mesmo desse commit, com uma linha de cache acrescentada para ir mais rápido, que não estava
+dita. Agora o script extrai o commit do git sozinho e declara essa linha. Achado do revisor de modelos em
+`983a0a7`.
+
+### 100. O varredor do TOST jogava fora parte da fórmula
+
+`|t_obs| + t_crit < limiar_tost(0,05, 2, 164)`, que é o limiar **bilateral**, era lida como a regra congelada,
+porque os argumentos eram apagados. Testando variantes, a falha era maior: `… < limiar / 2`, `… < 2,4968 ÷ 2` e
+`√|t_obs| + …` também passavam, porque o que sobrava da fórmula era descartado. De 11 formas erradas, 8
+passavam. Agora só duas chamadas com argumento são aceitas, e qualquer sobra que não seja pontuação reprova.
+Nenhuma cópia trazia regra errada. Achado do revisor de modelos em `c182d0a`.
+
+### 101. A atribuição causal era procurada por seis conectivos
+
+"A falha deve-se à extração" e "a extração errada explica a parada" passavam. Agora o guarda fecha pelo objeto:
+nas cinco cópias, só as três frases aprovadas do plano podem falar da extração ou do sinal do beta. Achado do
+revisor de modelos em `c182d0a`.
+
+### 102. O selo da exposição não alcançava o `CHANGELOG.md`
+
+O erro 96 achou ali uma das frases falsas, e o selo do erro 98 cobria só as cinco cópias. Agora cobre também as
+entradas do `CHANGELOG.md` que falam deste dado. Não cobre o arquivo inteiro, que muda em todo PR: uma entrada
+que não cite a camada, o artigo, os anexos nem o desfecho fica de fora. Achado do revisor de modelos em `c182d0a`.
+
+### 103. "Impossível publicar um número solto" era promessa demais
+
+O guarda da prosa só via decimal com vírgula: "o efeito foi 2" e "p = 0.04" entravam sem origem, e um decimal já
+declarado podia ser repetido com outro papel. Agora todo número da prosa está num inventário com a contagem
+(`dados/numeros_da_prosa.json`), e o comentário diz o que isso vale: pega número novo ou repetido, não diz se
+está certo. Achado do revisor de modelos em `c182d0a`.
+
+### 104. Um comando com caminho que não existe
+
+A `ESCADA.md` mandava rodar `liquor_stx6/scripts/exposicao.py --aprova`, que falha a partir da raiz. Corrigido, e
+um teste confere que todo comando escrito nas cópias aponta para um arquivo que existe. Achado do revisor de
+modelos em `c182d0a`.
+
+### 105. O registro da revisão omitia a primeira rodada
+
+O `REVISAO.md` listava o CodeRabbit só em `aba4012`, e deixava fora a rodada em `9bf3199`, que achou os oito erros
+E1 a E8. Entrou na tabela. Achado do revisor de modelos em `c182d0a`.
+
+### 106. A parada do controle positivo não parava com um booleano do numpy
+
+`veredito()` testava `controle_positivo is False`. Com `np.False_`, que é o que `(beta > 0).all()` devolve, a
+função ignorava a reprovação e lia o desfecho: `t_obs = −2` saía "efeito na direcao contraria". Sem controle
+nenhum ela também lia, contra o §8. Agora `np.False_` para o braço e qualquer coisa que não seja verdadeiro ou
+falso levanta. O plano não mudou; o código é que não o cumpria. Achado do revisor sem contexto em `54d26f8`.
+
+### 107. Cinco contas erradas passavam pelos testes do veredito
+
+Os testes usavam `t_obs` longe dos cortes. Trocar o `t` unilateral pelo bilateral nos estados positivo e contrário,
+usar IC95 ou IC80 na margem fixa, ou elevar a inflação ao quadrado em `d_de_p` não reprovava nada que testasse a
+conta. As contas publicadas estavam certas. Agora cada decisão é testada a 0,001 do corte, calculado pelo scipy, e
+`d_de_p` por igualdade. Achado do revisor sem contexto em `54d26f8`.
+
+### 108. "Equivalência excluída, com certeza" promete demais
+
+A desigualdade do §5 prova que o TOST contra 0,445 DP não passa para nenhum `R2g`. Não prova que o efeito seja
+grande: com efeito verdadeiro zero ela dispara em 40,0% das vezes. A revisão anterior já tinha apontado a palavra,
+e eu a mantive porque o §5 a define; estava errado. O certo é "não demonstrável".
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 109. O §2 não diz que as 12 células informam o painel inteiro
+
+Com a correção de Benjamini-Hochberg, um par (P, Q) limita a fração das 797 com q < 0,05. Em 2.000 simulações
+com dados sintéticos, o limite valeu em todas. Três pares foram vistos antes de a regra dos 30% ser escolhida, e o
+§2 não diz isso. Nenhuma conta foi feita com os pares vistos.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 110. A regra dos 30% não tem estado no veredito
+
+O §8 manda ler só o percentil se mais de 30% do painel tiver q < 0,05. O §10 e o código ignoram isso: `t_obs = 0,5`
+com percentil 92 sai "limite estreito" nos dois casos.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 111. O percentil só filtra a direção prevista
+
+`t_obs = 5` com percentil 89 sai "indeterminado", e a diferença demonstrada some. `t_obs = −2` com percentil 60 sai
+"efeito na direção contrária", mesmo que o painel todo tenha caído.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 112. O controle da sintaxina-16 não define "subir"
+
+Com o mesmo efeito verdadeiro de 0,3 DP nas duas e independência, "a 6 sobe e a 16 não" ocorre em 25% das vezes.
+Chamar isso de especificidade é comparar significâncias, não efeitos.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 113. O controle positivo tem ordem, parada e percentil ambíguos
+
+O §11 manda ler os controles antes da distribuição, mas o critério é o decil dos 797. Os §8 e §10 dizem que o braço
+para e também que se investiga, sem dizer se ele volta. E no posto 80 o percentil é 90,09 ou 89,96, conforme a
+definição, que não está escrita.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 114. A frase obrigatória do §6 pode sair falsa
+
+"Um nulo aqui não exclui 0,2 ou 0,3 DP", qualquer que seja o resultado. Com `t_obs = −1` o IC90 vai até 0,117 DP e
+exclui os dois na direção prevista.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 115. O intervalo do desfecho primário não tem regra
+
+O §1 promete "de quanto, com intervalo", e nenhuma seção fixa nível, unidade ou fórmula. Em NPX ele é executável:
+o erro-padrão é `|beta| / t_obs`.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 116. O §5 diz que falta o erro-padrão, e o que falta é outra coisa
+
+O erro-padrão em NPX sai de beta e P. O que não é publicado é o desvio-padrão residual, ou o `R2g`.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 117. O §2 se contradiz sobre o que pode vir da exposição
+
+Diz que nenhum número do plano vem das 12 células e, logo depois, que não dá para provar isso para 90% e 30%. Também
+não diz se a sintaxina-16 e os controles positivos estavam entre as 80 proteínas lidas do MOESM7.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 118. Premissas do P publicado que o plano não declara
+
+Que o P é bilateral e do modelo ajustado, que cada comparação tem modelo próprio (164 graus de liberdade) e que as
+variâncias são iguais.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 119. "Indeterminado é o desfecho mais provável" não tem conta
+
+Com efeito verdadeiro zero e controle aprovado, "limite estreito" ocorre em 59,9% das vezes.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 120. Os casos são 42 por subtipo por desenho
+
+O contraste primário é a média de uma mistura montada pelo estudo, não a da população com sCJD, e isso não está dito.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 121. Secundários sem regra
+
+Falta dizer o que fazer se o log2FC bruto discordar do beta, e qual o papel e a correção das outras 6 comparações.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 122. O começo da faixa do §5 está arredondado para o lado errado
+
+Em 0,843 a desigualdade ainda não vale: o corte é 0,84336. O certo é 0,844.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
+
+O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio
+comentário dele. Em vez de esperar, fiz a varredura que o erro 50 mostrou faltar: **todo número
+decimal da prosa do plano conferido contra o código e o artefato**. São 55; onze não tinham origem,
+dois por falso-positivo da varredura (sinal tipográfico e produto em vez de soma), e três eram reais.
+
+### 51. "Mais de 0,02 DP" era falso
+
+O §6 dizia que a aproximação normal "subestima o MDE em mais de 0,02 DP" na cauda de Bonferroni. A
+diferença real é **0,0191 DP** (0,833 pela normal contra 0,852 pelo t), que é **menos** de 0,02.
+Sobreafirmação por arredondamento para cima, do tipo que ninguém confere porque parece aproximação
+inocente. Agora o plano traz os três números e o teste recalcula a diferença.
+
+### 52. O `−8,35` do §10 vinha de cabeça
+
+Confere (`−10 + 1,6542 = −8,3458`), mas nenhum teste olhava para ele. Travado.
+
+### 53. A citação cruzada estava travada no braço de origem, não aqui
+
+O plano cita quatro números do braço de proteína — `+0,1214 DP` por alelo, IC `+0,0759` a `+0,1668`,
+PP.H4 `0,9795`. Eles estão protegidos por `tests/test_proteina_gal3st1.py`, **lá**. Aqui eram prosa:
+se aquele braço recalculasse, este texto ficaria desatualizado em silêncio. É o erro 50 atravessando
+diretórios. Agora um teste lê `proteina_gal3st1/resultados/resumo.json` e exige que os quatro ainda
+existam lá **e** apareçam aqui.
+
+### O que a varredura ensina
+
+Os guardas que eu vinha escrevendo protegiam os números que eu *sabia* que existiam. A varredura
+pergunta o contrário: quais números estão publicados sem que nada olhe para eles. Era a pergunta certa
+— achou um erro de conteúdo em dez minutos, depois de onze rodadas de revisão não o acharem. Ela fica
+como rotina deste braço, e o mesmo vale para qualquer relatório futuro: **a lista de números sem
+origem é um artefato, não um passo manual.**
+
+> **Cumprido no mesmo PR.** A varredura virou
+> `research/liquor_stx6/scripts/numeros_sem_origem.py`, com saída em
+> `resultados/numeros_sem_origem.json` — 58 decimais, 9 isenções **declaradas com o motivo de cada
+> uma** (níveis de significância, medianas publicadas por Mammana 2025, versão de software), zero sem
+> origem. O teste exige zero órfãos e, mais importante, **exige que a varredura morda**: planta um
+> número positivo, um negativo e um percentual e reprova se ela não os achar. Uma varredura que
+> devolve zero por estar quebrada é pior que nenhuma. A primeira versão dela, aliás, pulava números
+> com sinal negativo pelo lookbehind — o mesmo buraco do erro 41, agora na ferramenta que existe para
+> achar buracos.
+
+Décima segunda redação congelada, sha256 `e5e5992bcdbb74a6df6bce6475fa4214b294f681f01a65d008d71e82ebc6df06`.
+
+## Quinquagésimo erro: o exemplo contradizia os próprios números (01/01/2027)
+
+O erro 43 reescreveu a glosa da regra de exclusão e acrescentou um exemplo: "com `t_obs = 2` o IC90 é
+[0,062; 0,651] DP … e mesmo assim o intervalo cobre o zero". **0,062 é maior que zero.** O IC90 não
+cobre o zero, e os números que eu mesmo imprimi mostravam isso. A frase contradizia a própria tabela —
+dentro do parágrafo escrito para corrigir uma frase que contradizia a própria tabela. Repeti a mesma
+afirmação falsa no `CONGELAMENTO.md` e na resposta pública ao revisor.
+
+A tese continua certa e continua importante: excluir equivalência não é demonstrar efeito. Errei o
+`t_obs`. A faixa onde as duas coisas convivem é estreita e agora está calculada:
+
+- exclui equivalência: `t_obs ≥ 0,8434` (é onde `(t_obs + t_crit)·fator(0)` alcança 0,445)
+- cobre o zero: `t_obs < 1,6542` (é `t_crit`)
+
+`t_obs = 1,5` está na faixa: IC90 [−0,027; 0,562] DP, exclui equivalência **e** cobre o zero.
+`t_obs = 2` saiu dela. Corrigido nas duas cópias, com a faixa declarada.
+
+**A causa, que é a que importa.** O exemplo estava em prosa e não era calculado por código — a única
+regra do repositório que vale para todo número publicado (`docs/en/developers.md`). Eu conferi a
+*regra* por código e escrevi o *exemplo* de cabeça. Agora o par `t_obs → IC90` é recalculado a partir
+de `poder.py` e casado no texto por teste, que reprova se qualquer uma das pontas mudar, e que checa
+antes que o exemplo ainda ilustre o caso (`sup ≥ 0,445 > inf` e `inf < 0`).
+
+Este é o segundo erro da série achado **dentro da correção de outro erro** (o primeiro foi o 26). A
+lição é a mesma das onze rodadas e mais apertada: a prosa que explica um número é um número.
+
+Décima primeira redação congelada, sha256 `5bd61b8d3bc401133d3a64683e6db22166cd5c3ecc03defb6bda8ece7c700b66`.
+
+## Quadragésimo terceiro ao quadragésimo nono erro: a desigualdade prova a ponta (01/01/2027)
+
+Sete achados do CodeRabbit sobre a 9ª redação. Um é de conteúdo, três são guardas que eu tinha
+fechado **pela metade** na rodada anterior, e um é sobreafirmação minha numa entrada antiga.
+
+### 43. A glosa da regra de exclusão era falsa
+
+O §5 escrevia `(t_obs + t_crit)·fator(0) ≥ +0,445` com a glosa "(o IC90 inteiro acima da margem)".
+A desigualdade é **certa** e a glosa é **falsa**: ela prova que *uma ponta* do IC90 cruza a margem,
+e isso basta, porque o TOST exige o intervalo inteiro dentro de (−0,445, +0,445). Conferido: com
+`t_obs = 2` o IC90 é [0,062; 0,651] DP — a ponta superior passa de 0,445, logo equivalência está
+excluída, **e mesmo assim o intervalo cobre o zero**. Excluir equivalência não é demonstrar efeito, e
+a glosa dizia o contrário da tabela que ela própria explicava. Reescrita com a distinção explícita.
+
+### 44 a 46. Três guardas fechados pela metade na rodada anterior
+
+- **O varredor e os parênteses comuns.** Fechei a grafia de pipes escapados e deixei
+  `(t_obs + t_crit) < limiar_tost` passar, porque o `)` separa o `t_crit` do `<`. Agora os parênteses
+  de agrupamento somem antes de casar (`abs(` é preservado), e as seis grafias foram reconferidas.
+- **"não TEM apenas X".** O erro 42 tratou "apenas/só/somente" como afirmativos, mas o lookahead
+  olhava só a palavra logo depois do "não": com verbo no meio, "não tem apenas valor diagnóstico"
+  voltava a ser engolida. A proibição agora vale em toda a janela, e o autoteste injeta as seis
+  construções.
+- **O MDE e a sua linha de `R2g`.** O erro 40 passou a exigir o MDE no texto, mas por presença: trocar
+  0,469 e 0,497 entre as linhas de `R2g = 0,10` e `0,20` deixava as duas presentes e a suíte verde.
+  Agora casa a **linha inteira**, `R2g`, inflação e MDE juntos.
+
+É a quarta rodada seguida em que um guarda meu fecha uma grafia e deixa a vizinha aberta. A regra do
+erro 34 — injetar noutra forma do mesmo erro — só serve se a outra forma for procurada de verdade, e
+eu vinha injetando a forma que já sabia pega.
+
+### 47. A soma verbal conferia as parcelas e não o resultado
+
+A âncora parava no `=`, então trocar "= 797 linhas" por "= 999 linhas" passava, porque a segunda soma
+continua certa. Agora a asserção inclui o resultado.
+
+### 48. Pipes nus dentro de tabela markdown
+
+A explicação da 8ª redação no `CONGELAMENTO.md` traz `|d|` sem escapar, dentro de célula de tabela:
+o renderizador conta 5 colunas onde há 3 e **corta o resto da explicação**, justamente as correções da
+exclusão e da parada. Escapado. O mesmo pipe que derrubou o varredor no erro 41, agora no renderizador.
+
+### 49. Sobreafirmação na entrada 22, corrigida por dentro
+
+A entrada 22 dizia que `veredito` "devolve 'indeterminado' enquanto não forem fornecidos" percentil e
+controle positivo. Vale só no ramo positivo: sem as duas entradas, `veredito(0, 126, 42)` devolve
+"limite estreito", que é o estado correto ali. O portão nunca foi geral, e dizer que era descrevia a
+função como mais restritiva do que ela é. Corrigido dentro da entrada 22, sem apagar a redação
+original. O erro 37 tinha corrigido a *outra* ponta disso — a parada do §8, essa sim geral.
+
+Décima redação congelada, sha256 `77c52892301279c526955600b22d73385c2f752c3e0d40fe2faa72ca7d43fe36`.
+
+## Trigésimo quinto ao quadragésimo segundo erro: o poder era cota superior (01/01/2027)
+
+Oito achados sobre a 8ª redação, agora com três modelos. **Três mudam o que o braço pode afirmar**, e
+esses vêm primeiro.
+
+### 35. A tabela de poder é cota SUPERIOR, e estava publicada como valor exato
+
+O artefato declarava que `R2g` desconhecido torna os valores "cota inferior de |d| e do MDE" — e a
+tabela de poder **vai na direção oposta**, porque a não-centralidade é `d / (fator(0) · inflação(R2g))`
+e **cai** com `R2g`. Quem estendesse a frase "cota inferior" à tabela concluiria o oposto do
+verdadeiro. Conferido:
+
+| efeito verdadeiro | poder R2g = 0 | poder R2g = 0,20 |
+|---|---|---|
+| 0,3 DP | 0,513 | **0,442** |
+| 0,4 DP | 0,723 | **0,639** |
+| 0,445 DP | 0,800 | **0,719** |
+
+Ou seja: **com covariável desbalanceada o desenho não vê 0,445 DP a 80%.** Os 0,445 DP são o MDE do
+melhor caso. Isso agora está no plano, no `poder.json` (com a tabela completa) e travado por teste que
+exige o poder cair com `R2g` e o valor em 0,445 ficar abaixo de 0,80.
+
+### 36. A exclusão em DP do plano tinha uma cauda só, divergindo do código
+
+O §5 dava só `(t_obs + t_crit)·fator(0) ≥ 0,445`. Com `t_obs = −10` isso é −1,487, que não passa, e o
+plano mandaria escrever "equivalência não excluída" para um IC90 de [−2,08; −1,49] DP, fora da margem
+por qualquer `R2g`. O código já fazia certo (`superior >= margem or inferior <= -margem`). É a mesma
+regra de uma cauda que derrubou as redações 3 e 4, **aqui no operador `≥`, onde o varredor do TOST não
+olhava porque procurava `<`**. Corrigido nas três cópias, e o varredor passa a cobrir a forma de
+exclusão.
+
+### 37. A parada do §8 não precedia os outros três estados
+
+§8 congela que, se o controle positivo falhar, o braço para e *nada mais é interpretado*. O portão
+estava só dentro do ramo positivo: com o controle reprovado e `t_obs = 0` a função devolvia "limite
+estreito" — que o §7 autoriza ler como "o efeito é menor que o detectável" — e com `t_obs = −2`
+devolvia "efeito na direcao contraria". Espelho do erro 22. Agora a parada tem **estado próprio**
+("parado pelo controle positivo") e precede a tabela inteira: "indeterminado" seria uma leitura do
+dado, e o ponto é que leitura nenhuma acontece.
+
+### 38 a 40. Três guardas que conferiam presença, não associação
+
+O teste do poder procurava o percentual **solto** — e "30%" já aparece no §8 e no §10 por outro
+motivo, então trocar entre si os percentuais de 0,2 e 0,6 DP passava. O mesmo com os pares P→DP
+(0,352 e 0,464 trocados de rótulo passavam) e com a coluna de MDE por `R2g`, que nunca era conferida
+no texto. Os três agora casam o **par junto**, e os dois primeiros viraram **tabela** no plano, em vez
+de prosa — forma uniforme é o que torna a associação verificável.
+
+### 41. O varredor do TOST e a grafia que o próprio plano usa
+
+A 2ª tentativa fechou `t_critico` e `abs(t_obs + t_crit)` e deixou passar **três**, entre elas a que o
+§10 realmente escreve: em tabela markdown o pipe vai escapado (`\|t_obs\|`), e então
+`\|t_obs + t_crit\|` — módulo da **soma** — escapava dos dois padrões. Eu tinha acabado de adotar
+"injetar noutra grafia" (erro 34) e **não apliquei à grafia do próprio plano**. Agora normaliza antes
+de casar, aceita `<` e `≤`, pega a ordem invertida e cobre a forma de exclusão. Conferido nas oito
+grafias: três certas passam, cinco erradas reprovam.
+
+### 42. "não apenas X" afirma X
+
+A retirada genérica de negações tinha janela de duas palavras depois de "não", então
+"não apenas prova causalidade" era removida inteira e a afirmação sumia — uma afirmação **mais forte**
+que a proibida. O autoteste injetava só `não {afirmação}`, nunca `não apenas {afirmação}`: a mesma
+violação do erro 34. Agora "apenas", "só" e "somente" são tratados como afirmativos, e o autoteste
+injeta as três construções para as oito afirmações.
+
+### O que esta rodada ensina
+
+Os erros 38 a 42 são todos a mesma coisa: **o guarda conferia que o número existe, não que ele está no
+lugar certo.** Presença é barata de testar e não prova nada; associação é o que importa. E a cura dos
+dois primeiros — virar tabela — é a mesma que encolhe a superfície do plano, que é o problema de
+fundo destas nove rodadas: número em prosa é cópia que diverge.
+
+Nona redação congelada, sha256 `79cb89375cca5c2ec65d88c25b6df7f8bfe9d0b97c9eff0a82cbda2ae823ca40`.
+
+## Trigésimo primeiro ao trigésimo quarto erro: a unidade, e guardas que prometiam mais (01/01/2027)
+
+### 31. 797 é contagem de ensaios, não de proteínas
+
+O artefato congela `linhas_de_dado == 797`, `identificadores_distintos == 797` e
+`genes_com_mais_de_um_ensaio == {"NPPB": 2}`. Os dois primeiros serem iguais **prova** que o
+identificador é do ensaio, não do gene: logo são **797 ensaios e 796 proteínas distintas**, porque a
+NPPB ocupa duas linhas. O campo chamava-se `proteinas_no_painel` com valor 797, e o §2 dizia
+"797 distintas". Nenhum número derivado muda — Bonferroni, percentil e as 5.579 linhas contam
+ensaios, e o universo de 797 testes está certo — mas a unidade biológica estava errada em uma
+proteína, que é exatamente a classe de erro que este repositório existe para não cometer. O script
+agora emite `ensaios_no_painel` (797) e `proteinas_distintas_no_painel` (796), separados.
+
+### 32. O varredor do TOST casava só a grafia literal, e deixava passar a regra disfarçada
+
+Duas brechas, a segunda grave. (a) `t_obs + t_critico` — a grafia natural, já que a função do script
+se chama `_t_critico` — não casava, porque o padrão exigia `t_crit` colado ao `<`. (b)
+`abs(t_obs + t_crit) < limiar` escapava pelo *lookbehind* `abs(`, e **essa é a regra errada
+disfarçada**: módulo da **soma**, não de `t_obs`, aprova `t_obs ≈ −2·t_crit` — efeito grande na
+direção contrária — como "limite estreito". É a reincidência que derrubou as redações 3 e 4,
+escapando pelo guarda criado para impedi-la. Conferido: das seis grafias possíveis, as quatro erradas
+(incluindo `|t_obs + t_crit|`) reprovam e as duas certas passam.
+
+### 33. A guarda da aritmética proibia a soma errada só em símbolos
+
+O erro 24 foi em **prosa**: "770 ensaios de painel único mais 31 fatias extras dá os 828". Essa frase
+não contém a string `770 + 31`, então o guarda que eu escrevi para fechá-lo deixava passar
+exatamente o jeito como o erro aconteceu. Agora qualquer `770` fora do passo declarado reprova,
+simbólico ou verbal.
+
+### 34. "Por forma e não envelhece" era uma forma só
+
+A proibição de o plano declarar a própria redação cobria `Esta é a X redação` e nada mais:
+"redação atual: a oitava", "Segunda redação, congelada em…" e "na sétima redação este § mudou"
+passavam. As duas injeções com que eu a aceitei usaram a mesma construção — **o guarda nunca foi
+furado noutra forma**, contra a regra que eu mesmo adotei na 6ª redação. A entrada 30 está corrigida
+acima.
+
+A 2ª tentativa listava verbos de relato à mão e reprovava um relato legítimo ("a regra da 3ª redação,
+**aceitaria** efeito grande na direção oposta"), porque `aceitaria` não estava na lista — o mesmo
+vício de listar. A 3ª é **derivada**: o plano não pode nomear o ordinal que o `CONGELAMENTO` declara
+vigente (lido do arquivo, então não envelhece), nem se identificar como uma redação, nem dizer qual
+está congelada; relatar o que uma redação **anterior** fez continua livre, que é como os erros ficam
+registrados. Conferido: as quatro auto-declarações reprovam e as oito menções históricas do plano
+passam.
+
+### O fio que liga 32, 33 e 34
+
+Os três são guardas meus, escritos para fechar um erro, que fechavam **a grafia daquele erro** e não a
+classe. Fechar uma grafia é o que dá a sensação de ter resolvido. A regra da 6ª redação — furar o
+guarda antes de aceitá-lo — não basta se a injeção usa a mesma grafia que o guarda casa: **a injeção
+tem de ser de outra forma do mesmo erro**. É essa a regra daqui em diante.
+
+Oitava redação congelada, sha256 `c8be7bca7a9816af5cdbc70c4a5f92a7958b00fdb6664125115248cabced8af1`.
+
+## Vigésimo sétimo ao trigésimo erro: a descrição do PR, e três guardas frouxos (01/01/2027)
+
+Sete achados sobre a 7ª redação. O padrão mudou: **três são sobre a descrição do PR, que nenhum teste
+cobre, e três são asserções frouxas escritas nesta mesma sessão enquanto eu corrigia outras coisas.**
+
+### 27. A descrição do PR ensinava o TOST de uma cauda, publicamente
+
+O corpo do #111 dizia, desde a 2ª redação: *"o veredito vira `t_obs + t_crit < 2,4968`"* — sem o
+módulo. Com `t_obs = −10` isso dá −8,35 < 2,50 e aprovaria como "limite estreito" um efeito de cerca
+de −1,8 DP, inteiramente fora da margem. É **o defeito que derrubou as redações 3 e 4 do plano**, e que
+sobreviveu na descrição porque ela é a única cópia pública destas regras **fora da superfície que os
+testes alcançam**. Reescrita, com a nota do que dizia antes.
+
+A lição estrutural: sete redações do plano e o corpo do PR parado na segunda. Sempre que o plano for
+recongelado, a descrição tem de ser reescrita junto — e isso nenhum `make test` pega, porque o texto
+não está no repositório.
+
+### 28. A descrição chamava o plano de "segunda redação" e mostrava o Bonferroni sem lado
+
+A tabela de commits contava uma rodada de revisão onde o `CONGELAMENTO.md` registra sete, e a coluna
+"com Bonferroni 797" trazia 0,885 DP (bilateral) sem declarar o lado, enquanto o §4 declara o primário
+unilateral — exatamente o erro que o plano registra como corrigido na redação anterior. Ambas
+reescritas, agora com as duas colunas rotuladas.
+
+### 29. Uma asserção que se reduzia a si mesma
+
+`assert baixo < -0.445 < alto or -0.445 < alto` é `(A and B) or B`, que reduz a `B`. Um IC inteiramente
+acima da margem (−0,065 a −0,006) passava. Conferido: a forma correta devolve `False` nesse caso.
+
+### 30. Dois guardas que aceitavam o que diziam impedir
+
+- **A guarda da direção contrária** exigia `"diz que o efeito está fora da margem"` no plano, frase que
+  casa tanto com a negação quanto com a afirmação. Eu a tinha afrouxado assim nesta sessão, porque o
+  itálico (`isto *não* diz...`) separava o "não" e quebrava o casamento. A correção certa era **tirar a
+  ênfase antes de casar**, não largar a negação. Conferido por injeção: trocando `*não* diz` por `diz`
+  no plano, o guarda reprova.
+- **A retirada de negações** cobria 2 das 8 afirmações proibidas, por lista à mão. Agora é por forma
+  (`não` + até duas palavras + a afirmação), e o teste confere **as oito** nos dois sentidos dentro de
+  si mesmo, a cada execução: negar passa, afirmar nu reprova.
+
+E a guarda que proibia o plano de declarar a própria redação enumerava da primeira à quinta, à mão,
+enquanto o plano já está na sétima: escrever "Esta é a sétima redação" passava livre. Agora a proibição
+é por forma e não envelhece com a contagem.
+
+> **Correção desta entrada (mesmo dia):** "por forma" era generoso — a forma era **uma só**,
+> `Esta é a X redação`, e as duas injeções usaram essa mesma construção, então o guarda nunca foi
+> furado noutra. Ver o erro 34.
+
+### O que estes quatro têm em comum
+
+Nenhum é erro de estatística. Todos são **o guarda aceitando o caso que ele existe para barrar** — três
+deles escritos nesta sessão, dois enquanto eu corrigia exatamente essa patologia. A regra "furar o
+guarda antes de aceitá-lo", adotada na 6ª redação, foi aplicada aos guardas novos daquela rodada e não
+aos que eu mexi de passagem. Agora vale para qualquer linha de teste que eu toque.
+
+## Vigésimo quinto e vigésimo sexto erro, e um achado que não procedeu (01/01/2027)
+
+O revisor do repositório (kimi-k3.1-pro + glm-5.3) achou seis coisas na 5ª redação. Três já tinham
+caído em `fc38d3e`. Duas procedem. **Uma não procede, e fica registrada porque conferir e recusar é
+parte do método.**
+
+### 25. O título do §10 dizia "três estados"
+
+A tabela do §10 lista quatro, o texto diz "os quatro estados são impressos por `veredito()`", o §5 diz
+"é por isso que §10 tem quatro estados, e não três", e o `poder.json` traz quatro. Só o título ficou
+para trás — e é o resíduo exato da redação que caiu **porque** três estados apagavam o efeito na
+direção contrária. Quem citasse o título contradiria a regra congelada.
+
+### 26. A guarda de negação reprovava um plano corretamente negado
+
+O teste exige que cada palavra perigosa apareça junto de uma negação, e proíbe as afirmações
+correspondentes. Mas `"não prova causalidade"` — **uma das formas que a própria mensagem de falha
+recomenda** — contém `"prova causalidade"`, que a lista de proibições rejeita; e `"não é uso
+diagnóstico"` contém `"uso diagnóstico"`. Um plano negado do jeito que o teste ensina deixaria o CI
+vermelho, e a correção sugerida pela mensagem seria reescrever a negação, não o conteúdo. Agora as
+negações aceitas são retiradas do texto antes de procurar afirmações.
+
+> **Correção desta entrada (mesmo dia):** ela dizia "conferido por injeção nos dois sentidos", o que
+> era verdade para **duas** das oito afirmações proibidas. As outras seis — negar com "não confirma
+> causalidade", "não estabelece causalidade", "não valida um biomarcador", "não é um biomarcador",
+> "não serve para diagnóstico", "não tem valor diagnóstico" — continuavam reprovando um plano correto,
+> porque a retirada era por lista à mão. Ver o erro 30.
+
+### Não procede: a regra de exclusão em DP (§6) não mistura unidades
+
+O achado de severidade alta dizia que falta o fator `sqrt(1/n1+1/n2)` e que a condição dispara até
+para o nulo perfeito, calculando `(0 + 1,6545) · 1 = 1,65 ≥ 0,445`. O texto **já traz** esse fator,
+escrito `fator(0)`, que vale 0,178174; o revisor substituiu por 1. Com o fator real, `t_obs = 0` dá
+**0,2947**, que não exclui nada — coerente com o "limite estreito" que o §10 dá ao mesmo dado. Não há
+contradição entre os parágrafos. A correção sugerida pelo revisor,
+`(t_obs + t_crit) · sqrt(1/n1+1/n2) · fator(0)`, contaria o fator **duas vezes** (daria 0,0525). A
+segunda metade da sugestão dele, porém, concorda com o texto: o limiar de exclusão é
+`t_obs + t_crit ≥ 2,4968`, e `0,445 / fator(0) = 2,4976`.
+
+> **Correção desta entrada (erro 85):** são **dois** limiares, e aqui um passou pelo outro. 2,4968 é o do
+> TOST invariante; o da exclusão contra a margem fixa publicada, 0,445 DP, é 2,4976. Diferem em 0,0008 porque
+> 0,445 é 0,4449 arredondado. A conclusão da entrada não muda: o texto não mistura unidades.
+
+Sétima redação congelada, sha256 `0462d544f0ecb1da7182de384f0adbb38abe112fcfac195b61c923fe00eaf9ea`.
+
+## Vigésimo ao vigésimo quarto erro da Camada A: os guardas também tinham buraco (01/01/2027)
+
+Cinco achados do CodeRabbit sobre a 5ª redação, todos confirmados por código. **Dois deles são falhas
+dos guardas que a 5ª redação acrescentou justamente para impedir essa classe de erro** — o que obriga a
+corrigir a afirmação que fiz ali ("a defesa deixou de ser atenção"). Deixou em parte; metade dos guardas
+era atenção disfarçada de teste.
+
+### 20. O varredor de cópias buscava a frase, não a fórmula
+
+`test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto` procurava `"o veredito vira t_obs + t_crit"` e
+passou verde sobre um docstring de `limiar_tost` que dizia *"equivalência passa a ser
+`t_obs + t_crit < limiar_tost`"*: a mesma regra errada, outra redação. Agora o teste casa a **fórmula**
+por expressão regular — qualquer `t_obs + t_crit <` sem valor absoluto reprova, venha com a palavra que
+vier — e exige a forma certa presente, para não passar por ausência.
+
+### 21. O teste de cegueira só olhava o JSON devolvido
+
+Um `print(r[4])` antes da projeção exporia o valor de desfecho sem reprovar nada. O guarda passou a ler
+`capsys` (saída padrão e erro padrão) além do JSON. **Conferido por injeção:** com um `print` plantado
+no script, o teste falha; com o arquivo restaurado, passa. O guarda não foi afirmado, foi testado.
+
+### 22. `veredito()` prometia mais que o plano congelado
+
+§10 exige três condições para o estado positivo — p unilateral < 0,05 **e** percentil ≥ 90 entre as 797
+**e** controle positivo passando. O código exigia só a primeira: com `t_obs = 3` e percentil 55 devolvia
+"efeito na direcao prevista" onde a tabela manda "indeterminado". A função passou a receber `percentil`
+e `controle_positivo`, e **recusa o estado positivo enquanto não forem fornecidos** — é o código
+recusando prometer o que o plano não autoriza.
+
+> **Correção interna desta entrada (01/01/2027).** A redação original dizia que a função "devolve
+> 'indeterminado' enquanto não forem fornecidos", e isso vale só no ramo positivo: sem as duas
+> entradas, `veredito(0, 126, 42)` devolve "limite estreito", que é o estado correto ali. O portão
+> nunca foi geral, e dizer que era descrevia a função como mais restritiva do que ela é. O erro 37
+> corrigiu a *outra* ponta disso — a parada do §8, essa sim geral.
+
+### 23. "Fora da margem" era forte demais
+
+O §10 dizia que o estado "efeito na direção contrária" põe o efeito fora da margem. Não põe: com
+`t_obs = −2` o IC90 é [−0,651; −0,062] DP, que ainda **cruza** a margem. TOST que não passa é ausência
+de demonstração, não demonstração de ausência — a mesma distinção que o §7 já fazia para o outro lado, e
+que o §10 tinha perdido. Corrigido, e travado por
+`test_a_direcao_contraria_nao_afirma_efeito_fora_da_margem`.
+
+### 24. A aritmética escrita dizia 770 + 31, que dá 801
+
+O teste calculava `797 + 31 = 828`, certo, e a prosa ao lado escrevia "770 ensaios de painel único mais
+31 fatias extras dá os 828" — 801. **Teste certo, texto errado, lado a lado**, na mesma redação em que
+eu escrevi que esse era o modo de falha a vencer. Agora o plano traz os dois passos separados
+(770 + 27 = 797 linhas; 797 + 31 = 828 ensaios) e um teste exige as duas frases.
+
+### E a atribuição causal, que saiu de um lugar e ficou no outro
+
+A 5ª redação removeu a atribuição "o erro está na extração ou no sinal" do §8 e deixou a **mesma frase**
+no critério do controle positivo, 12 linhas abaixo. Terceira ocorrência da divergência de cópia na mesma
+sessão. `test_nenhuma_copia_atribui_causa_a_falha_do_controle_positivo` fecha.
+
+### A lição corrigida
+
+Vinte e quatro erros em seis redações, **nenhum depois de ler dado**. A lição da 5ª redação estava certa
+no diagnóstico e ingênua na cura: não basta escrever um guarda, é preciso **furar o guarda de propósito
+e ver o teste reprovar**. Dos quatro guardas da 5ª redação, dois passavam sobre o erro que deveriam
+pegar. Os desta redação foram injetados antes de serem aceitos.
+
+Sexta redação congelada, sha256 `bdfff7092b4dc5ac9d93fad9e1d7e0e794443ec9a0caff574a048401ffa89a74`.
+
+## Décimo segundo ao décimo nono erro da Camada A: a mesma correção, em cópias esquecidas (01/01/2027)
+
+Oito achados do revisor do repositório sobre a **correção anterior**, todos confirmados por código. O
+padrão é um só e vale mais que a lista: **o número certo numa cópia e o errado na outra.** Três dos
+oito são exatamente isso, e o portão do sha256 não pega nenhum, porque o sha muda de qualquer jeito.
+
+### 12. A cauda única sobreviveu na função escrita para corrigi-la
+
+`equivalencia_a_margem_fixa` nasceu no mesmo commit que consertou `equivalencia_invariante` — e
+repetiu o erro. `cota = (t_obs + t_crit)·fator` é distância **com sinal**, não módulo, então
+`t_obs = −10` devolvia `"indeterminada"` para um IC90 de [−2,08; −1,49] DP, fora da margem por qualquer
+`R2g`. O docstring prometia `"excluida"` nesse caso. Corrigido com as duas condições; travado por
+`test_a_margem_fixa_exclui_nos_dois_lados`, que exercita `t_obs` negativo — o teste anterior só usava
+valores não negativos, que é como o erro passou verde.
+
+### 13. O artefato oficial ainda ensinava a regra de uma cauda
+
+No `poder.json`, `regra_executavel` trazia `abs(t_obs) + t_crit` e o campo vizinho
+`por_que_invariante` ainda dizia *"o veredito vira t_obs + t_crit < limiar_tost"*. Quem consumisse a
+explicação em vez da regra reproduziria o erro. Agora `test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto`
+varre os quatro arquivos onde a regra aparece e falha se qualquer um trouxer a versão de uma cauda.
+
+### 14. O plano se dizia "segunda redação" enquanto o congelamento tabelava quatro
+
+A prova de proveniência que esta camada vende estava, ela própria, subdeclarando o histórico — e o §5
+do mesmo documento já falava em "3ª redação". **A correção é estrutural, não textual:** o plano deixou
+de guardar cópia desse número. Ele mora só em `CONGELAMENTO.md`, e
+`test_o_plano_nao_declara_o_proprio_numero_de_redacao` proíbe que volte.
+
+### 15 e 16. A coluna do Bonferroni trocava de lado sem declarar
+
+§4 declara o primário **unilateral**, mas o MDE "com Bonferroni 797" era calculado bilateral. Quem
+reproduzisse com α = 0,05/797 numa cauda obteria **0,852 DP** e não os 0,885 congelados, e acharia que
+errou. Agora a tabela traz as **duas** colunas rotuladas (0,852 unilateral, 0,885 bilateral), com a
+nota de que nenhuma é o teste primário.
+
+### 17. `CONGELAMENTO` e §2 discordavam sobre o que o artefato contém
+
+Um dizia que as colunas de identificação dos 797 estão em `estrutura.json`; o outro, corrigido na 4ª
+redação, dizia que não estão. Uma das duas era necessariamente falsa, e as duas estavam seladas.
+`test_as_duas_copias_concordam_sobre_o_artefato` confere contra o artefato, não contra o texto.
+
+### 18. "27 proteínas repetidas" contra "a NPPB é a única com dois ensaios"
+
+Este **não era erro**, era ambiguidade — e resolvê-lo rendeu uma reprodução independente dos métodos.
+As 27 têm **uma** linha cada, com o campo de painel listando vários painéis; a NPPB é a única com
+**duas linhas**. A conta fecha na vírgula: 9 painéis, 770 ensaios de painel único, 27 proteínas
+multi-painel gerando 31 fatias extras, 797 linhas, e 797 + 31 = **828** — o número dos métodos,
+recalculado da tabela. Virou `test_a_aritmetica_dos_828_ensaios_fecha`.
+
+### 19. A falha do controle positivo vinha com atribuição causal indevida
+
+O plano mandava parar o braço *e* dizia onde estava o erro ("extração ou sinal"). Mas um NEFL com beta
+positivo, q < 0,05 e percentil 89 falha o critério sem que extração, sinal ou biologia estejam errados,
+porque q e percentil dependem também de poder, detectabilidade e da distribuição das outras 796. A
+parada continua conservadora; a atribuição saiu.
+
+### A lição, que vale mais que os oito
+
+Dezenove erros em cinco redações, e **nenhum depois de ler dado**. Mas a curva não está caindo pela
+razão que eu gostaria: cada redação corrige a afirmação onde ela foi apontada e deixa a cópia vizinha
+intacta. A defesa não é mais atenção — é **não duplicar**. Desta redação em diante, número publicado em
+prosa tem de ter um teste que o compare com a fonte, e afirmação que aparece em dois arquivos tem de ter
+um teste que compare os dois. Quatro dos testes novos são exatamente isso, e não checam ciência nenhuma:
+checam que as cópias não divergiram.
+
+Quinta redação congelada, sha256 `349c62fd4bf5c9049642f49b1a07b49b1d12f0a82cf2082800e228e59674aef4`.
+
+## Oitavo ao décimo primeiro erro da Camada A: o TOST tinha só uma cauda (01/01/2027)
+
+Achados pelo revisor automático do repositório (dois modelos, concordando entre si) depois de
+corrigidos os sete anteriores, e confirmados por código antes de aceitos. O oitavo é o mais grave dos
+onze, e não é sobre unidade: é sobre **direção**.
+
+### 8. A regra de equivalência só tinha a cauda superior
+
+**O que estava congelado.** `|t_obs| + t_crit < limiar`, mas sem o valor absoluto: `t_obs + t_crit < limiar`.
+
+**Por que está errado.** Equivalência exige que o IC90 caiba dentro de (−Δ, +Δ), o que são **duas**
+condições, uma por cauda. O fator desconhecido cancela nas duas, e juntas elas dão o valor absoluto. Só
+com a superior, `t_obs = −10` dá `−8,35 < 2,50` e **declara equivalência** para um IC90 de
+[−2,08; −1,49] DP, inteiramente fora da margem.
+
+**Por que importa mais que os outros sete.** A hipótese primária é direcional — mais sintaxina-6 em
+doentes. Uma **queda** grande é justamente o desfecho contrário interessante, aquele que falsificaria a
+ponte de escala da Subida 1, e a regra o teria reportado como **"nulo forte"**. Era o erro capaz de
+transformar a refutação da própria tese num falso apoio a ela.
+
+**O que protege.** `test_a_regra_de_equivalencia_tem_as_duas_caudas` reconstrói os contraexemplos
+(`t_obs` = −2, −3, −10), exige que a regra antiga os aprovasse e que a nova os recuse, confere o IC90
+correspondente e trava a simetria `f(+t) == f(−t)`.
+
+### 9. Três estados de veredito não bastam
+
+Consequência do oitavo. Um efeito grande no sentido contrário não é "efeito detectado" (o p unilateral
+na direção prevista não passa) nem "limite estreito" (o IC não cabe na margem): com três estados cairia
+em "indeterminado", que o **subdeclara**. O §10 passou a ter quatro, com **"efeito na direção
+contrária"** próprio, impressos por `veredito()` e travados por
+`test_o_veredito_tem_quatro_estados_e_separa_a_direcao_contraria`.
+
+### 10. Exposição não declarada: a lista dos 80 candidatos mais promissores
+
+O anexo MOESM7 se intitula *"…of most promising biomarker candidates"*. Os 80 foram escolhidos **pelos
+resultados do próprio artigo**, e o §3 usava o conteúdo ("a sintaxina-6 não está nela") antes do
+congelamento, sem que o §2 declarasse essa leitura. Saber que a sintaxina-6 está ausente de uma lista
+derivada dos resultados é informação de desfecho em baixa resolução, e **enviesa contra a direção
+prevista**. Declarado agora no §2, onde a regra é superdeclarar. Não muda número nenhum; muda a
+honestidade do rótulo, e é contra o braço, não a favor.
+
+### 11. O §2 prometia no artefato uma lista que o artefato não tem
+
+O §2 dizia que a lista dos 797 ensaios com UniProt, gene e painel está em `resultados/estrutura.json`.
+Não está: o artefato guarda os agregados, o selo do conjunto e o metadado de 5 proteínas. Um auditor
+que seguisse o §2 não acharia o que ele prometia. Corrigido: o §2 passa a dizer que da lista o artefato
+guarda o **selo**, e que a conferência é recalculá-lo a partir do anexo.
+
+### Resíduo da sétima correção, apontado por um revisor e confirmado
+
+O §10 ainda trazia *"TOST rejeita Δ = 0,445 DP: o efeito, se existe, é menor que isso"* — exatamente a
+frase que a sétima correção proibiu no §7, deixada para trás na mesma edição que a proibiu. Corrigido
+junto. Registro porque a lição é específica: **corrigir uma afirmação em duas seções e esquecer a
+terceira** é o modo de falha mais provável deste repositório, e o portão do congelamento não o pega,
+porque o sha muda de qualquer jeito.
+
+### O que não procedeu
+
+Um dos seis achados sugeria que o teste de negação fosse mantido como estava. O teste **era** fraco:
+`assert proibido in CORRIDO` aprova tanto "não é causalidade" quanto "confirma causalidade". Reescrito
+para exigir uma forma de negação e **proibir** oito formas de afirmação.
+
+Quarta redação congelada, sha256 `4e24deece68bcdd09f1aca7cba0dd6c91670e9ff2317163e351dc10ebff635a3`.
+
+## Sétimo erro da Camada A: a margem de equivalência em duas unidades (01/01/2027)
+
+Achado por um **segundo** revisor automático, depois de corrigidos os seis anteriores, e confirmado
+por código antes de aceito. É o mesmo tipo de erro que os outros: unidade.
+
+**O que estava escrito.** O §7 declarava `Δ = 0,445 DP`, um número fixo em desvios-padrão. O §5
+afirmava, duas seções antes, que o veredito de equivalência é **invariante** ao fator desconhecido
+`fator(R2g)`, porque efeito e margem o carregam e ele cancela.
+
+**Por que as duas coisas não podem ser verdadeiras juntas.** O que cancela é `limiar_tost · fator(R2g)`,
+e esse produto **cresce** com `R2g`: 0,445 DP em `R2g = 0`, 0,497 DP em `R2g = 0,20`, 0,574 DP em
+`R2g = 0,40`. Ou seja, a margem que a regra invariante usa não é 0,445 DP, é um número desconhecido
+maior ou igual a isso. Passar no teste invariante **não** demonstrava o que o §7 prometia.
+
+**Direção do erro: anti-conservador de novo.** A 0,20 a regra invariante é 11,8% mais permissiva que a
+margem declarada. Verificado com um contraexemplo explícito: `t_obs = 0,8326` passa na regra
+invariante (`t_obs + t_crit = 2,4868 < 2,4968`) e, com `R2g = 0,20`, deixa o IC em 0,4954 DP — acima
+da margem que o plano prometia excluir.
+
+**O que mudou.** Três coisas, e a terceira é a que importa:
+
+1. A margem passou a ser declarada em unidades do desenho — "o MDE a 80% de poder", que em DP vale
+   `0,445 · inflação(R2g)` — e não como o número fixo 0,445 DP.
+2. O §7 passou a dizer explicitamente o que um "passa" autoriza escrever no relatório e o que não.
+3. **Equivalência contra margem fixa em DP foi declarada não executável** com o que o artigo publica,
+   porque exigiria `R2g` ou o erro-padrão do coeficiente, e nenhum dos dois é publicado. Como
+   `fator(R2g) ≥ fator(0)`, só uma direção é afirmável em DP: a **exclusão**. `equivalencia_a_margem_fixa`
+   devolve `excluida` ou `indeterminada`, nunca `equivalente`.
+
+**O que protege.** `test_a_margem_invariante_nao_e_a_margem_fixa_em_dp` exige que a margem cresça com
+`R2g` e reconstrói o contraexemplo; `test_o_veredito_em_dp_so_exclui_nunca_demonstra` exige que os dois
+estados ocorram e que nenhum terceiro apareça. Terceira redação congelada, sha256
+`bce8ab359c67d148f8a7d87dabdf3a6ed94e3029a23f462c0ca509f70c202c4a`.
+
+**Nota sobre o mesmo revisor.** No mesmo comentário ele afirmou que um desnível de 4 anos de idade
+entre os grupos dobrava o efeito verdadeiro (0,122474 contra 0,061237). Isso **não** procede: um fator
+exatamente 2 é assinatura de codificação de contraste, não de inflação por covariável, e exigiria
+`R2g = 0,75`. Conferido contra um OLS real: 4 anos dão `R2g ≈ 0,03` e inflação de 1,5%. A conferência
+confirmou, porém, que a fórmula da correção anterior é **exata** e não aproximada — `√((1/n₁+1/n₂)/(1−R2g))`
+bate com `√([(XᵀX)⁻¹]gg)` até 1,35e-15 —, e isso virou
+`test_o_fator_ajustado_bate_com_a_matriz_de_desenho` em vez de nota de rodapé. Registrado aqui porque
+achado descartado também é achado.
+
+## Seis erros do PR da Camada A, achados por revisão automática antes do merge (01/01/2027)
+
+O plano da Camada A (`research/liquor_stx6/PRE_REGISTRO.md`) foi congelado, empurrado
+e revisado antes de ir para a `main`. O revisor automático do CI achou seis
+problemas, **todos reais**, e dois deles eram afirmações do próprio plano que o
+código não sustentava. Nenhum valor de desfecho tinha sido lido quando a correção
+foi feita, e nenhum foi lido para fazê-la: o que muda são as contas de desenho e as
+declarações. Por isso a correção entra como **nova redação congelada**, não como
+emenda — o plano ainda não estava na `main`.
+
+**1. A garantia de cegueira não existia.** O plano dizia, em §2, que "a cegueira é
+propriedade do código, não da minha disciplina". Mas `estrutura.py` lia a planilha
+inteira para uma lista de listas — log2FC, beta, P e Q inclusive — e usava
+`RECUSADAS` só para *relatar* quais colunas de desfecho existiam. Nada falhava se
+alguém imprimisse uma delas; o teste só procurava a string `RECUSADAS` no fonte.
+**Agora:** depois do cabeçalho, cada linha de dado é projetada só para as colunas de
+identificação, numa `Linha` onde pedir uma coluna de desfecho pelo nome levanta
+`CegueiraViolada`. O teste virou comportamental: roda a rotina sobre uma planilha com
+a mesma forma e sentinelas nas quatro colunas de valor, e falha se o sentinela
+aparecer na saída. O plano passou a declarar também o que o código **não** garante
+(nada impede alguém de editar o próprio script).
+
+**2. O erro-padrão estava no modelo errado, e o erro era anti-conservador.** O plano
+escrevia `SE = s · sqrt(1/n1 + 1/n2)`, que é o erro-padrão do contraste **sem
+ajuste**. O beta primário vem de um modelo com idade e sexo, onde
+`SE = s · sqrt([(XᵀX)⁻¹]gg) = s · sqrt((1/n1 + 1/n2)/(1 − R2g))`, com `R2g` o R² de
+regredir o indicador de grupo sobre idade e sexo. Como `R2g` não é publicado e
+`1/sqrt(1 − R2g) ≥ 1`, a fórmula antiga **subestimava** `|d|` e o MDE. **Agora:** os
+dois são declarados como **cota inferior**, com a tabela de inflação (R2g 0,05 →
+1,026; 0,10 → 1,054; 0,20 → 1,118, levando o MDE do primário de 0,445 a 0,497 DP).
+Achado que sobreviveu à correção e que salva o braço: **o veredito de equivalência é
+invariante** ao fator, porque efeito e margem o carregam e ele cancela — o TOST vira
+`t_obs + t_crit < 2,4968`, e isso está testado.
+
+**3. Os quantis eram da normal, não da t.** Os graus de liberdade do modelo eram
+calculados e nunca usados, e o teste conferia contra `scipy.stats.norm`, ou seja,
+contra a mesma aproximação. **Agora:** quantis da t e poder pela t não central, pela
+representação integral `E_V[Φ(ncp − t·sqrt(V/ν))]`, porque `scipy.stats.nct` devolve
+NaN na cauda inferior com não-centralidade alta — justamente o termo bilateral do caso
+Bonferroni. O teste confere contra o `nct` onde ele é finito (bate em 10 casas) e por
+simulação onde não é. Números que mudaram: MDE do primário 0,443 → **0,445**;
+Bonferroni 797 no primário 0,863 → **0,885**; nos subtipos 1,057 → **1,113**; poder
+para 0,3 DP 52% → **51%**.
+
+**4. O texto contradizia o número impresso duas linhas acima.** A "frase obrigatória"
+do §6 afirmava poder abaixo de 50% para 0,3 DP, com 52% (agora 51%) na tabela logo
+acima. Estava selada como obrigatória em todo relatório futuro. O teste que a
+sustentava usava o limiar `< 0,55`, que aprovava o texto errado. **Agora:** a frase
+cita o percentual impresso, e o teste exige essa citação e proíbe a redação antiga.
+
+**5. A suíte consertava o artefato versionado antes de conferi-lo.** A fixture rodava
+`poder.py` sobre `resultados/poder.json` e só então lia o arquivo: um JSON versionado
+errado passaria na suíte e continuaria errado para quem o consultasse sem rodar os
+testes. **Agora:** `poder.py` aceita um caminho de saída, a fixture gera num diretório
+temporário e **compara** com o arquivo versionado sem sobrescrevê-lo.
+
+**6. O INV conferia contagem, não conjunto.** `linhas_por_comparacao` contava 797 por
+comparação, mas uma comparação com um ensaio ausente e outro duplicado manteria a
+contagem — inclusive uma sem a linha da sintaxina-6 — e o conjunto global continuaria
+797, porque o ensaio existe nas outras seis. O INV congelava "nada é filtrado" sem ter
+verificado. **Agora:** selo sha256 da lista ordenada de identificadores por comparação,
+e o teste exige que os 7 selos sejam iguais entre si e iguais ao do anexo do painel.
+Resultado: são (`6d229e9429d9…`), então a afirmação passou de contagem a conjunto
+conferido.
+
+Conferem: `tests/test_liquor_stx6.py`, em especial
+`::test_nenhum_valor_de_desfecho_sai_na_estrutura`,
+`::test_pedir_uma_coluna_de_desfecho_levanta`,
+`::test_a_conversao_de_npx_para_dp_e_cota_inferior`,
+`::test_o_veredito_de_equivalencia_e_invariante_ao_fator_desconhecido`,
+`::test_os_quantis_sao_da_t_e_nao_da_normal`,
+`::test_o_mde_de_bonferroni_bate_por_simulacao`,
+`::test_o_poder_bate_por_simulacao_e_o_texto_cita_o_numero_impresso`,
+`::test_o_conjunto_de_ensaios_e_conferido_por_selo_e_nao_por_contagem` e
+`::test_uma_troca_de_ensaio_muda_o_selo`.

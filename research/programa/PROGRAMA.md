@@ -45,9 +45,12 @@ pessoas sem príon (+0,121 DP; PP.H4 0,980). Nunca se perguntou se *a doença* a
 
 **Dado.** Mammana 2025 — citação convencional Bentivenga 2026, com três primeiros autores de
 contribuição igual —, [doi:10.1186/s40478-025-02168-9](https://doi.org/10.1186/s40478-025-02168-9):
-797 proteínas por Olink no líquor de 42 MM(V)1, 42 VV2, 42 MV2K e 42 controles. Sete comparações na
+797 ensaios (796 proteínas distintas) por Olink no líquor de 42 MM(V)1, 42 VV2, 42 MV2K e 42 controles. Sete comparações na
 tabela suplementar 3, pública. **A sintaxina-6 está no painel** (Cell Regulation), com uma linha em
-cada comparação. Conferi só isso; nenhum valor dela foi lido.
+cada comparação, e nenhum valor da sintaxina-6 foi lido. De três outras proteínas,
+12 células de desfecho foram vistas por acidente, e isso está declarado no plano (`CORRECOES.md`, erro 54).
+Também foi lida, de propósito, a identificação das 80 proteínas candidatas do MOESM7: a sintaxina-6 **não está**
+nessa lista, o que é informação derivada dos resultados e enviesa contra a direção prevista.
 
 **O INV foi rodado antes de congelar o plano** (`ARTE_PREVIA.md` §5.1): a tabela suplementar 3 traz
 **797 × 7 = 5.579 linhas, nenhuma filtrada por FDR**, com log2FC bruto e beta ajustado por idade e
@@ -56,7 +59,7 @@ sexo lado a lado. O risco que matava esta camada não se realizou.
 A presença no painel foi confirmada por **fonte independente que não mede sCJD** (Mravinacová 2020,
 [doi:10.3390/ijms21249425](https://doi.org/10.3390/ijms21249425), que lista "STX6 and STX16" no painel
 Cell Regulation), e a busca literal por `STX6`, `Syntaxin` e `syntaxin` no texto completo de Mammana
-2025 não retorna nenhuma ocorrência — por isso o braço é extensão e **continua cego**. Dois detalhes da
+2025 não retorna nenhuma ocorrência — por isso o braço é extensão, com **exposição parcial declarada**. Dois detalhes da
 plataforma entram declarados no plano: os ausentes são imputados por KNN (k = 3) e **NPX é log2**, de
 modo que a conversão para desvio-padrão é um passo explícito. O caveat da réplica de painel, por outro
 lado, **não se aplica à sintaxina-6**: o INV mostrou que ela está em um painel só, e a única proteína
@@ -78,16 +81,18 @@ camada é dizer isso com número, não encontrar um sinal.
 em doentes), α = 0,05 unilateral, sem correção por 797 testes. O contraste primário é sCJD contra
 controles; os subtipos são secundários e declarados como tal.
 
-**O que o desenho enxerga** (`poder.py`, poder de 80%):
+**O que o desenho enxerga** (os números são os do plano congelado,
+[`../liquor_stx6/PRE_REGISTRO.md`](../liquor_stx6/PRE_REGISTRO.md) §6; poder de 80%). Os MDE são **cota
+inferior**, porque o artigo não publica o quanto idade e sexo diferem entre os grupos:
 
-| Comparação | n | MDE, unilateral 0,05 | MDE se exigirem Bonferroni 797 |
-|---|---|---|---|
-| sCJD vs controles | 126 + 42 | **0,44 DP** | 0,86 DP |
-| Um subtipo vs controles | 42 + 42 | **0,54 DP** | 1,06 DP |
-| Subtipo vs subtipo | 42 + 42 | **0,54 DP** | 1,06 DP |
+| Comparação | n | MDE, unilateral 0,05 | Bonferroni 797 unilateral | Bonferroni 797 bilateral |
+|---|---|---|---|---|
+| sCJD vs controles | 126 + 42 | **0,445 DP** | 0,852 DP | 0,885 DP |
+| Um subtipo vs controles | 42 + 42 | **0,547 DP** | 1,070 DP | 1,113 DP |
+| Subtipo vs subtipo | 42 + 42 | **0,547 DP** | 1,070 DP | 1,113 DP |
 
-Poder para efeitos menores, no contraste primário: 0,30 para 0,2 DP; **0,52 para 0,3 DP**; 0,73 para
-0,4 DP; 0,88 para 0,5 DP. **Um nulo aqui não exclui nada**, e isso entra no plano antes do resultado.
+Poder para efeitos menores, no contraste primário, no melhor caso: 30% para 0,2 DP; **51% para 0,3 DP**;
+72% para 0,4 DP; 88% para 0,5 DP. **Um nulo aqui não exclui nada**, e isso entra no plano antes do resultado.
 
 **O confundidor que pode anular a leitura de subtipo.** O tempo entre o início dos sintomas e a
 punção difere muito entre os grupos (mediana 1,1 mês no MM(V)1 contra 8,0 no MV2K). Qualquer proteína
