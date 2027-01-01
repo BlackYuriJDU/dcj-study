@@ -1111,6 +1111,12 @@ declarado podia ser repetido com outro papel. Agora todo número da prosa está 
 (`dados/numeros_da_prosa.json`), e o comentário diz o que isso vale: pega número novo ou repetido, não diz se
 está certo. Achado do revisor de modelos em `c182d0a`.
 
+### 104. Um comando com caminho que não existe
+
+A `ESCADA.md` mandava rodar `liquor_stx6/scripts/exposicao.py --aprova`, que falha a partir da raiz. Corrigido, e
+um teste confere que todo comando escrito nas cópias aponta para um arquivo que existe. Achado do revisor de
+modelos em `c182d0a`.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

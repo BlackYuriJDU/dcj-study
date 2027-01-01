@@ -191,6 +191,8 @@ MUTACOES = [
     ("test_nenhum_numero_entra_na_prosa_sem_passar_pelo_inventario", PLANO,
      "O número de referência é 0,445 DP, não zero.",
      "O número de referência é 0,445 DP, não zero. O efeito foi 0,3 DP."),
+    ("test_todo_comando_escrito_roda_da_raiz", ESCADA,
+     "-I research/liquor_stx6/scripts/mutacoes.py --grava", "-I liquor_stx6/scripts/mutacoes.py --grava"),
     ("test_toda_grafia_equivalente_do_tost_passa", TESTE,
      "assert _tabela_da_arvore(nos[0]) == REGRA_TOST, (",
      "assert ast.unparse(nos[0]).startswith('abs(t_obs) + tc <'), ("),

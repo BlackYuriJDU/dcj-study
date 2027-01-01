@@ -379,6 +379,17 @@ def test_a_exposicao_parcial_esta_declarada_em_todas_as_copias():
                                 + "\n".join(EX.mudancas(aprovadas, atual)))
 
 
+def test_todo_comando_escrito_roda_da_raiz():
+    """Erro 104: a ESCADA mandava rodar `liquor_stx6/scripts/…`, que não existe a partir da raiz."""
+    vistos = 0
+    for arquivo in (*COPIAS_DA_CEGUEIRA, "research/liquor_stx6/REVISAO.md"):
+        texto = " ".join((RAIZ / arquivo).read_text(encoding="utf-8").split())
+        for caminho in re.findall(r"(?:-I )([\w./-]+\.py)|([\w./-]+\.py)(?= --)", texto):
+            vistos += 1
+            assert (RAIZ / "".join(caminho)).is_file(), f"{arquivo} manda rodar {''.join(caminho)}, que não existe"
+    assert vistos >= 2, "o teste parou de achar os comandos"
+
+
 def test_a_escada_repete_o_selo_e_nao_traz_medida_sem_codigo():
     """A ESCADA resume o plano: o sha256 é o vigente, e o §4 só tem conclusão qualitativa.
 

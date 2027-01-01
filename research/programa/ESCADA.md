@@ -223,4 +223,4 @@ original, com linha exata, está na versão deste arquivo no commit `d3bccf7`. C
 Ao corrigi-los apareceram outros: a exposição parcial que o plano negava (54) e quinze furos de guarda
 (59 a 73), achados plantando erros de propósito. A revisão independente achou mais vinte e um (78 a 95 e
 97 a 99), parte deles nos próprios consertos, e o conserto do 95 levou ao 96. **Editou este arquivo? Releia-o
-contra o §2 do plano e rode `liquor_stx6/scripts/exposicao.py --aprova`; sem isso o teste reprova.**
+contra o §2 do plano e rode `python3 -I research/liquor_stx6/scripts/exposicao.py --aprova`; sem isso o teste reprova.**
