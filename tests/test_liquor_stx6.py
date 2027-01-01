@@ -200,6 +200,37 @@ def test_a_conversao_de_npx_para_dp_e_cota_inferior(poder):
     assert "cota inferior" in CORRIDO
 
 
+def test_o_fator_ajustado_bate_com_a_matriz_de_desenho(poder):
+    """Segunda rota da correção central: `fator` contra `[(XtX)^-1]gg` de um OLS real.
+
+    A fórmula `sqrt((1/n1+1/n2)/(1-R2g))` não é uma aproximação: é a identidade
+    exata para o erro-padrão do coeficiente de grupo num modelo com covariáveis.
+    Este teste monta um desenho 126/42 com idade e sexo, calcula `R2g` regredindo
+    o indicador de grupo sobre as covariáveis, e confere que o fator do script é
+    a entrada da diagonal de `(XtX)^-1` — que é o que o OLS do repositório usa.
+
+    Também fixa a ordem de grandeza: um desnível de 4 anos de idade entre casos e
+    controles dá R2g da ordem de 0,03 e inflação da ordem de 1,5%, não de 100%.
+    """
+    sm = pytest.importorskip("statsmodels.api")
+    n1, n2 = 126, 42
+    r = np.random.default_rng(20270101)
+    grupo = np.r_[np.ones(n1), np.zeros(n2)]
+    sexo = r.integers(0, 2, n1 + n2).astype(float)
+    for desnivel in (0.0, 4.0, 15.0):
+        idade = r.normal(68, 10, n1 + n2) + desnivel * grupo
+        covs = sm.add_constant(np.c_[idade, sexo])
+        r2g = float(sm.OLS(grupo, covs).fit().rsquared)
+        X = sm.add_constant(np.c_[grupo, idade, sexo])
+        real = float(np.linalg.inv(X.T @ X)[1, 1] ** 0.5)
+        assert PD.fator(n1, n2, r2g) == pytest.approx(real, rel=1e-10), desnivel
+        if desnivel == 4.0:
+            assert r2g < 0.10, "um desnível de 4 anos não produz R2g grande"
+            assert PD.inflacao(r2g) < 1.05, "nem inflação de 100%, como uma revisão sugeriu"
+    # Sem desnível nenhum a inflação some, e o fator volta a ser o do contraste simples.
+    assert PD.fator(n1, n2, 0.0) == pytest.approx(PD.fator_sem_ajuste(n1, n2), rel=1e-12)
+
+
 def test_o_veredito_de_equivalencia_e_invariante_ao_fator_desconhecido(poder):
     """O que salva o braço: efeito e margem carregam o mesmo fator, e ele cancela."""
     gl, alfa, t_obs = 164, 0.05, 1.2
