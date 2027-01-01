@@ -276,7 +276,7 @@ neurodegenerativa rapidamente fatal, muita proteína sobe. Um p pequeno sozinho 
 - **Imputação KNN (k = 3)** sobre os ausentes: declarada, não corrigível por fora.
 - **Uma réplica mantida** quando a proteína está em mais de um painel: não se aplica à sintaxina-6.
 
-## 10. Veredito em três estados, e o que mata a ideia
+## 10. Veredito em quatro estados, e o que mata a ideia
 
 | Estado | Condição |
 |---|---|

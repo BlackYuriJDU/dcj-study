@@ -790,6 +790,43 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 `::test_o_curso_da_doenca_no_camundongo_entra_com_numero` e
 `::test_bloqueios_da_camada_b_conferidos_na_fonte`.
 
+## Vigésimo quinto e vigésimo sexto erro, e um achado que não procedeu (01/01/2027)
+
+O revisor do repositório (kimi-k3.1-pro + glm-5.3) achou seis coisas na 5ª redação. Três já tinham
+caído em `fc38d3e`. Duas procedem. **Uma não procede, e fica registrada porque conferir e recusar é
+parte do método.**
+
+### 25. O título do §10 dizia "três estados"
+
+A tabela do §10 lista quatro, o texto diz "os quatro estados são impressos por `veredito()`", o §5 diz
+"é por isso que §10 tem quatro estados, e não três", e o `poder.json` traz quatro. Só o título ficou
+para trás — e é o resíduo exato da redação que caiu **porque** três estados apagavam o efeito na
+direção contrária. Quem citasse o título contradiria a regra congelada.
+
+### 26. A guarda de negação reprovava um plano corretamente negado
+
+O teste exige que cada palavra perigosa apareça junto de uma negação, e proíbe as afirmações
+correspondentes. Mas `"não prova causalidade"` — **uma das formas que a própria mensagem de falha
+recomenda** — contém `"prova causalidade"`, que a lista de proibições rejeita; e `"não é uso
+diagnóstico"` contém `"uso diagnóstico"`. Um plano negado do jeito que o teste ensina deixaria o CI
+vermelho, e a correção sugerida pela mensagem seria reescrever a negação, não o conteúdo. Agora as
+negações aceitas são retiradas do texto antes de procurar afirmações. **Conferido por injeção nos dois
+sentidos:** com `"não prova causalidade"` plantado no plano, a guarda antiga reprovaria por
+`prova causalidade` e a nova passa; com `"prova causalidade"` nu, a nova continua reprovando.
+
+### Não procede: a regra de exclusão em DP (§6) não mistura unidades
+
+O achado de severidade alta dizia que falta o fator `sqrt(1/n1+1/n2)` e que a condição dispara até
+para o nulo perfeito, calculando `(0 + 1,6545) · 1 = 1,65 ≥ 0,445`. O texto **já traz** esse fator,
+escrito `fator(0)`, que vale 0,178174; o revisor substituiu por 1. Com o fator real, `t_obs = 0` dá
+**0,2947**, que não exclui nada — coerente com o "limite estreito" que o §10 dá ao mesmo dado. Não há
+contradição entre os parágrafos. A correção sugerida pelo revisor,
+`(t_obs + t_crit) · sqrt(1/n1+1/n2) · fator(0)`, contaria o fator **duas vezes** (daria 0,0525). A
+segunda metade da sugestão dele, porém, concorda com o texto: o limiar de exclusão é
+`t_obs + t_crit ≥ 2,4968`, e `0,445 / fator(0) = 2,4976`.
+
+Sétima redação congelada, sha256 `0462d544f0ecb1da7182de384f0adbb38abe112fcfac195b61c923fe00eaf9ea`.
+
 ## Vigésimo ao vigésimo quarto erro da Camada A: os guardas também tinham buraco (01/01/2027)
 
 Cinco achados do CodeRabbit sobre a 5ª redação, todos confirmados por código. **Dois deles são falhas

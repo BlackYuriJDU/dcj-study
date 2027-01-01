@@ -577,10 +577,29 @@ def test_um_desfecho_primario_com_direcao_e_alfa_declarados():
         assert any(f in CORRIDO for f in formas), (
             f"o plano cita '{proibido}' sem negar: uma destas formas tem de aparecer: {formas}"
         )
+    # Antes de procurar afirmações, TIRAR as negações aceitas do texto. Sem isto o
+    # teste se contradizia: "não prova causalidade" é uma das formas que a mensagem
+    # acima recomenda, e contém "prova causalidade", que a lista abaixo proíbe —
+    # então um plano corretamente negado deixava o CI vermelho, e a correção que o
+    # teste ensinava era reescrever a negação, não o conteúdo. Mesmo conflito entre
+    # "não é uso diagnóstico" e "uso diagnóstico".
+    sem_negacoes = CORRIDO
+    for formas in negacoes.values():
+        for f in formas:
+            sem_negacoes = sem_negacoes.replace(f, " ")
     for afirmacao in ("confirma causalidade", "prova causalidade", "estabelece causalidade",
                       "valida um biomarcador", "é um biomarcador", "uso diagnóstico",
                       "serve para diagnóstico", "valor diagnóstico"):
-        assert afirmacao not in CORRIDO, f"o plano não pode afirmar: {afirmacao}"
+        assert afirmacao not in sem_negacoes, f"o plano não pode afirmar: {afirmacao}"
+    # E a retirada não pode virar porta dos fundos: a afirmação nua continua proibida.
+    for nua, negada in (("prova causalidade", "não prova causalidade"),
+                        ("uso diagnóstico", "não é uso diagnóstico")):
+        enxerto = CORRIDO + " " + nua
+        for formas in negacoes.values():
+            for f in formas:
+                enxerto = enxerto.replace(f, " ")
+        assert nua in enxerto, f"a retirada de negações engoliu a afirmação nua: {nua}"
+        assert negada not in enxerto
 
 
 def test_os_controles_estao_declarados_antes(estrutura):
