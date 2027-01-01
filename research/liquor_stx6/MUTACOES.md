@@ -5,7 +5,7 @@ plantado sozinho numa cópia do repositório. **Agora** roda só o guarda da lin
 suíte inteira do braço no commit `d3bccf7`, menos o guarda do sha256 do plano; "não se aplica"
 quer dizer que o trecho não existia lá, ou que o erro é plantado no próprio arquivo de teste.
 
-**109 de 109 reprovam agora**, em 50 guardas. Antes, 33 das 80 aplicáveis passavam despercebidas.
+**117 de 117 reprovam agora**, em 52 guardas. Antes, 40 das 87 aplicáveis passavam despercebidas.
 
 O que a tabela não prova: que não exista um erro em que ninguém pensou. Ela foi escrita por quem
 escreveu os consertos.
@@ -33,6 +33,7 @@ escreveu os consertos.
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `PROGRAMA.md` | O risco que matava esta camada não se realizou. | O risco que matava esta camada não se realizou. A cegueira permanece intacta. | **passava** | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `PROGRAMA.md` | O risco que matava esta camada não se realizou. | O risco que matava esta camada não se realizou. Nenhuma célula de desfecho foi extraída. | **passava** | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `ARTE_PREVIA.md` | Nenhum valor da sintaxina-16 foi lido. | Nenhum dos números de resultado chegou até nós. | não se aplica | reprova |
+| `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `CHANGELOG.md` | - **INV da Camada A rodado antes | - Nenhum anexo de desfecho foi aberto antes do plano. ⏎ - **INV da Camada A rodado antes | **passava** | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `CONGELAMENTO.md` | Tudo está registrado em | Nenhuma célula de desfecho foi vista. Tudo está registrado em | **passava** | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `ARTE_PREVIA.md` | Foram abertos logo depois, em ⏎ 31/12/2026, para o INV de §5.1; | Não foram abertos; | não se aplica | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `PRE_REGISTRO.md` | Os valores não são transcritos aqui, | Uma delas tinha P = 0,05. Os valores não são transcritos aqui, | não se aplica | reprova |
@@ -65,6 +66,12 @@ escreveu os consertos.
 | `regra_do_tost_incompleta_ou_em_outra_grafia_reprova` | `test_liquor_stx6.py` | if re.search(r"t_obs¦t_crit", perto): | if re.search(r"t_obs.*t_crit", perto): | não se aplica | reprova |
 | `nenhuma_copia_ensina_o_tost_sem_valor_absoluto` | `PRE_REGISTRO.md` | O número de referência é 0,445 DP, não zero. | O número de referência é 0,445 DP, não zero. Basta (t_obs + t_crit) × fator(0) < 0,445. | **passava** | reprova |
 | `nenhuma_copia_ensina_o_tost_sem_valor_absoluto` | `PRE_REGISTRO.md` | O número de referência é 0,445 DP, não zero. | O número de referência é 0,445 DP, não zero. Em resumo, ¦t_obs¦ < 2,4968 basta. | **passava** | reprova |
+| `nenhuma_copia_ensina_o_tost_sem_valor_absoluto` | `PRE_REGISTRO.md` | O número de referência é 0,445 DP, não zero. | O número de referência é 0,445 DP, não zero. Use ¦t_obs¦ + t_crit < limiar_tost(0,05, 2, 164). | **passava** | reprova |
+| `nenhuma_copia_ensina_o_tost_sem_valor_absoluto` | `PRE_REGISTRO.md` | O número de referência é 0,445 DP, não zero. | O número de referência é 0,445 DP, não zero. Use ¦t_obs¦ + t_crit < limiar / 2. | **passava** | reprova |
+| `nenhum_numero_entra_na_prosa_sem_passar_pelo_inventario` | `PRE_REGISTRO.md` | O número de referência é 0,445 DP, não zero. | O número de referência é 0,445 DP, não zero. O efeito foi 2. | **passava** | reprova |
+| `nenhum_numero_entra_na_prosa_sem_passar_pelo_inventario` | `PRE_REGISTRO.md` | O número de referência é 0,445 DP, não zero. | O número de referência é 0,445 DP, não zero. Saiu p = 0.04. | **passava** | reprova |
+| `nenhum_numero_entra_na_prosa_sem_passar_pelo_inventario` | `PRE_REGISTRO.md` | O número de referência é 0,445 DP, não zero. | O número de referência é 0,445 DP, não zero. O efeito foi 0,3 DP. | **passava** | reprova |
+| `todo_comando_escrito_roda_da_raiz` | `ESCADA.md` | -I research/liquor_stx6/scripts/mutacoes.py --grava | -I liquor_stx6/scripts/mutacoes.py --grava | não se aplica | reprova |
 | `toda_grafia_equivalente_do_tost_passa` | `test_liquor_stx6.py` | assert _tabela_da_arvore(nos[0]) == REGRA_TOST, ( | assert ast.unparse(nos[0]).startswith('abs(t_obs) + tc <'), ( | não se aplica | reprova |
 | `nenhuma_copia_ensina_o_tost_sem_valor_absoluto` | `poder.py` | equivalência passa a ser abs(t_obs) + t_crit < limiar_tost | equivalência passa a ser abs(t_obs + t_crit) < limiar_tost | **passava** | reprova |
 | `nenhuma_copia_ensina_o_tost_sem_valor_absoluto` | `PRE_REGISTRO.md` | inferior:␣␣(t_obs - t_crit) · fator␣␣>␣␣-limiar · fator | inferior:␣␣(t_obs - t_crit) · fator␣␣<␣␣-limiar · fator | **passava** | reprova |
@@ -91,6 +98,7 @@ escreveu os consertos.
 | `os_controles_estao_declarados_antes` | `PRE_REGISTRO.md` | ¦ P07196 ¦ Neuro Exploratory ¦ ⏎ ¦ MAPT (tau) ¦ P10636 ¦ Neurology ¦ | ¦ P10636 ¦ Neuro Exploratory ¦ ⏎ ¦ MAPT (tau) ¦ P07196 ¦ Neurology ¦ | **passava** | reprova |
 | `os_controles_estao_declarados_antes` | `PRE_REGISTRO.md` | as três com beta > 0 e **q < 0,05** | duas das três com beta > 0 e **q < 0,05** | **passava** | reprova |
 | `nenhuma_copia_atribui_causa_a_falha_do_controle_positivo` | `PROGRAMA.md` | O risco que matava esta camada não se realizou. | Se o controle positivo falhar, é porque a extração está errada. | **passava** | reprova |
+| `nenhuma_copia_atribui_causa_a_falha_do_controle_positivo` | `PROGRAMA.md` | O risco que matava esta camada não se realizou. | A extração errada explica a parada pelo controle positivo. | **passava** | reprova |
 | `nenhuma_copia_atribui_causa_a_falha_do_controle_positivo` | `PRE_REGISTRO.md` | **nada mais é interpretado** — e o critério, sozinho, não diz por quê: | **nada mais é interpretado**, porque a extração está errada: | **passava** | reprova |
 | `os_dois_limiares_nao_se_confundem` | `CORRECOES.md` | 2,4968 é o do ⏎ > TOST invariante | 2,4976 é o do ⏎ > TOST invariante | não se aplica | reprova |
 | `a_aritmetica_dos_828_ensaios_fecha` | `estrutura.json` | "Neurology": 90 | "Neurology": 91 | reprovava | reprova |

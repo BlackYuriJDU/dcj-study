@@ -794,8 +794,8 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 
 Achados antes do merge do PR #111: o 54 por auditoria do registro da sessão que baixou os anexos; os
 erros E1 a E8 (55 a 58 e 74 a 77) pelo CodeRabbit no commit `9bf3199`; os 59 a 73 plantando mutações nos
-próprios guardas; os 78 a 80 pelo CodeRabbit em `aba4012`; os 81 a 88, 89 a 93, 94 e 95, e 97 a 99 pelo revisor
-de modelos, em `d9415a3`, `07d5995`, `1475487` e `983a0a7`; o 96 ao reler as frases que o conserto do 95 obrigou a aprovar.
+próprios guardas; os 78 a 80 pelo CodeRabbit em `aba4012`; os 81 a 88, 89 a 93, 94 e 95, e 97 a 105 pelo
+revisor de modelos, em `d9415a3`, `07d5995`, `1475487`, `983a0a7` e `c182d0a`; o 96 ao reler as frases que o conserto do 95 obrigou a aprovar.
 
 ### 54. O plano dizia que nenhuma célula de desfecho tinha sido lida. Doze tinham
 
@@ -1116,6 +1116,11 @@ está certo. Achado do revisor de modelos em `c182d0a`.
 A `ESCADA.md` mandava rodar `liquor_stx6/scripts/exposicao.py --aprova`, que falha a partir da raiz. Corrigido, e
 um teste confere que todo comando escrito nas cópias aponta para um arquivo que existe. Achado do revisor de
 modelos em `c182d0a`.
+
+### 105. O registro da revisão omitia a primeira rodada
+
+O `REVISAO.md` listava o CodeRabbit só em `aba4012`, e deixava fora a rodada em `9bf3199`, que achou os oito erros
+E1 a E8. Entrou na tabela. Achado do revisor de modelos em `c182d0a`.
 
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 

@@ -1,24 +1,27 @@
 # Revisão independente da 13ª redação do plano
 
-Feita em 01/01/2027, depois dos consertos, por revisores que não escreveram o plano nem os consertos. Cada
+Feita em 01/01/2027, por revisores que não escreveram o plano nem os consertos. Cada
 achado foi conferido no código antes de virar mudança.
 
 | Revisor | Commit revisado | O que cobriu | Achados |
 |---|---|---|---|
+| CodeRabbit | `9bf3199` | a 12ª redação, antes dos consertos | 8 (E1 a E8), todos procediam |
 | CodeRabbit | `aba4012` | o que mudou desde `9bf3199` | 5, todos procediam |
 | `analisar` (OpenCode Go) | `d9415a3` | os arquivos mudados desde `e917dc4` | 8, todos procediam, e 1 ressalva no resumo |
 | `analisar` (OpenCode Go) | `07d5995` | os arquivos mudados desde `d9415a3` | 10: 8 procediam, 2 não |
 | `analisar` (OpenCode Go) | `1475487` | os arquivos mudados desde `07d5995` | 3, todos procediam |
 | `analisar` (OpenCode Go) | `983a0a7` | os arquivos mudados desde `1475487` | 3, todos procediam |
+| `analisar` (OpenCode Go) | `c182d0a` | os arquivos mudados desde `983a0a7` | 6, todos procediam |
 
-O `analisar` é a revisão por dois modelos com conferência cruzada. Nas quatro vezes ele rodou inteiro (42, 35, 25 e
-21 minutos; quando a cota bloqueia, sai em segundos). Nas duas primeiras `glm-5.3` não respondeu e os achados são de
+O `analisar` é a revisão por dois modelos com conferência cruzada. Nas cinco vezes ele rodou inteiro (42, 35, 25,
+21 e 12 minutos; quando a cota bloqueia, sai em segundos). Nas duas primeiras `glm-5.3` não respondeu e os achados são de
 `kimi-k3.1-pro` e `qwen4-max`; nas outras, de `kimi-k3.1-pro` e `glm-5.3`.
 
 ## O que foi refutado, e o destino
 
 | Achado | Gravidade dada | `CORRECOES.md` |
 |---|---|---|
+| os oito erros E1 a E8, descritos no §10 da [`ESCADA.md`](../programa/ESCADA.md) | várias | 55 a 58 e 74 a 77 |
 | duas caudas do TOST ligadas por "ou" passavam pelo guarda | menor | 78 |
 | o resumo do congelamento omitia a lista do MOESM7 | menor | 79 |
 | "a ordem dos commits prova que o plano é anterior à análise" | menor | 79 |
@@ -47,6 +50,12 @@ O `analisar` é a revisão por dois modelos com conferência cruzada. Nas quatro
 | o guarda da atribuição causal só lia o plano | média | 97 |
 | "nenhuma célula foi extraída" passava pela lista aprovada | média | 98 |
 | a coluna "antes" aceitava qualquer pasta | baixa | 99 |
+| o varredor do TOST jogava fora os argumentos do limiar | **alta** | 100 |
+| a atribuição causal era procurada por seis conectivos | média | 101 |
+| o selo da exposição não alcançava o `CHANGELOG.md` | média | 102 |
+| inteiro e decimal com ponto entravam na prosa sem conferência | baixa | 103 |
+| comando com caminho inexistente na `ESCADA.md` | baixa | 104 |
+| este arquivo omitia a rodada do CodeRabbit em `9bf3199` | baixa | 105 |
 
 ## O que não procede, e por quê
 
@@ -65,7 +74,6 @@ Nenhum achado mudou o texto do plano, o desfecho, a margem, a regra de equivalê
   pelos testes (t não central do scipy, simulação e `statsmodels`).
 - Revisor que não achou erro num ponto não atesta que o ponto está certo.
 - Nenhum deles é especialista humano em proteômica de líquor ou em sCJD.
-- Os consertos dos erros 97 a 99 são posteriores ao último commit listado acima.
-- Alguns guardas do texto do plano procuram frases proibidas (a causa da falha do controle positivo, o número da
-  redação). Guarda assim sempre deixa passar uma redação em que ninguém pensou. A garantia
+- Os consertos dos erros 100 a 105 são posteriores ao último commit listado acima.
+- Alguns guardas do texto do plano procuram frases proibidas (o número da redação, por exemplo). Guarda assim sempre deixa passar uma redação em que ninguém pensou. A garantia
   fechada é o sha256, do plano e das outras quatro cópias: nenhuma frase muda nelas sem quebrar o selo.
