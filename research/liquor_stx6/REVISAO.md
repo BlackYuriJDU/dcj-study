@@ -1,5 +1,7 @@
 # Revisão independente da 13ª redação do plano
 
+> **Há refutações materiais abertas (erros 108 a 115). A 13ª redação não deve ser fundida como está.**
+
 Feita em 01/01/2027, por revisores que não escreveram o plano nem os consertos. Cada
 achado foi conferido no código antes de virar mudança.
 
@@ -12,9 +14,11 @@ achado foi conferido no código antes de virar mudança.
 | `analisar` (OpenCode Go) | `1475487` | os arquivos mudados desde `07d5995` | 3, todos procediam |
 | `analisar` (OpenCode Go) | `983a0a7` | os arquivos mudados desde `1475487` | 3, todos procediam |
 | `analisar` (OpenCode Go) | `c182d0a` | os arquivos mudados desde `983a0a7` | 6, todos procediam |
+| revisor sem contexto ([relatório](REVISAO_SEM_CONTEXTO.md)) | `54d26f8` | o plano inteiro, os scripts e os testes | 9 materiais, 6 menores e 1 cosmético, todos procediam |
 
 O `analisar` é a revisão por dois modelos com conferência cruzada. Nas cinco vezes ele rodou inteiro (42, 35, 25,
-21 e 12 minutos; quando a cota bloqueia, sai em segundos). Nas duas primeiras `glm-5.3` não respondeu e os achados são de
+21 e 12 minutos; quando a cota bloqueia, sai em segundos, como em
+`54d26f8`, que por isso foi ao revisor sem contexto). Nas duas primeiras `glm-5.3` não respondeu e os achados são de
 `kimi-k3.1-pro` e `qwen4-max`; nas outras, de `kimi-k3.1-pro` e `glm-5.3`.
 
 ## O que foi refutado, e o destino
@@ -56,24 +60,33 @@ O `analisar` é a revisão por dois modelos com conferência cruzada. Nas cinco 
 | inteiro e decimal com ponto entravam na prosa sem conferência | baixa | 103 |
 | comando com caminho inexistente na `ESCADA.md` | baixa | 104 |
 | este arquivo omitia a rodada do CodeRabbit em `9bf3199` | baixa | 105 |
+| a parada do controle positivo não parava com booleano do numpy | **material** | 106 |
+| cinco contas erradas passavam pelos testes do veredito | **material** | 107 |
+| "equivalência excluída, com certeza" | **material** | 108, aberto |
+| as 12 células informam a distribuição do painel, e o §2 não diz | **material** | 109, aberto |
+| a regra dos 30% não tem estado no veredito | **material** | 110, aberto |
+| o percentil só filtra a direção prevista | **material** | 111, aberto |
+| o controle da sintaxina-16 não define "subir" | **material** | 112, aberto |
+| ordem, parada e percentil do controle positivo | **material** | 113, aberto |
+| a frase obrigatória pode sair falsa, e o intervalo não tem regra | **material** | 114 e 115, abertos |
+| seis menores e um cosmético no texto do plano | menor | 116 a 122, abertos |
 
 ## O que não procede, e por quê
 
 - **"797 IDs distintos" seriam 796.** O artefato conta 797 identificadores distintos nos 797 ensaios: os dois
   ensaios da NPPB têm IDs diferentes. 796 é a contagem de **proteínas**. As duas frases estão certas.
-- **"excluída" afirmaria que o efeito está fora da margem.** O §5 do plano define o termo no lugar em que o usa:
-  a desigualdade prova que uma ponta do IC90 cruza a margem, e "o que a desigualdade **não** diz é que o
-  intervalo inteiro está fora". Excluída é a **equivalência a 0,445 DP**, para qualquer `R2g`; nada se afirma
-  sobre o efeito. O docstring de `equivalencia_a_margem_fixa` agora diz isso também.
+- ~~**"excluída" afirmaria que o efeito está fora da margem.**~~ Foi recusado aqui em `07d5995`, porque o §5 define o
+  termo. O revisor sem contexto mostrou que a recusa estava errada: virou o erro 108.
 
-Nenhum achado mudou o texto do plano, o desfecho, a margem, a regra de equivalência ou um limiar.
+Nenhum conserto mudou ainda o texto do plano. Os abertos mudam, e os 110 a 113 tocam nas regras de decisão. O que o
+revisor sem contexto **não** refutou: a regra do TOST, o limiar 2,4968, e todos os números das tabelas do §5 e do §6.
 
 ## O que esta revisão não prova
 
-- Os dois revisores leem diferenças e texto. Nenhum refez a estatística numa rota própria: isso é feito
-  pelos testes (t não central do scipy, simulação e `statsmodels`).
+- O CodeRabbit e o `analisar` leem diferenças e texto. Só o revisor sem contexto refez a estatística numa rota
+  própria; fora ele, isso é feito pelos testes (t não central do scipy, simulação e `statsmodels`).
 - Revisor que não achou erro num ponto não atesta que o ponto está certo.
 - Nenhum deles é especialista humano em proteômica de líquor ou em sCJD.
-- Os consertos dos erros 100 a 105 são posteriores ao último commit listado acima.
+- Os consertos dos erros 106 e 107 são posteriores ao último commit listado acima.
 - Alguns guardas do texto do plano procuram frases proibidas (o número da redação, por exemplo). Guarda assim sempre deixa passar uma redação em que ninguém pensou. A garantia
   fechada é o sha256, do plano e das outras quatro cópias: nenhuma frase muda nelas sem quebrar o selo.

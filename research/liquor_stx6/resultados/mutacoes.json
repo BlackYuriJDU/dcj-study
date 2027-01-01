@@ -420,6 +420,41 @@
   "reprovou": true
  },
  {
+  "guarda": "test_as_decisoes_mudam_exatamente_na_fronteira",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "    if t_obs > tc:",
+  "para": "    if t_obs > 1.974535:",
+  "reprovou": true
+ },
+ {
+  "guarda": "test_as_decisoes_mudam_exatamente_na_fronteira",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "    if -t_obs > tc:",
+  "para": "    if t_obs < -1.974535:",
+  "reprovou": true
+ },
+ {
+  "guarda": "test_as_decisoes_mudam_exatamente_na_fronteira",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "    superior = (t_obs + tc) * f0",
+  "para": "    tc = _t_critico(alfa, 2, gl)\n    superior = (t_obs + tc) * f0",
+  "reprovou": true
+ },
+ {
+  "guarda": "test_as_decisoes_mudam_exatamente_na_fronteira",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "    superior = (t_obs + tc) * f0",
+  "para": "    tc = _t_critico(2 * alfa, 1, gl)\n    superior = (t_obs + tc) * f0",
+  "reprovou": true
+ },
+ {
+  "guarda": "test_as_decisoes_mudam_exatamente_na_fronteira",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "    return t_obs * fator(n1, n2, r2g)",
+  "para": "    return t_obs * fator(n1, n2, r2g) * inflacao(r2g)",
+  "reprovou": true
+ },
+ {
   "guarda": "test_toda_grafia_equivalente_do_tost_passa",
   "arquivo": "tests/test_liquor_stx6.py",
   "de": "assert _tabela_da_arvore(nos[0]) == REGRA_TOST, (",
@@ -520,15 +555,15 @@
  {
   "guarda": "test_o_veredito_positivo_exige_as_tres_condicoes_do_plano",
   "arquivo": "research/liquor_stx6/scripts/poder.py",
-  "de": "percentil >= 90 and",
-  "para": "percentil >= 80 and",
+  "de": "percentil >= 90:",
+  "para": "percentil >= 80:",
   "reprovou": true
  },
  {
   "guarda": "test_o_veredito_positivo_exige_as_tres_condicoes_do_plano",
   "arquivo": "research/liquor_stx6/scripts/poder.py",
-  "de": "percentil >= 90 and controle_positivo:",
-  "para": "percentil >= 90:",
+  "de": "    if not controle_positivo:\n",
+  "para": "    if controle_positivo is False:\n",
   "reprovou": true
  },
  {
@@ -758,8 +793,8 @@
  {
   "guarda": "test_o_veredito_positivo_exige_as_tres_condicoes_do_plano",
   "arquivo": "research/liquor_stx6/scripts/poder.py",
-  "de": "    if controle_positivo is False:\n",
-  "para": "    if controle_positivo is False and t_obs > 0:\n",
+  "de": "    if not controle_positivo:\n",
+  "para": "    if not controle_positivo and t_obs > 0:\n",
   "reprovou": true
  },
  {

@@ -795,7 +795,9 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 Achados antes do merge do PR #111: o 54 por auditoria do registro da sessão que baixou os anexos; os
 erros E1 a E8 (55 a 58 e 74 a 77) pelo CodeRabbit no commit `9bf3199`; os 59 a 73 plantando mutações nos
 próprios guardas; os 78 a 80 pelo CodeRabbit em `aba4012`; os 81 a 88, 89 a 93, 94 e 95, e 97 a 105 pelo
-revisor de modelos, em `d9415a3`, `07d5995`, `1475487`, `983a0a7` e `c182d0a`; o 96 ao reler as frases que o conserto do 95 obrigou a aprovar.
+revisor de modelos, em `d9415a3`, `07d5995`, `1475487`, `983a0a7` e `c182d0a`; o 96 ao reler as
+frases que o conserto do 95 obrigou a aprovar; os 106 a 122 por um revisor sem contexto, em `54d26f8`. **Os 108 a
+122 estão abertos.**
 
 ### 54. O plano dizia que nenhuma célula de desfecho tinha sido lida. Doze tinham
 
@@ -1135,6 +1137,94 @@ Os testes usavam `t_obs` longe dos cortes. Trocar o `t` unilateral pelo bilatera
 usar IC95 ou IC80 na margem fixa, ou elevar a inflação ao quadrado em `d_de_p` não reprovava nada que testasse a
 conta. As contas publicadas estavam certas. Agora cada decisão é testada a 0,001 do corte, calculado pelo scipy, e
 `d_de_p` por igualdade. Achado do revisor sem contexto em `54d26f8`.
+
+### 108. "Equivalência excluída, com certeza" promete demais
+
+A desigualdade do §5 prova que o TOST contra 0,445 DP não passa para nenhum `R2g`. Não prova que o efeito seja
+grande: com efeito verdadeiro zero ela dispara em 40,0% das vezes. A revisão anterior já tinha apontado a palavra,
+e eu a mantive porque o §5 a define; estava errado. O certo é "não demonstrável".
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 109. O §2 não diz que as 12 células informam o painel inteiro
+
+Com a correção de Benjamini-Hochberg, um par (P, Q) limita a fração das 797 com q < 0,05. Em 2.000 simulações
+com dados sintéticos, o limite valeu em todas. Três pares foram vistos antes de a regra dos 30% ser escolhida, e o
+§2 não diz isso. Nenhuma conta foi feita com os pares vistos.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 110. A regra dos 30% não tem estado no veredito
+
+O §8 manda ler só o percentil se mais de 30% do painel tiver q < 0,05. O §10 e o código ignoram isso: `t_obs = 0,5`
+com percentil 92 sai "limite estreito" nos dois casos.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 111. O percentil só filtra a direção prevista
+
+`t_obs = 5` com percentil 89 sai "indeterminado", e a diferença demonstrada some. `t_obs = −2` com percentil 60 sai
+"efeito na direção contrária", mesmo que o painel todo tenha caído.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 112. O controle da sintaxina-16 não define "subir"
+
+Com o mesmo efeito verdadeiro de 0,3 DP nas duas e independência, "a 6 sobe e a 16 não" ocorre em 25% das vezes.
+Chamar isso de especificidade é comparar significâncias, não efeitos.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 113. O controle positivo tem ordem, parada e percentil ambíguos
+
+O §11 manda ler os controles antes da distribuição, mas o critério é o decil dos 797. Os §8 e §10 dizem que o braço
+para e também que se investiga, sem dizer se ele volta. E no posto 80 o percentil é 90,09 ou 89,96, conforme a
+definição, que não está escrita.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 114. A frase obrigatória do §6 pode sair falsa
+
+"Um nulo aqui não exclui 0,2 ou 0,3 DP", qualquer que seja o resultado. Com `t_obs = −1` o IC90 vai até 0,117 DP e
+exclui os dois na direção prevista.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 115. O intervalo do desfecho primário não tem regra
+
+O §1 promete "de quanto, com intervalo", e nenhuma seção fixa nível, unidade ou fórmula. Em NPX ele é executável:
+o erro-padrão é `|beta| / t_obs`.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 116. O §5 diz que falta o erro-padrão, e o que falta é outra coisa
+
+O erro-padrão em NPX sai de beta e P. O que não é publicado é o desvio-padrão residual, ou o `R2g`.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 117. O §2 se contradiz sobre o que pode vir da exposição
+
+Diz que nenhum número do plano vem das 12 células e, logo depois, que não dá para provar isso para 90% e 30%. Também
+não diz se a sintaxina-16 e os controles positivos estavam entre as 80 proteínas lidas do MOESM7.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 118. Premissas do P publicado que o plano não declara
+
+Que o P é bilateral e do modelo ajustado, que cada comparação tem modelo próprio (164 graus de liberdade) e que as
+variâncias são iguais.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 119. "Indeterminado é o desfecho mais provável" não tem conta
+
+Com efeito verdadeiro zero e controle aprovado, "limite estreito" ocorre em 59,9% das vezes.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 120. Os casos são 42 por subtipo por desenho
+
+O contraste primário é a média de uma mistura montada pelo estudo, não a da população com sCJD, e isso não está dito.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 121. Secundários sem regra
+
+Falta dizer o que fazer se o log2FC bruto discordar do beta, e qual o papel e a correção das outras 6 comparações.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
+
+### 122. O começo da faixa do §5 está arredondado para o lado errado
+
+Em 0,843 a desigualdade ainda não vale: o corte é 0,84336. O certo é 0,844.
+**Aberto:** o conserto muda o plano, e fica para a 14ª redação.
 
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 

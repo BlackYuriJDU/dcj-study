@@ -5,7 +5,7 @@ plantado sozinho numa cópia do repositório. **Agora** roda só o guarda da lin
 suíte inteira do braço no commit `d3bccf7`, menos o guarda do sha256 do plano; "não se aplica"
 quer dizer que o trecho não existia lá, ou que o erro é plantado no próprio arquivo de teste.
 
-**117 de 117 reprovam agora**, em 52 guardas. Antes, 40 das 87 aplicáveis passavam despercebidas.
+**122 de 122 reprovam agora**, em 53 guardas. Antes, 43 das 89 aplicáveis passavam despercebidas.
 
 O que a tabela não prova: que não exista um erro em que ninguém pensou. Ela foi escrita por quem
 escreveu os consertos.
@@ -72,6 +72,11 @@ escreveu os consertos.
 | `nenhum_numero_entra_na_prosa_sem_passar_pelo_inventario` | `PRE_REGISTRO.md` | O número de referência é 0,445 DP, não zero. | O número de referência é 0,445 DP, não zero. Saiu p = 0.04. | **passava** | reprova |
 | `nenhum_numero_entra_na_prosa_sem_passar_pelo_inventario` | `PRE_REGISTRO.md` | O número de referência é 0,445 DP, não zero. | O número de referência é 0,445 DP, não zero. O efeito foi 0,3 DP. | **passava** | reprova |
 | `todo_comando_escrito_roda_da_raiz` | `ESCADA.md` | -I research/liquor_stx6/scripts/mutacoes.py --grava | -I liquor_stx6/scripts/mutacoes.py --grava | não se aplica | reprova |
+| `as_decisoes_mudam_exatamente_na_fronteira` | `poder.py` | if t_obs > tc: | if t_obs > 1.974535: | **passava** | reprova |
+| `as_decisoes_mudam_exatamente_na_fronteira` | `poder.py` | if -t_obs > tc: | if t_obs < -1.974535: | **passava** | reprova |
+| `as_decisoes_mudam_exatamente_na_fronteira` | `poder.py` | superior = (t_obs + tc) * f0 | tc = _t_critico(alfa, 2, gl) ⏎␣␣␣␣␣superior = (t_obs + tc) * f0 | **passava** | reprova |
+| `as_decisoes_mudam_exatamente_na_fronteira` | `poder.py` | superior = (t_obs + tc) * f0 | tc = _t_critico(2 * alfa, 1, gl) ⏎␣␣␣␣␣superior = (t_obs + tc) * f0 | **passava** | reprova |
+| `as_decisoes_mudam_exatamente_na_fronteira` | `poder.py` | return t_obs * fator(n1, n2, r2g) | return t_obs * fator(n1, n2, r2g) * inflacao(r2g) | **passava** | reprova |
 | `toda_grafia_equivalente_do_tost_passa` | `test_liquor_stx6.py` | assert _tabela_da_arvore(nos[0]) == REGRA_TOST, ( | assert ast.unparse(nos[0]).startswith('abs(t_obs) + tc <'), ( | não se aplica | reprova |
 | `nenhuma_copia_ensina_o_tost_sem_valor_absoluto` | `poder.py` | equivalência passa a ser abs(t_obs) + t_crit < limiar_tost | equivalência passa a ser abs(t_obs + t_crit) < limiar_tost | **passava** | reprova |
 | `nenhuma_copia_ensina_o_tost_sem_valor_absoluto` | `PRE_REGISTRO.md` | inferior:␣␣(t_obs - t_crit) · fator␣␣>␣␣-limiar · fator | inferior:␣␣(t_obs - t_crit) · fator␣␣<␣␣-limiar · fator | **passava** | reprova |
@@ -86,8 +91,8 @@ escreveu os consertos.
 | `o_veredito_em_dp_so_exclui_nunca_demonstra` | `poder.py` | return "excluida" if fora else "indeterminada" | return "excluida" if fora else "equivalente" | reprovava | reprova |
 | `a_equivalencia_tem_margem_declarada` | `PRE_REGISTRO.md` | **"nulo forte" não pode aparecer no relatório** | **"nulo forte" pode aparecer no relatório** | reprovava | reprova |
 | `a_equivalencia_tem_margem_declarada` | `poder.py` | "delta_declarado": round(margem_de_equivalencia(*primario), 3) | "delta_declarado": round(margem_de_equivalencia(*primario, r2g=0.2), 3) | reprovava | reprova |
-| `o_veredito_positivo_exige_as_tres_condicoes_do_plano` | `poder.py` | percentil >= 90 and | percentil >= 80 and | **passava** | reprova |
-| `o_veredito_positivo_exige_as_tres_condicoes_do_plano` | `poder.py` | percentil >= 90 and controle_positivo: | percentil >= 90: | **passava** | reprova |
+| `o_veredito_positivo_exige_as_tres_condicoes_do_plano` | `poder.py` | percentil >= 90: | percentil >= 80: | não se aplica | reprova |
+| `o_veredito_positivo_exige_as_tres_condicoes_do_plano` | `poder.py` | if not controle_positivo: ⏎ | if controle_positivo is False: ⏎ | não se aplica | reprova |
 | `o_veredito_tem_quatro_estados_e_separa_a_direcao_contraria` | `poder.py` | if -t_obs > tc: | if -t_obs > 2 * tc: | reprovava | reprova |
 | `o_veredito_tem_tres_estados_e_uma_regra_de_parada` | `PRE_REGISTRO.md` | **e** percentil ≥ 90 entre os 797 | **e** percentil ≥ 80 entre os 797 | **passava** | reprova |
 | `o_veredito_tem_tres_estados_e_uma_regra_de_parada` | `PRE_REGISTRO.md` | **por último** a linha da sintaxina-6 | **primeiro** a linha da sintaxina-6 | reprovava | reprova |
@@ -120,7 +125,7 @@ escreveu os consertos.
 | `as_clausulas_de_decisao_do_plano_estao_inteiras` | `PRE_REGISTRO.md` | O log2FC bruto ⏎␣␣␣entra como secundário, nunca como primário. | O log2FC bruto ⏎␣␣␣entra como primário se for mais claro. | **passava** | reprova |
 | `as_clausulas_de_decisao_do_plano_estao_inteiras` | `PRE_REGISTRO.md` | primeiro os três controles positivos, depois a ⏎␣␣␣␣distribuição dos 797, depois a sintaxina-16, | primeiro a sintaxina-16, depois a ⏎␣␣␣␣distribuição dos 797, depois os três controles positivos, | **passava** | reprova |
 | `o_inv_confere_a_estrutura_dos_anexos` | `PRE_REGISTRO.md` | proteínas; a sintaxina-6 **não** está nela | proteínas; a sintaxina-6 está nela | reprovava | reprova |
-| `o_veredito_positivo_exige_as_tres_condicoes_do_plano` | `poder.py` | if controle_positivo is False: ⏎ | if controle_positivo is False and t_obs > 0: ⏎ | reprovava | reprova |
+| `o_veredito_positivo_exige_as_tres_condicoes_do_plano` | `poder.py` | if not controle_positivo: ⏎ | if not controle_positivo and t_obs > 0: ⏎ | não se aplica | reprova |
 | `o_mde_bate_com_a_t_nao_central_do_scipy` | `poder.py` | PODER_ALVO = 0.80 | PODER_ALVO = 0.70 | reprovava | reprova |
 | `as_clausulas_de_decisao_do_plano_estao_inteiras` | `PRE_REGISTRO.md` | calculado aqui é uma **cota inferior** de ¦d¦ | calculado aqui é uma **cota superior** de ¦d¦ | **passava** | reprova |
 | `as_clausulas_de_decisao_do_plano_estao_inteiras` | `PRE_REGISTRO.md` | **0,445 DP se R2g = 0, e mais que isso se R2g > 0** | **0,445 DP se R2g = 0, e menos que isso se R2g > 0** | **passava** | reprova |
