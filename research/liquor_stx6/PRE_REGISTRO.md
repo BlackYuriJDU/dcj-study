@@ -175,10 +175,16 @@ erro-padrão do coeficiente são publicados. Como `fator(R2g) ≥ fator(0)`, o q
 só num sentido — mas nas **duas caudas**: se
 
 ```
-(t_obs + t_crit) · fator(0) ≥ +0,445     (o IC90 inteiro acima da margem)
+(t_obs + t_crit) · fator(0) ≥ +0,445     (a ponta SUPERIOR do IC90 alcança +0,445)
   OU
-(t_obs − t_crit) · fator(0) ≤ −0,445     (o IC90 inteiro abaixo da margem)
+(t_obs − t_crit) · fator(0) ≤ −0,445     (a ponta INFERIOR do IC90 alcança −0,445)
 ```
+
+Cada desigualdade diz que **uma ponta** do IC90 cruza a margem, e é só disso que se precisa: o TOST
+exige o intervalo inteiro *dentro* de (−0,445, +0,445), então uma ponta fora já o derruba. O que a
+desigualdade **não** diz é que o intervalo inteiro está fora. Com `t_obs = 2` o IC90 é
+[0,062; 0,651] DP: a ponta superior passa de 0,445, logo equivalência está excluída, e mesmo assim o
+intervalo cobre o zero. Excluir equivalência não é demonstrar efeito.
 
 então equivalência a 0,445 DP está **excluída** — com certeza, para qualquer `R2g`. O inverso não
 vale. Com só a cauda alta, `t_obs = −10` daria IC90 de [−2,08; −1,49] DP, fora da margem por qualquer

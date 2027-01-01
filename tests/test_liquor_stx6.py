@@ -279,7 +279,12 @@ def test_a_aritmetica_escrita_no_plano_fecha_em_dois_passos():
     # 828" — e não contém a string "770 + 31". Proibir só a forma simbólica deixava
     # passar exatamente o jeito como o erro aconteceu. Agora qualquer 770 fora do passo
     # correto reprova, simbólico ou verbal.
-    restante = CORRIDO.replace("770 linhas de painel único + 27 linhas multi-painel =", " ")
+    # A âncora parava no "=", então trocar o resultado por "999 linhas" passava.
+    assert "770 linhas de painel único + 27 linhas multi-painel = 797 linhas" in CORRIDO, (
+        "a primeira soma tem de trazer o resultado, não só as parcelas"
+    )
+    restante = CORRIDO.replace(
+        "770 linhas de painel único + 27 linhas multi-painel = 797 linhas", " ")
     restante = restante.replace('"770 + 31"', " ")
     assert "770" not in restante, (
         "o plano traz um 770 fora do passo declarado: a soma de dois passos é a única "
@@ -343,7 +348,12 @@ def test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto(poder):
     # acabado de adotar "injetar noutra grafia" e não apliquei à grafia do próprio
     # plano. Agora normaliza antes de casar, aceita `<` e `≤`, e pega a ordem invertida.
     def _normaliza(txt):
-        return " ".join(txt.replace("\\|", "|").replace("*", "").split())
+        # Os parênteses de agrupamento também escondiam a regra errada:
+        # `(t_obs + t_crit) < limiar` escapava, porque o `)` separava o `t_crit` do `<`.
+        # Some com eles ANTES de casar; `abs(` vira `abs` e continua pego pelo seu padrão.
+        txt = txt.replace("\\|", "|").replace("*", "").replace("abs(", "abs\x00")
+        txt = txt.replace("(", " ").replace(")", " ").replace("abs\x00", "abs(")
+        return " ".join(txt.split())
 
     MENOR = r"[<≤]"
     sem_abs = re.compile(rf"(?<!abs\()(?<!\|)t_obs\s*\+\s*t_cri\w*\s*{MENOR}")
@@ -653,7 +663,13 @@ def test_a_inflacao_desconhecida_esta_declarada_no_plano(poder):
             PD.mde(126, 42, 0.05, 1, r2g=float(r)), abs=5e-4)
         # A coluna de inflação era conferida no texto e a de MDE não: a tabela pública
         # podia trazer 0,900 DP para R2g = 0,20 e a suíte passava.
-        assert _br(valor, 3) in CORRIDO, f"o MDE de R2g={r} não aparece no plano: {valor}"
+        # Presença não liga nada: trocar 0,469 e 0,497 entre as linhas de R2g = 0,10 e
+        # 0,20 deixava as duas presentes e a suíte verde. A linha inteira tem de casar.
+        rot = _br(float(r), 2)   # a tabela escreve 0,05 / 0,10 / 0,20
+        linha = f"| {rot} | {_br(inf['ilustracao'][r], 3)} | {_br(valor, 3)} DP |"
+        if float(r) == 0.0:
+            linha = f"| 0 (grupo ortogonal a idade e sexo) | 1,000 | {_br(valor, 3)} DP |"
+        assert linha in CORRIDO, f"a linha de R2g={r} não bate com o recalculado: {linha!r}"
     # E o poder sob R2g, que vai na direção OPOSTA à cota inferior do MDE.
     for d, linha in inf["poder_sob_esses_r2g"].items():
         for r, valor in linha.items():
@@ -717,10 +733,13 @@ def test_um_desfecho_primario_com_direcao_e_alfa_declarados():
         # "não apenas prova causalidade" AFIRMA causalidade, e mais forte que a forma
         # proibida; a janela de duas palavras engolia a frase inteira. Estas duas
         # construções são afirmativas e nunca são retiradas.
-        AFIRMATIVAS = r"apenas|só|somente|apenas que|s[óo] que"
+        # 2ª tentativa. A 1ª olhava só a palavra logo depois do "não", então
+        # "não TEM apenas valor diagnóstico" — com verbo no meio — voltava a ser engolida.
+        # Agora "apenas", "só" e "somente" bloqueiam a retirada onde quer que caiam na janela.
+        AFIRMATIVAS = r"apenas|só|somente"
         for a in afirmacoes:
             texto = re.sub(
-                rf"não\s+(?!(?:{AFIRMATIVAS})\b)(?:\w+\s+){{0,2}}{re.escape(a)}", " ", texto
+                rf"não\s+(?:(?!(?:{AFIRMATIVAS})\b)\w+\s+){{0,2}}{re.escape(a)}", " ", texto
             )
         for formas in negacoes.values():
             for f in formas:
@@ -740,7 +759,8 @@ def test_um_desfecho_primario_com_direcao_e_alfa_declarados():
             f"a retirada de negações engoliu a afirmação nua: {nua}"
         )
         # Injetar noutra forma, que é a regra: "não apenas X" afirma X.
-        for reforco in ("não apenas", "não só", "não somente"):
+        for reforco in ("não apenas", "não só", "não somente",
+                        "não tem apenas", "não é só", "não traz somente"):
             assert nua in sem_negar(CORRIDO + f" {reforco} {nua}, como a quantifica"), (
                 f"'{reforco} {nua}' afirma e passou pela retirada de negações"
             )

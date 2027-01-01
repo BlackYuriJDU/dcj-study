@@ -790,6 +790,58 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 `::test_o_curso_da_doenca_no_camundongo_entra_com_numero` e
 `::test_bloqueios_da_camada_b_conferidos_na_fonte`.
 
+## Quadragésimo terceiro ao quadragésimo nono erro: a desigualdade prova a ponta (01/01/2027)
+
+Sete achados do CodeRabbit sobre a 9ª redação. Um é de conteúdo, três são guardas que eu tinha
+fechado **pela metade** na rodada anterior, e um é sobreafirmação minha numa entrada antiga.
+
+### 43. A glosa da regra de exclusão era falsa
+
+O §5 escrevia `(t_obs + t_crit)·fator(0) ≥ +0,445` com a glosa "(o IC90 inteiro acima da margem)".
+A desigualdade é **certa** e a glosa é **falsa**: ela prova que *uma ponta* do IC90 cruza a margem,
+e isso basta, porque o TOST exige o intervalo inteiro dentro de (−0,445, +0,445). Conferido: com
+`t_obs = 2` o IC90 é [0,062; 0,651] DP — a ponta superior passa de 0,445, logo equivalência está
+excluída, **e mesmo assim o intervalo cobre o zero**. Excluir equivalência não é demonstrar efeito, e
+a glosa dizia o contrário da tabela que ela própria explicava. Reescrita com a distinção explícita.
+
+### 44 a 46. Três guardas fechados pela metade na rodada anterior
+
+- **O varredor e os parênteses comuns.** Fechei a grafia de pipes escapados e deixei
+  `(t_obs + t_crit) < limiar_tost` passar, porque o `)` separa o `t_crit` do `<`. Agora os parênteses
+  de agrupamento somem antes de casar (`abs(` é preservado), e as seis grafias foram reconferidas.
+- **"não TEM apenas X".** O erro 42 tratou "apenas/só/somente" como afirmativos, mas o lookahead
+  olhava só a palavra logo depois do "não": com verbo no meio, "não tem apenas valor diagnóstico"
+  voltava a ser engolida. A proibição agora vale em toda a janela, e o autoteste injeta as seis
+  construções.
+- **O MDE e a sua linha de `R2g`.** O erro 40 passou a exigir o MDE no texto, mas por presença: trocar
+  0,469 e 0,497 entre as linhas de `R2g = 0,10` e `0,20` deixava as duas presentes e a suíte verde.
+  Agora casa a **linha inteira**, `R2g`, inflação e MDE juntos.
+
+É a quarta rodada seguida em que um guarda meu fecha uma grafia e deixa a vizinha aberta. A regra do
+erro 34 — injetar noutra forma do mesmo erro — só serve se a outra forma for procurada de verdade, e
+eu vinha injetando a forma que já sabia pega.
+
+### 47. A soma verbal conferia as parcelas e não o resultado
+
+A âncora parava no `=`, então trocar "= 797 linhas" por "= 999 linhas" passava, porque a segunda soma
+continua certa. Agora a asserção inclui o resultado.
+
+### 48. Pipes nus dentro de tabela markdown
+
+A explicação da 8ª redação no `CONGELAMENTO.md` traz `|d|` sem escapar, dentro de célula de tabela:
+o renderizador conta 5 colunas onde há 3 e **corta o resto da explicação**, justamente as correções da
+exclusão e da parada. Escapado. O mesmo pipe que derrubou o varredor no erro 41, agora no renderizador.
+
+### 49. Sobreafirmação na entrada 22, corrigida por dentro
+
+A entrada 22 dizia que `veredito` "devolve 'indeterminado' enquanto não forem fornecidos" percentil e
+controle positivo. Vale só no ramo positivo: sem as duas entradas, `veredito(0, 126, 42)` devolve
+"limite estreito", que é o estado correto ali. O portão nunca foi geral, e dizer que era descrevia a
+função como mais restritiva do que ela é. Corrigido dentro da entrada 22, sem apagar a redação
+original. O erro 37 tinha corrigido a *outra* ponta disso — a parada do §8, essa sim geral.
+
+Décima redação congelada, sha256 `77c52892301279c526955600b22d73385c2f752c3e0d40fe2faa72ca7d43fe36`.
+
 ## Trigésimo quinto ao quadragésimo segundo erro: o poder era cota superior (01/01/2027)
 
 Oito achados sobre a 8ª redação, agora com três modelos. **Três mudam o que o braço pode afirmar**, e
@@ -1041,8 +1093,14 @@ no script, o teste falha; com o arquivo restaurado, passa. O guarda não foi afi
 §10 exige três condições para o estado positivo — p unilateral < 0,05 **e** percentil ≥ 90 entre as 797
 **e** controle positivo passando. O código exigia só a primeira: com `t_obs = 3` e percentil 55 devolvia
 "efeito na direcao prevista" onde a tabela manda "indeterminado". A função passou a receber `percentil`
-e `controle_positivo`, e **devolve "indeterminado" enquanto não forem fornecidos** — é o código
+e `controle_positivo`, e **recusa o estado positivo enquanto não forem fornecidos** — é o código
 recusando prometer o que o plano não autoriza.
+
+> **Correção interna desta entrada (01/01/2027).** A redação original dizia que a função "devolve
+> 'indeterminado' enquanto não forem fornecidos", e isso vale só no ramo positivo: sem as duas
+> entradas, `veredito(0, 126, 42)` devolve "limite estreito", que é o estado correto ali. O portão
+> nunca foi geral, e dizer que era descrevia a função como mais restritiva do que ela é. O erro 37
+> corrigiu a *outra* ponta disso — a parada do §8, essa sim geral.
 
 ### 23. "Fora da margem" era forte demais
 
