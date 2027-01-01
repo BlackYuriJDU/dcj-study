@@ -326,7 +326,9 @@ def test_a_exposicao_parcial_esta_declarada_em_todas_as_copias():
         texto = (RAIZ / arquivo).read_text(encoding="utf-8")
         achado = NEGA_A_EXPOSICAO.search(_sem_citacoes(texto))
         assert achado is None, f"{arquivo} volta a negar a exposição: {achado.group(0)!r}"
-    assert "4E-BP1" in (A / "CONGELAMENTO.md").read_text(encoding="utf-8")
+        # Erro 72: não negar não basta; cada cópia tem de afirmar.
+        assert "12 células de" in " ".join(texto.replace("*", "").split()), (
+            f"{arquivo} deixou de declarar as 12 células")
 
 
 def test_os_grupos_sao_os_publicados(poder):

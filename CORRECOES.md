@@ -899,6 +899,8 @@ completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTA
   margem, o que um "passa" autoriza e a ordem de leitura podiam dizer o contrário com as mesmas palavras, e a
   faixa de `t_obs` do §5 podia vir invertida. As frases que decidem algo na execução são agora exigidas
   inteiras (`test_as_clausulas_de_decisao_do_plano_estao_inteiras`), e a faixa é recalculada.
+- **72. Declaração de exposição** (o guarda do próprio erro 54). Uma cópia podia deixar de declarar as 12
+  células com palavras que a lista de negações não previa. Agora cada cópia tem de afirmar.
 
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
