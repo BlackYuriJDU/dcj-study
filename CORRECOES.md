@@ -916,6 +916,14 @@ A `ESCADA.md` dizia que o desvio-padrão "não é unidade válida de uma grandez
 encosta no zero". Uma exponencial tem exatamente essa propriedade e um desvio-padrão perfeitamente válido. A
 conclusão (não ancorar a escala num DP só) fica, com o argumento que a sustenta: o DP varia entre coortes.
 
+### 76. (E5) Uma tabela de medidas sem código versionado
+
+O §4 da `ESCADA.md` trazia desvios-padrão, IQR, medianas e razões por coorte medidos por scripts que ficaram
+no rascunho de uma sessão, além de uma nota de mérito sem origem para cada achado. A regra do `CLAUDE.md`
+("cada número em texto tem de ser recalculado por código e protegido por teste") vale também em
+`research/programa/`. Os números saíram; fica a conclusão qualitativa, marcada "a recalcular no início do
+PR E". Saíram também, pelo mesmo motivo, a contagem de publicações do atlas e o tamanho de um arquivo.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

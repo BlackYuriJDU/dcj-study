@@ -336,6 +336,21 @@ def test_a_exposicao_parcial_esta_declarada_em_todas_as_copias():
             "AARSD1, em `CJD vs CTRL`) terem sido impressas por acidente") in selo
 
 
+def test_a_escada_repete_o_selo_e_nao_traz_medida_sem_codigo():
+    """A ESCADA resume o plano: o sha256 é o vigente, e o §4 só tem conclusão qualitativa.
+
+    Erro 76 (E5): o §4 trazia uma tabela medida por scripts que nunca foram versionados.
+    """
+    escada = (RAIZ / "research" / "programa" / "ESCADA.md").read_text(encoding="utf-8")
+    real = hashlib.sha256((A / "PRE_REGISTRO.md").read_bytes()).hexdigest()
+    sec2 = escada.split("## 2. ")[1].split("\n## 3. ")[0]
+    assert re.findall(r"\b[0-9a-f]{64}\b", sec2) == [real], "o §2 não cita o sha256 vigente"
+    sec4 = escada.split("## 4. ")[1].split("\n## 5. ")[0]
+    assert "A recalcular no início do PR E" in sec4
+    sem_referencia = re.sub(r"erro \d+", " ", sec4)
+    assert not re.search(r"\d", sem_referencia.replace("sCJD", "")), "o §4 voltou a ter número sem código"
+
+
 def test_os_grupos_sao_os_publicados(poder):
     """126 casos e 42 controles: é daqui que sai todo o resto."""
     assert poder["grupos"] == {"MM(V)1": 42, "VV2": 42, "MV2K": 42, "CTRL": 42}

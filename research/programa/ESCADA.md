@@ -77,41 +77,27 @@ merge do próprio #111: **se você o lê na `main`, o plano está publicado e o 
 
 ---
 
-## 4. Achado: o DP da duração não serve de âncora de escala
+## 4. Indício, ainda não verificado: o DP da duração não serve de âncora de escala
 
-Medido sobre 868 casos de sCJD com morte observada, 11 coortes com n ≥ 20:
+> **A recalcular no início do PR E.** Esta seção trazia uma tabela com números medidos por scripts que
+> ficaram no rascunho de uma sessão. O `CLAUDE.md` exige que cada número em texto saia de código versionado
+> e protegido por teste, então os números saíram daqui (`CORRECOES.md`, erro 76) e só a conclusão
+> qualitativa fica, sem valor de evidência até ser refeita.
 
-| | mínimo | máximo | razão |
-|---|---|---|---|
-| DP da duração | 1,9 meses | 15,7 meses | **8,1×** |
-| IQR (sem supor normalidade) | 3,0 meses | 22,0 meses | 7,3× |
-| mediana | 3,0 meses | 29,0 meses | 9,7× |
+O desvio-padrão da duração da sCJD publicado pelas coortes de história natural pareceu variar várias vezes
+de uma coorte para outra, e a distribuição agregada pareceu assimétrica à direita. Se isso se confirmar, a
+conversão de DP para meses não pode ser ancorada num desvio-padrão único da literatura, e o PR E terá de
+trabalhar em escala de tempo log ou em razão de medianas declarada por coorte.
 
-Não é artefato de unidade: **dez das onze coortes publicaram em meses**. E a distribuição
-agregada é assimétrica à direita — mediana 7,0 contra média 11,6, assimetria de Pearson +1,19,
-36,5% acima da média, **média − 1 DP ≈ 0,0 mês**.
-
-**Consequência para o PR E:** a conversão DP → meses **não pode** ser ancorada no desvio-padrão
-da literatura, porque o DP não é um número só: varia por um fator de 7–8 conforme a coorte
-escolhida. Se o PR E quiser efeito em tempo clínico, terá de ser em **escala de tempo log** ou em
-**razão de medianas declarada por coorte**.
-
-Coerente com a conclusão dos próprios autores (*"limited in ability to inform pivotal trial
-design"*). **Atenção:** os 7–8× daqui **não são comparáveis** aos 3,2× que o artigo reporta —
-são quantidades e recortes diferentes, e dizer que é "pior" seria erro de escala.
-
-Peso honesto destes achados, numa escala onde 100 = muda como o campo trata a sintaxina-6 como
-alvo: medição do DP ~12; portão de arte prévia ~20; correções internas ~0 como ciência.
-**A sessão inteira como contribuição ao conhecimento: ~10 — porque nenhum dado de desfecho foi
-lido ainda.**
+O PR E começa refazendo essa medida: script em `research/fase_da_doenca/scripts/`, artefato em
+`resultados/` e teste comparando o texto com o artefato.
 
 ---
 
 ## 5. Por que o PR G está morto
 
 Duas razões, nesta ordem: (i) `PMC13643405` (Xu *et al.*, medRxiv 2026, doi
-`10.64898/2026.08.07.26359973`, CC BY) já publica o atlas — 245 publicações, ~1.400 linhas
-individuais, dados em `github.com/vallabhminikel/nat_hist_literature_data`; (ii) a coorte
+`10.64898/2026.08.07.26359973`, CC BY) já publica o atlas, com os dados em `github.com/vallabhminikel/nat_hist_literature_data`; (ii) a coorte
 candidata do piloto era Mammana 2025, a mesma fonte da Camada A, o que conflitava com a
 cegueira. O dataset vira **insumo**, não produto.
 
@@ -146,7 +132,7 @@ GWAS `GCST90435377` (duração) e `GCST90435378` (idade de início) **não estã
 só `GCST90001389` em `/opt/dcj`. Conferir a **presença** dos rsIDs de PRNP, STX6 e GAL3ST1,
 não os valores, antes de congelar plano nenhum. Se não estiverem, o braço morre agora.
 Controle positivo: códon 129 / rs1799990 — se não aparecer, o pipeline está errado e o braço
-para. **A escala vem corrigida pelo §4: log ou razão de medianas, nunca DP convertido.**
+para. **A escala começa pela medida do §4, que precisa ser refeita antes de qualquer conversão.**
 Achado lateral já localizado: Hummerich 2024 reporta correlação genética 0,1467 com
 *"pvalue = 0.79, 95% CI 0.92,1.21"* — um IC que não contém o próprio ponto; conferir contra a
 S6 Table e, se confirmado, registrar como nota técnica.
@@ -158,7 +144,7 @@ E prontos.
 
 ### Camada B
 Fenland `syn51824537` espera a autoassinatura do usuário. deCODE volta em **2027-01-04**.
-UK Biobank PPP `syn51471422` não tem restrição (545,2 MB, não baixado).
+UK Biobank PPP `syn51471422` não tem restrição e não foi baixado.
 
 ---
 
