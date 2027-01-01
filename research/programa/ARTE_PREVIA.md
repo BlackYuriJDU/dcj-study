@@ -1,7 +1,9 @@
 # Portão de arte prévia do programa
 
-*Rodado em 2026-12-31, antes de qualquer plano congelado e antes de qualquer dado de análise ser
-lido. Exigido por [`PROGRAMA.md`](PROGRAMA.md) §2 e §5.*
+*A primeira passada (§§1 a 4) foi rodada em 2026-12-31, antes de qualquer plano congelado e antes de os
+anexos da Camada A serem abertos. A segunda (§5), do mesmo dia, foi registrada depois de eles serem abertos e
+de 12 células de desfecho terem sido vistas por acidente (`CORRECOES.md`, erros 54 e 96). Exigido por
+[`PROGRAMA.md`](PROGRAMA.md) §2 e §5.*
 
 Este arquivo registra **o que foi buscado, em que índice, e o que foi lido em texto completo** —
 não um resumo do que se lembra. A regra que o criou está em `ultrathinkb` e vem de uma falha real:
@@ -20,8 +22,10 @@ principal de um artigo citado a reportava.
 
 Lidos em texto completo: Hummerich 2024 (PLOS ONE, manuscrito XML), Hill 2025 (Acta Neuropathol,
 página do editor e tabela 1), Mammana 2025 (Acta Neuropathol Commun, página do editor e o anexo 2,
-que é índice de métodos e figuras). **Não lido:** os anexos `.xlsx` de Mammana 2025 (anexos 3, 4 e 7),
-que são as tabelas de resultado — a Camada A depende de não os abrir antes do plano.
+que é índice de métodos e figuras). Os anexos `.xlsx` de Mammana 2025 (3, 4 e 7), que são as
+tabelas de resultado, não tinham sido abertos quando este parágrafo foi escrito. Foram abertos logo depois, em
+31/12/2026, para o INV de §5.1; o que se viu neles está na tabela de exposição, mais abaixo. *(Corrigido em
+01/01/2027: aqui ainda dizia "Não lido"; `CORRECOES.md`, erro 96.)*
 
 "Não encontrei" não é "não existe": as consultas acima são as que foram feitas, nas datas acima.
 

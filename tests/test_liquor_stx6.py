@@ -296,13 +296,36 @@ def test_o_plano_esta_congelado_por_sha256():
 NEGA_A_EXPOSICAO = re.compile(
     r"nenhum(?:a)?\s+(?:valor|dado|célula)\s+de\s+(?:desfecho|log2FC)[^.]{0,60}\blid[oa]\b"
     r"|antes de (?:ler )?qualquer (?:valor|dado) de desfecho"
-    r"|cegueira\W{1,6}intacta|continua cega?\b|nenhum \W?\.xlsx\W? de desfecho"
+    r"|cegueira\W{1,6}intacta|continua ceg[oa]\b|nenhum \W?\.xlsx\W? de desfecho"
     r"|não li\W{1,6}nenhuma célula", re.I)
 COPIAS_DA_CEGUEIRA = (
     "research/liquor_stx6/PRE_REGISTRO.md", "research/liquor_stx6/CONGELAMENTO.md",
     "research/programa/ARTE_PREVIA.md", "research/programa/PROGRAMA.md",
     "research/programa/ESCADA.md",
 )
+
+
+# Erro 95: lista de grafias proibidas sempre tem uma a menos ("continua cego", "a cegueira
+# permanece intacta", "nenhuma célula foi vista"). Aqui é o contrário: toda frase das cópias que
+# fale de cegueira, ou de ter visto dado, tem de estar na lista aprovada, palavra por palavra.
+_VER = (r"(?:li|ler|lê\w*|leu|lid[oa]s?|leitura|vi|viu|vist[oa]s?|visto|abr\w+|abert[oa]s?|olh\w+|"
+        r"impress[oa]s?|conhec\w+|examin\w+|inspecion\w+)")
+_DADO = (r"(?:valor(?:es)?|dados?|células?|desfechos?|anexos?|\.?xlsx|tabelas?|planilhas?|resultados?|"
+         r"log2FC|MOESM\d)")
+_TEMA = re.compile(rf"\bceg(?:[oa]s?|ueira)\b|\bintact\w+|\b{_VER}\b.*{_DADO}\b|{_DADO}\b.*\b{_VER}\b", re.I)
+FRASES = A / "dados" / "frases_de_exposicao.json"
+
+
+def _frases_de_exposicao(texto):
+    """As frases de um texto que tocam no assunto, normalizadas e sem ênfase."""
+    partes = re.split(r"(?<=[.:;?!])\s+|\n\s*\n|\n(?=[|#>-])|\|", texto.replace("*", ""))
+    return [f for f in (" ".join(p.split()) for p in partes) if _TEMA.search(f)]
+
+
+def _exposicao_do_plano(plano):
+    """O parágrafo do §2 que declara o acidente, inteiro."""
+    sec2 = " ".join(plano.split("## 2. ")[1].split("\n## 3. ")[0].split())
+    return sec2.split("**Li por acidente")[1].split("**O que o código garante")[0].strip()
 
 
 def _sem_citacoes(texto):
@@ -320,10 +343,12 @@ def test_a_exposicao_parcial_esta_declarada_em_todas_as_copias():
     for pedaco in ("12 células de desfecho", "4E-BP1, 5'-NT e AARSD1", "`CJD vs CTRL`",
                    "06:02 UTC", "exposição parcial declarada", "era falso"):
         assert pedaco in sec2, f"o §2 não declara a exposição: falta {pedaco!r}"
-    exposicao = sec2.split("**Li por acidente")[1].split("**O que o código garante")[0]
-    # Erro 83: só decimal com duas casas era barrado, e "0,05" era liberado em qualquer lugar.
-    # Agora sai só o que está nesta lista, literal; qualquer outro algarismo reprova, e
-    # também a direção do que foi visto, escrita em palavra.
+    # Erro 95: "o log2FC cai" passava pela lista de verbos de direção. O parágrafo é comparado
+    # inteiro com o texto aprovado: nada entra nele sem alguém aprovar.
+    exposicao = _exposicao_do_plano(PLANO)
+    aprovadas = json.loads(FRASES.read_text(encoding="utf-8"))
+    assert exposicao == aprovadas["paragrafo_do_acidente"], "o parágrafo do acidente mudou: releia e aprove"
+    # Erro 83: e o próprio texto aprovado não pode trazer algarismo fora desta lista.
     for fixo in ("12 células de desfecho", "31/12/2026", "06:02 UTC", "MOESM4", "4E-BP1, 5'-NT e AARSD1",
                  "01/01/2027", "(erro 54 do", "percentil 90", "30% com q < 0,05", "log2FC",
                  "sintaxina-16", "sintaxina-6", "ENO2", "nas outras 6 comparações"):
@@ -331,11 +356,13 @@ def test_a_exposicao_parcial_esta_declarada_em_todas_as_copias():
         exposicao = exposicao.replace(fixo, " ")
     sobra = re.search(r"\d", exposicao)
     assert sobra is None, f"o §2 transcreveu um valor: …{exposicao[max(0, sobra.start() - 40):][:60]!r}"
-    direcao = re.search(r"\b(?:subi\w+|ca[ií]\w+|aument\w+|diminu\w+|reduzid\w+|positiv\w+|negativ\w+|"
-                        r"elevad\w+|menor\w*|maior\w*)\b", exposicao, re.I)
-    assert direcao is None, f"o §2 conta a direção do que foi visto: {direcao.group(0)!r}"
+    assert set(aprovadas["frases"]) == set(COPIAS_DA_CEGUEIRA)
     for arquivo in COPIAS_DA_CEGUEIRA:
         texto = (RAIZ / arquivo).read_text(encoding="utf-8")
+        tem, pode = _frases_de_exposicao(texto), aprovadas["frases"][arquivo]
+        assert tem == pode, (f"{arquivo} mudou o que diz sobre cegueira ou leitura de dado: releia e aprove em "
+                             f"{FRASES.name}. Novas: {[f for f in tem if f not in pode]}; "
+                             f"sumiram: {[f for f in pode if f not in tem]}")
         achado = NEGA_A_EXPOSICAO.search(_sem_citacoes(texto))
         assert achado is None, f"{arquivo} volta a negar a exposição: {achado.group(0)!r}"
         # Erro 72: não negar não basta; cada cópia tem de afirmar.

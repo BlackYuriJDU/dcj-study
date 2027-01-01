@@ -1047,6 +1047,22 @@ fechada pelo outro lado: todo sinal de comparação perto de `t_obs` ou `t_crit`
 guarda reprova. Limite que continua: regra escrita só em palavras não é fórmula, e contra ela o que protege o
 plano é o sha256. Achado dos dois modelos em `1475487`, severidade alta.
 
+### 95. O guarda da exposição era uma lista de grafias proibidas
+
+"O braço continua cego", "a cegueira permanece intacta", "nenhuma célula de desfecho foi vista" e "o log2FC cai"
+passavam: a cada revisão faltava uma grafia (erros 54, 72, 83, 87 e 91). O guarda foi invertido. Toda frase das
+cinco cópias que toque em cegueira ou em ter visto dado, e o parágrafo do acidente inteiro, têm de estar,
+palavra por palavra, em `research/liquor_stx6/dados/frases_de_exposicao.json`; frase nova ou sumida reprova até
+alguém reler e aprovar. Achado dos dois modelos em `1475487`.
+
+### 96. Três frases antigas ainda diziam que os anexos não tinham sido abertos
+
+Achadas ao reler, para aprovar, cada frase da lista do erro 95. A `ARTE_PREVIA.md` dizia "**Não lido:** os anexos
+`.xlsx` de Mammana 2025" e, no cabeçalho, "rodado antes de qualquer dado de análise ser lido"; o `CHANGELOG.md`,
+que "nenhum anexo `.xlsx` foi aberto". Foram escritas às 05:58 UTC de 31/12/2026 (`b4d7fca`) e valiam; às 06:02 os
+anexos foram abertos, e ninguém voltou a elas. Pior: a segunda passada (§5), commitada às 06:23 (`ec80384`),
+entrou sob o mesmo cabeçalho. As três foram corrigidas com a data, e estavam na `main` desde o PR #110.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

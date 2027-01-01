@@ -40,6 +40,7 @@ ARTEFATO = "research/liquor_stx6/resultados/estrutura.json"
 FONTES = "research/liquor_stx6/dados/FONTES.tsv"
 ARTE = "research/programa/ARTE_PREVIA.md"
 ESCADA = "research/programa/ESCADA.md"
+PROGRAMA = "research/programa/PROGRAMA.md"
 ANTES = "d3bccf7"     # o último commit antes da sessão que escreveu esta lista
 SAIDA = RAIZ / "research" / "liquor_stx6" / "resultados"
 # A redação vigente era outra lá; sem traduzir, o guarda antigo erraria por motivo alheio.
@@ -86,6 +87,17 @@ MUTACOES = [
      "a identificação das 80 proteínas do MOESM7", "a estrutura do MOESM7"),
     ("test_a_exposicao_parcial_esta_declarada_em_todas_as_copias", ARTE,
      "Nenhum valor da sintaxina-16 foi lido.", "Nenhum valor dela foi lido."),
+    ("test_a_exposicao_parcial_esta_declarada_em_todas_as_copias", PLANO,
+     "Os valores não são transcritos aqui,", "Numa delas o log2FC cai. Os valores não são transcritos aqui,"),
+    ("test_a_exposicao_parcial_esta_declarada_em_todas_as_copias", ESCADA,
+     "Não cego, e isso se declara.", "Não cego, e isso se declara. O braço do líquor continua cego."),
+    ("test_a_exposicao_parcial_esta_declarada_em_todas_as_copias", PROGRAMA,
+     "O risco que matava esta camada não se realizou.",
+     "O risco que matava esta camada não se realizou. A cegueira permanece intacta."),
+    ("test_a_exposicao_parcial_esta_declarada_em_todas_as_copias", SELO,
+     "Tudo está registrado em", "Nenhuma célula de desfecho foi vista. Tudo está registrado em"),
+    ("test_a_exposicao_parcial_esta_declarada_em_todas_as_copias", ARTE,
+     "Foram abertos logo depois, em\n31/12/2026, para o INV de §5.1;", "Não foram abertos;"),
     ("test_a_exposicao_parcial_esta_declarada_em_todas_as_copias", PLANO,
      "Os valores não são transcritos aqui,", "Uma delas tinha P = 0,05. Os valores não são transcritos aqui,"),
     ("test_a_exposicao_parcial_esta_declarada_em_todas_as_copias", PLANO,

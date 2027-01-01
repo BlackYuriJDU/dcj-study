@@ -51,7 +51,8 @@
   controles, e a sintaxina-6 está no painel. Só a presença foi conferida, e por **fonte independente
   que não mede sCJD** (Mravinacová 2020, doi:10.3390/ijms21249425); a busca literal por `STX6`,
   `Syntaxin` e `syntaxin` no texto completo não retorna nada. Nenhum valor dela foi lido e nenhum anexo
-  `.xlsx` foi aberto, para o plano poder ser publicado antes.
+  `.xlsx` foi aberto, para o plano poder ser publicado antes. *(Nota de 01/01/2027: valia quando foi
+  escrito; os anexos foram abertos minutos depois, para o INV. Ver `CORRECOES.md`, erros 54 e 96.)*
 - **Resultado de reprodução, já nesta entrada:** refazendo a tabela 1 de Hill 2025
   (doi:10.1007/s00401-025-02946-8) por **oito rotas**, a taxa de ataque agregada é 27/51 em Stx6+/+
   contra 19/56 em Stx6-/-, razão de chances de Mantel-Haenszel 3,0, e o p do genótipo **vai de 0,042 a
