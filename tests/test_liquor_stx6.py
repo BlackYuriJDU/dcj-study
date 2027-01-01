@@ -329,6 +329,10 @@ def test_a_exposicao_parcial_esta_declarada_em_todas_as_copias():
         # Erro 72: não negar não basta; cada cópia tem de afirmar.
         assert "12 células de" in " ".join(texto.replace("*", "").split()), (
             f"{arquivo} deixou de declarar as 12 células")
+    # O cabeçalho do CONGELAMENTO é o que se lê primeiro: a declaração tem de estar nele.
+    selo = " ".join((A / "CONGELAMENTO.md").read_text(encoding="utf-8").split())
+    assert ("e **depois** de 12 células de desfecho de três outras proteínas (4E-BP1, 5'-NT e "
+            "AARSD1, em `CJD vs CTRL`) terem sido impressas por acidente") in selo
 
 
 def test_os_grupos_sao_os_publicados(poder):
