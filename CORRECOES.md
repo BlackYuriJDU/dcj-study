@@ -845,6 +845,12 @@ conferia porque a origem era uma frase. Agora todo número calculável da prosa 
 ela que o teste avalia (15 números; antes, 4). Um segundo teste recalcula ponta a ponta, e na ordem,
 cada IC90 escrito entre colchetes no plano e no `poder.py`.
 
+### 57. (E6) Uma origem grosseira validava um número mais preciso
+
+`numeros_sem_origem.py` aceitava qualquer valor a menos de `5e-4` do escrito: `0,4454 DP` passava com a
+origem `0,445`. Agora a comparação é entre **grafias**, na precisão em que o número foi escrito, e os
+valores conhecidos não são mais arredondados antes. Com a régua certa, o plano continua sem órfão.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

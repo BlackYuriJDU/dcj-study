@@ -232,6 +232,11 @@ def test_nenhum_numero_do_plano_fica_sem_origem_no_codigo():
             f"a varredura não pegou o número plantado: {plantado!r}"
         )
 
+    # Nem aceitar um número mais preciso que a origem (erro 57, E6), nem reprovar o igual.
+    for escrito, orfao in (("0,4454 DP", True), ("0,4450 DP", False), ("0,445 DP", False),
+                           ("0,45 DP", False), ("−0,4454 DP", True), ("0,4446 DP", True)):
+        assert bool(NSO.varrer(escrito, {0.445})[1]) is orfao, escrito
+
     # O artefato publicado tem de bater com o que a varredura diz agora.
     registro = json.loads(
         (A / "resultados" / "numeros_sem_origem.json").read_text(encoding="utf-8"))

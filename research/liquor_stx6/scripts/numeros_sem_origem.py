@@ -11,7 +11,7 @@ existe, uma origem calculável para o valor publicado. Um número com origem pod
 estar no lugar errado do texto, e é para isso que servem os guardas de associação.
 
 Uso:
-    python3 -I research/liquor_stx6/scripts/numeros_sem_origem.py [saida.json]
+    .venv/bin/python -I research/liquor_stx6/scripts/numeros_sem_origem.py [saida.json]
 """
 
 import json
@@ -88,10 +88,19 @@ def origens():
     if resumo.exists():
         achata(json.loads(resumo.read_text(encoding="utf-8")))
 
-    # O texto arredonda e mostra percentuais; as duas formas contam como origem.
-    return {round(v, k) for v in vals for k in range(5)} | {
-        round(abs(v) * 100, k) for v in vals for k in (0, 1)
-    } | {round(abs(v), k) for v in vals for k in range(5)}
+    # O texto mostra percentuais, e as duas formas contam como origem. Nada é arredondado
+    # aqui: quem arredonda é `varrer`, na precisão em que cada número foi escrito.
+    return {abs(v) for v in vals} | {abs(v) * 100 for v in vals}
+
+
+def tem_origem(numero, conhecidos):
+    """O número escrito é algum valor conhecido, formatado nas MESMAS casas decimais?
+
+    A versão anterior aceitava qualquer valor a menos de 5e-4, e com isso uma origem de
+    três casas (0,445) validava um número de quatro (0,4454). `numero` vem sem sinal.
+    """
+    casas = len(numero.split(",")[1])
+    return any(f"{abs(c):.{casas}f}".replace(".", ",") == numero for c in conhecidos)
 
 
 def varrer(texto, conhecidos):
@@ -106,8 +115,7 @@ def varrer(texto, conhecidos):
         nu = num.lstrip("+-\u2212")
         if nu in ISENTOS:
             continue
-        x = abs(float(nu.replace(",", ".")))   # a origem é guardada em módulo
-        if any(abs(x - c) < 5e-4 for c in conhecidos):
+        if tem_origem(nu, conhecidos):
             continue
         sem_origem.append({"numero": num, "contexto": " ".join(ctx.split())})
     return achados, sem_origem
