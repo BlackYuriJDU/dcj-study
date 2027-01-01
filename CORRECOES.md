@@ -822,6 +822,21 @@ declaravam, no §2, não ter lido "nenhuma célula de log2FC, beta, P ou Q, de n
 Protegido por `tests/test_liquor_stx6.py::test_a_exposicao_parcial_esta_declarada_em_todas_as_copias`.
 Décima terceira redação congelada, sha256 `6e0090ea31f3f4ba4e08e071409ae63bdd7bfe41e0034edaa8b69d5f7b11b131`.
 
+### 55. (E1) O guarda do TOST não distinguia a regra certa da errada
+
+`test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto` apagava os parênteses antes de casar o texto, e
+`abs(t_obs + t_crit) < limiar` (errada: aprova efeito grande na direção contrária) virava a mesma string
+que `abs(t_obs) + t_crit < limiar` (certa). Plantada no `poder.json`, no `poder.py` e no §10 do plano, a
+regra errada passava verde. Era a quinta versão do guarda por grafia, e cada uma fechou um furo abrindo
+outro.
+
+Agora nenhuma grafia é comparada com grafia. Cada comparação, no código e na prosa, vira árvore (`ast`) e
+é avaliada numa grade de `t_obs` que contém a fronteira: o que se confere é a tabela-verdade, e fórmula
+ilegível reprova em vez de ser pulada. As duas decisões de `poder.py` são conferidas ainda por
+comportamento contra `statsmodels.stats.weightstats.ttost_ind`, em amostras com os mesmos graus de
+liberdade, e na igualdade exata, que separa `<` de `<=`. Nove regras erradas ficam plantadas como teste
+permanente, em três grafias cada, e três grafias equivalentes têm de passar.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

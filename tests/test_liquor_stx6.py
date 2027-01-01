@@ -9,20 +9,23 @@ por procurar string no fonte; (e) as 7 comparações têm o mesmo conjunto de en
 conferido por selo e não por contagem; (f) o plano está congelado por sha256.
 """
 
+import ast
 import csv
+import functools
 import hashlib
 import importlib.util
 import json
 import re
 import subprocess
 import sys
+import types
 from math import sqrt
 from pathlib import Path
 
 import numpy as np
 import openpyxl
 import pytest
-from scipy import stats
+from scipy import optimize, stats
 
 RAIZ = Path(__file__).resolve().parent.parent
 A = RAIZ / "research" / "liquor_stx6"
@@ -38,6 +41,8 @@ def _modulo(nome):
 
 
 PD = _modulo("poder")
+# Função pura e cara (raiz de uma integral): a suíte a chama centenas de vezes.
+PD.limiar_tost = functools.lru_cache(maxsize=None)(PD.limiar_tost)
 ES = _modulo("estrutura")
 
 
@@ -497,50 +502,294 @@ def test_a_margem_fixa_exclui_nos_dois_lados(poder):
     assert PD.equivalencia_a_margem_fixa(0.0, n1, n2, 0.445) == "indeterminada"
 
 
+# ------------------------------------------------ a regra do TOST, lida como expressão
+#
+# Erro 55 (E1): o guarda anterior apagava parênteses e casava texto, e com isso
+# `abs(t_obs + t_crit) < limiar` (errada) e `abs(t_obs) + t_crit < limiar` (certa)
+# viravam a mesma string. Aqui nenhuma grafia é comparada com grafia: cada comparação
+# escrita no código ou na prosa vira árvore (`ast`), é AVALIADA numa grade de `t_obs` que
+# inclui a fronteira, e o que se compara é a tabela-verdade. Duas grafias equivalentes
+# passam; uma regra diferente reprova, escrita como for.
+
+_TC, _LIM, _F = 1, 3, 2                       # t_crit, limiar e fator, em inteiros exatos
+_GRADE = [k / 2 for k in range(-16, 17)]      # contém ±2, a fronteira, e valores além dela
+_LIMIAR_EM_NUMERO = {2.4968, 2.5}
+_MARGEM_EM_NUMERO = {0.445}
+
+
+def _tabela(regra):
+    return tuple(bool(regra(t)) for t in _GRADE)
+
+
+REGRA_TOST = _tabela(lambda t: abs(t) + _TC < _LIM)
+CAUDA_ALTA = _tabela(lambda t: t + _TC < _LIM)
+CAUDA_BAIXA = _tabela(lambda t: t - _TC > -_LIM)
+EXCLUI_ALTA = _tabela(lambda t: t + _TC >= _LIM)
+EXCLUI_BAIXA = _tabela(lambda t: t - _TC <= -_LIM)
+DIRECAO_PREVISTA = _tabela(lambda t: t > _TC)
+DIRECAO_CONTRARIA = _tabela(lambda t: -t > _TC)
+
+
+class _Canonico(ast.NodeTransformer):
+    """Nomes do script e números publicados viram T, TC, LIM, F. Outro nome levanta."""
+
+    NOMES = {"t_obs": "T", "tc": "TC", "t_crit": "TC", "t_critico": "TC", "lim": "LIM",
+             "limiar": "LIM", "limiar_tost": "LIM", "fator": "F", "f0": "F", "f": "F",
+             "margem": "MARGEM", "margem_dp": "MARGEM"}
+    CHAMADAS = {"limiar_tost": "LIM", "_t_critico": "TC", "fator": "F"}
+
+    def visit_Name(self, no):
+        if no.id not in self.NOMES:
+            raise ValueError(f"nome desconhecido na regra: {no.id}")
+        return ast.Name(self.NOMES[no.id], ast.Load())
+
+    def visit_Call(self, no):
+        nome = getattr(no.func, "id", None)
+        if nome in self.CHAMADAS:
+            return ast.Name(self.CHAMADAS[nome], ast.Load())
+        if nome != "abs" or len(no.args) != 1:
+            raise ValueError(f"chamada desconhecida na regra: {nome}")
+        return ast.Call(ast.Name("abs", ast.Load()), [self.visit(no.args[0])], [])
+
+    def visit_Constant(self, no):
+        if no.value in _LIMIAR_EM_NUMERO:
+            return ast.Name("LIM", ast.Load())
+        if no.value in _MARGEM_EM_NUMERO:
+            return ast.Name("MARGEM", ast.Load())
+        raise ValueError(f"número que não é o limiar nem a margem: {no.value}")
+
+
+def _tabela_da_arvore(no):
+    """Tabela-verdade de uma expressão. Nome, chamada ou número estranho levanta."""
+    limpo = _Canonico().visit(ast.parse(ast.unparse(no), mode="eval").body)
+    codigo = compile(ast.fix_missing_locations(ast.Expression(limpo)), "<regra>", "eval")
+    fixo = {"__builtins__": {}, "abs": abs, "TC": _TC, "LIM": _LIM, "F": _F, "MARGEM": _LIM * _F}
+    return _tabela(lambda t: eval(codigo, fixo | {"T": t}))
+
+
+_PECA = re.compile(
+    r"\s*(t_obs|t_crit(?:ico)?|limiar(?:_tost)?|margem(?:_dp)?|fator|lim|tc|abs|"
+    r"\d+\.\d+|\d+|<=|>=|[<>()+*-])(?![\w])|\s*([<>()+*-])")
+_COMPARA = {"<", ">", "<=", ">="}
+
+
+def _para_ascii(texto):
+    """Markdown e tipografia viram a grafia do Python, sem apagar nenhum limite de módulo."""
+    linhas = []
+    for linha in texto.replace("\\|", "¦").split("\n"):
+        # Em linha de tabela o pipe sem barra separa células; fora dela, é módulo.
+        linhas.append(linha.replace("|", " § " if linha.strip().startswith("|") else "¦"))
+    texto = "\n".join(linhas).replace("`", " ").replace("**", " ")
+    for de, para in (("≤", "<="), ("≥", ">="), ("−", "-"), ("·", "*")):
+        texto = texto.replace(de, para)
+    texto = re.sub(r"¦([^¦\n]{1,60})¦", r"abs(\1)", texto)
+    texto = re.sub(r"(\d),(\d)", r"\1.\2", texto)
+    return re.sub(r"(limiar_tost|fator)\s*\((?:[\w., =]*)\)", r"\1", texto)
+
+
+def _comparacoes_em_texto(texto):
+    """Toda comparação com `t_obs` e `t_crit` escrita num texto, como tabela-verdade.
+
+    Falha fechada: soma ou diferença de `t_obs` com `t_crit` ao lado de um sinal de
+    comparação que não vire expressão conhecida levanta, em vez de ser ignorada.
+    """
+    texto = _para_ascii(texto)
+    achadas, feito = [], 0
+    for m in re.finditer(r"t_obs|t_crit", texto):
+        if m.start() < feito:
+            continue
+        # Recua até o começo da sequência de peças de fórmula que contém esta ocorrência.
+        ini = m.start()
+        for k in range(m.start(), max(-1, m.start() - 80), -1):
+            pos, vivo = k, True
+            while vivo and pos < m.start():
+                peca = _PECA.match(texto, pos)
+                vivo = peca is not None and peca.end() > pos
+                pos = peca.end() if vivo else pos
+            if vivo and pos >= m.start() and _PECA.match(texto, k):
+                ini = k
+        fim, pecas = ini, []
+        while (peca := _PECA.match(texto, fim)) is not None:
+            pecas.append(peca.group(0).strip())
+            fim = peca.end()
+        feito = max(fim, m.end())
+        if not (_COMPARA & set(pecas)) or not ({"t_obs"} <= set(pecas)) or not (
+                {"t_crit", "t_critico", "tc"} & set(pecas)):
+            continue
+        # Sobra de pontuação nas pontas ("… ≥ 0,445 (a ponta…") sai por tentativa.
+        tentativas = [(a, b) for a in range(len(pecas)) for b in range(len(pecas), a, -1)]
+        for a, b in sorted(tentativas, key=lambda ab: ab[0] - ab[1]):
+            trecho = pecas[a:b]
+            if not ({"t_obs"} <= set(trecho) and _COMPARA & set(trecho)):
+                continue
+            try:
+                no = ast.parse(" ".join(trecho), mode="eval").body
+            except SyntaxError:
+                continue
+            if isinstance(no, ast.Compare):
+                achadas.append((_tabela_da_arvore(no), " ".join(trecho)))
+                break
+        else:
+            raise ValueError(f"comparação com t_obs e t_crit ilegível: {' '.join(pecas)!r}")
+    return achadas
+
+
+def _confere_regras(nome, texto, exige_regra=True):
+    """Só a regra certa, ou uma cauda acompanhada da outra, pode estar escrita."""
+    tabelas = _comparacoes_em_texto(texto)
+    permitidas = {REGRA_TOST, CAUDA_ALTA, CAUDA_BAIXA, EXCLUI_ALTA, EXCLUI_BAIXA,
+                  DIRECAO_PREVISTA, DIRECAO_CONTRARIA}
+    for tabela, grafia in tabelas:
+        assert tabela in permitidas, f"{nome} ensina uma regra que não é o TOST: {grafia!r}"
+    conta = [t for t, _ in tabelas].count
+    assert conta(CAUDA_ALTA) == conta(CAUDA_BAIXA), f"{nome} dá uma cauda do TOST sem a outra"
+    assert conta(EXCLUI_ALTA) == conta(EXCLUI_BAIXA), (
+        f"{nome} dá a exclusão em DP só por uma cauda: t_obs = −10 ficaria 'não excluído'")
+    assert not exige_regra or conta(REGRA_TOST) >= 1, f"{nome} não traz a regra certa"
+
+
+def _decisoes_do_tost(fonte):
+    """As comparações com o limiar, por função, no código do script."""
+    decisoes = {}
+    for funcao in ast.parse(fonte).body:
+        if not isinstance(funcao, ast.FunctionDef):
+            continue
+        for no in ast.walk(funcao):
+            if isinstance(no, ast.Compare) and any(
+                    isinstance(x, ast.Name) and x.id in {"lim", "limiar", "limiar_tost"}
+                    for x in ast.walk(no)):
+                decisoes.setdefault(funcao.name, []).append(no)
+    return decisoes
+
+
+def _confere_decisoes(fonte):
+    decisoes = _decisoes_do_tost(fonte)
+    assert set(decisoes) == {"equivalencia_invariante", "veredito"}, sorted(decisoes)
+    for nome, nos in decisoes.items():
+        assert len(nos) == 1, f"{nome} compara com o limiar {len(nos)} vezes"
+        assert _tabela_da_arvore(nos[0]) == REGRA_TOST, (
+            f"{nome} decide por outra regra: {ast.unparse(nos[0])}")
+
+
+def _confere_comportamento(PD_):
+    """A decisão contra o TOST do statsmodels, em amostras com o `t_obs` pedido.
+
+    Rota independente: `ttost_ind` recebe dados e limites, não conhece `|t| + t_crit`.
+    Amostras de 124 e 42 dão os mesmos 164 graus de liberdade do modelo do primário, e
+    o limiar vem da t não central do scipy, não da integral do script.
+    """
+    weightstats = pytest.importorskip("statsmodels.stats.weightstats")
+    gl = 164
+    tc = float(stats.t.isf(0.05, gl))
+    limiar = float(optimize.brentq(lambda k: stats.nct.sf(tc, gl, k) - 0.80, 1, 5, xtol=1e-12))
+    r = np.random.default_rng(20270101)
+    a, b = r.normal(size=124), r.normal(size=42)
+    a, b = a - a.mean(), b - b.mean()
+    ep = sqrt((a @ a + b @ b) / gl) * sqrt(1 / 124 + 1 / 42)
+    borda = limiar - tc
+    casos = [0.0, 0.3, borda - 1e-3, borda + 1e-3, 1.2, tc, limiar, 2 * tc, 10.0]
+    for t_obs in casos + [-t for t in casos]:
+        p = weightstats.ttost_ind(a + t_obs * ep, b, -limiar * ep, limiar * ep)[0]
+        assert PD_.equivalencia_invariante(t_obs, 126, 42) == (p < 0.05), (
+            f"t_obs = {t_obs:.4f}: o statsmodels dá p = {p:.4f} e o script discorda")
+        # `veredito` tem a sua própria comparação: tem de dizer o mesmo.
+        assert (PD_.veredito(t_obs, 126, 42) == "limite estreito") == (p < 0.05), t_obs
+
+
+def _confere_fronteira(PD_, monkeypatch):
+    """Na igualdade exata não há equivalência: `<`, não `<=`."""
+    tc = PD_._t_critico(0.05, 1, 164)
+    monkeypatch.setattr(PD_, "limiar_tost", lambda *a, **k: 1.0 + tc)
+    for t_obs in (1.0, -1.0):
+        assert not PD_.equivalencia_invariante(t_obs, 126, 42), "igualdade não é equivalência"
+        assert PD_.veredito(t_obs, 126, 42) != "limite estreito"
+
+
+def test_a_decisao_do_tost_e_a_regra_certa_pela_arvore_e_pelo_comportamento(monkeypatch):
+    """As duas decisões do script: pela árvore sintática, pelo statsmodels e na fronteira."""
+    _confere_decisoes((A / "scripts" / "poder.py").read_text(encoding="utf-8"))
+    _confere_comportamento(PD)
+    _confere_fronteira(PD, monkeypatch)
+
+
+REGRAS_ERRADAS = ("abs(t_obs + tc) < {L}", "t_obs + tc < {L}", "abs(t_obs) - tc < {L}",
+                  "abs(t_obs) + tc > {L}", "abs(t_obs) + tc <= {L}", "(t_obs + tc) < {L}",
+                  "abs(t_obs - tc) < {L}", "tc + t_obs < {L}", "{L} > t_obs + tc")
+REGRAS_EQUIVALENTES = ("(abs(t_obs) + tc) < {L}", "{L} > abs(t_obs) + tc", "tc + abs(t_obs) < {L}")
+
+
+def _poder_com(regra):
+    """`poder.py` com a decisão trocada nas duas funções, como texto e como módulo."""
+    fonte = (A / "scripts" / "poder.py").read_text(encoding="utf-8")
+    for L in ("limiar_tost(alfa, 1, gl, poder)", "lim"):
+        certa = f"abs(t_obs) + tc < {L}"
+        assert fonte.count(certa + (":" if L == "lim" else ")")) == 1, certa
+        fonte = fonte.replace(certa, regra.format(L=L))
+    mod = types.ModuleType("poder_mutado")
+    mod.__file__ = str(A / "scripts" / "poder.py")
+    exec(compile(fonte, "poder_mutado.py", "exec"), mod.__dict__)
+    mod.limiar_tost = PD.limiar_tost      # a mesma conta, já em memória
+    return fonte, mod
+
+
+@pytest.mark.parametrize("regra", REGRAS_ERRADAS)
+def test_toda_regra_errada_do_tost_reprova(regra, monkeypatch):
+    """Cada mutação cai na árvore E na execução; na prosa, cai na leitura da fórmula."""
+    fonte, mod = _poder_com(regra)
+    with pytest.raises(AssertionError):
+        _confere_decisoes(fonte)
+    with pytest.raises(AssertionError):
+        _confere_comportamento(mod)
+        _confere_fronteira(mod, monkeypatch)
+    for L in ("limiar", "2,4968"):
+        prosa = regra.format(L=L).replace("tc", "t_crit")
+        for grafia in (prosa, re.sub(r"abs\(([^)]*)\)", r"|\1|", prosa),
+                       "| x | `" + re.sub(r"abs\(([^)]*)\)", r"\\|\1\\|", prosa) + "`: y |"):
+            with pytest.raises(AssertionError):
+                _confere_regras("mutação", f"a regra é `{grafia}` e pronto", exige_regra=False)
+
+
+@pytest.mark.parametrize("regra", REGRAS_EQUIVALENTES)
+def test_toda_grafia_equivalente_do_tost_passa(regra, monkeypatch):
+    """Parênteses, ordem e lado trocados não mudam a regra, e não podem reprovar."""
+    fonte, mod = _poder_com(regra)
+    _confere_decisoes(fonte)
+    _confere_comportamento(mod)
+    _confere_fronteira(mod, monkeypatch)
+    _confere_regras("equivalente", regra.format(L="limiar").replace("tc", "t_crit"))
+
+
 def test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto(poder):
-    """A regra aparece em quatro lugares; nenhum pode trazer a versão de uma cauda.
+    """A regra está escrita em quatro lugares; em nenhum pode estar errada.
 
     O `poder.json` trazia `regra_executavel` com `abs(...)` e, no campo ao lado,
-    `por_que_invariante` ainda ensinando `t_obs + t_crit < limiar_tost`. Quem
-    consumisse a explicação em vez da regra reproduziria o erro.
+    `por_que_invariante` ensinando a versão de uma cauda. Cinco versões deste teste
+    casaram grafias por expressão regular, e cada uma fechou um furo abrindo outro.
     """
-    textos = {
-        "poder.json": json.dumps(poder, ensure_ascii=False),
-        "PRE_REGISTRO.md": PLANO,
-        "poder.py": (A / "scripts" / "poder.py").read_text(encoding="utf-8"),
-        "CONGELAMENTO.md": (A / "CONGELAMENTO.md").read_text(encoding="utf-8"),
-    }
-    # Casar a FÓRMULA, não a frase. A 1ª versão deste teste buscava "o veredito
-    # vira t_obs + t_crit" e passou verde sobre um docstring que dizia
-    # "equivalência passa a ser `t_obs + t_crit < limiar_tost`" — a mesma regra
-    # errada, outra redação. Agora qualquer `t_obs + t_crit <` sem valor absoluto
-    # reprova, venha com a palavra que vier.
-    # Duas brechas fechadas: (a) a grafia `t_critico`, que é como a função do script se
-    # chama, escapava porque o padrão exigia `t_crit` colado ao `<`; (b) `abs(t_obs +
-    # t_crit) <` escapava pelo lookbehind `abs(` — e essa é a regra errada DISFARÇADA,
-    # porque o módulo da SOMA aprova t_obs ≈ −2·t_crit, efeito grande na direção
-    # contrária, como "limite estreito". Agora casa qualquer `t_obs + t_cri…  <` e só o
-    # módulo sobre t_obs SOZINHO (fechado antes do `+`) é aceito.
-    # 3ª tentativa. A 2ª fechou duas grafias e deixou passar três, entre elas a que o
-    # §10 REALMENTE usa: em tabela markdown o pipe vai escapado (`\|t_obs\|`), e então
-    # `\|t_obs + t_crit\|` — módulo da SOMA — escapava dos dois padrões. Eu tinha
-    # acabado de adotar "injetar noutra grafia" e não apliquei à grafia do próprio
-    # plano. Agora normaliza antes de casar, aceita `<` e `≤`, e pega a ordem invertida.
-    def _normaliza(txt):
-        # Os parênteses de agrupamento também escondiam a regra errada:
-        # `(t_obs + t_crit) < limiar` escapava, porque o `)` separava o `t_crit` do `<`.
-        # Some com eles ANTES de casar; `abs(` vira `abs` e continua pego pelo seu padrão.
-        txt = txt.replace("\\|", "|").replace("*", "").replace("abs(", "abs\x00")
-        txt = txt.replace("(", " ").replace(")", " ").replace("abs\x00", "abs(")
-        return " ".join(txt.split())
+    for nome, texto, exige in (
+        ("poder.json", "\n".join(_folhas(poder)), True),
+        ("PRE_REGISTRO.md", PLANO, True),
+        ("poder.py", (A / "scripts" / "poder.py").read_text(encoding="utf-8"), True),
+        ("CONGELAMENTO.md", (A / "CONGELAMENTO.md").read_text(encoding="utf-8"), False),
+    ):
+        _confere_regras(nome, texto, exige)
+    # E as formas do plano foram mesmo lidas, não puladas.
+    lidas = {t for t, _ in _comparacoes_em_texto(PLANO)}
+    assert lidas == {REGRA_TOST, CAUDA_ALTA, CAUDA_BAIXA, EXCLUI_ALTA, EXCLUI_BAIXA,
+                     DIRECAO_CONTRARIA}
 
-    MENOR = r"[<≤]"
-    sem_abs = re.compile(rf"(?<!abs\()(?<!\|)t_obs\s*\+\s*t_cri\w*\s*{MENOR}")
-    invertida = re.compile(rf"(?<!abs\()(?<!\|)t_cri\w*\s*\+\s*t_obs\s*{MENOR}")
-    modulo_da_soma = re.compile(
-        r"(?:abs\(|\|)\s*t_obs\s*\+\s*t_cri\w*\s*(?:\)|\|)"
-        r"|(?:abs\(|\|)\s*t_cri\w*\s*\+\s*t_obs\s*(?:\)|\|)"
-    )
+
+def _folhas(o):
+    """Os textos de um JSON, um por linha: cada campo é uma cópia independente."""
+    if isinstance(o, dict):
+        return [x for v in o.values() for x in _folhas(v)]
+    if isinstance(o, list):
+        return [x for v in o for x in _folhas(v)]
+    return [str(o)]
+
+
+def test_os_exemplos_numericos_da_prosa_sao_recalculados():
+    """Os exemplos escritos em frase (−8,35, o IC90 de t_obs = 1,5, a diferença 0,019)."""
     # A varredura de todo decimal da prosa contra o código achou três buracos. Primeiro:
     # "subestima o MDE em mais de 0,02 DP" — a diferença real é 0,0191, que é MENOS de 0,02.
     from scipy import stats as _st
@@ -570,34 +819,6 @@ def test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto(poder):
         f"o plano não traz o IC90 recalculado de t_obs = {t_ex}: "
         f"[{_br(inf_ex, 3)}; {_br(sup_ex, 3)}]"
     )
-
-    # E a regra de EXCLUSÃO em DP, que usa `≥`/`≤` e por isso nunca foi varrida: se só
-    # a cauda alta aparecer, t_obs = −10 fica "não excluído" com o IC90 todo fora.
-    exclusao = re.compile(r"t_obs\s*\+\s*t_cri\w*\s*\)?\s*[·*]?[^.]{0,40}?[≥>]=?\s*\+?0,445")
-    for nome, texto in textos.items():
-        corrido = _normaliza(texto)
-        for achado in invertida.finditer(corrido):
-            trecho = corrido[max(0, achado.start() - 60):achado.end() + 20]
-            assert False, f"{nome} ensina o TOST com a soma invertida: ...{trecho}..."
-        if exclusao.search(corrido):
-            assert re.search(r"t_obs\s*[−-]\s*t_cri\w*[^.]{0,40}?[≤<]=?\s*[−-]\s*0,445",
-                             corrido), (
-                f"{nome} dá a exclusão em DP só pela cauda alta; falta a cauda baixa, "
-                "e sem ela t_obs = −10 fica 'não excluído' com o IC90 todo fora da margem"
-            )
-        for achado in sem_abs.finditer(corrido):
-            trecho = corrido[max(0, achado.start() - 60):achado.end() + 20]
-            assert False, f"{nome} ensina o TOST de uma cauda só: ...{trecho}..."
-        achado = modulo_da_soma.search(corrido)
-        assert achado is None, (
-            f"{nome} põe o módulo sobre a SOMA, não sobre t_obs: "
-            f"...{corrido[max(0, achado.start() - 40):achado.end() + 20]}... — "
-            "isso aprova efeito grande na direção contrária"
-        )
-    # E a forma certa tem de estar presente, para o teste não passar por ausência.
-    assert "abs(t_obs) + t_crit" in textos["poder.json"]
-    assert "abs(t_obs) + t_crit" in textos["poder.py"]
-    assert "|t_obs| + t_crit" in CORRIDO
 
 
 def test_as_duas_copias_concordam_sobre_o_artefato(poder, estrutura):
