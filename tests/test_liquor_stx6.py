@@ -1136,16 +1136,20 @@ def test_o_fator_ajustado_bate_com_a_matriz_de_desenho(poder):
 
 def test_o_veredito_de_equivalencia_e_invariante_ao_fator_desconhecido(poder):
     """O que salva o braço: efeito e margem carregam o mesmo fator, e ele cancela."""
-    gl, alfa, t_obs = 164, 0.05, 1.2
+    gl, alfa = 164, 0.05
     tc = float(stats.t.isf(alfa, gl))
     limiar = PD.limiar_tost(alfa, 1, gl)
-    razoes = set()
+    # Erro 64: a versão anterior multiplicava e dividia pelo mesmo fator dentro do próprio
+    # teste, e por isso passava com qualquer margem. Agora o IC90 e a margem são os do
+    # script, em DP, para cada R2g, e o veredito em DP tem de ser sempre o invariante.
+    vistos = set()
     for r2g in (0.0, 0.05, 0.10, 0.20, 0.40, 0.60):
-        fator = PD.fator(126, 42, r2g)
-        razoes.add(round(((t_obs + tc) * fator) / (limiar * fator), 12))
-    assert len(razoes) == 1, "o fator não cancelou: o TOST deixou de ser invariante"
-    # O veredito vira uma comparação entre números puros.
-    assert (t_obs + tc < limiar) == (razoes.pop() < 1)
+        fator, margem = PD.fator(126, 42, r2g), PD.margem_de_equivalencia(126, 42, r2g)
+        for t_obs in (-10.0, -1.2, -0.85, -0.83, 0.0, 0.83, 0.85, 1.2, 10.0):
+            dentro = -margem < (t_obs - tc) * fator and (t_obs + tc) * fator < margem
+            assert dentro == PD.equivalencia_invariante(t_obs, 126, 42), (r2g, t_obs)
+            vistos.add(dentro)
+    assert vistos == {True, False}, "a grade tem de conter os dois vereditos"
     assert poder["equivalencia"]["limiar_invariante"] == pytest.approx(limiar, abs=5e-4)
     assert "cancela" in poder["equivalencia"]["por_que_invariante"]
     assert "cancela" in CORRIDO

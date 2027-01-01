@@ -878,6 +878,9 @@ completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTA
 - **63. Poder sob `R2g`** (`test_a_inflacao_desconhecida_esta_declarada_no_plano`). Só o 71,9% era
   conferido; 44,2% e 63,9% podiam trocar de linha, e a frase do `poder.json` tinha cinco números escritos
   à mão. Agora a linha é casada e a frase é montada pelo código.
+- **64. Invariância do TOST** (`test_o_veredito_de_equivalencia_e_invariante_ao_fator_desconhecido`). O
+  teste multiplicava e dividia pelo mesmo fator dentro dele mesmo, então passava com qualquer margem.
+  Agora compara o IC90 e a margem do script, em DP, com o veredito invariante, para seis valores de `R2g`.
 
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
