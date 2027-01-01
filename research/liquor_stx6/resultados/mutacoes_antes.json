@@ -86,7 +86,7 @@
  {
   "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
   "arquivo": "research/programa/ARTE_PREVIA.md",
-  "de": "vira controle de especificidade pré-declarado. Nenhum valor dela foi lido.",
+  "de": "vira controle de especificidade pré-declarado. Nenhum valor da sintaxina-16 foi lido.",
   "para": "vira controle de especificidade pré-declarado. Nenhuma célula de log2FC, beta, P ou Q foi lida.",
   "reprovava": null
  },
@@ -95,6 +95,20 @@
   "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
   "de": "5'-NT e AARSD1**, na comparação",
   "para": "e 5'-NT**, na comparação",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/programa/ARTE_PREVIA.md",
+  "de": "a identificação das 80 proteínas do MOESM7",
+  "para": "a estrutura do MOESM7",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/programa/ARTE_PREVIA.md",
+  "de": "Nenhum valor da sintaxina-16 foi lido.",
+  "para": "Nenhum valor dela foi lido.",
   "reprovava": null
  },
  {
@@ -271,6 +285,27 @@
   "de": "_GRADE = [k / 2 for k in range(-16, 17)]",
   "para": "_GRADE = [k / 2 for k in range(0, 17)]",
   "reprovava": null
+ },
+ {
+  "guarda": "test_regra_do_tost_incompleta_ou_em_outra_grafia_reprova",
+  "arquivo": "tests/test_liquor_stx6.py",
+  "de": "        if \"t_obs\" not in pecas or \"¦\" in (",
+  "para": "        if \"t_obs\" not in pecas:\n            continue\n        if \"¦\" in (",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_regra_do_tost_incompleta_ou_em_outra_grafia_reprova",
+  "arquivo": "tests/test_liquor_stx6.py",
+  "de": "        if not _COMPARA & set(pecas):\n",
+  "para": "        if not _COMPARA & set(pecas) or not {\"t_crit\", \"t_critico\"} & set(pecas):\n",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "O número de referência é 0,445 DP, não zero.",
+  "para": "O número de referência é 0,445 DP, não zero. Em resumo, `|t_obs| < 2,4968` basta.",
+  "reprovava": false
  },
  {
   "guarda": "test_toda_grafia_equivalente_do_tost_passa",
@@ -501,6 +536,20 @@
   "arquivo": "research/liquor_stx6/scripts/estrutura.py",
   "de": "    if faltam:\n",
   "para": "    if len(faltam) == 1:\n",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_primeira_coluna_de_desfecho_levanta",
+  "arquivo": "research/liquor_stx6/scripts/estrutura.py",
+  "de": "    if nome_id not in IDENTIFICACAO:\n        raise CegueiraViolada(",
+  "para": "    permitidas.setdefault(nome_id, 0)\n    if not nome_id:\n        raise CegueiraViolada(",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_anexo_trocado_interrompe_mesmo_sem_asserts",
+  "arquivo": "research/liquor_stx6/scripts/estrutura.py",
+  "de": "if hashlib.sha256(bruto).hexdigest() != fonte[\"sha256\"]:",
+  "para": "assert hashlib.sha256(bruto).hexdigest() == fonte[\"sha256\"]\n        if False:",
   "reprovava": null
  },
  {

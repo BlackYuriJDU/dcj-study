@@ -793,7 +793,9 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 ## Do quinquagésimo quarto erro em diante: a exposição que o plano negava, e guardas que não mordiam (01/01/2027)
 
 Achados antes do merge do PR #111: o 54 por auditoria do registro da sessão que baixou os anexos; os
-erros E1 a E8 pelo CodeRabbit no commit `9bf3199`; os demais plantando mutações nos próprios guardas.
+erros E1 a E8 (55 a 58 e 74 a 77) pelo CodeRabbit no commit `9bf3199`; os 59 a 73 plantando mutações nos
+próprios guardas; os 78 a 80 pelo CodeRabbit em `aba4012`; os 81 a 88 e os 89 a 93 pelo revisor de modelos, em
+`d9415a3` e em `07d5995`.
 
 ### 54. O plano dizia que nenhuma célula de desfecho tinha sido lida. Doze tinham
 
@@ -1022,7 +1024,20 @@ MOESM7 foi lida de propósito, e que a ausência da sintaxina-6 ali é informaç
 `ARTE_PREVIA.md` citava a lista só como estrutura, e o `PROGRAMA.md` não a citava: a mesma omissão do erro
 79, em outras duas cópias. O teste agora exige a declaração nas cinco. Junto, a `ARTE_PREVIA.md` ainda trazia
 "nenhum valor dela foi lido", a frase do erro 87, a respeito da sintaxina-16; agora a nomeia. Achado do
-revisor de modelos em `07d5995`; o `PROGRAMA.md` apareceu ao estender o guarda.
+revisor de modelos em `07d5995`; o `PROGRAMA.md` apareceu ao estender o guarda. A primeira versão do guarda
+passava com a declaração apagada, e a tabela de mutações a pegou antes do push.
+
+### 92. A tabela de mutações escondia o erro plantado
+
+Na linha do sha256 o erro é um espaço duplicado, que o gerador apagava: "trecho certo" e "erro plantado" saíam
+iguais. Agora o espaço repetido aparece como "␣", o corte das linhas longas é feito em volta da diferença, e o
+gerador se recusa a escrever duas células iguais. Achado do revisor de modelos em `07d5995`.
+
+### 93. Dois registros desta revisão estavam imprecisos
+
+A introdução deste bloco dava como achados pelo próprio autor os erros 78 a 88, que são dos revisores; e a linha
+do erro 87 no `REVISAO.md` não dizia que a frase era a do `PROGRAMA.md`. Os dois foram corrigidos no lugar, e
+esta entrada guarda o que diziam. Achados do revisor de modelos em `07d5995`.
 
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 

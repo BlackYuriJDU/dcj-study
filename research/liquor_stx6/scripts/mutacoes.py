@@ -368,9 +368,21 @@ def tabela(linhas, medidas_antes):
     if faltam or len(por_identidade) != len(linhas):
         raise AssertionError(f"a coluna 'antes' é de outra lista; rode --antes ({faltam[:3]})")
     antes = [por_identidade[_identidade(m)] for m in linhas]
-    def celula(x):
-        x = " ".join(x.replace("|", "¦").replace("`", "").split())
-        return x if len(x) <= 110 else x[:107] + "..."
+    def limpa(x):
+        # Espaço repetido vira "␣": o Markdown o esconderia, e às vezes ele é o erro plantado.
+        x = x.replace("|", "¦").replace("`", "").replace("\n", " ⏎ ")
+        return re.sub(r" {2,}", lambda m: "␣" * len(m[0]), x.strip())
+
+    def celulas(de, para):
+        """As duas células, cortadas em volta da primeira diferença, que tem de aparecer."""
+        de, para = limpa(de), limpa(para)
+        igual = next((i for i, (a, b) in enumerate(zip(de, para)) if a != b), min(len(de), len(para)))
+        ini = max(0, igual - 50) if max(len(de), len(para)) > 110 else 0
+        par = [("..." if ini else "") + x[ini:ini + 107] + ("..." if len(x) > ini + 107 else "")
+               for x in (de, para)]
+        if par[0] == par[1]:
+            raise AssertionError(f"a tabela não mostra o erro plantado: {de!r}")
+        return " | ".join(par)
     rotulo = {True: "reprovava", False: "**passava**", None: "não se aplica"}
     passavam = sum(a is False for a in antes)
     saida = [
@@ -387,7 +399,7 @@ def tabela(linhas, medidas_antes):
         "| Guarda | Arquivo | Trecho certo | Erro plantado | Antes | Agora |", "|---|---|---|---|---|---|"]
     for m, a in zip(linhas, antes, strict=True):
         saida.append(f"| `{m['guarda'].removeprefix('test_')}` | `{Path(m['arquivo']).name}` | "
-                     f"{celula(m['de'])} | {celula(m['para'])} | {rotulo[a]} | "
+                     f"{celulas(m['de'], m['para'])} | {rotulo[a]} | "
                      f"{'reprova' if m['reprovou'] else '**PASSA**'} |")
     return "\n".join(saida) + "\n"
 

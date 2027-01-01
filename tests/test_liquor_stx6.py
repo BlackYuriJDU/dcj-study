@@ -342,9 +342,9 @@ def test_a_exposicao_parcial_esta_declarada_em_todas_as_copias():
         assert "12 células de" in " ".join(texto.replace("*", "").split()), (
             f"{arquivo} deixou de declarar as 12 células")
         # Erro 91: a lista das 80 candidatas é a outra exposição, e faltava em duas cópias.
-        plano_ = " ".join(texto.replace("*", "").split())
-        for parte in ("80 proteínas", "MOESM7", r"sintaxina-6 não est[áa]", r"derivada dos resultados"):
-            assert re.search(parte, plano_), f"{arquivo} não declara a lista do MOESM7: falta {parte!r}"
+        # Num trecho só: soltas, as mesmas palavras já estavam em outra tabela da ARTE_PREVIA.
+        assert re.search(r"80 proteínas[^|]{0,200}sintaxina-6 não está[^|]{0,120}derivada dos resultados",
+                         " ".join(texto.replace("*", "").split())), f"{arquivo} não declara a lista do MOESM7"
         # Erro 87: "nenhum valor dela" não diz de quem, e lê-se como "da tabela".
         assert "nenhum valor dela foi lido" not in _sem_citacoes(texto).lower(), arquivo
     # O cabeçalho do CONGELAMENTO é o que se lê primeiro: a declaração tem de estar nele.

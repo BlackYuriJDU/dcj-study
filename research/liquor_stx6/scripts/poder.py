@@ -242,7 +242,8 @@ def equivalencia_a_margem_fixa(t_obs, n1, n2, margem_dp, alfa=ALFA_PRIMARIO):
     """Veredito em DP com `r2g` desconhecido. Três estados, nunca dois.
 
     Devolve "excluida" quando nem no melhor caso (`r2g = 0`) o IC cabe na margem:
-    aí a conclusão vale para qualquer `r2g`. Devolve "indeterminada" quando cabe
+    aí a conclusão vale para qualquer `r2g`. Excluída é a equivalência, não o zero nem o
+    efeito: o IC90 pode cruzar a margem, e até cobrir o zero (§5 do plano). Devolve "indeterminada" quando cabe
     em `r2g = 0` mas deixaria de caber para algum `r2g` plausível — que é o caso
     geral, e o motivo de este braço não prometer um limite fixo em DP.
     """
