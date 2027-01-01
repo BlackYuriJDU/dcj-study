@@ -790,6 +790,57 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 `::test_o_curso_da_doenca_no_camundongo_entra_com_numero` e
 `::test_bloqueios_da_camada_b_conferidos_na_fonte`.
 
+## Vigésimo sétimo ao trigésimo erro: a descrição do PR, e três guardas frouxos (01/01/2027)
+
+Sete achados sobre a 7ª redação. O padrão mudou: **três são sobre a descrição do PR, que nenhum teste
+cobre, e três são asserções frouxas escritas nesta mesma sessão enquanto eu corrigia outras coisas.**
+
+### 27. A descrição do PR ensinava o TOST de uma cauda, publicamente
+
+O corpo do #111 dizia, desde a 2ª redação: *"o veredito vira `t_obs + t_crit < 2,4968`"* — sem o
+módulo. Com `t_obs = −10` isso dá −8,35 < 2,50 e aprovaria como "limite estreito" um efeito de cerca
+de −1,8 DP, inteiramente fora da margem. É **o defeito que derrubou as redações 3 e 4 do plano**, e que
+sobreviveu na descrição porque ela é a única cópia pública destas regras **fora da superfície que os
+testes alcançam**. Reescrita, com a nota do que dizia antes.
+
+A lição estrutural: sete redações do plano e o corpo do PR parado na segunda. Sempre que o plano for
+recongelado, a descrição tem de ser reescrita junto — e isso nenhum `make test` pega, porque o texto
+não está no repositório.
+
+### 28. A descrição chamava o plano de "segunda redação" e mostrava o Bonferroni sem lado
+
+A tabela de commits contava uma rodada de revisão onde o `CONGELAMENTO.md` registra sete, e a coluna
+"com Bonferroni 797" trazia 0,885 DP (bilateral) sem declarar o lado, enquanto o §4 declara o primário
+unilateral — exatamente o erro que o plano registra como corrigido na redação anterior. Ambas
+reescritas, agora com as duas colunas rotuladas.
+
+### 29. Uma asserção que se reduzia a si mesma
+
+`assert baixo < -0.445 < alto or -0.445 < alto` é `(A and B) or B`, que reduz a `B`. Um IC inteiramente
+acima da margem (−0,065 a −0,006) passava. Conferido: a forma correta devolve `False` nesse caso.
+
+### 30. Dois guardas que aceitavam o que diziam impedir
+
+- **A guarda da direção contrária** exigia `"diz que o efeito está fora da margem"` no plano, frase que
+  casa tanto com a negação quanto com a afirmação. Eu a tinha afrouxado assim nesta sessão, porque o
+  itálico (`isto *não* diz...`) separava o "não" e quebrava o casamento. A correção certa era **tirar a
+  ênfase antes de casar**, não largar a negação. Conferido por injeção: trocando `*não* diz` por `diz`
+  no plano, o guarda reprova.
+- **A retirada de negações** cobria 2 das 8 afirmações proibidas, por lista à mão. Agora é por forma
+  (`não` + até duas palavras + a afirmação), e o teste confere **as oito** nos dois sentidos dentro de
+  si mesmo, a cada execução: negar passa, afirmar nu reprova.
+
+E a guarda que proibia o plano de declarar a própria redação enumerava da primeira à quinta, à mão,
+enquanto o plano já está na sétima: escrever "Esta é a sétima redação" passava livre. Agora a proibição
+é por forma e não envelhece com a contagem. Conferido por injeção na sétima e na segunda.
+
+### O que estes quatro têm em comum
+
+Nenhum é erro de estatística. Todos são **o guarda aceitando o caso que ele existe para barrar** — três
+deles escritos nesta sessão, dois enquanto eu corrigia exatamente essa patologia. A regra "furar o
+guarda antes de aceitá-lo", adotada na 6ª redação, foi aplicada aos guardas novos daquela rodada e não
+aos que eu mexi de passagem. Agora vale para qualquer linha de teste que eu toque.
+
 ## Vigésimo quinto e vigésimo sexto erro, e um achado que não procedeu (01/01/2027)
 
 O revisor do repositório (kimi-k3.1-pro + glm-5.3) achou seis coisas na 5ª redação. Três já tinham
@@ -810,9 +861,13 @@ correspondentes. Mas `"não prova causalidade"` — **uma das formas que a próp
 recomenda** — contém `"prova causalidade"`, que a lista de proibições rejeita; e `"não é uso
 diagnóstico"` contém `"uso diagnóstico"`. Um plano negado do jeito que o teste ensina deixaria o CI
 vermelho, e a correção sugerida pela mensagem seria reescrever a negação, não o conteúdo. Agora as
-negações aceitas são retiradas do texto antes de procurar afirmações. **Conferido por injeção nos dois
-sentidos:** com `"não prova causalidade"` plantado no plano, a guarda antiga reprovaria por
-`prova causalidade` e a nova passa; com `"prova causalidade"` nu, a nova continua reprovando.
+negações aceitas são retiradas do texto antes de procurar afirmações.
+
+> **Correção desta entrada (mesmo dia):** ela dizia "conferido por injeção nos dois sentidos", o que
+> era verdade para **duas** das oito afirmações proibidas. As outras seis — negar com "não confirma
+> causalidade", "não estabelece causalidade", "não valida um biomarcador", "não é um biomarcador",
+> "não serve para diagnóstico", "não tem valor diagnóstico" — continuavam reprovando um plano correto,
+> porque a retirada era por lista à mão. Ver o erro 30.
 
 ### Não procede: a regra de exclusão em DP (§6) não mistura unidades
 

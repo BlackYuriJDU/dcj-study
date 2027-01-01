@@ -234,10 +234,19 @@ def test_a_direcao_contraria_nao_afirma_efeito_fora_da_margem(poder):
     tc = PD._t_critico(PD.ALFA_PRIMARIO, 1, gl)
     f = PD.fator(n1, n2, 0.0)
     baixo, alto = (-2.0 - tc) * f, (-2.0 + tc) * f
-    assert baixo < -0.445 < alto or -0.445 < alto, "o IC90 deste caso cruza a margem"
+    assert baixo < -0.445 < alto, "o IC90 deste caso tem de cruzar a margem"
     assert PD.veredito(-2.0, n1, n2) == "efeito na direcao contraria"
     assert "equivalência não demonstrada" in CORRIDO
-    assert "diz que o efeito está fora da margem" in CORRIDO
+    # A ênfase do markdown separava o "não" da frase ("isto *não* diz que..."), e foi
+    # por isso que a 1ª versão deste guarda largou o "não" e passou a aceitar tanto a
+    # negação quanto a afirmação. A correção é tirar a ênfase antes de casar, não
+    # afrouxar a asserção.
+    sem_enfase = CORRIDO.replace("*", "").replace("_", "")
+    negacao = "não diz que o efeito está fora da margem"
+    assert negacao in sem_enfase, "o §10 tem de NEGAR que o efeito esteja fora da margem"
+    assert "diz que o efeito está fora da margem" not in sem_enfase.replace(negacao, " "), (
+        "o §10 afirma o que deveria negar"
+    )
     assert "ausência de demonstração, não demonstração de ausência" in CORRIDO
 
 
@@ -334,12 +343,14 @@ def test_o_plano_nao_declara_o_proprio_numero_de_redacao():
     quatro. O portão do sha256 não pega: o sha muda de qualquer jeito. A correção
     estrutural é o plano não guardar cópia desse número — só o CONGELAMENTO.
     """
-    for errado in ("Esta é a primeira redação", "Esta é a segunda redação",
-                   "Esta é a terceira redação", "Esta é a quarta redação",
-                   "Esta é a quinta redação"):
-        assert errado not in CORRIDO, (
-            f"o plano voltou a declarar a própria redação ({errado}); isso fica só no CONGELAMENTO"
-        )
+    # Enumerar ordinais à mão deixava a porta aberta no número vigente: a lista ia
+    # da primeira à quinta, e o plano já está na sétima. Agora a proibição é por
+    # forma, não por lista, e não envelhece com a contagem.
+    achado = re.search(r"Esta é a (\w+) redação", CORRIDO)
+    assert achado is None, (
+        f"o plano voltou a declarar a própria redação (a {achado.group(1)}); "
+        "isso fica só no CONGELAMENTO"
+    )
     assert "CONGELAMENTO.md" in CORRIDO, "o plano tem de apontar para onde o número mora"
     congelamento = " ".join((A / "CONGELAMENTO.md").read_text(encoding="utf-8").split())
     assert "redação" in congelamento
@@ -583,23 +594,38 @@ def test_um_desfecho_primario_com_direcao_e_alfa_declarados():
     # então um plano corretamente negado deixava o CI vermelho, e a correção que o
     # teste ensinava era reescrever a negação, não o conteúdo. Mesmo conflito entre
     # "não é uso diagnóstico" e "uso diagnóstico".
-    sem_negacoes = CORRIDO
-    for formas in negacoes.values():
-        for f in formas:
-            sem_negacoes = sem_negacoes.replace(f, " ")
-    for afirmacao in ("confirma causalidade", "prova causalidade", "estabelece causalidade",
-                      "valida um biomarcador", "é um biomarcador", "uso diagnóstico",
-                      "serve para diagnóstico", "valor diagnóstico"):
-        assert afirmacao not in sem_negacoes, f"o plano não pode afirmar: {afirmacao}"
-    # E a retirada não pode virar porta dos fundos: a afirmação nua continua proibida.
-    for nua, negada in (("prova causalidade", "não prova causalidade"),
-                        ("uso diagnóstico", "não é uso diagnóstico")):
-        enxerto = CORRIDO + " " + nua
+    afirmacoes = ("confirma causalidade", "prova causalidade", "estabelece causalidade",
+                  "valida um biomarcador", "é um biomarcador", "uso diagnóstico",
+                  "serve para diagnóstico", "valor diagnóstico")
+
+    def sem_negar(texto):
+        """Tira de `texto` cada afirmação proibida quando vier negada.
+
+        A 1ª versão listava as negações à mão e cobria 2 das 8 afirmações: negar
+        com "não confirma causalidade" reprovava um plano correto, porque
+        "confirma causalidade" está dentro da negação. Agora a retirada é por
+        forma — "não" seguido de até duas palavras e a afirmação — e vale para as
+        oito sem depender de lista.
+        """
+        for a in afirmacoes:
+            texto = re.sub(rf"não\s+(?:\w+\s+){{0,2}}{re.escape(a)}", " ", texto)
         for formas in negacoes.values():
             for f in formas:
-                enxerto = enxerto.replace(f, " ")
-        assert nua in enxerto, f"a retirada de negações engoliu a afirmação nua: {nua}"
-        assert negada not in enxerto
+                texto = texto.replace(f, " ")
+        return texto
+
+    sem_negacoes = sem_negar(CORRIDO)
+    for afirmacao in afirmacoes:
+        assert afirmacao not in sem_negacoes, f"o plano não pode afirmar: {afirmacao}"
+    # E a retirada não pode virar porta dos fundos. Conferido para as OITO, não
+    # para duas: a negação passa, a afirmação nua continua reprovando.
+    for nua in afirmacoes:
+        assert nua not in sem_negar(CORRIDO + f" não {nua}"), (
+            f"negar '{nua}' ainda reprova um plano correto"
+        )
+        assert nua in sem_negar(CORRIDO + f" {nua}"), (
+            f"a retirada de negações engoliu a afirmação nua: {nua}"
+        )
 
 
 def test_os_controles_estao_declarados_antes(estrutura):
