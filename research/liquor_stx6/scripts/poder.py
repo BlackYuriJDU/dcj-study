@@ -164,8 +164,11 @@ def margem_de_equivalencia(n1, n2, r2g=0.0):
 
     Equivalência contra uma margem fixa em DP não é executável com o que o artigo
     publica, porque exigiria `fator(r2g)`. Como `fator(r2g) >= fator(0)`, só uma
-    direção é afirmável em DP: se `(t_obs + t_crit) * fator(0) >= 0,445`, então
-    equivalência a 0,445 DP está excluída para qualquer `r2g`. O inverso não vale.
+    direção é afirmável em DP, e em AMBAS as caudas: se
+    `(t_obs + t_crit) * fator(0) >= 0,445` OU `(t_obs - t_crit) * fator(0) <= -0,445`,
+    então equivalência a 0,445 DP está excluída para qualquer `r2g`. O inverso não vale.
+    Só a cauda alta deixaria `t_obs = -10` — IC90 de [-2,08; -1,49] DP, fora da margem
+    por qualquer `r2g` — como "não excluída".
     `equivalencia_a_margem_fixa` implementa exatamente essa assimetria.
     """
     return mde(n1, n2, ALFA_PRIMARIO, 1, r2g=r2g)
@@ -206,6 +209,15 @@ def veredito(t_obs, n1, n2, alfa=ALFA_PRIMARIO, poder=PODER_ALVO,
     de ler a tabela), a função devolve "indeterminado" no lugar dele: é o código
     recusando prometer mais do que o plano congelado autoriza.
     """
+    # §8 manda o braço PARAR se o controle positivo falhar, e diz que nada mais é
+    # interpretado. O portão estava só dentro do ramo positivo: com o controle reprovado
+    # e t_obs = 0 a função devolvia "limite estreito", que o §7 autoriza ler como "o
+    # efeito é menor que o detectável", e com t_obs = -2 devolvia "efeito na direcao
+    # contraria" — leituras que a parada proíbe. Agora a parada precede a tabela inteira,
+    # com estado próprio: "indeterminado" seria uma leitura do dado, e o ponto é que
+    # leitura nenhuma acontece.
+    if controle_positivo is False:
+        return "parado pelo controle positivo"
     gl = _gl(n1, n2)
     tc = _t_critico(alfa, 1, gl)
     lim = limiar_tost(alfa, 1, gl, poder)
@@ -214,7 +226,7 @@ def veredito(t_obs, n1, n2, alfa=ALFA_PRIMARIO, poder=PODER_ALVO,
         # p unilateral < 0,05 E percentil >= 90 entre as 797 E controle positivo
         # passou. Enquanto as duas últimas não forem fornecidas, o estado não pode
         # ser devolvido — senão o código prometeria mais que o plano congelado.
-        if percentil is not None and percentil >= 90 and controle_positivo is True:
+        if percentil is not None and percentil >= 90 and controle_positivo:
             return "efeito na direcao prevista"
         return "indeterminado"
     if abs(t_obs) + tc < lim:
@@ -297,6 +309,20 @@ def main(destino=None):
             "publicado": False,
             "efeito": ("multiplica MDE, margem e qualquer |d| derivado do P; por isso os "
                        "valores aqui, calculados com R2g = 0, são cota inferior de |d| e do MDE"),
+            "atencao_o_poder_vai_na_direcao_oposta": (
+                "a tabela de poder em um efeito VERDADEIRO fixo é cota SUPERIOR, não valor "
+                "exato: a não-centralidade é d/(fator(0)*inflacao(R2g)) e CAI com R2g. Com "
+                "R2g = 0,20 o poder em 0,3 DP cai de 0,513 para 0,442 e em 0,4 DP de 0,723 "
+                "para 0,639, e o desenho deixa de ver 0,445 DP a 80% (0,719). Estender a "
+                "frase 'cota inferior' a esta tabela conclui o OPOSTO do verdadeiro."
+            ),
+            "poder_sob_esses_r2g": {
+                str(d): {
+                    str(r): round(poder_para(*primario, d, ALFA_PRIMARIO, 1, r2g=r), 3)
+                    for r in R2G_ILUSTRATIVOS
+                }
+                for d in (0.2, 0.3, 0.4, 0.445, 0.5)
+            },
             "ilustracao": {str(r): round(inflacao(r), 3) for r in R2G_ILUSTRATIVOS},
             "mde_primario_sob_esses_r2g": {
                 str(r): round(mde(*primario, ALFA_PRIMARIO, 1, r2g=r), 3) for r in R2G_ILUSTRATIVOS
@@ -329,7 +355,8 @@ def main(destino=None):
             "regra_executavel": "abs(t_obs) + t_crit < limiar_tost",
             "por_que_o_valor_absoluto": ("o TOST sao DUAS condicoes, uma por cauda; so a superior "
                                          "aceitaria efeito grande na direcao oposta como equivalencia"),
-            "estados_do_veredito": ["efeito na direcao prevista", "limite estreito",
+            "estados_do_veredito": ["parado pelo controle positivo",
+                                    "efeito na direcao prevista", "limite estreito",
                                     "efeito na direcao contraria", "indeterminado"],
             "regra": "sem este teste, a palavra 'nulo forte' não pode ser escrita no relatório",
             "limiar_invariante": round(limiar_tost(ALFA_PRIMARIO, 1, gl_primario), 4),

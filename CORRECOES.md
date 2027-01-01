@@ -790,6 +790,80 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 `::test_o_curso_da_doenca_no_camundongo_entra_com_numero` e
 `::test_bloqueios_da_camada_b_conferidos_na_fonte`.
 
+## Trigésimo quinto ao quadragésimo segundo erro: o poder era cota superior (01/01/2027)
+
+Oito achados sobre a 8ª redação, agora com três modelos. **Três mudam o que o braço pode afirmar**, e
+esses vêm primeiro.
+
+### 35. A tabela de poder é cota SUPERIOR, e estava publicada como valor exato
+
+O artefato declarava que `R2g` desconhecido torna os valores "cota inferior de |d| e do MDE" — e a
+tabela de poder **vai na direção oposta**, porque a não-centralidade é `d / (fator(0) · inflação(R2g))`
+e **cai** com `R2g`. Quem estendesse a frase "cota inferior" à tabela concluiria o oposto do
+verdadeiro. Conferido:
+
+| efeito verdadeiro | poder R2g = 0 | poder R2g = 0,20 |
+|---|---|---|
+| 0,3 DP | 0,513 | **0,442** |
+| 0,4 DP | 0,723 | **0,639** |
+| 0,445 DP | 0,800 | **0,719** |
+
+Ou seja: **com covariável desbalanceada o desenho não vê 0,445 DP a 80%.** Os 0,445 DP são o MDE do
+melhor caso. Isso agora está no plano, no `poder.json` (com a tabela completa) e travado por teste que
+exige o poder cair com `R2g` e o valor em 0,445 ficar abaixo de 0,80.
+
+### 36. A exclusão em DP do plano tinha uma cauda só, divergindo do código
+
+O §5 dava só `(t_obs + t_crit)·fator(0) ≥ 0,445`. Com `t_obs = −10` isso é −1,487, que não passa, e o
+plano mandaria escrever "equivalência não excluída" para um IC90 de [−2,08; −1,49] DP, fora da margem
+por qualquer `R2g`. O código já fazia certo (`superior >= margem or inferior <= -margem`). É a mesma
+regra de uma cauda que derrubou as redações 3 e 4, **aqui no operador `≥`, onde o varredor do TOST não
+olhava porque procurava `<`**. Corrigido nas três cópias, e o varredor passa a cobrir a forma de
+exclusão.
+
+### 37. A parada do §8 não precedia os outros três estados
+
+§8 congela que, se o controle positivo falhar, o braço para e *nada mais é interpretado*. O portão
+estava só dentro do ramo positivo: com o controle reprovado e `t_obs = 0` a função devolvia "limite
+estreito" — que o §7 autoriza ler como "o efeito é menor que o detectável" — e com `t_obs = −2`
+devolvia "efeito na direcao contraria". Espelho do erro 22. Agora a parada tem **estado próprio**
+("parado pelo controle positivo") e precede a tabela inteira: "indeterminado" seria uma leitura do
+dado, e o ponto é que leitura nenhuma acontece.
+
+### 38 a 40. Três guardas que conferiam presença, não associação
+
+O teste do poder procurava o percentual **solto** — e "30%" já aparece no §8 e no §10 por outro
+motivo, então trocar entre si os percentuais de 0,2 e 0,6 DP passava. O mesmo com os pares P→DP
+(0,352 e 0,464 trocados de rótulo passavam) e com a coluna de MDE por `R2g`, que nunca era conferida
+no texto. Os três agora casam o **par junto**, e os dois primeiros viraram **tabela** no plano, em vez
+de prosa — forma uniforme é o que torna a associação verificável.
+
+### 41. O varredor do TOST e a grafia que o próprio plano usa
+
+A 2ª tentativa fechou `t_critico` e `abs(t_obs + t_crit)` e deixou passar **três**, entre elas a que o
+§10 realmente escreve: em tabela markdown o pipe vai escapado (`\|t_obs\|`), e então
+`\|t_obs + t_crit\|` — módulo da **soma** — escapava dos dois padrões. Eu tinha acabado de adotar
+"injetar noutra grafia" (erro 34) e **não apliquei à grafia do próprio plano**. Agora normaliza antes
+de casar, aceita `<` e `≤`, pega a ordem invertida e cobre a forma de exclusão. Conferido nas oito
+grafias: três certas passam, cinco erradas reprovam.
+
+### 42. "não apenas X" afirma X
+
+A retirada genérica de negações tinha janela de duas palavras depois de "não", então
+"não apenas prova causalidade" era removida inteira e a afirmação sumia — uma afirmação **mais forte**
+que a proibida. O autoteste injetava só `não {afirmação}`, nunca `não apenas {afirmação}`: a mesma
+violação do erro 34. Agora "apenas", "só" e "somente" são tratados como afirmativos, e o autoteste
+injeta as três construções para as oito afirmações.
+
+### O que esta rodada ensina
+
+Os erros 38 a 42 são todos a mesma coisa: **o guarda conferia que o número existe, não que ele está no
+lugar certo.** Presença é barata de testar e não prova nada; associação é o que importa. E a cura dos
+dois primeiros — virar tabela — é a mesma que encolhe a superfície do plano, que é o problema de
+fundo destas nove rodadas: número em prosa é cópia que diverge.
+
+Nona redação congelada, sha256 `79cb89375cca5c2ec65d88c25b6df7f8bfe9d0b97c9eff0a82cbda2ae823ca40`.
+
 ## Trigésimo primeiro ao trigésimo quarto erro: a unidade, e guardas que prometiam mais (01/01/2027)
 
 ### 31. 797 é contagem de ensaios, não de proteínas

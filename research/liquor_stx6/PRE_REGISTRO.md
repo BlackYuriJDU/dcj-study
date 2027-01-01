@@ -172,12 +172,29 @@ número é ≥ 0,445 DP, não = 0,445 DP.
 **Consequência, declarada antes do dado:** equivalência contra uma margem **fixa em DP** não é
 executável a partir do beta e do P publicados, porque exigiria `fator(R2g)`, e nem `R2g` nem o
 erro-padrão do coeficiente são publicados. Como `fator(R2g) ≥ fator(0)`, o que se pode afirmar em DP é
-só num sentido: se `(t_obs + t_crit) · fator(0) ≥ 0,445`, então equivalência a 0,445 DP está
-**excluída** — com certeza, para qualquer `R2g`. O inverso não vale. Essa assimetria é o motivo de a
+só num sentido — mas nas **duas caudas**: se
+
+```
+(t_obs + t_crit) · fator(0) ≥ +0,445     (o IC90 inteiro acima da margem)
+  OU
+(t_obs − t_crit) · fator(0) ≤ −0,445     (o IC90 inteiro abaixo da margem)
+```
+
+então equivalência a 0,445 DP está **excluída** — com certeza, para qualquer `R2g`. O inverso não
+vale. Com só a cauda alta, `t_obs = −10` daria IC90 de [−2,08; −1,49] DP, fora da margem por qualquer
+`R2g`, e o plano mandaria escrever "equivalência não excluída": era a mesma regra de uma cauda que já
+tinha derrubado duas redações, aqui no operador `≥` em vez do `<`, onde o varredor do TOST não olhava. Essa assimetria é o motivo de a
 margem do §7 ser declarada em unidades do desenho, e não em DP.
 
-Exemplos no primário, com `R2g = 0` (ou seja, o menor `|d|` compatível com cada P): p = 0,05 equivale
-a **0,352 DP**; p = 0,01 a **0,464**; p = 0,001 a **0,597**; p = 10⁻⁵ a **0,812**.
+Exemplos no primário, com `R2g = 0` — ou seja, o menor `|d|` compatível com cada P. Em tabela, e não
+em prosa, porque em prosa os rótulos podem trocar de lugar sem que nada quebre:
+
+| P bilateral | `\|d\|` mínimo |
+|---|---|
+| p = 0,05 | 0,352 DP |
+| p = 0,01 | 0,464 DP |
+| p = 0,001 | 0,597 DP |
+| p = 0,00001 | 0,812 DP |
 
 ## 6. Efeito mínimo detectável e poder, antes do resultado
 
@@ -198,13 +215,34 @@ tabela porque uma varredura das 797 convencionalmente o usaria, e porque uma col
 0,852 e acharia que errou. Nenhum dos dois é o teste primário: o primário não é corrigido pelas 797,
 e a razão está no §4.
 
-Poder no primário por tamanho de efeito, com `R2g = 0` (ou seja, o **teto**): 0,2 DP → **30%**;
-0,3 DP → **51%**; 0,4 DP → **72%**; 0,5 DP → **88%**; 0,6 DP → **96%**.
+Poder no primário por tamanho de efeito, com `R2g = 0` (ou seja, o **teto**):
+
+| efeito verdadeiro | poder |
+|---|---|
+| 0,2 DP → **30%** |  |
+| 0,3 DP → **51%** |  |
+| 0,4 DP → **72%** |  |
+| 0,5 DP → **88%** |  |
+| 0,6 DP → **96%** |  |
 
 > **Frase obrigatória no relatório, qualquer que seja o resultado:** um nulo aqui **não exclui** um
 > efeito de 0,2 ou 0,3 DP. Com 126 contra 42, o desenho vê um efeito de 0,3 DP
 > **cerca de metade das vezes (51%)**, e isso no melhor caso, com `R2g = 0`.
 > O número de referência é 0,445 DP, não zero.
+
+**A tabela de poder acima é cota SUPERIOR, e isto vai na direção oposta do resto.** O MDE e o `|d|`
+calculados com `R2g = 0` são cota **inferior** — o desenho real é pior. Mas o poder em um efeito
+*verdadeiro* fixo tem não-centralidade `d / (fator(0) · inflação(R2g))`, que **cai** com `R2g`: quem
+estender a frase "cota inferior" a esta tabela conclui o oposto do verdadeiro. Com `R2g = 0,20`:
+
+| efeito verdadeiro | poder com R2g = 0 | poder com R2g = 0,20 |
+|---|---|---|
+| 0,3 DP | 51,3% | **44,2%** |
+| 0,4 DP | 72,3% | **63,9%** |
+| 0,445 DP | 80,0% | **71,9%** |
+
+Ou seja: **com covariável desbalanceada o desenho nem vê 0,445 DP a 80%.** Os 0,445 DP são o MDE do
+melhor caso, e isso entra no relatório junto com o resultado, não depois.
 
 *(A primeira redação afirmava aqui um poder abaixo de 50%, com 51% impresso duas linhas acima:
 contradição dentro do próprio documento, corrigida em `CORRECOES.md`.)*
@@ -279,16 +317,18 @@ neurodegenerativa rapidamente fatal, muita proteína sobe. Um p pequeno sozinho 
 - **Imputação KNN (k = 3)** sobre os ausentes: declarada, não corrigível por fora.
 - **Uma réplica mantida** quando a proteína está em mais de um painel: não se aplica à sintaxina-6.
 
-## 10. Veredito em quatro estados, e o que mata a ideia
+## 10. Veredito em quatro estados, mais a parada do §8, e o que mata a ideia
 
 | Estado | Condição |
 |---|---|
+| **parado pelo controle positivo** | o controle positivo do §8 **não** passou. Precede a tabela inteira: nenhum dos quatro estados abaixo é devolvido, porque a parada do §8 diz que *nada mais é interpretado*. Não é "indeterminado", que seria uma leitura do dado — aqui leitura nenhuma acontece |
 | **efeito na direção prevista** | p unilateral < 0,05 **e** percentil ≥ 90 entre os 797 **e** controle positivo passou |
 | **limite estreito** | `\|t_obs\| + t_crit < 2,4968`: o efeito é menor que **o que este desenho detecta a 80% de poder** — 0,445 DP se `R2g = 0`, e mais que isso se `R2g > 0`. **Não** autoriza escrever "menor que 0,445 DP" |
 | **efeito na direção contrária** | `−t_obs > t_crit` e o TOST não passa: sintaxina-6 **menor** nos doentes, e **equivalência não demonstrada**. Note que isto *não* diz que o efeito está fora da margem — com `t_obs = −2` o IC90 é [−0,651; −0,062] DP, que ainda cruza a margem. TOST que não passa é ausência de demonstração, não demonstração de ausência. Estado próprio porque a hipótese é direcional, e "indeterminado" o subdeclararia |
 | **indeterminado** | nenhum dos três — e é o desfecho mais provável, dito desde já |
 
-Os quatro estados são impressos por `veredito()` em `scripts/poder.py`. Três não bastam: com três, um
+Os quatro estados, mais a parada do §8, são impressos por `veredito()` em `scripts/poder.py`, que
+recebe `percentil` e `controle_positivo` e devolve a parada antes de qualquer outro estado. Três não bastam: com três, um
 efeito grande no sentido contrário cairia em "indeterminado".
 
 **O que mata a ideia:** controle positivo falhando. **O que a enfraquece sem matar:** sintaxina-6 e

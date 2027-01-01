@@ -156,7 +156,11 @@ def test_o_poder_bate_por_simulacao_e_o_texto_cita_o_numero_impresso(poder):
     tc = float(stats.t.isf(0.05, gl))
     for d_txt, valor in poder["poder_no_primario_se_o_efeito_for"].items():
         assert _poder_simulado(tc, gl, float(d_txt) / f, 1) == pytest.approx(valor, abs=5e-3), d_txt
-        assert f"{round(valor * 100)}%" in CORRIDO, d_txt
+        # Procurar o percentual solto não liga nada: "30%" já aparece no §8 e no §10 por
+        # outro motivo, então trocar entre si os percentuais de 0,2 e 0,6 DP passava.
+        # O par tem de aparecer JUNTO, efeito e percentual na mesma frase.
+        par = f"{_br(float(d_txt), 1)} DP → **{round(valor * 100)}%**"
+        assert par in CORRIDO, f"o plano não liga {d_txt} DP ao seu poder: falta {par!r}"
     # A frase do relatório tem de citar o percentual impresso, não um adjetivo.
     # A primeira versão dizia "menos da metade das vezes" para 0,3 DP, com 51,3%
     # impresso duas linhas acima: contradição dentro do próprio documento.
@@ -191,7 +195,12 @@ def test_a_conversao_de_npx_para_dp_e_cota_inferior(poder):
     for p_txt, d in conv["exemplos_de_p_no_primario"].items():
         esperado = float(stats.t.isf(float(p_txt) / 2, 164)) * f
         assert d == pytest.approx(esperado, abs=5e-4), p_txt
-        assert _br(d, 3) in CORRIDO, p_txt
+        # Idem: procurar 0,352 e 0,464 soltos aceita os dois rótulos TROCADOS, porque
+        # ambos continuam presentes. O par P→DP tem de vir junto.
+        pt = ("0,00001" if float(p_txt) < 1e-4 else
+              _br(float(p_txt), len(p_txt.split(".")[1])))
+        par = f"| p = {pt} | {_br(d, 3)} DP |"
+        assert par in CORRIDO, f"o plano não liga P a DP: falta {par!r}"
     # Cota mesmo: qualquer R2g > 0 aumenta o |d| compatível com o mesmo P.
     base = PD.d_de_p(0.01, 126, 42)
     for r2g in (0.05, 0.10, 0.20):
@@ -218,7 +227,11 @@ def test_o_veredito_positivo_exige_as_tres_condicoes_do_plano(poder):
         "sem percentil nem controle, o estado positivo não pode ser devolvido"
     )
     assert PD.veredito(3.0, n1, n2, percentil=55, controle_positivo=True) == "indeterminado"
-    assert PD.veredito(3.0, n1, n2, percentil=95, controle_positivo=False) == "indeterminado"
+    # Controle positivo reprovado é a PARADA do §8, que precede a tabela inteira.
+    for t_obs in (3.0, 0.0, -2.0, -10.0):
+        assert PD.veredito(t_obs, n1, n2, percentil=95,
+                           controle_positivo=False) == "parado pelo controle positivo", t_obs
+    assert "parado pelo controle positivo" in poder["equivalencia"]["estados_do_veredito"]
     assert PD.veredito(3.0, n1, n2, percentil=90, controle_positivo=True) == "efeito na direcao prevista"
     assert PD.veredito(3.0, n1, n2, percentil=95, controle_positivo=True) == "efeito na direcao prevista"
     # Os outros estados não dependem dessas condições.
@@ -324,10 +337,35 @@ def test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto(poder):
     # porque o módulo da SOMA aprova t_obs ≈ −2·t_crit, efeito grande na direção
     # contrária, como "limite estreito". Agora casa qualquer `t_obs + t_cri…  <` e só o
     # módulo sobre t_obs SOZINHO (fechado antes do `+`) é aceito.
-    sem_abs = re.compile(r"(?<!abs\()(?<!\|)t_obs\s*\+\s*t_cri\w*\s*<")
-    modulo_da_soma = re.compile(r"(?:abs\(|\|)\s*t_obs\s*\+\s*t_cri\w*\s*(?:\)|\|)")
+    # 3ª tentativa. A 2ª fechou duas grafias e deixou passar três, entre elas a que o
+    # §10 REALMENTE usa: em tabela markdown o pipe vai escapado (`\|t_obs\|`), e então
+    # `\|t_obs + t_crit\|` — módulo da SOMA — escapava dos dois padrões. Eu tinha
+    # acabado de adotar "injetar noutra grafia" e não apliquei à grafia do próprio
+    # plano. Agora normaliza antes de casar, aceita `<` e `≤`, e pega a ordem invertida.
+    def _normaliza(txt):
+        return " ".join(txt.replace("\\|", "|").replace("*", "").split())
+
+    MENOR = r"[<≤]"
+    sem_abs = re.compile(rf"(?<!abs\()(?<!\|)t_obs\s*\+\s*t_cri\w*\s*{MENOR}")
+    invertida = re.compile(rf"(?<!abs\()(?<!\|)t_cri\w*\s*\+\s*t_obs\s*{MENOR}")
+    modulo_da_soma = re.compile(
+        r"(?:abs\(|\|)\s*t_obs\s*\+\s*t_cri\w*\s*(?:\)|\|)"
+        r"|(?:abs\(|\|)\s*t_cri\w*\s*\+\s*t_obs\s*(?:\)|\|)"
+    )
+    # E a regra de EXCLUSÃO em DP, que usa `≥`/`≤` e por isso nunca foi varrida: se só
+    # a cauda alta aparecer, t_obs = −10 fica "não excluído" com o IC90 todo fora.
+    exclusao = re.compile(r"t_obs\s*\+\s*t_cri\w*\s*\)?\s*[·*]?[^.]{0,40}?[≥>]=?\s*\+?0,445")
     for nome, texto in textos.items():
-        corrido = " ".join(texto.split())
+        corrido = _normaliza(texto)
+        for achado in invertida.finditer(corrido):
+            trecho = corrido[max(0, achado.start() - 60):achado.end() + 20]
+            assert False, f"{nome} ensina o TOST com a soma invertida: ...{trecho}..."
+        if exclusao.search(corrido):
+            assert re.search(r"t_obs\s*[−-]\s*t_cri\w*[^.]{0,40}?[≤<]=?\s*[−-]\s*0,445",
+                             corrido), (
+                f"{nome} dá a exclusão em DP só pela cauda alta; falta a cauda baixa, "
+                "e sem ela t_obs = −10 fica 'não excluído' com o IC90 todo fora da margem"
+            )
         for achado in sem_abs.finditer(corrido):
             trecho = corrido[max(0, achado.start() - 60):achado.end() + 20]
             assert False, f"{nome} ensina o TOST de uma cauda só: ...{trecho}..."
@@ -484,8 +522,11 @@ def test_o_veredito_tem_quatro_estados_e_separa_a_direcao_contraria(poder):
     # O JSON declara os quatro; o dicionário acima só exercita três, porque o
     # positivo precisa das condições do §10, conferidas logo acima.
     assert set(poder["equivalencia"]["estados_do_veredito"]) == (
-        set(esperado.values()) | {"efeito na direcao prevista"})
-    assert len(poder["equivalencia"]["estados_do_veredito"]) == 4
+        set(esperado.values()) | {"efeito na direcao prevista",
+                                  "parado pelo controle positivo"})
+    # Quatro estados de leitura, mais a parada do §8 que precede todos eles.
+    assert len(poder["equivalencia"]["estados_do_veredito"]) == 5
+    assert poder["equivalencia"]["estados_do_veredito"][0] == "parado pelo controle positivo"
     # O plano tem de trazer os quatro, e a proibição de escrever 0,445 no estreito.
     for estado in ("efeito na direção prevista", "limite estreito",
                    "efeito na direção contrária", "indeterminado"):
@@ -610,6 +651,22 @@ def test_a_inflacao_desconhecida_esta_declarada_no_plano(poder):
     for r, valor in inf["mde_primario_sob_esses_r2g"].items():
         assert valor == pytest.approx(
             PD.mde(126, 42, 0.05, 1, r2g=float(r)), abs=5e-4)
+        # A coluna de inflação era conferida no texto e a de MDE não: a tabela pública
+        # podia trazer 0,900 DP para R2g = 0,20 e a suíte passava.
+        assert _br(valor, 3) in CORRIDO, f"o MDE de R2g={r} não aparece no plano: {valor}"
+    # E o poder sob R2g, que vai na direção OPOSTA à cota inferior do MDE.
+    for d, linha in inf["poder_sob_esses_r2g"].items():
+        for r, valor in linha.items():
+            assert valor == pytest.approx(
+                PD.poder_para(126, 42, float(d), 0.05, 1, r2g=float(r)), abs=5e-4)
+        assert linha["0.2"] < linha["0.0"], f"o poder tem de CAIR com R2g, em {d} DP"
+    assert inf["poder_sob_esses_r2g"]["0.445"]["0.2"] < 0.80, (
+        "com R2g = 0,20 o desenho não vê 0,445 DP a 80%, e isso tem de estar declarado"
+    )
+    assert "cota SUPERIOR" in inf["atencao_o_poder_vai_na_direcao_oposta"]
+    assert "71,9%" in CORRIDO and "cota SUPERIOR" in CORRIDO, (
+        "o plano tem de declarar que a tabela de poder é cota superior, com o número"
+    )
     assert inf["mde_primario_sob_esses_r2g"]["0.1"] > inf["mde_primario_sob_esses_r2g"]["0.0"]
     assert "R2g" in CORRIDO or "R²" in CORRIDO
 
@@ -657,8 +714,14 @@ def test_um_desfecho_primario_com_direcao_e_alfa_declarados():
         forma — "não" seguido de até duas palavras e a afirmação — e vale para as
         oito sem depender de lista.
         """
+        # "não apenas prova causalidade" AFIRMA causalidade, e mais forte que a forma
+        # proibida; a janela de duas palavras engolia a frase inteira. Estas duas
+        # construções são afirmativas e nunca são retiradas.
+        AFIRMATIVAS = r"apenas|só|somente|apenas que|s[óo] que"
         for a in afirmacoes:
-            texto = re.sub(rf"não\s+(?:\w+\s+){{0,2}}{re.escape(a)}", " ", texto)
+            texto = re.sub(
+                rf"não\s+(?!(?:{AFIRMATIVAS})\b)(?:\w+\s+){{0,2}}{re.escape(a)}", " ", texto
+            )
         for formas in negacoes.values():
             for f in formas:
                 texto = texto.replace(f, " ")
@@ -676,6 +739,11 @@ def test_um_desfecho_primario_com_direcao_e_alfa_declarados():
         assert nua in sem_negar(CORRIDO + f" {nua}"), (
             f"a retirada de negações engoliu a afirmação nua: {nua}"
         )
+        # Injetar noutra forma, que é a regra: "não apenas X" afirma X.
+        for reforco in ("não apenas", "não só", "não somente"):
+            assert nua in sem_negar(CORRIDO + f" {reforco} {nua}, como a quantifica"), (
+                f"'{reforco} {nua}' afirma e passou pela retirada de negações"
+            )
 
 
 def test_os_controles_estao_declarados_antes(estrutura):

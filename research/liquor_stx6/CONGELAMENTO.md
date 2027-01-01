@@ -8,7 +8,7 @@ si não está no artefato** — dela fica o selo, e é por ele que se confere. O
 diz o mesmo; se as duas cópias divergirem, `test_as_duas_copias_concordam_sobre_o_artefato` falha.
 
 ```
-sha256  c8be7bca7a9816af5cdbc70c4a5f92a7958b00fdb6664125115248cabced8af1  PRE_REGISTRO.md
+sha256  79cb89375cca5c2ec65d88c25b6df7f8bfe9d0b97c9eff0a82cbda2ae823ca40  PRE_REGISTRO.md
 ```
 
 Qualquer desvio posterior vai para `EMENDAS.md`, datado, dizendo o que eu já sabia na hora.
@@ -16,7 +16,7 @@ Qualquer desvio posterior vai para `EMENDAS.md`, datado, dizendo o que eu já sa
 A ordem dos commits é a prova, não a disciplina: as ferramentas e o INV entraram primeiro (`5c42c73`),
 o plano em seguida (`5c5d2a8`), e só depois de ele estar na `main` a tabela pode ser lida.
 
-## Esta é a oitava redação
+## Esta é a nona redação
 
 O plano foi congelado, empurrado e **revisado por dois revisores automáticos independentes antes do
 merge**. Cada redação anterior caiu por achado de revisão, e nenhuma por leitura de dado:
@@ -30,7 +30,8 @@ merge**. Cada redação anterior caiu por achado de revisão, e nenhuma por leit
 | 5ª | `349c62fd4bf5c9049642f49b1a07b49b1d12f0a82cf2082800e228e59674aef4` | o docstring de `limiar_tost` ainda ensinava o TOST de uma cauda, e o teste que varria as cópias buscava a **frase** errada em vez da fórmula; `veredito()` devolvia o estado positivo só com significância, sem as outras duas condições do §10; o §10 dizia que a direção contrária põe o efeito "fora da margem", que é forte demais; a aritmética escrita dizia 770 + 31 (= 801); e a atribuição causal do controle positivo tinha ficado num segundo lugar |
 | 6ª | `bdfff7092b4dc5ac9d93fad9e1d7e0e794443ec9a0caff574a048401ffa89a74` | o título do §10 ainda dizia "três estados" enquanto a tabela, o texto, o §5 e o `poder.json` declaravam quatro — resíduo exato da redação que caiu por apagar o efeito na direção contrária |
 | 7ª | `0462d544f0ecb1da7182de384f0adbb38abe112fcfac195b61c923fe00eaf9ea` | tratava as 797 linhas do painel como 797 proteínas distintas: são 797 **ensaios**, e as proteínas distintas são **796**, porque a NPPB tem dois ensaios. Nenhum número derivado muda, mas a unidade estava errada em uma proteína |
-| 8ª | a de cima | — |
+| 8ª | `c8be7bca7a9816af5cdbc70c4a5f92a7958b00fdb6664125115248cabced8af1` | a tabela de poder era **cota superior** apresentada como valor exato, na direção oposta à cota inferior declarada para `|d|` e o MDE; a regra de exclusão em DP tinha **uma cauda só**, divergindo do código; e a parada do §8 não precedia os outros três estados do veredito |
+| 9ª | a de cima | — |
 
 Tudo está registrado em [`../../CORRECOES.md`](../../CORRECOES.md).
 
@@ -39,6 +40,6 @@ fazê-la — o que muda são as contas de desenho e as declarações, não nada 
 isso cada correção entra como nova redação congelada, e não como emenda: o plano ainda não está na
 `main`. O `EMENDAS.md` passa a valer no instante em que estiver.
 
-Que o portão tenha disparado nas oito vezes é o resultado esperado: `test_o_plano_esta_congelado_por_sha256`
+Que o portão tenha disparado nas nove vezes é o resultado esperado: `test_o_plano_esta_congelado_por_sha256`
 falha a cada edição do plano, e é essa falha que obriga a decidir entre redação e emenda em vez de
 deixar a mudança passar.
