@@ -1068,6 +1068,14 @@ entrou sob o mesmo cabeçalho. As três foram corrigidas com a data, e estavam n
 
 O teste com esse nome lia apenas o `PRE_REGISTRO.md`. Agora lê as cinco cópias; nenhuma trazia a atribuição.
 Achado do revisor de modelos em `983a0a7`.
+
+### 98. A lista aprovada do erro 95 ainda dependia de um vocabulário
+
+"Nenhuma célula de desfecho foi extraída" passava, porque "extraída" não estava entre os verbos que levavam uma
+frase à lista. Acrescentar o verbo só adiaria o próximo. A garantia agora é a mesma do plano: um sha256 por
+cópia, em `dados/frases_de_exposicao.json`. Qualquer mudança em uma das cinco reprova até alguém reler contra o
+§2 e rodar `scripts/exposicao.py --aprova`. O preço é esse passo a mais a cada edição; e o selo prova que o
+texto é o aprovado, não que quem aprovou leu com atenção. Achado do revisor de modelos em `983a0a7`.
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

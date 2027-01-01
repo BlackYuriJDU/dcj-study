@@ -1,5 +1,12 @@
 {
- "o_que_e": "Frases aprovadas, palavra por palavra, sobre cegueira e leitura de dado nas cópias do plano. Mudou uma? Releia contra o §2 do PRE_REGISTRO.md antes de aprovar aqui.",
+ "o_que_e": "Gerado por scripts/exposicao.py --aprova, depois de alguém reler as cópias contra o §2 do PRE_REGISTRO.md.",
+ "sha256": {
+  "research/liquor_stx6/PRE_REGISTRO.md": "6e0090ea31f3f4ba4e08e071409ae63bdd7bfe41e0034edaa8b69d5f7b11b131",
+  "research/liquor_stx6/CONGELAMENTO.md": "069a817e79d1c2b4d1649c2d8a3444091f82cfa16adc1ca7f39606846011c9c9",
+  "research/programa/ARTE_PREVIA.md": "ae47a58f84667ccbe4059dd05bdfa33215017ec921d6183e1abdd51a941e725d",
+  "research/programa/PROGRAMA.md": "3751862c5506aef9e3f88ac3f1fa1ddea22a2a85b245016f5a04c6055b239705",
+  "research/programa/ESCADA.md": "4eff6e0813972ba869d95e1e1076f4e8c04b295ee0bc14edb3c65df516f6be7b"
+ },
  "paragrafo_do_acidente": ", e não devia: 12 células de desfecho.** Em 31/12/2026, às 06:02 UTC, cerca de onze horas antes do commit da primeira redação, um script de rascunho que nunca foi versionado (`inv_estrutura.py`) imprimiu as seis primeiras linhas do MOESM4. Três delas são de dado: **4E-BP1, 5'-NT e AARSD1**, na comparação `CJD vs CTRL`, que é a primária, com log2FC, beta, P e Q. São as três primeiras linhas da planilha, não três escolhidas pelo resultado. Os valores não são transcritos aqui, de propósito. As doze redações anteriores declaravam não ter lido \"nenhuma célula\", \"de nenhuma proteína\": **era falso**, e só foi percebido na auditoria de 01/01/2027 (erro 54 do [`../../CORRECOES.md`](../../CORRECOES.md)), que leu o registro da sessão com os decimais mascarados, mas com os sinais de log2FC e beta dessas três proteínas ainda visíveis. **O que essa exposição pode ter afetado, e o que não pôde.** Nenhum número do plano vem dela: `poder.py` só recebe tamanhos de grupo, e a proteína, a comparação e a direção vêm das fontes da tabela abaixo. O que não dá para provar é influência sobre os limiares escolhidos por juízo **depois** dela (percentil 90, decil superior, 30% com q < 0,05). Por isso este pré-registro não se apresenta como cego, e sim como de **exposição parcial declarada**, e o relatório tem de repetir isso. **Não li, até onde a auditoria alcança:** nenhum valor de desfecho da sintaxina-6, da sintaxina-16, de NEFL, MAPT ou ENO2; nenhum de qualquer outro ensaio em `CJD vs CTRL`; e nenhum, de nenhuma proteína, nas outras 6 comparações. A auditoria cobriu o registro da sessão que baixou os anexos, do primeiro download ao último commit dela; não alcança o registro interno de um subagente que aquela sessão usou para revisar outro PR.",
  "frases": {
   "research/liquor_stx6/PRE_REGISTRO.md": [
@@ -47,12 +54,14 @@
    "A primeira passada (§§1 a 4) foi rodada em 2026-12-31, antes de qualquer plano congelado e antes de os anexos da Camada A serem abertos.",
    "A segunda (§5), do mesmo dia, foi registrada depois de eles serem abertos e de 12 células de desfecho terem sido vistas por acidente (`CORRECOES.md`, erros 54 e 96).",
    "Este arquivo registra o que foi buscado, em que índice, e o que foi lido em texto completo — não um resumo do que se lembra.",
+   "Consulta",
    "leitura direta",
    "Lidos em texto completo:",
    "Os anexos `.xlsx` de Mammana 2025 (3, 4 e 7), que são as tabelas de resultado, não tinham sido abertos quando este parágrafo foi escrito.",
    "Foram abertos logo depois, em 31/12/2026, para o INV de §5.1;",
    "o que se viu neles está na tabela de exposição, mais abaixo.",
    "aqui ainda dizia \"Não lido\";",
+   "as consultas acima são as que foram feitas, nas datas acima.",
    "A frase \"os nossos loci nunca foram olhados neles\" é verdadeira sobre este repositório e enganosa sobre a literatura.",
    "Mas o antecedente mais próximo do \"respectively\" é justamente \"reduced in Stx6−/− … relative to Stx6+/+\", e por ele há uma leitura consistente:",
    "A leitura coerente com a direção da taxa de ataque (o Stx6+/+ adoece mais) é 5,82 no Stx6−/− e 6,61 no Stx6+/+.",
@@ -71,6 +80,7 @@
    "Os arquivos GCST90435377 e GCST90435378 não foram abertos nos nossos loci.",
    "cego",
    "cego",
+   "Esta usou outras, e em outro índice (Europe PMC, consultas `(STX6 OR \"syntaxin-6\") AND (CSF OR \"cerebrospinal fluid\")`, `(\"syntaxin-6\" OR STX6) AND (Creutzfeldt OR \"prion disease\")`, mais Crossref para conferir autoria).",
    "esta seção diz o que foi aberto, não o que o campo tem.",
    "Baixados os três anexos `.xlsx` de Mammana 2025 para ler só a estrutura (`scripts/` do braço, em `../../research/liquor_stx6/`).",
    "Três consequências para o plano, todas registradas antes de ler qualquer valor da sintaxina-6:",
@@ -108,8 +118,10 @@
    "os nossos loci nunca foram olhados neles por nós.",
    "Mas a literatura já olhou, e disse que não há nada.",
    "> duração contido numa margem declarada antes de abrir o arquivo.",
+   "o repositório já mostrou isso ([`../inflacao_gwas_rota2/`](../inflacao_gwas_rota2/RELATORIO.md)) e quem consultar a direção sem corrigir publica o sinal trocado.",
    "### Subida 3 — Atlas aberto da história natural da sCJD, e simulador de ensaio",
    "Há pelo menos quatro ensaios correndo ou abrindo (ION717, PrP-siRNA do Broad, ALN-6457 da Regeneron, efavirenz em Pequim) numa doença com sobrevida mediana de 2,8 a 15 meses conforme o subtipo, sem braço placebo eticamente sustentável daqui para frente, e com dezenas de participantes cada.",
+   "Incidência por idade, sexo, ano e país, extraída dos relatórios públicos de vigilância.",
    "Simulador aberto de ensaio:",
    "É um recurso durável que não existe aberto, que a indústria não vai publicar e que a academia não é paga para fazer.",
    "horas, fecha uma pergunta aberta.",
