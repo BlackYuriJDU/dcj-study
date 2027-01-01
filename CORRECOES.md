@@ -790,6 +790,34 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 `::test_o_curso_da_doenca_no_camundongo_entra_com_numero` e
 `::test_bloqueios_da_camada_b_conferidos_na_fonte`.
 
+## Quinquagésimo erro: o exemplo contradizia os próprios números (01/01/2027)
+
+O erro 43 reescreveu a glosa da regra de exclusão e acrescentou um exemplo: "com `t_obs = 2` o IC90 é
+[0,062; 0,651] DP … e mesmo assim o intervalo cobre o zero". **0,062 é maior que zero.** O IC90 não
+cobre o zero, e os números que eu mesmo imprimi mostravam isso. A frase contradizia a própria tabela —
+dentro do parágrafo escrito para corrigir uma frase que contradizia a própria tabela. Repeti a mesma
+afirmação falsa no `CONGELAMENTO.md` e na resposta pública ao revisor.
+
+A tese continua certa e continua importante: excluir equivalência não é demonstrar efeito. Errei o
+`t_obs`. A faixa onde as duas coisas convivem é estreita e agora está calculada:
+
+- exclui equivalência: `t_obs ≥ 0,8434` (é onde `(t_obs + t_crit)·fator(0)` alcança 0,445)
+- cobre o zero: `t_obs < 1,6542` (é `t_crit`)
+
+`t_obs = 1,5` está na faixa: IC90 [−0,027; 0,562] DP, exclui equivalência **e** cobre o zero.
+`t_obs = 2` saiu dela. Corrigido nas duas cópias, com a faixa declarada.
+
+**A causa, que é a que importa.** O exemplo estava em prosa e não era calculado por código — a única
+regra do repositório que vale para todo número publicado (`docs/en/developers.md`). Eu conferi a
+*regra* por código e escrevi o *exemplo* de cabeça. Agora o par `t_obs → IC90` é recalculado a partir
+de `poder.py` e casado no texto por teste, que reprova se qualquer uma das pontas mudar, e que checa
+antes que o exemplo ainda ilustre o caso (`sup ≥ 0,445 > inf` e `inf < 0`).
+
+Este é o segundo erro da série achado **dentro da correção de outro erro** (o primeiro foi o 26). A
+lição é a mesma das onze rodadas e mais apertada: a prosa que explica um número é um número.
+
+Décima primeira redação congelada, sha256 `5bd61b8d3bc401133d3a64683e6db22166cd5c3ecc03defb6bda8ece7c700b66`.
+
 ## Quadragésimo terceiro ao quadragésimo nono erro: a desigualdade prova a ponta (01/01/2027)
 
 Sete achados do CodeRabbit sobre a 9ª redação. Um é de conteúdo, três são guardas que eu tinha

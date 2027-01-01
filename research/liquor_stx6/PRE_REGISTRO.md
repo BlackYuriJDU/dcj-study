@@ -182,9 +182,10 @@ só num sentido — mas nas **duas caudas**: se
 
 Cada desigualdade diz que **uma ponta** do IC90 cruza a margem, e é só disso que se precisa: o TOST
 exige o intervalo inteiro *dentro* de (−0,445, +0,445), então uma ponta fora já o derruba. O que a
-desigualdade **não** diz é que o intervalo inteiro está fora. Com `t_obs = 2` o IC90 é
-[0,062; 0,651] DP: a ponta superior passa de 0,445, logo equivalência está excluída, e mesmo assim o
-intervalo cobre o zero. Excluir equivalência não é demonstrar efeito.
+desigualdade **não** diz é que o intervalo inteiro está fora. Com `t_obs = 1,5` o IC90 é
+[−0,027; 0,562] DP: a ponta superior passa de 0,445, logo equivalência está **excluída**, e mesmo
+assim o intervalo **cobre o zero**, logo o efeito não está demonstrado. Excluir equivalência não é
+demonstrar efeito: as duas coisas convivem em todo `t_obs` entre 0,843 e 1,654.
 
 então equivalência a 0,445 DP está **excluída** — com certeza, para qualquer `R2g`. O inverso não
 vale. Com só a cauda alta, `t_obs = −10` daria IC90 de [−2,08; −1,49] DP, fora da margem por qualquer

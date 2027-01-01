@@ -362,6 +362,19 @@ def test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto(poder):
         r"(?:abs\(|\|)\s*t_obs\s*\+\s*t_cri\w*\s*(?:\)|\|)"
         r"|(?:abs\(|\|)\s*t_cri\w*\s*\+\s*t_obs\s*(?:\)|\|)"
     )
+    # O exemplo em prosa do §5 não era calculado por código, e eu publiquei um IC90 que
+    # não cobria o zero dizendo que cobria. Agora o par é recalculado e casado no texto.
+    t_ex = 1.5
+    f0 = PD.fator(126, 42)
+    tc_ex = PD._t_critico(0.05, 1, PD._gl(126, 42))
+    inf_ex, sup_ex = (t_ex - tc_ex) * f0, (t_ex + tc_ex) * f0
+    assert sup_ex >= 0.445 > inf_ex and inf_ex < 0, "o exemplo deixou de ilustrar o caso"
+    assert (f"`t_obs = {_br(t_ex, 1)}` o IC90 é\n[{_br(inf_ex, 3).replace('-', chr(8722))}; "
+            f"{_br(sup_ex, 3)}] DP") in (A / "PRE_REGISTRO.md").read_text(encoding="utf-8"), (
+        f"o plano não traz o IC90 recalculado de t_obs = {t_ex}: "
+        f"[{_br(inf_ex, 3)}; {_br(sup_ex, 3)}]"
+    )
+
     # E a regra de EXCLUSÃO em DP, que usa `≥`/`≤` e por isso nunca foi varrida: se só
     # a cauda alta aparecer, t_obs = −10 fica "não excluído" com o IC90 todo fora.
     exclusao = re.compile(r"t_obs\s*\+\s*t_cri\w*\s*\)?\s*[·*]?[^.]{0,40}?[≥>]=?\s*\+?0,445")
@@ -433,7 +446,8 @@ def test_o_plano_nao_declara_o_proprio_numero_de_redacao():
     # uma redação, nem dizer que uma redação é a congelada. Relatar o que uma redação
     # ANTERIOR fez continua livre, que é como os erros corrigidos ficam registrados.
     congelado = (A / "CONGELAMENTO.md").read_text(encoding="utf-8")
-    vigente = re.search(r"Esta é a (\w+) redação", congelado, re.I)
+    # `\\w+` só pegava ordinal de uma palavra: "décima primeira" quebrava a guarda.
+    vigente = re.search(r"Esta é a ([\w]+(?: [\w]+)?) redação", congelado, re.I)
     assert vigente, "o CONGELAMENTO tem de declarar qual redação é a vigente"
     atual = vigente.group(1)
     assert not re.search(rf"{atual}\s+redação", CORRIDO, re.I), (
