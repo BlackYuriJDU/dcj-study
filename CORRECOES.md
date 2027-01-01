@@ -958,6 +958,12 @@ primário; 1,06 nos subtipos; poder 0,52 para 0,3 DP), que o erro dos quantis j�
 verdes juntas. Agora o programa **lê** o artefato do plano, e o teste confere pela t não central. Achado de
 severidade alta do revisor de modelos, apontado pelos dois.
 
+### 82. "797 proteínas" fora do plano
+
+O plano já distinguia 797 **ensaios** de 796 **proteínas** (a NPPB tem dois). O `PROGRAMA.md`, a
+`ARTE_PREVIA.md`, o artefato do programa e o `CHANGELOG.md` continuavam chamando ensaio de proteína. Achado
+do revisor de modelos.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

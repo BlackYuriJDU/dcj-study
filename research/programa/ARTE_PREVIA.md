@@ -105,7 +105,7 @@ o painel assim:
 Desenho de Mammana 2025, copiado da fonte e não da memória: PEA, nove painéis Target 96
 (Cardiovascular II, Cell Regulation, Immune Response, Inflammation, Metabolism, Neuro Exploratory,
 Neurology, Oncology II, Organ Damage), 828 ensaios com 27 proteínas repetidas em mais de um painel,
-**797 distintas por amostra**; 42 MM(V)1, 42 VV2, 42 MV2K e 42 controles; normalização por
+**797 distintas por amostra**, na conta do artigo (são 797 ensaios e 796 proteínas: a NPPB tem dois, §5.1); 42 MM(V)1, 42 VV2, 42 MV2K e 42 controles; normalização por
 amostras-ponte com `OlinkAnalyze` 4.2.0; **imputação KNN (k = 3)**; **só uma réplica mantida** quando
 a proteína aparece em mais de um painel.
 
@@ -146,7 +146,7 @@ A primeira passada usou as redações do próprio programa. Esta usou outras, e 
 Achou quatro coisas que mudam o programa. **A regra de "não achei não é não existe" vale aqui também:
 esta seção diz o que foi aberto, não o que o campo tem.**
 
-### 5.1 INV da Camada A: os anexos trazem as 797 proteínas, e o braço vive
+### 5.1 INV da Camada A: os anexos trazem os 797 ensaios, e o braço vive
 
 Baixados os três anexos `.xlsx` de Mammana 2025 para ler **só a estrutura**
 (`scripts/` do braço, em `../../research/liquor_stx6/`). Não foi só ela: o primeiro rascunho do script

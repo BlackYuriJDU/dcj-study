@@ -77,6 +77,14 @@ def test_mde_da_camada_a_bate_por_outro_caminho(saida):
     assert "Os MDE são **cota inferior**" in CORRIDO
 
 
+def test_797_sao_ensaios_e_nao_proteinas():
+    """Erro 82: a unidade corrigida no plano não tinha chegado às outras cópias."""
+    for arquivo in (A / "PROGRAMA.md", A / "ARTE_PREVIA.md", A / "ESCADA.md", RAIZ / "CHANGELOG.md"):
+        texto = " ".join(arquivo.read_text(encoding="utf-8").split())
+        assert not re.search(r"797 proteínas", texto), f"{arquivo.name} chama ensaio de proteína"
+    assert "797 ensaios (796 proteínas distintas)" in CORRIDO
+
+
 def test_taxa_de_ataque_do_camundongo(saida):
     """Mantel-Haenszel refeito da tabela publicada, estratificado por diluição."""
     c = saida["camada_c_camundongo"]
