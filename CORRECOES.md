@@ -892,6 +892,8 @@ completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTA
   trocar entre si, e o critério podia virar "duas das três".
 - **69. Causa da falha do controle** (`test_nenhuma_copia_atribui_causa_a_falha_do_controle_positivo`). A
   atribuição voltava com outras palavras ("porque a extração está errada").
+- **70. Selo dos ensaios** (`test_uma_troca_de_ensaio_muda_o_selo`). Um selo de conjunto, cego a ensaio
+  duplicado, passava. O docstring também dava o motivo errado para usar lista.
 
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 

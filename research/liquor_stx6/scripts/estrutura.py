@@ -71,8 +71,9 @@ def t(v):
 def _selo(identificadores):
     """sha256 da lista ORDENADA de identificadores: só identificação, cego.
 
-    É lista e não conjunto de propósito: assim uma comparação com um ensaio
-    duplicado e outro ausente — que mantém a contagem em 797 — dá selo diferente.
+    É lista e não conjunto de propósito: a troca de um ensaio ausente por outro
+    duplicado, que mantém a contagem em 797, muda os dois; um ensaio só duplicado
+    muda a lista e não mudaria o conjunto.
     """
     return hashlib.sha256("\n".join(sorted(identificadores)).encode("utf-8")).hexdigest()
 

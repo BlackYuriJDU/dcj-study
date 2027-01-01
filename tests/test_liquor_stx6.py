@@ -1402,6 +1402,8 @@ def test_uma_troca_de_ensaio_muda_o_selo():
     assert len(base) == len(trocado)
     assert ES._selo(base) != ES._selo(trocado)
     assert ES._selo(base) == ES._selo(reversed(base)), "o selo é da lista ordenada"
+    # Erro 70: um selo de CONJUNTO passava neste teste. Só a duplicata pura o distingue.
+    assert ES._selo(base) != ES._selo(base + ["A"]), "ensaio duplicado tem de mudar o selo"
 
 
 def _planilha_sentinela(destino):
