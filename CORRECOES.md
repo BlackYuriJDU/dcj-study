@@ -904,6 +904,12 @@ completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTA
 - **73. Fontes** (`test_as_fontes_tem_sha256_e_nada_grande_versionado`). Chave, arquivo, URL e sha256 de
   cada anexo não eram ligados entre si: o de um podia estar na linha de outro.
 
+### 74. (E3) A `ESCADA.md` apagava a superdeclaração do plano que resumia
+
+Dizia que a cegueira estava "intacta" e que "nenhum `.xlsx` de desfecho" tinha sido aberto. O próprio plano
+já declarava a leitura das 80 proteínas do MOESM7, e o erro 54 mostrou que o MOESM4, a tabela de desfecho,
+também foi aberto. O §2 repete agora o limite exato, e o guarda do erro 54 passa a cobrir o arquivo.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

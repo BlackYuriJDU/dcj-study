@@ -34,20 +34,28 @@ confundi-las já custou tempo. A tabela manda:
 
 ## 2. Estado em 2027-01-01
 
-**Na `main`** (commit de merge `bda3981`, PR #110 fundido):
-`research/programa/PROGRAMA.md`, `research/programa/ARTE_PREVIA.md`, e os scripts/resultados
-do portão de arte prévia.
+**Na `main` antes deste PR** (commit de merge `bda3981`, PR #110): `research/programa/PROGRAMA.md`,
+`research/programa/ARTE_PREVIA.md`, e os scripts e resultados do portão de arte prévia.
 
-**No PR #111** (`claudedcj/dreamy-fermat-pzwevn`, head `7026495`, fora do rascunho,
-`mergeable: true`, CI completo e verde): o plano congelado da Camada A, 16 commits,
-12ª redação, sha256 `e5e5992bcdbb74a6df6bce6475fa4214b294f681f01a65d008d71e82ebc6df06`.
-**O merge foi autorizado pelo usuário e não chegou a ser executado.**
+**PR #111** (`claudedcj/dreamy-fermat-pzwevn`): o plano congelado da Camada A, sha256
+`6e0090ea31f3f4ba4e08e071409ae63bdd7bfe41e0034edaa8b69d5f7b11b131`. A tabela de redações está em
+[`../liquor_stx6/CONGELAMENTO.md`](../liquor_stx6/CONGELAMENTO.md). Este arquivo entra na `main` pelo
+merge do próprio #111: **se você o lê na `main`, o plano está publicado e o portão da Camada A abriu.**
 
 **Diretórios que não existem**: `camundongo_stx6`, `fase_da_doenca`, `dossie_stx6`,
 `atlas_scjd`.
 
-**Cegueira**: intacta. Nenhum `.xlsx` de desfecho de Mammana 2025 foi aberto. O que se sabe do
-painel veio de fonte independente (Mravinacová 2020) e do cabeçalho/contagem dos anexos.
+**Cegueira da Camada A: parcial, com exposição declarada.** O limite exato é o do §2 do
+[`PRE_REGISTRO.md`](../liquor_stx6/PRE_REGISTRO.md):
+
+- **Visto por acidente:** 12 células de desfecho do MOESM4, de 4E-BP1, 5'-NT e AARSD1, em
+  `CJD vs CTRL`, impressas por um rascunho em 31/12/2026, antes da 1ª redação do plano.
+- **Visto de propósito, e informativo:** as colunas de identificação das 80 proteínas do MOESM7, *"of
+  most promising biomarker candidates"*. A sintaxina-6 **não está** nessa lista, e isso é informação
+  derivada dos resultados, que enviesa contra a direção prevista.
+- **Visto de propósito, e só estrutura:** abas, cabeçalho, rodapé, contagens e a lista dos 797 ensaios.
+- **Não visto, até onde a auditoria alcança:** qualquer valor da sintaxina-6, da sintaxina-16, de NEFL,
+  MAPT ou ENO2.
 
 ---
 

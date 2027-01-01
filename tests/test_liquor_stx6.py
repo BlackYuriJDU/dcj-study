@@ -295,11 +295,12 @@ def test_o_plano_esta_congelado_por_sha256():
 NEGA_A_EXPOSICAO = re.compile(
     r"nenhum(?:a)?\s+(?:valor|dado|célula)\s+de\s+(?:desfecho|log2FC)[^.]{0,60}\blid[oa]\b"
     r"|antes de (?:ler )?qualquer (?:valor|dado) de desfecho"
-    r"|cegueira\W{1,6}intacta|continua cega?\b"
+    r"|cegueira\W{1,6}intacta|continua cega?\b|nenhum \W?\.xlsx\W? de desfecho"
     r"|não li\W{1,6}nenhuma célula", re.I)
 COPIAS_DA_CEGUEIRA = (
     "research/liquor_stx6/PRE_REGISTRO.md", "research/liquor_stx6/CONGELAMENTO.md",
     "research/programa/ARTE_PREVIA.md", "research/programa/PROGRAMA.md",
+    "research/programa/ESCADA.md",
 )
 
 
