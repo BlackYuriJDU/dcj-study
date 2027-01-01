@@ -1122,6 +1122,13 @@ modelos em `c182d0a`.
 O `REVISAO.md` listava o CodeRabbit só em `aba4012`, e deixava fora a rodada em `9bf3199`, que achou os oito erros
 E1 a E8. Entrou na tabela. Achado do revisor de modelos em `c182d0a`.
 
+### 106. A parada do controle positivo não parava com um booleano do numpy
+
+`veredito()` testava `controle_positivo is False`. Com `np.False_`, que é o que `(beta > 0).all()` devolve, a
+função ignorava a reprovação e lia o desfecho: `t_obs = −2` saía "efeito na direcao contraria". Sem controle
+nenhum ela também lia, contra o §8. Agora `np.False_` para o braço e qualquer coisa que não seja verdadeiro ou
+falso levanta. O plano não mudou; o código é que não o cumpria. Achado do revisor sem contexto em `54d26f8`.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

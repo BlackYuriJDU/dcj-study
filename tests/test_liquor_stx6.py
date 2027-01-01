@@ -548,8 +548,8 @@ def test_o_veredito_positivo_exige_as_tres_condicoes_do_plano(poder):
     "indeterminado". O código prometia mais que o plano.
     """
     n1, n2 = 126, 42
-    assert PD.veredito(3.0, n1, n2) == "indeterminado", (
-        "sem percentil nem controle, o estado positivo não pode ser devolvido"
+    assert PD.veredito(3.0, n1, n2, controle_positivo=True) == "indeterminado", (
+        "sem percentil, o estado positivo não pode ser devolvido"
     )
     assert PD.veredito(3.0, n1, n2, percentil=55, controle_positivo=True) == "indeterminado"
     # Controle positivo reprovado é a PARADA do §8, que precede a tabela inteira.
@@ -563,11 +563,19 @@ def test_o_veredito_positivo_exige_as_tres_condicoes_do_plano(poder):
     for percentil in (80, 89, 89.99):
         assert PD.veredito(3.0, n1, n2, percentil=percentil,
                            controle_positivo=True) == "indeterminado", percentil
-    assert PD.veredito(3.0, n1, n2, percentil=95) == "indeterminado", (
-        "controle positivo não conferido não é controle positivo que passou")
+    # Erro 106: o controle reprovado chega como `np.False_`, e sem controle conferido não se lê nada.
+    for t_obs in (3.0, 0.0, -2.0):
+        for reprovado in (np.bool_(False), (np.array([1.0, -1.0]) > 0).all()):
+            assert PD.veredito(t_obs, n1, n2, percentil=95,
+                               controle_positivo=reprovado) == "parado pelo controle positivo", t_obs
+        assert PD.veredito(t_obs, n1, n2, percentil=95, controle_positivo=np.bool_(True)) == PD.veredito(
+            t_obs, n1, n2, percentil=95, controle_positivo=True)
+        for ausente in (None, 0, 1, "sim"):
+            with pytest.raises(TypeError):
+                PD.veredito(t_obs, n1, n2, percentil=95, controle_positivo=ausente)
     # Os outros estados não dependem dessas condições.
-    assert PD.veredito(-2.0, n1, n2) == "efeito na direcao contraria"
-    assert PD.veredito(0.0, n1, n2) == "limite estreito"
+    assert PD.veredito(-2.0, n1, n2, controle_positivo=True) == "efeito na direcao contraria"
+    assert PD.veredito(0.0, n1, n2, controle_positivo=True) == "limite estreito"
 
 
 def test_a_direcao_contraria_nao_afirma_efeito_fora_da_margem(poder):
@@ -583,7 +591,7 @@ def test_a_direcao_contraria_nao_afirma_efeito_fora_da_margem(poder):
     f = PD.fator(n1, n2, 0.0)
     baixo, alto = (-2.0 - tc) * f, (-2.0 + tc) * f
     assert baixo < -0.445 < alto, "o IC90 deste caso tem de cruzar a margem"
-    assert PD.veredito(-2.0, n1, n2) == "efeito na direcao contraria"
+    assert PD.veredito(-2.0, n1, n2, controle_positivo=True) == "efeito na direcao contraria"
     assert "equivalência não demonstrada" in CORRIDO
     # A ênfase do markdown separava o "não" da frase ("isto *não* diz que..."), e foi
     # por isso que a 1ª versão deste guarda largou o "não" e passou a aceitar tanto a
@@ -916,7 +924,7 @@ def _confere_comportamento(PD_):
         assert PD_.equivalencia_invariante(t_obs, 126, 42) == (p < 0.05), (
             f"t_obs = {t_obs:.4f}: o statsmodels dá p = {p:.4f} e o script discorda")
         # `veredito` tem a sua própria comparação: tem de dizer o mesmo.
-        assert (PD_.veredito(t_obs, 126, 42) == "limite estreito") == (p < 0.05), t_obs
+        assert (PD_.veredito(t_obs, 126, 42, controle_positivo=True) == "limite estreito") == (p < 0.05), t_obs
 
 
 def _confere_fronteira(PD_, monkeypatch):
@@ -925,7 +933,7 @@ def _confere_fronteira(PD_, monkeypatch):
     monkeypatch.setattr(PD_, "limiar_tost", lambda *a, **k: 1.0 + tc)
     for t_obs in (1.0, -1.0):
         assert not PD_.equivalencia_invariante(t_obs, 126, 42), "igualdade não é equivalência"
-        assert PD_.veredito(t_obs, 126, 42) != "limite estreito"
+        assert PD_.veredito(t_obs, 126, 42, controle_positivo=True) != "limite estreito"
 
 
 def test_a_decisao_do_tost_e_a_regra_certa_pela_arvore_e_pelo_comportamento(monkeypatch):
@@ -1214,7 +1222,7 @@ def test_o_veredito_tem_quatro_estados_e_separa_a_direcao_contraria(poder):
     assert PD.veredito(3.0, n1, n2, percentil=95,
                        controle_positivo=True) == "efeito na direcao prevista"
     esperado = {
-        3.0: "indeterminado",   # significante, mas sem percentil nem controle declarados
+        3.0: "indeterminado",   # significante, mas sem percentil declarado
         1.2: "indeterminado",
         0.0: "limite estreito",
         -0.8: "limite estreito",
@@ -1222,7 +1230,7 @@ def test_o_veredito_tem_quatro_estados_e_separa_a_direcao_contraria(poder):
         -10.0: "efeito na direcao contraria",
     }
     for t_obs, estado in esperado.items():
-        assert PD.veredito(t_obs, n1, n2) == estado, t_obs
+        assert PD.veredito(t_obs, n1, n2, controle_positivo=True) == estado, t_obs
     # O JSON declara os quatro; o dicionário acima só exercita três, porque o
     # positivo precisa das condições do §10, conferidas logo acima.
     assert set(poder["equivalencia"]["estados_do_veredito"]) == (

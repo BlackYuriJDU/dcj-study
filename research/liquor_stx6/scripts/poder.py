@@ -38,6 +38,7 @@ import sys
 from functools import lru_cache
 from pathlib import Path
 
+import numpy as np
 from scipy import integrate, optimize, stats
 
 AQUI = Path(__file__).resolve().parent
@@ -207,9 +208,9 @@ def veredito(t_obs, n1, n2, alfa=ALFA_PRIMARIO, poder=PODER_ALVO,
     "indeterminado", que o subdeclara. Por isso existe o quarto.
 
     `percentil` e `controle_positivo` são as outras duas condições que o §10 exige
-    para o estado positivo. Enquanto não forem fornecidas (o que só acontece depois
-    de ler a tabela), a função devolve "indeterminado" no lugar dele: é o código
-    recusando prometer mais do que o plano congelado autoriza.
+    para o estado positivo. Sem `percentil` a função devolve "indeterminado" no lugar
+    dele; sem `controle_positivo` verdadeiro ou falso ela levanta, porque o §8 manda
+    conferir o controle antes de ler qualquer outra coisa.
     """
     # §8 manda o braço PARAR se o controle positivo falhar, e diz que nada mais é
     # interpretado. O portão estava só dentro do ramo positivo: com o controle reprovado
@@ -218,7 +219,11 @@ def veredito(t_obs, n1, n2, alfa=ALFA_PRIMARIO, poder=PODER_ALVO,
     # contraria" — leituras que a parada proíbe. Agora a parada precede a tabela inteira,
     # com estado próprio: "indeterminado" seria uma leitura do dado, e o ponto é que
     # leitura nenhuma acontece.
-    if controle_positivo is False:
+    # Erro 106: `is False` deixava passar `np.False_`, que é o que `(beta > 0).all()` devolve, e a
+    # função lia o desfecho com o controle reprovado. Sem conferir o controle, também não se lê.
+    if not isinstance(controle_positivo, (bool, np.bool_)):
+        raise TypeError(f"confira o controle positivo antes de ler o desfecho: {controle_positivo!r}")
+    if not controle_positivo:
         return "parado pelo controle positivo"
     gl = _gl(n1, n2)
     tc = _t_critico(alfa, 1, gl)
@@ -226,9 +231,9 @@ def veredito(t_obs, n1, n2, alfa=ALFA_PRIMARIO, poder=PODER_ALVO,
     if t_obs > tc:
         # §10 exige TRÊS condições para este estado, não só significância:
         # p unilateral < 0,05 E percentil >= 90 entre as 797 E controle positivo
-        # passou. Enquanto as duas últimas não forem fornecidas, o estado não pode
+        # passou. O controle já foi conferido acima; sem o percentil o estado não pode
         # ser devolvido — senão o código prometeria mais que o plano congelado.
-        if percentil is not None and percentil >= 90 and controle_positivo:
+        if percentil is not None and percentil >= 90:
             return "efeito na direcao prevista"
         return "indeterminado"
     if abs(t_obs) + tc < lim:
