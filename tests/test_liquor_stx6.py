@@ -690,11 +690,14 @@ def _para_ascii(texto):
 def _comparacoes_em_texto(texto):
     """Toda comparação com `t_obs` e `t_crit` escrita num texto, como tabela-verdade.
 
+    Cada item traz também o texto que vem entre ela e a comparação anterior: é ali que mora
+    o "ou" ou o "e" que liga uma cauda à outra.
+
     Falha fechada: soma ou diferença de `t_obs` com `t_crit` ao lado de um sinal de
     comparação que não vire expressão conhecida levanta, em vez de ser ignorada.
     """
     texto = _para_ascii(texto)
-    achadas, feito = [], 0
+    achadas, feito, anterior = [], 0, 0
     for m in re.finditer(r"t_obs|t_crit", texto):
         if m.start() < feito:
             continue
@@ -727,7 +730,8 @@ def _comparacoes_em_texto(texto):
             except SyntaxError:
                 continue
             if isinstance(no, ast.Compare):
-                achadas.append((_tabela_da_arvore(no), " ".join(trecho)))
+                achadas.append((_tabela_da_arvore(no), " ".join(trecho), texto[anterior:ini]))
+                anterior = fim
                 break
         else:
             raise ValueError(f"comparação com t_obs e t_crit ilegível: {' '.join(pecas)!r}")
@@ -739,12 +743,24 @@ def _confere_regras(nome, texto, exige_regra=True):
     tabelas = _comparacoes_em_texto(texto)
     permitidas = {REGRA_TOST, CAUDA_ALTA, CAUDA_BAIXA, EXCLUI_ALTA, EXCLUI_BAIXA,
                   DIRECAO_PREVISTA, DIRECAO_CONTRARIA}
-    for tabela, grafia in tabelas:
+    for tabela, grafia, _ in tabelas:
         assert tabela in permitidas, f"{nome} ensina uma regra que não é o TOST: {grafia!r}"
-    conta = [t for t, _ in tabelas].count
+    conta = [t for t, _, _ in tabelas].count
     assert conta(CAUDA_ALTA) == conta(CAUDA_BAIXA), f"{nome} dá uma cauda do TOST sem a outra"
     assert conta(EXCLUI_ALTA) == conta(EXCLUI_BAIXA), (
         f"{nome} dá a exclusão em DP só por uma cauda: t_obs = −10 ficaria 'não excluído'")
+    # Erro 78: as duas caudas presentes não bastam, importa como se ligam. Equivalência é
+    # conjunção (um "ou" aceitaria t_obs = −10); exclusão é disjunção (um "e" nunca excluiria).
+    seguidas = zip(tabelas, tabelas[1:])
+    pares = [({a[0], b[0]}, re.search(r"\b(?:ou|or)\b|\|\||¦¦", b[2], re.I)) for a, b in seguidas]
+    for par, ou in pares:
+        if par == {CAUDA_ALTA, CAUDA_BAIXA}:
+            assert ou is None, f"{nome} liga as caudas do TOST por 'ou'"
+        if par == {EXCLUI_ALTA, EXCLUI_BAIXA}:
+            assert ou, f"{nome} não liga as caudas da exclusão por 'ou'"
+    for alta, baixa in ((CAUDA_ALTA, CAUDA_BAIXA), (EXCLUI_ALTA, EXCLUI_BAIXA)):
+        assert sum(p == {alta, baixa} for p, _ in pares) >= conta(alta), (
+            f"{nome} separa as duas caudas: não dá para ler como se ligam")
     assert not exige_regra or conta(REGRA_TOST) >= 1, f"{nome} não traz a regra certa"
 
 
@@ -873,7 +889,7 @@ def test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto(poder):
     ):
         _confere_regras(nome, texto, exige)
     # E as formas do plano foram mesmo lidas, não puladas.
-    lidas = {t for t, _ in _comparacoes_em_texto(PLANO)}
+    lidas = {t for t, _, _ in _comparacoes_em_texto(PLANO)}
     assert lidas == {REGRA_TOST, CAUDA_ALTA, CAUDA_BAIXA, EXCLUI_ALTA, EXCLUI_BAIXA,
                      DIRECAO_CONTRARIA}
 

@@ -930,6 +930,13 @@ PR E". Saíram também, pelo mesmo motivo, a contagem de publicações do atlas 
 O "como retomar" da `ESCADA.md` mandava entrar em `/home/user/dcj-study`. Agora manda entrar no próprio
 checkout.
 
+### 78. O guarda novo do TOST (erro 55) não lia o que liga as duas caudas
+
+Conferia que as duas caudas estavam escritas, mas não se por "e" ou por "ou":
+`(t_obs + t_crit < limiar) or (t_obs - t_crit > -limiar)` passava, e aceita `t_obs = −10` como equivalência.
+O guarda anterior pegava essa grafia, então foi um furo que eu abri ao fechar outro. Achado pelo CodeRabbit.
+Agora equivalência exige conjunção e exclusão exige disjunção.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio
