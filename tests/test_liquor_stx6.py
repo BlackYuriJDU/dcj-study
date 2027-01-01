@@ -81,6 +81,87 @@ def _poder_simulado(tc, gl, ncp, lados, n=200_000, semente=20270101):
 
 # ---------------------------------------------------------------- congelamento
 
+# Cada decimal da PROSA do plano (fora de tabela e de bloco de código), com a origem
+# declarada. A varredura prova que existe origem calculável; isto prova que alguém
+# escolheu a origem e a escreveu. Número novo na prosa quebra a suíte até entrar aqui.
+# É a forma forte de "encolher a superfície": em vez de mover a prosa para tabela, que
+# destruiria as frases que explicam as regras, torna-se impossível publicar um número
+# solto. Os erros 50 e 51 foram exatamente isso — prosa que ninguém conferia.
+PROSA_LIGADA = {
+    "0,019": "mde(bonferroni,1) - normal(bonferroni,1); conferido em test_o_mde_de_bonferroni...",
+    "0,027": "(1,5 - t_crit) * fator(0), no exemplo do §5; recalculado e casado no texto",
+    "0,05": "alfa primário declarado, e limiar de q nos critérios",
+    "0,0759": "IC inferior do pQTL, citado de proteina_gal3st1/resultados/resumo.json",
+    "0,1214": "efeito do pQTL, citado de proteina_gal3st1/resultados/resumo.json",
+    "0,1668": "IC superior do pQTL, citado de proteina_gal3st1/resultados/resumo.json",
+    "0,2": "tamanho de efeito da tabela de poder",
+    "0,20": "valor ilustrativo de R2g, escolhido e declarado",
+    "0,3": "tamanho de efeito da frase obrigatória do §6",
+    "0,445": "mde(126, 42, 0,05, 1) com R2g = 0: o MDE primário",
+    "0,497": "mde(126, 42, 0,05, 1, r2g=0,20)",
+    "0,562": "(1,5 + t_crit) * fator(0), no exemplo do §5; recalculado e casado no texto",
+    "0,80": "PODER_ALVO: o poder-alvo declarado antes do dado",
+    "0,833": "aproximação normal do MDE de Bonferroni unilateral",
+    "0,843": "0,445/fator(0) - t_crit: onde a exclusão em DP começa a valer",
+    "0,852": "mde(126, 42, 0,05/797, 1)",
+    "0,885": "mde(126, 42, 0,05/797, 2)",
+    "0,9795": "PP.H4 do pQTL, citado de proteina_gal3st1/resultados/resumo.json",
+    "1,1": "mediana publicada por Mammana 2025 (atraso início→punção no MM(V)1)",
+    "1,49": "|(-10 - t_crit) * fator(0)| arredondado, no IC90 de t_obs = -10",
+    "1,5": "o t_obs do exemplo do §5, escolhido dentro da faixa 0,843 a 1,654",
+    "1,654": "t_crit unilateral a 0,05 com 164 gl: onde o IC90 deixa de cobrir o zero",
+    "2,08": "|(-10 + t_crit) * fator(0)| arredondado, no IC90 de t_obs = -10",
+    "2,4968": "limiar_tost(0,05, 1, 164): a regra executável do TOST",
+    "2,50": "o mesmo limiar, arredondado na frase do §5",
+    "8,0": "mediana publicada por Mammana 2025 (atraso início→punção no MV2K)",
+    "8,35": "|-10 + t_crit| arredondado, no exemplo da direção contrária",
+}
+
+
+def _prosa_do_plano():
+    """O plano sem tabelas e sem blocos de código: onde o número não tem coluna."""
+    bloco, fora = False, []
+    for linha in (A / "PRE_REGISTRO.md").read_text(encoding="utf-8").split("\n"):
+        if linha.strip().startswith("```"):
+            bloco = not bloco
+            continue
+        if bloco or linha.strip().startswith("|"):
+            continue
+        fora.append(linha)
+    return "\n".join(fora)
+
+
+def test_todo_numero_da_prosa_tem_origem_declarada():
+    """Número na prosa do plano só existe se alguém escreveu de onde ele vem.
+
+    A varredura de `numeros_sem_origem.py` responde "existe origem calculável?". Esta
+    responde "alguém escolheu qual?". As duas são necessárias: os erros 50 e 51 tinham
+    origem calculável e ninguém tinha escolhido, então ninguém conferiu.
+    """
+    na_prosa = {m.group(0) for m in re.finditer(r"\d+,\d+", _prosa_do_plano())}
+    nao_declarados = na_prosa - set(PROSA_LIGADA)
+    assert not nao_declarados, (
+        "número novo na prosa sem origem declarada em PROSA_LIGADA: "
+        + ", ".join(sorted(nao_declarados))
+    )
+    orfaos = set(PROSA_LIGADA) - na_prosa
+    assert not orfaos, (
+        "PROSA_LIGADA declara número que saiu do plano: " + ", ".join(sorted(orfaos))
+    )
+    # Declaração vazia não é declaração.
+    assert all(len(v) > 20 for v in PROSA_LIGADA.values())
+
+    # E os quatro que eu tinha escrito à mão, recalculados aqui.
+    gl = PD._gl(126, 42)
+    f0, tc = PD.fator(126, 42), PD._t_critico(0.05, 1, gl)
+    for num, valor in (("0,843", 0.445 / f0 - tc), ("1,654", tc),
+                       ("2,4968", PD.limiar_tost(0.05, 1, gl)),
+                       ("0,885", PD.mde(126, 42, 0.05 / PD.ENSAIOS, 2))):
+        casas = len(num.split(",")[1])
+        assert _br(valor, casas) == num, f"{num} não bate com o recalculado {valor:.5f}"
+        assert num in _prosa_do_plano(), f"{num} sumiu da prosa"
+
+
 def test_nenhum_numero_do_plano_fica_sem_origem_no_codigo():
     """A pergunta invertida: que número está publicado sem nada olhar para ele?
 
