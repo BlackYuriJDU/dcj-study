@@ -173,8 +173,9 @@ UK Biobank PPP `syn51471422` não tem restrição e não foi baixado.
 
 ## 9. Como retomar
 
+Entre no seu checkout do repositório e rode:
+
 ```sh
-cd /home/user/dcj-study
 git fetch origin && git status --short
 gh api repos/BlackYuriJDU/dcj-study/pulls/111 --jq '.state, .mergeable'
 make test && make corpus          # nenhum teste pode ser pulado

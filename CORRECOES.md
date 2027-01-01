@@ -924,6 +924,11 @@ no rascunho de uma sessão, além de uma nota de mérito sem origem para cada ac
 `research/programa/`. Os números saíram; fica a conclusão qualitativa, marcada "a recalcular no início do
 PR E". Saíram também, pelo mesmo motivo, a contagem de publicações do atlas e o tamanho de um arquivo.
 
+### 77. (E8) Um caminho que só existia num contêiner
+
+O "como retomar" da `ESCADA.md` mandava entrar em `/home/user/dcj-study`. Agora manda entrar no próprio
+checkout.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio
