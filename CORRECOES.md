@@ -890,6 +890,8 @@ completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTA
   escrita de outro jeito depende de leitura humana.
 - **68. Controles positivos** (`test_os_controles_estao_declarados_antes`). O UniProt de NEFL e MAPT podia
   trocar entre si, e o critério podia virar "duas das três".
+- **69. Causa da falha do controle** (`test_nenhuma_copia_atribui_causa_a_falha_do_controle_positivo`). A
+  atribuição voltava com outras palavras ("porque a extração está errada").
 
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 

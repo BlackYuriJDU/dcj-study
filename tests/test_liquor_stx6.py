@@ -553,6 +553,13 @@ def test_nenhuma_copia_atribui_causa_a_falha_do_controle_positivo():
                    "está errado é a minha extração"):
         assert errada not in CORRIDO, f"o plano voltou a presumir a causa: {errada}"
     assert "sem presumir a causa" in CORRIDO
+    # Erro 69: a atribuição voltava com outras palavras. A frase certa é exigida inteira, e
+    # nenhuma conjunção causal pode ligar a parada à extração ou ao sinal do beta.
+    assert ("**nada mais é interpretado** — e o critério, sozinho, não diz por quê: segue-se o "
+            "procedimento de investigação") in CORRIDO
+    causal = re.search(r"(?:porque|pois|já que|significa que|sinal de que|quer dizer que)"
+                       r"[^.]{0,60}(?:extração|sinal do beta)", CORRIDO, re.I)
+    assert causal is None, f"o plano voltou a presumir a causa: {causal.group(0)!r}"
 
 
 def test_a_margem_fixa_exclui_nos_dois_lados(poder):
