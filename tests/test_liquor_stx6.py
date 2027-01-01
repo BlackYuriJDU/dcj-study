@@ -1250,7 +1250,10 @@ def test_um_desfecho_primario_com_direcao_e_alfa_declarados():
     # então um plano corretamente negado deixava o CI vermelho, e a correção que o
     # teste ensinava era reescrever a negação, não o conteúdo. Mesmo conflito entre
     # "não é uso diagnóstico" e "uso diagnóstico".
-    afirmacoes = ("confirma causalidade", "prova causalidade", "estabelece causalidade",
+    # Erro 67: "demonstra causalidade" passava; a lista tinha três verbos.
+    afirmacoes = (*(f"{verbo} causalidade" for verbo in (
+                      "confirma", "prova", "estabelece", "demonstra", "comprova", "mostra",
+                      "indica", "sugere", "implica", "sustenta", "evidencia")),
                   "valida um biomarcador", "é um biomarcador", "uso diagnóstico",
                   "serve para diagnóstico", "valor diagnóstico")
 

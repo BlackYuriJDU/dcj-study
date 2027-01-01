@@ -885,6 +885,9 @@ completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTA
   de percentil 90 podia cair para 80, e o controle positivo **não conferido** podia valer como aprovado.
 - **66. Estado positivo no plano** (`test_o_veredito_tem_tres_estados_e_uma_regra_de_parada`). O §10 podia
   trazer percentil 80 sem reprovar: só os nomes dos estados eram conferidos, não as condições.
+- **67. Linguagem causal** (`test_um_desfecho_primario_com_direcao_e_alfa_declarados`). "Demonstra
+  causalidade" passava: a lista tinha três verbos. Tem onze agora, e continua sendo uma lista; frase causal
+  escrita de outro jeito depende de leitura humana.
 
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
