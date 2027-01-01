@@ -3,6 +3,11 @@
 Escrito em 31/12/2026, **antes** de ler qualquer valor de desfecho dos anexos. Congelado por sha256 em
 `CONGELAMENTO.md` e publicado na `main` antes de o dado ser aberto.
 
+> **Esta é a segunda redação.** A primeira foi congelada e revisada antes do merge, e a revisão achou
+> seis problemas — dois deles afirmações deste documento que o código não sustentava (§2 e §5).
+> Estão todos corrigidos aqui e registrados em [`../../CORRECOES.md`](../../CORRECOES.md). Nenhum valor
+> de desfecho tinha sido lido quando a correção foi feita, e nenhum foi lido para fazê-la.
+
 Rótulo: **extensão**. Nada aqui é causalidade nem clínica. Se houver diferença, ela tanto pode ser
 causa quanto consequência da doença, e o produto deste braço é dizer isso com número — não achar sinal.
 
@@ -19,12 +24,24 @@ doença* a move.
 ## 2. O que eu já vi, antes de congelar (declaração de cegueira)
 
 **Li, e está em `resultados/estrutura.json`, impresso por `scripts/estrutura.py`:** nome das abas,
-dimensões, cabeçalho, as três linhas de rodapé, a contagem de linhas por comparação, a lista dos 797
-ensaios com UniProt, gene e painel, e o metadado de plataforma da sintaxina-6 e dos controles. O script
-tem as quatro colunas de valor (`Log2_Fold_Change (NPX)`, `Beta_Coefficienta`, `P-value`, `Q-valueb`)
-numa **lista de recusa**: a cegueira é propriedade do código, não da minha disciplina.
+dimensões, cabeçalho, as três linhas de rodapé, a contagem de linhas por comparação, o **selo do
+conjunto de ensaios** de cada comparação, a lista dos 797 ensaios com UniProt, gene e painel, e o
+metadado de plataforma da sintaxina-6 e dos controles.
 
 **Não li:** nenhuma célula de log2FC, beta, P ou Q, de nenhuma proteína, em nenhuma das 7 comparações.
+
+**O que o código garante, exatamente.** Depois de achar o cabeçalho, `estrutura.py` projeta cada linha
+de dado só para as colunas de identificação: uma `Linha` contém apenas essas colunas, e **pedir uma
+coluna de desfecho pelo nome levanta `CegueiraViolada`**. Então nenhum desfecho pode ser impresso,
+somado ou gravado sem acrescentar uma leitura nova — que apareceria no diff. Um teste comportamental
+(`test_nenhum_valor_de_desfecho_sai_na_estrutura`) roda a rotina sobre uma planilha com a mesma forma
+e sentinelas nas quatro colunas de valor, e falha se o sentinela aparecer na saída.
+
+**O que o código não garante, e fica dito:** nada impede alguém de editar o próprio script. A garantia
+é sobre o que estes dados contêm, não sobre o futuro do arquivo. A primeira redação deste documento
+dizia que "a cegueira é propriedade do código, não da minha disciplina" enquanto o script lia a
+planilha inteira para memória e usava a lista de recusa só para *relatar* quais colunas de desfecho
+existiam. Era falso, e é o erro mais sério que a revisão achou.
 
 **Exposição prévia que precisa ser dita, porque enviesa a direção prevista:**
 
@@ -52,6 +69,11 @@ não neurodegenerativos.
 
 Nada disso é versionado: `scripts/obter_anexos.py` baixa e confere o sha256 de todos os bytes.
 
+**Nada é filtrado, e isso foi conferido por conjunto e não por contagem.** As 7 comparações têm o
+mesmo selo sha256 da lista ordenada de identificadores, e esse selo é igual ao do anexo do painel. Uma
+comparação com um ensaio ausente e outro duplicado manteria a contagem em 797 e passaria numa
+conferência de contagem; o selo pega a troca.
+
 ## 4. Desfecho primário: um só
 
 - **Proteína:** sintaxina-6 (`STX6`, UniProt **O43752**, painel *Cell Regulation*).
@@ -66,43 +88,73 @@ Nada disso é versionado: `scripts/obter_anexos.py` baixa e confere o sha256 de 
 - **Réplica de painel:** não há ambiguidade para esta proteína. A sintaxina-6 está em **um** painel só;
   a única proteína do painel inteiro com dois ensaios é a NPPB (`resultados/estrutura.json`).
 
-## 5. Escala e unidade, declaradas antes
+## 5. Escala e unidade, declaradas antes — e o fator que não é publicado
 
 NPX é **log2**, e a tabela publica beta e P, **não** o erro-padrão. A conversão para desvio-padrão é,
-então, um passo explícito e não uma suposição:
+então, um passo explícito. A primeira redação escreveu `SE = s · sqrt(1/n1 + 1/n2)`, que é o
+erro-padrão do contraste **sem ajuste**. O beta primário vem de um modelo **com** idade e sexo, e aí o
+erro-padrão do coeficiente de grupo é outro:
 
 ```
-SE = s · sqrt(1/n1 + 1/n2)      e      z = beta / SE
-⟹  d = beta / s = z · sqrt(1/n1 + 1/n2),  com z = Φ⁻¹(1 − P/2) e o sinal vindo do beta
+SE(beta_grupo) = s · sqrt([(XᵀX)⁻¹]gg) = s · sqrt( (1/n1 + 1/n2) / (1 - R2g) )
+
+⟹  |d| = |beta| / s = t_obs · sqrt( (1/n1 + 1/n2) / (1 - R2g) ),
+      com t_obs = t⁻¹(1 − P/2) nos graus de liberdade do modelo e o sinal vindo do beta
 ```
 
-O `s` dessa conta é o **desvio-padrão residual do modelo ajustado** por idade, sexo e grupo — não o
+`R2g` é o R² de regredir o indicador de grupo sobre idade e sexo: mede o quanto casos e controles
+diferem nessas covariáveis. **O artigo não publica `R2g`.** Como `1/sqrt(1 − R2g) ≥ 1`, todo valor em
+desvios-padrão calculado aqui é uma **cota inferior** de `|d|`, não uma igualdade — e o mesmo vale
+para o MDE, que é uma cota inferior do efeito que o desenho realmente precisa. Ordem de grandeza:
+
+| Se `R2g` for | Inflação do erro-padrão | MDE do primário |
+|---|---|---|
+| 0 (grupo ortogonal a idade e sexo) | 1,000 | 0,445 DP |
+| 0,05 | 1,026 | 0,456 DP |
+| 0,10 | 1,054 | 0,469 DP |
+| 0,20 | 1,118 | 0,497 DP |
+
+O `s` desta conta é o **desvio-padrão residual do modelo ajustado** por idade, sexo e grupo — não o
 desvio-padrão bruto da amostra. Quem comparar este `d` com um `d` de outra plataforma tem de comparar
-com o mesmo `s`. `scripts/poder.py` imprime a tabela: no primário, p = 0,05 equivale a **d = 0,349**;
-p = 0,01 a **0,459**; p = 0,001 a **0,586**.
+com o mesmo `s` **e** carregar esta cota. É esta a exposição da ponte de escala da Subida 1.
+
+**O que o fator desconhecido não estraga, e é o que salva o braço:** o veredito de equivalência. O
+limite superior do IC de `d` é `(t_obs + t_crit) · fator` e a margem declarada é `limiar · fator`; o
+fator **cancela**, e o TOST vira `t_obs + t_crit < limiar`, que depende só de graus de liberdade, alfa
+e poder. No primário esse limiar é **2,4968**. A conta está em `limiar_tost` e o cancelamento é
+testado em `test_o_veredito_de_equivalencia_e_invariante_ao_fator_desconhecido`.
+
+Exemplos no primário, com `R2g = 0` (ou seja, o menor `|d|` compatível com cada P): p = 0,05 equivale
+a **0,352 DP**; p = 0,01 a **0,464**; p = 0,001 a **0,597**; p = 10⁻⁵ a **0,812**.
 
 ## 6. Efeito mínimo detectável e poder, antes do resultado
 
-Impressos por `scripts/poder.py` (saída em `resultados/poder.json`), poder-alvo 0,80:
+Impressos por `scripts/poder.py` (saída em `resultados/poder.json`), poder-alvo 0,80, com quantis da
+**t** e poder pela **t não central** nos graus de liberdade do modelo — não pela normal, que na cauda
+de Bonferroni subestima o MDE em mais de 0,02 DP:
 
 | Comparação | n | gl | MDE unilateral α 0,05 | MDE com Bonferroni 797 |
 |---|---|---|---|---|
-| **sCJD vs CTRL (primário)** | 126 + 42 | 164 | **0,443 DP** | 0,863 DP |
-| cada subtipo vs CTRL | 42 + 42 | 80 | 0,543 DP | 1,057 DP |
-| subtipo vs subtipo | 42 + 42 | 80 | 0,543 DP | 1,057 DP |
+| **sCJD vs CTRL (primário)** | 126 + 42 | 164 | **0,445 DP** | 0,885 DP |
+| cada subtipo vs CTRL | 42 + 42 | 80 | 0,547 DP | 1,113 DP |
+| subtipo vs subtipo | 42 + 42 | 80 | 0,547 DP | 1,113 DP |
 
-Poder no primário por tamanho de efeito: 0,2 DP → **30%**; 0,3 DP → **52%**; 0,4 DP → **73%**;
-0,5 DP → **88%**; 0,6 DP → **96%**.
+Poder no primário por tamanho de efeito, com `R2g = 0` (ou seja, o **teto**): 0,2 DP → **30%**;
+0,3 DP → **51%**; 0,4 DP → **72%**; 0,5 DP → **88%**; 0,6 DP → **96%**.
 
 > **Frase obrigatória no relatório, qualquer que seja o resultado:** um nulo aqui **não exclui** um
-> efeito de 0,2 ou 0,3 DP. Com 126 contra 42, o desenho vê menos da metade das vezes um efeito de
-> 0,3 DP. O número de referência é 0,443 DP, não zero.
+> efeito de 0,2 ou 0,3 DP. Com 126 contra 42, o desenho vê um efeito de 0,3 DP
+> **cerca de metade das vezes (51%)**, e isso no melhor caso, com `R2g = 0`.
+> O número de referência é 0,445 DP, não zero.
+
+*(A primeira redação afirmava aqui um poder abaixo de 50%, com 51% impresso duas linhas acima:
+contradição dentro do próprio documento, corrigida em `CORRECOES.md`.)*
 
 ## 7. Equivalência, com a margem declarada agora
 
-- **Δ = 0,443 DP**, que é o próprio MDE do primário: é o que este desenho consegue excluir.
+- **Δ = 0,445 DP**, que é o próprio MDE do primário: é o que este desenho consegue excluir.
 - **Procedimento:** TOST, dois testes unilaterais a 0,05, equivalente a checar se o IC90 inteiro cabe
-  em (−Δ, +Δ).
+  em (−Δ, +Δ) — ou, na forma invariante, `t_obs + t_crit < 2,4968`.
 - **Regra dura:** sem este teste, a expressão **"nulo forte" não pode aparecer no relatório**. Um p
   grande sem TOST é "indeterminado", e só.
 
@@ -145,7 +197,8 @@ neurodegenerativa rapidamente fatal, muita proteína sobe. Um p pequeno sozinho 
 - **O atraso entre início e punção difere por subtipo** — mediana 1,1 mês no MM(V)1 contra 8,0 no MV2K.
   Qualquer proteína que acompanhe progressão vai parecer específica de subtipo. Isso **não** afeta o
   primário (sCJD vs CTRL), mas invalida leitura causal de qualquer diferença entre subtipos.
-- **Idade e sexo** já estão no modelo do artigo; o beta primário é o ajustado.
+- **Idade e sexo** já estão no modelo do artigo; o beta primário é o ajustado. O quanto eles inflam o
+  erro-padrão é o `R2g` de §5, e não é publicado.
 - **Limite de detecção.** No mesmo painel *Cell Regulation*, Mravinacová 2020
   ([doi:10.3390/ijms21249425](https://doi.org/10.3390/ijms21249425)) detecta cerca de **49 das 92**
   proteínas no líquor total. Não é o mesmo lote nem o mesmo estudo, mas dá tamanho ao problema: se a
@@ -160,7 +213,7 @@ neurodegenerativa rapidamente fatal, muita proteína sobe. Um p pequeno sozinho 
 | Estado | Condição |
 |---|---|
 | **efeito detectado** | p unilateral < 0,05 **e** percentil ≥ 90 entre os 797 **e** controle positivo passou |
-| **limite estreito** | TOST rejeita Δ = 0,443 DP: o efeito, se existe, é menor que isso |
+| **limite estreito** | TOST rejeita Δ = 0,445 DP: o efeito, se existe, é menor que isso |
 | **indeterminado** | nem um nem outro — e é o desfecho mais provável, dito desde já |
 
 **O que mata a ideia:** controle positivo falhando. **O que a enfraquece sem matar:** sintaxina-6 e
@@ -169,7 +222,8 @@ sintaxina-16 subindo igual; ou mais de 30% do painel com q < 0,05.
 ## 11. Regra de leitura e ordem de execução
 
 1. Baixar os três anexos e conferir o sha256 (`scripts/obter_anexos.py`).
-2. Rodar `scripts/estrutura.py` e conferir que a estrutura é a mesma de `resultados/estrutura.json`.
+2. Rodar `scripts/estrutura.py` e conferir que a estrutura e os selos batem com
+   `resultados/estrutura.json`.
 3. **Só então** ler a tabela, e nesta ordem: primeiro os três controles positivos, depois a
    distribuição dos 797, depois a sintaxina-16, e **por último** a linha da sintaxina-6.
 4. Qualquer desvio deste plano vai para `EMENDAS.md`, datado, dizendo o que eu já sabia na hora.

@@ -1,5 +1,6 @@
 {
-  "regra": "este script lê só estrutura e colunas de identificação; as colunas de valor (log2FC, beta, P, Q) entram em RECUSADAS e nunca são impressas",
+  "regra": "depois do cabeçalho, só as colunas de identificação são projetadas; pedir uma coluna de RECUSADAS pelo nome levanta CegueiraViolada, então nenhum desfecho pode ser impresso ou gravado sem uma leitura nova no diff",
+  "o_que_isto_nao_garante": "nada impede alguém de editar este script",
   "colunas_recusadas": [
     "beta_coefficienta",
     "log2_fold_change (npx)",
@@ -24,9 +25,17 @@
         "Panel"
       ],
       "colunas_de_valor_presentes_e_nao_lidas": [],
+      "colunas_projetadas": [
+        "extended olink protein name",
+        "gene",
+        "olink protein id",
+        "panel",
+        "uniprot"
+      ],
       "linhas_de_rodape": [],
       "linhas_de_dado": 797,
       "identificadores_distintos": 797,
+      "selo_do_conjunto": "6d229e9429d922858c8418c976fc02b5ba4ce371f2a663bbd52e55587228cccd",
       "ensaios_por_painel": {
         "Cardiovascular II": 80,
         "Cardiovascular II, Cell Regulation": 3,
@@ -89,7 +98,7 @@
         "Sheet1"
       ],
       "titulo_publicado": "Supplementary Table 3. Differential expression analysis results",
-      "linhas_na_planilha": 5586,
+      "linhas_na_planilha": 5585,
       "colunas": 8,
       "cabecalho": [
         "Olink protein ID",
@@ -107,6 +116,12 @@
         "p-value",
         "q-valueb"
       ],
+      "colunas_projetadas": [
+        "gene",
+        "group comparison",
+        "olink protein id",
+        "uniprot"
+      ],
       "linhas_de_rodape": [
         "Abbreviations: CJD, Creutzfeldt-Jakob disease; CTRL, non-neurodegenerative controls; NPX, normalized protein expression values",
         "a Beta coefficients from the linear model including age, sex, and diagnostic group as covariates are shown",
@@ -114,6 +129,7 @@
       ],
       "linhas_de_dado": 5579,
       "identificadores_distintos": 797,
+      "selo_do_conjunto": "6d229e9429d922858c8418c976fc02b5ba4ce371f2a663bbd52e55587228cccd",
       "linhas_por_comparacao": {
         "CJD vs CTRL": 797,
         "MV2K vs VV2": 797,
@@ -123,7 +139,17 @@
         "VV2 vs CTRL": 797,
         "MM(V)1 vs CTRL": 797
       },
+      "selo_do_conjunto_por_comparacao": {
+        "CJD vs CTRL": "6d229e9429d922858c8418c976fc02b5ba4ce371f2a663bbd52e55587228cccd",
+        "MV2K vs VV2": "6d229e9429d922858c8418c976fc02b5ba4ce371f2a663bbd52e55587228cccd",
+        "MV2K vs MM(V)1": "6d229e9429d922858c8418c976fc02b5ba4ce371f2a663bbd52e55587228cccd",
+        "MV2K vs CTRL": "6d229e9429d922858c8418c976fc02b5ba4ce371f2a663bbd52e55587228cccd",
+        "VV2 vs MM(V)1": "6d229e9429d922858c8418c976fc02b5ba4ce371f2a663bbd52e55587228cccd",
+        "VV2 vs CTRL": "6d229e9429d922858c8418c976fc02b5ba4ce371f2a663bbd52e55587228cccd",
+        "MM(V)1 vs CTRL": "6d229e9429d922858c8418c976fc02b5ba4ce371f2a663bbd52e55587228cccd"
+      },
       "comparacoes": 7,
+      "todas_as_comparacoes_tem_o_mesmo_conjunto": true,
       "alvo_presente": true
     },
     {
@@ -133,7 +159,7 @@
         "Sheet1"
       ],
       "titulo_publicado": "Supplementary Table 6. Biological role, subcellular location and tissue and cell-type specificity of most promising biomarker candidates",
-      "linhas_na_planilha": 85,
+      "linhas_na_planilha": 83,
       "colunas": 12,
       "cabecalho": [
         "Protein",
@@ -150,10 +176,17 @@
         "Role in prion disease"
       ],
       "colunas_de_valor_presentes_e_nao_lidas": [],
+      "colunas_projetadas": [
+        "extended name",
+        "protein",
+        "uniprot"
+      ],
       "linhas_de_rodape": [],
       "linhas_de_dado": 80,
       "identificadores_distintos": 80,
+      "selo_do_conjunto": "f157865bdefa8c3dcb216c25f7e63adb174159f827de0f150dd37c68141fcab3",
       "alvo_presente": false
     }
-  ]
+  ],
+  "painel_e_diferencial_tem_o_mesmo_conjunto": true
 }

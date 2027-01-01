@@ -789,3 +789,79 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 `::test_a_faixa_de_p_esta_na_tabela_do_programa`, `::test_ic_da_or_estratificada_contem_o_nulo`,
 `::test_o_curso_da_doenca_no_camundongo_entra_com_numero` e
 `::test_bloqueios_da_camada_b_conferidos_na_fonte`.
+
+## Seis erros do PR da Camada A, achados por revisão automática antes do merge (01/01/2027)
+
+O plano da Camada A (`research/liquor_stx6/PRE_REGISTRO.md`) foi congelado, empurrado
+e revisado antes de ir para a `main`. O revisor automático do CI achou seis
+problemas, **todos reais**, e dois deles eram afirmações do próprio plano que o
+código não sustentava. Nenhum valor de desfecho tinha sido lido quando a correção
+foi feita, e nenhum foi lido para fazê-la: o que muda são as contas de desenho e as
+declarações. Por isso a correção entra como **nova redação congelada**, não como
+emenda — o plano ainda não estava na `main`.
+
+**1. A garantia de cegueira não existia.** O plano dizia, em §2, que "a cegueira é
+propriedade do código, não da minha disciplina". Mas `estrutura.py` lia a planilha
+inteira para uma lista de listas — log2FC, beta, P e Q inclusive — e usava
+`RECUSADAS` só para *relatar* quais colunas de desfecho existiam. Nada falhava se
+alguém imprimisse uma delas; o teste só procurava a string `RECUSADAS` no fonte.
+**Agora:** depois do cabeçalho, cada linha de dado é projetada só para as colunas de
+identificação, numa `Linha` onde pedir uma coluna de desfecho pelo nome levanta
+`CegueiraViolada`. O teste virou comportamental: roda a rotina sobre uma planilha com
+a mesma forma e sentinelas nas quatro colunas de valor, e falha se o sentinela
+aparecer na saída. O plano passou a declarar também o que o código **não** garante
+(nada impede alguém de editar o próprio script).
+
+**2. O erro-padrão estava no modelo errado, e o erro era anti-conservador.** O plano
+escrevia `SE = s · sqrt(1/n1 + 1/n2)`, que é o erro-padrão do contraste **sem
+ajuste**. O beta primário vem de um modelo com idade e sexo, onde
+`SE = s · sqrt([(XᵀX)⁻¹]gg) = s · sqrt((1/n1 + 1/n2)/(1 − R2g))`, com `R2g` o R² de
+regredir o indicador de grupo sobre idade e sexo. Como `R2g` não é publicado e
+`1/sqrt(1 − R2g) ≥ 1`, a fórmula antiga **subestimava** `|d|` e o MDE. **Agora:** os
+dois são declarados como **cota inferior**, com a tabela de inflação (R2g 0,05 →
+1,026; 0,10 → 1,054; 0,20 → 1,118, levando o MDE do primário de 0,445 a 0,497 DP).
+Achado que sobreviveu à correção e que salva o braço: **o veredito de equivalência é
+invariante** ao fator, porque efeito e margem o carregam e ele cancela — o TOST vira
+`t_obs + t_crit < 2,4968`, e isso está testado.
+
+**3. Os quantis eram da normal, não da t.** Os graus de liberdade do modelo eram
+calculados e nunca usados, e o teste conferia contra `scipy.stats.norm`, ou seja,
+contra a mesma aproximação. **Agora:** quantis da t e poder pela t não central, pela
+representação integral `E_V[Φ(ncp − t·sqrt(V/ν))]`, porque `scipy.stats.nct` devolve
+NaN na cauda inferior com não-centralidade alta — justamente o termo bilateral do caso
+Bonferroni. O teste confere contra o `nct` onde ele é finito (bate em 10 casas) e por
+simulação onde não é. Números que mudaram: MDE do primário 0,443 → **0,445**;
+Bonferroni 797 no primário 0,863 → **0,885**; nos subtipos 1,057 → **1,113**; poder
+para 0,3 DP 52% → **51%**.
+
+**4. O texto contradizia o número impresso duas linhas acima.** A "frase obrigatória"
+do §6 afirmava poder abaixo de 50% para 0,3 DP, com 52% (agora 51%) na tabela logo
+acima. Estava selada como obrigatória em todo relatório futuro. O teste que a
+sustentava usava o limiar `< 0,55`, que aprovava o texto errado. **Agora:** a frase
+cita o percentual impresso, e o teste exige essa citação e proíbe a redação antiga.
+
+**5. A suíte consertava o artefato versionado antes de conferi-lo.** A fixture rodava
+`poder.py` sobre `resultados/poder.json` e só então lia o arquivo: um JSON versionado
+errado passaria na suíte e continuaria errado para quem o consultasse sem rodar os
+testes. **Agora:** `poder.py` aceita um caminho de saída, a fixture gera num diretório
+temporário e **compara** com o arquivo versionado sem sobrescrevê-lo.
+
+**6. O INV conferia contagem, não conjunto.** `linhas_por_comparacao` contava 797 por
+comparação, mas uma comparação com um ensaio ausente e outro duplicado manteria a
+contagem — inclusive uma sem a linha da sintaxina-6 — e o conjunto global continuaria
+797, porque o ensaio existe nas outras seis. O INV congelava "nada é filtrado" sem ter
+verificado. **Agora:** selo sha256 da lista ordenada de identificadores por comparação,
+e o teste exige que os 7 selos sejam iguais entre si e iguais ao do anexo do painel.
+Resultado: são (`6d229e9429d9…`), então a afirmação passou de contagem a conjunto
+conferido.
+
+Conferem: `tests/test_liquor_stx6.py`, em especial
+`::test_nenhum_valor_de_desfecho_sai_na_estrutura`,
+`::test_pedir_uma_coluna_de_desfecho_levanta`,
+`::test_a_conversao_de_npx_para_dp_e_cota_inferior`,
+`::test_o_veredito_de_equivalencia_e_invariante_ao_fator_desconhecido`,
+`::test_os_quantis_sao_da_t_e_nao_da_normal`,
+`::test_o_mde_de_bonferroni_bate_por_simulacao`,
+`::test_o_poder_bate_por_simulacao_e_o_texto_cita_o_numero_impresso`,
+`::test_o_conjunto_de_ensaios_e_conferido_por_selo_e_nao_por_contagem` e
+`::test_uma_troca_de_ensaio_muda_o_selo`.

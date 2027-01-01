@@ -15,99 +15,135 @@
     "idade",
     "sexo"
   ],
+  "distribuicao": "t e t não central com os graus de liberdade do modelo",
   "linhas": [
     {
       "comparacao": "sCJD vs CTRL (primário)",
       "n1": 126,
       "n2": 42,
       "graus_de_liberdade": 164,
-      "mde_unilateral_0_05": 0.443,
-      "mde_bilateral_0_05": 0.499,
-      "mde_bonferroni_797": 0.863,
-      "margem_de_equivalencia": 0.443
+      "fator_se_sobre_s_sem_ajuste": 0.178174,
+      "limiar_tost_unilateral_0_05": 2.4968,
+      "mde_unilateral_0_05": 0.445,
+      "mde_bilateral_0_05": 0.502,
+      "mde_bonferroni_797": 0.885,
+      "margem_de_equivalencia": 0.445
     },
     {
       "comparacao": "MM(V)1 vs CTRL",
       "n1": 42,
       "n2": 42,
       "graus_de_liberdade": 80,
-      "mde_unilateral_0_05": 0.543,
-      "mde_bilateral_0_05": 0.611,
-      "mde_bonferroni_797": 1.057,
-      "margem_de_equivalencia": 0.543
+      "fator_se_sobre_s_sem_ajuste": 0.218218,
+      "limiar_tost_unilateral_0_05": 2.5078,
+      "mde_unilateral_0_05": 0.547,
+      "mde_bilateral_0_05": 0.619,
+      "mde_bonferroni_797": 1.113,
+      "margem_de_equivalencia": 0.547
     },
     {
       "comparacao": "VV2 vs CTRL",
       "n1": 42,
       "n2": 42,
       "graus_de_liberdade": 80,
-      "mde_unilateral_0_05": 0.543,
-      "mde_bilateral_0_05": 0.611,
-      "mde_bonferroni_797": 1.057,
-      "margem_de_equivalencia": 0.543
+      "fator_se_sobre_s_sem_ajuste": 0.218218,
+      "limiar_tost_unilateral_0_05": 2.5078,
+      "mde_unilateral_0_05": 0.547,
+      "mde_bilateral_0_05": 0.619,
+      "mde_bonferroni_797": 1.113,
+      "margem_de_equivalencia": 0.547
     },
     {
       "comparacao": "MV2K vs CTRL",
       "n1": 42,
       "n2": 42,
       "graus_de_liberdade": 80,
-      "mde_unilateral_0_05": 0.543,
-      "mde_bilateral_0_05": 0.611,
-      "mde_bonferroni_797": 1.057,
-      "margem_de_equivalencia": 0.543
+      "fator_se_sobre_s_sem_ajuste": 0.218218,
+      "limiar_tost_unilateral_0_05": 2.5078,
+      "mde_unilateral_0_05": 0.547,
+      "mde_bilateral_0_05": 0.619,
+      "mde_bonferroni_797": 1.113,
+      "margem_de_equivalencia": 0.547
     },
     {
       "comparacao": "VV2 vs MM(V)1",
       "n1": 42,
       "n2": 42,
       "graus_de_liberdade": 80,
-      "mde_unilateral_0_05": 0.543,
-      "mde_bilateral_0_05": 0.611,
-      "mde_bonferroni_797": 1.057,
-      "margem_de_equivalencia": 0.543
+      "fator_se_sobre_s_sem_ajuste": 0.218218,
+      "limiar_tost_unilateral_0_05": 2.5078,
+      "mde_unilateral_0_05": 0.547,
+      "mde_bilateral_0_05": 0.619,
+      "mde_bonferroni_797": 1.113,
+      "margem_de_equivalencia": 0.547
     },
     {
       "comparacao": "MV2K vs MM(V)1",
       "n1": 42,
       "n2": 42,
       "graus_de_liberdade": 80,
-      "mde_unilateral_0_05": 0.543,
-      "mde_bilateral_0_05": 0.611,
-      "mde_bonferroni_797": 1.057,
-      "margem_de_equivalencia": 0.543
+      "fator_se_sobre_s_sem_ajuste": 0.218218,
+      "limiar_tost_unilateral_0_05": 2.5078,
+      "mde_unilateral_0_05": 0.547,
+      "mde_bilateral_0_05": 0.619,
+      "mde_bonferroni_797": 1.113,
+      "margem_de_equivalencia": 0.547
     },
     {
       "comparacao": "MV2K vs VV2",
       "n1": 42,
       "n2": 42,
       "graus_de_liberdade": 80,
-      "mde_unilateral_0_05": 0.543,
-      "mde_bilateral_0_05": 0.611,
-      "mde_bonferroni_797": 1.057,
-      "margem_de_equivalencia": 0.543
+      "fator_se_sobre_s_sem_ajuste": 0.218218,
+      "limiar_tost_unilateral_0_05": 2.5078,
+      "mde_unilateral_0_05": 0.547,
+      "mde_bilateral_0_05": 0.619,
+      "mde_bonferroni_797": 1.113,
+      "margem_de_equivalencia": 0.547
     }
   ],
   "poder_no_primario_se_o_efeito_for": {
-    "0.2": 0.301,
-    "0.3": 0.516,
-    "0.4": 0.726,
-    "0.5": 0.877,
-    "0.6": 0.958
+    "0.2": 0.299,
+    "0.3": 0.513,
+    "0.4": 0.723,
+    "0.5": 0.875,
+    "0.6": 0.956
+  },
+  "fator_de_inflacao_desconhecido": {
+    "o_que_e": "1/sqrt(1 - R2g), com R2g o R² de regredir o indicador de grupo sobre idade e sexo; mede o quanto a covariável aumenta o erro-padrão",
+    "publicado": false,
+    "efeito": "multiplica MDE, margem e qualquer |d| derivado do P; por isso os valores aqui, calculados com R2g = 0, são cota inferior de |d| e do MDE",
+    "ilustracao": {
+      "0.0": 1.0,
+      "0.05": 1.026,
+      "0.1": 1.054,
+      "0.2": 1.118
+    },
+    "mde_primario_sob_esses_r2g": {
+      "0.0": 0.445,
+      "0.05": 0.456,
+      "0.1": 0.469,
+      "0.2": 0.497
+    }
   },
   "conversao_npx_para_desvio_padrao": {
-    "formula": "d = Phi^-1(1 - P/2) * sqrt(1/n1 + 1/n2), com o sinal do beta",
+    "formula": "|d| = t^-1(1 - P/2) * sqrt((1/n1 + 1/n2) / (1 - R2g)), com o sinal do beta e os graus de liberdade do modelo",
     "o_desvio_padrao_e": "residual do modelo com idade, sexo e grupo, não o bruto da amostra",
+    "e_cota_inferior": true,
+    "por_que": "R2g não é publicado e 1/sqrt(1 - R2g) >= 1",
     "exemplos_de_p_no_primario": {
-      "0.05": 0.349,
-      "0.01": 0.459,
-      "0.001": 0.586,
-      "1e-05": 0.787
+      "0.05": 0.352,
+      "0.01": 0.464,
+      "0.001": 0.597,
+      "1e-05": 0.812
     }
   },
   "equivalencia": {
-    "delta_declarado": 0.443,
+    "delta_declarado": 0.445,
     "de_onde_vem": "é o próprio MDE do primário: o que o desenho consegue excluir",
     "procedimento": "TOST com dois testes unilaterais a 0,05, equivalente ao IC90",
-    "regra": "sem este teste, a palavra 'nulo forte' não pode ser escrita no relatório"
+    "regra": "sem este teste, a palavra 'nulo forte' não pode ser escrita no relatório",
+    "limiar_invariante": 2.4968,
+    "por_que_invariante": "efeito e margem carregam o mesmo fator desconhecido, ele cancela, e o veredito vira t_obs + t_crit < limiar_tost"
   }
 }

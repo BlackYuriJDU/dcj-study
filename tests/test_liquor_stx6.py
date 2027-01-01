@@ -1,13 +1,17 @@
 """Camada A — sintaxina-6 no líquor: trava o poder, a escala, a cegueira e o congelamento.
 
-Nada aqui lê valor de desfecho. O que se protege é: (a) os números do plano são os que o
-script imprime; (b) a conversão NPX(log2) -> desvio-padrão bate por outra rota; (c) a
-estrutura conferida no INV é a registrada; (d) o script de estrutura recusa, por
-construção, as colunas de valor; (e) o plano está congelado por sha256.
+Nada aqui lê valor de desfecho. O que se protege é: (a) os números do plano são os
+que o script imprime; (b) poder e MDE batem por rota independente (t não central do
+scipy, e simulação onde o scipy não serve); (c) a conversão NPX -> DP é declarada
+como **cota inferior**, e o veredito de equivalência é invariante ao fator
+desconhecido; (d) a cegueira é testada por comportamento, com valor-sentinela, e não
+por procurar string no fonte; (e) as 7 comparações têm o mesmo conjunto de ensaios,
+conferido por selo e não por contagem; (f) o plano está congelado por sha256.
 """
 
 import csv
 import hashlib
+import importlib.util
 import json
 import re
 import subprocess
@@ -15,6 +19,8 @@ import sys
 from math import sqrt
 from pathlib import Path
 
+import numpy as np
+import openpyxl
 import pytest
 from scipy import stats
 
@@ -24,10 +30,31 @@ PLANO = (A / "PRE_REGISTRO.md").read_text(encoding="utf-8")
 CORRIDO = " ".join(PLANO.split())
 
 
+def _modulo(nome):
+    spec = importlib.util.spec_from_file_location(f"liquor_{nome}", A / "scripts" / f"{nome}.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+PD = _modulo("poder")
+ES = _modulo("estrutura")
+
+
 @pytest.fixture(scope="module")
-def poder():
-    subprocess.run([sys.executable, "-I", str(A / "scripts" / "poder.py")], check=True)
-    return json.loads((A / "resultados" / "poder.json").read_text(encoding="utf-8"))
+def poder(tmp_path_factory):
+    """Gera o JSON num diretório temporário e confere o versionado SEM sobrescrevê-lo.
+
+    A versão anterior rodava o script sobre `resultados/poder.json` antes de lê-lo,
+    de modo que um artefato versionado errado se consertava sozinho ao rodar a suíte
+    e ninguém via. Agora o arquivo do repositório é comparado, não reescrito.
+    """
+    fora = tmp_path_factory.mktemp("poder") / "poder.json"
+    subprocess.run([sys.executable, "-I", str(A / "scripts" / "poder.py"), str(fora)], check=True)
+    recem = json.loads(fora.read_text(encoding="utf-8"))
+    versionado = json.loads((A / "resultados" / "poder.json").read_text(encoding="utf-8"))
+    assert versionado == recem, "resultados/poder.json está desatualizado: rode o script"
+    return versionado
 
 
 @pytest.fixture(scope="module")
@@ -38,6 +65,21 @@ def estrutura():
 def _br(v, casas):
     return f"{v:.{casas}f}".replace(".", ",")
 
+
+def _poder_simulado(tc, gl, ncp, lados, n=200_000, semente=20270101):
+    """Rota independente: simula T = (Z + ncp)/sqrt(V/gl) e conta a cauda.
+
+    Não usa `nct` nem a integral do script — só normal e qui-quadrado.
+    """
+    r = np.random.default_rng(semente)
+    tt = (r.standard_normal(n) + ncp) / np.sqrt(r.chisquare(gl, n) / gl)
+    p = float((tt > tc).mean())
+    if lados == 2:
+        p += float((tt < -tc).mean())
+    return p
+
+
+# ---------------------------------------------------------------- congelamento
 
 def test_o_plano_esta_congelado_por_sha256():
     """Plano antes do dado: o selo é o que prova, e ele tem de bater."""
@@ -57,21 +99,34 @@ def test_os_grupos_sao_os_publicados(poder):
     assert "126 casos" in CORRIDO and "42 controles" in CORRIDO
 
 
-def test_o_mde_bate_com_scipy(poder):
-    """Segunda rota: o MDE do script contra a normal do scipy, linha a linha."""
+# ------------------------------------------------------------- poder e escala
+
+def test_o_mde_bate_com_a_t_nao_central_do_scipy(poder):
+    """Segunda rota: o MDE do script contra `scipy.stats.nct`, linha a linha.
+
+    O script usa a representação integral porque o `nct` do scipy devolve NaN na
+    cauda inferior com não-centralidade alta (o termo bilateral do caso
+    Bonferroni). Onde o `nct` é finito, ele é a conferência.
+    """
     for L in poder["linhas"]:
-        fator = sqrt(1 / L["n1"] + 1 / L["n2"])
-        uni = (stats.norm.isf(0.05) + stats.norm.isf(0.20)) * fator
-        bil = (stats.norm.isf(0.025) + stats.norm.isf(0.20)) * fator
-        bonf = (stats.norm.isf(0.05 / 797 / 2) + stats.norm.isf(0.20)) * fator
-        assert L["mde_unilateral_0_05"] == pytest.approx(uni, abs=5e-4), L["comparacao"]
-        assert L["mde_bilateral_0_05"] == pytest.approx(bil, abs=5e-4), L["comparacao"]
-        assert L["mde_bonferroni_797"] == pytest.approx(bonf, abs=5e-4), L["comparacao"]
-        # A margem de equivalência é, por declaração, o próprio MDE unilateral.
+        gl, f = L["graus_de_liberdade"], sqrt(1 / L["n1"] + 1 / L["n2"])
+        assert L["fator_se_sobre_s_sem_ajuste"] == pytest.approx(f, abs=5e-7)
+        # Unilateral: o nct é finito nos dois lados da conta.
+        tc = float(stats.t.isf(0.05, gl))
+        alvo = float(stats.nct.sf(tc, gl, L["mde_unilateral_0_05"] / f))
+        assert alvo == pytest.approx(0.80, abs=2e-3), L["comparacao"]
+        # E o limiar invariante é o MDE medido em não-centralidade, não em DP.
+        assert L["limiar_tost_unilateral_0_05"] == pytest.approx(
+            L["mde_unilateral_0_05"] / f, abs=2e-3), L["comparacao"]
+        # Bilateral a 0,05: idem.
+        tc2 = float(stats.t.isf(0.025, gl))
+        alvo2 = float(stats.nct.sf(tc2, gl, L["mde_bilateral_0_05"] / f))
+        assert alvo2 == pytest.approx(0.80, abs=3e-3), L["comparacao"]
         assert L["margem_de_equivalencia"] == L["mde_unilateral_0_05"], L["comparacao"]
     primario = [L for L in poder["linhas"] if "primário" in L["comparacao"]]
     assert len(primario) == 1, "um desfecho primário, não dois"
     assert (primario[0]["n1"], primario[0]["n2"]) == (126, 42)
+    assert primario[0]["graus_de_liberdade"] == 126 + 42 - 1 - 3
     # E os números do plano são exatamente os que o script imprimiu.
     assert f"**{_br(primario[0]['mde_unilateral_0_05'], 3)} DP**" in CORRIDO
     assert _br(primario[0]["mde_bonferroni_797"], 3) in CORRIDO
@@ -79,43 +134,115 @@ def test_o_mde_bate_com_scipy(poder):
     assert _br(subtipo["mde_unilateral_0_05"], 3) in CORRIDO
 
 
-def test_o_poder_bate_com_scipy(poder):
-    """O poder por tamanho de efeito, recalculado por fora, e a frase que ele obriga."""
-    fator = sqrt(1 / 126 + 1 / 42)
+def test_o_mde_de_bonferroni_bate_por_simulacao(poder):
+    """Onde o `nct` devolve NaN, a rota independente é simular o próprio t."""
+    for L in poder["linhas"]:
+        gl, f = L["graus_de_liberdade"], sqrt(1 / L["n1"] + 1 / L["n2"])
+        tc = float(stats.t.isf(0.05 / 797 / 2, gl))
+        assert np.isnan(stats.nct.cdf(-tc, gl, L["mde_bonferroni_797"] / f)), (
+            "se o scipy passou a calcular esta cauda, simplifique o script")
+        simulado = _poder_simulado(tc, gl, L["mde_bonferroni_797"] / f, 2)
+        assert simulado == pytest.approx(0.80, abs=6e-3), L["comparacao"]
+
+
+def test_o_poder_bate_por_simulacao_e_o_texto_cita_o_numero_impresso(poder):
+    """O poder por tamanho de efeito, recalculado por simulação, e a frase que ele obriga."""
+    gl, f = 164, sqrt(1 / 126 + 1 / 42)
+    tc = float(stats.t.isf(0.05, gl))
     for d_txt, valor in poder["poder_no_primario_se_o_efeito_for"].items():
-        esperado = float(stats.norm.sf(stats.norm.isf(0.05) - float(d_txt) / fator))
-        assert valor == pytest.approx(esperado, abs=5e-4), d_txt
+        assert _poder_simulado(tc, gl, float(d_txt) / f, 1) == pytest.approx(valor, abs=5e-3), d_txt
         assert f"{round(valor * 100)}%" in CORRIDO, d_txt
-    # Menos da metade das vezes para 0,3 DP: é o que obriga a frase do relatório.
-    assert poder["poder_no_primario_se_o_efeito_for"]["0.3"] < 0.55
-    assert "não exclui" in CORRIDO and "0,443 DP, não zero" in CORRIDO
+    # A frase do relatório tem de citar o percentual impresso, não um adjetivo.
+    # A primeira versão dizia "menos da metade das vezes" para 0,3 DP, com 51,3%
+    # impresso duas linhas acima: contradição dentro do próprio documento.
+    p03 = poder["poder_no_primario_se_o_efeito_for"]["0.3"]
+    assert p03 > 0.50, "se o poder caiu abaixo de 0,50, reveja a frase do §6"
+    assert "menos da metade" not in CORRIDO, "a frase contradizia o número impresso"
+    assert f"cerca de metade das vezes ({round(p03 * 100)}%)" in CORRIDO
+    assert "não exclui" in CORRIDO
 
 
-def test_a_conversao_de_npx_para_desvio_padrao(poder):
-    """d = Phi^-1(1 - P/2) * sqrt(1/n1 + 1/n2): a única ponte de escala deste braço."""
+def test_os_quantis_sao_da_t_e_nao_da_normal(poder):
+    """A aproximação normal subestima o MDE; o teste impede a volta dela."""
+    gl, f = 164, sqrt(1 / 126 + 1 / 42)
+    for chave, alfa, lados in (("mde_unilateral_0_05", 0.05, 1),
+                               ("mde_bonferroni_797", 0.05 / 797, 2)):
+        normal = (stats.norm.isf(alfa / lados) + stats.norm.isf(0.20)) * f
+        do_script = [L for L in poder["linhas"] if "primário" in L["comparacao"]][0][chave]
+        assert do_script > normal, f"{chave}: a t tem de dar mais que a normal"
+    # Na cauda de Bonferroni a diferença é material, não decorativa.
+    normal_bonf = (stats.norm.isf(0.05 / 797 / 2) + stats.norm.isf(0.20)) * f
+    do_script = [L for L in poder["linhas"] if "primário" in L["comparacao"]][0]["mde_bonferroni_797"]
+    assert do_script - normal_bonf > 0.02
+    assert poder["distribuicao"].startswith("t e t não central")
+
+
+def test_a_conversao_de_npx_para_dp_e_cota_inferior(poder):
+    """|d| = t^-1(1-P/2) * sqrt((1/n1+1/n2)/(1-R2g)), com R2g não publicado."""
     conv = poder["conversao_npx_para_desvio_padrao"]
-    fator = sqrt(1 / 126 + 1 / 42)
+    assert conv["e_cota_inferior"] is True
+    f = sqrt(1 / 126 + 1 / 42)
     for p_txt, d in conv["exemplos_de_p_no_primario"].items():
-        esperado = float(stats.norm.isf(float(p_txt) / 2)) * fator
+        esperado = float(stats.t.isf(float(p_txt) / 2, 164)) * f
         assert d == pytest.approx(esperado, abs=5e-4), p_txt
-    # O p = 0,05 dá um d MENOR que o MDE a 80% de poder: o MDE embute o poder, o p não.
-    assert conv["exemplos_de_p_no_primario"]["0.05"] < 0.443
-    assert "residual" in conv["o_desvio_padrao_e"]
-    # E o plano declara que o desvio-padrão é o residual, não o bruto.
+        assert _br(d, 3) in CORRIDO, p_txt
+    # Cota mesmo: qualquer R2g > 0 aumenta o |d| compatível com o mesmo P.
+    base = PD.d_de_p(0.01, 126, 42)
+    for r2g in (0.05, 0.10, 0.20):
+        assert PD.d_de_p(0.01, 126, 42, r2g) > base
+        assert PD.inflacao(r2g) > 1
+    assert PD.inflacao(0.0) == 1.0
+    with pytest.raises(ValueError):
+        PD.inflacao(1.0)
+    # E o plano declara a fórmula certa e o que o s é.
+    assert "1 - R2g" in CORRIDO or "1 − R²" in CORRIDO
     assert "desvio-padrão residual do modelo ajustado" in CORRIDO
-    for p_txt in ("0.05", "0.01", "0.001"):
-        assert _br(conv["exemplos_de_p_no_primario"][p_txt], 3) in CORRIDO, p_txt
+    assert "cota inferior" in CORRIDO
+
+
+def test_o_veredito_de_equivalencia_e_invariante_ao_fator_desconhecido(poder):
+    """O que salva o braço: efeito e margem carregam o mesmo fator, e ele cancela."""
+    gl, alfa, t_obs = 164, 0.05, 1.2
+    tc = float(stats.t.isf(alfa, gl))
+    limiar = PD.limiar_tost(alfa, 1, gl)
+    razoes = set()
+    for r2g in (0.0, 0.05, 0.10, 0.20, 0.40, 0.60):
+        fator = PD.fator(126, 42, r2g)
+        razoes.add(round(((t_obs + tc) * fator) / (limiar * fator), 12))
+    assert len(razoes) == 1, "o fator não cancelou: o TOST deixou de ser invariante"
+    # O veredito vira uma comparação entre números puros.
+    assert (t_obs + tc < limiar) == (razoes.pop() < 1)
+    assert poder["equivalencia"]["limiar_invariante"] == pytest.approx(limiar, abs=5e-4)
+    assert "cancela" in poder["equivalencia"]["por_que_invariante"]
+    assert "cancela" in CORRIDO
 
 
 def test_a_equivalencia_tem_margem_declarada(poder):
     """Sem TOST com Delta declarado, a expressão 'nulo forte' fica proibida."""
     eq = poder["equivalencia"]
-    assert eq["delta_declarado"] == pytest.approx(0.443, abs=5e-4)
+    primario = [L for L in poder["linhas"] if "primário" in L["comparacao"]][0]
+    assert eq["delta_declarado"] == primario["mde_unilateral_0_05"]
     assert "TOST" in eq["procedimento"] and "IC90" in eq["procedimento"]
     assert "nulo forte" in eq["regra"]
     assert "TOST" in CORRIDO and "IC90" in CORRIDO
     assert '"nulo forte" não pode aparecer no relatório' in CORRIDO
 
+
+def test_a_inflacao_desconhecida_esta_declarada_no_plano(poder):
+    """O fator não é publicado: isso entra no plano, não numa nota de rodapé futura."""
+    inf = poder["fator_de_inflacao_desconhecido"]
+    assert inf["publicado"] is False
+    for r, valor in inf["ilustracao"].items():
+        assert valor == pytest.approx((1 - float(r)) ** -0.5, abs=5e-4)
+        assert _br(valor, 3) in CORRIDO or float(r) == 0.0
+    for r, valor in inf["mde_primario_sob_esses_r2g"].items():
+        assert valor == pytest.approx(
+            PD.mde(126, 42, 0.05, 1, r2g=float(r)), abs=5e-4)
+    assert inf["mde_primario_sob_esses_r2g"]["0.1"] > inf["mde_primario_sob_esses_r2g"]["0.0"]
+    assert "R2g" in CORRIDO or "R²" in CORRIDO
+
+
+# --------------------------------------------------------------- desfecho e plano
 
 def test_um_desfecho_primario_com_direcao_e_alfa_declarados():
     """Uma proteína, uma comparação, uma direção, um alfa: declarados antes do dado."""
@@ -123,11 +250,8 @@ def test_um_desfecho_primario_com_direcao_e_alfa_declarados():
     assert "O43752" in CORRIDO and "Cell Regulation" in CORRIDO
     assert "unilateral, α = 0,05" in CORRIDO
     assert "**maior nos doentes**" in CORRIDO
-    # A direção vem de exposição prévia, e o plano admite isso em vez de fingir previsão.
     assert "não é uma previsão independente" in CORRIDO
-    # O beta primário é o ajustado, com a frase do rodapé do próprio anexo.
     assert "age, sex, and diagnostic group as covariates" in CORRIDO
-    # E o braço não se vende como mais do que é.
     for proibido in ("causalidade", "biomarcador", "diagnóstico"):
         assert proibido in CORRIDO, f"o plano tem de negar explicitamente: {proibido}"
 
@@ -140,10 +264,8 @@ def test_os_controles_estao_declarados_antes(estrutura):
         assert pc in meta, f"controle positivo {pc} tem de estar no painel"
         assert pc in CORRIDO, f"controle positivo {pc} tem de estar declarado no plano"
         assert meta[pc]["uniprot"] in CORRIDO, pc
-    # Controle de especificidade: mesma família, mesmo painel, sem sinal de GWAS.
     assert meta["STX16"]["painel"] == meta["STX6"]["painel"] == "Cell Regulation"
     assert "STX16" in CORRIDO and "O14662" in CORRIDO
-    # Calibração contra o painel inteiro, com a hierarquia de interpretação fixada.
     for pedaco in ("percentil", "p empírico", "decil superior", "30% dos 797"):
         assert pedaco in CORRIDO, pedaco
     assert "Hierarquia de interpretação" in CORRIDO
@@ -155,10 +277,11 @@ def test_o_veredito_tem_tres_estados_e_uma_regra_de_parada():
         assert f"**{estado}**" in CORRIDO, estado
     assert "O que mata a ideia:" in CORRIDO
     assert "controle positivo falhando" in CORRIDO
-    # Ordem de leitura: a sintaxina-6 por último, e isso está escrito.
     assert "por último** a linha da sintaxina-6" in CORRIDO
     assert "EMENDAS.md" in CORRIDO
 
+
+# ------------------------------------------------------------------- o INV e a cegueira
 
 def test_o_inv_confere_a_estrutura_dos_anexos(estrutura):
     """O que o INV achou, registrado: 797 proteínas nas 7 comparações, nada filtrado."""
@@ -173,29 +296,91 @@ def test_o_inv_confere_a_estrutura_dos_anexos(estrutura):
 
     dif = anexos["anexo4_diferencial"]
     assert dif["comparacoes"] == 7
-    assert set(dif["linhas_por_comparacao"].values()) == {797}, "nenhuma comparação é filtrada"
+    assert set(dif["linhas_por_comparacao"].values()) == {797}
     assert dif["linhas_de_dado"] == 797 * 7 == 5579
     assert len(dif["linhas_de_rodape"]) == 3
     assert any("age, sex, and diagnostic group" in r for r in dif["linhas_de_rodape"])
     assert "797 × 7 = 5.579" in CORRIDO
 
-    # A sintaxina-6 não está na tabela de anotação biológica do artigo.
     assert anexos["anexo7_anotacao"]["alvo_presente"] is False
     assert "não** está nela" in CORRIDO
 
 
-def test_a_cegueira_e_propriedade_do_codigo(estrutura):
-    """As colunas de valor estão na lista de recusa, e o INV registra que elas existem."""
-    assert set(estrutura["colunas_recusadas"]) == {
-        "log2_fold_change (npx)", "beta_coefficienta", "p-value", "q-valueb"}
+def test_o_conjunto_de_ensaios_e_conferido_por_selo_e_nao_por_contagem(estrutura):
+    """Contar 797 por comparação não exclui uma troca de ensaio; o selo exclui.
+
+    Se 'CJD vs CTRL' trouxesse 797 linhas com a STX6 ausente e outro ensaio
+    duplicado, a contagem continuaria 797 e o conjunto global também. O selo da
+    lista ordenada de identificadores, por comparação, pega a troca.
+    """
     dif = [a for a in estrutura["anexos"] if a["chave"] == "anexo4_diferencial"][0]
-    assert set(dif["colunas_de_valor_presentes_e_nao_lidas"]) == set(estrutura["colunas_recusadas"])
-    fonte = (A / "scripts" / "estrutura.py").read_text(encoding="utf-8")
-    assert "RECUSADAS" in fonte and "log2_fold_change (npx)" in fonte
-    assert "lista de recusa" in CORRIDO
-    # O plano declara o que foi lido e o que não foi, sem ambiguidade.
-    assert "Não li:" in CORRIDO
-    assert "nenhuma célula de log2FC, beta, P ou Q" in CORRIDO
+    painel = [a for a in estrutura["anexos"] if a["chave"] == "anexo3_painel"][0]
+    selos = dif["selo_do_conjunto_por_comparacao"]
+    assert len(selos) == 7
+    assert len(set(selos.values())) == 1, "as comparações não têm o mesmo conjunto de ensaios"
+    assert dif["todas_as_comparacoes_tem_o_mesmo_conjunto"] is True
+    assert estrutura["painel_e_diferencial_tem_o_mesmo_conjunto"] is True
+    assert set(selos.values()) == {painel["selo_do_conjunto"]}
+    assert all(len(s) == 64 for s in selos.values())
+
+
+def test_uma_troca_de_ensaio_muda_o_selo():
+    """O selo só serve se for sensível à troca que a contagem deixa passar."""
+    base = ["A", "B", "C", "D"]
+    trocado = ["A", "B", "C", "C"]          # um ausente, um duplicado, mesma contagem
+    assert len(base) == len(trocado)
+    assert ES._selo(base) != ES._selo(trocado)
+    assert ES._selo(base) == ES._selo(reversed(base)), "o selo é da lista ordenada"
+
+
+def _planilha_sentinela(destino):
+    """Anexo de mentira com a MESMA forma do anexo 4 e sentinelas nas colunas de valor."""
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.append(["Supplementary Table 3. Differential expression analysis results"])
+    ws.append(["Olink Protein ID", "UniProt", "Gene", "Group Comparison",
+               "Log2_Fold_Change (NPX)", "Beta_Coefficienta", "P-value", "Q-valueb"])
+    for ident in ("STX6", "STX16", "NEFL"):
+        for comp in ("CJD vs CTRL", "VV2 vs CTRL"):
+            ws.append([ident, "O43752", ident, comp,
+                       "SENTINELA-LOG2", "SENTINELA-BETA", "SENTINELA-P", "SENTINELA-Q"])
+    ws.append(["a Beta coefficients from the linear model including age, sex, and "
+               "diagnostic group as covariates are shown", "", "", "", "", "", "", ""])
+    wb.save(destino)
+    return destino
+
+
+def test_nenhum_valor_de_desfecho_sai_na_estrutura(tmp_path):
+    """Teste comportamental: sentinela nas quatro colunas de valor não pode vazar.
+
+    A versão anterior deste teste só procurava a string 'RECUSADAS' no fonte, o
+    que não detectaria um `print` de desfecho. Este roda a rotina sobre uma
+    planilha com a mesma forma e exige que o sentinela não apareça em lugar nenhum.
+    """
+    alvo = _planilha_sentinela(tmp_path / "falso.xlsx")
+    saida = ES.estrutura(alvo, "sentinela")
+    texto = json.dumps(saida, ensure_ascii=False)
+    assert "SENTINELA" not in texto, "um valor de desfecho vazou para a saída"
+    # A estrutura em si continua sendo lida.
+    assert saida["linhas_de_dado"] == 6 and saida["comparacoes"] == 2
+    assert saida["linhas_por_comparacao"] == {"CJD vs CTRL": 3, "VV2 vs CTRL": 3}
+    assert saida["colunas_de_valor_presentes_e_nao_lidas"] == sorted(ES.RECUSADAS)
+    # E nenhuma coluna de valor foi projetada.
+    assert not set(saida["colunas_projetadas"]) & ES.RECUSADAS
+    assert len(saida["linhas_de_rodape"]) == 1
+
+
+def test_pedir_uma_coluna_de_desfecho_levanta():
+    """A lista de recusa tem de ser um guarda, não um comentário."""
+    linha = ES.Linha([("gene", "STX6"), ("uniprot", "O43752")])
+    assert linha["gene"] == "STX6"
+    for pedido in ("p-value", "Beta_Coefficienta", "Q-valueb", "Log2_Fold_Change (NPX)"):
+        with pytest.raises(ES.CegueiraViolada):
+            linha[pedido]
+    with pytest.raises(KeyError):
+        linha["coluna_que_nao_e_desfecho"]
+    # E o plano não promete mais do que isto.
+    assert "nada impede alguém de editar" in CORRIDO
 
 
 def test_as_fontes_tem_sha256_e_nada_grande_versionado():
@@ -207,7 +392,6 @@ def test_as_fontes_tem_sha256_e_nada_grande_versionado():
         assert len(fonte["sha256"]) == 64 and int(fonte["bytes"]) > 0
         assert fonte["url"].startswith("https://static-content.springer.com/")
         assert "10.1186%2Fs40478-025-02168-9" in fonte["url"]
-        # O plano cita o prefixo do selo de cada anexo.
         assert fonte["sha256"][:8] in CORRIDO, fonte["chave"]
     assert not list((A / "dados").glob("*.xlsx")), "os anexos não são versionados: só o selo"
 

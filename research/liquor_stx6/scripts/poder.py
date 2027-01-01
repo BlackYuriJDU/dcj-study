@@ -4,19 +4,43 @@
 Não lê dado nenhum do estudo: só os tamanhos de grupo publicados. Serve para que
 o `PRE_REGISTRO.md` só contenha número impresso por código, antes de o dado ser lido.
 
-Só biblioteca padrão; o teste confere tudo contra scipy (segunda rota).
+A primeira versão deste arquivo errava duas coisas, achadas por revisão antes do
+merge e registradas em `CORRECOES.md`:
 
-Uso: python3 -I research/liquor_stx6/scripts/poder.py
-Grava `../resultados/poder.json` e imprime o resumo.
+1. **O erro-padrão estava no modelo errado.** Num modelo com covariáveis, o
+   erro-padrão do coeficiente de grupo não é `s * sqrt(1/n1 + 1/n2)` — esse é o
+   do contraste sem ajuste. O certo é `s * sqrt([(X'X)^-1]_gg)`, que vale
+
+       s * sqrt((1/n1 + 1/n2) / (1 - R2g)),
+
+   onde `R2g` é o R² de regredir o indicador de grupo sobre idade e sexo. Se
+   casos e controles diferem em idade ou sexo, `R2g > 0` e o erro-padrão é
+   maior. O artigo não publica `R2g`, então o fator de inflação
+   `1/sqrt(1 - R2g) >= 1` é **desconhecido**, e todo efeito em desvios-padrão
+   derivado do P publicado é uma **cota inferior** de `|d|`, não uma igualdade.
+
+2. **Os quantis eram da normal.** Agora são da **t** com os graus de liberdade
+   do modelo, e o poder vem da **t não central**, que é a distribuição certa.
+
+O que sobrevive intacto, e é o ponto que salva o braço: **o veredito de
+equivalência não depende do fator desconhecido.** O efeito estimado em DP e a
+margem declarada carregam os dois o mesmo fator, ele cancela, e o TOST fica
+valendo só por graus de liberdade, alfa e poder (`limiar_tost`). O que o fator
+afeta é a comparação do `d` daqui com um `d` de outra plataforma — ou seja, a
+ponte de escala da Subida 1, que por isso tem de carregar a cota.
+
+Uso: .venv/bin/python -I research/liquor_stx6/scripts/poder.py [saida.json]
+Grava `../resultados/poder.json` (ou o caminho dado) e imprime o resumo.
 """
 
 import json
+import sys
 from pathlib import Path
-from statistics import NormalDist
+
+from scipy import integrate, optimize, stats
 
 AQUI = Path(__file__).resolve().parent
 SAIDA = AQUI.parent / "resultados" / "poder.json"
-N = NormalDist()
 
 # Bentivenga 2026 (doi:10.1186/s40478-025-02168-9): 42 por subtipo e 42 controles.
 GRUPOS = {"MM(V)1": 42, "VV2": 42, "MV2K": 42, "CTRL": 42}
@@ -24,43 +48,112 @@ CASOS = GRUPOS["MM(V)1"] + GRUPOS["VV2"] + GRUPOS["MV2K"]
 PROTEINAS = 797
 PODER_ALVO = 0.80
 ALFA_PRIMARIO = 0.05          # unilateral: a direção é prevista antes
-COVARIAVEIS = 3              # grupo, idade, sexo (mais o intercepto)
+COVARIAVEIS = 3               # grupo, idade, sexo (mais o intercepto)
+# R2g plausíveis para mostrar a ordem de grandeza da inflação. Não são estimativas:
+# o artigo não publica o R2 de grupo sobre idade e sexo.
+R2G_ILUSTRATIVOS = (0.0, 0.05, 0.10, 0.20)
 
 
-def _fator(n1, n2):
-    """Fator de escala que liga erro-padrão e desvio-padrão residual."""
+def _gl(n1, n2):
+    """Graus de liberdade do resíduo: n - 1 - (grupo, idade, sexo)."""
+    return n1 + n2 - 1 - COVARIAVEIS
+
+
+def fator_sem_ajuste(n1, n2):
+    """Fator SE/s do contraste SEM ajuste. O ajustado é este vezes inflacao(R2g)."""
     return (1 / n1 + 1 / n2) ** 0.5
 
 
-def mde(n1, n2, alfa, lados, poder=PODER_ALVO):
-    """Menor diferença em desvios-padrão detectável com o poder pedido."""
-    return (N.inv_cdf(1 - alfa / lados) + N.inv_cdf(poder)) * _fator(n1, n2)
+def inflacao(r2g):
+    """Quanto a colinearidade de grupo com idade e sexo aumenta o erro-padrão."""
+    if not 0 <= r2g < 1:
+        raise ValueError("R2g tem de estar em [0, 1)")
+    return (1 - r2g) ** -0.5
 
 
-def poder_para(n1, n2, d, alfa, lados):
-    """Poder de ver uma diferença de d desvios-padrão."""
-    return 1 - N.cdf(N.inv_cdf(1 - alfa / lados) - d / _fator(n1, n2))
+def fator(n1, n2, r2g=0.0):
+    """Fator SE/s do coeficiente de grupo no modelo ajustado."""
+    return fator_sem_ajuste(n1, n2) * inflacao(r2g)
 
 
-def d_de_p(p_bilateral, n1, n2):
-    """Efeito padronizado a partir do p publicado e dos n, sem precisar do desvio-padrão.
+def _t_critico(alfa, lados, gl):
+    return float(stats.t.isf(alfa / lados, gl))
 
-    A tabela suplementar 3 publica beta e P, não o erro-padrão. Mas
-    `SE = s * sqrt(1/n1 + 1/n2)` e `z = beta / SE`, logo
 
-        d = beta / s = z * sqrt(1/n1 + 1/n2),
+def _cauda_nct(tc, gl, ncp):
+    """P(T > tc) para T t não central, pela representação T = (Z + ncp)/sqrt(V/gl).
 
-    com `z = Phi^-1(1 - P/2)` e o sinal vindo do beta. É esta a conversão
-    NPX(log2) -> desvio-padrão que o pré-registro declara, e o `s` dela é o
-    **desvio-padrão residual do modelo ajustado**, não o bruto da amostra.
+    Condicionando em V: P = E_V[Phi(ncp - tc*sqrt(V/gl))], integrado na densidade
+    de qui-quadrado. Vale onde `scipy.stats.nct` devolve NaN — e devolve: a cauda
+    inferior do nct com não-centralidade alta, que é justamente o termo bilateral
+    do caso Bonferroni, sai NaN. Onde o nct é finito os dois batem em 10 casas, e
+    é assim que o teste confere esta rota.
     """
-    z = N.inv_cdf(1 - p_bilateral / 2)
-    return z * _fator(n1, n2)
+    lo, hi = stats.chi2.ppf(1e-13, gl), stats.chi2.isf(1e-13, gl)
+
+    def dentro(v):
+        return stats.norm.cdf(ncp - tc * (v / gl) ** 0.5) * stats.chi2.pdf(v, gl)
+
+    return float(integrate.quad(dentro, lo, hi, limit=400)[0])
 
 
-def margem_de_equivalencia(n1, n2):
+def _poder_do_ncp(ncp, alfa, lados, gl):
+    """Poder de um t não central com este parâmetro de não-centralidade."""
+    tc = _t_critico(alfa, lados, gl)
+    p = _cauda_nct(tc, gl, ncp)
+    if lados == 2:
+        # P(T < -tc) é a mesma integral com o sinal da não-centralidade trocado.
+        p += _cauda_nct(tc, gl, -ncp)
+    return p
+
+
+def limiar_tost(alfa, lados, gl, poder=PODER_ALVO):
+    """Não-centralidade que dá o poder pedido: número puro, sem escala.
+
+    É esta a quantidade que torna o TOST imune ao fator desconhecido. O limite
+    superior do IC de `d` é `(t_obs + t_crit) * fator`, a margem declarada é
+    `limiar_tost * fator`, e o veredito compara os dois: o fator cancela, e
+    equivalência passa a ser `t_obs + t_crit < limiar_tost`, que só depende de
+    graus de liberdade, alfa e poder.
+    """
+    def falta(ncp):
+        return _poder_do_ncp(ncp, alfa, lados, gl) - poder
+    return float(optimize.brentq(falta, 1e-9, 50.0, xtol=1e-12))
+
+
+def mde(n1, n2, alfa, lados, poder=PODER_ALVO, r2g=0.0):
+    """Menor diferença em desvios-padrão detectável com o poder pedido.
+
+    Com `r2g = 0` é a **cota inferior** do MDE: o desenho real, se grupo estiver
+    associado a idade ou sexo, detecta menos do que isto.
+    """
+    return limiar_tost(alfa, lados, _gl(n1, n2), poder) * fator(n1, n2, r2g)
+
+
+def poder_para(n1, n2, d, alfa, lados, r2g=0.0):
+    """Poder de ver uma diferença de d desvios-padrão. Com r2g = 0, é o teto."""
+    return _poder_do_ncp(d / fator(n1, n2, r2g), alfa, lados, _gl(n1, n2))
+
+
+def d_de_p(p_bilateral, n1, n2, r2g=0.0):
+    """Cota inferior de |d| a partir do P publicado, com igualdade só se R2g = 0.
+
+    A tabela suplementar 3 publica beta e P, não o erro-padrão. De
+    `t_obs = beta / SE` e `SE = s * fator(n1, n2, R2g)` sai
+
+        |d| = |beta| / s = t_obs * fator(n1, n2, R2g),
+
+    com `t_obs = t^-1(1 - P/2)` nos graus de liberdade do modelo e o sinal vindo
+    do beta. Como `R2g` não é publicado e `inflacao(R2g) >= 1`, o valor com
+    `r2g = 0` é o menor `|d|` compatível com o P publicado.
+    """
+    t_obs = float(stats.t.isf(p_bilateral / 2, _gl(n1, n2)))
+    return t_obs * fator(n1, n2, r2g)
+
+
+def margem_de_equivalencia(n1, n2, r2g=0.0):
     """Delta declarado: o próprio MDE do desfecho primário."""
-    return mde(n1, n2, ALFA_PRIMARIO, 1)
+    return mde(n1, n2, ALFA_PRIMARIO, 1, r2g=r2g)
 
 
 def comparacoes():
@@ -74,9 +167,11 @@ def comparacoes():
         ("MV2K vs MM(V)1", GRUPOS["MV2K"], GRUPOS["MM(V)1"]),
         ("MV2K vs VV2", GRUPOS["MV2K"], GRUPOS["VV2"]),
     ):
+        gl = _gl(n1, n2)
         linhas.append({
-            "comparacao": nome, "n1": n1, "n2": n2,
-            "graus_de_liberdade": n1 + n2 - 1 - COVARIAVEIS,
+            "comparacao": nome, "n1": n1, "n2": n2, "graus_de_liberdade": gl,
+            "fator_se_sobre_s_sem_ajuste": round(fator_sem_ajuste(n1, n2), 6),
+            "limiar_tost_unilateral_0_05": round(limiar_tost(ALFA_PRIMARIO, 1, gl), 4),
             "mde_unilateral_0_05": round(mde(n1, n2, ALFA_PRIMARIO, 1), 3),
             "mde_bilateral_0_05": round(mde(n1, n2, 0.05, 2), 3),
             "mde_bonferroni_797": round(mde(n1, n2, 0.05 / PROTEINAS, 2), 3),
@@ -85,21 +180,37 @@ def comparacoes():
     return linhas
 
 
-def main():
+def main(destino=None):
     primario = (CASOS, GRUPOS["CTRL"])
+    gl_primario = _gl(*primario)
     saida = {
         "grupos": GRUPOS, "casos": CASOS, "proteinas_no_painel": PROTEINAS,
         "comparacoes_na_tabela": 7, "poder_alvo": PODER_ALVO,
         "alfa_primario_unilateral": ALFA_PRIMARIO,
         "covariaveis_do_modelo": ["grupo diagnóstico", "idade", "sexo"],
+        "distribuicao": "t e t não central com os graus de liberdade do modelo",
         "linhas": comparacoes(),
         "poder_no_primario_se_o_efeito_for": {
             str(d): round(poder_para(*primario, d, ALFA_PRIMARIO, 1), 3)
             for d in (0.2, 0.3, 0.4, 0.5, 0.6)
         },
+        "fator_de_inflacao_desconhecido": {
+            "o_que_e": ("1/sqrt(1 - R2g), com R2g o R² de regredir o indicador de grupo "
+                        "sobre idade e sexo; mede o quanto a covariável aumenta o erro-padrão"),
+            "publicado": False,
+            "efeito": ("multiplica MDE, margem e qualquer |d| derivado do P; por isso os "
+                       "valores aqui, calculados com R2g = 0, são cota inferior de |d| e do MDE"),
+            "ilustracao": {str(r): round(inflacao(r), 3) for r in R2G_ILUSTRATIVOS},
+            "mde_primario_sob_esses_r2g": {
+                str(r): round(mde(*primario, ALFA_PRIMARIO, 1, r2g=r), 3) for r in R2G_ILUSTRATIVOS
+            },
+        },
         "conversao_npx_para_desvio_padrao": {
-            "formula": "d = Phi^-1(1 - P/2) * sqrt(1/n1 + 1/n2), com o sinal do beta",
+            "formula": ("|d| = t^-1(1 - P/2) * sqrt((1/n1 + 1/n2) / (1 - R2g)), "
+                        "com o sinal do beta e os graus de liberdade do modelo"),
             "o_desvio_padrao_e": "residual do modelo com idade, sexo e grupo, não o bruto da amostra",
+            "e_cota_inferior": True,
+            "por_que": "R2g não é publicado e 1/sqrt(1 - R2g) >= 1",
             "exemplos_de_p_no_primario": {
                 str(p): round(d_de_p(p, *primario), 3) for p in (0.05, 0.01, 0.001, 1e-5)
             },
@@ -109,18 +220,28 @@ def main():
             "de_onde_vem": "é o próprio MDE do primário: o que o desenho consegue excluir",
             "procedimento": "TOST com dois testes unilaterais a 0,05, equivalente ao IC90",
             "regra": "sem este teste, a palavra 'nulo forte' não pode ser escrita no relatório",
+            "limiar_invariante": round(limiar_tost(ALFA_PRIMARIO, 1, gl_primario), 4),
+            "por_que_invariante": ("efeito e margem carregam o mesmo fator desconhecido, ele "
+                                   "cancela, e o veredito vira t_obs + t_crit < limiar_tost"),
         },
     }
-    SAIDA.parent.mkdir(exist_ok=True)
-    SAIDA.write_text(json.dumps(saida, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    alvo = Path(destino) if destino else SAIDA
+    alvo.parent.mkdir(parents=True, exist_ok=True)
+    alvo.write_text(json.dumps(saida, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for L in saida["linhas"]:
         print(f"{L['comparacao']:24s} n={L['n1']}+{L['n2']:<3d} gl={L['graus_de_liberdade']:<3d}"
-              f" MDE {L['mde_unilateral_0_05']:.3f} DP (unilateral)"
-              f"  Bonferroni 797: {L['mde_bonferroni_797']:.2f}")
-    print("poder no primário por tamanho de efeito:", saida["poder_no_primario_se_o_efeito_for"])
-    print("margem de equivalência no primário:", saida["equivalencia"]["delta_declarado"], "DP")
-    print("d implicado por p:", saida["conversao_npx_para_desvio_padrao"]["exemplos_de_p_no_primario"])
+              f" MDE >= {L['mde_unilateral_0_05']:.3f} DP (unilateral)"
+              f"  Bonferroni 797: >= {L['mde_bonferroni_797']:.2f}")
+    print("poder no primário por tamanho de efeito (teto, R2g=0):",
+          saida["poder_no_primario_se_o_efeito_for"])
+    print("margem de equivalência no primário: >=",
+          saida["equivalencia"]["delta_declarado"], "DP; limiar invariante do TOST:",
+          saida["equivalencia"]["limiar_invariante"])
+    print("cota inferior de |d| implicada por p:",
+          saida["conversao_npx_para_desvio_padrao"]["exemplos_de_p_no_primario"])
+    print("inflação se R2g for:", saida["fator_de_inflacao_desconhecido"]["ilustracao"],
+          "-> MDE", saida["fator_de_inflacao_desconhecido"]["mde_primario_sob_esses_r2g"])
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else None)
