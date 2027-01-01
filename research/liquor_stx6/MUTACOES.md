@@ -5,7 +5,7 @@ plantado sozinho numa cópia do repositório. **Agora** roda só o guarda da lin
 suíte inteira do braço no commit `d3bccf7`, menos o guarda do sha256 do plano; "não se aplica"
 quer dizer que o trecho não existia lá, ou que o erro é plantado no próprio arquivo de teste.
 
-**106 de 106 reprovam agora**, em 50 guardas. Antes, 31 das 78 aplicáveis passavam despercebidas.
+**109 de 109 reprovam agora**, em 50 guardas. Antes, 33 das 80 aplicáveis passavam despercebidas.
 
 O que a tabela não prova: que não exista um erro em que ninguém pensou. Ela foi escrita por quem
 escreveu os consertos.
@@ -31,6 +31,8 @@ escreveu os consertos.
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `PRE_REGISTRO.md` | Os valores não são transcritos aqui, | Numa delas o log2FC cai. Os valores não são transcritos aqui, | não se aplica | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `ESCADA.md` | Não cego, e isso se declara. | Não cego, e isso se declara. O braço do líquor continua cego. | **passava** | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `PROGRAMA.md` | O risco que matava esta camada não se realizou. | O risco que matava esta camada não se realizou. A cegueira permanece intacta. | **passava** | reprova |
+| `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `PROGRAMA.md` | O risco que matava esta camada não se realizou. | O risco que matava esta camada não se realizou. Nenhuma célula de desfecho foi extraída. | **passava** | reprova |
+| `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `ARTE_PREVIA.md` | Nenhum valor da sintaxina-16 foi lido. | Nenhum dos números de resultado chegou até nós. | não se aplica | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `CONGELAMENTO.md` | Tudo está registrado em | Nenhuma célula de desfecho foi vista. Tudo está registrado em | **passava** | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `ARTE_PREVIA.md` | Foram abertos logo depois, em ⏎ 31/12/2026, para o INV de §5.1; | Não foram abertos; | não se aplica | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `PRE_REGISTRO.md` | Os valores não são transcritos aqui, | Uma delas tinha P = 0,05. Os valores não são transcritos aqui, | não se aplica | reprova |
@@ -88,6 +90,7 @@ escreveu os consertos.
 | `os_controles_estao_declarados_antes` | `PRE_REGISTRO.md` | ¦ NEFL (neurofilamento leve) ¦ P07196 ¦ | ¦ NEFL (neurofilamento leve) ¦ P10636 ¦ | reprovava | reprova |
 | `os_controles_estao_declarados_antes` | `PRE_REGISTRO.md` | ¦ P07196 ¦ Neuro Exploratory ¦ ⏎ ¦ MAPT (tau) ¦ P10636 ¦ Neurology ¦ | ¦ P10636 ¦ Neuro Exploratory ¦ ⏎ ¦ MAPT (tau) ¦ P07196 ¦ Neurology ¦ | **passava** | reprova |
 | `os_controles_estao_declarados_antes` | `PRE_REGISTRO.md` | as três com beta > 0 e **q < 0,05** | duas das três com beta > 0 e **q < 0,05** | **passava** | reprova |
+| `nenhuma_copia_atribui_causa_a_falha_do_controle_positivo` | `PROGRAMA.md` | O risco que matava esta camada não se realizou. | Se o controle positivo falhar, é porque a extração está errada. | **passava** | reprova |
 | `nenhuma_copia_atribui_causa_a_falha_do_controle_positivo` | `PRE_REGISTRO.md` | **nada mais é interpretado** — e o critério, sozinho, não diz por quê: | **nada mais é interpretado**, porque a extração está errada: | **passava** | reprova |
 | `os_dois_limiares_nao_se_confundem` | `CORRECOES.md` | 2,4968 é o do ⏎ > TOST invariante | 2,4976 é o do ⏎ > TOST invariante | não se aplica | reprova |
 | `a_aritmetica_dos_828_ensaios_fecha` | `estrutura.json` | "Neurology": 90 | "Neurology": 91 | reprovava | reprova |

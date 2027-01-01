@@ -9,10 +9,11 @@ achado foi conferido no código antes de virar mudança.
 | `analisar` (OpenCode Go) | `d9415a3` | os arquivos mudados desde `e917dc4` | 8, todos procediam, e 1 ressalva no resumo |
 | `analisar` (OpenCode Go) | `07d5995` | os arquivos mudados desde `d9415a3` | 10: 8 procediam, 2 não |
 | `analisar` (OpenCode Go) | `1475487` | os arquivos mudados desde `07d5995` | 3, todos procediam |
+| `analisar` (OpenCode Go) | `983a0a7` | os arquivos mudados desde `1475487` | 3, todos procediam |
 
-O `analisar` é a revisão por dois modelos com conferência cruzada. Nas três vezes ele rodou inteiro (42, 35 e 25
-minutos; quando a cota bloqueia, sai em segundos). Nas duas primeiras `glm-5.3` não respondeu e os achados são de
-`kimi-k3.1-pro` e `qwen4-max`; na terceira, de `kimi-k3.1-pro` e `glm-5.3`.
+O `analisar` é a revisão por dois modelos com conferência cruzada. Nas quatro vezes ele rodou inteiro (42, 35, 25 e
+21 minutos; quando a cota bloqueia, sai em segundos). Nas duas primeiras `glm-5.3` não respondeu e os achados são de
+`kimi-k3.1-pro` e `qwen4-max`; nas outras, de `kimi-k3.1-pro` e `glm-5.3`.
 
 ## O que foi refutado, e o destino
 
@@ -43,6 +44,9 @@ minutos; quando a cota bloqueia, sai em segundos). Nas duas primeiras `glm-5.3` 
 | o varredor do TOST pulava fórmula com `×` ou com `max(…, 0)` | **alta** | 94 |
 | "continua cego" passava pelo guarda da exposição | média | 95 |
 | "o log2FC cai" passava pelo guarda da exposição | média | 95 |
+| o guarda da atribuição causal só lia o plano | média | 97 |
+| "nenhuma célula foi extraída" passava pela lista aprovada | média | 98 |
+| a coluna "antes" aceitava qualquer pasta | baixa | 99 |
 
 ## O que não procede, e por quê
 
@@ -61,7 +65,7 @@ Nenhum achado mudou o texto do plano, o desfecho, a margem, a regra de equivalê
   pelos testes (t não central do scipy, simulação e `statsmodels`).
 - Revisor que não achou erro num ponto não atesta que o ponto está certo.
 - Nenhum deles é especialista humano em proteômica de líquor ou em sCJD.
-- Os consertos dos erros 94 a 96 são posteriores ao último commit listado acima.
+- Os consertos dos erros 97 a 99 são posteriores ao último commit listado acima.
 - Alguns guardas do texto do plano procuram frases proibidas (a causa da falha do controle positivo, o número da
-  redação). Guarda assim sempre deixa passar uma redação em que ninguém pensou. Para o plano, a garantia fechada
-  é o sha256: nenhuma frase muda nele sem quebrar o selo.
+  redação). Guarda assim sempre deixa passar uma redação em que ninguém pensou. A garantia
+  fechada é o sha256, do plano e das outras quatro cópias: nenhuma frase muda nelas sem quebrar o selo.

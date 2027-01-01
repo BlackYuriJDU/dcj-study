@@ -12,9 +12,10 @@ Cada entrada: (guarda, arquivo, trecho, troca). Mutação em `poder.py` regera o
 Uso, na raiz do repositório (cerca de um minuto, em quatro processos):
     .venv/bin/python -I research/liquor_stx6/scripts/mutacoes.py            # só imprime
     .venv/bin/python -I research/liquor_stx6/scripts/mutacoes.py --grava    # e regrava a tabela
-    .venv/bin/python -I research/liquor_stx6/scripts/mutacoes.py --antes DIR
+    .venv/bin/python -I research/liquor_stx6/scripts/mutacoes.py --antes    # minutos
 
-`--antes` mede a mesma lista contra a suíte INTEIRA do braço num checkout anterior (DIR), sem
+`--antes` mede a mesma lista contra a suíte INTEIRA do braço no commit `ANTES`, extraído do git
+pelo próprio script (um cache em `limiar_tost` é a única linha acrescentada, pelo tempo), sem
 o guarda do sha256, que qualquer edição do plano dispara (ele só entra na linha dele). É de lá
 que vem a coluna "antes". Cada resultado é guardado com a identidade da mutação: mudou o
 trecho, a tabela se recusa a sair até `--antes` rodar de novo.
@@ -434,10 +435,26 @@ def _grava(nome, objeto):
                               encoding="utf-8")
 
 
+def _extrai_antes(tmp):
+    """Os arquivos do commit `ANTES`, direto do git: a coluna não pode vir de outra versão."""
+    pacote = subprocess.run(["git", "archive", ANTES, *COPIAR, "CORRECOES.md", "CHANGELOG.md"],
+                            cwd=RAIZ, check=True, capture_output=True).stdout
+    subprocess.run(["tar", "-x", "-C", tmp], input=pacote, check=True)
+    poder = Path(tmp) / PODER
+    texto = poder.read_text(encoding="utf-8")
+    if texto.count("\ndef limiar_tost(") != 1:
+        raise SystemExit("limiar_tost não está onde estava")
+    poder.write_text(texto.replace(
+        "\ndef limiar_tost(", "\n@__import__('functools').lru_cache(None)\ndef limiar_tost("), encoding="utf-8")
+    return Path(tmp)
+
+
 def main(argumentos):
-    with ThreadPoolExecutor(4) as grupo:
-        if argumentos[:1] == ["--antes"]:
-            base = Path(argumentos[1]).resolve()
+    if argumentos not in ([], ["--grava"], ["--antes"]):
+        raise SystemExit(__doc__)
+    with ThreadPoolExecutor(4) as grupo, tempfile.TemporaryDirectory() as antigo:
+        if argumentos == ["--antes"]:
+            base = _extrai_antes(antigo)
             if not sem_erro_passa(base):
                 raise SystemExit("a suíte antiga já falha sem erro plantado: a coluna 'antes' não diria nada")
             antes = list(grupo.map(lambda m: roda_antes(base, m), MUTACOES))

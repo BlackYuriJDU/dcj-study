@@ -794,8 +794,8 @@ Protegido por `tests/test_programa.py::test_o_portao_de_arte_previa_existe_e_cit
 
 Achados antes do merge do PR #111: o 54 por auditoria do registro da sessão que baixou os anexos; os
 erros E1 a E8 (55 a 58 e 74 a 77) pelo CodeRabbit no commit `9bf3199`; os 59 a 73 plantando mutações nos
-próprios guardas; os 78 a 80 pelo CodeRabbit em `aba4012`; os 81 a 88, 89 a 93, 94 e 95 pelo revisor de
-modelos, em `d9415a3`, `07d5995` e `1475487`; o 96 ao reler as frases que o conserto do 95 obrigou a aprovar.
+próprios guardas; os 78 a 80 pelo CodeRabbit em `aba4012`; os 81 a 88, 89 a 93, 94 e 95, e 97 a 99 pelo revisor
+de modelos, em `d9415a3`, `07d5995`, `1475487` e `983a0a7`; o 96 ao reler as frases que o conserto do 95 obrigou a aprovar.
 
 ### 54. O plano dizia que nenhuma célula de desfecho tinha sido lida. Doze tinham
 
@@ -1076,6 +1076,14 @@ frase à lista. Acrescentar o verbo só adiaria o próximo. A garantia agora é 
 cópia, em `dados/frases_de_exposicao.json`. Qualquer mudança em uma das cinco reprova até alguém reler contra o
 §2 e rodar `scripts/exposicao.py --aprova`. O preço é esse passo a mais a cada edição; e o selo prova que o
 texto é o aprovado, não que quem aprovou leu com atenção. Achado do revisor de modelos em `983a0a7`.
+
+### 99. A coluna "antes" aceitava qualquer pasta
+
+`mutacoes.py --antes DIR` media a pasta que recebesse, e a tabela dizia `d3bccf7` do mesmo jeito. As medições
+publicadas vieram mesmo desse commit, com uma linha de cache acrescentada para ir mais rápido, que não estava
+dita. Agora o script extrai o commit do git sozinho e declara essa linha. Achado do revisor de modelos em
+`983a0a7`.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

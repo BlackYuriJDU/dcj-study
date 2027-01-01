@@ -134,6 +134,20 @@
  },
  {
   "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/programa/PROGRAMA.md",
+  "de": "O risco que matava esta camada não se realizou.",
+  "para": "O risco que matava esta camada não se realizou. Nenhuma célula de desfecho foi extraída.",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/programa/ARTE_PREVIA.md",
+  "de": "Nenhum valor da sintaxina-16 foi lido.",
+  "para": "Nenhum dos números de resultado chegou até nós.",
+  "reprovava": null
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
   "arquivo": "research/liquor_stx6/CONGELAMENTO.md",
   "de": "Tudo está registrado em",
   "para": "Nenhuma célula de desfecho foi vista. Tudo está registrado em",
@@ -529,6 +543,13 @@
   "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
   "de": "as três com beta > 0 e **q < 0,05**",
   "para": "duas das três com beta > 0 e **q < 0,05**",
+  "reprovava": false
+ },
+ {
+  "guarda": "test_nenhuma_copia_atribui_causa_a_falha_do_controle_positivo",
+  "arquivo": "research/programa/PROGRAMA.md",
+  "de": "O risco que matava esta camada não se realizou.",
+  "para": "Se o controle positivo falhar, é porque a extração está errada.",
   "reprovava": false
  },
  {
