@@ -901,6 +901,8 @@ completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTA
   inteiras (`test_as_clausulas_de_decisao_do_plano_estao_inteiras`), e a faixa é recalculada.
 - **72. Declaração de exposição** (o guarda do próprio erro 54). Uma cópia podia deixar de declarar as 12
   células com palavras que a lista de negações não previa. Agora cada cópia tem de afirmar.
+- **73. Fontes** (`test_as_fontes_tem_sha256_e_nada_grande_versionado`). Chave, arquivo, URL e sha256 de
+  cada anexo não eram ligados entre si: o de um podia estar na linha de outro.
 
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 

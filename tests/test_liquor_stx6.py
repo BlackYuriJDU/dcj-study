@@ -1511,7 +1511,14 @@ def test_as_fontes_tem_sha256_e_nada_grande_versionado():
         assert len(fonte["sha256"]) == 64 and int(fonte["bytes"]) > 0
         assert fonte["url"].startswith("https://static-content.springer.com/")
         assert "10.1186%2Fs40478-025-02168-9" in fonte["url"]
-        assert fonte["sha256"][:8] in CORRIDO, fonte["chave"]
+        # Erro 73: chave, arquivo, URL e sha256 não eram ligados entre si, e o sha256 de um
+        # anexo podia estar na linha de outro. MOESM4 é a tabela de desfecho.
+        moesm = {"anexo3_painel": "MOESM3", "anexo4_diferencial": "MOESM4",
+                 "anexo7_anotacao": "MOESM7"}[fonte["chave"]]
+        assert fonte["arquivo_publicado"] == f"40478_2025_2168_{moesm}_ESM.xlsx"
+        assert fonte["url"].endswith("/" + fonte["arquivo_publicado"])
+        linha = [x for x in PLANO.split("\n") if x.startswith(f"| {moesm} — ")]
+        assert len(linha) == 1 and f"`{fonte['sha256'][:8]}…`" in linha[0], fonte["chave"]
     assert not list((A / "dados").glob("*.xlsx")), "os anexos não são versionados: só o selo"
 
 
