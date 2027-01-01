@@ -160,6 +160,18 @@ def estrutura(caminho, chave):
     return saida
 
 
+def _painel_e_diferencial(anexos):
+    """Os dois anexos têm o mesmo conjunto de ensaios? Anexo ausente levanta, não confirma.
+
+    Com `.get()` nos dois lados, faltar ambos comparava None com None e gravava `true`.
+    """
+    selos = {a["chave"]: a["selo_do_conjunto"] for a in anexos}
+    faltam = {"anexo3_painel", "anexo4_diferencial"} - set(selos)
+    if faltam:
+        raise SystemExit(f"INV incompleto: falta {sorted(faltam)} em FONTES.tsv")
+    return selos["anexo3_painel"] == selos["anexo4_diferencial"]
+
+
 def main(pasta):
     pasta = Path(pasta)
     with open(FONTES, encoding="utf-8") as f:
@@ -176,9 +188,7 @@ def main(pasta):
         bruto = caminho.read_bytes()
         assert hashlib.sha256(bruto).hexdigest() == fonte["sha256"], caminho
         resultado["anexos"].append(estrutura(caminho, fonte["chave"]))
-    selos = {a["chave"]: a["selo_do_conjunto"] for a in resultado["anexos"]}
-    resultado["painel_e_diferencial_tem_o_mesmo_conjunto"] = (
-        selos.get("anexo3_painel") == selos.get("anexo4_diferencial"))
+    resultado["painel_e_diferencial_tem_o_mesmo_conjunto"] = _painel_e_diferencial(resultado["anexos"])
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     SAIDA.write_text(json.dumps(resultado, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for a in resultado["anexos"]:
@@ -190,7 +200,7 @@ def main(pasta):
             print(f"  colunas de valor presentes e NÃO projetadas: "
                   f"{a['colunas_de_valor_presentes_e_nao_lidas']}")
         if "todas_as_comparacoes_tem_o_mesmo_conjunto" in a:
-            print(f"  as 7 comparações têm o mesmo conjunto de ensaios: "
+            print(f"  as {a['comparacoes']} comparações têm o mesmo conjunto de ensaios: "
                   f"{a['todas_as_comparacoes_tem_o_mesmo_conjunto']}")
     print("painel e diferencial têm o mesmo conjunto:",
           resultado["painel_e_diferencial_tem_o_mesmo_conjunto"])

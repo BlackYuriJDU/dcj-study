@@ -1497,6 +1497,16 @@ def test_uma_troca_de_ensaio_muda_o_selo():
     assert ES._selo(base) != ES._selo(base + ["A"]), "ensaio duplicado tem de mudar o selo"
 
 
+def test_anexo_ausente_nao_vira_confirmacao():
+    """Erro 84: sem os dois anexos, `None == None` gravava que os conjuntos coincidem."""
+    p, d = ({"chave": c, "selo_do_conjunto": "a"} for c in ("anexo3_painel", "anexo4_diferencial"))
+    assert ES._painel_e_diferencial([p, d]) is True
+    assert ES._painel_e_diferencial([p, d | {"selo_do_conjunto": "b"}]) is False
+    for incompleto in ([], [p], [d]):
+        with pytest.raises(SystemExit, match="INV incompleto"):
+            ES._painel_e_diferencial(incompleto)
+
+
 def _planilha_sentinela(destino):
     """Anexo de mentira com a MESMA forma do anexo 4 e sentinelas nas colunas de valor."""
     wb = openpyxl.Workbook()

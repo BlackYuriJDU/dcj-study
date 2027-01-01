@@ -971,6 +971,12 @@ procurava decimais de duas casas. "Uma célula tinha P = 0,05" ou "beta 1,2" pas
 literal de números pode aparecer ali, e a direção escrita em palavra também reprova. Achado do revisor de
 modelos.
 
+### 84. Anexo ausente virava confirmação
+
+Se o `FONTES.tsv` perdesse o painel e o diferencial, `estrutura.py` comparava `None` com `None` e gravava que
+os dois conjuntos coincidem. Agora a falta de um anexo interrompe. O artefato publicado não muda: os três
+anexos estavam lá e o teste confere as contagens. Achado do revisor de modelos.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio
