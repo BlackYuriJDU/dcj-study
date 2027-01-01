@@ -92,9 +92,29 @@ def _poder_simulado(tc, gl, ncp, lados, n=200_000, semente=20270101):
 # É a forma forte de "encolher a superfície": em vez de mover a prosa para tabela, que
 # destruiria as frases que explicam as regras, torna-se impossível publicar um número
 # solto. Os erros 50 e 51 foram exatamente isso — prosa que ninguém conferia.
-PROSA_LIGADA = {
-    "0,019": "mde(bonferroni,1) - normal(bonferroni,1); conferido em test_o_mde_de_bonferroni...",
-    "0,027": "(1,5 - t_crit) * fator(0), no exemplo do §5; recalculado e casado no texto",
+#
+# Erro 56 (E2): a origem era uma frase, e duas frases estavam trocadas entre si (o 1,49 e
+# o 2,08 do mesmo IC90) sem que nada quebrasse. Agora o que é calculável traz a EXPRESSÃO,
+# e é ela que é avaliada: a descrição não tem como divergir do número.
+PROSA_CALCULADA = {
+    "0,019": ("mde(0.05 / 797, 1) - normal(0.05 / 797, 1)", "quanto a normal subestima o MDE"),
+    "0,027": ("-(1.5 - t_crit) * fator(0)", "ponta de baixo do IC90 de t_obs = 1,5, sem o sinal"),
+    "0,445": ("mde(0.05, 1)", "o MDE primário, com R2g = 0"),
+    "0,497": ("mde(0.05, 1, 0.20)", "o MDE primário com R2g = 0,20"),
+    "0,562": ("(1.5 + t_crit) * fator(0)", "ponta de cima do IC90 de t_obs = 1,5"),
+    "0,833": ("normal(0.05 / 797, 1)", "aproximação normal do MDE de Bonferroni unilateral"),
+    "0,843": ("0.445 / fator(0) - t_crit", "onde a exclusão em DP começa a valer"),
+    "0,852": ("mde(0.05 / 797, 1)", "MDE de Bonferroni unilateral"),
+    "0,885": ("mde(0.05 / 797, 2)", "MDE de Bonferroni bilateral"),
+    "1,49": ("-(-10 + t_crit) * fator(0)", "ponta de CIMA do IC90 de t_obs = -10, sem o sinal"),
+    "1,654": ("t_crit", "onde o IC90 deixa de cobrir o zero"),
+    "2,08": ("-(-10 - t_crit) * fator(0)", "ponta de BAIXO do IC90 de t_obs = -10, sem o sinal"),
+    "2,4968": ("limiar", "a regra executável do TOST"),
+    "2,50": ("limiar", "o mesmo limiar, arredondado na frase do §5"),
+    "8,35": ("-(-10 + t_crit)", "o valor da regra de uma cauda em t_obs = -10, sem o sinal"),
+}
+# O que não se calcula aqui: escolha declarada, citação de artigo ou de outro braço.
+PROSA_DECLARADA = {
     "0,05": "alfa primário declarado, e limiar de q nos critérios",
     "0,0759": "IC inferior do pQTL, citado de proteina_gal3st1/resultados/resumo.json",
     "0,1214": "efeito do pQTL, citado de proteina_gal3st1/resultados/resumo.json",
@@ -102,25 +122,24 @@ PROSA_LIGADA = {
     "0,2": "tamanho de efeito da tabela de poder",
     "0,20": "valor ilustrativo de R2g, escolhido e declarado",
     "0,3": "tamanho de efeito da frase obrigatória do §6",
-    "0,445": "mde(126, 42, 0,05, 1) com R2g = 0: o MDE primário",
-    "0,497": "mde(126, 42, 0,05, 1, r2g=0,20)",
-    "0,562": "(1,5 + t_crit) * fator(0), no exemplo do §5; recalculado e casado no texto",
     "0,80": "PODER_ALVO: o poder-alvo declarado antes do dado",
-    "0,833": "aproximação normal do MDE de Bonferroni unilateral",
-    "0,843": "0,445/fator(0) - t_crit: onde a exclusão em DP começa a valer",
-    "0,852": "mde(126, 42, 0,05/797, 1)",
-    "0,885": "mde(126, 42, 0,05/797, 2)",
     "0,9795": "PP.H4 do pQTL, citado de proteina_gal3st1/resultados/resumo.json",
     "1,1": "mediana publicada por Mammana 2025 (atraso início→punção no MM(V)1)",
-    "1,49": "|(-10 - t_crit) * fator(0)| arredondado, no IC90 de t_obs = -10",
     "1,5": "o t_obs do exemplo do §5, escolhido dentro da faixa 0,843 a 1,654",
-    "1,654": "t_crit unilateral a 0,05 com 164 gl: onde o IC90 deixa de cobrir o zero",
-    "2,08": "|(-10 + t_crit) * fator(0)| arredondado, no IC90 de t_obs = -10",
-    "2,4968": "limiar_tost(0,05, 1, 164): a regra executável do TOST",
-    "2,50": "o mesmo limiar, arredondado na frase do §5",
     "8,0": "mediana publicada por Mammana 2025 (atraso início→punção no MV2K)",
-    "8,35": "|-10 + t_crit| arredondado, no exemplo da direção contrária",
 }
+
+
+def _valor_da_prosa(expressao):
+    """Avalia uma expressão de PROSA_CALCULADA com as funções do próprio script."""
+    gl = PD._gl(126, 42)
+    return float(eval(expressao, {"__builtins__": {}}, {
+        "t_crit": PD._t_critico(0.05, 1, gl), "limiar": PD.limiar_tost(0.05, 1, gl),
+        "fator": lambda r2g: PD.fator(126, 42, r2g),
+        "mde": lambda alfa, lados, r2g=0.0: PD.mde(126, 42, alfa, lados, r2g=r2g),
+        "normal": lambda alfa, lados: float(
+            stats.norm.isf(alfa / lados) + stats.norm.isf(0.20)) * PD.fator(126, 42),
+    }))
 
 
 def _prosa_do_plano():
@@ -144,27 +163,37 @@ def test_todo_numero_da_prosa_tem_origem_declarada():
     origem calculável e ninguém tinha escolhido, então ninguém conferiu.
     """
     na_prosa = {m.group(0) for m in re.finditer(r"\d+,\d+", _prosa_do_plano())}
-    nao_declarados = na_prosa - set(PROSA_LIGADA)
-    assert not nao_declarados, (
-        "número novo na prosa sem origem declarada em PROSA_LIGADA: "
-        + ", ".join(sorted(nao_declarados))
-    )
-    orfaos = set(PROSA_LIGADA) - na_prosa
-    assert not orfaos, (
-        "PROSA_LIGADA declara número que saiu do plano: " + ", ".join(sorted(orfaos))
-    )
+    assert not set(PROSA_CALCULADA) & set(PROSA_DECLARADA), "origem em duplicidade"
+    ligados = set(PROSA_CALCULADA) | set(PROSA_DECLARADA)
+    assert not na_prosa - ligados, (
+        "número novo na prosa sem origem declarada: " + ", ".join(sorted(na_prosa - ligados)))
+    assert not ligados - na_prosa, (
+        "origem declarada para número que saiu do plano: " + ", ".join(sorted(ligados - na_prosa)))
     # Declaração vazia não é declaração.
-    assert all(len(v) > 20 for v in PROSA_LIGADA.values())
+    assert all(len(v) > 20 for v in PROSA_DECLARADA.values())
+    # E o que é calculável é calculado, todos, pela expressão escrita ao lado.
+    for num, (expressao, _) in PROSA_CALCULADA.items():
+        valor = _valor_da_prosa(expressao)
+        assert _br(valor, len(num.split(",")[1])) == num, (
+            f"{num} não sai de {expressao!r}, que vale {valor:.5f}")
 
-    # E os quatro que eu tinha escrito à mão, recalculados aqui.
-    gl = PD._gl(126, 42)
-    f0, tc = PD.fator(126, 42), PD._t_critico(0.05, 1, gl)
-    for num, valor in (("0,843", 0.445 / f0 - tc), ("1,654", tc),
-                       ("2,4968", PD.limiar_tost(0.05, 1, gl)),
-                       ("0,885", PD.mde(126, 42, 0.05 / PD.ENSAIOS, 2))):
-        casas = len(num.split(",")[1])
-        assert _br(valor, casas) == num, f"{num} não bate com o recalculado {valor:.5f}"
-        assert num in _prosa_do_plano(), f"{num} sumiu da prosa"
+
+def test_todo_ic90_escrito_bate_ponta_a_ponta_com_o_recalculado():
+    """Cada IC90 entre colchetes, no plano e no script: as duas pontas, na ordem certa."""
+    f0, tc = PD.fator(126, 42), PD._t_critico(0.05, 1, 164)
+    for nome, texto, esperados in (
+        ("PRE_REGISTRO.md", CORRIDO, {-10.0, -2.0, 1.5}),
+        ("poder.py", (A / "scripts" / "poder.py").read_text(encoding="utf-8"), {-10.0}),
+    ):
+        pares = re.findall(r"\[([−-]?\d+,\d+); ([−-]?\d+,\d+)\]", " ".join(texto.split()))
+        vistos = set()
+        for baixo, alto in pares:
+            casas = len(baixo.split(",")[1])
+            dono = [t for t in esperados if (baixo.replace("−", "-"), alto.replace("−", "-"))
+                    == (_br((t - tc) * f0, casas), _br((t + tc) * f0, casas))]
+            assert dono, f"{nome}: o IC90 [{baixo}; {alto}] não é o de nenhum t_obs citado"
+            vistos |= set(dono)
+        assert vistos == esperados, f"{nome}: faltam os IC90 de {sorted(esperados - vistos)}"
 
 
 def test_nenhum_numero_do_plano_fica_sem_origem_no_codigo():

@@ -826,8 +826,8 @@ Décima terceira redação congelada, sha256 `6e0090ea31f3f4ba4e08e071409ae63bdd
 
 `test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto` apagava os parênteses antes de casar o texto, e
 `abs(t_obs + t_crit) < limiar` (errada: aprova efeito grande na direção contrária) virava a mesma string
-que `abs(t_obs) + t_crit < limiar` (certa). Plantada no `poder.json`, no `poder.py` e no §10 do plano, a
-regra errada passava verde. Era a quinta versão do guarda por grafia, e cada uma fechou um furo abrindo
+que `abs(t_obs) + t_crit < limiar` (certa). Plantada com `abs(` no `poder.json`, no docstring do
+`poder.py` ou no §10 do plano, a regra errada passava verde; com barras (`|t_obs + t_crit|`), era pega. Era a quinta versão do guarda por grafia, e cada uma fechou um furo abrindo
 outro.
 
 Agora nenhuma grafia é comparada com grafia. Cada comparação, no código e na prosa, vira árvore (`ast`) e
@@ -836,6 +836,14 @@ ilegível reprova em vez de ser pulada. As duas decisões de `poder.py` são con
 comportamento contra `statsmodels.stats.weightstats.ttost_ind`, em amostras com os mesmos graus de
 liberdade, e na igualdade exata, que separa `<` de `<=`. Nove regras erradas ficam plantadas como teste
 permanente, em três grafias cada, e três grafias equivalentes têm de passar.
+
+### 56. (E2) As duas pontas do IC90 estavam trocadas na tabela que diz de onde cada número vem
+
+`PROSA_LIGADA` declarava `1,49` como `(-10 - t_crit) * fator(0)`, que vale −2,08, e `2,08` como
+`(-10 + t_crit) * fator(0)`, que vale −1,49. O plano estava certo; a tabela de origens, não, e nada a
+conferia porque a origem era uma frase. Agora todo número calculável da prosa traz a **expressão**, e é
+ela que o teste avalia (15 números; antes, 4). Um segundo teste recalcula ponta a ponta, e na ordem,
+cada IC90 escrito entre colchetes no plano e no `poder.py`.
 
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
