@@ -483,6 +483,12 @@ def test_o_veredito_positivo_exige_as_tres_condicoes_do_plano(poder):
     assert "parado pelo controle positivo" in poder["equivalencia"]["estados_do_veredito"]
     assert PD.veredito(3.0, n1, n2, percentil=90, controle_positivo=True) == "efeito na direcao prevista"
     assert PD.veredito(3.0, n1, n2, percentil=95, controle_positivo=True) == "efeito na direcao prevista"
+    # Erro 65: o corte só era testado em 55 e 90, e a ausência de controle só sem percentil.
+    for percentil in (80, 89, 89.99):
+        assert PD.veredito(3.0, n1, n2, percentil=percentil,
+                           controle_positivo=True) == "indeterminado", percentil
+    assert PD.veredito(3.0, n1, n2, percentil=95) == "indeterminado", (
+        "controle positivo não conferido não é controle positivo que passou")
     # Os outros estados não dependem dessas condições.
     assert PD.veredito(-2.0, n1, n2) == "efeito na direcao contraria"
     assert PD.veredito(0.0, n1, n2) == "limite estreito"

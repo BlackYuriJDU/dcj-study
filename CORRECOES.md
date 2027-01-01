@@ -881,6 +881,8 @@ completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTA
 - **64. Invariância do TOST** (`test_o_veredito_de_equivalencia_e_invariante_ao_fator_desconhecido`). O
   teste multiplicava e dividia pelo mesmo fator dentro dele mesmo, então passava com qualquer margem.
   Agora compara o IC90 e a margem do script, em DP, com o veredito invariante, para seis valores de `R2g`.
+- **65. Estado positivo no código** (`test_o_veredito_positivo_exige_as_tres_condicoes_do_plano`). O corte
+  de percentil 90 podia cair para 80, e o controle positivo **não conferido** podia valer como aprovado.
 
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
