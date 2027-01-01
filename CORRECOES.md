@@ -944,6 +944,12 @@ candidatas do MOESM7, que o próprio plano chama de informação derivada dos re
 dos commits "prova que o plano é anterior à análise": ela prova só a ordem do que foi versionado. Achado
 pelo CodeRabbit.
 
+### 80. A coluna "antes" da tabela de mutações errava de dois jeitos
+
+Casava os resultados pela posição: reordenar a lista trocaria os rótulos sem nada falhar. E marcava como
+"não se aplica" três linhas que dava para medir, com uma legenda que não explicava por quê. Agora cada
+resultado leva a identidade da mutação, e as três são medidas. Achado pelo CodeRabbit.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

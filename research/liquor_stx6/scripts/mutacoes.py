@@ -15,7 +15,9 @@ Uso, na raiz do repositório (cerca de um minuto, em quatro processos):
     .venv/bin/python -I research/liquor_stx6/scripts/mutacoes.py --antes DIR
 
 `--antes` mede a mesma lista contra a suíte INTEIRA do braço num checkout anterior (DIR), sem
-o guarda do sha256, que qualquer edição do plano dispara. É de lá que vem a coluna "antes".
+o guarda do sha256, que qualquer edição do plano dispara (ele só entra na linha dele). É de lá
+que vem a coluna "antes". Cada resultado é guardado com a identidade da mutação: mudou o
+trecho, a tabela se recusa a sair até `--antes` rodar de novo.
 """
 
 import json
@@ -40,6 +42,8 @@ ARTE = "research/programa/ARTE_PREVIA.md"
 ESCADA = "research/programa/ESCADA.md"
 ANTES = "d3bccf7"     # o último commit antes da sessão que escreveu esta lista
 SAIDA = RAIZ / "research" / "liquor_stx6" / "resultados"
+# A redação vigente era outra lá; sem traduzir, o guarda antigo erraria por motivo alheio.
+NA_EPOCA = (("décima terceira redação", "décima segunda redação"), ("13ª redação", "12ª redação"))
 SELADO = "test_o_plano_esta_congelado_por_sha256"
 DA_TABELA = "test_a_tabela_de_mutacoes_esta_em_dia"
 COPIAR = ("research/liquor_stx6", "research/programa", "research/proteina_gal3st1", "tests")
@@ -298,13 +302,17 @@ def roda(mutacao):
 
 def roda_antes(base, mutacao):
     """A suíte antiga inteira reprovava? None quando a pergunta não se aplica àquela versão."""
-    if mutacao[1] == TESTE or mutacao[0] == SELADO or "redação." in (mutacao[3] or ""):
+    guarda, arquivo, de, para = mutacao
+    if arquivo == TESTE:
         return None
+    for hoje, antes in NA_EPOCA:
+        para = para and para.replace(hoje, antes)
     with tempfile.TemporaryDirectory() as tmp:
         pasta = _copia(base, tmp)
-        if not _planta(pasta, mutacao):
+        if not _planta(pasta, (guarda, arquivo, de, para)):
             return None
-        return _pytest(pasta, TESTE, "--deselect", f"{TESTE}::{SELADO}")
+        sem_selo = [] if guarda == SELADO else ["--deselect", f"{TESTE}::{SELADO}"]
+        return _pytest(pasta, TESTE, *sem_selo)
 
 
 def sem_erro_passa():
@@ -320,8 +328,17 @@ def linhas_da_lista(reprovou):
             for (g, arq, de, para), r in zip(MUTACOES, reprovou)]
 
 
-def tabela(linhas, antes):
-    """O `MUTACOES.md` inteiro, a partir dos dois artefatos."""
+def _identidade(m):
+    return m["guarda"], m["arquivo"], m["de"], m["para"]
+
+
+def tabela(linhas, medidas_antes):
+    """O `MUTACOES.md` inteiro, a partir dos dois artefatos, casados pela identidade."""
+    por_identidade = {_identidade(m): m["reprovava"] for m in medidas_antes}
+    faltam = [m["guarda"] for m in linhas if _identidade(m) not in por_identidade]
+    if faltam or len(por_identidade) != len(linhas):
+        raise AssertionError(f"a coluna 'antes' é de outra lista; rode --antes ({faltam[:3]})")
+    antes = [por_identidade[_identidade(m)] for m in linhas]
     def celula(x):
         x = " ".join(x.replace("|", "¦").replace("`", "").split())
         return x if len(x) <= 110 else x[:107] + "..."
@@ -332,7 +349,7 @@ def tabela(linhas, antes):
         "Gerado por `scripts/mutacoes.py --grava`; não edite à mão. Cada linha é um erro plausível,",
         "plantado sozinho numa cópia do repositório. **Agora** roda só o guarda da linha. **Antes** é a",
         f"suíte inteira do braço no commit `{ANTES}`, menos o guarda do sha256 do plano; \"não se aplica\"",
-        "quer dizer que o trecho, ou o guarda, ainda não existia lá.", "",
+        "quer dizer que o trecho não existia lá, ou que o erro é plantado no próprio arquivo de teste.", "",
         f"**{sum(m['reprovou'] for m in linhas)} de {len(linhas)} reprovam agora**, em "
         f"{len({m['guarda'] for m in linhas})} guardas. Antes, {passavam} das "
         f"{sum(a is not None for a in antes)} aplicáveis passavam despercebidas.", "",
@@ -356,7 +373,9 @@ def main(argumentos):
         if argumentos[:1] == ["--antes"]:
             base = Path(argumentos[1]).resolve()
             antes = list(grupo.map(lambda m: roda_antes(base, m), MUTACOES))
-            _grava("mutacoes_antes.json", antes)
+            _grava("mutacoes_antes.json", [
+                {k: v for k, v in linha.items() if k != "reprovou"} | {"reprovava": a}
+                for linha, a in zip(linhas_da_lista(antes), antes)])
             print(f"{sum(a is False for a in antes)} passavam, {sum(a is True for a in antes)} "
                   f"reprovavam, {sum(a is None for a in antes)} não se aplicam")
             return

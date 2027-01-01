@@ -1592,7 +1592,13 @@ def test_a_tabela_de_mutacoes_esta_em_dia():
     # Este guarda não pode estar na própria tabela; as mutações dele ficam aqui.
     furada = [dict(m) for m in linhas]
     furada[3]["reprovou"] = False
-    for caso in ((furada, antes, md), (linhas[1:], antes, md),
+    trocada = [dict(m) for m in antes]                     # erro 80: posição não é identidade
+    a = next(i for i, m in enumerate(trocada) if m["reprovava"] is False)
+    b = next(i for i, m in enumerate(trocada) if m["reprovava"] is True)
+    trocada[a]["reprovava"], trocada[b]["reprovava"] = True, False
+    assert mu.tabela(linhas, antes[::-1]) == md, "a ordem do arquivo não pode importar"
+    for caso in ((furada, antes, md), (linhas[1:], antes, md), (linhas, trocada, md),
+                 (linhas, antes[1:], md),
                  (linhas, antes, md.replace("**passava**", "reprovava", 1))):
         with pytest.raises(AssertionError):
             _confere_tabela_de_mutacoes(mu, *caso)

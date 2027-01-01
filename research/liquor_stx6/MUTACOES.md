@@ -3,9 +3,9 @@
 Gerado por `scripts/mutacoes.py --grava`; não edite à mão. Cada linha é um erro plausível,
 plantado sozinho numa cópia do repositório. **Agora** roda só o guarda da linha. **Antes** é a
 suíte inteira do braço no commit `d3bccf7`, menos o guarda do sha256 do plano; "não se aplica"
-quer dizer que o trecho, ou o guarda, ainda não existia lá.
+quer dizer que o trecho não existia lá, ou que o erro é plantado no próprio arquivo de teste.
 
-**83 de 83 reprovam agora**, em 45 guardas. Antes, 24 das 68 aplicáveis passavam despercebidas.
+**87 de 87 reprovam agora**, em 45 guardas. Antes, 26 das 73 aplicáveis passavam despercebidas.
 
 O que a tabela não prova: que não exista um erro em que ninguém pensou. Ela foi escrita por quem
 escreveu os consertos.
@@ -23,13 +23,15 @@ escreveu os consertos.
 | `os_exemplos_numericos_da_prosa_sao_recalculados` | `PRE_REGISTRO.md` | dá −8,35 < 2,50 | dá −8,53 < 2,50 | reprovava | reprova |
 | `a_aritmetica_escrita_no_plano_fecha_em_dois_passos` | `PRE_REGISTRO.md` | **797 linhas + 31 fatias extras = 828 ensaios** | **770 linhas + 31 fatias extras = 828 ensaios** | reprovava | reprova |
 | `os_confundidores_declarados_entram_no_plano` | `PRE_REGISTRO.md` | mediana 1,1 mês no MM(V)1 contra 8,0 no MV2K | mediana 8,0 meses no MM(V)1 contra 1,1 no MV2K | reprovava | reprova |
-| `o_plano_esta_congelado_por_sha256` | `PRE_REGISTRO.md` | Regra dura: | Regra dura: | não se aplica | reprova |
+| `o_plano_esta_congelado_por_sha256` | `PRE_REGISTRO.md` | Regra dura: | Regra dura: | reprovava | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `ARTE_PREVIA.md` | vira controle de especificidade pré-declarado. Nenhum valor dela foi lido. | vira controle de especificidade pré-declarado. Nenhuma célula de log2FC, beta, P ou Q foi lida. | não se aplica | reprova |
 | `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `PRE_REGISTRO.md` | 5'-NT e AARSD1**, na comparação | e 5'-NT**, na comparação | não se aplica | reprova |
+| `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `CONGELAMENTO.md` | Foram lidas também, de propósito, as colunas de identificação das 80 proteínas candidatas do MOESM7, | Foi lida também a estrutura do MOESM7, | não se aplica | reprova |
+| `a_exposicao_parcial_esta_declarada_em_todas_as_copias` | `CONGELAMENTO.md` | prova só a sequência do que foi **versionado** | prova que o plano é anterior à **análise** | não se aplica | reprova |
 | `as_duas_copias_concordam_sobre_o_artefato` | `PRE_REGISTRO.md` | **Li, mas não está no artefato:** | **Li, e está no artefato:** | **passava** | reprova |
 | `as_duas_copias_concordam_sobre_o_artefato` | `CONGELAMENTO.md` | si não está no artefato** | si está no artefato** | reprovava | reprova |
-| `o_plano_nao_declara_o_proprio_numero_de_redacao` | `PRE_REGISTRO.md` | Rótulo: **extensão**. | Rótulo: **extensão**. Esta é a décima terceira redação. | não se aplica | reprova |
-| `o_plano_nao_declara_o_proprio_numero_de_redacao` | `PRE_REGISTRO.md` | Rótulo: **extensão**. | Rótulo: **extensão**. Vale a 13ª redação. | não se aplica | reprova |
+| `o_plano_nao_declara_o_proprio_numero_de_redacao` | `PRE_REGISTRO.md` | Rótulo: **extensão**. | Rótulo: **extensão**. Esta é a décima terceira redação. | reprovava | reprova |
+| `o_plano_nao_declara_o_proprio_numero_de_redacao` | `PRE_REGISTRO.md` | Rótulo: **extensão**. | Rótulo: **extensão**. Vale a 13ª redação. | **passava** | reprova |
 | `os_grupos_sao_os_publicados` | `poder.py` | "MV2K": 42, "CTRL" | "MV2K": 41, "CTRL" | reprovava | reprova |
 | `os_grupos_sao_os_publicados` | `PRE_REGISTRO.md` | **126 casos** e **42 controles** | **128 casos** e **40 controles** | reprovava | reprova |
 | `o_mde_bate_com_a_t_nao_central_do_scipy` | `poder.py` | COVARIAVEIS = 3 | COVARIAVEIS = 0 | reprovava | reprova |
@@ -51,6 +53,8 @@ escreveu os consertos.
 | `nenhuma_copia_ensina_o_tost_sem_valor_absoluto` | `poder.py` | equivalência passa a ser abs(t_obs) + t_crit < limiar_tost | equivalência passa a ser abs(t_obs + t_crit) < limiar_tost | **passava** | reprova |
 | `nenhuma_copia_ensina_o_tost_sem_valor_absoluto` | `PRE_REGISTRO.md` | inferior: (t_obs - t_crit) · fator > -limiar · fator | inferior: (t_obs - t_crit) · fator < -limiar · fator | **passava** | reprova |
 | `nenhuma_copia_ensina_o_tost_sem_valor_absoluto` | `PRE_REGISTRO.md` | ¦ \¦t_obs\¦ + t_crit < 2,4968 | ¦ \¦t_obs\¦ + t_crit < 2,9468 | reprovava | reprova |
+| `nenhuma_copia_ensina_o_tost_sem_valor_absoluto` | `poder.py` | equivalência passa a ser abs(t_obs) + t_crit < limiar_tost | equivalência é (t_obs + t_crit < limiar_tost) or (t_obs - t_crit > -limiar_tost) | reprovava | reprova |
+| `nenhuma_copia_ensina_o_tost_sem_valor_absoluto` | `PRE_REGISTRO.md` | OU (t_obs − t_crit) | E (t_obs − t_crit) | **passava** | reprova |
 | `a_regra_de_equivalencia_tem_as_duas_caudas` | `poder.py` | return bool(abs(t_obs) + tc < | return bool(t_obs + tc < | reprovava | reprova |
 | `o_veredito_de_equivalencia_e_invariante_ao_fator_desconhecido` | `poder.py` | "limiar_invariante": round(limiar_tost(ALFA_PRIMARIO, 1, | "limiar_invariante": round(limiar_tost(ALFA_PRIMARIO, 2, | reprovava | reprova |
 | `o_veredito_de_equivalencia_e_invariante_ao_fator_desconhecido` | `poder.py` | return mde(n1, n2, ALFA_PRIMARIO, 1, r2g=r2g) | return mde(n1, n2, ALFA_PRIMARIO, 1) | reprovava | reprova |

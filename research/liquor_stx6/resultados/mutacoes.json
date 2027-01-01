@@ -98,6 +98,20 @@
   "reprovou": true
  },
  {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/liquor_stx6/CONGELAMENTO.md",
+  "de": "Foram lidas também, de propósito, as colunas de identificação das 80 proteínas\ncandidatas do MOESM7,",
+  "para": "Foi lida também a estrutura do MOESM7,",
+  "reprovou": true
+ },
+ {
+  "guarda": "test_a_exposicao_parcial_esta_declarada_em_todas_as_copias",
+  "arquivo": "research/liquor_stx6/CONGELAMENTO.md",
+  "de": "prova só a sequência do que foi **versionado**",
+  "para": "prova que o plano é anterior à **análise**",
+  "reprovou": true
+ },
+ {
   "guarda": "test_as_duas_copias_concordam_sobre_o_artefato",
   "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
   "de": "**Li, mas não está no artefato:**",
@@ -270,6 +284,20 @@
   "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
   "de": "| `\\|t_obs\\| + t_crit < 2,4968`",
   "para": "| `\\|t_obs\\| + t_crit < 2,9468`",
+  "reprovou": true
+ },
+ {
+  "guarda": "test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto",
+  "arquivo": "research/liquor_stx6/scripts/poder.py",
+  "de": "equivalência passa a ser `abs(t_obs) + t_crit < limiar_tost`",
+  "para": "equivalência é `(t_obs + t_crit < limiar_tost) or (t_obs - t_crit > -limiar_tost)`",
+  "reprovou": true
+ },
+ {
+  "guarda": "test_nenhuma_copia_ensina_o_tost_sem_valor_absoluto",
+  "arquivo": "research/liquor_stx6/PRE_REGISTRO.md",
+  "de": "  OU\n(t_obs − t_crit)",
+  "para": "  E\n(t_obs − t_crit)",
   "reprovou": true
  },
  {
