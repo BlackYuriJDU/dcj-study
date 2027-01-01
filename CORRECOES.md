@@ -910,6 +910,12 @@ Dizia que a cegueira estava "intacta" e que "nenhum `.xlsx` de desfecho" tinha s
 já declarava a leitura das 80 proteínas do MOESM7, e o erro 54 mostrou que o MOESM4, a tabela de desfecho,
 também foi aberto. O §2 repete agora o limite exato, e o guarda do erro 54 passa a cobrir o arquivo.
 
+### 75. (E4) "Não é unidade válida" era falso
+
+A `ESCADA.md` dizia que o desvio-padrão "não é unidade válida de uma grandeza cuja média menos um desvio
+encosta no zero". Uma exponencial tem exatamente essa propriedade e um desvio-padrão perfeitamente válido. A
+conclusão (não ancorar a escala num DP só) fica, com o argumento que a sustenta: o DP varia entre coortes.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

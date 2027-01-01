@@ -92,9 +92,8 @@ agregada é assimétrica à direita — mediana 7,0 contra média 11,6, assimetr
 36,5% acima da média, **média − 1 DP ≈ 0,0 mês**.
 
 **Consequência para o PR E:** a conversão DP → meses **não pode** ser ancorada no desvio-padrão
-da literatura, por dois motivos independentes: o DP não é um número só (fator de 7–8 conforme a
-coorte escolhida), e não é unidade válida de uma grandeza cuja média menos um desvio encosta no
-zero. Se o PR E quiser efeito em tempo clínico, terá de ser em **escala de tempo log** ou em
+da literatura, porque o DP não é um número só: varia por um fator de 7–8 conforme a coorte
+escolhida. Se o PR E quiser efeito em tempo clínico, terá de ser em **escala de tempo log** ou em
 **razão de medianas declarada por coorte**.
 
 Coerente com a conclusão dos próprios autores (*"limited in ability to inform pivotal trial
