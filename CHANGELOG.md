@@ -11,6 +11,70 @@
 
 ---
 
+## 2026-12-31 — Programa de pesquisa, e o revisor automático na main
+
+- `research/programa/`: ordem de trabalho do que vem depois da camada de proteína. Três camadas
+  imediatas (sintaxina-6 no líquor de pacientes, replicação do pQTL em amostras maiores, a
+  discordância célula-animal) e três subidas de meses (dossiê de alvo da sintaxina-6, julgamento do
+  eixo sulfatídeo, atlas aberto da história natural da sCJD com simulador de ensaio). **Não é
+  pré-registro:** cada braço ainda congela e publica o seu plano antes de ler o dado.
+- `research/programa/ARTE_PREVIA.md`: o portão de arte prévia que o programa exige, **rodado antes do
+  merge**, com o que foi buscado, em que índice, o que foi lido em texto completo, as citações literais
+  e o estado de cegueira braço a braço. Ele corrigiu cinco afirmações deste PR (`CORRECOES.md`).
+- **Segunda passada do portão, com outras redações e outro índice** (`ARTE_PREVIA.md` §5): achou um
+  segundo camundongo de sintaxina-6 (Hill e col. 2026, Acta Neuropathol 151:44,
+  doi:10.1007/s00401-026-03009-2), em que a mesma deleção **muda** o curso de uma tauopatia, o que dá
+  escopo à frase "age na instalação, não no curso"; o primeiro GWAS de sCJD em população chinesa (A R e
+  col. 2026, doi:10.1002/alz.71999), que reporta p = 0,58 nos nossos dois loci; um preprint com
+  randomização mendeliana de STX6 para sCJD a partir de líquor (doi:10.64898/2026.02.12.26345733, **só
+  o resumo**); e a S11 Fig de Hummerich 2024, uma grade de poder que existe mas nunca foi apontada para
+  STX6 nem GAL3ST1.
+- **Camada D, com a conta pronta:** os `p = 0,58` do GWAS chinês **não são falha de replicação**. Com
+  143 casos e 301 controles, no limiar de replicação de um locus declarado de antemão (α 0,05), a
+  coorte veria com 80% de poder apenas OR ≥ 1,50 (STX6) e ≥ 1,54 (GAL3ST1); contra os efeitos europeus
+  de 1,16 e 1,18 o poder é de 18% e 19%. Controle positivo: a mesma rotina reproduz o MDE de
+  descoberta que o próprio artigo publica (2,469 contra 2,40, erro de 2,9%).
+- **INV da Camada A rodado antes de congelar o plano:** os anexos de Bentivenga 2026 trazem as 797
+  proteínas em todas as 7 comparações (5.579 linhas), nada filtrado por FDR, com log2FC bruto e beta
+  ajustado por idade e sexo. A sintaxina-6 está num painel só, então o caveat da réplica não se aplica
+  a ela, e o painel traz a **sintaxina-16** como controle de especificidade da mesma família SNARE.
+  Nenhuma célula de log2FC, beta, P ou Q foi lida.
+- **Revisão fria independente deste PR**, por subagente sem o contexto do trabalho e com a tarefa de
+  refutar as seis alegações de manchete: confirmou quatro, refutou parcialmente uma e qualificou outra.
+  Os oito erros que ela achou estão corrigidos no mesmo PR (`CORRECOES.md`), inclusive um referente
+  invertido na ponte de escala (apagar o gene dá OR 0,33, não 3,0), uma citação errada no `FONTES.tsv`
+  e quatro testes que passavam com o número errado.
+- **Peça nova encontrada na literatura:** Mammana 2025 — citação convencional Bentivenga 2026,
+  doi:10.1186/s40478-025-02168-9 — mediu 797 proteínas no líquor de 126 pacientes de sCJD e 42
+  controles, e a sintaxina-6 está no painel. Só a presença foi conferida, e por **fonte independente
+  que não mede sCJD** (Mravinacová 2020, doi:10.3390/ijms21249425); a busca literal por `STX6`,
+  `Syntaxin` e `syntaxin` no texto completo não retorna nada. Nenhum valor dela foi lido e nenhum anexo
+  `.xlsx` foi aberto, para o plano poder ser publicado antes.
+- **Resultado de reprodução, já nesta entrada:** refazendo a tabela 1 de Hill 2025
+  (doi:10.1007/s00401-025-02946-8) por **oito rotas**, a taxa de ataque agregada é 27/51 em Stx6+/+
+  contra 19/56 em Stx6-/-, razão de chances de Mantel-Haenszel 3,0, e o p do genótipo **vai de 0,042 a
+  0,085** conforme o método, sempre na mesma direção. A OR de 2,19 que o artigo mostra na linha
+  "Combined" é a **bruta**, sem ajuste por dose, enquanto o P = 0,0500 dele vem de uma logística com
+  genótipo e dose; ajustar por dose afasta a estimativa do nulo e alarga o intervalo até incluir 1
+  (0,996 a 9,009). O intervalo publicado não se reproduz por Wald, perfil nem exato condicional, e o
+  artigo não declara o método: fica como não reproduzido. No mesmo artigo, o tempo de incubação não
+  muda (139 dias contra 140,5), que é o lado animal da predição da subida 1, com estimativa. Não entra
+  no `FINDINGS.md`: é insumo de plano, não achado do projeto.
+- **GWAS de duração e idade de início da sCJD (GCST90435377 e GCST90435378)** só tinham sido usados
+  no agregado do genoma, em `research/inflacao_gwas_rota2/`. Os nossos loci nunca foram olhados neles
+  **por nós** — mas Hummerich 2024, que depositou os arquivos, já diz em texto que STX6 e GAL3ST1 não
+  modificam os fenótipos clínicos, sem estimativa, intervalo, MDE ou equivalência. A subida 1 passa a
+  medir esse limite em vez de reivindicar ineditismo (`CORRECOES.md`, 31/12/2026).
+- **Acesso externo conferido na fonte, não suposto:** Fenland no Synapse exige conta e autoassinatura
+  (sem certificação nem perfil validado), o arquivo da sintaxina-6 do UK Biobank PPP não tem restrição
+  nenhuma, e o deCODE é aceite de termos na página, com o servidor de download em manutenção anunciada
+  até 2027-01-04.
+- PR #104 mergeado: revisor automático de PR. **Precisa do segredo `OPENCODE_API_KEY`**, senão falha
+  em todo PR novo.
+- Aceite: `python -m pytest tests/test_programa.py -q` e `python3 -I research/programa/scripts/poder.py`.
+  As oito rotas do camundongo saem do script só com a biblioteca padrão e são reconferidas no teste por
+  `statsmodels` e `scipy` (segunda rota).
+
 ## 2026-12-29 — Camada de proteína dos três loci: sintaxina-6 no líquor colocaliza, GAL3ST1 fica indeciso
 
 - `research/proteina_gal3st1/`: braço novo, com `PRE_REGISTRO.md` congelado por sha256 e commitado antes de ler qualquer dado de locus (commit `63d0590`), mas só publicado no mesmo push dos resultados. Colocalização do risco de sCJD com o nível medido da proteína do próprio gene, em oito arquivos públicos de sumário completo (líquor e soro de GAL3ST1, STX6 e PRNP, mais plasma afro-americano e soro de Shetland para GAL3ST1).
