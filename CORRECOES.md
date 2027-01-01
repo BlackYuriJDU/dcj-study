@@ -937,6 +937,13 @@ Conferia que as duas caudas estavam escritas, mas não se por "e" ou por "ou":
 O guarda anterior pegava essa grafia, então foi um furo que eu abri ao fechar outro. Achado pelo CodeRabbit.
 Agora equivalência exige conjunção e exclusão exige disjunção.
 
+### 79. O resumo do congelamento ainda declarava de menos
+
+O `CONGELAMENTO.md` dizia que, fora as 12 células, "o resto do que foi lido é estrutura", omitindo a lista de
+candidatas do MOESM7, que o próprio plano chama de informação derivada dos resultados. E dizia que a ordem
+dos commits "prova que o plano é anterior à análise": ela prova só a ordem do que foi versionado. Achado
+pelo CodeRabbit.
+
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 
 O revisor de três modelos não revisou as redações 10 e 11 — cota do Go em 82%, declarado no próprio

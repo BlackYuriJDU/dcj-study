@@ -4,8 +4,10 @@ O `PRE_REGISTRO.md` desta pasta foi congelado **antes** de o desfecho da sintaxi
 da distribuição do painel ser lido, e **depois** de 12 células de desfecho de três outras proteínas
 (4E-BP1, 5'-NT e AARSD1, em `CJD vs CTRL`) terem sido impressas por acidente em 31/12/2026: a
 exposição é **parcial e declarada** no §2 do plano. As doze primeiras redações não a declaravam (erro
-54 do `CORRECOES.md`). O resto do que foi lido é estrutura, e está em `resultados/estrutura.json`: abas, cabeçalho,
-rodapé, contagem de linhas por comparação, o selo do conjunto de ensaios de cada comparação, os
+54 do `CORRECOES.md`). Foram lidas também, de propósito, as colunas de identificação das 80 proteínas
+candidatas do MOESM7, e com elas que a sintaxina-6 **não está** nessa lista: é informação derivada dos
+resultados, não estrutura. O resto do que foi lido é estrutura, e está em `resultados/estrutura.json`:
+abas, cabeçalho, rodapé, contagem de linhas por comparação, o selo do conjunto de ensaios de cada comparação, os
 ensaios por painel e o metadado de plataforma das proteínas declaradas. **A lista dos 797 ensaios em
 si não está no artefato** — dela fica o selo, e é por ele que se confere. O §2 do `PRE_REGISTRO.md`
 diz o mesmo; se as duas cópias divergirem, `test_as_duas_copias_concordam_sobre_o_artefato` falha.
@@ -16,10 +18,11 @@ sha256  6e0090ea31f3f4ba4e08e071409ae63bdd7bfe41e0034edaa8b69d5f7b11b131  PRE_RE
 
 Qualquer desvio posterior vai para `EMENDAS.md`, datado, dizendo o que eu já sabia na hora.
 
-A ordem dos commits prova que o plano é anterior à **análise**: as ferramentas e o INV entraram
-primeiro (`5c42c73`), o plano em seguida (`5c5d2a8`), e só depois de ele estar na `main` a tabela pode
-ser lida. Ela **não** prova que nada foi visto antes: as 12 células saíram num script que nunca entrou
-num commit, e só o registro da sessão mostrou.
+A ordem dos commits prova só a sequência do que foi **versionado**: as ferramentas e o INV entraram
+primeiro (`5c42c73`), o plano em seguida (`5c5d2a8`), e a análise só pode entrar depois de ele estar na
+`main`. Ela **não** prova o que foi ou não foi visto ou rodado fora dos commits: as 12 células saíram num
+script que nunca foi versionado, e só o registro da sessão mostrou. Essa auditoria não alcançou o registro
+interno de um subagente (§2 do plano).
 
 ## Esta é a décima terceira redação
 

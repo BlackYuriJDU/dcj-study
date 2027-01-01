@@ -78,6 +78,11 @@ MUTACOES = [
      "vira controle de especificidade pré-declarado. Nenhuma célula de log2FC, beta, P ou Q foi lida."),
     ("test_a_exposicao_parcial_esta_declarada_em_todas_as_copias", PLANO,
      "5'-NT e AARSD1**, na comparação", "e 5'-NT**, na comparação"),
+    ("test_a_exposicao_parcial_esta_declarada_em_todas_as_copias", SELO,
+     "Foram lidas também, de propósito, as colunas de identificação das 80 proteínas\ncandidatas do "
+     "MOESM7,", "Foi lida também a estrutura do MOESM7,"),
+    ("test_a_exposicao_parcial_esta_declarada_em_todas_as_copias", SELO,
+     "prova só a sequência do que foi **versionado**", "prova que o plano é anterior à **análise**"),
     ("test_as_duas_copias_concordam_sobre_o_artefato", PLANO,
      "**Li, mas não está no artefato:**", "**Li, e está no artefato:**"),
     ("test_as_duas_copias_concordam_sobre_o_artefato", SELO,

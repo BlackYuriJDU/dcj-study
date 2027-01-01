@@ -334,6 +334,11 @@ def test_a_exposicao_parcial_esta_declarada_em_todas_as_copias():
     selo = " ".join((A / "CONGELAMENTO.md").read_text(encoding="utf-8").split())
     assert ("e **depois** de 12 células de desfecho de três outras proteínas (4E-BP1, 5'-NT e "
             "AARSD1, em `CJD vs CTRL`) terem sido impressas por acidente") in selo
+    # Erro 79: a outra exposição sumia deste resumo, que chamava o resto de "estrutura".
+    assert ("as colunas de identificação das 80 proteínas candidatas do MOESM7, e com elas que a "
+            "sintaxina-6 **não está** nessa lista") in selo
+    assert "prova só a sequência do que foi **versionado**" in selo
+    assert "prova que o plano é anterior" not in selo
 
 
 def test_a_escada_repete_o_selo_e_nao_traz_medida_sem_codigo():
