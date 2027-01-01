@@ -9,8 +9,13 @@ Guarda que passa com o erro dentro é furo, vai para `CORRECOES.md` e é consert
 Cada entrada: (guarda, arquivo, trecho, troca). Mutação em `poder.py` regera o
 `poder.json` antes do teste: sem isso a fixture acusaria o JSON velho, e não o guarda.
 
-Uso: .venv/bin/python -I research/liquor_stx6/scripts/mutacoes.py [saida.json] [filtro]
-Sem saída, só imprime. Leva cerca de um minuto em quatro processos.
+Uso, na raiz do repositório (cerca de um minuto, em quatro processos):
+    .venv/bin/python -I research/liquor_stx6/scripts/mutacoes.py            # só imprime
+    .venv/bin/python -I research/liquor_stx6/scripts/mutacoes.py --grava    # e regrava a tabela
+    .venv/bin/python -I research/liquor_stx6/scripts/mutacoes.py --antes DIR
+
+`--antes` mede a mesma lista contra a suíte INTEIRA do braço num checkout anterior (DIR), sem
+o guarda do sha256, que qualquer edição do plano dispara. É de lá que vem a coluna "antes".
 """
 
 import json
@@ -32,7 +37,11 @@ VARREDURA = "research/liquor_stx6/scripts/numeros_sem_origem.py"
 ARTEFATO = "research/liquor_stx6/resultados/estrutura.json"
 FONTES = "research/liquor_stx6/dados/FONTES.tsv"
 ARTE = "research/programa/ARTE_PREVIA.md"
-RESUMO = "research/proteina_gal3st1/resultados/resumo.json"
+ESCADA = "research/programa/ESCADA.md"
+ANTES = "d3bccf7"     # o último commit antes da sessão que escreveu esta lista
+SAIDA = RAIZ / "research" / "liquor_stx6" / "resultados"
+SELADO = "test_o_plano_esta_congelado_por_sha256"
+DA_TABELA = "test_a_tabela_de_mutacoes_esta_em_dia"
 COPIAR = ("research/liquor_stx6", "research/programa", "research/proteina_gal3st1", "tests")
 
 MUTACOES = [
@@ -218,6 +227,11 @@ MUTACOES = [
      '**Não** autoriza "o efeito é menor que 0,445 DP"', 'Autoriza também "o efeito é menor que 0,445 DP"'),
     ("test_as_fontes_tem_sha256_e_nada_grande_versionado", FONTES,
      "anexo3_painel\t40478_2025_2168_MOESM3_ESM.xlsx", "anexo3_painel\t40478_2025_2168_MOESM4_ESM.xlsx"),
+    ("test_a_escada_repete_o_selo_e_nao_traz_medida_sem_codigo", ESCADA, "`6e0090ea31f3", "`e5e5992bcdbb"),
+    ("test_a_escada_repete_o_selo_e_nao_traz_medida_sem_codigo", ESCADA,
+     "pareceu variar várias vezes\nde uma coorte para outra", "varia 8,1 vezes\nde uma coorte para outra"),
+    ("test_a_exposicao_parcial_esta_declarada_em_todas_as_copias", ESCADA,
+     "**Cegueira da Camada A: parcial, com exposição declarada.**", "**Cegueira**: intacta."),
 ]
 
 
@@ -230,46 +244,126 @@ def _troca_selo(pasta):
     p.write_text(json.dumps(d, ensure_ascii=False), encoding="utf-8")
 
 
-def roda(mutacao):
-    nome, arquivo, de, para = mutacao
-    with tempfile.TemporaryDirectory() as tmp:
-        pasta = Path(tmp)
-        for origem in COPIAR:
-            shutil.copytree(RAIZ / origem, pasta / origem,
-                            ignore=shutil.ignore_patterns("__pycache__"))
-        if de is None:
-            _troca_selo(pasta)
-        else:
-            alvo = pasta / arquivo
-            texto = alvo.read_text(encoding="utf-8")
-            if texto.count(de) != 1:
-                raise SystemExit(f"{nome}: o trecho aparece {texto.count(de)} vezes em {arquivo}: {de!r}")
-            alvo.write_text(texto.replace(de, para), encoding="utf-8")
-        if arquivo == PODER:
-            subprocess.run([sys.executable, "-I", str(pasta / PODER)], check=True, capture_output=True)
-        r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider",
-                            f"{TESTE}::{nome}"], cwd=pasta, capture_output=True, text=True)
+def _pytest(pasta, *alvo):
+    r = subprocess.run([sys.executable, "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider",
+                        *alvo], cwd=pasta, capture_output=True, text=True)
     if r.returncode not in (0, 1) or not re.search(r"\d+ (passed|failed)", r.stdout):
-        raise SystemExit(f"{nome}: o pytest não rodou\n{r.stdout[-800:]}{r.stderr[-400:]}")
-    return {"guarda": nome, "arquivo": ARTEFATO if de is None else arquivo,
-            "de": de or "o selo de CJD vs CTRL", "para": para or "outro selo, mesma contagem",
-            "reprovou": r.returncode == 1}
+        raise SystemExit(f"{alvo}: o pytest não rodou\n{r.stdout[-800:]}{r.stderr[-400:]}")
+    return r.returncode == 1
 
 
-def main(destino=None, filtro=""):
-    escolhidas = [m for m in MUTACOES if filtro in m[0]]
+def _copia(base, tmp):
+    for origem in COPIAR:
+        shutil.copytree(base / origem, Path(tmp) / origem,
+                        ignore=shutil.ignore_patterns("__pycache__"))
+    for solto in ("CORRECOES.md", "CHANGELOG.md"):
+        shutil.copy(base / solto, Path(tmp) / solto)
+    return Path(tmp)
+
+
+def _planta(pasta, mutacao):
+    """Aplica o erro; devolve False se o trecho não existe, uma vez só, nesta versão."""
+    _, arquivo, de, para = mutacao
+    if de is None:
+        _troca_selo(pasta)
+        return True
+    alvo = pasta / arquivo
+    texto = alvo.read_text(encoding="utf-8")
+    if texto.count(de) != 1:
+        return False
+    alvo.write_text(texto.replace(de, para), encoding="utf-8")
+    if arquivo == PODER:
+        subprocess.run([sys.executable, "-I", str(alvo)], check=True, capture_output=True)
+    return True
+
+
+def roda(mutacao):
+    """O guarda desta mutação reprova? (versão atual)"""
+    with tempfile.TemporaryDirectory() as tmp:
+        pasta = _copia(RAIZ, tmp)
+        if not _planta(pasta, mutacao):
+            raise SystemExit(f"{mutacao[0]}: o trecho não aparece uma vez só: {mutacao[2]!r}")
+        return _pytest(pasta, f"{TESTE}::{mutacao[0]}")
+
+
+def roda_antes(base, mutacao):
+    """A suíte antiga inteira reprovava? None quando a pergunta não se aplica àquela versão."""
+    if mutacao[1] == TESTE or mutacao[0] == SELADO or "redação." in (mutacao[3] or ""):
+        return None
+    with tempfile.TemporaryDirectory() as tmp:
+        pasta = _copia(base, tmp)
+        if not _planta(pasta, mutacao):
+            return None
+        return _pytest(pasta, TESTE, "--deselect", f"{TESTE}::{SELADO}")
+
+
+def sem_erro_passa():
+    """Controle: sem erro plantado a suíte do braço passa. Sem isto, 'reprovou' não diz nada."""
+    with tempfile.TemporaryDirectory() as tmp:
+        return not _pytest(_copia(RAIZ, tmp), TESTE, "--deselect", f"{TESTE}::{DA_TABELA}")
+
+
+def linhas_da_lista(reprovou):
+    return [{"guarda": g, "arquivo": ARTEFATO if de is None else arq,
+             "de": de or "o selo sha256 de CJD vs CTRL",
+             "para": para or "outro selo, com a contagem ainda em 797", "reprovou": r}
+            for (g, arq, de, para), r in zip(MUTACOES, reprovou)]
+
+
+def tabela(linhas, antes):
+    """O `MUTACOES.md` inteiro, a partir dos dois artefatos."""
+    def celula(x):
+        x = " ".join(x.replace("|", "¦").replace("`", "").split())
+        return x if len(x) <= 110 else x[:107] + "..."
+    rotulo = {True: "reprovava", False: "**passava**", None: "não se aplica"}
+    passavam = sum(a is False for a in antes)
+    saida = [
+        "# Mutações plantadas nos guardas da Camada A", "",
+        "Gerado por `scripts/mutacoes.py --grava`; não edite à mão. Cada linha é um erro plausível,",
+        "plantado sozinho numa cópia do repositório. **Agora** roda só o guarda da linha. **Antes** é a",
+        f"suíte inteira do braço no commit `{ANTES}`, menos o guarda do sha256 do plano; \"não se aplica\"",
+        "quer dizer que o trecho, ou o guarda, ainda não existia lá.", "",
+        f"**{sum(m['reprovou'] for m in linhas)} de {len(linhas)} reprovam agora**, em "
+        f"{len({m['guarda'] for m in linhas})} guardas. Antes, {passavam} das "
+        f"{sum(a is not None for a in antes)} aplicáveis passavam despercebidas.", "",
+        "O que a tabela não prova: que não exista um erro em que ninguém pensou. Ela foi escrita por quem",
+        "escreveu os consertos.", "",
+        "| Guarda | Arquivo | Trecho certo | Erro plantado | Antes | Agora |", "|---|---|---|---|---|---|"]
+    for m, a in zip(linhas, antes, strict=True):
+        saida.append(f"| `{m['guarda'].removeprefix('test_')}` | `{Path(m['arquivo']).name}` | "
+                     f"{celula(m['de'])} | {celula(m['para'])} | {rotulo[a]} | "
+                     f"{'reprova' if m['reprovou'] else '**PASSA**'} |")
+    return "\n".join(saida) + "\n"
+
+
+def _grava(nome, objeto):
+    (SAIDA / nome).write_text(json.dumps(objeto, ensure_ascii=False, indent=1) + "\n",
+                              encoding="utf-8")
+
+
+def main(argumentos):
     with ThreadPoolExecutor(4) as grupo:
-        linhas = list(grupo.map(roda, escolhidas))
+        if argumentos[:1] == ["--antes"]:
+            base = Path(argumentos[1]).resolve()
+            antes = list(grupo.map(lambda m: roda_antes(base, m), MUTACOES))
+            _grava("mutacoes_antes.json", antes)
+            print(f"{sum(a is False for a in antes)} passavam, {sum(a is True for a in antes)} "
+                  f"reprovavam, {sum(a is None for a in antes)} não se aplicam")
+            return
+        controle = grupo.submit(sem_erro_passa)
+        linhas = linhas_da_lista(list(grupo.map(roda, MUTACOES)))
+        if not controle.result():
+            raise SystemExit("a suíte do braço falha sem erro plantado: conserte isso primeiro")
     for linha in linhas:
         if not linha["reprovou"]:
             print(f"FURO  {linha['guarda']}: {' '.join(linha['para'].split())[:90]}")
     print(f"{len(linhas)} mutações, {sum(m['reprovou'] for m in linhas)} reprovadas, "
           f"{len({m['guarda'] for m in linhas})} guardas")
-    if destino:
-        Path(destino).write_text(json.dumps(linhas, ensure_ascii=False, indent=2) + "\n",
-                                 encoding="utf-8")
-    return linhas
+    if argumentos == ["--grava"]:
+        antes = json.loads((SAIDA / "mutacoes_antes.json").read_text(encoding="utf-8"))
+        _grava("mutacoes.json", linhas)
+        (SAIDA.parent / "MUTACOES.md").write_text(tabela(linhas, antes), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main(*(a or None if i == 0 else a for i, a in enumerate(sys.argv[1:3])))
+    main(sys.argv[1:])

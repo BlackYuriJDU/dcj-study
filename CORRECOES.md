@@ -864,7 +864,8 @@ trocado por um limite, o campo trocado e o sinal trocado ficam plantados como mu
 por guarda e roda só o guarda que devia pegá-los. Na primeira rodada, 15 das 67 mutações passaram verdes,
 em 12 guardas (erros 59 a 70); uma segunda leva de 13, plantada depois dos consertos, achou
 mais nove furos (71 a 73). Nenhum corresponde a um erro que estivesse publicado: são furos de proteção. A tabela
-completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTACOES.md).
+completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTACOES.md), com o que a suíte
+de antes desta sessão deixava passar.
 
 - **59. Lista no artefato** (`test_as_duas_copias_concordam_sobre_o_artefato`). O §2 podia dizer que a
   lista dos 797 **está** no artefato, porque bastava uma frase certa em outro lugar.

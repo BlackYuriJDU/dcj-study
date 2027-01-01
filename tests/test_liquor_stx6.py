@@ -1547,3 +1547,31 @@ def test_os_confundidores_declarados_entram_no_plano():
     for pedaco in ("1,1 mês no MM(V)1 contra 8,0 no MV2K", "KNN (k = 3)",
                    "49 das 92", "invalida leitura causal"):
         assert pedaco in CORRIDO, pedaco
+
+
+def _confere_tabela_de_mutacoes(mu, linhas, antes, md):
+    assert linhas == mu.linhas_da_lista([True] * len(mu.MUTACOES)), (
+        "mutacoes.json não corresponde à lista, ou tem guarda que não reprova")
+    assert md == mu.tabela(linhas, antes), "rode scripts/mutacoes.py --grava"
+    nomes = set(re.findall(r"(?m)^def (test_\w+)", Path(__file__).read_text(encoding="utf-8")))
+    assert {m[0] for m in mu.MUTACOES} == nomes - {mu.DA_TABELA}, "há guarda sem mutação"
+    for _, arquivo, de, _ in mu.MUTACOES:
+        if de is not None:
+            texto = (RAIZ / arquivo).read_text(encoding="utf-8")
+            assert texto.count(de) == 1, f"mutação caduca em {arquivo}: {de!r}"
+
+
+def test_a_tabela_de_mutacoes_esta_em_dia():
+    """Todo guarda deste arquivo tem um erro plantado que o faz reprovar, e a tabela diz isso."""
+    mu = _modulo("mutacoes")
+    linhas, antes = (json.loads((A / "resultados" / n).read_text(encoding="utf-8"))
+                     for n in ("mutacoes.json", "mutacoes_antes.json"))
+    md = (A / "MUTACOES.md").read_text(encoding="utf-8")
+    _confere_tabela_de_mutacoes(mu, linhas, antes, md)
+    # Este guarda não pode estar na própria tabela; as mutações dele ficam aqui.
+    furada = [dict(m) for m in linhas]
+    furada[3]["reprovou"] = False
+    for caso in ((furada, antes, md), (linhas[1:], antes, md),
+                 (linhas, antes, md.replace("**passava**", "reprovava", 1))):
+        with pytest.raises(AssertionError):
+            _confere_tabela_de_mutacoes(mu, *caso)

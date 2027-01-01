@@ -8,8 +8,8 @@ repositório existe para proibir.
 Escrito em 2027-01-01. O `PROGRAMA.md` diz **o que** investigar; este diz **em que ordem, em
 que diretório, com que portão e o que ainda falta**.
 
-> **Antes de confiar em §2, §4 e §9: oito afirmações deste arquivo e do teste estão erradas, e
-> estão listadas com linha exata no §10.** Ficam aqui por escrito em vez de sumirem.
+> **Este arquivo já teve oito erros conhecidos (E1 a E8).** Foram corrigidos no próprio #111; o §10 diz
+> onde cada um está registrado.
 
 ---
 
@@ -64,16 +64,17 @@ merge do próprio #111: **se você o lê na `main`, o plano está publicado e o 
 1. **PR A (#110) fundido**: portão de arte prévia. Achou que Hummerich 2024 já publica como
    negativo narrativo a predição central da Subida 1 — o braço virou *quantificar um negativo
    publicado*, não *olhar onde ninguém olhou*. Registrado em `CORRECOES.md`.
-2. **PR B (#111) levado da 1ª à 12ª redação**, com **53 erros registrados** em `CORRECOES.md`.
+2. **PR B (#111) levado da 1ª à 12ª redação**, com 53 erros registrados em `CORRECOES.md` até ali. A
+   sessão seguinte, em 01/01/2027, escreveu a redação vigente e registrou os erros do 54 em diante (§10).
    Os materiais: o TOST tinha uma cauda só; a margem de equivalência carregava duas unidades; a
    tabela de poder era **cota superior** e estava descrita como inferior (com `R2g = 0,20` o
    desenho vê 0,445 DP a **71,9%**, não a 80%); a desigualdade de exclusão prova que **uma
    ponta** do IC90 cruza a margem, não que o intervalo inteiro está fora.
-3. **Guarda de prosa declarada** (`PROSA_LIGADA` em `tests/test_liquor_stx6.py`): cada um dos
-   27 decimais da prosa do plano tem origem escrita por extenso. Decimal novo na prosa, ou
-   decimal que some dela, quebra a suíte. Provado por injeção nas duas direções.
-4. **Dataset de história natural medido** (Xu/Sprague/Vallabh/Minikel 2026, clone público
-   `1e187f7`): ver §4.
+3. **Guarda de prosa** em `tests/test_liquor_stx6.py`: todo decimal da prosa do plano tem origem. Os
+   que saem de conta são recalculados (`PROSA_CALCULADA`); os que vêm de fonte externa estão declarados
+   (`PROSA_DECLARADA`). A primeira versão, `PROSA_LIGADA`, só declarava, e tinha duas origens trocadas.
+4. **Dataset de história natural lido** (Xu/Sprague/Vallabh/Minikel 2026, clone público `1e187f7`), mas
+   sem código versionado: ver §4.
 
 ---
 
@@ -106,11 +107,17 @@ cegueira. O dataset vira **insumo**, não produto.
 ## 6. Próximos passos, na ordem, com a dependência explícita
 
 ### Trava dura
-O `PRE_REGISTRO.md` **não está na `main`**. A regra do braço é *plano congelado e publicado
-antes do dado*. Enquanto o #111 não for fundido, abrir qualquer `.xlsx` de desfecho destrói a
-cegueira. **Fundir o #111 é o portão de tudo na Camada A.**
+A regra do braço é *plano congelado e publicado antes do dado*. **Enquanto o `PRE_REGISTRO.md` não
+estiver na `main`, não se abre mais `.xlsx` de desfecho.** Fundir o #111 é o portão de tudo na Camada A;
+confira antes de começar o PR C:
 
-### Passo 0 — fundir o #111 *(autorizado, não executado)*
+```sh
+git fetch origin main && git show origin/main:research/liquor_stx6/PRE_REGISTRO.md | sha256sum
+```
+
+O resultado tem de ser o sha256 do §2. Se o arquivo não existir na `main`, o portão está fechado.
+
+### Passo 0 — fundir o #111
 Convenção do repositório: **merge commit, não squash**.
 
 ### Passo 1 — PR C, execução da Camada A *(horas)*
@@ -154,16 +161,20 @@ UK Biobank PPP `syn51471422` não tem restrição e não foi baixado.
    guardado no ambiente, nunca no repositório).
 2. Cadastrar `VERCEL_DEPLOY_HOOK` em *Settings → Secrets and variables → Actions*. Sem ele o
    CI grava os dados do site mas não remonta a página.
-3. Dizer se a arte prévia do atlas (§4 e §5) entra como PR próprio.
+3. Dizer se a arte prévia do atlas (§5) entra como PR próprio.
 
 ---
 
 ## 8. Dívidas e o que está menos verificado
 
-- **As redações 10, 11 e 12 não passaram pelo revisor de três modelos.** O check `analisar`
-  reportou três vezes "cota do Go (rolling) em 82%". O `success` do check significa que o job
-  rodou, **não** que revisou. É o ponto mais fraco do #111 e vale dizer antes de qualquer merge.
-- O CodeRabbit fechou **neutral** por cota no head atual.
+- **O `success` do check `analisar` significa que o job rodou, não que revisou.** Nas redações 10, 11 e
+  12 ele só reportou "cota do Go (rolling) em 82%". Leia a saída antes de contar como revisão.
+- **Exposição parcial (§2):** quem planejou viu 12 células de outras proteínas. O plano declara; não há
+  como desfazer.
+- **Não auditado:** a transcrição interna do subagente que revisou o PR A, e qualquer sessão anterior a
+  31/12/2026 05:58 UTC.
+- **Os guardas foram testados por mutação** ([`../liquor_stx6/MUTACOES.md`](../liquor_stx6/MUTACOES.md)),
+  com erros escolhidos por quem consertou os guardas. Erro em que ninguém pensou continua possível.
 - A ponte de escala da Subida 1 (PR F) nunca foi verificada ponta a ponta; cada etapa precisa
   imprimir a unidade.
 - `make relatorios*`, `make pdf*` e `make aceite` regravam arquivos versionados: conferir
@@ -182,8 +193,8 @@ make test && make corpus          # nenhum teste pode ser pulado
 make contagem && git status       # se o número de testes mudou
 ```
 
-Portões verdes em 2027-01-01: `make test` 802 passam / nenhum pulado; `make corpus` OK;
-`make contagem` núcleo 719; `pytest tests/test_liquor_stx6.py` 37 passam.
+Os totais de cada rodada ficam na descrição do #111, e não aqui, onde envelheceriam sem teste. Mexeu no
+plano ou num guarda da Camada A: `.venv/bin/python -I research/liquor_stx6/scripts/mutacoes.py --grava`.
 
 Regras que não mudam: sem merge, publicação, contato externo ou gasto sem pedido explícito;
 colocalização não é mediação; nada de causalidade nem clínica; erro achado vai para
@@ -191,84 +202,21 @@ colocalização não é mediação; nada de causalidade nem clínica; erro achad
 
 ---
 
-## 10. Erros conhecidos e não corrigidos, com linha exata
+## 10. Os oito erros E1 a E8, corrigidos
 
-Achados pelo CodeRabbit no commit `9bf3199` e **conferidos por código** em 2027-01-01. Nenhum
-foi corrigido: a sessão foi encerrada antes. A correção de cada um, e a entrada correspondente
-no `CORRECOES.md`, são trabalho da próxima sessão — **este arquivo não substitui o
-`CORRECOES.md`, só impede que os erros se percam até lá.**
+Achados pelo CodeRabbit no commit `9bf3199`, com a suíte inteira verde e os oito dentro. A descrição
+original, com linha exata, está na versão deste arquivo no commit `d3bccf7`. Corrigidos em 01/01/2027:
 
-A suíte estava **verde com todos eles dentro** (803 passando, nenhum pulado). É a demonstração
-da regra da própria skill: teste verde prova que o texto bate com o código, não que o guarda é
-sólido.
-
-### E1 — grave · `tests/test_liquor_stx6.py:491-497`
-
-A normalização do guarda do TOST apaga a diferença entre a regra certa e a errada **antes** de
-qualquer padrão tentar casar:
-
-```
-abs(t_obs + t_crit) < limiar   ->  'abs(t_obs + t_crit < limiar'   (ERRADA)
-abs(t_obs) + t_crit < limiar   ->  'abs(t_obs + t_crit < limiar'   (CERTA)
-```
-
-São a mesma string, então `modulo_da_soma`, `sem_abs` e `invertida` não têm como distingui-las.
-O buraco foi aberto ao remover os parênteses de agrupamento para pegar
-`(t_obs + t_crit) < limiar`: consertou um furo e abriu outro. A prova em oito grafias que
-acompanhou aquele commit não incluía `abs(t_obs + t_crit)`. É o guarda da regra mais importante
-do plano. **Conserto:** preservar os limites de `abs(...)` inteiros ao normalizar, e incluir as
-duas grafias com `abs(` na prova por injeção.
-
-### E2 — `tests/test_liquor_stx6.py:110` e `:113`
-
-As duas pontas do IC90 estão trocadas na `PROSA_LIGADA`. O código diz:
-
-| expressão | vale | declarado como |
+| Erro | O que era | `CORRECOES.md` |
 |---|---|---|
-| `abs((-10 - t_crit) * fator(0))` | **2,0765** | `1,49` |
-| `abs((-10 + t_crit) * fator(0))` | **1,4870** | `2,08` |
+| E1 | o guarda do TOST não distinguia `abs(t_obs + t_crit)` da regra certa | 55 |
+| E2 | as duas pontas do IC90 com a origem trocada | 56 |
+| E3 | este arquivo dizia "cegueira intacta" | 74 |
+| E4 | "não é unidade válida", falso | 75 |
+| E5 | tabela de coortes sem código versionado | 76 |
+| E6 | origem grosseira validava número mais preciso | 57 |
+| E7 | intervalo invertido do braço de proteína passava | 58 |
+| E8 | caminho que só existia num contêiner | 77 |
 
-Na tabela cuja única função é dizer de onde cada número vem. **Conserto:** trocar as duas
-descrições e acrescentar recálculo das duas pontas.
-
-### E3 — `research/programa/ESCADA.md:49`
-
-"Nenhum `.xlsx` de desfecho de Mammana 2025 foi aberto" contradiz o plano que este arquivo
-resume. O `PRE_REGISTRO.md:39-47` **superdeclara** que foram lidas as colunas de identificação
-das 80 proteínas do MOESM7 — *"of most promising biomarker candidates"* — e que disso se soube
-que a sintaxina-6 **não está** na lista; o próprio plano chama isso de informação "derivada dos
-resultados" que "enviesa contra a direção prevista". O resumo apagou a superdeclaração.
-**Conserto:** repetir aqui o limite exato, em vez da frase forte.
-
-### E4 — `research/programa/ESCADA.md:88`
-
-"não é unidade válida de uma grandeza cuja média menos um desvio encosta no zero" é **falso**:
-uma distribuição exponencial tem exatamente essa propriedade e um desvio-padrão perfeitamente
-válido. O argumento que sustenta a conclusão do §4 é o outro — o DP varia 8,1× entre coortes —
-e esse continua de pé. **Conserto:** apagar a alegação de invalidez, manter a de variação.
-
-### E5 — `research/programa/ESCADA.md:78-80`
-
-A tabela das coortes viola o `CLAUDE.md` diretamente: "cada número em texto tem de ser
-recalculado por código e protegido por teste". Os números vieram de scripts que ficaram no
-scratchpad da sessão, que some. **Conserto:** script em `research/fase_da_doenca/scripts/`,
-artefato em `resultados/`, teste comparando a tabela com o artefato — ou marcar a tabela como
-não verificada até lá.
-
-### E6 — `research/liquor_stx6/scripts/numeros_sem_origem.py:110`
-
-A tolerância absoluta de `5e-4` deixa uma origem grosseira validar um número mais preciso.
-Conferido: `varrer("0,4454 DP", {0.445})` devolve **zero órfãos**, embora `0.445` formate para
-`0,4450`. **Conserto:** comparar o valor formatado na precisão capturada, não por distância.
-
-### E7 — `tests/test_liquor_stx6.py:219-222`
-
-As asserções do braço de proteína são só de pertinência (`valor in achatado`,
-`valor.replace(".", ",") in CORRIDO`). Um intervalo invertido — `IC +0,1668 a +0,0759` — contém
-as mesmas quatro strings e passaria. **Conserto:** comparar beta, intervalo **ordenado** e PP.H4
-com os campos nomeados do artefato, e plantar a inversão como mutação que tem de falhar.
-
-### E8 — menor · `research/programa/ESCADA.md:184`
-
-O `cd /home/user/dcj-study` do §9 só funciona neste contêiner. **Conserto:** mandar o leitor
-entrar no próprio checkout.
+Ao corrigi-los apareceram outros: a exposição parcial que o plano negava (54) e quinze furos de guarda
+(59 a 73), achados plantando erros de propósito.
