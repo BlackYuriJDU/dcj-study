@@ -870,6 +870,8 @@ completa está em [`research/liquor_stx6/MUTACOES.md`](research/liquor_stx6/MUTA
 - **60. Número da redação** (`test_o_plano_nao_declara_o_proprio_numero_de_redacao`). "A 13ª redação",
   em algarismo, escapava: só o ordinal por extenso era proibido. Agora o número sai da contagem de linhas
   do `CONGELAMENTO.md`, e o ordinal por extenso tem de concordar com ela.
+- **61. Tabela do MDE** (`test_o_mde_bate_com_a_t_nao_central_do_scipy`). As colunas uni e bilateral do
+  Bonferroni podiam trocar de lugar numa linha. Agora a linha inteira é casada.
 
 ## Quinquagésimo primeiro ao quinquagésimo terceiro erro: a varredura da prosa (01/01/2027)
 

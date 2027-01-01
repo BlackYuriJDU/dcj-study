@@ -371,11 +371,18 @@ def test_o_mde_bate_com_a_t_nao_central_do_scipy(poder):
     assert (primario[0]["n1"], primario[0]["n2"]) == (126, 42)
     assert primario[0]["graus_de_liberdade"] == 126 + 42 - 1 - 3
     # E os números do plano são exatamente os que o script imprimiu.
-    assert f"**{_br(primario[0]['mde_unilateral_0_05'], 3)} DP**" in CORRIDO
-    assert _br(primario[0]["mde_bonferroni_797_bilateral"], 3) in CORRIDO
-    assert _br(primario[0]["mde_bonferroni_797_unilateral"], 3) in CORRIDO
-    subtipo = [L for L in poder["linhas"] if L["n1"] == 42 and L["n2"] == 42][0]
-    assert _br(subtipo["mde_unilateral_0_05"], 3) in CORRIDO
+    # Erro 61: conferir que cada número existe em algum lugar aceitava as colunas do
+    # Bonferroni trocadas numa linha. Agora a linha inteira da tabela tem de casar.
+    subtipo = [L for L in poder["linhas"] if L["n1"] == 42 and L["n2"] == 42]
+    assert len(subtipo) == 6
+    for rotulo, L, enfase in (("**sCJD vs CTRL (primário)**", primario[0], "**"),
+                              ("cada subtipo vs CTRL", subtipo[0], ""),
+                              ("subtipo vs subtipo", subtipo[-1], "")):
+        linha = (f"| {rotulo} | {L['n1']} + {L['n2']} | {L['graus_de_liberdade']} | "
+                 f"{enfase}{_br(L['mde_unilateral_0_05'], 3)} DP{enfase} | "
+                 f"{_br(L['mde_bonferroni_797_unilateral'], 3)} DP | "
+                 f"{_br(L['mde_bonferroni_797_bilateral'], 3)} DP |")
+        assert linha in PLANO, f"a linha do §6 não bate com o recalculado: {linha!r}"
 
 
 def test_o_mde_de_bonferroni_bate_por_simulacao(poder):
