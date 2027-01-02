@@ -155,6 +155,9 @@ def test_cada_desfecho_tem_a_sua_regra_antes_do_dado():
     assert "o intervalo **não cabe**" in CORRIDO
     assert "**Escalas diferentes.**" in CORRIDO
     assert "**Sem o deCODE.**" in CORRIDO
+    assert "**As duas em DP, por transformações diferentes.**" in CORRIDO
+    assert "Quem decide o limite é o da coorte de maior n" in CORRIDO
+    assert "a camada fica em aberto, com os dois intervalos publicados" in CORRIDO
     # sem o deCODE, quem decide é o intervalo do Fenland, e a meia-largura tem de ser a calculada
     saida = json.loads((A / "resultados" / "poder.json").read_text(encoding="utf-8"))
     meia = saida["coortes"]["fenland"]["meia_largura_ic95_dp"]
@@ -167,6 +170,9 @@ def test_o_que_entra_no_coloc_esta_fixado():
     assert "tipo `cc`" in CORRIDO and "tipo `quant`" in CORRIDO
     assert "`estimar_sdY`" in CORRIDO
     assert "beta = z · erro-padrão" in CORRIDO
+    # f da reconstrução: uma regra só, sem ramo que sobre para depois do dado
+    assert "**sempre**, f igual à média" in CORRIDO
+    assert "sem exceção e sem outro caminho" in CORRIDO
     assert "(0,15 · sdY)²" in CORRIDO
     # o que o plano cita da biblioteca tem de existir nela
     lib = (RAIZ / "pipeline" / "lib" / "coloc_abf.py").read_text(encoding="utf-8")

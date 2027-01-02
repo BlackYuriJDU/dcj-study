@@ -107,10 +107,11 @@ recebe pares (beta, erro-padrão) e tira a largura do prior de efeito do tipo do
   entre 0,9 e 1,1, usa-se sdY = 1; fora disso, usa-se a própria estimativa, e o valor vai no
   relatório.
 - **Escalas diferentes:** não há beta da meta, então o par é reconstruído na escala de DP a partir do
-  z: erro-padrão = 1/√(2·f·(1−f)·n), com n somado das coortes da meta e f a frequência do alelo de
-  efeito (se as coortes discordarem em mais de 0,02, usa-se a média ponderada por n, registrada no
-  relatório), e beta = z · erro-padrão. Aí sdY = 1 por construção, e `estimar_sdY` serve só de
-  conferência.
+  z: erro-padrão = 1/√(2·f·(1−f)·n), com n somado das coortes da meta e, **sempre**, f igual à média
+  das frequências do alelo de efeito ponderada por n, sem exceção e sem outro caminho. O relatório
+  traz f de cada coorte e a média, e marca o caso em que elas diferem por mais de 0,02, que é sinal de
+  alelo ou painel trocado e vira emenda. Com isso, beta = z · erro-padrão, sdY = 1 por construção, e
+  `estimar_sdY` serve só de conferência.
 - **Largura do prior:** a do próprio `coloc` para cada tipo, (0,15 · sdY)² no quantitativo, sem
   mudança depois de ver os dados.
 
@@ -146,6 +147,11 @@ Dois casos mudam qual intervalo decide, e nada mais:
   vir do intervalo de uma coorte cuja própria escala seja por DP, dito com o nome dessa coorte. Se
   nenhuma delas estiver em DP, o relatório dá só o estado da colocalização e diz que o limite não foi
   estimado. O estado da colocalização não depende da escala, e sai de todo jeito.
+- **As duas em DP, por transformações diferentes.** Os dois intervalos são relatados, sempre. Quem
+  decide o limite é o da coorte de maior n, que é o deCODE quando ele entra e o Fenland quando não
+  entra; a prioridade é esta, fixada aqui, e não se escolhe depois de ver os dois. Se um couber em
+  ±0,05 DP e o outro não, a camada fica em aberto, com os dois intervalos publicados: coortes que
+  discordam não autorizam a frase do limite.
 - **Sem o deCODE.** O Fenland sozinho vira o primário (§3), e o intervalo que decide é o dele, com
   meia-largura esperada de 0,0291 DP, que ainda cabe em ±0,05. O texto nomeia a coorte: "no Fenland,
   n = 10.708", nunca "na meta".

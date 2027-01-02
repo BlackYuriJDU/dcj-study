@@ -4,7 +4,7 @@ O `PRE_REGISTRO.md` desta pasta foi congelado antes de qualquer arquivo do Fenla
 aberto, e antes de qualquer cálculo nas janelas.
 
 ```
-sha256  a2d0d80ea7d3a0253687404a72511b464ff73947a0e999473b3e398eb7130278  PRE_REGISTRO.md
+sha256  3d3c14824d00a77e287282c113a5499ac3aa075b9ef661c497664904c129adcc  PRE_REGISTRO.md
 ```
 
 Ao contrário do braço anterior, o plano fica **público antes do dado**: este commit entra na `main`
@@ -28,3 +28,10 @@ vale quando as escalas diferem e a meta sai em z, e qual intervalo decide sem o 
 casos agora tem a sua regra e o seu intervalo nomeados. A §6 passou a fixar também o que entra na
 colocalização variante por variante, inclusive como o z vira (beta, erro-padrão) quando as escalas
 diferem, para que essa conversão não seja escolhida depois. Nenhum número da tabela de precisão mudou.
+
+E uma terceira vez, no mesmo dia e pelo mesmo motivo: a revisão apontou que duas escolhas da rodada
+anterior ainda podiam cair depois do dado. A frequência usada na reconstrução do par (beta,
+erro-padrão) só estava definida quando as coortes discordassem em mais de 0,02; agora é sempre a média
+ponderada por n. E quando as duas coortes estiverem em DP por transformações diferentes, o intervalo
+que decide passou a ser o da coorte de maior n, com os dois sempre relatados e a camada em aberto se
+discordarem. Nenhum número da tabela de precisão mudou.
