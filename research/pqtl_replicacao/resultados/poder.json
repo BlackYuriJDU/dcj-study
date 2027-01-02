@@ -1,0 +1,49 @@
+{
+ "freq_alelo": 0.303,
+ "margem_equivalencia_dp": 0.05,
+ "k_5e8": 6.2929,
+ "k_005": 2.8016,
+ "coortes": {
+  "ages": {
+   "nome": "AGES-Reykjavik",
+   "n": 5353,
+   "entra_na_meta_primaria": false,
+   "erro_padrao_dp": 0.02103,
+   "mde_5e8_dp": 0.1323,
+   "mde_005_dp": 0.0589,
+   "meia_largura_ic95_dp": 0.0412,
+   "cabe_na_margem": true
+  },
+  "fenland": {
+   "nome": "Fenland",
+   "n": 10708,
+   "entra_na_meta_primaria": true,
+   "erro_padrao_dp": 0.01487,
+   "mde_5e8_dp": 0.0936,
+   "mde_005_dp": 0.0417,
+   "meia_largura_ic95_dp": 0.0291,
+   "cabe_na_margem": true
+  },
+  "decode": {
+   "nome": "deCODE",
+   "n": 35559,
+   "entra_na_meta_primaria": true,
+   "erro_padrao_dp": 0.00816,
+   "mde_5e8_dp": 0.0513,
+   "mde_005_dp": 0.0229,
+   "meia_largura_ic95_dp": 0.016,
+   "cabe_na_margem": true
+  },
+  "meta_primaria": {
+   "nome": "Fenland + deCODE",
+   "n": 46267,
+   "entra_na_meta_primaria": true,
+   "erro_padrao_dp": 0.00715,
+   "mde_5e8_dp": 0.045,
+   "mde_005_dp": 0.02,
+   "meia_largura_ic95_dp": 0.014,
+   "cabe_na_margem": true
+  }
+ },
+ "se_ages_no_arquivo": 0.0198
+}

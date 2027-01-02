@@ -11,6 +11,26 @@
 
 ---
 
+## 2027-01-02 — Plano da Camada B: replicar o pQTL de GAL3ST1, público antes do dado
+
+- `research/pqtl_replicacao/`: pré-registro da replicação do pQTL de GAL3ST1 no Fenland
+  (n = 10.708, acesso liberado em 2/1) e no deCODE (n = 35.559, servidor em manutenção até 4/1).
+  **Só plano**: nenhum arquivo das duas coortes foi aberto, e o plano entra na `main` antes disso,
+  que é exatamente o que o braço anterior não fez (`CORRECOES.md`).
+- Duas correções de desenho em relação ao braço anterior, e uma que o braço anterior não tinha:
+  o estado da colocalização e o limite do efeito viraram **saídas separadas**, com a margem de
+  equivalência de ±0,05 DP fixada aqui e o limite vindo do intervalo observado, não do poder; o
+  AGES ficou **fora da meta**, porque ele e o deCODE são os dois islandeses e o texto completo de
+  Gudjonsson 2022 não diz se há participantes em comum; e a regra de escala exige ler os métodos de
+  cada coorte antes de somar beta (AGES usa Box-Cox, Fenland usa normal inversa por postos).
+- Precisão esperada, calculada antes de abrir qualquer arquivo
+  (`research/pqtl_replicacao/scripts/poder.py`): erro-padrão de 0,00715 DP na meta primária
+  (Fenland + deCODE, n = 46.267), menor efeito detectável de 0,0450 DP a 5×10⁻⁸ e meia-largura do
+  IC 95% de 0,0140 DP, contra 0,0412 no AGES sozinho.
+- Contagem do núcleo: 682 → 691 testes, 43 → 44 módulos (`tests/test_pqtl_replicacao.py`).
+
+- Comando de aceite: `python3 -m pytest tests/test_pqtl_replicacao.py -q -rs`
+
 ## 2026-12-31 — Programa de pesquisa, e o revisor automático na main
 
 - `research/programa/`: ordem de trabalho do que vem depois da camada de proteína. Três camadas
