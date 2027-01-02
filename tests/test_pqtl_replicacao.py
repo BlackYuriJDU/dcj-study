@@ -116,3 +116,14 @@ def test_o_plano_declara_a_cegueira_e_que_nada_foi_aberto():
 def test_a_ressalva_do_aptamero_esta_no_plano():
     assert "mesmo aptâmero" in CORRIDO
     assert "perda de afinidade" in CORRIDO
+
+
+def test_a_escala_de_cada_coorte_e_declarada_pelo_que_a_fonte_diz():
+    """O plano já afirmou escalas que a fonte não sustenta; isto trava a versão honesta."""
+    assert "Box-Cox transformation was applied on the protein data" in CORRIDO
+    assert "não diz** que os dados foram padronizados" in CORRIDO
+    assert "normalized plasma abundance" in CORRIDO
+    assert "material suplementar, que ainda não foi lido" in CORRIDO
+    assert "**deCODE:** ainda não conferida" in CORRIDO
+    # a regra de não somar beta em escalas diferentes continua de pé
+    assert "**não se soma beta**" in CORRIDO

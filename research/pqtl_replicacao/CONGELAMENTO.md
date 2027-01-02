@@ -4,7 +4,7 @@ O `PRE_REGISTRO.md` desta pasta foi congelado antes de qualquer arquivo do Fenla
 aberto, e antes de qualquer cálculo nas janelas.
 
 ```
-sha256  62e928dc54b950e4775892b21fbd284b5dd99fe46d92179c9b71a0953d00752b  PRE_REGISTRO.md
+sha256  75075b4bab33f02daf866aa1881fce95eaa1f74403fc97807e65143a97c7c5a7  PRE_REGISTRO.md
 ```
 
 Ao contrário do braço anterior, o plano fica **público antes do dado**: este commit entra na `main`
@@ -13,3 +13,10 @@ do commit local.
 
 Qualquer desvio posterior fica em `EMENDAS.md`, datado, com o que já havia sido visto na hora da
 decisão.
+
+O hash mudou uma vez, em 2/1/2027, ainda antes do merge e antes de qualquer dado das duas coortes ser
+aberto: uma segunda conferência mostrou que o plano afirmava escalas que a fonte não sustenta. O texto
+dizia que o AGES aplicou Box-Cox "e escalonamento" e que o Fenland usa normal inversa por postos; nos
+métodos, o AGES tem a frase do Box-Cox e nada sobre padronização, e a transformação do Fenland está no
+material suplementar, que não foi lido. A §6 passou a dizer isso. Nenhum número da tabela de precisão
+mudou.

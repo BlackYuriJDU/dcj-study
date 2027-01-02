@@ -13,7 +13,9 @@ nem clínica.
 O sinal de risco da sCJD em *GAL3ST1* e o nível medido da proteína GAL3ST1 são compatíveis com uma
 variante causal compartilhada, e de que tamanho é o efeito do alelo de risco sobre essa proteína?
 Em [`../proteina_gal3st1/`](../proteina_gal3st1/RELATORIO.md) a resposta foi **indeterminada** no
-soro de 5.353 pessoas e no líquor de 3.506, sem sinal cis em nenhum dos dois.
+soro de 5.353 pessoas e no líquor de 3.506, sem sinal cis em nenhum dos dois. (O texto de Gudjonsson
+2022 fala em 5.368 pessoas com genótipo e proteína; o arquivo traz 5.353, compatível com a remoção de
+valores extremos que os métodos descrevem.)
 
 ## 2. As coortes
 
@@ -46,8 +48,9 @@ O braço anterior misturou as duas. Aqui não.
 **(a) Estado da colocalização.** Compartilhado: PP.H4 ≥ 0,8. Distinto: PP.H3 ≥ 0,8. Qualquer outro
 valor: **indeterminado**. Esta saída nunca vira "ausente", em nenhuma circunstância.
 
-**(b) Limite do efeito na proteína.** Margem de equivalência fixada aqui: **±0,05 desvio-padrão**, um
-quarto do efeito que o mesmo alelo tem no sulfatídeo do sangue (0,21 DP).
+**(b) Limite do efeito na proteína.** Margem de equivalência fixada aqui: **±0,05 desvio-padrão**, pouco
+menos de um quarto do efeito que o mesmo alelo tem no sulfatídeo do sangue (0,21 DP; o quarto exato
+seria 0,0525, e 0,05 é o número redondo mais próximo, para baixo).
 
 - Se o intervalo de 95% do efeito no líder de risco couber **inteiro** dentro de ±0,05 DP, o
   relatório pode dizer que o efeito está limitado abaixo de 0,05 DP **nesta escala e nesta
@@ -74,9 +77,19 @@ ponto estimado ficar perto de zero; é isso que torna a regra (b) decidível.
 
 ## 6. Escala, antes de somar qualquer beta
 
-As coortes não estão todas na mesma escala. Conferido na fonte: o AGES aplicou **transformação de
-Box-Cox** e escalonamento (Gudjonsson 2022, seção "GWAS and conditional analysis"); o Fenland usa
-**normal inversa por postos**; a do deCODE ainda não foi conferida no texto. Regra:
+As coortes não estão todas na mesma escala, e só uma delas está conferida na fonte. O que o texto de
+cada uma diz, lido por mim:
+
+- **AGES:** "Box-Cox transformation was applied on the protein data", na seção "GWAS and conditional
+  analysis" dos métodos de Gudjonsson 2022, seguida da remoção de valores extremos (cerca de 11
+  amostras por SOMAmer). O texto **não diz** que os dados foram padronizados para desvios-padrão.
+  Que o erro-padrão do arquivo (0,0198) fique perto do que a fórmula dá para um traço de variância 1
+  (0,02103) é indício indireto de que a escala está próxima de DP, e não prova disso.
+- **Fenland:** o texto principal de Pietzner 2021 fala só em "normalized plasma abundance" e manda a
+  transformação para o material suplementar, que ainda não foi lido.
+- **deCODE:** ainda não conferida.
+
+Regra:
 
 - Antes de somar, ler a seção de métodos de cada uma e registrar a escala em `EMENDAS.md`.
 - Escalas iguais: meta de efeito fixo por inverso da variância, com I² relatado.
