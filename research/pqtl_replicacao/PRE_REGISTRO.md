@@ -97,6 +97,23 @@ Regra:
   coorte na unidade da própria coorte, e a regra (b) só se aplica às coortes cuja escala seja por DP.
 - I² acima de 50% não anula nada: é relatado e a meta passa a aleatória, declarado como emenda.
 
+O que entra na colocalização da meta, variante por variante, fixado aqui para não ser escolhido
+depois de ver o resultado. O `coloc` do repositório ([`../../pipeline/lib/coloc_abf.py`](../../pipeline/lib/coloc_abf.py))
+recebe pares (beta, erro-padrão) e tira a largura do prior de efeito do tipo do traço e de sdY:
+
+- **Lado da doença:** tipo `cc`, como no braço anterior, com o beta e o erro-padrão do GCST90001389.
+- **Escalas iguais:** o par (beta, erro-padrão) da meta de efeito fixo, tipo `quant`, sdY estimado
+  por `estimar_sdY` a partir dos erros-padrão, das frequências e do n da meta. Se a estimativa cair
+  entre 0,9 e 1,1, usa-se sdY = 1; fora disso, usa-se a própria estimativa, e o valor vai no
+  relatório.
+- **Escalas diferentes:** não há beta da meta, então o par é reconstruído na escala de DP a partir do
+  z: erro-padrão = 1/√(2·f·(1−f)·n), com n somado das coortes da meta e f a frequência do alelo de
+  efeito (se as coortes discordarem em mais de 0,02, usa-se a média ponderada por n, registrada no
+  relatório), e beta = z · erro-padrão. Aí sdY = 1 por construção, e `estimar_sdY` serve só de
+  conferência.
+- **Largura do prior:** a do próprio `coloc` para cada tipo, (0,15 · sdY)² no quantitativo, sem
+  mudança depois de ver os dados.
+
 ## 7. O resto do desenho
 
 - Janela de ±250 kb em torno de rs2267158 (b37 22:30.950.360); priors p1 = p2 = 10⁻⁴ e p12 = 10⁻⁵,
@@ -112,10 +129,26 @@ Regra:
 
 ## 8. O que muda no que o projeto afirma
 
-Se a meta der colocalização indeterminada **e** o intervalo couber dentro de ±0,05 DP, a §3.7 do
-preprint do sulfatídeo passa a dizer que a camada foi testada e que o efeito está limitado abaixo de
-0,05 DP na escala do aptâmero. Se o intervalo não couber, a camada continua em aberto, com o
-intervalo publicado.
+Uma regra para cada desfecho, e em cada uma o intervalo que decide. O intervalo primário é o da meta
+Fenland + deCODE quando as escalas são iguais; com escalas diferentes, ou sem o deCODE, é o que cada
+caso abaixo nomeia.
+
+| Desfecho | O que a §3.7 do preprint passa a dizer |
+|---|---|
+| Colocalização **indeterminada** e o intervalo primário **cabe** em ±0,05 DP | A camada foi testada e o efeito está limitado abaixo de 0,05 DP nesta escala e nesta plataforma, com o intervalo na mesma frase |
+| Colocalização indeterminada e o intervalo **não cabe** | A camada continua em aberto, com o intervalo publicado |
+| **PP.H4 ≥ 0,8** (compartilhado) | A camada é sustentada: o sinal de risco e o nível da proteína são compatíveis com uma variante causal comum, com o efeito e o intervalo, e com a ressalva da §9. O limite de efeito não é reportado neste caso, porque não há nada a limitar |
+| **PP.H3 ≥ 0,8** (distinto) | A camada cai como mecanismo de variante compartilhada: são sinais vizinhos e distintos, dito assim |
+
+Dois casos mudam qual intervalo decide, e nada mais:
+
+- **Escalas diferentes.** A meta sai em z e não tem intervalo em DP. O limite de efeito então só pode
+  vir do intervalo de uma coorte cuja própria escala seja por DP, dito com o nome dessa coorte. Se
+  nenhuma delas estiver em DP, o relatório dá só o estado da colocalização e diz que o limite não foi
+  estimado. O estado da colocalização não depende da escala, e sai de todo jeito.
+- **Sem o deCODE.** O Fenland sozinho vira o primário (§3), e o intervalo que decide é o dele, com
+  meia-largura esperada de 0,0291 DP, que ainda cabe em ±0,05. O texto nomeia a coorte: "no Fenland,
+  n = 10.708", nunca "na meta".
 
 ## 9. A ressalva que nenhuma das três resolve
 

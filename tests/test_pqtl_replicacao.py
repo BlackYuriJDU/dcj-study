@@ -20,6 +20,8 @@ TEXTO = (A / "PRE_REGISTRO.md").read_text(encoding="utf-8")
 CORRIDO = " ".join(TEXTO.split())
 
 N_AGES, N_FENLAND, N_DECODE = 5353, 10708, 35559
+ROTULO = {"ages": "AGES (fora da meta)", "fenland": "Fenland", "decode": "deCODE",
+          "meta_primaria": "Fenland + deCODE (primário)"}
 FREQ = 0.303
 MARGEM = 0.05
 
@@ -31,6 +33,21 @@ def saida():
 
 def _br(x, casas):
     return f"{x:.{casas}f}".replace(".", ",")
+
+
+def _celulas(rotulo):
+    """As células da linha da tabela de precisão cujo primeiro campo é exatamente `rotulo`.
+
+    Procurar cada número no documento inteiro não serve: trocar as células do Fenland com as do
+    deCODE deixaria todos os números presentes, só que descrevendo a coorte errada.
+    """
+    for linha in TEXTO.splitlines():
+        if not linha.startswith("|"):
+            continue
+        campos = [c.strip().strip("*").strip() for c in linha.strip("|").split("|")]
+        if campos and campos[0] == rotulo:
+            return campos
+    raise AssertionError(f"linha da tabela não encontrada para {rotulo!r}")
 
 
 def _se(n, f=FREQ):
@@ -65,10 +82,11 @@ def test_precisao_bate_por_outro_caminho(saida):
         assert linha["mde_5e8_dp"] == pytest.approx(s * k58, abs=5e-5)
         assert linha["mde_005_dp"] == pytest.approx(s * k05, abs=5e-5)
         assert linha["meia_largura_ic95_dp"] == pytest.approx(1.96 * s, abs=5e-5)
-        # a tabela do plano traz erro-padrão, MDE a 5e-8 e meia-largura, nesta ordem
-        for valor, casas in [(linha["erro_padrao_dp"], 5), (linha["mde_5e8_dp"], 4),
-                             (linha["meia_largura_ic95_dp"], 4)]:
-            assert _br(valor, casas) in CORRIDO, (chave, valor)
+        # a linha daquela coorte traz n, erro-padrão, MDE a 5e-8 e meia-largura, nesta ordem
+        celulas = _celulas(ROTULO[chave])
+        esperado = [f"{n:,}".replace(",", "."), _br(linha["erro_padrao_dp"], 5),
+                    _br(linha["mde_5e8_dp"], 4), _br(linha["meia_largura_ic95_dp"], 4)]
+        assert celulas[1:5] == esperado, (chave, celulas[1:5], esperado)
 
 
 def test_formula_e_conservadora_contra_o_erro_padrao_observado(saida):
@@ -127,3 +145,31 @@ def test_a_escala_de_cada_coorte_e_declarada_pelo_que_a_fonte_diz():
     assert "**deCODE:** ainda não conferida" in CORRIDO
     # a regra de não somar beta em escalas diferentes continua de pé
     assert "**não se soma beta**" in CORRIDO
+
+
+def test_cada_desfecho_tem_a_sua_regra_antes_do_dado():
+    """O pré-registro tem de decidir tudo antes: indeterminado, PP.H4, PP.H3, escalas e sem deCODE."""
+    assert "| **PP.H4 ≥ 0,8** (compartilhado) |" in CORRIDO
+    assert "| **PP.H3 ≥ 0,8** (distinto) |" in CORRIDO
+    assert "o intervalo primário **cabe** em ±0,05 DP" in CORRIDO
+    assert "o intervalo **não cabe**" in CORRIDO
+    assert "**Escalas diferentes.**" in CORRIDO
+    assert "**Sem o deCODE.**" in CORRIDO
+    # sem o deCODE, quem decide é o intervalo do Fenland, e a meia-largura tem de ser a calculada
+    saida = json.loads((A / "resultados" / "poder.json").read_text(encoding="utf-8"))
+    meia = saida["coortes"]["fenland"]["meia_largura_ic95_dp"]
+    assert f"meia-largura esperada de {_br(meia, 4)} DP" in CORRIDO
+
+
+def test_o_que_entra_no_coloc_esta_fixado():
+    """Sem isto, a conversão de z para (beta, erro-padrão) seria escolhida depois de ver o dado."""
+    assert "recebe pares (beta, erro-padrão)" in CORRIDO
+    assert "tipo `cc`" in CORRIDO and "tipo `quant`" in CORRIDO
+    assert "`estimar_sdY`" in CORRIDO
+    assert "beta = z · erro-padrão" in CORRIDO
+    assert "(0,15 · sdY)²" in CORRIDO
+    # o que o plano cita da biblioteca tem de existir nela
+    lib = (RAIZ / "pipeline" / "lib" / "coloc_abf.py").read_text(encoding="utf-8")
+    assert "def estimar_sdY" in lib
+    assert "def prior_w" in lib
+    assert "SD_PRIOR_QUANT = 0.15" in lib

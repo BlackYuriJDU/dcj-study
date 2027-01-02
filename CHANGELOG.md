@@ -22,12 +22,13 @@
   equivalência de ±0,05 DP fixada aqui e o limite vindo do intervalo observado, não do poder; o
   AGES ficou **fora da meta**, porque ele e o deCODE são os dois islandeses e o texto completo de
   Gudjonsson 2022 não diz se há participantes em comum; e a regra de escala exige ler os métodos de
-  cada coorte antes de somar beta (AGES usa Box-Cox, Fenland usa normal inversa por postos).
+  cada coorte antes de somar beta (no AGES, o texto traz Box-Cox e nada sobre padronização; a do
+  Fenland está no material suplementar, ainda não lido; a do deCODE não foi conferida).
 - Precisão esperada, calculada antes de abrir qualquer arquivo
   (`research/pqtl_replicacao/scripts/poder.py`): erro-padrão de 0,00715 DP na meta primária
   (Fenland + deCODE, n = 46.267), menor efeito detectável de 0,0450 DP a 5×10⁻⁸ e meia-largura do
   IC 95% de 0,0140 DP, contra 0,0412 no AGES sozinho.
-- Contagem do núcleo: 682 → 692 testes, 43 → 44 módulos (`tests/test_pqtl_replicacao.py`).
+- Contagem do núcleo: 682 → 694 testes, 43 → 44 módulos (`tests/test_pqtl_replicacao.py`).
 
 - Comando de aceite: `python3 -m pytest tests/test_pqtl_replicacao.py -q -rs`
 
